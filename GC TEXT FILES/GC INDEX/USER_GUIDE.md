@@ -38,6 +38,8 @@ It contains:
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
 | `check_git_repository.py` | Private-repository scope and archived-transcript safeguard. |
 | `test_git_repository.py` | Regression tests for Git scope and transcript safeguards. |
+| `run_git_recovery_test.py` | Explicit private-repository temporary recovery-clone validation. |
+| `test_git_recovery.py` | Network-independent recovery-safety regression tests. |
 | `README.md` | Technical reference for the database structure and common commands. |
 | `USER_GUIDE.md` | Practical usage guide for maintaining and querying the index. |
 | `CHANGELOG.md` | Chronological record of notable index, parser, database, query, and documentation changes. |
@@ -102,6 +104,14 @@ Run only the focused regression tests:
 ```bash
 make -C "GC TEXT FILES/GC INDEX" test
 ```
+
+These regression tests include recovery safety and validation logic without contacting GitHub. Run the full network recovery test separately from the repository root:
+
+```bash
+make recovery-test
+```
+
+The full target requires authenticated GitHub access, creates and removes a program-owned temporary clone, and is not part of ordinary `make check`. Consult the root `GIT_RECOVERY.md` before using the authorized implementation mode for a source checkout with non-transcript changes.
 
 Rebuild and then validate:
 

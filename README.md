@@ -8,6 +8,7 @@ The project is designed for long-term scholarly reuse. Its core priorities are c
 
 - `GC_GUIDELINES.md` is the canonical methodology for Grand Chronology sessions, metadata, folder taxonomy, and application responsibilities.
 - `USER_GUIDE.md` explains the day-to-day workflow for creating, exporting, storing, validating, and preserving sessions.
+- `GIT_RECOVERY.md` defines the private-repository recovery boundary and deterministic temporary-clone validation procedure.
 - `AGENTS.md` defines operational standards for AI agents and contributors working in this repository.
 - `GC TEXT FILES/GC GPT-5.6` is the current model-generation tree and location for new template-conforming examples.
 
@@ -36,7 +37,9 @@ The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also exc
 
 A clone of the private repository therefore restores the scholarly transcript corpus and reproducible project source, but it does not replace backups of excluded workspace material. Existing transcript files remain immutable after they enter `GC TEXT FILES`; repository safeguards permit new transcript additions while rejecting modifications, deletions, renames, or moves of existing transcript records.
 
-Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects archived-transcript changes, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. Local hooks supplement, but do not replace, server-side branch protection when the GitHub plan supports it.
+Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects archived-transcript changes, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. The current private repository has no server-side `main` protection under its present GitHub plan, so every clone must activate the hook before it is permitted to push `main`.
+
+Run `make recovery-test` from a clean, synchronized `main` checkout to clone the private repository into a program-owned temporary directory, validate the recovered project and rebuilt SQLite index, compare archived-transcript checksums, and remove the temporary clone. See `GIT_RECOVERY.md` for the complete procedure and safety model.
 
 ## Transcript Immutability
 

@@ -8,6 +8,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Added
 
+- 2026-07-12: Added the explicit private-repository temporary recovery-clone utility and network-independent recovery-safety regression tests.
 - 2026-07-11: Added Git repository scope and archived-transcript immutability safeguards with focused regression tests.
 - 2026-07-11: Added `source-check`, `git-scope-check`, and `git-archive-check` Makefile targets.
 - 2026-07-07: Added focused index-builder regression tests for Markdown heading-depth counting, inactive alternative-branch exclusion, and local GPT-OSS/Ollama metadata quality.
@@ -30,6 +31,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-07-12: Added the root Git recovery guide and synchronized repository, user, agent, index-package, and Makefile guidance for hook activation and recovery testing.
 - 2026-07-11: Documented clean-clone source validation, local database rebuilding, private repository scope, and transcript immutability enforcement.
 - 2026-07-09: Documented that no `gc_text_index.db` alias or placeholder is used by the index package.
 - 2026-07-07: Documented active-path Markdown turn counting, inactive Superpower alternative-branch exclusion, local GPT-OSS/Ollama metadata-quality behavior, and the `test` maintenance target.
@@ -40,6 +42,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Validation
 
+- 2026-07-12: Confirmed all 82 project, application, index, Git-safeguard, and recovery-safety tests pass; rebuilt the ignored SQLite catalog with 429 sessions and integrity `ok`.
+- 2026-07-12: Ran the authorized temporary recovery-clone test against private remote commit `ddf954f206d4e48b0208819b10e4ebca7fb91488`; confirmed 651 tracked files, 429 identical transcript SHA-256 checksums, successful hook guard simulations, successful GitHub Actions status, a clean validated clone, and removal of the temporary directory.
 - 2026-07-11: Confirmed Git scope and transcript-immutability safeguards pass for the staged private-repository baseline.
 - 2026-07-11: Rebuilt and validated the ignored local database with `session_file_count = 429`, `schema_version = 4`, and `extraction_rules_version = 2026-07-07.1`.
 - 2026-07-11: Confirmed all 429 archived transcript SHA-256 checksums were unchanged during local Git preparation.

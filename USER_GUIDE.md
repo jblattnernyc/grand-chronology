@@ -27,6 +27,7 @@ Use the following files and folders as the main orientation points.
 | `README.md` | Top-level overview of the repository. |
 | `GC_GUIDELINES.md` | Canonical Grand Chronology methodology. |
 | `USER_GUIDE.md` | Day-to-day workflow for operating the project archive. |
+| `GIT_RECOVERY.md` | Private-repository recovery boundary and temporary-clone validation procedure. |
 | `AGENTS.md` | Repository-level instructions for AI agents and contributors. |
 | `GC TEXT FILES/` | Session-file archive containing current Markdown exports and preserved legacy text exports. |
 | `GC TEXT FILES/GC INDEX/` | Official local SQLite index package for searching, auditing, and reviewing archived session files. |
@@ -57,6 +58,16 @@ make git-hooks-install
 ```
 
 The hook protects `main` against deletion and non-fast-forward pushes, scans for high-confidence credential patterns, checks transcript immutability against the remote branch, and runs the full project and SQLite validation. This local protection applies only to clones in which the hook has been activated.
+
+The current private repository does not have server-side `main` protection under its present GitHub plan. Every new clone must therefore run `make git-hooks-install` before it is permitted to push `main`.
+
+Run the deterministic clean-clone recovery test from a clean, synchronized `main` checkout:
+
+```bash
+make recovery-test
+```
+
+The command validates the private remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
 
 ## 3. Working Applications
 
@@ -367,6 +378,7 @@ Use this checklist after major documentation or application changes:
 8. Remove disposable files such as `.DS_Store` or `__pycache__` when appropriate.
 9. Preserve archived historical material unless removal is explicitly authorized.
 10. Run `make git-check` before committing repository changes.
+11. Run `make recovery-test` after substantive Git recovery or safeguard changes and confirm that the temporary clone was removed.
 
 The root Makefile provides a non-destructive documentation and path check:
 

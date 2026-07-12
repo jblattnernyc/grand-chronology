@@ -54,6 +54,10 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_text_files.sqlite` | Generated database catalog. |
 | `Makefile` | Provides local maintenance, validation, and cleanup commands. |
 | `.gitignore` | Excludes the reproducible generated catalog and transient local artifacts while keeping canonical source visible. |
+| `check_git_repository.py` | Enforces private-repository scope and archived-transcript immutability. |
+| `test_git_repository.py` | Tests Git scope and transcript safeguards. |
+| `run_git_recovery_test.py` | Creates, validates, and removes an isolated recovery clone of the private repository. |
+| `test_git_recovery.py` | Tests recovery safety and validation logic without using the network. |
 | `README.md` | Technical reference for the index package. |
 | `USER_GUIDE.md` | Practical user-facing guide for common index operations. |
 | `CHANGELOG.md` | Chronological record of notable index changes. |
@@ -178,6 +182,8 @@ Do not ignore or remove the following canonical package files without explicit i
 - `check_git_repository.py`
 - `test_build_gc_text_index.py`
 - `test_git_repository.py`
+- `run_git_recovery_test.py`
+- `test_git_recovery.py`
 - `README.md`
 - `USER_GUIDE.md`
 - `CHANGELOG.md`
@@ -195,3 +201,4 @@ A change in this directory is complete when:
 5. `README.md`, `USER_GUIDE.md`, and `CHANGELOG.md` are updated when user-facing behavior changes.
 6. No archived session transcript has been modified, overwritten, renamed, moved, or deleted.
 7. `make source-check` passes in a clean source checkout, and `make rebuild-check` passes when database-dependent validation is required.
+8. Recovery-utility changes pass their network-independent regression tests; when explicitly authorized, `make recovery-test` also completes and removes its temporary clone.

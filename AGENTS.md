@@ -123,6 +123,9 @@ Reference timestamp pattern:
 4. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
 5. Run `make git-check` before committing. Run `make index-rebuild-check` when a local database must be generated or refreshed.
 6. Do not treat a Git remote as a complete backup of excluded local workspace material.
+7. Every new clone must run `make git-hooks-install` before it is permitted to push `main`; the current private repository has no server-side `main` protection under its present GitHub plan.
+8. Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout. An authorized pre-commit implementation test may use `RECOVERY_ALLOW_SOURCE_CHANGES=1`, but transcript changes remain prohibited.
+9. A recovery test must use only its program-created temporary directory, remove that directory afterward, and never infer authorization to commit, push, create tags, or modify GitHub settings.
 
 ## Filename Convention
 Use timestamp-leading filenames for official markdown sessions:
@@ -191,6 +194,7 @@ All AI-generated analytical content for this project must:
 4. Keep methodology stable across sessions; avoid ad hoc prompt drift.
 5. Document any substantive workflow change in the relevant changelog, documentation file, or project notes.
 6. When working on the SQLite index package, do not modify archived session transcripts; improve the indexer, schema, queries, or documentation instead.
+7. Treat clone creation, validation, and removal as one recovery-test operation. Never redirect recovery cleanup toward the primary workspace or another existing directory.
 
 ## Recommended Validation Commands
 From repository root:

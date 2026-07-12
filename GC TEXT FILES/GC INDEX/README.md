@@ -28,6 +28,8 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
 | `check_git_repository.py` | Enforces the private repository boundary and archived-transcript immutability. |
 | `test_git_repository.py` | Focused regression tests for Git scope and transcript safeguards. |
+| `run_git_recovery_test.py` | Runs the explicit private-repository temporary recovery-clone validation. |
+| `test_git_recovery.py` | Network-independent regression tests for recovery safety and validation logic. |
 | `USER_GUIDE.md` | Practical guide for rebuilding, validating, searching, and maintaining the index. |
 | `CHANGELOG.md` | Chronological record of notable index, parser, database, query, and documentation changes. |
 
@@ -160,7 +162,7 @@ Common targets:
 | Target | Purpose |
 |---|---|
 | `rebuild` | Rebuild `gc_text_files.sqlite` from the source session files. |
-| `test` | Run focused parser and metadata-extraction regression tests. |
+| `test` | Run focused parser, Git-safeguard, and recovery-safety regression tests. |
 | `source-check` | Validate reproducible source, tests, and documentation without requiring the generated database. |
 | `git-scope-check` | Reject forbidden, embedded, generated, or unexpectedly large tracked files. |
 | `git-archive-check` | Reject staged changes to existing archived transcripts while allowing additions. |
@@ -176,6 +178,8 @@ Common targets:
 | `queries` | Run `gc_queries.sql`. |
 | `clean-preview` | List disposable local cache and SQLite sidecar files. |
 | `clean` | Remove disposable local cache and SQLite sidecar files. |
+
+The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. See the root `GIT_RECOVERY.md` for the complete procedure.
 
 ## Basic Validation
 
