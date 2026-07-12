@@ -35,8 +35,8 @@ FORBIDDEN_COMPONENTS = {
 
 FORBIDDEN_SUFFIXES = {".dmg", ".pkg", ".pyc", ".pyo"}
 ACTIVE_BUILDER_PREFIXES = (
-    "GC APPS/GC RUNNER/Grand Chronology Runner Builder/",
-    "GC APPS/GC VERIFIER/Grand Chronology Verifier Builder/",
+    "GC APPS/GC RUNNER/GC RUNNER BUILDER/",
+    "GC APPS/GC VERIFIER/GC VERIFIER BUILDER/",
 )
 GENERATED_REPORT_SUFFIXES = (
     "__gc_verification.json",

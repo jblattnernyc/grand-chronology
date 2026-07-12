@@ -355,6 +355,10 @@ Supporting documentation:
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/AGENTS.md`
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/CHANGELOG.md`
 
+Current GUI builder:
+
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER`
+
 Recommended command from repository root:
 
 ```bash
@@ -378,7 +382,7 @@ Supporting documentation:
 
 Current GUI builder:
 
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/Grand Chronology Verifier Builder`
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/GC VERIFIER BUILDER`
 
 Preserved historical Verifier material:
 

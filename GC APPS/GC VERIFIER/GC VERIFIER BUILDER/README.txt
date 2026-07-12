@@ -1,4 +1,4 @@
-Grand Chronology Verifier Builder
+GC VERIFIER BUILDER
 
 Purpose
   This folder contains the active assets and build scripts for the current

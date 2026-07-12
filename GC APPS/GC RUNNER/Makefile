@@ -10,7 +10,7 @@ PYTHON ?= python3
 
 APP_DIR := $(CURDIR)
 ENTRY := $(APP_DIR)/gc_runner.py
-BUILDER_DIR := $(APP_DIR)/Grand Chronology Runner Builder
+BUILDER_DIR := $(APP_DIR)/GC RUNNER BUILDER
 
 DOCS := AGENTS.md README.md USER_GUIDE.md CHANGELOG.md
 

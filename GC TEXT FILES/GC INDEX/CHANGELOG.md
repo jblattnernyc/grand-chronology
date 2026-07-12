@@ -16,6 +16,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Changed
 
+- 2026-07-12: Updated the Git repository scope safeguard and its regression coverage for the active `GC RUNNER BUILDER` and `GC VERIFIER BUILDER` directory names.
 - 2026-07-11: Classified `gc_text_files.sqlite` as a reproducible local catalog excluded from Git while retaining the transcripts, schema, queries, builder, tests, and documentation as canonical version-controlled source.
 - 2026-07-09: Clarified that `gc_text_files.sqlite` is the sole authoritative generated catalog filename.
 - 2026-07-09: Made `make clean` succeed when no matching Python bytecode or SQLite sidecar files are present.
@@ -42,6 +43,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Validation
 
+- 2026-07-12: Confirmed the renamed active-builder path rules and regression coverage pass as part of the complete 82-test non-packaging project check.
 - 2026-07-12: Confirmed all 82 project, application, index, Git-safeguard, and recovery-safety tests pass; rebuilt the ignored SQLite catalog with 429 sessions and integrity `ok`.
 - 2026-07-12: Ran the authorized temporary recovery-clone test against private remote commit `ddf954f206d4e48b0208819b10e4ebca7fb91488`; confirmed 651 tracked files, 429 identical transcript SHA-256 checksums, successful hook guard simulations, successful GitHub Actions status, a clean validated clone, and removal of the temporary directory.
 - 2026-07-11: Confirmed Git scope and transcript-immutability safeguards pass for the staged private-repository baseline.

@@ -1,9 +1,9 @@
-# Grand Chronology Runner Builder (v2.6.0)
+# Grand Chronology Runner (v2.6.0)
 
 Build and package the Grand Chronology Runner v2.6.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
 
 ## Active Build Location
-`/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/Grand Chronology Runner Builder`
+`/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER`
 
 ## Active Build Files
 - `gc_runner.py` (source): `GC APPS/GC RUNNER/gc_runner.py`
@@ -54,11 +54,11 @@ make build-dmg
 make clean-preview
 ```
 
-`make test` runs the focused prompt-generation, permissive-workflow, and state-persistence regressions. `make check` validates active paths, documentation strings, Python syntax, and those tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `Grand Chronology Runner Builder`.
+`make test` runs the focused prompt-generation, permissive-workflow, and state-persistence regressions. `make check` validates active paths, documentation strings, Python syntax, and those tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `GC RUNNER BUILDER`.
 
 ## Build the .app
 ```bash
-cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/Grand Chronology Runner Builder"
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER"
 ./build_mac_app_pyinstaller.sh
 ```
 
@@ -79,7 +79,7 @@ Bundle metadata defaults:
 
 ## Recommended: Build Everything
 ```bash
-cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/Grand Chronology Runner Builder"
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER"
 ./build_all.sh
 ```
 
@@ -92,13 +92,13 @@ This workflow:
 
 ## Optional: Clean Only
 ```bash
-cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/Grand Chronology Runner Builder"
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER"
 ./clean_old_builds.sh
 ```
 
 ## Optional: DMG Only
 ```bash
-cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/Grand Chronology Runner Builder"
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER"
 ./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.6.0.dmg"
 ```
 

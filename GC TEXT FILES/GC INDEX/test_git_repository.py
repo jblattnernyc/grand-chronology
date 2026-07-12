@@ -52,13 +52,23 @@ class GitRepositoryGuardTests(unittest.TestCase):
         self.assertIsNotNone(scope_violation("GC TEXT FILES/GC INDEX/gc_text_files.sqlite"))
         self.assertIsNotNone(
             scope_violation(
-                "GC APPS/GC RUNNER/Grand Chronology Runner Builder/dist/Grand Chronology Runner.app/Contents/Info.plist"
+                "GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app/Contents/Info.plist"
+            )
+        )
+        self.assertIsNotNone(
+            scope_violation(
+                "GC APPS/GC VERIFIER/GC VERIFIER BUILDER/build/Grand Chronology Verifier/Analysis-00.toc"
             )
         )
         self.assertIsNone(scope_violation("GC TEXT FILES/GC GPT-5.6/GC AI/new.md"))
         self.assertIsNone(
             scope_violation(
-                "GC APPS/GC RUNNER/Grand Chronology Runner Builder/build_all.sh"
+                "GC APPS/GC RUNNER/GC RUNNER BUILDER/build_all.sh"
+            )
+        )
+        self.assertIsNone(
+            scope_violation(
+                "GC APPS/GC VERIFIER/GC VERIFIER BUILDER/build_all.sh"
             )
         )
 

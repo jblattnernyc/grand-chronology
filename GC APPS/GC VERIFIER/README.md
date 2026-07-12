@@ -10,7 +10,7 @@ The former `gc_verify_v2.py` launcher has been moved to the archive so the activ
 
 The current macOS builder for the next GUI build is:
 
-- `Grand Chronology Verifier Builder`
+- `GC VERIFIER BUILDER`
 
 Older builders, prior build logs, and the former `gc_verify_v2.py` launcher are preserved under:
 
@@ -51,14 +51,14 @@ make build-dmg
 make clean-preview
 ```
 
-`make test` runs the focused Verifier regression tests. `make check` validates active paths, documentation strings, Python syntax, and regression tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `Grand Chronology Verifier Builder`.
+`make test` runs the focused Verifier regression tests. `make check` validates active paths, documentation strings, Python syntax, and regression tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `GC VERIFIER BUILDER`.
 
 ## Build the current macOS app bundle
 
 The current builder references the live source script from the parent Verifier folder. Run the build script from inside the builder directory.
 
 ```bash
-cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/Grand Chronology Verifier Builder"
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/GC VERIFIER BUILDER"
 chmod +x build_all.sh
 ./build_all.sh
 ```
@@ -87,7 +87,7 @@ RECREATE_VENV=1 VENV_PYTHON=python3 ./build_mac_app_pyinstaller.sh
 
 ## Build scripts
 
-The following scripts are located in `Grand Chronology Verifier Builder`:
+The following scripts are located in `GC VERIFIER BUILDER`:
 
 - `clean_old_builds.sh`  
   Removes old build artifacts (moves them to Trash after confirmation).
@@ -220,12 +220,12 @@ Root folder:
 
 Current builder folder:
 
-- `Grand Chronology Verifier Builder/build_all.sh`
-- `Grand Chronology Verifier Builder/build_mac_app_pyinstaller.sh`
-- `Grand Chronology Verifier Builder/build_dmg.sh`
-- `Grand Chronology Verifier Builder/clean_old_builds.sh`
-- `Grand Chronology Verifier Builder/Grand_Chronology_Verifier.icns`
-- `Grand Chronology Verifier Builder/dmg_background.png`
+- `GC VERIFIER BUILDER/build_all.sh`
+- `GC VERIFIER BUILDER/build_mac_app_pyinstaller.sh`
+- `GC VERIFIER BUILDER/build_dmg.sh`
+- `GC VERIFIER BUILDER/clean_old_builds.sh`
+- `GC VERIFIER BUILDER/Grand_Chronology_Verifier.icns`
+- `GC VERIFIER BUILDER/dmg_background.png`
 
 Archived historical material:
 

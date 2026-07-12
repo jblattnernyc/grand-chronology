@@ -7,8 +7,12 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 ## [Unreleased]
 
 ### Packaging
+- Renamed the active macOS builder directory from `Grand Chronology Runner Builder` to `GC RUNNER BUILDER` and synchronized active build paths, generated-artifact exclusions, repository safeguards, and documentation.
 - Unified the full build workflow so only the completed, verified DMG opens for installation; removed the premature raw-app copy pause and the temporary staging-volume reopen.
 - Added isolated local staging that strips File Provider metadata, automatic Runner DMG mount/staging cleanup, final disk-image verification, and an Enter-controlled installation pause after the finished DMG opens.
+
+### Validation
+- Confirmed the renamed builder path, recreated local builder environment, Runner regression tests, and project-level non-packaging checks pass.
 
 ## [2.6.0] - 2026-07-10
 

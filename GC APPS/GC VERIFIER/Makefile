@@ -10,7 +10,7 @@ PYTHON ?= python3
 
 APP_DIR := $(CURDIR)
 ENTRY := $(APP_DIR)/gc_verifier.py
-BUILDER_DIR := $(APP_DIR)/Grand Chronology Verifier Builder
+BUILDER_DIR := $(APP_DIR)/GC VERIFIER BUILDER
 
 DOCS := AGENTS.md README.md USER_GUIDE.md CHANGELOG.md
 
