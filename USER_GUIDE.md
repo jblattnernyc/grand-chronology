@@ -50,6 +50,14 @@ Maintain independent backups of every excluded tree. After cloning the private r
 
 Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts while allowing new transcript additions.
 
+After cloning, activate the tracked local pre-push hook once:
+
+```bash
+make git-hooks-install
+```
+
+The hook protects `main` against deletion and non-fast-forward pushes, scans for high-confidence credential patterns, checks transcript immutability against the remote branch, and runs the full project and SQLite validation. This local protection applies only to clones in which the hook has been activated.
+
 ## 3. Working Applications
 
 The active applications are located in `GC APPS/`.

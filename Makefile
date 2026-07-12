@@ -134,6 +134,12 @@ archive-git-check: ## Reject staged modifications, deletions, or renames of arch
 git-check: git-scope-check archive-git-check ## Run all local Git repository safeguards.
 	@printf "Grand Chronology Git safeguards passed.\n"
 
+.PHONY: git-hooks-install
+git-hooks-install: ## Activate the tracked local Git hooks for this clone.
+	@git config --local core.hooksPath .githooks
+	@test -x .githooks/pre-push
+	@printf "Grand Chronology local Git hooks activated.\n"
+
 .PHONY: index-metadata
 index-metadata: ## Show SQLite index build metadata.
 	@$(MAKE) -C "$(INDEX_DIR)" metadata

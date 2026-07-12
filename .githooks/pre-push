@@ -1,0 +1,62 @@
+#!/bin/sh
+
+# Local fallback protection for the private Grand Chronology repository.
+# Server-side branch protection remains preferable when the GitHub plan
+# supports it.
+
+set -eu
+
+repo_root=$(git rev-parse --show-toplevel)
+zero_oid=0000000000000000000000000000000000000000
+protect_main=false
+remote_main_oid=
+local_main_oid=
+
+while read -r local_ref local_oid remote_ref remote_oid; do
+    if [ "$remote_ref" != "refs/heads/main" ]; then
+        continue
+    fi
+
+    protect_main=true
+    remote_main_oid=$remote_oid
+    local_main_oid=$local_oid
+
+    if [ "$local_oid" = "$zero_oid" ]; then
+        printf '%s\n' "Refusing to delete protected branch main." >&2
+        exit 1
+    fi
+
+    if [ "$remote_oid" != "$zero_oid" ] && ! git merge-base --is-ancestor "$remote_oid" "$local_oid"; then
+        printf '%s\n' "Refusing a non-fast-forward update of protected branch main." >&2
+        exit 1
+    fi
+done
+
+if [ "$protect_main" != "true" ]; then
+    exit 0
+fi
+
+if [ "$remote_main_oid" != "$zero_oid" ]; then
+    python3 "$repo_root/GC TEXT FILES/GC INDEX/check_git_repository.py" immutability \
+        --base "$remote_main_oid" --head "$local_main_oid"
+fi
+
+secret_pattern='sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'
+secret_matches=$(mktemp)
+trap 'rm -f "$secret_matches"' EXIT HUP INT TERM
+if git grep -I -l -E "$secret_pattern" "$local_main_oid" -- > "$secret_matches"; then
+    printf '%s\n' "Refusing to push main because high-confidence credential patterns were found in:" >&2
+    sed 's/^/  /' "$secret_matches" >&2
+    exit 1
+else
+    grep_status=$?
+    if [ "$grep_status" -ne 1 ]; then
+        printf '%s\n' "Credential scan failed before pushing main." >&2
+        exit "$grep_status"
+    fi
+fi
+
+make -C "$repo_root" check
+make -C "$repo_root" index-rebuild-check
+
+printf '%s\n' "Grand Chronology pre-push protection passed for main."

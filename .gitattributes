@@ -11,6 +11,7 @@
 *.yml text eol=lf
 *.yaml text eol=lf
 Makefile text eol=lf
+.githooks/* text eol=lf
 
 # Archived transcripts are evidentiary records. Disable line-ending
 # conversion while retaining textual diffs for review.

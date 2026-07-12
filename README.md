@@ -36,6 +36,8 @@ The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also exc
 
 A clone of the private repository therefore restores the scholarly transcript corpus and reproducible project source, but it does not replace backups of excluded workspace material. Existing transcript files remain immutable after they enter `GC TEXT FILES`; repository safeguards permit new transcript additions while rejecting modifications, deletions, renames, or moves of existing transcript records.
 
+Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects archived-transcript changes, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. Local hooks supplement, but do not replace, server-side branch protection when the GitHub plan supports it.
+
 ## Transcript Immutability
 
 Existing archived Grand Chronology transcript files under `GC TEXT FILES`, including official Markdown exports and preserved legacy text exports, are immutable preservation records. They must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents.
