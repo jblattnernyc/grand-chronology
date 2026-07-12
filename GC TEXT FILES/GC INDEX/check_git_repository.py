@@ -1,0 +1,238 @@
+#!/usr/bin/env python3
+"""Validate the Grand Chronology Git scope and transcript immutability."""
+
+from __future__ import annotations
+
+import argparse
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path, PurePosixPath
+
+
+TEXT_ROOT = "GC TEXT FILES/"
+INDEX_ROOT = "GC TEXT FILES/GC INDEX/"
+GENERATED_DATABASE = "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
+DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
+
+FORBIDDEN_PREFIXES = (
+    "GC ARCHIVE/",
+    "GC QUEUES/",
+    "GC PUBLIC EDITION/",
+    "GC APPS/GC RUNNER/docs/Grand Chronology Runner v1 Builder/",
+    "GC APPS/GC RUNNER/docs/Grand Chronology Runner v2 Builder/",
+    "GC APPS/GC VERIFIER/docs/Old Builds and Builders/",
+)
+
+FORBIDDEN_COMPONENTS = {
+    ".venv",
+    "__pycache__",
+    ".pytest_cache",
+    ".mypy_cache",
+    ".ruff_cache",
+    "node_modules",
+}
+
+FORBIDDEN_SUFFIXES = {".dmg", ".pkg", ".pyc", ".pyo"}
+ACTIVE_BUILDER_PREFIXES = (
+    "GC APPS/GC RUNNER/Grand Chronology Runner Builder/",
+    "GC APPS/GC VERIFIER/Grand Chronology Verifier Builder/",
+)
+GENERATED_REPORT_SUFFIXES = (
+    "__gc_verification.json",
+    "__responses_parsed.csv",
+)
+GENERATED_REPORT_NAMES = {
+    "audit_summary.json",
+    "audit_summary.csv",
+    "audit_summary.html",
+    "audit_summary.pdf",
+    "run_log.txt",
+}
+
+
+@dataclass(frozen=True)
+class Change:
+    status: str
+    old_path: str | None
+    new_path: str | None
+
+
+def run_git(args: list[str]) -> bytes:
+    completed = subprocess.run(
+        ["git", *args],
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if completed.returncode != 0:
+        message = completed.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError(message or f"git {' '.join(args)} failed")
+    return completed.stdout
+
+
+def split_nul(data: bytes) -> list[str]:
+    return [part.decode("utf-8", errors="surrogateescape") for part in data.split(b"\0") if part]
+
+
+def is_transcript_path(path: str | None) -> bool:
+    if not path or not path.startswith(TEXT_ROOT) or path.startswith(INDEX_ROOT):
+        return False
+    return PurePosixPath(path).suffix.lower() in {".md", ".txt"}
+
+
+def scope_violation(path: str) -> str | None:
+    if path == GENERATED_DATABASE:
+        return "generated SQLite catalog"
+    if any(path.startswith(prefix) for prefix in FORBIDDEN_PREFIXES):
+        return "excluded project tree"
+
+    pure = PurePosixPath(path)
+    if any(component in FORBIDDEN_COMPONENTS for component in pure.parts):
+        return "generated dependency or cache directory"
+    if "GC AUTORUNNER" in pure.parts and "outputs" in pure.parts and "runs" in pure.parts:
+        output_index = pure.parts.index("outputs")
+        if output_index + 1 < len(pure.parts) and pure.parts[output_index + 1] == "runs":
+            return "generated Autorunner run output"
+    if "models" in pure.parts and path.startswith("GC APPS/GC NLP/models/") and pure.name != ".gitkeep":
+        return "downloaded NLP model"
+    if any(path.startswith(prefix) for prefix in ACTIVE_BUILDER_PREFIXES) and any(
+        component in {"build", "dist", "release"} for component in pure.parts
+    ):
+        return "generated builder output"
+    if pure.suffix.lower() in FORBIDDEN_SUFFIXES or any(
+        component.endswith(".app") for component in pure.parts
+    ):
+        return "generated application product"
+    if pure.name in GENERATED_REPORT_NAMES or any(pure.name.endswith(suffix) for suffix in GENERATED_REPORT_SUFFIXES):
+        return "generated verification report"
+    return None
+
+
+def parse_name_status(data: bytes) -> list[Change]:
+    parts = split_nul(data)
+    changes: list[Change] = []
+    index = 0
+    while index < len(parts):
+        status = parts[index]
+        index += 1
+        code = status[:1]
+        if code in {"R", "C"}:
+            if index + 1 >= len(parts):
+                raise ValueError("Incomplete rename/copy record from git diff")
+            old_path, new_path = parts[index], parts[index + 1]
+            index += 2
+        else:
+            if index >= len(parts):
+                raise ValueError("Incomplete path record from git diff")
+            old_path = parts[index] if code == "D" else None
+            new_path = None if code == "D" else parts[index]
+            index += 1
+        changes.append(Change(status=status, old_path=old_path, new_path=new_path))
+    return changes
+
+
+def transcript_violations(changes: list[Change]) -> tuple[list[str], int]:
+    violations: list[str] = []
+    additions = 0
+    for change in changes:
+        code = change.status[:1]
+        old_is_transcript = is_transcript_path(change.old_path)
+        new_is_transcript = is_transcript_path(change.new_path)
+        if code == "A" and new_is_transcript:
+            additions += 1
+            continue
+        if old_is_transcript or new_is_transcript:
+            path_text = change.new_path or change.old_path or "<unknown>"
+            violations.append(f"{change.status}\t{path_text}")
+    return violations, additions
+
+
+def staged_changes() -> list[Change]:
+    data = run_git(
+        ["diff", "--cached", "--name-status", "-z", "--find-renames", "--", "GC TEXT FILES"]
+    )
+    return parse_name_status(data)
+
+
+def ranged_changes(base: str, head: str) -> list[Change]:
+    data = run_git(
+        ["diff", "--name-status", "-z", "--find-renames", base, head, "--", "GC TEXT FILES"]
+    )
+    return parse_name_status(data)
+
+
+def check_immutability(base: str | None, head: str) -> int:
+    changes = ranged_changes(base, head) if base else staged_changes()
+    violations, additions = transcript_violations(changes)
+    if violations:
+        print("Archived transcript immutability violations:", file=sys.stderr)
+        for violation in violations:
+            print(f"  {violation}", file=sys.stderr)
+        return 1
+    print(f"Transcript immutability check passed; permitted additions: {additions}.")
+    return 0
+
+
+def check_scope(max_file_bytes: int) -> int:
+    paths = split_nul(run_git(["ls-files", "-z"]))
+    violations: list[str] = []
+    oversized: list[str] = []
+    for path in paths:
+        reason = scope_violation(path)
+        if reason:
+            violations.append(f"{path} ({reason})")
+            continue
+        file_path = Path(path)
+        if file_path.is_file() and file_path.stat().st_size > max_file_bytes:
+            oversized.append(f"{path} ({file_path.stat().st_size} bytes)")
+
+    stage_records = split_nul(run_git(["ls-files", "--stage", "-z"]))
+    gitlinks = [record for record in stage_records if record.startswith("160000 ")]
+
+    if violations or oversized or gitlinks:
+        if violations:
+            print("Forbidden tracked paths:", file=sys.stderr)
+            for violation in violations:
+                print(f"  {violation}", file=sys.stderr)
+        if oversized:
+            print("Tracked files above the configured size limit:", file=sys.stderr)
+            for violation in oversized:
+                print(f"  {violation}", file=sys.stderr)
+        if gitlinks:
+            print("Unexpected embedded repositories or gitlinks:", file=sys.stderr)
+            for record in gitlinks:
+                print(f"  {record}", file=sys.stderr)
+        return 1
+
+    total_bytes = sum(Path(path).stat().st_size for path in paths if Path(path).is_file())
+    print(f"Git scope check passed: {len(paths)} tracked files, {total_bytes} working-tree bytes.")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    immutability = subparsers.add_parser("immutability", help="Reject changes to archived transcripts")
+    immutability.add_argument("--base", help="Base Git revision; omit to inspect staged changes")
+    immutability.add_argument("--head", default="HEAD", help="Head revision used with --base")
+
+    scope = subparsers.add_parser("scope", help="Reject forbidden or unexpectedly large tracked files")
+    scope.add_argument("--max-file-bytes", type=int, default=DEFAULT_MAX_FILE_BYTES)
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = build_parser().parse_args(argv)
+    try:
+        if args.command == "immutability":
+            return check_immutability(args.base, args.head)
+        return check_scope(args.max_file_bytes)
+    except (RuntimeError, ValueError) as exc:
+        print(f"Git repository check failed: {exc}", file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

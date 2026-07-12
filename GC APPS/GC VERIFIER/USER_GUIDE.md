@@ -1,0 +1,222 @@
+# Grand Chronology Verifier - User Guide
+
+## Overview
+
+Grand Chronology Verifier is a desktop app for validating Grand Chronology Markdown exports, including ChatGPT exports and supported local-Ollama transcripts. It checks the required 35 user prompts and 35 assistant responses, verifies ordering and metadata, and generates audit outputs, protocol checks, and insights.
+
+## System requirements
+
+- macOS (Apple Silicon or Intel)
+- Python not required if you run the built app
+- If running from source: Python 3.10+ with Tk-enabled Tkinter
+- ReportLab is optional for PDF export (HTML fallback if unavailable)
+- Source entry point: `gc_verifier.py`
+
+## Install (DMG)
+
+1. Open the DMG file (e.g., Grand Chronology Verifier 2.4.3.dmg).
+2. Drag **Grand Chronology Verifier.app** to **Applications**.
+3. Eject the DMG and launch the app from Applications.
+
+## Launching the app
+
+Double-click **Grand Chronology Verifier.app** in Applications.
+
+If macOS warns about an unsigned app:
+1. Right-click the app in Finder.
+2. Choose **Open**.
+3. Confirm the prompt.
+
+## Basic workflow
+
+1. Click **Add files** and select one or more `.md` files.
+2. Click **Run**.
+3. Review results in **Overview**, **Report**, **Protocol**, and **Insights** tabs.
+4. Use **Exports** to choose outputs and select a destination folder.
+
+## The interface
+
+### Selected files
+
+- The top list shows the selected files.
+- The **Full path** field shows the full path for the selected entry.
+
+Buttons:
+- **Add files**: pick one or more `.md` files.
+- **Remove selected**: removes highlighted files.
+- **Clear**: removes all files.
+- **Run**: starts the verification pass.
+
+### Overview tab
+
+This is a summary table for all files.
+
+Columns:
+- **File**: file name
+- **Status**: PASS / FAIL
+- **Norm Users**: normalized user prompt count
+- **Norm Assistants**: normalized assistant response count
+- **Raw U/A/T**: raw USER / ASSISTANT / THOUGHTS block counts from the export
+- **Merges**: consecutive assistant blocks merged during normalization
+- **35x35**: yes if both counts are 35
+- **Alt**: yes if the conversation alternates correctly
+- **#35**: yes if Prompt #35 is present
+- **Timestamp**: identified timestamp convention status
+- **Fails**: short reason list if failed
+
+### Report tab
+
+Detailed report view with full proofs.
+
+Controls:
+- **Report for**: choose a single file or **All files**.
+- **Find** and **Find next**: search within the report.
+- **Clear**: clears the search and highlights.
+
+### Insights tab
+
+Text and structure metrics for a selected file.
+
+Controls:
+- **File** dropdown: choose which file to view.
+
+Top metrics include word counts, sentence counts, lexical diversity, readability, structure totals, timeline density, outline structure, and protocol summary. The full JSON appears below the summary.
+
+### Protocol tab
+
+Protocol checks summarize whether key response requirements were met for each prompt. Use the file selector to view one file or All files, and review missing checks per response.
+
+### Exports tab
+
+Select which artifacts to generate and where to save them.
+
+Sections:
+- **Summary exports**: audit summary for all files.
+- **Per-file exports**: report data for each file.
+- **Other options**: run log.
+
+Steps:
+1. Choose export options.
+2. Click **Export now** and pick a destination folder when prompted.
+3. Review the export log for file paths.
+
+The destination must be outside `GC TEXT FILES`. The packaged application recognizes the standard archive location and can also infer a relocated archive from the selected transcript paths; symlinked destinations into the archive are rejected. If an output name already exists, the Verifier creates a suffixed name such as `audit_summary (1).json`; it does not silently overwrite the earlier report.
+
+## Output artifacts
+
+Summary (all files):
+- `audit_summary.json`
+- `audit_summary.csv`
+- `audit_summary.html`
+- `audit_summary.pdf` (HTML fallback if PDF is not available)
+
+Per file:
+- `*__gc_verification.json`
+- `*__responses_parsed.csv`
+
+Optional:
+- `run_log.txt`
+
+## Prompt #35 metadata (current format)
+
+The verifier parses the #35 block using the following rules:
+- The bracketed line at the top is stored as `custom_title`.
+- `AI-GENERATED TITLE:` is stored as `ai_generated_title`, together with a flag recording whether it was quoted.
+- Prompt #35 metadata is classified as either `chatgpt` or `local_ollama` in `metadata_profile`. Future Local Ollama sessions may explicitly declare `SESSION PROFILE: LOCAL_OLLAMA`; legacy Ollama records remain recognized through their runtime metadata.
+- ChatGPT-profile transcripts require a quoted, non-placeholder `AI-GENERATED TITLE`; only Local Ollama profile transcripts may omit it.
+- Local-Ollama-profile transcripts require `RUNTIME`, `MODEL`, and `LOCAL API ENDPOINT` in the Prompt #35 extras.
+- Prompt #1 must use the exact `What is …?` frame with a nonempty subject. The subject is stored as `topic_q1` and may include context not present in later prompts.
+- `topic_prompts_2_34` is inferred independently and controls canonical stem matching for Prompts #2–34. `prompt_1_contextualized` reports a subject difference informationally without causing failure.
+- `topic_q1_base` remains a descriptive compatibility field and no longer controls stem matching.
+- Settings/Personalization blocks (e.g., `SETTINGS`, `PERSONALIZATION`) are captured under `extras`. Section headers are stored with empty values, and keys with `&` (e.g., `HEADERS & LISTS`) are supported.
+
+The CSV and JSON outputs include `metadata_profile`, `custom_title`, `ai_generated_title`, `topic_q1`, `topic_q1_base`, `topic_prompts_2_34`, and `prompt_1_contextualized`. Per-file CSV repeats these columns on every response row, alongside protocol_* fields.
+
+The Verifier records timestamp diagnostics and timestamp convention classifications for Prompt #35.
+
+Timestamp diagnostic statuses include:
+- `utc_consistent`
+- `offset_consistent`
+- `mixed_offset_iso`
+- `unparseable`
+- `missing`
+
+Timestamp convention statuses include:
+- `current`
+- `transitional_pre_unix_timestamp`
+- `transitional_fractional_iso8601`
+- `legacy_mixed_offset_iso8601`
+- `legacy_partial_timestamp`
+- `legacy_text_only_timestamp`
+- `missing_timestamp`
+- `unrecognized_timestamp`
+
+Timestamp diagnostics validate the human-readable calendar value, English ordinal suffix, weekday, time-zone abbreviation and offset, RFC 2822 value, UTC ISO 8601 value, and `UNIX TIMESTAMP`. Current fields must identify the same second. The exact summary request and archival marker must be on the final nonempty `TIMESTAMP:` line.
+
+Recognized former timestamp conventions remain convention classifications rather than automatic document-level failures. A known older pattern in which an unlabeled human/RFC/ISO wall time agrees but the UNIX value differs by an Eastern offset remains nonfatal; the diagnostic sets `recognized_historical_offset_pattern` while preserving the existing `unrecognized_timestamp` convention label. Other malformed or inconsistent timestamps fail. The Verifier does not rewrite the transcript.
+
+## Superpower ChatGPT export normalization
+
+Current Superpower ChatGPT Markdown exports may contain `## Thoughts` blocks and may split one assistant answer into multiple consecutive `## ASSISTANT` blocks.
+
+The Verifier preserves the exported file unchanged and validates an internal normalized sequence:
+- `## Thoughts` blocks are ignored for protocol counting.
+- Consecutive assistant blocks are merged into one assistant response.
+- Inactive Superpower `<details>` blocks whose summary begins `Alternative branch:` are ignored for active protocol counting.
+- An `Alternative branch:` block with the HTML `open` attribute remains active and is not ignored.
+- USER blocks are not merged or rewritten.
+- PASS/FAIL uses the normalized sequence.
+- All active `<details open>` material remains part of the analyzed sequence.
+
+Reports and exports include both raw export counts and normalized protocol counts. When inactive alternative branches are present, reports identify the number of ignored alternative branch blocks and the ignored USER, ASSISTANT, and THOUGHTS role-heading counts.
+
+## PASS/FAIL rules (high level)
+
+PASS requires:
+- 35 normalized user prompts and 35 normalized assistant responses
+- Correct normalized alternation
+- Exact canonical Prompt #2–34 stems and the exact `What is …?` frame for Prompt #1
+- Prompt #35 is present
+- Required Prompt #35 identity metadata is present, quoted where required, and free of unresolved placeholders
+- Prompt #35 includes parseable, internally valid timestamp metadata or a specifically recognized historical convention
+- The archival marker and closing summary request end the terminal Prompt #35 `TIMESTAMP:` line
+Protocol checks are informational and do not change PASS/FAIL.
+
+FAIL examples:
+- Wrong prompt/response counts
+- Missing or malformed #35 identity metadata block
+- Missing Prompt #35 timestamp metadata
+- Unquoted ChatGPT title or unresolved Prompt #35 placeholder values
+- Malformed or nonhistorical inconsistent timestamp fields
+- A summary request outside the terminal `TIMESTAMP:` line
+- Alternation errors
+
+Recognized former timestamp conventions, including transitional timestamps without `UNIX TIMESTAMP`, are classified but do not automatically cause whole-document FAIL.
+
+## Working with multiple files
+
+When multiple files are loaded:
+- **Overview** shows all files at once.
+- **Report** and **Insights** let you switch between files via dropdowns.
+- Exports include summary + per-file artifacts.
+
+## Troubleshooting
+
+App icon is wrong in the Dock:
+```bash
+./update_app_icon.sh "/Applications/Grand Chronology Verifier.app" "Grand_Chronology_Verifier.icns"
+```
+
+No output files:
+- Make sure you selected an output folder before exporting.
+- Confirm at least one export option is checked.
+
+PDF export failed:
+- The app falls back to HTML automatically.
+
+Tk error when running from source (AttributeError: 'NoneType' object has no attribute 'Tk'):
+- Your Python is missing `_tkinter`. Use a Tk-enabled Python and rerun.
+
+## Support
+
+If you want adjustments to the outputs, UI layout, or export options, send the relevant screenshots and sample files for review. A short run log is also helpful for diagnosing issues.

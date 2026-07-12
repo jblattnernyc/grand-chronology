@@ -1,0 +1,47 @@
+name: Grand Chronology checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run repository and application checks
+        run: make check
+
+      - name: Rebuild and validate the generated SQLite index
+        run: make index-rebuild-check
+
+      - name: Check transcript immutability on pull requests
+        if: github.event_name == 'pull_request'
+        run: >-
+          python3 "GC TEXT FILES/GC INDEX/check_git_repository.py" immutability
+          --base "${{ github.event.pull_request.base.sha }}"
+          --head "${{ github.event.pull_request.head.sha }}"
+
+      - name: Check transcript immutability on pushes
+        if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
+        run: >-
+          python3 "GC TEXT FILES/GC INDEX/check_git_repository.py" immutability
+          --base "${{ github.event.before }}"
+          --head "${{ github.sha }}"
+
+      - name: Confirm checks did not modify tracked files
+        run: git diff --exit-code

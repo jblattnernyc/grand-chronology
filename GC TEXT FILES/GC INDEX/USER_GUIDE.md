@@ -1,0 +1,425 @@
+# Grand Chronology Text Files SQLite Index User Guide
+
+## Purpose
+
+This guide explains how to use the local SQLite index for Grand Chronology session files stored under `GC TEXT FILES`.
+
+The index provides a searchable and auditable catalog of archived Grand Chronology transcripts. It records file locations, source formats, extracted metadata, timestamps, timestamp convention classifications, checksums, transcript statistics, turn counts, and full-text searchable content.
+
+Use this guide for routine index maintenance, metadata review, archive search, and post-rebuild validation.
+
+## Source Transcript Immutability
+
+Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immutable preservation records. The index package may read, parse, checksum, catalog, and search those files, but it must not modify, overwrite, rename, move, or delete them.
+
+Generated index artifacts inside `GC TEXT FILES/GC INDEX`, including the SQLite database and transient SQLite sidecar files, are separate from the archived source transcripts. They may be rebuilt or cleaned according to this package's documented workflow. The reproducible database is excluded from Git and generated locally after a clean clone.
+
+The authoritative generated database is `gc_text_files.sqlite`. Do not create or use a parallel `gc_text_index.db` file; all documented commands, applications, and MCP access resolve the authoritative filename.
+
+## Files
+
+The SQLite index package is located in:
+
+```text
+GC TEXT FILES/GC INDEX
+```
+
+It contains:
+
+| File | Use |
+|---|---|
+| `.gitignore` | Directory-specific rules for the generated database, transient SQLite sidecars, Python caches, backups, and local scratch exports. |
+| `AGENTS.md` | Operating standards for agents and contributors working in the index package. |
+| `Makefile` | Local maintenance commands for rebuilding, validating, querying, and cleaning the index package. |
+| `gc_text_files.sqlite` | Generated SQLite database for the indexed transcript archive. |
+| `gc_schema.sql` | SQL schema used when rebuilding the database. |
+| `gc_queries.sql` | Saved query companion for recurring inventory, audit, search, and review tasks. |
+| `build_gc_text_index.py` | Rebuild script that scans session files and recreates the database. |
+| `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
+| `check_git_repository.py` | Private-repository scope and archived-transcript safeguard. |
+| `test_git_repository.py` | Regression tests for Git scope and transcript safeguards. |
+| `README.md` | Technical reference for the database structure and common commands. |
+| `USER_GUIDE.md` | Practical usage guide for maintaining and querying the index. |
+| `CHANGELOG.md` | Chronological record of notable index, parser, database, query, and documentation changes. |
+
+## Basic Workflow
+
+Use the following workflow after adding new session files through the official archival workflow or after an approved external archival reorganization changes the source-file inventory under `GC TEXT FILES`.
+
+1. Place the session file in the appropriate folder under `GC TEXT FILES`.
+2. Rebuild the SQLite index.
+3. Confirm that the expected file count is present.
+4. Review metadata quality.
+5. Review timestamp convention classifications.
+6. Run any relevant search, audit, or duplicate-check queries.
+
+From the repository root:
+
+```bash
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY"
+python3 "GC TEXT FILES/GC INDEX/build_gc_text_index.py"
+```
+
+Alternatively, use the local Makefile from the repository root:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" rebuild
+```
+
+The rebuild process recreates `gc_text_files.sqlite` from the source files and the schema. The source session files remain the immutable archival record.
+
+## Makefile Workflow
+
+The local Makefile provides shortcuts for routine index maintenance.
+
+Show available targets:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" help
+```
+
+After a clean clone, validate source before creating the local database:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" source-check
+make -C "GC TEXT FILES/GC INDEX" rebuild-check
+```
+
+Run standard validation without rebuilding:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" validate
+```
+
+Run package checks, compile-check the builder, and validate the database:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" check
+```
+
+Run only the focused regression tests:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" test
+```
+
+Rebuild and then validate:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" rebuild-check
+```
+
+Review metadata quality and remaining gaps:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" quality
+make -C "GC TEXT FILES/GC INDEX" gaps
+```
+
+Review timestamp classifications:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" timestamps
+```
+
+Run the saved query companion:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" queries
+```
+
+List disposable local cache and SQLite sidecar files:
+
+```bash
+make -C "GC TEXT FILES/GC INDEX" clean-preview
+```
+
+## Build Metadata
+
+The `index_metadata` table records the database build state.
+
+Inspect it with:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT key, value FROM index_metadata ORDER BY key;"
+```
+
+Important fields:
+
+| Field | Meaning |
+|---|---|
+| `database_name` | Database filename. |
+| `schema_file` | Schema file used to build the database. |
+| `schema_version` | Version of the database structure. |
+| `extraction_rules_version` | Version of the metadata parsing rules used during indexing. |
+| `text_root` | Root folder scanned for session files. |
+| `indexed_at` | UTC time when the database was rebuilt. |
+| `session_file_count` | Number of indexed session files. |
+
+Use `schema_version` to track structural changes to the database tables. Use `extraction_rules_version` to track changes in how metadata is parsed from source files.
+
+## Validation After Rebuild
+
+Run an integrity check:
+
+```bash
+sqlite3 "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" "PRAGMA integrity_check;"
+```
+
+Expected result:
+
+```text
+ok
+```
+
+Confirm the indexed file count:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT COUNT(*) AS indexed_session_files FROM sessions;"
+```
+
+Review file counts by source format:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT source_format, file_extension, COUNT(*) AS n FROM sessions GROUP BY source_format, file_extension ORDER BY source_format, file_extension;"
+```
+
+Review metadata quality:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT source_format, metadata_quality, COUNT(*) AS n FROM sessions GROUP BY source_format, metadata_quality ORDER BY source_format, metadata_quality;"
+```
+
+Summarize remaining metadata gaps:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT source_format, notes, COUNT(*) AS n FROM sessions WHERE metadata_quality <> 'complete' GROUP BY source_format, notes ORDER BY source_format, n DESC, notes;"
+```
+
+## Interpreting Metadata Quality
+
+The `metadata_quality` field describes how completely the indexer extracted central metadata from each source file.
+
+| Value | Meaning |
+|---|---|
+| `complete` | Core metadata fields were extracted successfully for that source format. |
+| `partial` | One or two core fields were missing or could not be parsed. |
+| `minimal` | More than two core fields were missing or could not be parsed. |
+
+For ChatGPT-profile Markdown session files, the current core fields include topic, AI-generated title, assistant, developer, user name, and ISO 8601 timestamp.
+
+For local GPT-OSS/Ollama Markdown session files, `AI-GENERATED TITLE` is not required for a `complete` classification when `ASSISTANT`, `DEVELOPER`, `USER`, `RUNTIME`, `MODEL`, `LOCAL API ENDPOINT`, topic, and ISO 8601 timestamp metadata are present.
+
+For legacy text session files, the developer field is not required for a `complete` quality classification, because many early text exports did not contain that field.
+
+The `notes` field records which central metadata fields are missing when `metadata_quality` is `partial` or `minimal`.
+
+## Interpreting Markdown Turn Counts
+
+The `user_turns` and `assistant_turns` fields record deterministic active-path counts.
+
+For Markdown exports, the indexer recognizes role headings from `##` through `######`, including `USER`, `YOU`, `ASSISTANT`, `CHATGPT`, and `THOUGHTS`.
+
+Turn-count normalization rules:
+
+- `THOUGHTS` sections are ignored for protocol turn counts.
+- Consecutive assistant fragments are counted as one assistant turn.
+- Inactive Superpower `<details>` blocks whose summary begins `Alternative branch:` are excluded from primary active-path counts.
+- Active `<details open>` current-branch material remains part of the countable transcript sequence.
+
+The source transcript text is not rewritten. The normalized counts are derived catalog fields used for audit and search.
+
+## Interpreting Timestamp Conventions
+
+The index records both a broad timestamp convention field and detailed timestamp status fields aligned with the Grand Chronology Verifier.
+
+The `timestamp_convention` field is the broad grouping:
+
+| Value | Meaning |
+|---|---|
+| `current` | Timestamp metadata matches the current timestamp convention, including Eastern local time, RFC 2822, UTC ISO 8601 at second-level precision, Unix timestamp, and closing summary request. |
+| `legacy_or_partial` | Timestamp metadata was found, but it reflects an earlier or incomplete convention. |
+| `missing` | No parseable timestamp metadata was found. |
+
+The `timestamp_convention_status` field is the detailed classification:
+
+| Value | Meaning |
+|---|---|
+| `current` | Timestamp metadata matches the current convention. |
+| `transitional_pre_unix_timestamp` | Modern local/RFC/ISO timestamp metadata is present, but `UNIX TIMESTAMP` is absent. |
+| `transitional_fractional_iso8601` | Structured timestamp metadata is present, but the ISO 8601 field uses fractional seconds. |
+| `legacy_mixed_offset_iso8601` | RFC 2822 uses a local offset while ISO 8601 uses `Z` with the same wall-clock time. |
+| `legacy_partial_timestamp` | Timestamp metadata is present but does not fit a more specific category. |
+| `legacy_text_only_timestamp` | A human-readable timestamp is present without structured machine-readable timestamp fields. |
+| `missing_timestamp` | No recognizable timestamp metadata was found. |
+| `unrecognized_timestamp` | Timestamp material exists but cannot be reliably parsed or classified. |
+
+The `timestamp_consistency_status` field records whether structured timestamp fields identify the same instant. The `current_convention_status` field is `current` only when the timestamp satisfies the current convention; otherwise it is `not_current`.
+
+Review timestamp classifications with:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present, COUNT(*) AS n FROM sessions GROUP BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present ORDER BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present;"
+```
+
+List files outside the current timestamp convention:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT source_format, relative_path, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_iso8601 FROM sessions WHERE current_convention_status <> 'current' ORDER BY source_format, relative_path;"
+```
+
+## Routine Archive Queries
+
+Count files by generation folder:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT generation_folder, COUNT(*) AS n FROM sessions GROUP BY generation_folder ORDER BY generation_folder;"
+```
+
+Count files by topic folder:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT topic_folder, COUNT(*) AS n FROM sessions GROUP BY topic_folder ORDER BY n DESC, topic_folder;"
+```
+
+List the most recent timestamped sessions:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
+```
+
+List files with incomplete extracted metadata:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT source_format, metadata_quality, relative_path, notes FROM sessions WHERE metadata_quality <> 'complete' ORDER BY source_format, metadata_quality, relative_path;"
+```
+
+## Full-Text Search
+
+The `sessions_fts` table supports full-text search over topic, conversation title, AI-generated title, filename, and transcript body text.
+
+Phrase search example:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT s.relative_path, s.topic, s.ai_generated_title FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH '\"inflationary epoch\"' ORDER BY s.timestamp_iso8601;"
+```
+
+Search within a specific topic folder:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT s.relative_path, s.topic, s.ai_generated_title FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH 'artificial intelligence' AND s.topic_folder = 'GC AI' ORDER BY s.timestamp_iso8601;"
+```
+
+Search for a term and show dates:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT s.session_date, s.topic, s.ai_generated_title, s.relative_path FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH 'historiography' ORDER BY s.timestamp_iso8601;"
+```
+
+## Duplicate and Change Review
+
+Check for duplicate ISO timestamps:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT timestamp_iso8601, COUNT(*) AS n FROM sessions WHERE timestamp_iso8601 IS NOT NULL GROUP BY timestamp_iso8601 HAVING n > 1 ORDER BY n DESC, timestamp_iso8601;"
+```
+
+Check for duplicate file checksums:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT sha256, COUNT(*) AS n FROM sessions GROUP BY sha256 HAVING n > 1 ORDER BY n DESC, sha256;"
+```
+
+List duplicate-checksum file paths:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT sha256, relative_path FROM sessions WHERE sha256 IN (SELECT sha256 FROM sessions GROUP BY sha256 HAVING COUNT(*) > 1) ORDER BY sha256, relative_path;"
+```
+
+The `sha256` value is useful for determining whether two files have identical contents. It can also be used to detect source-content changes after a rebuild; such changes should be reviewed as preservation concerns because archived transcript files are not supposed to change in place.
+
+## Saved Query Companion
+
+Run the saved query companion from the repository root:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  < "GC TEXT FILES/GC INDEX/gc_queries.sql"
+```
+
+Use `gc_queries.sql` for recurring inventory and audit work. Add new saved queries when a query becomes useful enough to repeat.
+
+## Recommended Review After Adding a New Markdown Session
+
+After adding a new Markdown session file:
+
+1. Rebuild the index.
+2. Confirm the total session-file count increased by one.
+3. Confirm the new file appears in the expected `generation_folder` and `topic_folder`.
+4. Confirm the new file has `source_format = 'markdown'`.
+5. Confirm `metadata_quality = 'complete'`.
+6. Confirm `timestamp_convention_status = 'current'`.
+7. Confirm `current_convention_status = 'current'`.
+8. Confirm official-session turn counts are `user_turns = 35` and `assistant_turns = 35`.
+9. Confirm the session appears correctly in full-text search results for its topic or title.
+
+Useful query:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT source_format, generation_folder, topic_folder, metadata_quality, timestamp_convention_status, current_convention_status, user_turns, assistant_turns, topic, ai_generated_title, relative_path FROM sessions ORDER BY id DESC LIMIT 10;"
+```
+
+## Maintenance Standards
+
+Preserve the distinction between source files and generated index files. The session transcripts under `GC TEXT FILES` are immutable archival source records. The SQLite database is a generated catalog that can be rebuilt from those records.
+
+When changing the indexer:
+
+1. Update `SCHEMA_VERSION` only when the database structure changes.
+2. Update `EXTRACTION_RULES_VERSION` when metadata parsing behavior changes.
+3. Rebuild `gc_text_files.sqlite`.
+4. Run the integrity and metadata-quality checks.
+5. Update `README.md` or this guide when user-facing behavior changes.
+
+When changing the schema:
+
+1. Update `gc_schema.sql`.
+2. Update the schema description in `README.md`.
+3. Update relevant queries in `gc_queries.sql`.
+4. Rebuild the database.
+5. Verify the rebuilt database with `PRAGMA integrity_check`.
+
+## Troubleshooting
+
+If the rebuild fails, confirm that the command is being run from the repository root and that Python 3 is available.
+
+If the database opens but search fails, confirm that `sessions_fts` exists:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT type, name FROM sqlite_master WHERE name = 'sessions_fts';"
+```
+
+If a file does not appear in the database, confirm that it is under `GC TEXT FILES`, has a `.md` or `.txt` extension, and is not inside `GC TEXT FILES/GC INDEX`.
+
+If metadata appears incomplete, inspect the source file and compare its metadata block to the parser-supported forms documented in `README.md`.
+
+If timestamp data appears incomplete, inspect the source file for ISO 8601, RFC 2822, and Unix timestamp fields. Legacy files may have parseable timestamps while still being classified under a non-current `timestamp_convention_status`.

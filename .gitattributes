@@ -1,0 +1,34 @@
+# Grand Chronology Git attributes
+
+# Normalize working source and documentation while preserving archived
+# transcript bytes exactly as they were exported.
+* text=auto
+
+*.py text eol=lf
+*.sh text eol=lf
+*.sql text eol=lf
+*.json text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+Makefile text eol=lf
+
+# Archived transcripts are evidentiary records. Disable line-ending
+# conversion while retaining textual diffs for review.
+"GC TEXT FILES/**/*.md" -text diff
+"GC TEXT FILES/**/*.txt" -text diff
+
+# Binary and package formats
+*.xlsx binary
+*.numbers binary
+*.pages binary
+*.rtf binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.icns binary
+*.aiff binary
+*.sqlite binary
+*.dmg binary
+*.pkg binary

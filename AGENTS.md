@@ -1,0 +1,225 @@
+# AGENTS.md
+
+## Project Identity
+Project: Grand Chronology  
+Owner: John Blattner  
+Primary Purpose: Build a rigorous, chronologically structured archive of AI-assisted research sessions spanning cosmology, natural history, prehistory, history, and topical human developments.
+
+This document defines the operational standard for all AI agents and contributors working in this repository.
+
+## Authoritative Sources
+1. The canonical project methodology is defined in:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md`
+2. If any instruction in this file appears to conflict with the canonical guidelines, the canonical guidelines take precedence.
+3. The current model-generation tree and destination for new template-conforming exemplars is:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6`
+4. The project-level user guide is located at:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md`
+
+## Mission and Scope
+The Grand Chronology is an archival and historiographic framework designed to periodize and synthesize:
+1. Cosmological time
+2. Geological and biological time
+3. Human prehistory and history
+4. Topical historical domains (for example: AI, technology, music, industry, media)
+
+The project must preserve methodological consistency across sessions while supporting long-term scholarly reuse.
+
+## Non-Negotiable Standards
+1. Use the fixed 35-prompt protocol for official chronology sessions.
+2. Maintain strict metadata integrity for Prompt #35.
+3. Preserve historical and scientific accuracy.
+4. Use formal, professional, textbook-level American English.
+5. Do not use slang, casual internet vernacular, or speculative claims presented as fact.
+6. Preserve archival traceability: each session must remain uniquely identifiable by timestamp and filename.
+7. Treat existing archived transcript files under `GC TEXT FILES` as immutable preservation records.
+
+## Canonical 35-Prompt Protocol
+For official sessions, prompts 2 to 34 must follow this exact canonical sequence (substitute `x` with the primary topic). Prompt 1 must use the exact frame `What is <nonempty subject>?`; its subject normally equals `x` but may include a contextual qualifier needed to disambiguate the initial query:
+
+1. What is x?
+2. Could you please explain x in depth?
+3. Are there any other terms for x?
+4. Why is it known as x?
+5. What is the history of x?
+6. Could you please provide a timeline of the history of x?
+7. Where did x occur?
+8. Why did x occur?
+9. How did x occur?
+10. When did x occur?
+11. When did x begin?
+12. When did x end?
+13. What was the duration of x?
+14. Could you please provide a timeline of x?
+15. What occurred before x?
+16. What occurred during x?
+17. What occurred after x?
+18. What were the causes of x?
+19. What were the main events of x?
+20. What were the effects of x?
+21. What forms our understanding of x?
+22. What are the main concepts of x?
+23. What are the main theories of x?
+24. When was x proposed?
+25. Who proposed x?
+26. When was x named?
+27. What developments contributed to the naming of x?
+28. What is the history of the concept of x?
+29. Could you please provide a timeline of the history of the concept of x?
+30. What is the historiography of x?
+31. Could you please provide a timeline of the historiography of x?
+32. What is the significance of x?
+33. What is the importance of x?
+34. Could you please provide a detailed alphanumeric outline of the topics of this conversation?
+35. [TIMESTAMP BLOCK]
+
+## Prompt #35 Metadata Contract
+Prompt #35 must include:
+1. `[TOPIC OF CONVERSATION]`
+2. `SESSION PROFILE: LOCAL_OLLAMA` when invoking the approved Local Ollama exception
+3. `AI-GENERATED TITLE: "..."` (quoted and non-placeholder), except under the approved Local Ollama exception
+4. `ASSISTANT: ...`
+5. `DEVELOPER: ...`
+6. `USER: ...`
+7. Settings and personalization details, when applicable
+8. Terminal timestamp line with required timestamp fields:
+   - Human-readable local date-time in Eastern Time (America/New_York) with time-zone abbreviation and UTC offset
+   - RFC 2822 with numeric UTC offset
+   - ISO 8601 converted to UTC `Z` at second-level precision
+   - `UNIX TIMESTAMP`
+9. Closing phrase:
+   - `Could you please provide a summary of this conversation?`
+
+An approved local Ollama session may omit `AI-GENERATED TITLE` only when Prompt #35 includes `SESSION PROFILE: LOCAL_OLLAMA`. Existing preserved local Ollama transcripts created before adoption of the profile field may remain recognizable through unambiguous local Ollama runtime metadata. No other Prompt #35 requirement is waived.
+
+Reference timestamp pattern:
+`TIMESTAMP: <Weekday>, <Month> <DayOrdinal>, <Year> at <HH:MM:SS> <EST/EDT> (<UTC offset>) - RFC 2822: <local RFC 2822 with numeric offset> - ISO 8601: <UTC YYYY-MM-DDTHH:MM:SSZ> - UNIX TIMESTAMP: <epoch seconds> - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?`
+
+## Directory and File Policy
+1. Official transcripts belong in:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES`
+   Existing archived transcript files in this tree, including official Markdown exports and preserved legacy text exports, must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents.
+2. Active generation directories:
+   - `GC GPT-5.6` (current standards)
+   - `GC GPT-5.5`, `GC GPT-5.4`, `GC GPT-5.2`, `GC GPT-5.0`, `GC GPT-4.1`, `GC GPT-4` (historical phases)
+3. Topic-level organization must remain explicit (for example: `GC COSMOLOGY`, `GC AI`, `GC FIELDS`, `GC MUSIC GENRES`).
+4. Each active topic directory should include its associated Microsoft Excel `.xlsx` index where applicable. Legacy Apple Numbers `.numbers` files may remain as preserved originals or historical migration sources, but they should not be treated as the active working spreadsheet format.
+5. Archived historical material and superseded documentation snapshots remain in:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE`
+6. Official topic folders are reserved for verified, protocol-compliant official sessions.
+7. `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
+8. `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
+9. `GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS` is reserved for authentic completed sessions that were intended to be official but failed the protocol because of a prompt omission, malformed Prompt #35 metadata, or a significant prompt wording error.
+10. `GC TEXT FILES/GC INDEX` contains the official local SQLite index package for searching, auditing, and reviewing archived session files. Contributors working in that directory must also follow:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/AGENTS.md`
+11. The index package may update index databases and index sidecar artifacts inside `GC TEXT FILES/GC INDEX`; this exception does not authorize changes to archived transcript files elsewhere under `GC TEXT FILES`.
+12. `GC PUBLIC EDITION` is a curated public-release tree with its own publication boundary and may contain customized application behavior; do not assume it is a direct synchronization source for the private working archive.
+
+## Private Git Repository Policy
+
+1. Track the canonical methodology, project documentation, application source, active builder source and assets, archived transcripts, spreadsheet indexes, and reproducible SQLite index source.
+2. Do not track `GC ARCHIVE`, `GC QUEUES`, or `GC PUBLIC EDITION`; these local trees require separate backup coverage, and `GC PUBLIC EDITION` retains its own Git history.
+3. Do not track the reproducible `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database, SQLite sidecars, downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, or Autorunner `outputs/runs` directories.
+4. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
+5. Run `make git-check` before committing. Run `make index-rebuild-check` when a local database must be generated or refreshed.
+6. Do not treat a Git remote as a complete backup of excluded local workspace material.
+
+## Filename Convention
+Use timestamp-leading filenames for official markdown sessions:
+`YYYY-M-D H-M-S-Topic_With_Underscores.md`
+
+Rules:
+1. Preserve original export filename if already compliant.
+2. Do not reuse filename timestamps.
+3. Use underscores in topic slug; avoid trailing punctuation.
+
+## Required Session Workflow
+1. Select topic from queue or research plan (`/GC QUEUES`).
+2. Generate and run the fixed 35 prompts.
+3. Insert Prompt #35 metadata block and live timestamp.
+4. Export chat as Markdown.
+5. Move transcript into the correct topic directory under `GC TEXT FILES`.
+6. Record metadata in the corresponding `.xlsx` spreadsheet:
+   - Conversation title
+   - Date/time
+   - ISO 8601 timestamp
+   - AI-generated title
+   - Filename
+7. Run verifier checks before considering the session complete.
+8. After a transcript has been placed under `GC TEXT FILES`, treat that archived transcript file as immutable.
+
+## Application Stack Responsibilities
+1. Runner:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
+   - Purpose: Generate and guide the canonical 35-prompt workflow.
+2. Verifier:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/gc_verifier.py`
+   - Purpose: Validate structure, alternation, prompt stems, metadata completeness, and protocol indicators.
+3. NLP:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC NLP/gc_nlp.py`
+   - Purpose: Retrieval and grounded Q/A over archived transcripts.
+4. MCP Server:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py`
+   - Purpose: Read-only MCP access to archive search, metadata inspection, timestamp audits, duplicate checks, and Verifier-backed transcript summaries.
+
+## Quality Assurance Gates
+Before finalizing a session, verify:
+1. Exactly 35 USER prompts and 35 ASSISTANT responses.
+2. Correct USER/ASSISTANT alternation.
+3. Prompt #1 uses the canonical `What is <nonempty subject>?` frame, and prompt stems 2 to 34 match the canonical sequence. A contextual qualifier in Prompt #1 is permitted.
+4. Prompt #35 metadata fields are present and parseable.
+5. Timestamp includes local human-readable, RFC 2822, UTC ISO 8601, and UNIX timestamp fields.
+6. Summary request phrase is present in Prompt #35.
+7. Transcript is stored in the correct topic directory.
+8. Spreadsheet metadata is updated.
+
+The Verifier's document-level status remains binary (`PASS` or `FAIL`). A `PASS` indicates structural validity under the Verifier's current rules; it does not by itself prove that the file uses the newest timestamp convention. For newly created official sessions, contributors must also review the timestamp convention status and confirm that it is current.
+
+## Writing and Content Standards
+All AI-generated analytical content for this project must:
+1. Use formal, professional, authoritative American English.
+2. Prioritize historical and scientific precision.
+3. Distinguish established fact from uncertainty.
+4. Avoid unsupported claims and fabricated references.
+5. Use explicit dates and chronology where relevant.
+6. Preserve clear periodization and historiographic framing.
+
+## Agent Conduct Rules
+1. Do not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`.
+2. Handle corrections through additive errata, annotations, revised sessions, index metadata, or supplementary documentation rather than altering preserved transcript records.
+3. Do not place generated reports, build artifacts, cache files, or temporary files in official transcript folders.
+4. Keep methodology stable across sessions; avoid ad hoc prompt drift.
+5. Document any substantive workflow change in the relevant changelog, documentation file, or project notes.
+6. When working on the SQLite index package, do not modify archived session transcripts; improve the indexer, schema, queries, or documentation instead.
+
+## Recommended Validation Commands
+From repository root:
+
+```bash
+make check
+make runner-check
+make verifier-check
+make nlp-check
+make mcp-check
+python3 "GC APPS/GC RUNNER/gc_runner.py"
+python3 "GC APPS/GC VERIFIER/gc_verifier.py"
+python3 "GC APPS/GC NLP/gc_nlp.py"
+python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --help
+```
+
+For source-maintenance validation, prefer the Makefile checks because they are non-destructive and do not launch GUI applications. Direct Python launch commands remain useful when an app launch is explicitly required.
+
+## Definition of Done (Official Session)
+A session is complete only when all conditions are met:
+1. Canonical 35-prompt conversation completed.
+2. Prompt #35 metadata and timestamp fully present.
+3. Markdown export archived in the correct directory.
+4. Corresponding `.xlsx` spreadsheet record updated.
+5. Verifier run indicates structural compliance for the session.
+6. Timestamp convention status is current for newly created official sessions.
+
+## Change Control
+When updating this document:
+1. Preserve backward compatibility with canonical guidelines.
+2. Prefer explicit, testable rules over vague guidance.
+3. Keep operational steps deterministic and reproducible.

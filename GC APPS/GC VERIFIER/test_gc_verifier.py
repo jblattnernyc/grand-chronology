@@ -1,0 +1,486 @@
+import hashlib
+from pathlib import Path
+import tempfile
+import unittest
+from unittest import mock
+
+import gc_verifier
+
+
+TOPIC = "the Big Bang"
+TIMESTAMP_LINE = (
+    "TIMESTAMP: Monday, June 29th, 2026 at 11:49:03 EDT (-04:00) - "
+    "RFC 2822: Mon, 29 Jun 2026 11:49:03 -0400 - "
+    "ISO 8601: 2026-06-29T15:49:03Z - UNIX TIMESTAMP: 1782748143 - "
+    "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - "
+    "Could you please provide a summary of this conversation?"
+)
+
+
+def canonical_prompt(index):
+    return gc_verifier.CANON_STEMS[index - 1].replace(" x", f" {TOPIC}")
+
+
+def build_messages(prompt_35):
+    messages = []
+    for index in range(1, 35):
+        messages.append({"role": "user", "content": canonical_prompt(index)})
+        messages.append(
+            {
+                "role": "assistant",
+                "content": f"Response {index} explains {TOPIC} in a complete sentence for verification.",
+            }
+        )
+    messages.append({"role": "user", "content": prompt_35})
+    messages.append(
+        {
+            "role": "assistant",
+            "content": "This is the final summary response for the completed verification test transcript.",
+        }
+    )
+    return messages
+
+
+def build_markdown(messages, heading_level=2):
+    parts = ["# Test Transcript"]
+    heading = "#" * heading_level
+    for message in messages:
+        role = message["role"].upper()
+        parts.extend([f"{heading} {role}", message["content"]])
+    return "\n\n".join(parts).rstrip() + "\n"
+
+
+def build_chatgpt_prompt_35():
+    return f"""[THE BIG BANG]
+
+AI-GENERATED TITLE: "The Big Bang"
+
+ASSISTANT: ChatGPT (GPT-5.5)
+
+DEVELOPER: OpenAI
+
+USER: John Blattner
+
+{TIMESTAMP_LINE}
+"""
+
+
+class Prompt35MetadataProfileTests(unittest.TestCase):
+    def test_explicit_local_ollama_profile_is_recorded(self):
+        prompt_35 = f"""[THE BIG BANG]
+
+SESSION PROFILE: LOCAL_OLLAMA
+
+ASSISTANT: gpt-oss:20b via Ollama
+
+DEVELOPER: OpenAI
+
+USER: John Blattner
+
+LOCAL RUNTIME
+RUNTIME: Ollama
+LOCAL API ENDPOINT: http://localhost:11434/api
+MODEL: gpt-oss:20b
+
+{TIMESTAMP_LINE}
+"""
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.meta_35["metadata_profile"], "local_ollama")
+        self.assertEqual(report.meta_35["metadata_profile_source"], "explicit")
+
+    def test_local_ollama_prompt_35_can_omit_ai_generated_title(self):
+        prompt_35 = f"""[THE BIG BANG]
+
+ASSISTANT: gpt-oss:20b via Ollama
+
+DEVELOPER: OpenAI
+
+USER: John Blattner
+
+LOCAL RUNTIME
+RUNTIME: Ollama
+LOCAL API ENDPOINT: http://localhost:11434/api
+MODEL: gpt-oss:20b
+
+{TIMESTAMP_LINE}
+"""
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.meta_35["metadata_profile"], "local_ollama")
+        self.assertIsNone(report.meta_35["ai_generated_title"])
+
+    def test_chatgpt_prompt_35_still_requires_ai_generated_title(self):
+        prompt_35 = f"""[THE BIG BANG]
+
+ASSISTANT: ChatGPT (GPT-5.5)
+
+DEVELOPER: OpenAI
+
+USER: John Blattner
+
+{TIMESTAMP_LINE}
+"""
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+
+        self.assertFalse(report.pass_status)
+        self.assertEqual(report.meta_35["metadata_profile"], "chatgpt")
+        self.assertIn(
+            "Prompt #35 missing required identity fields: ai_generated_title",
+            report.fail_reasons,
+        )
+
+    def test_local_ollama_prompt_35_requires_runtime_metadata(self):
+        prompt_35 = f"""[THE BIG BANG]
+
+ASSISTANT: gpt-oss:20b via Ollama
+
+DEVELOPER: OpenAI
+
+USER: John Blattner
+
+{TIMESTAMP_LINE}
+"""
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+
+        self.assertFalse(report.pass_status)
+        self.assertEqual(report.meta_35["metadata_profile"], "local_ollama")
+        self.assertIn(
+            "Prompt #35 missing required local Ollama metadata fields: RUNTIME, MODEL, LOCAL API ENDPOINT",
+            report.fail_reasons,
+        )
+
+    def test_analyze_file_records_source_sha256(self):
+        prompt_35 = f"""[THE BIG BANG]
+
+ASSISTANT: gpt-oss:20b via Ollama
+
+DEVELOPER: OpenAI
+
+USER: John Blattner
+
+LOCAL RUNTIME
+RUNTIME: Ollama
+LOCAL API ENDPOINT: http://localhost:11434/api
+MODEL: gpt-oss:20b
+
+{TIMESTAMP_LINE}
+"""
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "draft.md"
+            path.write_text(build_markdown(build_messages(prompt_35)), encoding="utf-8")
+
+            report = gc_verifier.analyze_file(str(path))
+
+            self.assertTrue(report.pass_status)
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), report.source_sha256)
+
+
+class SuperpowerBranchParsingTests(unittest.TestCase):
+    def test_inactive_alternative_user_branch_is_diagnostic_not_protocol_count(self):
+        text = build_markdown(build_messages(build_chatgpt_prompt_35()))
+        text += """
+<details>
+<summary>Alternative branch: USER: What were the causes of the Big Bang?</summary>
+
+### USER
+What were the causes of the Big Bang?
+
+</details>
+"""
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+        report = gc_verifier.analyze_messages(messages, stats)
+
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.user_count, 35)
+        self.assertEqual(report.assistant_count, 35)
+        self.assertEqual(report.export_normalization["raw_user_count"], 36)
+        self.assertEqual(report.export_normalization["active_raw_user_count"], 35)
+        self.assertEqual(report.export_normalization["ignored_alternative_branch_count"], 1)
+        self.assertEqual(report.export_normalization["ignored_alternative_branch_user_count"], 1)
+
+    def test_deeper_role_headings_remain_valid_markdown_exports(self):
+        text = build_markdown(build_messages(build_chatgpt_prompt_35()), heading_level=3)
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+        report = gc_verifier.analyze_messages(messages, stats)
+
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.user_count, 35)
+        self.assertEqual(report.assistant_count, 35)
+        self.assertEqual(stats["raw_user_count"], 35)
+        self.assertEqual(stats["raw_assistant_count"], 35)
+
+    def test_open_alternative_branch_is_active_not_discarded(self):
+        text = build_markdown(build_messages(build_chatgpt_prompt_35()))
+        text += """
+<details open>
+<summary>Alternative branch: USER: What were the causes of the Big Bang?</summary>
+
+### USER
+What were the causes of the Big Bang?
+
+</details>
+"""
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+        report = gc_verifier.analyze_messages(messages, stats)
+
+        self.assertFalse(report.pass_status)
+        self.assertEqual(report.user_count, 36)
+        self.assertEqual(stats["ignored_alternative_branch_count"], 0)
+        self.assertEqual(stats["open_alternative_branch_count"], 1)
+
+
+class PromptStemTests(unittest.TestCase):
+    def test_contextual_prompt_one_subject_is_informational(self):
+        messages = build_messages(build_chatgpt_prompt_35())
+        messages[0]["content"] = "What is the November Revolution in physics?"
+
+        report = gc_verifier.analyze_messages(messages)
+
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.prompt_stem_results[0], (1, "OK"))
+        self.assertTrue(report.prompt_1_contextualized)
+        self.assertEqual(report.topic_q1, "the November Revolution in physics")
+        self.assertEqual(report.topic_prompts_2_34, TOPIC)
+
+    def test_prompt_one_must_retain_exact_what_is_frame(self):
+        messages = build_messages(build_chatgpt_prompt_35())
+        messages[0]["content"] = "Please explain the Big Bang."
+
+        report = gc_verifier.analyze_messages(messages)
+
+        self.assertFalse(report.pass_status)
+        self.assertEqual(report.prompt_stem_results[0], (1, "MISMATCH"))
+        self.assertIn("One or more prompts did not match expected stem", report.fail_reasons)
+
+
+class StrictPrompt35Tests(unittest.TestCase):
+    def test_unquoted_ai_generated_title_fails(self):
+        prompt_35 = build_chatgpt_prompt_35().replace(
+            'AI-GENERATED TITLE: "The Big Bang"',
+            "AI-GENERATED TITLE: The Big Bang",
+        )
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertFalse(report.pass_status)
+        self.assertIn(
+            "Prompt #35 AI-GENERATED TITLE must be quoted", report.fail_reasons
+        )
+
+    def test_placeholder_ai_generated_title_fails(self):
+        prompt_35 = build_chatgpt_prompt_35().replace(
+            'AI-GENERATED TITLE: "The Big Bang"',
+            'AI-GENERATED TITLE: "(ENTER AI-GENERATED CONVERSATION TITLE HERE)"',
+        )
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertFalse(report.pass_status)
+        self.assertTrue(
+            any("unresolved placeholder values" in reason for reason in report.fail_reasons)
+        )
+
+    def test_summary_request_must_end_terminal_timestamp_line(self):
+        prompt_35 = build_chatgpt_prompt_35().replace(
+            " - Could you please provide a summary of this conversation?",
+            "",
+        )
+        prompt_35 += "\nCould you please provide a summary of this conversation?\n"
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertFalse(report.pass_status)
+        self.assertIn(
+            "Prompt #35 TIMESTAMP line must be the final nonempty line",
+            report.fail_reasons,
+        )
+        self.assertIn(
+            "Prompt #35 closing summary request must end the terminal TIMESTAMP line",
+            report.fail_reasons,
+        )
+
+    def test_malformed_human_timestamp_fails(self):
+        prompt_35 = build_chatgpt_prompt_35().replace(
+            "Monday, June 29th, 2026", "Tuesday, June 29th, 2026"
+        )
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertFalse(report.pass_status)
+        self.assertEqual(
+            report.timestamp_diagnostic["timestamp_consistency_status"], "unparseable"
+        )
+        self.assertIn(
+            "Prompt #35 timestamp metadata is malformed or inconsistent",
+            report.fail_reasons,
+        )
+
+    def test_inconsistent_unix_timestamp_fails(self):
+        prompt_35 = build_chatgpt_prompt_35().replace(
+            "UNIX TIMESTAMP: 1782748143", "UNIX TIMESTAMP: 1782748144"
+        )
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertFalse(report.pass_status)
+        self.assertEqual(
+            report.timestamp_diagnostic["timestamp_consistency_status"], "inconsistent"
+        )
+
+    def test_recognized_transitional_pre_unix_timestamp_remains_nonfatal(self):
+        transitional = (
+            "TIMESTAMP: Monday, June 29th, 2026 at 15:49:03 UTC (+00:00) - "
+            "RFC 2822: Mon, 29 Jun 2026 15:49:03 +0000 - "
+            "ISO 8601: 2026-06-29T15:49:03.123000Z - "
+            "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - "
+            "Could you please provide a summary of this conversation?"
+        )
+        prompt_35 = build_chatgpt_prompt_35().replace(TIMESTAMP_LINE, transitional)
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertTrue(report.pass_status)
+        self.assertEqual(
+            report.timestamp_diagnostic["timestamp_convention_status"],
+            "transitional_pre_unix_timestamp",
+        )
+
+    def test_recognized_legacy_mixed_offset_timestamp_remains_nonfatal(self):
+        legacy = (
+            "TIMESTAMP: Monday, June 29th, 2026 at 11:49:03 EDT (-04:00) - "
+            "RFC 2822: Mon, 29 Jun 2026 11:49:03 -0400 - "
+            "ISO 8601: 2026-06-29T11:49:03.123000Z - "
+            "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - "
+            "Could you please provide a summary of this conversation?"
+        )
+        prompt_35 = build_chatgpt_prompt_35().replace(TIMESTAMP_LINE, legacy)
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertTrue(report.pass_status)
+        self.assertEqual(
+            report.timestamp_diagnostic["timestamp_convention_status"],
+            "legacy_mixed_offset_iso8601",
+        )
+
+    def test_recognized_unlabeled_legacy_unix_offset_remains_nonfatal(self):
+        legacy = (
+            "TIMESTAMP: Wednesday, May 14th, 2025 at 23:42:59 - "
+            "RFC 2822: Wed, 14 May 2025 23:42:59 +0000 - "
+            "ISO 8601: 2025-05-14T23:42:59.372000Z - "
+            "UNIX TIMESTAMP: 1747280579 - "
+            "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - "
+            "Could you please provide a summary of this conversation?"
+        )
+        prompt_35 = build_chatgpt_prompt_35().replace(TIMESTAMP_LINE, legacy)
+        report = gc_verifier.analyze_messages(build_messages(prompt_35))
+        self.assertTrue(report.pass_status)
+        self.assertEqual(
+            report.timestamp_diagnostic["timestamp_convention_status"],
+            "unrecognized_timestamp",
+        )
+        self.assertTrue(
+            report.timestamp_diagnostic["recognized_historical_offset_pattern"]
+        )
+
+
+class ExportSafetyTests(unittest.TestCase):
+    def test_export_destination_inside_archive_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            archive = Path(tmpdir) / "GC TEXT FILES"
+            archive.mkdir()
+            with mock.patch.multiple(
+                gc_verifier,
+                DEFAULT_ARCHIVE_ROOT=Path(tmpdir) / "default" / "GC TEXT FILES",
+                SOURCE_ARCHIVE_ROOT=archive,
+            ):
+                with self.assertRaisesRegex(ValueError, "outside GC TEXT FILES"):
+                    gc_verifier.validate_export_directory(archive / "reports")
+
+    def test_packaged_app_uses_stable_default_archive_location(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            actual_archive = Path(tmpdir) / "Documents" / "GRAND CHRONOLOGY" / "GC TEXT FILES"
+            actual_archive.mkdir(parents=True)
+            bundle_relative_archive = (
+                Path(tmpdir)
+                / "Applications"
+                / "Grand Chronology Verifier.app"
+                / "GC TEXT FILES"
+            )
+            with mock.patch.multiple(
+                gc_verifier,
+                DEFAULT_ARCHIVE_ROOT=actual_archive,
+                SOURCE_ARCHIVE_ROOT=bundle_relative_archive,
+            ):
+                with self.assertRaisesRegex(ValueError, "outside GC TEXT FILES"):
+                    gc_verifier.validate_export_directory(actual_archive / "reports")
+
+    def test_direct_writer_discovers_relocated_archive_from_report_path(self):
+        report = gc_verifier.analyze_messages(
+            build_messages(build_chatgpt_prompt_35())
+        )
+        report.filename = "test.md"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            archive = Path(tmpdir) / "relocated" / "GC TEXT FILES"
+            destination = archive / "reports"
+            report.path = str(archive / "topic" / "test.md")
+            with mock.patch.multiple(
+                gc_verifier,
+                DEFAULT_ARCHIVE_ROOT=Path(tmpdir) / "default" / "GC TEXT FILES",
+                SOURCE_ARCHIVE_ROOT=Path(tmpdir) / "source" / "GC TEXT FILES",
+            ):
+                with self.assertRaisesRegex(ValueError, "outside GC TEXT FILES"):
+                    gc_verifier.write_summary_json([report], str(destination))
+            self.assertFalse(destination.exists())
+
+    def test_symlinked_destination_into_archive_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            archive = Path(tmpdir) / "GC TEXT FILES"
+            archive.mkdir()
+            link = Path(tmpdir) / "archive-link"
+            link.symlink_to(archive, target_is_directory=True)
+            with mock.patch.multiple(
+                gc_verifier,
+                DEFAULT_ARCHIVE_ROOT=Path(tmpdir) / "default" / "GC TEXT FILES",
+                SOURCE_ARCHIVE_ROOT=Path(tmpdir) / "source" / "GC TEXT FILES",
+            ):
+                with self.assertRaisesRegex(ValueError, "outside GC TEXT FILES"):
+                    gc_verifier.validate_export_directory(
+                        link / "reports",
+                        [archive / "topic" / "test.md"],
+                    )
+
+    def test_external_destination_remains_allowed(self):
+        report = gc_verifier.analyze_messages(
+            build_messages(build_chatgpt_prompt_35())
+        )
+        report.filename = "test.md"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            archive = Path(tmpdir) / "GC TEXT FILES"
+            report.path = str(archive / "topic" / "test.md")
+            destination = Path(tmpdir) / "reports"
+            created = gc_verifier.write_summary_json([report], str(destination))
+            self.assertTrue(Path(created).exists())
+            self.assertEqual(Path(created).parent, destination)
+
+    def test_exports_do_not_silently_overwrite_existing_files(self):
+        report = gc_verifier.analyze_messages(
+            build_messages(build_chatgpt_prompt_35())
+        )
+        with tempfile.TemporaryDirectory() as tmpdir:
+            first = gc_verifier.write_summary_json([report], tmpdir)
+            second = gc_verifier.write_summary_json([report], tmpdir)
+
+            self.assertNotEqual(first, second)
+            self.assertTrue(Path(first).exists())
+            self.assertTrue(Path(second).exists())
+            self.assertEqual(Path(second).name, "audit_summary (1).json")
+
+    def test_html_export_accepts_boolean_metadata_diagnostics(self):
+        report = gc_verifier.analyze_messages(
+            build_messages(build_chatgpt_prompt_35())
+        )
+        report.filename = "test.md"
+        with tempfile.TemporaryDirectory() as tmpdir:
+            created = gc_verifier.export_selected_artifacts(
+                [report], tmpdir, {"summary_html"}
+            )
+            html_path = Path(created["summary_html"])
+            self.assertTrue(html_path.exists())
+            self.assertIn(
+                "prompt_1_contextualized",
+                html_path.read_text(encoding="utf-8"),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

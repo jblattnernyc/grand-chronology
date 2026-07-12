@@ -1,0 +1,244 @@
+import json
+from pathlib import Path
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import patch
+
+import gc_runner
+
+
+class RunnerPromptTests(unittest.TestCase):
+    def test_single_topic_drives_all_applicable_prompts(self):
+        state = gc_runner.RunnerState(topic="the November Revolution")
+
+        prompts = gc_runner.build_questions(state)
+
+        self.assertEqual(prompts[0], "What is the November Revolution?")
+        self.assertEqual(
+            prompts[1],
+            "Could you please explain the November Revolution in depth?",
+        )
+        self.assertEqual(
+            prompts[32], "What is the importance of the November Revolution?"
+        )
+        self.assertEqual(
+            prompts[33],
+            "Could you please provide a detailed alphanumeric outline of the topics of this conversation?",
+        )
+
+    def test_prompt_35_is_chatgpt_metadata_with_current_settings(self):
+        state = gc_runner.RunnerState(
+            topic="the Big Bang",
+            conversation_title="THE BIG BANG",
+            ai_generated_title="The Big Bang",
+            assistant_name="ChatGPT",
+            developer_name="OpenAI",
+            user_name="John Blattner",
+        )
+
+        block = gc_runner.build_q35_block(state)
+
+        self.assertIn('AI-GENERATED TITLE: "The Big Bang"', block)
+        self.assertIn("ASSISTANT: ChatGPT (GPT-5.6 Sol)", block)
+        self.assertIn("GENERAL", block)
+        self.assertIn("APPEARANCE: SYSTEM", block)
+        self.assertIn("CONTRAST: SYSTEM", block)
+        self.assertIn("ACCENT COLOR: DEFAULT", block)
+        self.assertIn("HIGHER INTELLIGENCE: ON", block)
+        self.assertIn("ENABLE DICTATION: OFF", block)
+        self.assertIn("INTELLIGENCE", block)
+        self.assertIn("MODEL: GPT-5.6 Sol", block)
+        self.assertIn("LEVEL: HIGH", block)
+        self.assertIn("PET: DEFAULT", block)
+        self.assertNotIn("ADVANCED VOICE:", block)
+        self.assertIn(gc_runner.TIMESTAMP_PLACEHOLDER, block)
+        self.assertNotIn("SESSION PROFILE:", block)
+        self.assertNotIn("LOCAL RUNTIME", block)
+        self.assertNotIn("Ollama", block)
+
+    def test_copy_and_mark_next_are_permissive(self):
+        copied = []
+        state = gc_runner.RunnerState()
+        fake = SimpleNamespace(
+            state_data=state,
+            questions_cache=gc_runner.build_questions(state),
+            clipboard_clear=lambda: copied.clear(),
+            clipboard_append=copied.append,
+            update=lambda: None,
+            toast=lambda _message: None,
+            _save_now=lambda: None,
+            render_all=lambda: None,
+        )
+
+        gc_runner.App.copy_current(fake)
+        gc_runner.App.mark_asked_next(fake)
+
+        self.assertEqual(copied, ["What is x?"])
+        self.assertTrue(state.asked[0])
+        self.assertEqual(state.current_index, 1)
+
+
+class RunnerStatePersistenceTests(unittest.TestCase):
+    def test_current_defaults_and_option_sets(self):
+        state = gc_runner.RunnerState()
+
+        self.assertEqual(state.assistant_model, "GPT-5.6 Sol")
+        self.assertEqual(state.intelligence_level, "HIGH")
+        self.assertEqual(state.appearance, "SYSTEM")
+        self.assertEqual(state.contrast, "SYSTEM")
+        self.assertEqual(state.accent_color, "DEFAULT")
+        self.assertEqual(state.pet, "DEFAULT")
+        self.assertEqual(
+            [label for _value, label in gc_runner.ASSISTANT_MODEL_OPTIONS],
+            ["GPT-5.5", "GPT-5.6 Sol"],
+        )
+        self.assertEqual(
+            [label for _value, label in gc_runner.INTELLIGENCE_LEVEL_OPTIONS],
+            ["Instant", "Medium", "High"],
+        )
+        self.assertEqual(
+            [label for _value, label in gc_runner.APPEARANCE_OPTIONS],
+            ["System", "Dark", "Light"],
+        )
+        self.assertEqual(
+            [label for _value, label in gc_runner.CONTRAST_OPTIONS],
+            ["System", "Medium", "Increased"],
+        )
+        self.assertEqual(
+            [label for _value, label in gc_runner.ACCENT_COLOR_OPTIONS],
+            ["Default", "Blue", "Green", "Yellow", "Pink", "Orange", "Purple"],
+        )
+        self.assertEqual(
+            [label for _value, label in gc_runner.PET_OPTIONS],
+            [
+                "Default",
+                "Codex",
+                "Dewey",
+                "Fireball",
+                "Hoots",
+                "Rocky",
+                "Seedy",
+                "Stacky",
+                "BSOD",
+                "Null Signal",
+            ],
+        )
+
+    def test_prompt_35_current_field_order(self):
+        lines = gc_runner.build_q35_block(gc_runner.RunnerState()).splitlines()
+
+        expected_general = [
+            "APPEARANCE: SYSTEM",
+            "CONTRAST: SYSTEM",
+            "ACCENT COLOR: DEFAULT",
+            "LANGUAGE: ENGLISH (US)",
+            "HIGHER INTELLIGENCE: ON",
+            "ENABLE DICTATION: OFF",
+        ]
+        general_index = lines.index("GENERAL")
+        self.assertEqual(lines[general_index + 1 : general_index + 7], expected_general)
+        self.assertLess(lines.index("CUSTOM INSTRUCTIONS: NONE"), lines.index("PET: DEFAULT"))
+        self.assertLess(lines.index("PET: DEFAULT"), lines.index("ABOUT YOU"))
+        self.assertEqual(
+            lines[lines.index("ADVANCED") + 1 : lines.index("ADVANCED") + 5],
+            [
+                "WEB SEARCH: OFF",
+                "CANVAS: OFF",
+                "CHATGPT VOICE: OFF",
+                "CONNECTOR SEARCH: OFF",
+            ],
+        )
+
+    def test_state_save_is_atomic_and_leaves_no_temporary_file(self):
+        state = gc_runner.RunnerState(topic="the Big Bang")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            state.save(path)
+
+            loaded = gc_runner.RunnerState.load(path)
+
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.topic, state.topic)
+            self.assertEqual(list(Path(tmpdir).iterdir()), [path])
+
+    def test_non_durable_save_skips_fsync(self):
+        state = gc_runner.RunnerState(topic="the Big Bang")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            with patch.object(gc_runner.os, "fsync") as fsync:
+                state.save(path, durable=False)
+                fsync.assert_not_called()
+
+    def test_ordinary_edits_are_debounced(self):
+        scheduled = []
+        cancelled = []
+
+        class FakeScheduler:
+            _save_after_id = "old-save"
+            _cancel_scheduled_save = gc_runner.App._cancel_scheduled_save
+            _flush_scheduled_save = gc_runner.App._flush_scheduled_save
+
+            def after_cancel(self, after_id):
+                cancelled.append(after_id)
+
+            def after(self, delay, callback):
+                scheduled.append((delay, callback))
+                return "new-save"
+
+        fake = FakeScheduler()
+
+        gc_runner.App._schedule_save(fake)
+
+        self.assertEqual(cancelled, ["old-save"])
+        self.assertEqual(scheduled[0][0], 400)
+        self.assertEqual(fake._save_after_id, "new-save")
+
+    def test_legacy_state_migrates_removed_settings_and_ignores_removed_fields(self):
+        payload = {
+            "topic": "the Big Bang",
+            "assistant_name": "ChatGPT",
+            "assistant_model": "5.4",
+            "current_index": 12,
+            "initial_query_subject": "the Big Bang in cosmology",
+            "session_profile": "LOCAL_OLLAMA",
+            "ollama_runtime": "Ollama",
+            "ollama_model": "experimental-model",
+            "ollama_api_endpoint": "http://localhost:11434/api",
+            "timestamp_inserted_confirmed": True,
+            "adv_advanced_voice": "ON",
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+
+            loaded = gc_runner.RunnerState.load(path)
+
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.topic, "the Big Bang")
+            self.assertEqual(loaded.assistant_name, "ChatGPT")
+            self.assertEqual(loaded.assistant_model, "GPT-5.6 Sol")
+            self.assertEqual(loaded.appearance, "SYSTEM")
+            self.assertEqual(loaded.contrast, "SYSTEM")
+            self.assertEqual(loaded.accent_color, "DEFAULT")
+            self.assertEqual(loaded.pet, "DEFAULT")
+            self.assertEqual(loaded.current_index, 12)
+            self.assertFalse(hasattr(loaded, "initial_query_subject"))
+            self.assertFalse(hasattr(loaded, "session_profile"))
+            self.assertFalse(hasattr(loaded, "timestamp_inserted_confirmed"))
+            self.assertFalse(hasattr(loaded, "adv_advanced_voice"))
+
+    def test_saved_gpt_55_selection_is_preserved(self):
+        payload = {"assistant_model": "5.5"}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+
+            loaded = gc_runner.RunnerState.load(path)
+
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.assistant_model, "GPT-5.5")
+
+
+if __name__ == "__main__":
+    unittest.main()

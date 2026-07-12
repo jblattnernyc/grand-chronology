@@ -1,0 +1,27 @@
+# Changelog
+
+## 2026-07-09
+
+- Added per-session index-versus-disk integrity reporting for direct metadata, excerpt, body, metadata-resource, and Verifier-backed retrieval responses.
+- Added SHA-256, byte-size, and modification-time comparisons that distinguish current records, metadata-only changes, content changes, missing sources, unreadable sources, and paths outside `GC TEXT FILES`.
+- Propagated the Verifier's source SHA-256 and added Verifier-versus-index and Verifier-versus-disk checksum statuses to transcript verification results.
+- Changed prompt-response lookup to require chronological adjacency, preventing a missing response from shifting later assistant messages onto the wrong prompt.
+- Added prompt-level pairing status and transcript-level diagnostics for missing adjacent responses and orphan assistant messages.
+- Changed prompt-number validation to reject values outside Prompt #1 through Prompt #35 instead of clamping them.
+- Expanded unit coverage from 8 to 17 tests for source integrity, malformed pairing, split assistant exports, invalid prompt numbers, and Verifier checksum propagation.
+- Updated dated acceptance examples to the July 9, 2026 index count of 428 sessions.
+
+## 2026-06-23
+
+- Added the initial read-only Grand Chronology MCP Server application.
+- Added SQLite index tools for metadata lookup, corpus summaries, session listing, full-text search, timestamp audits, protocol-error listing, duplicate timestamp detection, duplicate checksum detection, and bounded transcript excerpts.
+- Added a Verifier adapter for compact read-only Markdown transcript verification summaries.
+- Added MCP resources for canonical guidelines, repository agent instructions, index schema, index metadata, timestamp summaries, and session metadata.
+- Added local Makefile checks, unit tests, dependency metadata, and user-facing documentation.
+- Installed and pinned the local MCP runtime dependency to `mcp==1.28.0`.
+- Added an MCP registration smoke test for expected tools, static resources, and the parameterized session metadata resource template.
+- Updated session-selector tool schemas to accept numeric ids as either integers or strings for MCP clients that coerce numeric arguments.
+- Fixed Verifier adapter module loading so Python dataclasses resolve correctly when the Verifier is imported dynamically.
+- Validated the server with MCP Inspector CLI using the local stdio transport.
+- Added the server to Codex as `grand_chronology` in `~/.codex/config.toml` with read-only tool calls preapproved for this server.
+- Verified Codex could call `gc_get_index_metadata` and return the then-current June 23, 2026 values `session_file_count: 416` and `access_mode: read_only`.

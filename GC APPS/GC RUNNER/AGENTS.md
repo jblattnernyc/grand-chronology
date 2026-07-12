@@ -1,0 +1,65 @@
+# AGENTS.md
+
+## Scope
+This file governs agent behavior for:
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER`
+
+This local policy inherits and specializes:
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md`
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md`
+
+If conflicts occur, follow the canonical guidelines first, then root `AGENTS.md`, then this file.
+
+## Component Mission
+`gc_runner.py` is the session-execution tool for Grand Chronology.
+
+Primary responsibilities:
+1. Preserve the canonical 35-prompt workflow.
+2. Generate a Prompt #35 metadata block consistent with project standards.
+3. Support efficient session execution with stable state persistence.
+
+## Non-Negotiable Invariants
+1. Prompts #1 to #34 must remain canonical and in exact order.
+2. Prompt #35 must preserve the required metadata structure and timestamp placeholder workflow.
+3. Field labels in Prompt #35 must remain stable and parseable by `gc_verifier.py`.
+4. State-file compatibility must be preserved for:
+   - `~/.grand_chronology_state.json`
+5. Any change that alters prompt text, field names, or ordering is a breaking change and requires explicit approval.
+
+## Read-Only Archive Policy
+The Runner generates and guides prompt workflows; it must not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`. Once a transcript has been archived, corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation rather than by altering the preserved transcript record.
+
+## Allowed Work
+1. UI/UX improvements that do not alter canonical protocol semantics.
+2. Reliability, accessibility, and quality-of-life improvements.
+3. Builder and packaging script improvements for macOS app distribution.
+4. Documentation updates in:
+   - `README.md`
+   - `USER_GUIDE.md`
+   - `CHANGELOG.md`
+
+## Out of Scope
+1. Transcript auditing logic (belongs to Verifier).
+2. Retrieval or question-answering over archives (belongs to NLP).
+3. Modifying, overwriting, renaming, moving, or deleting existing archived transcript files under `GC TEXT FILES`.
+
+## Edit Discipline
+When changing Runner logic:
+1. Keep the prompt template and #35 schema deterministic.
+2. Preserve backward compatibility where practical.
+3. Add changes in an additive way when possible.
+4. Keep default values aligned with current project conventions unless explicitly instructed otherwise.
+
+## Required Validation Before Completion
+1. Run:
+   - `python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py"`
+2. Confirm self-tests pass and app launches.
+3. Confirm Prompt #35 output remains verifier-compatible.
+4. If metadata fields changed, update user docs and changelog in the same work unit.
+
+## Definition of Done (Runner Changes)
+A Runner change is complete only when:
+1. Canonical prompts remain intact.
+2. Prompt #35 remains structurally valid for verifier parsing.
+3. State persistence still functions without data loss.
+4. Documentation and changelog reflect behavioral changes.

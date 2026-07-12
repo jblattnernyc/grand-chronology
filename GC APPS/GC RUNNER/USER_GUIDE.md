@@ -1,0 +1,144 @@
+# Grand Chronology Runner v2.6.0 User Guide
+
+This guide explains how to use Grand Chronology Runner v2.6.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
+
+## Overview
+Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. It does not generate timestamps; those are inserted manually in the target conversation per your workflow.
+
+## Quick Start
+1. Launch **Grand Chronology Runner**.
+2. In **Session Details**, fill in the topic and metadata.
+3. Use **Copy** to paste each prompt into ChatGPT.
+4. Click **Mark asked & Next** after each prompt.
+5. Complete #35 by entering the timestamp manually in ChatGPT.
+
+## Session Details (Left Panel)
+- **Topic (x)**
+  - Enter the single subject used throughout the applicable prompts in the session (for example, `the Big Bang`).
+
+- **Conversation Title [appears in brackets]**
+  - The header used in metadata block #35.
+  - If blank, the TOPIC is uppercased and used inside `[ ]`.
+
+- **AI-Generated Title (for #35)**
+  - The quoted title shown in the **AI-GENERATED TITLE** line.
+
+- **Assistant / Developer / User**
+  - These populate the metadata block for archival reference.
+
+- **SETTINGS**
+  - **General / Appearance**: System, Dark, or Light. It defaults to **System**.
+  - **General / Contrast**: System, Medium, or Increased. It defaults to **System**.
+  - **General / Accent color**: Default, Blue, Green, Yellow, Pink, Orange, or Purple. It defaults to **Default**.
+  - **General / Language**: Auto-detect or English (US). Output in #35 is uppercase (for example, `AUTO-DETECT`, `ENGLISH (US)`).
+  - **General / Higher Intelligence**: Off or On. This records ChatGPT's General Settings toggle that allows Instant to use higher reasoning when required. It defaults to **On**.
+  - **General / Enable Dictation**: Off or On. This records ChatGPT's General Settings dictation toggle. It defaults to **Off**.
+  - **Intelligence / Model**: GPT-5.5 or GPT-5.6 Sol.
+  - **Intelligence / Level**: Instant, Medium, or High.
+  - Intelligence defaults are **GPT-5.6 Sol** and **High**.
+
+- **PERSONALIZATION**
+  - **Base style and tone**: choose one style (Default/Professional/Friendly/Candid/Quirky/Efficient/Nerdy/Cynical).
+
+- **CHARACTERISTICS**
+  - **Warm / Enthusiastic / Headers & Lists / Emoji**: each is a single choice (Default/Less/More).
+  - **Fast answers**: Off/On.
+
+- **CUSTOM INSTRUCTIONS**
+  - **None / Custom** toggle.
+  - When **Custom** is selected, a multi-line box is enabled and its content is included in #35.
+  - When **None** is selected, the box remains visible but disabled.
+
+- **PET**
+  - Choose Default, Codex, Dewey, Fireball, Hoots, Rocky, Seedy, Stacky, BSOD, or Null Signal.
+  - Pet defaults to **Default** and appears between Custom Instructions and About You.
+
+- **ABOUT YOU**
+  - **Nickname / Occupation**: None/Custom with a single-line entry.
+  - **More about you**: None/Custom with a multi-line entry.
+
+- **MEMORY**
+  - **Reference saved memories / browser memories / chat history** toggles (Off/On).
+
+- **RECORD MODE**
+  - **Reference record history** toggle (Off/On).
+
+- **ADVANCED**
+  - **Web search / Canvas / ChatGPT voice / Connector search** toggles (Off/On).
+
+- **Include numbering when copying (1-34)**
+  - When enabled, prompts 1-34 are copied with their number.
+  - This option is off by default.
+  - #35 is copied without a leading number.
+
+- **Reset progress**
+  - Clears asked status and returns to Question 1.
+
+- **Hard reset**
+  - Resets all fields to defaults and clears progress.
+
+## Runner (Right Panel)
+- **Progress bar** shows how many prompts are marked asked.
+- **Current prompt panel** shows the prompt you should copy next.
+- **Copy** copies the current prompt to your clipboard.
+- **Mark asked & Next** marks the current prompt and advances.
+- **Prev / Next** navigates between prompts.
+- **Number grid** lets you jump directly to any prompt.
+- **Completion banner** appears when all 35 prompts are marked asked.
+
+## #35 Metadata Block
+The metadata block is generated automatically for ChatGPT. It contains the quoted `AI-GENERATED TITLE`, the SETTINGS hierarchy with GENERAL and INTELLIGENCE subsections, the Pet selection, and any applicable multi-line values such as Custom Instructions and More About You. The default Intelligence metadata records `GPT-5.6 Sol` and `HIGH`. The block ends with:
+
+```text
+(ENTER TIMESTAMP HERE)
+```
+
+This is intentional. Paste the block into the target conversation and replace this placeholder with the Time Stamper line as the final line of Prompt #35. The Time Stamper line should include local Eastern Time (America/New_York), RFC 2822, UTC ISO 8601, `UNIX TIMESTAMP`, the archival marker, and the closing summary request.
+
+## Keyboard Shortcuts
+- **Enter**: Mark asked & Next (only when focus is not in a text field)
+- **Left / Right arrows**: Prev / Next
+- **Cmd+C / Ctrl+C**: Copy current prompt (only when focus is not in a text field)
+
+## Saving and Resuming
+Progress and field values are saved automatically and atomically to:
+
+```text
+~/.grand_chronology_state.json
+```
+
+If you close and reopen the app, your session resumes from the last prompt.
+
+Ordinary field edits are debounced to avoid unnecessary disk activity. Navigation, progress changes, reset operations, and application close save immediately.
+
+Hard reset replaces the saved state with defaults and synchronizes every visible field, option, text box, and progress indicator.
+
+## Suggested Workflow
+1. Enter the topic in the single **Topic (x)** field.
+2. Confirm Assistant/Developer/User values, Intelligence settings, and personalization settings.
+3. Copy each question in order.
+4. When finished, paste block #35 and replace the timestamp placeholder with the live Time Stamper line.
+5. Export and archive the conversation per Grand Chronology guidelines.
+
+## Troubleshooting
+- **Copy/Enter does nothing while typing**
+  - Click outside a text field and try again. These shortcuts are disabled while typing.
+
+- **Progress looks wrong after editing the topic**
+  - Editing the topic updates prompt text but does not reset progress. Use **Reset progress** if you are starting a new run.
+
+- **Custom values show NONE in #35**
+  - Ensure the corresponding field is set to **Custom** (not **None**).
+
+- **App opens with old values**
+  - The app loads from `~/.grand_chronology_state.json`. Use **Hard reset** to clear it.
+
+## FAQ
+**Q: Can the app generate the timestamp automatically?**
+A: No. The timestamp placeholder is intentional; you insert it manually in ChatGPT.
+
+**Q: Will changing the topic update already asked prompts?**
+A: It updates the displayed text, but asked status remains unchanged.
+
+**Q: Where is the data stored?**
+A: `~/.grand_chronology_state.json` in your home directory.

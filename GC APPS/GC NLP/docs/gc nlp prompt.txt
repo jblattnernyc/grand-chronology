@@ -1,0 +1,67 @@
+Meta-prompt:
+
+Could you please craft a prompt for the creation of a question answering (QA)/natural language processing (NLP) program (gc_nlp.py) for asking questions in natural language about Grand Chronology .md files using Codex with Visual Studio Code? Codex will be running from ~/Documents/AI/"GRAND CHRONOLOGY" and the dedicated folder will be ~/Documents/AI/"GRAND CHRONOLOGY"/"GC APPS"/"GC NLP".
+
+Prompt:
+
+You are Codex running in ~/Documents/AI/GRAND CHRONOLOGY using Visual Studio Code.
+
+Goal
+Create a NEW standalone program named gc_nlp.py for question answering and NLP over Grand Chronology .md files. The program should accept natural‑language questions and return answers grounded in the selected GC files.
+
+Required reading
+- GC_GUIDELINES.md (canonical format rules and metadata expectations)
+- Sample files for validation:
+  - Current template example:
+    - GC TEXT FILES/GC GPT-5.5/GC AI/2026-4-25 10-51-58-What_is_AI.md
+  - Legacy clean-export examples:
+    - GC TEXT FILES/GC GPT-5.2/GC COSMOLOGY/2026-1-1 2-54-25-Big_Bang_Explained.md
+    - GC TEXT FILES/GC GPT-5.2/GC COSMOLOGY/2026-1-3 2-38-53-Planck_Epoch_Overview.md
+    - GC TEXT FILES/GC GPT-5.2/GC COSMOLOGY/2026-1-4 23-33-14-Grand_Unification_Epoch.md
+
+Location and layout
+- Place the program here:
+  - GC APPS/GC NLP/gc_nlp.py
+- Use a dedicated requirements file:
+  - GC APPS/GC NLP/requirements.txt
+- Store any local models here:
+  - GC APPS/GC NLP/models/
+- Do NOT modify gc_verifier.py, its builder, or other GC tools.
+
+Core features
+- Natural‑language QA over one or more GC .md files.
+- Retrieval + answering pipeline (RAG‑style):
+  - parse GC markdown
+  - split into passages
+  - embed passages
+  - retrieve top‑k passages for a query
+  - generate extractive answers (or concise answers) from retrieved text
+- Provide citations or references to the source passages (file name + section/snippet).
+- Support multi‑file querying (user can load several GC .md files).
+
+Program behavior
+- CLI‑first:
+  - allow passing file paths and a question
+  - optionally provide an interactive prompt mode for repeated questions
+- Outputs:
+  - print concise answer + supporting snippets
+  - optional JSON output for structured answers
+- Do NOT hard‑code an output folder; if you write outputs, prompt for destination.
+- Degrade gracefully if models are missing.
+
+Model handling
+- Prefer local models if present.
+- If models are missing, auto‑download without prompting and cache locally.
+- If network is unavailable, warn and skip ML features rather than crashing.
+
+Constraints
+- No GUI packaging required.
+- Do not require external services; use local models only.
+
+Before coding
+- Summarize the proposed model stack and how retrieval/QA will work, then implement.
+
+Deliverables
+- GC APPS/GC NLP/gc_nlp.py
+- GC APPS/GC NLP/requirements.txt
+- A short README/usage section (how to run, example queries).

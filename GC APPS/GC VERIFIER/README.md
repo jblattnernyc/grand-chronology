@@ -1,0 +1,233 @@
+# Grand Chronology Verifier
+
+This directory contains the active Verifier source script and live documentation for the Grand Chronology Verifier GUI application. The app verifies Grand Chronology Markdown exports, including ChatGPT exports and supported local-Ollama transcripts, checks the required 35 prompt/response pairs, and produces audit outputs and insights.
+
+The active source file is:
+
+- `gc_verifier.py`
+
+The former `gc_verify_v2.py` launcher has been moved to the archive so the active root contains only the current entry point.
+
+The current macOS builder for the next GUI build is:
+
+- `Grand Chronology Verifier Builder`
+
+Older builders, prior build logs, and the former `gc_verify_v2.py` launcher are preserved under:
+
+- `docs/Old Builds and Builders`
+
+That historical tree remains local and is excluded from the private Git repository. The current builder scripts, PyInstaller specification, icons, and DMG artwork are version-controlled; its `.venv`, `build`, `dist`, and `release` products are generated locally and excluded.
+
+The abandoned Verifier-side GC AI experiment is preserved under:
+
+- `docs/GC AI`
+
+## Read-Only Archive Policy
+
+Grand Chronology Verifier treats transcript files under `GC TEXT FILES` as read-only source records. It may read, parse, validate, classify, cite, and report on those files, but it must not modify, overwrite, rename, move, or delete them. Audit exports should be written outside official transcript folders so preserved transcript records remain unchanged.
+
+## Quick start (run from source)
+
+```bash
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER"
+python3 gc_verifier.py
+```
+
+Note: this requires a Tk-enabled Python so that `_tkinter` is available.
+
+## Local Makefile Workflow
+
+From this folder:
+
+```bash
+make help
+make check
+make test
+make run
+make version
+make build
+make build-app
+make build-dmg
+make clean-preview
+```
+
+`make test` runs the focused Verifier regression tests. `make check` validates active paths, documentation strings, Python syntax, and regression tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `Grand Chronology Verifier Builder`.
+
+## Build the current macOS app bundle
+
+The current builder references the live source script from the parent Verifier folder. Run the build script from inside the builder directory.
+
+```bash
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/Grand Chronology Verifier Builder"
+chmod +x build_all.sh
+./build_all.sh
+```
+
+Outputs:
+
+- `dist/Grand Chronology Verifier.app`
+- `dist/Grand Chronology Verifier 2.4.3.dmg`
+
+The full build opens only the completed, verified DMG and waits for you to drag the app into Applications. Press Enter in Terminal after the drag-and-drop step is complete.
+
+## Requirements
+
+- macOS
+- Python 3.10+ (tested with 3.14.5 on arm64)
+- Tk-enabled Python (Tkinter available; Homebrew `python@3.14` may lack `_tkinter`)
+- ReportLab (optional, for PDF export; HTML fallback if unavailable)
+
+When used, the current build scripts create a local `.venv` inside the builder folder and install build tools automatically. By default, `VENV_PYTHON` resolves to `python3`. The app builder verifies that any existing `.venv` was created with the same Python implementation, version, and architecture as the requested interpreter. If the versions differ, the build stops before dependency installation or PyInstaller execution.
+
+To force a fresh builder environment with the current Python:
+
+```bash
+RECREATE_VENV=1 VENV_PYTHON=python3 ./build_mac_app_pyinstaller.sh
+```
+
+## Build scripts
+
+The following scripts are located in `Grand Chronology Verifier Builder`:
+
+- `clean_old_builds.sh`  
+  Removes old build artifacts (moves them to Trash after confirmation).
+
+- `build_mac_app_pyinstaller.sh`  
+  Creates the `.app` bundle with PyInstaller, stamps the version in the app `Info.plist`, signs it, and verifies the resulting bundle without opening `dist`.
+
+- `build_dmg.sh`  
+  Creates and verifies a DMG with a background image and Applications shortcut without opening the temporary or final image.
+
+- `build_all.sh`  
+  Runs clean -> app build -> DMG build, opens the completed DMG, and waits for Enter after installation.
+
+## App usage (GUI)
+
+1. Click **Add files** and choose one or more `.md` chat exports.
+2. Click **Run**.
+3. Review results in **Overview**, **Report**, **Protocol**, and **Insights** tabs.
+4. Go to **Exports** to choose outputs and pick a destination folder.
+
+The selected export folder must be outside `GC TEXT FILES`. This boundary is enforced in both source and packaged-app execution by checking the standard archive location, the source tree when available, and the archive ancestor of selected transcripts. Symlinked destinations into the archive are also rejected. Existing report names are never silently overwritten; the Verifier adds a numeric suffix such as ` (1)`.
+
+## Modern Superpower ChatGPT exports
+
+Current Superpower ChatGPT Markdown exports may include `## Thoughts` blocks and may split a single assistant response across consecutive `## ASSISTANT` blocks. The Verifier preserves the source file unchanged, normalizes that export structure internally, and reports both raw and normalized counts.
+
+Normalization behavior:
+
+- `## Thoughts` blocks are ignored for protocol counting.
+- Consecutive assistant blocks are merged into the same normalized assistant response.
+- Inactive Superpower `<details>` blocks whose summary begins `Alternative branch:` are excluded from active protocol counting.
+- An `Alternative branch:` block carrying the HTML `open` attribute remains active and is not discarded.
+- PASS/FAIL uses the normalized 35 USER / 35 ASSISTANT sequence.
+- Reports and exports include raw USER, ASSISTANT, and THOUGHTS block counts, ignored inactive alternative-branch counts, and assistant merge counts.
+- All active `<details open>` material remains part of the analyzed sequence.
+
+## Output artifacts
+
+JSON and CSV reports include `source_sha256`, a SHA-256 digest of the exact
+Markdown transcript file analyzed. This field supports source-file traceability
+by showing which file bytes were used for a given audit result.
+
+Summary (all files):
+
+- `audit_summary.json`
+- `audit_summary.csv`
+- `audit_summary.html`
+- `audit_summary.pdf` (HTML fallback if PDF is unavailable)
+
+Per file:
+
+- `*__gc_verification.json`
+- `*__responses_parsed.csv`
+
+Optional:
+
+- `run_log.txt`
+
+### Metadata parsing (Prompt #35)
+
+- Bracketed line at the top is stored as `custom_title`.
+- `AI-GENERATED TITLE:` is stored as `ai_generated_title`.
+- Prompt #35 metadata is classified as either `chatgpt` or `local_ollama` in `metadata_profile`. New Local Ollama sessions may declare `SESSION PROFILE: LOCAL_OLLAMA`; legacy Ollama metadata remains recognized by conservative runtime inference.
+- ChatGPT-profile transcripts require a quoted, non-placeholder `AI-GENERATED TITLE`; only Local Ollama profile transcripts may omit it.
+- Local-Ollama-profile transcripts require `RUNTIME`, `MODEL`, and `LOCAL API ENDPOINT` in the Prompt #35 extras.
+- Prompt #1 must retain the exact `What is …?` frame with a nonempty subject. Its subject is stored in `topic_q1` and may be contextualized.
+- `topic_prompts_2_34` is inferred independently from the canonical prompts and controls stem matching for Prompts #2–34. A different Prompt #1 subject is reported through `prompt_1_contextualized` and is informational, not a failure.
+- `topic_q1_base` remains available as a descriptive compatibility field; it no longer controls canonical stem matching.
+- Settings and personalization blocks are captured under `extras`, including section headers (empty values) and keys with `&` such as `HEADERS & LISTS`.
+- Prompt #35 timestamp diagnostics parse and validate the human-readable calendar value, ordinal suffix, weekday, time-zone abbreviation and offset, RFC 2822 value, ISO 8601 value, and `UNIX TIMESTAMP`; current-format fields must identify the same second.
+- The archival marker and exact closing summary request must appear on the terminal `TIMESTAMP:` line, and no nonempty Prompt #35 content may follow that line.
+- Unresolved identity or timestamp placeholders, unquoted ChatGPT titles, malformed timestamps, and nonhistorical timestamp inconsistencies cause `FAIL`.
+- Timestamp convention classifications identify current, transitional, and legacy timestamp formats without automatically failing the whole document.
+- A documented older pattern with an unlabeled human time and a UNIX value displaced by an Eastern offset remains nonfatal and is explicitly marked `recognized_historical_offset_pattern`; its existing `unrecognized_timestamp` convention classification is preserved.
+
+Timestamp convention statuses include:
+
+- `current`
+- `transitional_pre_unix_timestamp`
+- `transitional_fractional_iso8601`
+- `legacy_mixed_offset_iso8601`
+- `legacy_partial_timestamp`
+- `legacy_text_only_timestamp`
+- `missing_timestamp`
+- `unrecognized_timestamp`
+
+CSV and JSON outputs include `metadata_profile`, `custom_title`, `ai_generated_title`, `topic_q1`, `topic_q1_base`, `topic_prompts_2_34`, and `prompt_1_contextualized`. Per-file CSV repeats these columns on every response row, alongside `protocol_*` fields.
+
+## Troubleshooting
+
+Dock icon is wrong or missing:
+
+```bash
+./update_app_icon.sh "/Applications/Grand Chronology Verifier.app" "Grand_Chronology_Verifier.icns"
+```
+
+Gatekeeper warning (unsigned app):
+
+- Right-click the app in Finder and choose **Open**, then confirm.
+
+Build fails with `Operation not permitted` on `.venv/.gitignore`:
+
+```bash
+chflags -R nouchg .venv
+# or remove the venv entirely
+rm -rf .venv
+```
+
+Then rerun `./build_all.sh` from the current builder folder.
+
+DMG does not open:
+
+```bash
+open "dist/Grand Chronology Verifier 2.4.3.dmg"
+```
+
+Running from source shows `AttributeError: 'NoneType' object has no attribute 'Tk'`:
+
+- Your Python is missing `_tkinter`. Use a Tk-enabled Python such as a `pyenv` build with Homebrew `tcl-tk` or a `python.org` installer, then rerun.
+
+## Folder contents (key files)
+
+Root folder:
+
+- `gc_verifier.py` (main app)
+- `requirements.txt`
+- `README.md`
+- `CHANGELOG.md`
+- `USER_GUIDE.md`
+
+Current builder folder:
+
+- `Grand Chronology Verifier Builder/build_all.sh`
+- `Grand Chronology Verifier Builder/build_mac_app_pyinstaller.sh`
+- `Grand Chronology Verifier Builder/build_dmg.sh`
+- `Grand Chronology Verifier Builder/clean_old_builds.sh`
+- `Grand Chronology Verifier Builder/Grand_Chronology_Verifier.icns`
+- `Grand Chronology Verifier Builder/dmg_background.png`
+
+Archived historical material:
+
+- `docs/Old Builds and Builders`
+- `docs/GC AI`

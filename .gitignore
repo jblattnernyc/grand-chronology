@@ -1,0 +1,124 @@
+# Grand Chronology .gitignore
+#
+# This repository is an archive as well as an application workspace.
+# Preserve source files, Markdown transcripts, documentation, spreadsheets,
+# images, icons, and historical material unless they are explicitly disposable.
+
+# Private repository boundary
+#
+# These trees remain part of the local Grand Chronology workspace but are not
+# part of the private scholarly-core Git repository. GC PUBLIC EDITION retains
+# its own independent Git history.
+/GC ARCHIVE/
+/GC QUEUES/
+/GC PUBLIC EDITION/
+
+# macOS and Finder metadata
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100/
+.Trashes/
+.fseventsd/
+
+# Python bytecode and test/cache output
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+.nox/
+
+# Python packaging artifacts
+*.egg-info/
+.eggs/
+pip-wheel-metadata/
+wheelhouse/
+
+# Virtual environments and local dependency folders
+.venv/
+venv/
+env/
+ENV/
+.conda/
+.mamba/
+**/.venv/
+
+# Environment files and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Editor and IDE state
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Node and frontend dependency caches, for future GUI work
+node_modules/
+.npm/
+.pnpm-store/
+.yarn/
+.next/
+.vite/
+
+# Active Grand Chronology Runner build artifacts
+GC APPS/GC RUNNER/Grand Chronology Runner Builder/.venv/
+GC APPS/GC RUNNER/Grand Chronology Runner Builder/build/
+GC APPS/GC RUNNER/Grand Chronology Runner Builder/dist/
+GC APPS/GC RUNNER/Grand Chronology Runner Builder/release/
+
+# Superseded Runner builder snapshots
+/GC APPS/GC RUNNER/docs/Grand Chronology Runner v1 Builder/
+/GC APPS/GC RUNNER/docs/Grand Chronology Runner v2 Builder/
+
+# Generated Autorunner execution output
+/GC APPS/GC RUNNER/docs/GC AUTORUNNER/**/outputs/runs/
+
+# Active Grand Chronology Verifier build artifacts
+GC APPS/GC VERIFIER/Grand Chronology Verifier Builder/.venv/
+GC APPS/GC VERIFIER/Grand Chronology Verifier Builder/build/
+GC APPS/GC VERIFIER/Grand Chronology Verifier Builder/dist/
+GC APPS/GC VERIFIER/Grand Chronology Verifier Builder/release/
+
+# Superseded Verifier builder snapshots
+/GC APPS/GC VERIFIER/docs/Old Builds and Builders/
+
+# Generated application packages anywhere under GC APPS
+GC APPS/**/*.app/
+GC APPS/**/*.dmg
+GC APPS/**/*.pkg
+
+# GC NLP local model cache
+GC APPS/GC NLP/models/*
+!GC APPS/GC NLP/models/.gitkeep
+
+# Reproducible generated SQLite catalog. The transcripts, schema, builder,
+# tests, saved queries, and documentation remain version controlled.
+/GC TEXT FILES/GC INDEX/gc_text_files.sqlite
+
+# Generated verifier reports
+audit_summary.json
+audit_summary.csv
+audit_summary.html
+audit_summary.pdf
+run_log.txt
+*__gc_verification.json
+*__responses_parsed.csv

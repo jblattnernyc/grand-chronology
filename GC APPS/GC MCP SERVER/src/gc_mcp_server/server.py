@@ -1,0 +1,243 @@
+"""MCP server exposing safe Grand Chronology archive operations."""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+from .config import Settings
+from .index_store import IndexStore
+from .verifier_adapter import verify_transcript
+
+
+SERVER_INSTRUCTIONS = """
+Grand Chronology archive policy:
+- Existing transcript files under GC TEXT FILES are immutable preservation records.
+- Use tools for read-only search, retrieval, metadata inspection, and audit summaries.
+- Check source_integrity on direct session retrieval before relying on indexed transcript text.
+- Treat prompt responses as paired only when USER and ASSISTANT messages are chronologically adjacent.
+- Do not infer missing metadata from project context; report missing or unparseable fields as such.
+- Do not use this server to edit, overwrite, rename, move, or delete archived transcripts.
+""".strip()
+
+
+def _read_text(path: Path, max_chars: int = 100000) -> str:
+    text = path.read_text(encoding="utf-8", errors="replace")
+    if len(text) > max_chars:
+        return text[:max_chars].rstrip() + "\n\n[TRUNCATED]"
+    return text
+
+
+def _json(data: Any) -> str:
+    return json.dumps(data, ensure_ascii=False, indent=2)
+
+
+def _load_fastmcp():
+    try:
+        from mcp.server.fastmcp import FastMCP
+    except ImportError as exc:
+        raise RuntimeError(
+            "The 'mcp' Python package is required to run the server. "
+            "Install dependencies with: pip install -r requirements.txt"
+        ) from exc
+    return FastMCP
+
+
+def create_server(settings: Optional[Settings] = None):
+    """Create and configure the Grand Chronology MCP server."""
+    FastMCP = _load_fastmcp()
+    settings = settings or Settings.from_env()
+    store = IndexStore(settings)
+    try:
+        mcp = FastMCP("Grand Chronology MCP Server", instructions=SERVER_INSTRUCTIONS)
+    except TypeError:
+        mcp = FastMCP("Grand Chronology MCP Server")
+
+    @mcp.tool()
+    def gc_get_index_metadata() -> Dict[str, Any]:
+        """Return SQLite index build metadata and confirm read-only access mode."""
+        return store.get_index_metadata()
+
+    @mcp.tool()
+    def gc_get_corpus_summary() -> Dict[str, Any]:
+        """Return high-level counts for archive status, source format, and metadata quality."""
+        return store.corpus_summary()
+
+    @mcp.tool()
+    def gc_list_topic_folders(archive_status: Optional[str] = None) -> Dict[str, Any]:
+        """List indexed topic folders, optionally restricted by archive status."""
+        rows = store.list_topic_folders(archive_status=archive_status)
+        return {"count": len(rows), "archive_status": archive_status, "results": rows}
+
+    @mcp.tool()
+    def gc_list_generation_folders() -> Dict[str, Any]:
+        """List indexed generation folders and session counts."""
+        rows = store.list_generation_folders()
+        return {"count": len(rows), "results": rows}
+
+    @mcp.tool()
+    def gc_list_sessions(
+        topic_folder: Optional[str] = None,
+        archive_status: Optional[str] = None,
+        generation_folder: Optional[str] = None,
+        limit: int = 50,
+    ) -> Dict[str, Any]:
+        """List indexed sessions using safe path-derived filters."""
+        return store.list_sessions(
+            topic_folder=topic_folder,
+            archive_status=archive_status,
+            generation_folder=generation_folder,
+            limit=limit,
+        )
+
+    @mcp.tool()
+    def gc_search_sessions(
+        query: str,
+        topic_folder: Optional[str] = None,
+        archive_status: Optional[str] = None,
+        generation_folder: Optional[str] = None,
+        limit: int = 10,
+    ) -> Dict[str, Any]:
+        """Search indexed sessions with SQLite FTS5 and safe optional filters."""
+        return store.search_sessions(
+            query=query,
+            topic_folder=topic_folder,
+            archive_status=archive_status,
+            generation_folder=generation_folder,
+            limit=limit,
+        )
+
+    @mcp.tool()
+    def gc_get_session_metadata(session: str | int) -> Dict[str, Any]:
+        """Return indexed metadata plus source-file integrity status for one session."""
+        return store.get_session_metadata(session)
+
+    @mcp.tool()
+    def gc_get_session_excerpt(
+        session: str | int,
+        prompt_number: Optional[int] = None,
+        role: str = "pair",
+        max_chars: int = 6000,
+    ) -> Dict[str, Any]:
+        """Return a bounded indexed excerpt with adjacency and source-integrity status."""
+        return store.get_session_excerpt(
+            session=session,
+            prompt_number=prompt_number,
+            role=role,
+            max_chars=max_chars,
+        )
+
+    @mcp.tool()
+    def gc_audit_timestamp_conventions() -> Dict[str, Any]:
+        """Summarize detailed Prompt #35 timestamp convention classifications."""
+        return store.audit_timestamp_conventions()
+
+    @mcp.tool()
+    def gc_list_sessions_requiring_timestamp_review(limit: int = 50) -> Dict[str, Any]:
+        """List sessions whose indexed timestamp convention is not current."""
+        return store.list_sessions_requiring_timestamp_review(limit=limit)
+
+    @mcp.tool()
+    def gc_list_protocol_errors(limit: int = 50) -> Dict[str, Any]:
+        """List indexed sessions classified under the protocol-error archive status."""
+        return store.list_protocol_errors(limit=limit)
+
+    @mcp.tool()
+    def gc_find_duplicate_timestamps(limit: int = 50) -> Dict[str, Any]:
+        """Find duplicate indexed ISO 8601 timestamps."""
+        return store.find_duplicate_timestamps(limit=limit)
+
+    @mcp.tool()
+    def gc_find_duplicate_checksums(limit: int = 50) -> Dict[str, Any]:
+        """Find duplicate indexed source-file SHA-256 checksums."""
+        return store.find_duplicate_checksums(limit=limit)
+
+    @mcp.tool()
+    def gc_verify_transcript(session: str | int) -> Dict[str, Any]:
+        """Run the existing Grand Chronology Verifier analyzer on an indexed Markdown transcript."""
+        path = store.resolve_session_path(session)
+        result = verify_transcript(path=path, verifier_path=settings.verifier_path)
+        source_integrity = store.get_source_integrity(session)
+        result["source_integrity"] = source_integrity
+        verifier_sha256 = result.get("source_sha256")
+        indexed_sha256 = source_integrity.get("indexed_sha256")
+        disk_sha256 = source_integrity.get("disk_sha256")
+        if verifier_sha256 and indexed_sha256:
+            result["verifier_vs_index_checksum_status"] = (
+                "match" if verifier_sha256 == indexed_sha256 else "mismatch"
+            )
+        else:
+            result["verifier_vs_index_checksum_status"] = "unavailable"
+        if verifier_sha256 and disk_sha256:
+            result["verifier_vs_disk_checksum_status"] = (
+                "match" if verifier_sha256 == disk_sha256 else "mismatch"
+            )
+        else:
+            result["verifier_vs_disk_checksum_status"] = "unavailable"
+        return result
+
+    @mcp.resource("gc://guidelines")
+    def gc_guidelines() -> str:
+        """Return the canonical Grand Chronology methodology document."""
+        return _read_text(settings.project_root / "GC_GUIDELINES.md")
+
+    @mcp.resource("gc://agents")
+    def gc_agents() -> str:
+        """Return repository-level Grand Chronology agent instructions."""
+        return _read_text(settings.project_root / "AGENTS.md")
+
+    @mcp.resource("gc://index/schema")
+    def gc_index_schema() -> str:
+        """Return the SQLite index schema."""
+        return _read_text(settings.project_root / "GC TEXT FILES" / "GC INDEX" / "gc_schema.sql")
+
+    @mcp.resource("gc://index/metadata")
+    def gc_index_metadata_resource() -> str:
+        """Return SQLite index metadata as JSON."""
+        return _json(store.get_index_metadata())
+
+    @mcp.resource("gc://audit/timestamp-summary")
+    def gc_timestamp_summary_resource() -> str:
+        """Return timestamp convention audit summary as JSON."""
+        return _json(store.audit_timestamp_conventions())
+
+    @mcp.resource("gc://session/{session}/metadata")
+    def gc_session_metadata_resource(session: str) -> str:
+        """Return metadata for an indexed session as JSON."""
+        return _json(store.get_session_metadata(session))
+
+    return mcp
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Run the Grand Chronology MCP server.")
+    parser.add_argument(
+        "--transport",
+        choices=("stdio", "streamable-http", "sse"),
+        default="stdio",
+        help="MCP transport to use. Default: stdio.",
+    )
+    parser.add_argument(
+        "--project-root",
+        type=Path,
+        default=None,
+        help="Optional Grand Chronology project root override.",
+    )
+    parser.add_argument(
+        "--index-db",
+        type=Path,
+        default=None,
+        help="Optional SQLite index database override.",
+    )
+    args = parser.parse_args()
+
+    settings = Settings.from_env(project_root=args.project_root, index_db=args.index_db)
+    mcp = create_server(settings)
+    mcp.run(transport=args.transport)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

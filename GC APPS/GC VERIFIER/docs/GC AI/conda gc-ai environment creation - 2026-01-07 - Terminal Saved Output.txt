@@ -1,0 +1,46 @@
+Last login: Tue Jan  6 23:30:45 on ttys000
+john-blattner@Johns-Mac-mini ~ % cd ~/Documents/AI/"GRAND CHRONOLOGY"/"GC AI"
+john-blattner@Johns-Mac-mini GC AI % ls -1
+AGENTS.md
+environment.yml
+gc_ai.py
+models
+outputs_test
+README.md
+requirements.txt
+john-blattner@Johns-Mac-mini GC AI % conda env create -f environment.yml
+2 channel Terms of Service accepted
+Channels:
+ - pytorch
+ - conda-forge
+ - defaults
+Platform: osx-arm64
+Collecting package metadata (repodata.json): done
+Solving environment: done
+
+Downloading and Extracting Packages:
+                                                                                     
+Preparing transaction: done                                                          
+Verifying transaction: done                                                          
+Executing transaction: done                                                          
+#                                                                                    
+# To activate this environment, use                                                  
+#                                                                                    
+#     $ conda activate gc-ai                                                         
+#                                                                                    
+# To deactivate an active environment, use                                           
+#                                                                                    
+#     $ conda deactivate                                                             
+                                                                                     
+john-blattner@Johns-Mac-mini GC AI % exit
+
+Saving session...
+...copying shared history...
+...saving history...truncating history files...
+...completed.
+
+[Process completed]
+
+
+
+

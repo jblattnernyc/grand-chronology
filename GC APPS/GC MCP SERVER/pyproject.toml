@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grand-chronology-mcp-server"
+version = "0.1.0"
+description = "Read-only Model Context Protocol server for the Grand Chronology archive."
+requires-python = ">=3.10"
+dependencies = ["mcp==1.28.0"]
+
+[project.scripts]
+gc-mcp-server = "gc_mcp_server.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

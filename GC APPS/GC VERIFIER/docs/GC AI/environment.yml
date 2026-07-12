@@ -1,0 +1,17 @@
+name: gc-ai
+channels:
+  - pytorch
+  - conda-forge
+dependencies:
+  - python>=3.10,<3.13
+  - pip
+  - numpy>=1.23
+  - scikit-learn>=1.3
+  - pytorch>=2.1
+  - torchvision
+  - torchaudio
+  - transformers>=4.39
+  - sentence-transformers>=2.6
+  - spacy>=3.7
+  - spacy-model-en_core_web_sm
+  - reportlab>=4.0

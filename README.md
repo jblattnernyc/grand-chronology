@@ -1,0 +1,181 @@
+# Grand Chronology
+
+Grand Chronology is an archival and historiographic project created by John Blattner. It uses a fixed 35-prompt ChatGPT session protocol to build a structured archive of AI-assisted research conversations across cosmology, natural history, prehistory, history, topical human developments, and speculative futures.
+
+The project is designed for long-term scholarly reuse. Its core priorities are chronological clarity, methodological consistency, metadata integrity, and preservation of the original exported conversation record.
+
+## Authoritative Documents
+
+- `GC_GUIDELINES.md` is the canonical methodology for Grand Chronology sessions, metadata, folder taxonomy, and application responsibilities.
+- `USER_GUIDE.md` explains the day-to-day workflow for creating, exporting, storing, validating, and preserving sessions.
+- `AGENTS.md` defines operational standards for AI agents and contributors working in this repository.
+- `GC TEXT FILES/GC GPT-5.6` is the current model-generation tree and location for new template-conforming examples.
+
+If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`.
+
+## Repository Layout
+
+- `GC TEXT FILES/` stores official and supplementary Grand Chronology session files, including current Markdown exports and preserved legacy text exports.
+- `GC TEXT FILES/GC INDEX/` contains the official local SQLite index package for searching, auditing, and reviewing archived session files.
+- `GC QUEUES/` stores topic queues and planning material for future sessions.
+- `GC APPS/` stores working Grand Chronology applications.
+- `GC ARCHIVE/` preserves historical project material and superseded documentation snapshots.
+- `GC_GUIDELINES.md` defines the canonical project methodology.
+- `USER_GUIDE.md` defines the day-to-day operating workflow.
+- `AGENTS.md` defines repository-level agent and contributor rules.
+
+### Private Git Repository Boundary
+
+The private Grand Chronology Git repository tracks the canonical methodology, application source and active builders, archived transcripts, spreadsheet indexes, and reproducible SQLite index source. The following local workspace trees are intentionally excluded from the private repository and require separate backup coverage:
+
+- `GC ARCHIVE/`
+- `GC QUEUES/`
+- `GC PUBLIC EDITION/`, which retains its own independent public Git history
+
+The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, build products, historical builder snapshots, generated audit reports, and Autorunner `outputs/runs` directories remain untracked.
+
+A clone of the private repository therefore restores the scholarly transcript corpus and reproducible project source, but it does not replace backups of excluded workspace material. Existing transcript files remain immutable after they enter `GC TEXT FILES`; repository safeguards permit new transcript additions while rejecting modifications, deletions, renames, or moves of existing transcript records.
+
+## Transcript Immutability
+
+Existing archived Grand Chronology transcript files under `GC TEXT FILES`, including official Markdown exports and preserved legacy text exports, are immutable preservation records. They must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents.
+
+Corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation. New transcript files may be added through the normal archival workflow, and the SQLite index package may rebuild its own index artifacts inside `GC TEXT FILES/GC INDEX`; these activities do not authorize alteration of existing transcript records.
+
+## Session Standard
+
+Official Grand Chronology sessions must follow the fixed 35-prompt protocol:
+
+1. Prompt 1 must use the canonical `What is <nonempty subject>?` frame and may include a contextual qualifier needed to disambiguate the initial query; prompts 2 through 34 must follow the canonical sequence exactly.
+2. Prompt 35 must contain the required metadata block and live timestamp.
+3. The terminal timestamp line must include human-readable local Eastern Time (America/New_York) with abbreviation and offset, RFC 2822 with numeric offset, ISO 8601 converted to UTC `Z` at second-level precision, `UNIX TIMESTAMP`, the archival marker, and the closing summary request.
+4. The exported conversation must be saved as Markdown.
+5. The transcript must be stored in the correct topic directory.
+6. The corresponding Microsoft Excel `.xlsx` spreadsheet record should be updated.
+7. The session should pass the Grand Chronology Verifier before it is treated as complete.
+
+The complete prompt sequence and metadata contract are defined in `GC_GUIDELINES.md`.
+
+For standard sessions, Prompt #35 requires a quoted, non-placeholder `AI-GENERATED TITLE`. An approved local Ollama session may omit that field only when it declares `SESSION PROFILE: LOCAL_OLLAMA`; all other required metadata remains mandatory. Preserved local Ollama sessions that predate the explicit profile field remain historically recognizable from their local runtime metadata.
+
+### Verifier Status and Timestamp Conventions
+
+The Grand Chronology Verifier reports a binary document-level status of `PASS` or `FAIL`. `PASS` means that the file is structurally valid as a Grand Chronology document under the Verifier's current rules. It does not by itself mean that the file uses the newest timestamp convention.
+
+For new official sessions, the current Prompt #35 timestamp convention remains required. The Verifier also identifies recognized former timestamp conventions as timestamp convention statuses, so older or transitional files can remain historically classifiable without being automatically treated as whole-document failures.
+
+## Folder Taxonomy
+
+Official topic folders are reserved for verified, protocol-compliant sessions.
+
+- `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
+- `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
+- `GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS` is reserved for completed authentic sessions that were intended to be official but failed the protocol because of a prompt omission, malformed Prompt #35 metadata, or a significant prompt wording error.
+
+Protocol-error transcripts should be preserved as exported. They must not be corrected in place.
+
+## Archive Index
+
+The session-file archive can be searched and audited through the official local SQLite index package:
+
+```text
+GC TEXT FILES/GC INDEX
+```
+
+The index catalogs current `.md` exports and preserved legacy `.txt` session files. It records paths, source formats, extracted metadata, timestamps, detailed timestamp convention statuses, checksums, transcript statistics, turn counts, and full-text searchable content. It is the official Grand Chronology suite component for archive cataloging and review.
+
+Common commands:
+
+```bash
+make index-source-check
+make index-check
+make index-quality
+make index-gaps
+make index-timestamps
+make git-check
+```
+
+The index package has its own `README.md`, `USER_GUIDE.md`, `AGENTS.md`, `CHANGELOG.md`, and `Makefile`.
+
+## Application Stack
+
+The working Grand Chronology applications are:
+
+| Application | Path | Purpose |
+| --- | --- | --- |
+| Grand Chronology Runner | `GC APPS/GC RUNNER/gc_runner.py` | Generates and guides the canonical 35-prompt workflow. |
+| Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Validates exported Markdown transcripts for protocol and metadata compliance. |
+| GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Provides retrieval and grounded question answering over archived transcripts. |
+| GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Exposes read-only MCP tools and resources over the SQLite index, archive metadata, and Verifier summaries. |
+
+Each working application has its own local `AGENTS.md`, `README.md`, and `CHANGELOG.md`.
+
+Each working application also has a local `Makefile` for source-level maintenance. These local Makefiles provide `help`, `run`, `check`, `python-check`, `docs-check`, `clean-preview`, and `clean` targets. The Runner and Verifier Makefiles also delegate to their tracked macOS builder scripts through `build`, `build-app`, and `build-dmg`; both expose version-related maintenance where applicable. The GC NLP Makefile includes `env-check` for validating its environment definition files. The GC MCP Server Makefile includes `test` and `run-http` targets.
+
+## Quick Commands
+
+Run from the repository root:
+
+```bash
+make help
+make check
+make docs
+```
+
+Project-wide application commands delegate to the local app Makefiles:
+
+```bash
+make runner-check
+make verifier-check
+make nlp-check
+make mcp-check
+make runner-run
+make verifier-run
+make nlp-run
+make mcp-run
+make verifier-build
+make verifier-version
+```
+
+GC NLP may require its environment before full functionality is available:
+
+```bash
+mamba env create -f "GC APPS/GC NLP/environment.yml"
+mamba activate gc-nlp
+```
+
+The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`, `make build-runner`, and `make build-verifier` remain available for compatibility.
+
+## Standard Workflow
+
+1. Select a topic from `GC QUEUES/` or another approved research plan.
+2. Use Grand Chronology Runner to guide the fixed 35-prompt sequence.
+3. Insert the Prompt #35 metadata block in ChatGPT, then insert the terminal Time Stamper line as the final line.
+4. Export the conversation as Markdown.
+5. Move the new Markdown file into the appropriate folder under `GC TEXT FILES/`.
+6. Update the corresponding Microsoft Excel `.xlsx` spreadsheet index.
+7. Run Grand Chronology Verifier.
+8. Review any timestamp convention status reported by the Verifier.
+9. Preserve failed or incomplete sessions in the appropriate supplementary folder instead of editing the exported transcript.
+
+## Contributor Rules
+
+- Do not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`.
+- Prefer additive corrections, errata, annotations, revised sessions, index metadata, or supplementary documentation over retroactive alteration.
+- Do not place generated reports, build artifacts, cache files, or temporary files in official transcript folders.
+- Keep the 35-prompt protocol stable.
+- Document substantive workflow, application, or index-package changes in the relevant README, AGENTS file, changelog, or project notes.
+
+## Current Standard
+
+The current model-generation tree and destination for new template-conforming examples is:
+
+```text
+GC TEXT FILES/GC GPT-5.6
+```
+
+The canonical methodology remains:
+
+```text
+GC_GUIDELINES.md
+```

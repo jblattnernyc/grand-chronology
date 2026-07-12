@@ -1,0 +1,88 @@
+Last login: Thu Jan  8 16:00:12 on ttys000
+john-blattner@Johns-Mac-mini ~ % python --version
+Python 3.14.2
+john-blattner@Johns-Mac-mini ~ % cd ~/Documents/AI/"GRAND CHRONOLOGY"/"GC NLP"
+john-blattner@Johns-Mac-mini GC NLP % ls -1
+AGENTS.md
+environment.yml
+GC_NLP_CHANGELOG.md
+gc_nlp.py
+README.md
+requirements.txt
+USER_GUIDE.md
+john-blattner@Johns-Mac-mini GC NLP % mamba activate gc-nlp                        
+(gc-nlp) john-blattner@Johns-Mac-mini GC NLP % python --version
+Python 3.11.14
+(gc-nlp) john-blattner@Johns-Mac-mini GC NLP % python gc_nlp.py
+Using device: mps
+modules.json: 100%|██████████████████████████████████| 349/349 [00:00<00:00, 526kB/s]
+config_sentence_transformers.json: 100%|████████████| 116/116 [00:00<00:00, 1.86MB/s]
+README.md: 10.5kB [00:00, 23.2MB/s]
+sentence_bert_config.json: 100%|███████████████████| 53.0/53.0 [00:00<00:00, 170kB/s]
+config.json: 100%|██████████████████████████████████| 612/612 [00:00<00:00, 3.48MB/s]
+model.safetensors: 100%|████████████████████████| 90.9M/90.9M [00:01<00:00, 57.2MB/s]
+tokenizer_config.json: 100%|████████████████████████| 350/350 [00:00<00:00, 5.48MB/s]
+vocab.txt: 232kB [00:00, 7.58MB/s]
+tokenizer.json: 466kB [00:00, 15.2MB/s]
+special_tokens_map.json: 100%|███████████████████████| 112/112 [00:00<00:00, 663kB/s]
+config.json: 100%|███████████████████████████████████| 190/190 [00:00<00:00, 763kB/s]
+
+Interactive mode. Type 'exit' to quit.
+
+Question> What is the Big Bang?
+Answer:
+The **Big Bang** is the leading scientific model for the **early evolution of the universe**. It says that the universe began about **13.8 billion years ago** in an **extremely hot, extremely dense state**, and has been **expanding and cooling** ever since. In the standard model, the Big Bang is the universe emerging from an **extremely hot, dense early state** and then **expanding and cooling**—better described as **space itself expanding** than as matter blasting outward into pre-existing emptiness. In modern cosmology, **“the Big Bang” is not a single explosion event** so much as a **model of the universe’s early hot, dense state and its subsequent expansion and cooling**. A common misconception is that it was an explosion “in space.” In the standard picture, it’s better described as **space itself expanding**, so distances between galaxies grow over time. The universe was once **much hotter and denser** than it is now. **Space has been expanding** for billions of years, stretching wavelengths of light (cosmological redshift) and cooling the cosmos as it expands.
+
+Sources:
+[1] 2026-1-1 2-54-25-Big_Bang_Explained.md:11 | Big Bang Explained > What the Big Bang is
+  The **Big Bang** is the leading scientific model for the **early evolution of the universe**. It says that the universe began about **13.8 billion years ago** in an **extremely hot, extremely dense state**, and has been **expanding and cooling** ever since. A common misconcept...
+[2] 2026-1-1 2-54-25-Big_Bang_Explained.md:600 | Big Bang Explained > 1) First: it was not an explosion *in* space
+  In the standard model, the Big Bang is the universe emerging from an **extremely hot, dense early state** and then **expanding and cooling**—better described as **space itself expanding** than as matter blasting outward into pre-existing emptiness.
+[3] 2026-1-1 2-54-25-Big_Bang_Explained.md:79 | Big Bang Explained > 1) The Big Bang, precisely stated
+  In modern cosmology, **“the Big Bang” is not a single explosion event** so much as a **model of the universe’s early hot, dense state and its subsequent expansion and cooling**. The core claim is: - The universe was once **much hotter and denser** than it is now. - **Space has...
+
+Question> When did the Big Bang occur?
+Answer:
+The best current answer is that the Big Bang began **about 13.8 billion years ago**—i.e., the universe has been expanding and cooling for roughly that long. **Big Bang nucleosynthesis** occurred over roughly the **first minutes** (commonly summarized as roughly **seconds to ~20 minutes** after the beginning). There is **no confirmed, evidence-based answer** to “what occurred before the Big Bang,” because the phrase **“the Big Bang”** is used in two different ways: During the Big Bang, the universe transitioned from an extremely hot, dense, nearly uniform state into an expanding, cooling cosmos where particles formed, light elements were synthesized, the universe became transparent (CMB), and eventually gravity assembled stars and galaxies. After the Big Bang, the universe did not “settle” quickly—it **expanded and cooled through a sequence of well-studied physical transitions**.
+
+Sources:
+[1] 2026-1-1 2-54-25-Big_Bang_Explained.md:666 | Big Bang Explained > 4) What we *still* cannot say confidently
+  The best current answer is that the Big Bang began **about 13.8 billion years ago**—i.e., the universe has been expanding and cooling for roughly that long.
+[2] 2026-1-1 2-54-25-Big_Bang_Explained.md:794 | Big Bang Explained > So what “duration” can mean in practice > 4) If you mean “the period when the first light elements formed”
+  **Big Bang nucleosynthesis** occurred over roughly the **first minutes** (commonly summarized as roughly **seconds to ~20 minutes** after the beginning).
+[3] 2026-1-1 2-54-25-Big_Bang_Explained.md:847 | Big Bang Explained > Timeline of the Big Bang (cosmic timeline)
+  If you want, I can provide the same timeline in **logarithmic time bins** (useful for the first second) or add **temperatures/redshifts** at each milestone (where they are well-defined). There is **no confirmed, evidence-based answer** to “what occurred before the Big Bang,” b...
+[4] 2026-1-1 2-54-25-Big_Bang_Explained.md:923 | Big Bang Explained > One-sentence summary
+  During the Big Bang, the universe transitioned from an extremely hot, dense, nearly uniform state into an expanding, cooling cosmos where particles formed, light elements were synthesized, the universe became transparent (CMB), and eventually gravity assembled stars and galaxi...
+
+Question> Did the Big Bang happen in the past?
+Answer:
+Yes. If the universe is expanding now, then in the past it was **smaller, denser, and hotter**.
+
+Sources:
+[1] 2026-1-1 2-54-25-Big_Bang_Explained.md:1214 | Big Bang Explained > Main concepts of the Big Bang (modern cosmology) > 2) A hot, dense early universe
+  - If the universe is expanding now, then in the past it was **smaller, denser, and hotter**. - “Big Bang” refers primarily to this **early hot phase** and the subsequent evolution, not a conventional explosion in pre-existing space.
+
+Question> exit
+(gc-nlp) john-blattner@Johns-Mac-mini GC NLP % ls -1
+AGENTS.md
+environment.yml
+GC_NLP_CHANGELOG.md
+gc_nlp.py
+models
+README.md
+requirements.txt
+USER_GUIDE.md
+(gc-nlp) john-blattner@Johns-Mac-mini GC NLP % ls -1 models
+models--sentence-transformers--all-MiniLM-L6-v2
+xet
+(gc-nlp) john-blattner@Johns-Mac-mini GC NLP % conda deactivate
+john-blattner@Johns-Mac-mini GC NLP % exit
+
+Saving session...
+...copying shared history...
+...saving history...truncating history files...
+...completed.
+
+[Process completed]
+

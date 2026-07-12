@@ -1,0 +1,237 @@
+# Grand Chronology Text Files SQLite Index Changelog
+
+This changelog records notable changes to the Grand Chronology text-file SQLite index package located in `GC TEXT FILES/GC INDEX`.
+
+The changelog covers the generated database, schema, index builder, saved queries, and local index documentation. Source session transcripts remain the archival records and are outside the scope of this changelog unless a future entry explicitly states otherwise.
+
+## [Unreleased]
+
+### Added
+
+- 2026-07-11: Added Git repository scope and archived-transcript immutability safeguards with focused regression tests.
+- 2026-07-11: Added `source-check`, `git-scope-check`, and `git-archive-check` Makefile targets.
+- 2026-07-07: Added focused index-builder regression tests for Markdown heading-depth counting, inactive alternative-branch exclusion, and local GPT-OSS/Ollama metadata quality.
+- 2026-07-07: Added a `test` Makefile target and included the regression suite in `make check`.
+
+### Changed
+
+- 2026-07-11: Classified `gc_text_files.sqlite` as a reproducible local catalog excluded from Git while retaining the transcripts, schema, queries, builder, tests, and documentation as canonical version-controlled source.
+- 2026-07-09: Clarified that `gc_text_files.sqlite` is the sole authoritative generated catalog filename.
+- 2026-07-09: Made `make clean` succeed when no matching Python bytecode or SQLite sidecar files are present.
+- 2026-07-09: Rebuilt the generated index after the approved AI category path normalization from `GC GPT-5.5/GC AI-ML` to `GC GPT-5.5/GC AI`.
+- 2026-07-08: Rebuilt the generated index after the approved path-only normalization from `GC GPT-5.5/GC AI:ML` to `GC GPT-5.5/GC AI-ML`.
+- 2026-07-07: Updated `EXTRACTION_RULES_VERSION` to `2026-07-07.1`.
+- 2026-07-07: Broadened Markdown role-heading recognition from only `##` headings to `##` through `######` role headings.
+- 2026-07-07: Excluded inactive Superpower `<details>` blocks whose summary begins `Alternative branch:` from primary active-path turn counts.
+- 2026-07-07: Preserved active `<details open>` current-branch material as countable transcript content.
+- 2026-07-07: Added local GPT-OSS/Ollama metadata-quality handling so local runs may be classified as complete without `AI-GENERATED TITLE` when required local runtime metadata is present.
+- 2026-05-16: Updated `EXTRACTION_RULES_VERSION` to `2026-05-16.1`.
+- 2026-05-16: Normalized Markdown turn counting so `## Thoughts` sections and consecutive assistant fragments do not inflate `assistant_turns` in current ChatGPT Markdown exports.
+
+### Documentation
+
+- 2026-07-11: Documented clean-clone source validation, local database rebuilding, private repository scope, and transcript immutability enforcement.
+- 2026-07-09: Documented that no `gc_text_index.db` alias or placeholder is used by the index package.
+- 2026-07-07: Documented active-path Markdown turn counting, inactive Superpower alternative-branch exclusion, local GPT-OSS/Ollama metadata-quality behavior, and the `test` maintenance target.
+- 2026-05-16: Documented the immutable source-transcript policy for archived `.md` and legacy `.txt` files under `GC TEXT FILES`.
+- 2026-05-16: Clarified that the index package may rebuild generated artifacts inside `GC TEXT FILES/GC INDEX` but must not modify, overwrite, rename, move, or delete archived transcript files elsewhere under `GC TEXT FILES`.
+- 2026-05-16: Updated maintenance workflow language to describe rebuilds after new official additions or approved external archival reorganizations rather than transcript edits.
+- 2026-05-16: Documented normalized Markdown turn counting and added turn-count confirmation to the new-session review workflow.
+
+### Validation
+
+- 2026-07-11: Confirmed Git scope and transcript-immutability safeguards pass for the staged private-repository baseline.
+- 2026-07-11: Rebuilt and validated the ignored local database with `session_file_count = 429`, `schema_version = 4`, and `extraction_rules_version = 2026-07-07.1`.
+- 2026-07-11: Confirmed all 429 archived transcript SHA-256 checksums were unchanged during local Git preparation.
+- 2026-07-09: Confirmed `session_file_count = 428`, with no stale `GC AI-ML` paths and all three unchanged GPT-5.5 AI transcripts cataloged under `GC GPT-5.5/GC AI`.
+- 2026-07-09: Confirmed database integrity and the index-builder regression tests after the AI category path normalization.
+- 2026-07-08: Confirmed `session_file_count = 428`, including all three unchanged transcripts now cataloged under `GC GPT-5.5/GC AI-ML`.
+- 2026-07-08: Confirmed database integrity and the index-builder regression tests after the path normalization.
+- 2026-07-07: Rebuilt `gc_text_files.sqlite`.
+- 2026-07-07: Confirmed `schema_version = 4`.
+- 2026-07-07: Confirmed `extraction_rules_version = 2026-07-07.1`.
+- 2026-07-07: Confirmed `session_file_count = 427`.
+- 2026-07-07: Confirmed database integrity with `PRAGMA integrity_check`.
+- 2026-07-07: Confirmed the affected sessions `What_is_nothing.md`, `Zeroth_Generation_Programming.md`, and the two GPT-OSS Big Bang extra-chat files index with `user_turns = 35`, `assistant_turns = 35`, and `metadata_quality = complete`.
+- 2026-07-07: Confirmed index-builder regression tests pass.
+- 2026-05-16: Confirmed `schema_version = 4`.
+- 2026-05-16: Confirmed `extraction_rules_version = 2026-05-16.1`.
+- 2026-05-16: Confirmed `session_file_count = 398`.
+- 2026-05-16: Confirmed the new current-convention GPT-5.5 Markdown session indexes with `user_turns = 35`, `assistant_turns = 35`, `timestamp_convention_status = current`, and `current_convention_status = current`.
+- 2026-05-16: Confirmed database integrity with `PRAGMA integrity_check`.
+
+### Removed
+
+- 2026-07-09: Removed the unused zero-byte `gc_text_index.db` file; it was not referenced by the builder, schema, Makefile, documentation, or applications.
+
+## [1.4.0] - 2026-05-14
+
+### Added
+
+- Promoted the SQLite index package as the official local archival catalog for Grand Chronology session files.
+- Added schema version 4 fields for detailed timestamp classification:
+  - `timestamp_convention_status`
+  - `timestamp_consistency_status`
+  - `current_convention_status`
+- Added Verifier-aligned timestamp convention statuses: `current`, `transitional_pre_unix_timestamp`, `transitional_fractional_iso8601`, `legacy_mixed_offset_iso8601`, `legacy_partial_timestamp`, `legacy_text_only_timestamp`, `missing_timestamp`, and `unrecognized_timestamp`.
+- Added indexes for the new timestamp classification fields.
+
+### Changed
+
+- Updated `EXTRACTION_RULES_VERSION` to `2026-05-14.2`.
+- Preserved the broad `timestamp_convention` field while adding more precise timestamp status fields for audit and review.
+- Updated saved queries, Makefile timestamp summaries, README, user guide, and local agent instructions to use the new timestamp status vocabulary.
+
+### Validation
+
+- Rebuilt `gc_text_files.sqlite`.
+- Confirmed `schema_version = 4`.
+- Confirmed `extraction_rules_version = 2026-05-14.2`.
+- Confirmed `session_file_count = 397`.
+- Confirmed database integrity with `PRAGMA integrity_check`.
+- Confirmed recent GPT-5.5 transitional timestamp files classify as `transitional_pre_unix_timestamp` with `mixed_offset_iso8601` consistency status.
+
+## [1.3.3] - 2026-05-14
+
+### Added
+
+- Added a local `AGENTS.md` for the SQLite index package.
+- Documented index-specific standards for archival integrity, conservative metadata parsing, versioning, validation, generated-file handling, and documentation synchronization.
+
+### Changed
+
+- Updated the local `Makefile` path check to require `AGENTS.md`.
+- Updated `README.md` and `USER_GUIDE.md` to list `AGENTS.md` in the index package contents.
+
+### Validation
+
+- Verified `make check`.
+- No database rebuild was required because this change affects local contributor instructions and documentation only.
+
+## [1.3.2] - 2026-05-14
+
+### Added
+
+- Added a local `Makefile` for the SQLite index package.
+- Added Makefile targets for rebuilds, validation, package checks, metadata review, metadata-quality summaries, metadata-gap summaries, timestamp classification summaries, recent-session review, duplicate-checksum review, duplicate-timestamp review, saved-query execution, and local cleanup.
+
+### Changed
+
+- Updated `README.md` to document the Makefile and its common targets.
+- Updated `USER_GUIDE.md` to add a Makefile workflow section.
+
+### Validation
+
+- Verified `make help`.
+- Verified `make validate`.
+- Verified `make check`.
+- No database rebuild was required for the Makefile addition itself.
+
+## [1.3.1] - 2026-05-14
+
+### Added
+
+- Added a directory-specific `.gitignore` for `GC TEXT FILES/GC INDEX`.
+- Added ignore rules for transient SQLite sidecars, Python caches, test caches, local backup files, and scratch export folders.
+
+### Changed
+
+- Updated `README.md` and `USER_GUIDE.md` to list the local `.gitignore` in the index package contents.
+
+### Notes
+
+- The canonical generated database file, `gc_text_files.sqlite`, remains visible and is not ignored by the index-specific `.gitignore`.
+- No database rebuild was required because this change affects only repository hygiene and documentation.
+
+## [1.3.0] - 2026-05-14
+
+### Added
+
+- Added `USER_GUIDE.md` as a practical guide for rebuilding, validating, querying, and maintaining the SQLite index.
+- Added `extraction_rules_version` to `index_metadata` so parsing-rule changes can be audited independently from schema changes.
+- Added `SCHEMA_VERSION` and `EXTRACTION_RULES_VERSION` constants to `build_gc_text_index.py`.
+- Added a build-metadata query to `gc_queries.sql`.
+
+### Changed
+
+- Updated `README.md` to document the distinction between `schema_version` and `extraction_rules_version`.
+- Updated `README.md` to list `USER_GUIDE.md` in the index directory contents.
+- Renumbered saved query sections in `gc_queries.sql` after adding the build-metadata query.
+
+### Validation
+
+- Rebuilt `gc_text_files.sqlite`.
+- Confirmed `schema_version = 3`.
+- Confirmed `extraction_rules_version = 2026-05-14.1`.
+- Confirmed `session_file_count = 397`.
+- Confirmed database integrity with `PRAGMA integrity_check`.
+
+## [1.2.0] - 2026-05-14
+
+### Added
+
+- Added expanded legacy metadata parsing for early `.txt` Grand Chronology session files.
+- Added parsing support for compact `>> USER:` metadata lines.
+- Added parsing support for legacy metadata labels, including `AI:`, `TITLE OF CONVERSATION`, and `AUTO-GENERATED CONVERSATION TITLE`.
+- Added parsing support for selected assistant-generated metadata bullet summaries.
+- Added fallback topic extraction from legacy title fields, compact timestamp metadata, and the first canonical user prompt.
+- Added support for legacy `>> USER:` and `>> ASSISTANT:` turn counting.
+
+### Changed
+
+- Improved timestamp extraction for compact one-line timestamp metadata.
+- Improved timestamp extraction for split legacy timestamp blocks in which later assistant echoes place RFC 2822, ISO 8601, or Unix timestamp values on separate lines.
+- Prevented bracketed archival timestamp markers from being misclassified as session topics.
+- Made metadata-quality classification source-format aware so legacy text records are not penalized for lacking a developer field when that field was not present in the older text export convention.
+- Updated `README.md` to describe the supported legacy metadata extraction scope.
+- Updated `gc_queries.sql` to summarize remaining incomplete metadata patterns.
+
+### Validation
+
+- Rebuilt `gc_text_files.sqlite`.
+- Confirmed all indexed session files had parseable ISO 8601 timestamps.
+- Improved text-file metadata classification from `29 complete`, `148 partial`, and `86 minimal` to `190 complete`, `73 partial`, and `0 minimal`.
+- Confirmed database integrity with `PRAGMA integrity_check`.
+
+## [1.1.0] - 2026-05-14
+
+### Added
+
+- Added `.txt` session-file indexing alongside Markdown session-file indexing.
+- Added `file_extension` and `source_format` fields to distinguish Markdown and legacy text records.
+- Added legacy text metadata extraction for earlier Grand Chronology session exports.
+- Added schema version 3 metadata.
+
+### Changed
+
+- Updated the builder to scan both `.md` and `.txt` files under `GC TEXT FILES`, excluding the index directory itself.
+- Updated saved queries and documentation to report counts by source format.
+
+### Validation
+
+- Rebuilt `gc_text_files.sqlite` with `397` indexed session files:
+  - `134` Markdown records.
+  - `263` text records.
+- Confirmed database integrity with `PRAGMA integrity_check`.
+
+## [1.0.0] - 2026-05-13
+
+### Added
+
+- Created the initial local SQLite index package for Grand Chronology session files.
+- Added `gc_text_files.sqlite` as the generated catalog database.
+- Added `gc_schema.sql` as the reproducible database schema.
+- Added `gc_queries.sql` as a saved query companion for recurring inventory, audit, search, and export-style review.
+- Added `build_gc_text_index.py` to rebuild the database from archived session files.
+- Added `README.md` as the technical reference for the index package.
+- Added full-text search through the `sessions_fts` virtual table.
+- Added checksum, file statistics, path-derived metadata, timestamp fields, turn counts, metadata quality labels, and transcript body text indexing.
+
+### Changed
+
+- Advanced the database schema through early timestamp-metadata refinements before schema version 3.
+
+### Validation
+
+- Initial Markdown-only index contained `134` Markdown session records.
+- Confirmed database integrity with `PRAGMA integrity_check`.

@@ -1,0 +1,211 @@
+from __future__ import annotations
+
+import hashlib
+import sqlite3
+import tempfile
+import unittest
+from datetime import datetime, timezone
+from pathlib import Path
+
+from gc_mcp_server.config import Settings
+from gc_mcp_server.index_store import IndexStore
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
+SCHEMA_PATH = PROJECT_ROOT / "GC TEXT FILES" / "GC INDEX" / "gc_schema.sql"
+
+
+def _insert_session(conn: sqlite3.Connection, root: Path, *, session_id: int = 1) -> None:
+    text_root = root / "GC TEXT FILES"
+    transcript = text_root / "GC GPT-5.5" / "GC TEST" / "2026-1-1 0-0-0-Test.md"
+    transcript.parent.mkdir(parents=True, exist_ok=True)
+    body = """
+## USER
+What is Test?
+
+## ASSISTANT
+Test is a controlled sample transcript.
+
+## USER
+Could you please explain Test in depth?
+
+## ASSISTANT
+This sample is used for read-only MCP server tests.
+""".strip()
+    transcript.write_text(body, encoding="utf-8")
+    transcript_bytes = body.encode("utf-8")
+    modified_at = datetime.fromtimestamp(transcript.stat().st_mtime, timezone.utc)
+    modified_at_text = modified_at.replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+    values = {
+        "id": session_id,
+        "generation_folder": "GC GPT-5.5",
+        "topic_folder": "GC TEST",
+        "collection_folder": None,
+        "archive_status": "topic_folder",
+        "topic": "TEST",
+        "conversation_title": "Test Conversation",
+        "ai_generated_title": "Test Explained",
+        "assistant": "ChatGPT",
+        "developer": "OpenAI",
+        "user_name": "John Blattner",
+        "chat_url": None,
+        "file_extension": "md",
+        "source_format": "markdown",
+        "filename": transcript.name,
+        "relative_path": "GC GPT-5.5/GC TEST/2026-1-1 0-0-0-Test.md",
+        "absolute_path": str(transcript),
+        "timestamp_text": None,
+        "timestamp_rfc2822": None,
+        "timestamp_iso8601": "2026-01-01T05:00:00Z",
+        "unix_timestamp": 1767243600,
+        "timestamp_timezone_abbrev": "EST",
+        "timestamp_utc_offset": "-05:00",
+        "timestamp_iso_precision": "seconds",
+        "timestamp_closing_request_present": 1,
+        "timestamp_convention": "current",
+        "timestamp_convention_status": "current",
+        "timestamp_consistency_status": "offset_consistent",
+        "current_convention_status": "current",
+        "session_date": "2026-01-01",
+        "filename_timestamp": "2026-1-1 0-0-0",
+        "file_size_bytes": len(transcript_bytes),
+        "file_modified_at": modified_at_text,
+        "sha256": hashlib.sha256(transcript_bytes).hexdigest(),
+        "line_count": len(body.splitlines()),
+        "word_count": len(body.split()),
+        "char_count": len(body),
+        "user_turns": 2,
+        "assistant_turns": 2,
+        "body_text": body,
+        "metadata_quality": "complete",
+        "notes": None,
+        "indexed_at": "2026-01-01T05:00:00Z",
+    }
+    columns = ", ".join(values)
+    placeholders = ", ".join("?" for _ in values)
+    conn.execute(f"INSERT INTO sessions ({columns}) VALUES ({placeholders})", list(values.values()))
+    conn.execute(
+        """
+        INSERT INTO sessions_fts(rowid, topic, conversation_title, ai_generated_title, filename, body_text)
+        VALUES (?, ?, ?, ?, ?, ?)
+        """,
+        (
+            session_id,
+            values["topic"],
+            values["conversation_title"],
+            values["ai_generated_title"],
+            values["filename"],
+            body,
+        ),
+    )
+
+
+class IndexStoreTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        self.db = self.root / "GC TEXT FILES" / "GC INDEX" / "gc_text_files.sqlite"
+        self.db.parent.mkdir(parents=True, exist_ok=True)
+
+        conn = sqlite3.connect(self.db)
+        conn.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
+        conn.execute("INSERT INTO index_metadata(key, value) VALUES ('session_file_count', '1')")
+        _insert_session(conn, self.root)
+        conn.commit()
+        conn.close()
+
+        self.store = IndexStore(
+            Settings(
+                project_root=self.root,
+                index_db=self.db,
+                text_root=self.root / "GC TEXT FILES",
+                verifier_path=self.root / "GC APPS" / "GC VERIFIER" / "gc_verifier.py",
+            )
+        )
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def test_get_index_metadata(self) -> None:
+        metadata = self.store.get_index_metadata()
+        self.assertEqual(metadata["session_file_count"], "1")
+        self.assertEqual(metadata["access_mode"], "read_only")
+
+    def test_search_sessions(self) -> None:
+        result = self.store.search_sessions("controlled sample", limit=5)
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["results"][0]["topic"], "TEST")
+
+    def test_get_session_excerpt(self) -> None:
+        excerpt = self.store.get_session_excerpt("1", prompt_number=2, role="assistant")
+        self.assertIn("read-only MCP server tests", excerpt["assistant_response"]["text"])
+        self.assertEqual(excerpt["pairing_status"], "paired")
+        self.assertTrue(excerpt["pairing_diagnostics"]["adjacency_valid"])
+        self.assertEqual(excerpt["source_integrity"]["status"], "current")
+
+    def test_numeric_session_selector_accepts_int(self) -> None:
+        metadata = self.store.get_session_metadata(1)
+        self.assertEqual(metadata["topic"], "TEST")
+        self.assertEqual(metadata["source_integrity"]["checksum_status"], "match")
+        self.assertTrue(metadata["source_integrity"]["index_record_current"])
+
+    def test_source_integrity_detects_disk_content_change(self) -> None:
+        metadata = self.store.get_session_metadata(1)
+        transcript = Path(metadata["absolute_path"])
+        transcript.write_text(transcript.read_text(encoding="utf-8") + "\nChanged after indexing.", encoding="utf-8")
+
+        integrity = self.store.get_source_integrity(1)
+        self.assertEqual(integrity["status"], "content_changed")
+        self.assertEqual(integrity["checksum_status"], "mismatch")
+        self.assertFalse(integrity["content_current"])
+        self.assertFalse(integrity["index_record_current"])
+
+    def test_body_retrieval_includes_source_integrity(self) -> None:
+        body = self.store.get_session_excerpt(1, role="body", max_chars=100)
+        self.assertEqual(body["source_integrity"]["status"], "current")
+
+    def test_invalid_prompt_numbers_are_rejected_instead_of_clamped(self) -> None:
+        for invalid in (0, 36, -1, True, 1.5, "not-a-number"):
+            with self.subTest(invalid=invalid):
+                with self.assertRaisesRegex(ValueError, "1 through 35"):
+                    self.store.get_session_excerpt(1, prompt_number=invalid, role="pair")
+
+        with self.assertRaisesRegex(ValueError, "1 through 35"):
+            self.store.get_session_excerpt(1, prompt_number=36, role="body")
+
+    def test_malformed_turns_do_not_shift_later_prompt_pairing(self) -> None:
+        malformed = """
+## USER
+Prompt one.
+## ASSISTANT
+Answer one.
+## USER
+Prompt two has no response.
+## USER
+Prompt three.
+## ASSISTANT
+Answer three.
+""".strip()
+        conn = sqlite3.connect(self.db)
+        conn.execute("UPDATE sessions SET body_text = ? WHERE id = 1", [malformed])
+        conn.commit()
+        conn.close()
+
+        prompt_two = self.store.get_session_excerpt(1, prompt_number=2, role="pair")
+        prompt_three = self.store.get_session_excerpt(1, prompt_number=3, role="pair")
+
+        self.assertEqual(prompt_two["pairing_status"], "missing_adjacent_assistant")
+        self.assertIsNone(prompt_two["assistant_response"])
+        self.assertEqual(prompt_two["pairing_diagnostics"]["missing_assistant_prompt_numbers"], [2])
+        self.assertEqual(prompt_three["pairing_status"], "paired")
+        self.assertEqual(prompt_three["assistant_response"]["text"], "Answer three.")
+
+    def test_timestamp_audit(self) -> None:
+        audit = self.store.audit_timestamp_conventions()
+        self.assertEqual(audit["not_current_count"], 0)
+        self.assertEqual(audit["summary"][0]["timestamp_convention_status"], "current")
+
+
+if __name__ == "__main__":
+    unittest.main()

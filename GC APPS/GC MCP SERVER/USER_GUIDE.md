@@ -1,0 +1,242 @@
+# Grand Chronology MCP Server User Guide
+
+## Purpose
+
+Use the Grand Chronology MCP Server when an AI client needs structured, read-only access to the Grand Chronology archive. The server is intended for search, metadata inspection, timestamp audits, duplicate checks, and Verifier-backed summaries.
+
+It is not a replacement for the canonical methodology, the Runner, the Verifier GUI, GC NLP, or the SQLite index builder.
+
+## Basic Setup
+
+Install the MCP Python package:
+
+```bash
+cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER"
+python3 -m pip install -r requirements.txt
+```
+
+The dependency is pinned to `mcp==1.28.0` for reproducible local behavior.
+
+Run the local check before connecting an MCP client:
+
+```bash
+make check
+```
+
+## Starting the Server
+
+For local MCP clients that use stdio:
+
+```bash
+python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py"
+```
+
+For clients that use Streamable HTTP:
+
+```bash
+python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --transport streamable-http
+```
+
+Use the client-specific MCP configuration to point to the command above. Stdio is the recommended first transport for local desktop use.
+
+Generic stdio client command:
+
+```text
+Command: python3
+Arguments:
+  /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py
+```
+
+## Codex Host Setup
+
+Codex is configured as the first production MCP host for Grand Chronology.
+
+The active entry in `~/.codex/config.toml` is:
+
+```toml
+[mcp_servers.grand_chronology]
+command = "python3"
+args = ["/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py"]
+startup_timeout_sec = 30
+tool_timeout_sec = 120
+default_tools_approval_mode = "approve"
+```
+
+Verify the Codex configuration:
+
+```bash
+codex mcp get grand_chronology
+codex mcp list
+```
+
+Run a minimal acceptance check:
+
+```bash
+codex exec --ephemeral --skip-git-repo-check \
+  -C "/Users/john-blattner/Documents/GRAND CHRONOLOGY" \
+  -c mcp_servers.linear.enabled=false \
+  "Use the grand_chronology MCP server. Call gc_get_index_metadata and report only the session_file_count and access_mode. Do not inspect the filesystem."
+```
+
+Expected result as of July 9, 2026:
+
+```text
+session_file_count: 428
+access_mode: read_only
+```
+
+New Codex interactive sessions should load the server automatically. Existing already-open sessions may need to be restarted or refreshed before the new MCP tool list appears.
+
+## MCP Inspector Setup
+
+MCP Inspector was used as the first validation host. On this machine, `npx` was unavailable, so Inspector was run through the bundled Codex `pnpm` and Node runtime.
+
+Temporary setup:
+
+```bash
+rm -rf /tmp/gc-mcp-inspector
+mkdir -p /tmp/gc-mcp-inspector
+cd /tmp/gc-mcp-inspector
+PATH="/Users/john-blattner/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" \
+  /Users/john-blattner/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/pnpm \
+  add @modelcontextprotocol/inspector commander
+```
+
+Representative checks:
+
+```bash
+cd /tmp/gc-mcp-inspector
+
+PATH="/Users/john-blattner/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" \
+  /Users/john-blattner/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/pnpm \
+  exec mcp-inspector \
+  python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py" \
+  --cli --transport stdio --method tools/list
+
+PATH="/Users/john-blattner/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" \
+  /Users/john-blattner/.cache/codex-runtimes/codex-primary-runtime/dependencies/bin/pnpm \
+  exec mcp-inspector \
+  python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py" \
+  --cli --transport stdio --method tools/call \
+  --tool-name gc_get_index_metadata
+```
+
+## Typical Questions
+
+The server is useful for questions such as:
+
+1. Which sessions are classified as protocol errors?
+2. Which sessions do not use the current timestamp convention?
+3. What metadata is recorded for a specific transcript?
+4. Which sessions mention a search phrase?
+5. Are there duplicate ISO timestamps or duplicate checksums?
+6. What is the assistant response to a specific prompt number in a specific session?
+7. Does the Verifier classify an indexed Markdown transcript as structurally valid?
+
+## Session Selectors
+
+Tools that accept `session` support either:
+
+1. Numeric session id from the SQLite index.
+2. Relative path under `GC TEXT FILES`.
+
+Numeric ids may be passed as numbers or strings, depending on the MCP client.
+
+Example relative path format:
+
+```text
+GC GPT-5.5/GC AI/2026-4-25 10-51-58-What_is_AI.md
+```
+
+## Excerpt Retrieval
+
+Use `gc_get_session_excerpt` for bounded transcript retrieval.
+
+Common modes:
+
+| Parameters | Meaning |
+| --- | --- |
+| `role="pair", prompt_number=14` | Return the user prompt and assistant response for Prompt #14. |
+| `role="assistant", prompt_number=35` | Return the assistant summary for Prompt #35. |
+| `role="user", prompt_number=35` | Return the Prompt #35 metadata block. |
+| `role="body"` | Return the beginning of the full transcript body with a character limit. |
+
+The server enforces bounded output through `max_chars`.
+
+Prompt-specific retrieval accepts only Prompt #1 through Prompt #35. An integer outside that range is rejected; it is never silently changed to the nearest valid prompt number.
+
+Prompt pairs are formed in chronological order. The requested USER prompt is paired only with an immediately adjacent ASSISTANT message. If a malformed transcript omits an assistant response, the result reports `pairing_status: "missing_adjacent_assistant"` and does not substitute the next response. The `pairing_diagnostics` object also identifies all missing adjacent responses and orphan assistant messages found in the normalized transcript.
+
+## Index Freshness and Source Integrity
+
+Use `gc_get_session_metadata` or `gc_get_session_excerpt` when you need to confirm that a direct retrieval still agrees with the immutable source file on disk. Their `source_integrity` object compares:
+
+1. Indexed and on-disk SHA-256 checksums.
+2. Indexed and on-disk byte sizes.
+3. Indexed and on-disk modification times.
+
+Interpret the primary fields as follows:
+
+| Result | Meaning |
+| --- | --- |
+| `status: "current"` | Checksum, byte size, and modification time all match. |
+| `status: "metadata_changed"` | File content still matches, but an indexed filesystem attribute differs. |
+| `status: "content_changed"` | The indexed checksum and current source-file checksum differ. |
+| `content_current: true` | The indexed transcript content matches the source file on disk. |
+| `index_record_current: true` | Content, byte size, and modification time all match. |
+
+The server also reports safe failure states for a missing, unreadable, or out-of-scope source path. It does not rebuild the index or alter any source file.
+
+Excerpt content comes from the SQLite `body_text` field. When `content_current` is false, treat that indexed excerpt as stale until the index is rebuilt through the separately governed index package. List and search results are index-only and do not hash every result; retrieve an individual session to request a disk comparison.
+
+## Verification
+
+Use `gc_verify_transcript` to run the existing Verifier analyzer on an indexed Markdown transcript. This tool returns a compact structured result with:
+
+1. PASS or FAIL status.
+2. USER and ASSISTANT counts.
+3. Alternation status.
+4. Prompt #35 presence.
+5. Summary-request status.
+6. Prompt-stem mismatches.
+7. Timestamp convention diagnostics.
+8. Protocol summary fields.
+9. The Verifier-computed source SHA-256.
+10. Index-versus-disk integrity status, the Verifier-versus-index checksum comparison, and the Verifier-versus-disk checksum comparison.
+
+This tool does not modify the transcript and does not write report files.
+
+## Safety Rules
+
+The server is intentionally read-only.
+
+Do not add tools that:
+
+1. Modify archived transcripts.
+2. Move archived transcripts.
+3. Rename archived transcripts.
+4. Delete archived transcripts.
+5. Execute arbitrary SQL.
+6. Execute arbitrary shell commands.
+7. File official sessions automatically.
+
+If future report-generation tools are added, they should write only to a documented safe output directory outside official transcript folders.
+
+## Maintenance
+
+Run:
+
+```bash
+make check
+```
+
+When `mcp` is installed, the test suite verifies that the server registers its expected tools, static resources, and session metadata resource template.
+
+Before changing tool behavior, update:
+
+1. `README.md`
+2. `USER_GUIDE.md`
+3. `CHANGELOG.md`
+4. `AGENTS.md` if agent obligations change
+
+If the SQLite index schema changes, update the MCP server only after the index package documentation and schema are updated.

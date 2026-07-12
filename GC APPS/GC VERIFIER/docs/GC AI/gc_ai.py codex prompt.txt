@@ -1,0 +1,52 @@
+You are Codex running in /Users/john-blattner/Documents/AI/GRAND CHRONOLOGY.
+
+Goal
+Create a NEW standalone program in /Users/john-blattner/Documents/AI/GRAND CHRONOLOGY/GC AI named gc_ai.py: an advanced AI/ML/QA/NLP application dedicated to analyzing Grand Chronology .md files. It must be independent of gc_verify_v2.py and its build scripts.
+
+Required reading
+- GC ARCHIVE/GC 2026/GC GUIDELINES.txt (format rules and metadata expectations)
+- GC VERIFIER/GC_VERIFIER_CHANGELOG.md (use 2.2.0 “Abandoned” section as prior AI feature reference, but you are not limited to it)
+- Sample files for validation:
+  - GC TEXT FILES/GC GPT-5.2/GC COSMOLOGY/2026-1-1 2-54-25-Big_Bang_Explained.md
+  - GC TEXT FILES/GC GPT-5.2/GC COSMOLOGY/2026-1-3 2-38-53-Planck_Epoch_Overview.md
+  - GC TEXT FILES/GC GPT-5.2/GC COSMOLOGY/2026-1-4 23-33-14-Grand_Unification_Epoch.md
+
+Scope
+- Build an AI-first analysis tool for GC markdown exports.
+- Implement AI/ML/QA/NLP capabilities such as:
+  - Semantic alignment (prompt↔response, summary↔thread, outline↔thread)
+  - Question answering coverage (extractive answers + coverage scoring)
+  - NLI entailment/contradiction checks (response vs guidelines or reference snippets)
+  - RAG-style retrieval of supporting passages
+  - Topic/keyword extraction and clustering across responses
+  - Entity/time expression extraction and timeline signals
+  - Optional embedding index export for semantic search (qa_index.json)
+- “QA” here means question answering, not quality assurance.
+
+Program behavior
+- Parse Grand Chronology .md files using the canonical format.
+- Produce AI/NLP outputs only (no protocol/QA pass-fail).
+- Outputs should include:
+  - Summary JSON/CSV/HTML (PDF optional if ReportLab is present)
+  - Per-file JSON/CSV with AI/NLP fields
+  - Optional run_log.txt
+- Do NOT hard-code any output folder. Prompt the user to choose an export destination (same behavior as gc_verify_v2.py).
+- Degrade gracefully if a model is missing (warn and skip, do not crash).
+
+Model handling
+- Prefer local/offline models when available.
+- If models are missing, auto-download them without prompting and cache locally.
+- If network is unavailable, log warnings and skip those features rather than crashing.
+- Provide clear model locations (e.g., GC AI/models/).
+
+Deliverables
+- New standalone script: GC AI/gc_ai.py
+- Dedicated requirements file for this program only
+- A short README/usage section explaining how to run it
+
+Constraints
+- Do NOT modify gc_verify_v2.py or its builder.
+- No GUI packaging required; CLI-first is preferred (GUI optional and must gracefully fall back if Tk is unavailable).
+
+Before coding
+- Summarize the chosen feature set and model stack, then proceed.
