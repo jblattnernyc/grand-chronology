@@ -2,6 +2,12 @@
 
 For the purposes of compiling an archive of ChatGPT conversations as part of a Grand Chronology. The sessions will follow a fixed 35-prompt template. The chronology will serve as a timeline of the history of everything – encompassing cosmology, astronomy, geology, archaeology, prehistory, and history. Following the examination of eras and timelines related to natural history, the focus will be placed on human history. This effort plans to synthesize the histories of the universe, the Earth, and all of its inhabitants in a concise manner. This Grand Chronology serves as an educational tool that uses generative artificial intelligence to expedite the process of tracing and categorizing the components of our cosmos and the human experience across time. It will track major developments in science and technology that enriched our understanding of matter and everything around us. It will tackle the periodization of eternity and the historiography of millennia.
 
+## PROJECT HISTORY AND RECOGNITION
+
+The Grand Chronology methodology originated in 2023 and developed through a sequence of increasingly standardized AI-assisted research workflows. In 2025, John Blattner developed and submitted a Python software toolchain comprising the Grand Chronology Template Generator, Runner, and Verifier as his Final Project for CS50x, Harvard University's online offering of *CS50: Introduction to Computer Science*.
+
+Grand Chronology was subsequently selected for inclusion in the official [CS50x Gallery of Final Projects](https://cs50.harvard.edu/x/gallery/). The CS50x submission represents a major software-productization and institutional-recognition milestone within the project's longer history; it does not represent the conceptual origin of the Grand Chronology methodology.
+
 ## FRAMEWORK
 
 The Grand Chronology will follow a framework that outlines the entirety of the past beginning with the Big Bang. From this starting point, the Grand Chronology will explore the time periods within the following:
@@ -451,7 +457,7 @@ python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --help
 2. Keep source code in the relevant `GC APPS` application directory.
 3. Keep build scripts in the relevant application builder directory.
 4. Preserve historical source snapshots through archive files rather than active methodology documentation.
-5. Update this guidelines file only for workflow, methodology, canonical path, or validation-contract changes.
+5. Update this guidelines file only for workflow, methodology, canonical path, validation-contract, or high-level project-provenance changes.
 
 ## EXAMPLES OF VARIATIONS IN METHODOLOGIES OF HISTORIOGRAPHICAL PERIODIZATION
 

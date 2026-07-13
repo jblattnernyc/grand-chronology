@@ -91,7 +91,7 @@ Use these local documents for orientation:
 |---|---|
 | `AGENTS.md` | Local governance, authority order, and non-negotiable boundaries. |
 | `USER_GUIDE.md` | User-facing guide for preserved-inactive review, restoration, and reopened-development requirements. |
-| `SKILLS.md` | Specialized competencies and controls for this implementation. |
+| `SKILL.md` | Codex workflow for preservation-safe maintenance, auditing, testing, and explicitly authorized reopening. |
 | `PLANS.md` | Historical planning status, design phases, and ceased-development rationale. |
 | `CHANGELOG.md` | Implementation history and documented status changes. |
 | `docs/HOST_RESOURCE_SAFETY.md` | Host-safety policy and final safety observations. |

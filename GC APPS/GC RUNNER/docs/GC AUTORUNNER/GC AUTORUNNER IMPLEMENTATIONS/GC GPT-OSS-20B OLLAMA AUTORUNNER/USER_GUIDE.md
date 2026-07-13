@@ -27,7 +27,7 @@ Use this guide together with:
 2. `/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md`
 3. This implementation's `AGENTS.md`
 4. This implementation's `README.md`
-5. This implementation's `SKILLS.md`
+5. This implementation's `SKILL.md`
 6. `docs/HOST_RESOURCE_SAFETY.md`
 7. `docs/PILOT_RESTART_PLAN.md`
 
@@ -107,7 +107,7 @@ Important files and folders:
 |---|---|
 | `AGENTS.md` | Local agent and contributor rules. |
 | `README.md` | Preserved implementation overview and status. |
-| `SKILLS.md` | Required competencies and controls. |
+| `SKILL.md` | Codex workflow for preservation-safe maintenance, auditing, testing, and explicitly authorized reopening. |
 | `PLANS.md` | Historical planning status and design decisions. |
 | `CHANGELOG.md` | Implementation history and cessation record. |
 | `gc_ollama_autorunner.py` | CLI entry point. |
@@ -219,7 +219,7 @@ rule was central to the post-incident safety design.
 
 Use this workflow while the implementation remains inactive:
 
-1. Read `README.md`, `AGENTS.md`, `SKILLS.md`, and this guide.
+1. Read `README.md`, `AGENTS.md`, `SKILL.md`, and this guide.
 2. Review `docs/HOST_RESOURCE_SAFETY.md` and `docs/PILOT_RESTART_PLAN.md`.
 3. Inspect relevant run-local sidecars.
 4. Confirm that any draft under `GC TEXT FILES` has already been manually
@@ -408,4 +408,3 @@ For preservation-safe work on this implementation, confirm:
 6. Any checks performed are non-generative unless reopening was explicitly
    approved.
 7. The final report states what changed and what was verified.
-

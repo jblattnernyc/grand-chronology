@@ -29,20 +29,19 @@ Use the following files and folders as the main orientation points.
 | `USER_GUIDE.md` | Day-to-day workflow for operating the project archive. |
 | `GIT_RECOVERY.md` | Private-repository recovery boundary and temporary-clone validation procedure. |
 | `AGENTS.md` | Repository-level instructions for AI agents and contributors. |
+| `skills/grand-chronology/` | Repository-owned Codex skill source and interface metadata. |
 | `GC TEXT FILES/` | Session-file archive containing current Markdown exports and preserved legacy text exports. |
 | `GC TEXT FILES/GC INDEX/` | Official local SQLite index package for searching, auditing, and reviewing archived session files. |
-| `GC QUEUES/` | Topic queues and planning materials. |
 | `GC APPS/` | Working applications. |
 | `GC ARCHIVE/` | Historical project material and superseded documentation snapshots. |
 
 ### Git Repository and Backup Boundary
 
-The private Git repository includes the root methodology and documentation, `GC APPS` source and active builder files, archived transcripts and spreadsheet indexes under `GC TEXT FILES`, and reproducible index source under `GC TEXT FILES/GC INDEX`.
+The private Git repository includes the root methodology and documentation, the repository-owned Grand Chronology Codex skill, `GC APPS` source and active builder files, archived transcripts and spreadsheet indexes under `GC TEXT FILES`, and reproducible index source under `GC TEXT FILES/GC INDEX`.
 
 The following remain local and are not restored by cloning the private repository:
 
 - `GC ARCHIVE`
-- `GC QUEUES`
 - `GC PUBLIC EDITION`, which is maintained as an independent public repository
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`, which is rebuilt locally
 - Downloaded NLP models, virtual environments, build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
@@ -60,6 +59,28 @@ make git-hooks-install
 The hook protects `main` against deletion and non-fast-forward pushes, scans for high-confidence credential patterns, checks transcript immutability against the remote branch, and runs the full project and SQLite validation. This local protection applies only to clones in which the hook has been activated.
 
 The current private repository does not have server-side `main` protection under its present GitHub plan. Every new clone must therefore run `make git-hooks-install` before it is permitted to push `main`.
+
+### Codex Skill Activation After Cloning
+
+A clone restores the repository-owned skill source at `skills/grand-chronology`, but it does not recreate the local Codex discovery link in the user's home directory. From the Grand Chronology repository root, activate the skill with:
+
+```bash
+mkdir -p "$HOME/.codex/skills"
+if [ ! -e "$HOME/.codex/skills/grand-chronology" ] && \
+   [ ! -L "$HOME/.codex/skills/grand-chronology" ]; then
+  ln -s "$PWD/skills/grand-chronology" \
+    "$HOME/.codex/skills/grand-chronology"
+fi
+```
+
+If the destination already exists, inspect it before changing it. Do not overwrite an unrelated directory or skill installation. Verify the active link with:
+
+```bash
+readlink "$HOME/.codex/skills/grand-chronology"
+test -f "$HOME/.codex/skills/grand-chronology/SKILL.md"
+```
+
+The repository copy is the version-controlled source of truth. The path under `~/.codex/skills` should remain a symbolic link rather than an independently edited duplicate. A new Codex task or application reload may be required before a newly activated skill appears in the available-skills catalog.
 
 Run the deterministic clean-clone recovery test from a clean, synchronized `main` checkout:
 
@@ -88,7 +109,7 @@ Each application also has a local `Makefile` for routine source maintenance. Fro
 
 Before creating a new official session:
 
-1. Select the topic from `GC QUEUES/` or another approved research plan.
+1. Select a topic from the current research plan or established scholarly priorities.
 2. Confirm the correct model-generation folder under `GC TEXT FILES/`.
 3. Confirm the topic directory where the final transcript should be stored.
 4. Confirm the Microsoft Excel `.xlsx` spreadsheet index associated with that topic directory.

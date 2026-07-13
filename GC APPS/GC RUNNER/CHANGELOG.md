@@ -141,11 +141,11 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 - Formal distinction between exploratory topical overlap and strict recovery classification in historical provenance review.
 ### Documentation
 - Added third-pass archival artifacts:
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-59-12-Third_Pass_Gap_Assessment.md`
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-59-12-Third_Pass_Strict_Signature_Reconciliation.csv`
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-59-12-Third_Pass_Exploratory_Signature_Reconciliation.csv`
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-59-12-Third_Pass_Unresolved_Targets.csv`
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-59-12-Third_Pass_Summary.txt`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-59-12-Third_Pass_Gap_Assessment.md`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-59-12-Third_Pass_Strict_Signature_Reconciliation.csv`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-59-12-Third_Pass_Exploratory_Signature_Reconciliation.csv`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-59-12-Third_Pass_Unresolved_Targets.csv`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-59-12-Third_Pass_Summary.txt`
 
 ## [2.0.1] - 2026-02-22
 ### Added
@@ -157,8 +157,8 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 - Strengthened date anchoring for early generator milestones and related documentation snapshots.
 ### Documentation
 - Correlated this changelog update with the new historical synthesis artifacts:
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-9-39-Grand_Chronology_Master_Chronology_Report.md`
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-24-36-Grand_Chronology_Evidence_Ledger.csv`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-9-39-Grand_Chronology_Master_Chronology_Report.md`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-24-36-Grand_Chronology_Evidence_Ledger.csv`
 
 ## [2.0.0] - 2026-01-02
 ### Added
@@ -180,6 +180,12 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 - 2026-01-01: Final v2 build captured in build logs; v2 docs updated.
 - 2025-12-31: New timestamp template drafted; build_all_v2 run recorded.
 - 2025-12-27: First v2 PyInstaller build and DMG creation recorded.
+
+## CS50x Final Project submission milestone - 2025-10-02
+
+- The Grand Chronology Template Generator, Runner, and Verifier were packaged and submitted together as John Blattner's Final Project for CS50x, Harvard University's online offering of *CS50: Introduction to Computer Science*.
+- This submission marks the consolidation of the preexisting Grand Chronology methodology into a unified, documented Python software toolchain.
+- Grand Chronology was subsequently selected for inclusion in the official [CS50x Gallery of Final Projects](https://cs50.harvard.edu/x/gallery/).
 
 ## [1.0.0] - 2025-08-25
 ### Added

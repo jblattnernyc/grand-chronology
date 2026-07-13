@@ -32,7 +32,11 @@ INDEX_GIT_GUARD := $(INDEX_DIR)/check_git_repository.py
 INDEX_GIT_RECOVERY := $(INDEX_DIR)/run_git_recovery_test.py
 RECOVERY_ALLOW_SOURCE_CHANGES ?= 0
 
-DOCS := README.md GC_GUIDELINES.md AGENTS.md USER_GUIDE.md GIT_RECOVERY.md
+SKILL_DIR := $(ROOT)/skills/grand-chronology
+SKILL := $(SKILL_DIR)/SKILL.md
+SKILL_AGENT_CONFIG := $(SKILL_DIR)/agents/openai.yaml
+
+DOCS := README.md GC_GUIDELINES.md AGENTS.md USER_GUIDE.md GIT_RECOVERY.md skills/grand-chronology/SKILL.md
 INDEX_DOCS := \
 	GC\ TEXT\ FILES/GC\ INDEX/AGENTS.md \
 	GC\ TEXT\ FILES/GC\ INDEX/README.md \
@@ -70,6 +74,8 @@ paths-check: ## Confirm that active project files and application entry points e
 	@test -f "$(ROOT)/AGENTS.md"
 	@test -f "$(ROOT)/USER_GUIDE.md"
 	@test -f "$(ROOT)/GIT_RECOVERY.md"
+	@test -f "$(SKILL)"
+	@test -f "$(SKILL_AGENT_CONFIG)"
 	@test -f "$(INDEX_DIR)/AGENTS.md"
 	@test -f "$(INDEX_DIR)/README.md"
 	@test -f "$(INDEX_DIR)/USER_GUIDE.md"
@@ -372,6 +378,8 @@ docs: ## Print primary project and SQLite index documentation paths.
 	@printf "%s\n" "$(ROOT)/USER_GUIDE.md"
 	@printf "%s\n" "$(ROOT)/AGENTS.md"
 	@printf "%s\n" "$(ROOT)/GIT_RECOVERY.md"
+	@printf "%s\n" "$(SKILL)"
+	@printf "%s\n" "$(SKILL_AGENT_CONFIG)"
 	@printf "%s\n" "$(INDEX_DIR)/README.md"
 	@printf "%s\n" "$(INDEX_DIR)/USER_GUIDE.md"
 	@printf "%s\n" "$(INDEX_DIR)/AGENTS.md"

@@ -35,8 +35,8 @@ This changelog is compiled from gc_nlp.py, environment.yml, and documentation in
 ## [1.0.1] - 2026-02-22
 ### Added
 - Provenance linkage to the project-history artifacts documenting the methodology and template lineage that the NLP layer queries:
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-9-39-Grand_Chronology_Master_Chronology_Report.md`
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-24-36-Grand_Chronology_Evidence_Ledger.csv`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-9-39-Grand_Chronology_Master_Chronology_Report.md`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-24-36-Grand_Chronology_Evidence_Ledger.csv`
 - Documentation note clarifying that NLP retrieval/QA operates over a corpus shaped by the pre-application evolution of the fixed 35-prompt protocol.
 ### Clarification
 - No model, retrieval, or interface behavior changes in 1.0.1; this release is documentation/provenance only.

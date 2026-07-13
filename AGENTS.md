@@ -117,8 +117,8 @@ Reference timestamp pattern:
 
 ## Private Git Repository Policy
 
-1. Track the canonical methodology, project documentation, application source, active builder source and assets, archived transcripts, spreadsheet indexes, and reproducible SQLite index source.
-2. Do not track `GC ARCHIVE`, `GC QUEUES`, or `GC PUBLIC EDITION`; these local trees require separate backup coverage, and `GC PUBLIC EDITION` retains its own Git history.
+1. Track the canonical methodology, project documentation, repository-owned project skills, application source, active builder source and assets, archived transcripts, spreadsheet indexes, and reproducible SQLite index source.
+2. Do not track `GC ARCHIVE` or `GC PUBLIC EDITION`; these local trees require separate backup coverage, and `GC PUBLIC EDITION` retains its own Git history.
 3. Do not track the reproducible `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database, SQLite sidecars, downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, or Autorunner `outputs/runs` directories.
 4. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
 5. Run `make git-check` before committing. Run `make index-rebuild-check` when a local database must be generated or refreshed.
@@ -137,7 +137,7 @@ Rules:
 3. Use underscores in topic slug; avoid trailing punctuation.
 
 ## Required Session Workflow
-1. Select topic from queue or research plan (`/GC QUEUES`).
+1. Select a topic from the current research plan or established scholarly priorities.
 2. Generate and run the fixed 35 prompts.
 3. Insert Prompt #35 metadata block and live timestamp.
 4. Export chat as Markdown.
@@ -164,6 +164,16 @@ Rules:
 4. MCP Server:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py`
    - Purpose: Read-only MCP access to archive search, metadata inspection, timestamp audits, duplicate checks, and Verifier-backed transcript summaries.
+
+## Repository-Owned Codex Skill
+
+1. The repository-owned Grand Chronology skill source is:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/skills/grand-chronology/SKILL.md`
+2. Its Codex interface metadata is:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/skills/grand-chronology/agents/openai.yaml`
+3. The skill provides task routing and operational safeguards; it does not supersede `GC_GUIDELINES.md`, this file, or an applicable nested `AGENTS.md`.
+4. Track the repository-owned skill source in Git. Treat `~/.codex/skills/grand-chronology` as a local discovery link that must be recreated after cloning and must not become a second independently maintained copy.
+5. Do not make routine checks or recovery tests create or alter personal Codex configuration under `~/.codex`; local skill activation remains an explicit user setup operation.
 
 ## Quality Assurance Gates
 Before finalizing a session, verify:

@@ -4,6 +4,12 @@ Grand Chronology is an archival and historiographic project created by John Blat
 
 The project is designed for long-term scholarly reuse. Its core priorities are chronological clarity, methodological consistency, metadata integrity, and preservation of the original exported conversation record.
 
+## Project History and Recognition
+
+The Grand Chronology methodology originated in 2023 and developed through a sequence of increasingly standardized AI-assisted research workflows. In 2025, John Blattner developed and submitted a Python software toolchain comprising the Grand Chronology Template Generator, Runner, and Verifier as his Final Project for CS50x, Harvard University's online offering of *CS50: Introduction to Computer Science*.
+
+Grand Chronology was subsequently selected for inclusion in the official [CS50x Gallery of Final Projects](https://cs50.harvard.edu/x/gallery/). The CS50x submission represents a major software-productization and institutional-recognition milestone within the project's longer history; it does not represent the conceptual origin of the Grand Chronology methodology.
+
 ## Authoritative Documents
 
 - `GC_GUIDELINES.md` is the canonical methodology for Grand Chronology sessions, metadata, folder taxonomy, and application responsibilities.
@@ -18,8 +24,8 @@ If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`
 
 - `GC TEXT FILES/` stores official and supplementary Grand Chronology session files, including current Markdown exports and preserved legacy text exports.
 - `GC TEXT FILES/GC INDEX/` contains the official local SQLite index package for searching, auditing, and reviewing archived session files.
-- `GC QUEUES/` stores topic queues and planning material for future sessions.
 - `GC APPS/` stores working Grand Chronology applications.
+- `skills/grand-chronology/` stores the repository-owned Grand Chronology Codex skill and its interface metadata.
 - `GC ARCHIVE/` preserves historical project material and superseded documentation snapshots.
 - `GC_GUIDELINES.md` defines the canonical project methodology.
 - `USER_GUIDE.md` defines the day-to-day operating workflow.
@@ -27,10 +33,9 @@ If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`
 
 ### Private Git Repository Boundary
 
-The private Grand Chronology Git repository tracks the canonical methodology, application source and active builders, archived transcripts, spreadsheet indexes, and reproducible SQLite index source. The following local workspace trees are intentionally excluded from the private repository and require separate backup coverage:
+The private Grand Chronology Git repository tracks the canonical methodology, project documentation, repository-owned Codex skill, application source and active builders, archived transcripts, spreadsheet indexes, and reproducible SQLite index source. The following local workspace trees are intentionally excluded from the private repository and require separate backup coverage:
 
 - `GC ARCHIVE/`
-- `GC QUEUES/`
 - `GC PUBLIC EDITION/`, which retains its own independent public Git history
 
 The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, build products, historical builder snapshots, generated audit reports, and Autorunner `outputs/runs` directories remain untracked.
@@ -117,6 +122,12 @@ Each working application has its own local `AGENTS.md`, `README.md`, and `CHANGE
 
 Each working application also has a local `Makefile` for source-level maintenance. These local Makefiles provide `help`, `run`, `check`, `python-check`, `docs-check`, `clean-preview`, and `clean` targets. The Runner and Verifier Makefiles also delegate to their tracked macOS builder scripts through `build`, `build-app`, and `build-dmg`; both expose version-related maintenance where applicable. The GC NLP Makefile includes `env-check` for validating its environment definition files. The GC MCP Server Makefile includes `test` and `run-http` targets.
 
+## Grand Chronology Codex Skill
+
+The repository-owned Codex skill is located at `skills/grand-chronology`. It directs Codex to the canonical methodology and applicable `AGENTS.md` files, enforces transcript immutability, routes work across the Runner, Verifier, NLP, MCP server, SQLite index, and spreadsheet workflows, and preserves the distinction between archival integrity, protocol conformance, and scholarly validation.
+
+The skill does not replace `GC_GUIDELINES.md`, the root `AGENTS.md`, or an applicable nested `AGENTS.md`. Those documents retain their established authority. The repository stores the skill source, while a local symbolic link under `~/.codex/skills/grand-chronology` makes the same source discoverable to Codex. See `USER_GUIDE.md` for post-clone activation instructions.
+
 ## Quick Commands
 
 Run from the repository root:
@@ -153,7 +164,7 @@ The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`,
 
 ## Standard Workflow
 
-1. Select a topic from `GC QUEUES/` or another approved research plan.
+1. Select a topic from the current research plan or established scholarly priorities.
 2. Use Grand Chronology Runner to guide the fixed 35-prompt sequence.
 3. Insert the Prompt #35 metadata block in ChatGPT, then insert the terminal Time Stamper line as the final line.
 4. Export the conversation as Markdown.

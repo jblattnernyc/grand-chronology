@@ -30,7 +30,6 @@ ZERO_OID = "0" * 40
 
 EXCLUDED_CLONE_PATHS = (
     Path("GC ARCHIVE"),
-    Path("GC QUEUES"),
     Path("GC PUBLIC EDITION"),
     DATABASE_PATH,
     Path("GC APPS/GC RUNNER/docs/Grand Chronology Runner v1 Builder"),

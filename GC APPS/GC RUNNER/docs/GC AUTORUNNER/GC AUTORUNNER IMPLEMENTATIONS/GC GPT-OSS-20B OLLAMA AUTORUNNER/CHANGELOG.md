@@ -224,6 +224,10 @@ their own historical documentation where present.
 
 ### Changed
 
+- Replaced the competency-oriented `SKILLS.md` with a valid, discoverable
+  `SKILL.md` that defines preservation-safe Codex workflows, protocol and
+  Prompt #35 controls, run-evidence interpretation, non-generative validation,
+  and the explicit reopening gate.
 - Reclassified the active Autorunner direction away from ChatGPT desktop
   automation and toward local Ollama transcript generation.
 - Established staged output and manual archival approval as the expected

@@ -43,7 +43,7 @@ this order:
 2. Repository-level agent instructions:
    `AGENTS.md`
 3. This directory-level `AGENTS.md`
-4. This directory's `README.md`, `USER_GUIDE.md`, `SKILLS.md`, `PLANS.md`,
+4. This directory's `README.md`, `USER_GUIDE.md`, `SKILL.md`, `PLANS.md`,
    and `CHANGELOG.md`
 
 If any local Autorunner instruction conflicts with `GC_GUIDELINES.md`, the

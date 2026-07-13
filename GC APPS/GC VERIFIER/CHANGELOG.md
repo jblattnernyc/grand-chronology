@@ -147,8 +147,8 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 ## [2.1.1] - 2026-02-22
 ### Added
 - Provenance linkage to the newly documented project-history artifacts for cross-application consistency:
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-9-39-Grand_Chronology_Master_Chronology_Report.md`
-  - `GC ARCHIVE/GC 2026/2026-2-22 5-24-36-Grand_Chronology_Evidence_Ledger.csv`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-9-39-Grand_Chronology_Master_Chronology_Report.md`
+  - `GC ARCHIVE/GC 2026/GC HISTORY/2026-2-22 5-24-36-Grand_Chronology_Evidence_Ledger.csv`
 - Documentation note that the Verifier's 35x35 and Prompt #35 checks operationalize standards that were methodologically developed before the Verifier codebase existed.
 ### Clarification
 - No runtime behavior changes in 2.1.1; this release records historical and provenance context only.
@@ -270,6 +270,12 @@ These features were implemented and then removed due to packaging/runtime comple
 - 2025-12-28: GC GUIDELINES snapshot embedded the gc_verify.py source.
 - 2025-12-27: CLI and Textual variants created alongside the v2 core.
 - 2025-12-27: Legacy gc_verify.py run captured for baseline comparison before v2 packaging.
+
+## CS50x Final Project submission milestone - 2025-10-02
+
+- The Grand Chronology Verifier was submitted with the Template Generator and Runner as part of John Blattner's Final Project for CS50x, Harvard University's online offering of *CS50: Introduction to Computer Science*.
+- The submitted Verifier operationalized the project's 35-by-35 structure, alternation, canonical prompt-stem, Prompt #35 metadata, and response-metric review workflow.
+- Grand Chronology was subsequently selected for inclusion in the official [CS50x Gallery of Final Projects](https://cs50.harvard.edu/x/gallery/).
 
 ## [1.0.0] - 2025-08-21
 ### Added

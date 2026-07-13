@@ -14,17 +14,18 @@ The default and protected-by-procedure branch is `main`.
 
 ## Recovery Boundary
 
-A successful clone restores the canonical methodology, project documentation, application and active-builder source, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the private repository.
+A successful clone restores the canonical methodology, project documentation, repository-owned Codex skill source, application and active-builder source, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the private repository.
 
 The following paths are deliberately absent from a recovery clone:
 
 - `GC ARCHIVE/`
-- `GC QUEUES/`
 - `GC PUBLIC EDITION/`
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`
 - Downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
 The excluded local trees remain outside this Git recovery procedure. `GC PUBLIC EDITION` also retains its own independent Git history. The generated SQLite database is reconstructed from tracked transcripts, schema, builder source, and extraction rules.
+
+The clone restores `skills/grand-chronology`, including `SKILL.md` and `agents/openai.yaml`, but it does not recreate the local discovery link at `~/.codex/skills/grand-chronology`. Recreate that link explicitly through the post-clone procedure in `USER_GUIDE.md`. The recovery utility must not create or modify personal Codex configuration under the user's home directory.
 
 ## Current Protection Model
 
