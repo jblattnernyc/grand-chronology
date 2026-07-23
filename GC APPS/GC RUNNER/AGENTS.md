@@ -26,6 +26,8 @@ Primary responsibilities:
    - `~/.grand_chronology_state.json`
 5. Any change that alters prompt text, field names, or ordering is a breaking change and requires explicit approval.
 
+Verifier compatibility is a technical interoperability requirement for Runner output; it does not make use of the Verifier application necessary for any session.
+
 ## Read-Only Archive Policy
 The Runner generates and guides prompt workflows; it must not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`. Once a transcript has been archived, corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation rather than by altering the preserved transcript record.
 
@@ -54,7 +56,7 @@ When changing Runner logic:
 1. Run:
    - `python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py"`
 2. Confirm self-tests pass and app launches.
-3. Confirm Prompt #35 output remains verifier-compatible.
+3. Confirm through source-level checks that Prompt #35 output remains verifier-compatible; launching or using the Verifier application is not required.
 4. If metadata fields changed, update user docs and changelog in the same work unit.
 
 ## Definition of Done (Runner Changes)

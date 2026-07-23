@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Grand Chronology MCP Server provides a read-only Model Context Protocol interface for the Grand Chronology archive. It exposes structured tools and resources for archive search, metadata inspection, timestamp auditing, duplicate detection, bounded transcript retrieval, source-file integrity checks, and Verifier-backed Markdown transcript summaries.
+The Grand Chronology MCP Server provides a read-only Model Context Protocol interface for the Grand Chronology archive. It exposes structured tools and resources for archive search, metadata inspection, timestamp auditing, duplicate detection, bounded transcript retrieval, source-file integrity checks, and optional Verifier-backed Markdown transcript summaries.
 
 The server is designed for AI-agent use. It gives agents a controlled project-specific interface instead of relying on unrestricted filesystem traversal, arbitrary SQL, or ad hoc parsing.
 
@@ -11,6 +11,10 @@ The server is designed for AI-agent use. It gives agents a controlled project-sp
 Archived transcript files under `GC TEXT FILES` are immutable preservation records. This server may read, search, excerpt, verify, and report on indexed transcripts, but it must not modify, overwrite, rename, move, or delete them.
 
 The server opens the SQLite index in read-only mode and does not expose arbitrary SQL execution.
+
+## Optional Verifier-Backed Analysis
+
+The `gc_verify_transcript` tool is an optional, on-demand advisory capability. Its `PASS` or `FAIL` result describes how a selected Markdown file compares with the Verifier's current rules. The result does not determine session completion, archival classification, indexing, retention, or official status, and the absence of a Verifier-backed result is not a defect.
 
 ## Location
 
@@ -218,7 +222,7 @@ The server exposes these read-only tools:
 | `gc_list_protocol_errors` | List indexed protocol-error sessions. |
 | `gc_find_duplicate_timestamps` | Find duplicate ISO 8601 timestamps. |
 | `gc_find_duplicate_checksums` | Find duplicate source-file checksums. |
-| `gc_verify_transcript` | Run the existing Verifier analyzer on an indexed Markdown transcript and compare its source checksum with the index. |
+| `gc_verify_transcript` | Optionally run the existing Verifier analyzer on an indexed Markdown transcript, return an advisory result, and compare its source checksum with the index. |
 
 ## Resources
 

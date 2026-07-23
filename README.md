@@ -62,21 +62,21 @@ Official Grand Chronology sessions must follow the fixed 35-prompt protocol:
 4. The exported conversation must be saved as Markdown.
 5. The transcript must be stored in the correct topic directory.
 6. The corresponding Microsoft Excel `.xlsx` spreadsheet record should be updated.
-7. The session should pass the Grand Chronology Verifier before it is treated as complete.
+7. The session record must satisfy the canonical protocol; no Verifier run or result is required.
 
 The complete prompt sequence and metadata contract are defined in `GC_GUIDELINES.md`.
 
 For standard sessions, Prompt #35 requires a quoted, non-placeholder `AI-GENERATED TITLE`. An approved local Ollama session may omit that field only when it declares `SESSION PROFILE: LOCAL_OLLAMA`; all other required metadata remains mandatory. Preserved local Ollama sessions that predate the explicit profile field remain historically recognizable from their local runtime metadata.
 
-### Verifier Status and Timestamp Conventions
+### Optional Verifier Results and Timestamp Conventions
 
-The Grand Chronology Verifier reports a binary document-level status of `PASS` or `FAIL`. `PASS` means that the file is structurally valid as a Grand Chronology document under the Verifier's current rules. It does not by itself mean that the file uses the newest timestamp convention.
+The Grand Chronology Verifier is an entirely optional advisory application. If used, it reports a binary document-level status of `PASS` or `FAIL`. `PASS` means that the file is structurally valid under the Verifier's current rules; it does not determine official status or by itself mean that the file uses the newest timestamp convention. Running the application, obtaining `PASS`, or generating a report is never required for a Grand Chronology session.
 
-For new official sessions, the current Prompt #35 timestamp convention remains required. The Verifier also identifies recognized former timestamp conventions as timestamp convention statuses, so older or transitional files can remain historically classifiable without being automatically treated as whole-document failures.
+For new official sessions, the current Prompt #35 timestamp convention remains required. If the Verifier is used, it can also identify recognized former timestamp conventions as timestamp convention statuses, so older or transitional files can remain historically classifiable without being automatically treated as whole-document failures.
 
 ## Folder Taxonomy
 
-Official topic folders are reserved for verified, protocol-compliant sessions.
+Official topic folders are reserved for protocol-compliant sessions. Their status depends on the session record, not on a Verifier run.
 
 - `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
 - `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
@@ -114,9 +114,9 @@ The working Grand Chronology applications are:
 | Application | Path | Purpose |
 | --- | --- | --- |
 | Grand Chronology Runner | `GC APPS/GC RUNNER/gc_runner.py` | Generates and guides the canonical 35-prompt workflow. |
-| Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Validates exported Markdown transcripts for protocol and metadata compliance. |
+| Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Optionally analyzes exported Markdown transcripts for protocol and metadata indicators. |
 | GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Provides retrieval and grounded question answering over archived transcripts. |
-| GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Exposes read-only MCP tools and resources over the SQLite index, archive metadata, and Verifier summaries. |
+| GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Exposes read-only MCP tools and resources over the SQLite index, archive metadata, and optional Verifier summaries. |
 
 Each working application has its own local `AGENTS.md`, `README.md`, and `CHANGELOG.md`.
 
@@ -170,9 +170,9 @@ The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`,
 4. Export the conversation as Markdown.
 5. Move the new Markdown file into the appropriate folder under `GC TEXT FILES/`.
 6. Update the corresponding Microsoft Excel `.xlsx` spreadsheet index.
-7. Run Grand Chronology Verifier.
-8. Review any timestamp convention status reported by the Verifier.
-9. Preserve failed or incomplete sessions in the appropriate supplementary folder instead of editing the exported transcript.
+7. Review the session record against the canonical protocol and classify it appropriately; no particular application is required.
+8. Optionally run Grand Chronology Verifier and review its advisory results.
+9. Preserve protocol-error or incomplete sessions in the appropriate supplementary folder instead of editing the exported transcript.
 
 ## Contributor Rules
 

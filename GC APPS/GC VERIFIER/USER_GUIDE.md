@@ -2,7 +2,9 @@
 
 ## Overview
 
-Grand Chronology Verifier is a desktop app for validating Grand Chronology Markdown exports, including ChatGPT exports and supported local-Ollama transcripts. It checks the required 35 user prompts and 35 assistant responses, verifies ordering and metadata, and generates audit outputs, protocol checks, and insights.
+Grand Chronology Verifier is an optional desktop app for analyzing Grand Chronology Markdown exports, including ChatGPT exports and supported local-Ollama transcripts. It checks the required 35 user prompts and 35 assistant responses, examines ordering and metadata, and generates audit outputs, protocol checks, and insights.
+
+Use of the application is entirely optional. Its results describe how a selected file compares with the application's current rules, but they do not determine official status or supersede the canonical methodology. Running the application, obtaining `PASS`, or generating a report is never required to complete, classify, archive, index, retain, or recognize a Grand Chronology session as official.
 
 ## System requirements
 
@@ -28,6 +30,8 @@ If macOS warns about an unsigned app:
 3. Confirm the prompt.
 
 ## Basic workflow
+
+When you choose to use the optional application:
 
 1. Click **Add files** and select one or more `.md` files.
 2. Click **Run**.
@@ -171,6 +175,8 @@ The Verifier preserves the exported file unchanged and validates an internal nor
 Reports and exports include both raw export counts and normalized protocol counts. When inactive alternative branches are present, reports identify the number of ignored alternative branch blocks and the ignored USER, ASSISTANT, and THOUGHTS role-heading counts.
 
 ## PASS/FAIL rules (high level)
+
+`PASS` and `FAIL` are advisory application outputs, not determinations of official Grand Chronology status. The absence of a Verifier result is not a protocol defect.
 
 PASS requires:
 - 35 normalized user prompts and 35 normalized assistant responses

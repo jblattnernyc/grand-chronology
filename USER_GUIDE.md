@@ -97,9 +97,9 @@ The active applications are located in `GC APPS/`.
 | Application | Source | Primary Use |
 | --- | --- | --- |
 | Grand Chronology Runner | `GC APPS/GC RUNNER/gc_runner.py` | Guides the canonical 35-prompt session workflow. |
-| Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Checks Markdown exports for prompt count, alternation, prompt stems, and Prompt #35 metadata. |
+| Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Optionally checks Markdown exports for prompt count, alternation, prompt stems, and Prompt #35 metadata. |
 | GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Performs retrieval and grounded question answering over selected archived transcripts. |
-| GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Provides read-only MCP tools and resources for archive search, metadata inspection, audits, and Verifier summaries. |
+| GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Provides read-only MCP tools and resources for archive search, metadata inspection, audits, and optional Verifier summaries. |
 
 Each application has its own `README.md`, `AGENTS.md`, and `CHANGELOG.md`. Use the application-specific documentation for build steps, app-specific troubleshooting, and release details.
 
@@ -170,7 +170,7 @@ The timestamp line is inserted as the final line of Prompt #35 using the Time St
 
 Use `GC_GUIDELINES.md` for the exact template.
 
-For new official sessions, the current timestamp convention remains the expected standard. Older or transitional timestamp conventions may be identified by the Verifier as timestamp convention statuses, but those classifications do not replace the current requirement for newly created sessions.
+For new official sessions, the current timestamp convention remains the expected standard. Older or transitional timestamp conventions may be identified through review of the session record or, optionally, by the Verifier. Those classifications do not replace the current requirement for newly created sessions.
 
 ## 7. Exporting a Session
 
@@ -194,13 +194,13 @@ After the exported transcript has been placed under `GC TEXT FILES`, do not modi
 
 ## 8. Storing Files Correctly
 
-Official topic folders are reserved for verified, protocol-compliant sessions.
+Official topic folders are reserved for protocol-compliant sessions. Their status depends on the session record and does not require a Verifier run or report.
 
 Use this classification:
 
 | Folder | Use |
 | --- | --- |
-| Official topic folder | Verified official session with complete 35-prompt protocol and valid Prompt #35 metadata. |
+| Official topic folder | Protocol-compliant official session with the complete 35-prompt protocol and valid Prompt #35 metadata. |
 | `GC EXTRA CHATS` | Legitimate duplicate or test session using the complete 35-prompt sequence. |
 | `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` | Incomplete drafts, partial exports, unfinished runs, or experimental material not completed as an official 35-prompt session. |
 | `GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS` | Completed authentic sessions intended to be official but invalidated by an omitted prompt, malformed Prompt #35 metadata, or significant prompt wording error. |
@@ -256,11 +256,11 @@ GC TEXT FILES/GC INDEX/README.md
 GC TEXT FILES/GC INDEX/USER_GUIDE.md
 ```
 
-## 10. Verifying a Session
+## 10. Optional Use of Grand Chronology Verifier
 
-Run Grand Chronology Verifier before treating a session as complete.
+Grand Chronology Verifier may be used to examine a completed Markdown session, but its use is entirely optional and is not required for completion, classification, archival placement, indexing, retention, or official status. Protocol compliance is determined from the session record itself rather than from the presence or absence of a Verifier result.
 
-From the repository root:
+To launch the optional application from the repository root:
 
 ```bash
 make verifier-run
@@ -272,7 +272,7 @@ Equivalent direct source command:
 python3 "GC APPS/GC VERIFIER/gc_verifier.py"
 ```
 
-A valid official session should satisfy:
+Independently of whether the Verifier is used, a valid official session should satisfy:
 
 1. Exactly 35 normalized USER prompts.
 2. Exactly 35 normalized ASSISTANT responses.
@@ -282,9 +282,9 @@ A valid official session should satisfy:
 6. Recognizable Prompt #35 timestamp metadata.
 7. Closing summary request phrase.
 
-The Verifier's document-level status remains binary: `PASS` or `FAIL`. A `PASS` indicates that the file is structurally valid under the Verifier's current rules. It does not necessarily indicate that the file uses the newest timestamp convention. Review the Verifier's timestamp convention status to determine whether the timestamp is `current`, transitional, legacy, missing, or unrecognized.
+If the Verifier is used, its document-level status remains binary: `PASS` or `FAIL`. These are advisory application outputs rather than determinations of official status. A `PASS` indicates that the file is structurally valid under the Verifier's current rules, but it does not necessarily indicate that the file uses the newest timestamp convention. The optional timestamp convention status can help identify whether the timestamp is `current`, transitional, legacy, missing, or unrecognized.
 
-If a file fails, determine whether it is a draft, a protocol error, or a file that needs to be redone as a new official session. If a file passes but reports a former timestamp convention, preserve the file as exported and record the convention status rather than modifying the transcript.
+If the optional Verifier reports `FAIL`, review the source record to determine whether the session is a draft, a protocol error, or a file that needs to be redone as a new official session. The application result is diagnostic evidence and is not, by itself, an archival ruling. If the Verifier reports `PASS` with a former timestamp convention, preserve the file as exported and record the convention status rather than modifying the transcript.
 
 ## 11. Handling Failed or Imperfect Sessions
 

@@ -2,9 +2,9 @@
 
 ## Purpose
 
-Use the Grand Chronology MCP Server when an AI client needs structured, read-only access to the Grand Chronology archive. The server is intended for search, metadata inspection, timestamp audits, duplicate checks, and Verifier-backed summaries.
+Use the Grand Chronology MCP Server when an AI client needs structured, read-only access to the Grand Chronology archive. The server is intended for search, metadata inspection, timestamp audits, duplicate checks, and optional Verifier-backed summaries.
 
-It is not a replacement for the canonical methodology, the Runner, the Verifier GUI, GC NLP, or the SQLite index builder.
+It is not a replacement for the canonical methodology, the Runner, the optional Verifier GUI, GC NLP, or the SQLite index builder.
 
 ## Basic Setup
 
@@ -131,7 +131,7 @@ The server is useful for questions such as:
 4. Which sessions mention a search phrase?
 5. Are there duplicate ISO timestamps or duplicate checksums?
 6. What is the assistant response to a specific prompt number in a specific session?
-7. Does the Verifier classify an indexed Markdown transcript as structurally valid?
+7. If optional Verifier-backed analysis is requested, what advisory result does it return for an indexed Markdown transcript?
 
 ## Session Selectors
 
@@ -189,9 +189,9 @@ The server also reports safe failure states for a missing, unreadable, or out-of
 
 Excerpt content comes from the SQLite `body_text` field. When `content_current` is false, treat that indexed excerpt as stale until the index is rebuilt through the separately governed index package. List and search results are index-only and do not hash every result; retrieve an individual session to request a disk comparison.
 
-## Verification
+## Optional Verifier-Backed Analysis
 
-Use `gc_verify_transcript` to run the existing Verifier analyzer on an indexed Markdown transcript. This tool returns a compact structured result with:
+Use `gc_verify_transcript` only when optional Verifier-backed analysis is desired for an indexed Markdown transcript. This tool returns a compact structured result with:
 
 1. PASS or FAIL status.
 2. USER and ASSISTANT counts.
@@ -203,6 +203,8 @@ Use `gc_verify_transcript` to run the existing Verifier analyzer on an indexed M
 8. Protocol summary fields.
 9. The Verifier-computed source SHA-256.
 10. Index-versus-disk integrity status, the Verifier-versus-index checksum comparison, and the Verifier-versus-disk checksum comparison.
+
+`PASS` and `FAIL` are advisory application outputs. They do not determine session completion, archival classification, indexing, retention, or official status. Not calling `gc_verify_transcript` is not a defect or an incomplete workflow.
 
 This tool does not modify the transcript and does not write report files.
 

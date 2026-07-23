@@ -156,7 +156,10 @@ def create_server(settings: Optional[Settings] = None):
 
     @mcp.tool()
     def gc_verify_transcript(session: str | int) -> Dict[str, Any]:
-        """Run the existing Grand Chronology Verifier analyzer on an indexed Markdown transcript."""
+        """Optionally return advisory Verifier analysis for an indexed Markdown transcript.
+
+        This result does not determine session completion, archival classification, or official status.
+        """
         path = store.resolve_session_path(session)
         result = verify_transcript(path=path, verifier_path=settings.verifier_path)
         source_integrity = store.get_source_integrity(session)

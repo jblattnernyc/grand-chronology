@@ -22,11 +22,18 @@ class MCPRegistrationTests(unittest.TestCase):
         server = create_server(Settings.from_env(project_root=PROJECT_ROOT))
 
         tools = await server.list_tools()
-        tool_names = {tool.name for tool in tools}
+        tools_by_name = {tool.name: tool for tool in tools}
+        tool_names = set(tools_by_name)
         self.assertEqual(len(tool_names), 14)
         self.assertIn("gc_search_sessions", tool_names)
         self.assertIn("gc_get_session_excerpt", tool_names)
         self.assertIn("gc_verify_transcript", tool_names)
+        verifier_description = (
+            tools_by_name["gc_verify_transcript"].description or ""
+        ).lower()
+        self.assertIn("optional", verifier_description)
+        self.assertIn("advisory", verifier_description)
+        self.assertIn("official status", verifier_description)
 
         resources = await server.list_resources()
         resource_uris = {str(resource.uri) for resource in resources}
