@@ -54,6 +54,7 @@ DEFAULT_APPEARANCE = "SYSTEM"
 DEFAULT_CONTRAST = "SYSTEM"
 DEFAULT_ACCENT_COLOR = "DEFAULT"
 DEFAULT_PET = "DEFAULT"
+LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
 ADVANCED_FIELDS: list[tuple[str, str]] = [
     ("adv_web_search", "WEB SEARCH"),
     ("adv_canvas", "CANVAS"),
@@ -187,6 +188,7 @@ class RunnerState:
     headers_lists: str = "DEFAULT"
     emoji: str = "DEFAULT"
     fast_answers: str = DEFAULT_TOGGLE
+    suggested_prompts: str = DEFAULT_TOGGLE
     custom_instructions_mode: str = "NONE"
     custom_instructions_text: str = ""
     pet: str = DEFAULT_PET
@@ -196,9 +198,7 @@ class RunnerState:
     occupation_text: str = ""
     more_about_mode: str = "NONE"
     more_about_text: str = ""
-    memory_saved: str = "OFF"
-    memory_browser: str = "OFF"
-    memory_chat: str = "OFF"
+    enable_memory: str = DEFAULT_TOGGLE
     record_history: str = "OFF"
     adv_web_search: str = DEFAULT_TOGGLE
     adv_canvas: str = DEFAULT_TOGGLE
@@ -219,6 +219,11 @@ class RunnerState:
             if not isinstance(asked, list):
                 asked = [False] * 35
             asked = (asked + [False] * 35)[:35]  # normalize length
+            legacy_memory_enabled = any(
+                normalize_option(data.get(field, DEFAULT_TOGGLE), DEFAULT_TOGGLE) == "ON"
+                for field in LEGACY_MEMORY_FIELDS
+            )
+            migrated_memory_default = "ON" if legacy_memory_enabled else DEFAULT_TOGGLE
             st = RunnerState(
                 conversation_title=data.get("conversation_title", ""),
                 topic=data.get("topic", ""),
@@ -260,6 +265,10 @@ class RunnerState:
                 headers_lists=normalize_option(data.get("headers_lists", "DEFAULT"), "DEFAULT"),
                 emoji=normalize_option(data.get("emoji", "DEFAULT"), "DEFAULT"),
                 fast_answers=normalize_option(data.get("fast_answers", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
+                suggested_prompts=normalize_option(
+                    data.get("suggested_prompts", DEFAULT_TOGGLE),
+                    DEFAULT_TOGGLE,
+                ),
                 custom_instructions_mode=normalize_option(data.get("custom_instructions_mode", "NONE"), "NONE"),
                 custom_instructions_text=data.get("custom_instructions_text", ""),
                 pet=normalize_choice(data.get("pet", DEFAULT_PET), VALID_PETS, DEFAULT_PET),
@@ -269,9 +278,10 @@ class RunnerState:
                 occupation_text=data.get("occupation_text", ""),
                 more_about_mode=normalize_option(data.get("more_about_mode", "NONE"), "NONE"),
                 more_about_text=data.get("more_about_text", ""),
-                memory_saved=normalize_option(data.get("memory_saved", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                memory_browser=normalize_option(data.get("memory_browser", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                memory_chat=normalize_option(data.get("memory_chat", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
+                enable_memory=normalize_option(
+                    data.get("enable_memory", migrated_memory_default),
+                    migrated_memory_default,
+                ),
                 record_history=normalize_option(data.get("record_history", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
                 adv_web_search=normalize_option(data.get("adv_web_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
                 adv_canvas=normalize_option(data.get("adv_canvas", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
@@ -445,6 +455,10 @@ def build_q35_block(state: RunnerState) -> str:
     headers_lists = normalize_option(state.headers_lists, "DEFAULT")
     emoji = normalize_option(state.emoji, "DEFAULT")
     fast_answers = normalize_option(state.fast_answers, DEFAULT_TOGGLE)
+    suggested_prompts = normalize_option(
+        getattr(state, "suggested_prompts", DEFAULT_TOGGLE),
+        DEFAULT_TOGGLE,
+    )
 
     custom_instructions = pick_multi_line_value(state.custom_instructions_mode, state.custom_instructions_text)
     pet = normalize_choice(getattr(state, "pet", DEFAULT_PET), VALID_PETS, DEFAULT_PET)
@@ -452,9 +466,10 @@ def build_q35_block(state: RunnerState) -> str:
     occupation = pick_single_line_value(state.occupation_mode, state.occupation_text)
     more_about = pick_multi_line_value(state.more_about_mode, state.more_about_text)
 
-    memory_saved = normalize_option(state.memory_saved, DEFAULT_TOGGLE)
-    memory_browser = normalize_option(state.memory_browser, DEFAULT_TOGGLE)
-    memory_chat = normalize_option(state.memory_chat, DEFAULT_TOGGLE)
+    enable_memory = normalize_option(
+        getattr(state, "enable_memory", DEFAULT_TOGGLE),
+        DEFAULT_TOGGLE,
+    )
     record_history = normalize_option(state.record_history, DEFAULT_TOGGLE)
 
     lines = [
@@ -494,6 +509,7 @@ def build_q35_block(state: RunnerState) -> str:
         f"HEADERS & LISTS: {headers_lists}",
         f"EMOJI: {emoji}",
         f"FAST ANSWERS: {fast_answers}",
+        f"SUGGESTED PROMPTS: {suggested_prompts}",
         "",
     ])
 
@@ -510,9 +526,7 @@ def build_q35_block(state: RunnerState) -> str:
     lines += [
         "",
         "MEMORY",
-        f"REFERENCE SAVED MEMORIES: {memory_saved}",
-        f"REFERENCE BROWSER MEMORIES: {memory_browser}",
-        f"REFERENCE CHAT HISTORY: {memory_chat}",
+        f"ENABLE MEMORY: {enable_memory}",
         "",
         "RECORD MODE",
         f"REFERENCE RECORD HISTORY: {record_history}",
@@ -549,6 +563,8 @@ def run_self_tests() -> None:
     assert RunnerState().contrast == DEFAULT_CONTRAST, "Contrast should default to System"
     assert RunnerState().accent_color == DEFAULT_ACCENT_COLOR, "Accent Color should default to Default"
     assert RunnerState().pet == DEFAULT_PET, "Pet should default to Default"
+    assert RunnerState().suggested_prompts == DEFAULT_TOGGLE, "Suggested Prompts should default to off"
+    assert RunnerState().enable_memory == DEFAULT_TOGGLE, "Enable Memory should default to off"
     assert normalize_assistant_model("GPT-5.4 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
     assert normalize_assistant_model("GPT-5.5 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
     assert normalize_assistant_model("GPT-5.3") == DEFAULT_ASSISTANT_MODEL
@@ -588,10 +604,14 @@ def run_self_tests() -> None:
     assert "PERSONALIZATION" in blk
     assert "BASE STYLE AND TONE: DEFAULT" in blk
     assert "FAST ANSWERS: OFF" in blk
+    assert blk[blk.index("FAST ANSWERS: OFF") + 1] == "SUGGESTED PROMPTS: OFF"
     assert "CUSTOM INSTRUCTIONS: NONE" in blk
     assert blk[blk.index("CUSTOM INSTRUCTIONS: NONE") + 2] == "PET: DEFAULT"
     assert blk[blk.index("PET: DEFAULT") + 2] == "ABOUT YOU"
-    assert "REFERENCE SAVED MEMORIES: OFF" in blk
+    assert "ENABLE MEMORY: OFF" in blk
+    assert "REFERENCE SAVED MEMORIES: OFF" not in blk
+    assert "REFERENCE BROWSER MEMORIES: OFF" not in blk
+    assert "REFERENCE CHAT HISTORY: OFF" not in blk
     advanced_lines = [line for line in blk if line in {
         "WEB SEARCH: OFF",
         "CANVAS: OFF",
@@ -867,6 +887,16 @@ class App(tk.Tk):
         self.fast_answers_var = tk.StringVar(value=self.state_data.fast_answers)
         self._radio_group(self.left, r, "FAST ANSWERS", self.fast_answers_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
+        self.suggested_prompts_var = tk.StringVar(value=self.state_data.suggested_prompts)
+        self._radio_group(
+            self.left,
+            r,
+            "SUGGESTED PROMPTS",
+            self.suggested_prompts_var,
+            TOGGLE_OPTIONS,
+            per_row=2,
+        )
+        r += 1
 
         self.custom_instr_mode_var = tk.StringVar(value=self.state_data.custom_instructions_mode)
         self.custom_instr_text = self._radio_with_text(
@@ -904,14 +934,8 @@ class App(tk.Tk):
 
         self._section_header(self.left, r, "MEMORY")
         r += 1
-        self.memory_saved_var = tk.StringVar(value=self.state_data.memory_saved)
-        self._radio_group(self.left, r, "REFERENCE SAVED MEMORIES", self.memory_saved_var, TOGGLE_OPTIONS, per_row=2)
-        r += 1
-        self.memory_browser_var = tk.StringVar(value=self.state_data.memory_browser)
-        self._radio_group(self.left, r, "REFERENCE BROWSER MEMORIES", self.memory_browser_var, TOGGLE_OPTIONS, per_row=2)
-        r += 1
-        self.memory_chat_var = tk.StringVar(value=self.state_data.memory_chat)
-        self._radio_group(self.left, r, "REFERENCE CHAT HISTORY", self.memory_chat_var, TOGGLE_OPTIONS, per_row=2)
+        self.enable_memory_var = tk.StringVar(value=self.state_data.enable_memory)
+        self._radio_group(self.left, r, "ENABLE MEMORY", self.enable_memory_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
         self._section_header(self.left, r, "RECORD MODE")
@@ -967,6 +991,7 @@ class App(tk.Tk):
         self.headers_lists_var.trace_add("write", lambda *_: self.on_details_changed())
         self.emoji_var.trace_add("write", lambda *_: self.on_details_changed())
         self.fast_answers_var.trace_add("write", lambda *_: self.on_details_changed())
+        self.suggested_prompts_var.trace_add("write", lambda *_: self.on_details_changed())
         self.custom_instr_mode_var.trace_add("write", lambda *_: self._on_custom_instr_mode())
         self.pet_var.trace_add("write", lambda *_: self.on_details_changed())
         self.nickname_mode_var.trace_add("write", lambda *_: self._on_nickname_mode())
@@ -974,9 +999,7 @@ class App(tk.Tk):
         self.more_about_mode_var.trace_add("write", lambda *_: self._on_more_about_mode())
         self.nickname_text_var.trace_add("write", lambda *_: self.on_details_changed())
         self.occupation_text_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.memory_saved_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.memory_browser_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.memory_chat_var.trace_add("write", lambda *_: self.on_details_changed())
+        self.enable_memory_var.trace_add("write", lambda *_: self.on_details_changed())
         self.record_history_var.trace_add("write", lambda *_: self.on_details_changed())
         for var in self.advanced_vars.values():
             var.trace_add("write", lambda *_: self.on_details_changed())
@@ -1225,6 +1248,7 @@ class App(tk.Tk):
         s.headers_lists = self.headers_lists_var.get()
         s.emoji = self.emoji_var.get()
         s.fast_answers = self.fast_answers_var.get()
+        s.suggested_prompts = self.suggested_prompts_var.get()
         s.custom_instructions_mode = self.custom_instr_mode_var.get()
         s.custom_instructions_text = self.custom_instr_text.get("1.0", "end-1c")
         s.pet = self.pet_var.get()
@@ -1234,9 +1258,7 @@ class App(tk.Tk):
         s.occupation_text = self.occupation_text_var.get()
         s.more_about_mode = self.more_about_mode_var.get()
         s.more_about_text = self.more_about_text.get("1.0", "end-1c")
-        s.memory_saved = self.memory_saved_var.get()
-        s.memory_browser = self.memory_browser_var.get()
-        s.memory_chat = self.memory_chat_var.get()
+        s.enable_memory = self.enable_memory_var.get()
         s.record_history = self.record_history_var.get()
         for field, var in self.advanced_vars.items():
             setattr(s, field, var.get())
@@ -1311,6 +1333,7 @@ class App(tk.Tk):
             self.headers_lists_var.set(s.headers_lists)
             self.emoji_var.set(s.emoji)
             self.fast_answers_var.set(s.fast_answers)
+            self.suggested_prompts_var.set(s.suggested_prompts)
             self.custom_instr_mode_var.set(s.custom_instructions_mode)
             self.pet_var.set(s.pet)
             self.nickname_mode_var.set(s.nickname_mode)
@@ -1318,9 +1341,7 @@ class App(tk.Tk):
             self.occupation_mode_var.set(s.occupation_mode)
             self.occupation_text_var.set(s.occupation_text)
             self.more_about_mode_var.set(s.more_about_mode)
-            self.memory_saved_var.set(s.memory_saved)
-            self.memory_browser_var.set(s.memory_browser)
-            self.memory_chat_var.set(s.memory_chat)
+            self.enable_memory_var.set(s.enable_memory)
             self.record_history_var.set(s.record_history)
             for field, var in self.advanced_vars.items():
                 var.set(getattr(s, field, DEFAULT_TOGGLE))

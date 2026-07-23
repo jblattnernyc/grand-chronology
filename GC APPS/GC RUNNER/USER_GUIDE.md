@@ -1,6 +1,6 @@
-# Grand Chronology Runner v2.6.0 User Guide
+# Grand Chronology Runner v2.7.0 User Guide
 
-This guide explains how to use Grand Chronology Runner v2.6.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
+This guide explains how to use Grand Chronology Runner v2.7.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
 
 ## Overview
 Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. It does not generate timestamps; those are inserted manually in the target conversation per your workflow.
@@ -43,6 +43,7 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
 - **CHARACTERISTICS**
   - **Warm / Enthusiastic / Headers & Lists / Emoji**: each is a single choice (Default/Less/More).
   - **Fast answers**: Off/On.
+  - **Suggested prompts**: Off/On.
 
 - **CUSTOM INSTRUCTIONS**
   - **None / Custom** toggle.
@@ -58,7 +59,8 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
   - **More about you**: None/Custom with a multi-line entry.
 
 - **MEMORY**
-  - **Reference saved memories / browser memories / chat history** toggles (Off/On).
+  - **Enable memory**: Off/On.
+  - Memory Summary is a management interface in ChatGPT rather than a separate setting, so it is not recorded in #35.
 
 - **RECORD MODE**
   - **Reference record history** toggle (Off/On).
@@ -87,7 +89,7 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
 - **Completion banner** appears when all 35 prompts are marked asked.
 
 ## #35 Metadata Block
-The metadata block is generated automatically for ChatGPT. It contains the quoted `AI-GENERATED TITLE`, the SETTINGS hierarchy with GENERAL and INTELLIGENCE subsections, the Pet selection, and any applicable multi-line values such as Custom Instructions and More About You. The default Intelligence metadata records `GPT-5.6 Sol` and `HIGH`. The block ends with:
+The metadata block is generated automatically for ChatGPT. It contains the quoted `AI-GENERATED TITLE`, the SETTINGS hierarchy with GENERAL and INTELLIGENCE subsections, the Suggested Prompts and Enable Memory toggles, the Pet selection, and any applicable multi-line values such as Custom Instructions and More About You. The default Intelligence metadata records `GPT-5.6 Sol` and `HIGH`. The block ends with:
 
 ```text
 (ENTER TIMESTAMP HERE)
@@ -112,6 +114,8 @@ If you close and reopen the app, your session resumes from the last prompt.
 Ordinary field edits are debounced to avoid unnecessary disk activity. Navigation, progress changes, reset operations, and application close save immediately.
 
 Hard reset replaces the saved state with defaults and synchronizes every visible field, option, text box, and progress indicator.
+
+When v2.7.0 loads an older state file, any enabled legacy saved-memory, browser-memory, or chat-history setting migrates to **Enable memory: On**. If all legacy memory settings were off or absent, the new setting defaults to **Off**. An explicit current `enable_memory` value takes precedence.
 
 ## Suggested Workflow
 1. Enter the topic in the single **Topic (x)** field.

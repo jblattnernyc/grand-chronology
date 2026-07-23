@@ -8,7 +8,8 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 
 - Renamed the active macOS builder directory from `Grand Chronology Verifier Builder` to `GC VERIFIER BUILDER` and synchronized active build paths, generated-artifact exclusions, repository safeguards, and documentation.
 - Unified the full build workflow so only the completed, verified DMG opens for installation; removed automatic opening of `dist` and the temporary staging-volume reopen.
-- Added isolated local staging that strips File Provider metadata, strict staged-bundle signature verification, final disk-image verification, cleanup of temporary DMG resources, and an Enter-controlled installation pause after the finished DMG opens.
+- Added isolated local staging that strips File Provider metadata before application signing and DMG creation, strict staged-bundle signature verification, final disk-image verification, cleanup of temporary DMG resources, and an Enter-controlled installation pause after the finished DMG opens.
+- Made ordinary builds reuse the existing managed `.venv` interpreter automatically instead of resolving an unqualified `python3` from `PATH`; first-time creation and forced recreation now require an absolute external `VENV_PYTHON`, and Apple system or developer-tools Python runtimes are rejected.
 
 ### Validation
 

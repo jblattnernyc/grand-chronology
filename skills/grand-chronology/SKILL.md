@@ -90,7 +90,10 @@ Do not move responsibilities between components without explicit authorization a
 ### Work on topic spreadsheets
 
 - Treat `.xlsx` files as active human-facing indexes and legacy spreadsheet formats as preservation sources.
-- Reconcile topic, date, ISO timestamp, generated title, and filename against the transcript and SQLite catalog.
+- Determine the current default ChatGPT model generation from the current model-generation tree identified in the root `AGENTS.md`.
+- Retain topic-only placeholder rows only in spreadsheet indexes for the current default ChatGPT model generation, and require every placeholder row to contain a nonempty Topic field.
+- Require spreadsheet indexes for previous ChatGPT model generations to contain only completed session records; do not retain rows without a Topic field as placeholders in any model generation.
+- Reconcile topic, Date in `YYYY-MM-DD` format, ISO timestamp, generated title, and filename against the transcript and SQLite catalog, and preserve applicable Notes fields.
 - Preserve existing workbook style and schema unless the user requests a redesign.
 - Recognize documented legacy schemas that predate the filename column; report them as historical limitations rather than inventing values.
 - Do not edit a workbook when the user requested only analysis.

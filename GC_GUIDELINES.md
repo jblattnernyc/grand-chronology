@@ -26,6 +26,8 @@ The Grand Chronology will follow a framework that outlines the entirety of the p
 
 There will be multiple directories, each devoted to a particular topic. These folders will contain the `.md` files that make up the current Grand Chronology archive, as well as a spreadsheet listing each conversation’s title, date, ISO 8601 timestamp (serving as a unique identifier), the auto-generated title of the ChatGPT conversation, and the file name. As of July 4, 2026, active human-facing spreadsheet indexes should use Microsoft Excel `.xlsx`; legacy Apple Numbers `.numbers` files are preservation originals or historical migration sources rather than the active spreadsheet format. Preserved legacy `.txt` session files remain part of the historical archive. Directories will be grouped based on topic, theme, era, or geographic location.
 
+Topic-only placeholder rows may be retained only in spreadsheet indexes for the project's current default ChatGPT model generation. The current default ChatGPT model generation is the current model-generation tree identified in `AGENTS.md`. Every placeholder row must contain a nonempty Topic field. Spreadsheet indexes for previous ChatGPT model generations must contain only completed session records and must not retain unused placeholder rows. Rows without a Topic field must not be retained as placeholders in any model generation.
+
 Existing archived Grand Chronology transcript files under `GC TEXT FILES`, including official Markdown exports and preserved legacy text exports, are immutable preservation records. They must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents. Corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation.
 
 Examples:
@@ -240,6 +242,7 @@ ENTHUSIASTIC: LESS
 HEADERS & LISTS: MORE
 EMOJI: LESS
 FAST ANSWERS: OFF
+SUGGESTED PROMPTS: OFF
 
 CUSTOM INSTRUCTIONS: NONE
 
@@ -251,9 +254,7 @@ OCCUPATION: NONE
 MORE ABOUT YOU: NONE
 
 MEMORY
-REFERENCE SAVED MEMORIES: OFF
-REFERENCE BROWSER MEMORIES: OFF
-REFERENCE CHAT HISTORY: OFF
+ENABLE MEMORY: OFF
 
 RECORD MODE
 REFERENCE RECORD HISTORY: OFF
@@ -322,9 +323,11 @@ Keyboard Shortcuts: Time Stamper
 16. Select Locked to lock the `.md` file in the folder.
 17. Record the conversation details in the corresponding Microsoft Excel `.xlsx` spreadsheet:
     - Topic or title of conversation/chat
+    - Date in `YYYY-MM-DD` format
     - ISO 8601 timestamp (ISO 8601 Extended Format with UTC (Zulu) Time at second-level precision)
     - Auto-generated/AI-generated title of conversation/chat
     - File name of `.md` file
+    - Notes, when applicable
 18. Archive the original conversation within ChatGPT. Press three dots (⋯) next to conversation/chat and select Archive.
 
 ## GRAND CHRONOLOGY APPLICATIONS

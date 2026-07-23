@@ -2,7 +2,7 @@
 set -euo pipefail
 
 APP_PATH="${1:-dist/Grand Chronology Runner.app}"
-DMG_NAME="${2:-Grand Chronology Runner v2.6.0.dmg}"
+DMG_NAME="${2:-Grand Chronology Runner v2.7.0.dmg}"
 BG_IMAGE="${BG_IMAGE:-./dmg_background.png}"
 ICON_SIZE="${ICON_SIZE:-128}"
 APP_POS="${APP_POS:-{140,260}}"

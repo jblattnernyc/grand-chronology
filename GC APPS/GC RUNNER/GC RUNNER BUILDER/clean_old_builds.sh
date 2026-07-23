@@ -19,6 +19,7 @@ CANDIDATES=(
   "Grand Chronology Runner v2.5.1.dmg"
   "Grand Chronology Runner v2.5.2.dmg"
   "Grand Chronology Runner v2.6.0.dmg"
+  "Grand Chronology Runner v2.7.0.dmg"
   "Grand Chronology Runner 2.0.0.dmg"
   "Grand Chronology Runner 2.1.0.dmg"
   "Grand Chronology Runner 2.2.0.dmg"

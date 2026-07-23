@@ -11,7 +11,7 @@ This document defines the operational standard for all AI agents and contributor
 1. The canonical project methodology is defined in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md`
 2. If any instruction in this file appears to conflict with the canonical guidelines, the canonical guidelines take precedence.
-3. The current model-generation tree and destination for new template-conforming exemplars is:
+3. The current default ChatGPT model-generation tree and destination for new template-conforming exemplars is:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6`
 4. The project-level user guide is located at:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md`
@@ -144,10 +144,11 @@ Rules:
 5. Move transcript into the correct topic directory under `GC TEXT FILES`.
 6. Record metadata in the corresponding `.xlsx` spreadsheet:
    - Conversation title
-   - Date/time
+   - Date in `YYYY-MM-DD` format
    - ISO 8601 timestamp
    - AI-generated title
    - Filename
+   - Notes, when applicable
 7. Run verifier checks before considering the session complete.
 8. After a transcript has been placed under `GC TEXT FILES`, treat that archived transcript file as immutable.
 

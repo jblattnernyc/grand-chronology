@@ -70,7 +70,7 @@ build-app: ## Build only the Runner .app bundle through the existing builder scr
 
 .PHONY: build-dmg
 build-dmg: ## Build only the Runner DMG from an existing .app bundle.
-	@cd "$(BUILDER_DIR)" && ./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.6.0.dmg"
+	@cd "$(BUILDER_DIR)" && ./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.7.0.dmg"
 
 .PHONY: version
 version: ## Print the Runner build version declared by the active builder.

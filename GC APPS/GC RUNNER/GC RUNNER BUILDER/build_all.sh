@@ -13,9 +13,9 @@ echo "[step] Building and signing application..."
 ./build_mac_app_pyinstaller.sh
 
 echo "[step] Building and verifying DMG..."
-./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.6.0.dmg"
+./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.7.0.dmg"
 
-DMG_PATH="release/Grand Chronology Runner v2.6.0.dmg"
+DMG_PATH="release/Grand Chronology Runner v2.7.0.dmg"
 if [[ ! -f "$DMG_PATH" ]]; then
   echo "[error] Expected DMG was not created: $DMG_PATH"
   exit 1

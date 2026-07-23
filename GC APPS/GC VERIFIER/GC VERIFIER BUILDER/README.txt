@@ -14,6 +14,16 @@ Component commands
   - Build only the application: ./build_mac_app_pyinstaller.sh
   - Build only the DMG from an existing application: ./build_dmg.sh
 
+Builder runtime
+  - Ordinary builds automatically reuse .venv/bin/python.
+  - The tested managed runtime is Python 3.14.5 with Tcl/Tk 9.0.4 on arm64.
+  - First-time creation or forced recreation requires an absolute external
+    VENV_PYTHON path; unqualified commands and Apple-controlled Python
+    runtimes are rejected.
+  - Current recreation command:
+      VENV_PYTHON="/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3" \
+        RECREATE_VENV=1 ./build_mac_app_pyinstaller.sh
+
 Included assets
   - Grand_Chronology_Verifier.iconset
   - Grand_Chronology_Verifier.icns

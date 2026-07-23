@@ -74,16 +74,18 @@ The full build opens only the completed, verified DMG and waits for you to drag 
 
 - macOS
 - Python 3.10+ (tested with 3.14.5 on arm64)
-- Tk-enabled Python (Tkinter available; Homebrew `python@3.14` may lack `_tkinter`)
+- Tk-enabled Python (current tested builder runtime uses Tcl/Tk 9.0.4)
 - ReportLab (optional, for PDF export; HTML fallback if unavailable)
 
-When used, the current build scripts create a local `.venv` inside the builder folder and install build tools automatically. By default, `VENV_PYTHON` resolves to `python3`. The app builder verifies that any existing `.venv` was created with the same Python implementation, version, and architecture as the requested interpreter. If the versions differ, the build stops before dependency installation or PyInstaller execution.
+When used, the current build scripts create or reuse a local `.venv` inside the builder folder and install missing build tools automatically. For an ordinary build, leaving `VENV_PYTHON` unset automatically reuses `.venv/bin/python`; this prevents the build from accidentally selecting Apple's older `/usr/bin/python3` through `PATH`. The app builder verifies that an explicitly requested interpreter matches any existing `.venv` by Python implementation, version, and architecture. If the runtimes differ, the build stops before dependency installation or PyInstaller execution.
 
-To force a fresh builder environment with the current Python:
+The first build, or a forced recreation, requires the absolute path to an external Python interpreter. Unqualified commands such as `VENV_PYTHON=python3` are rejected so that `PATH` cannot silently select Apple's system or developer-tools Python. The current tested recreation command is:
 
 ```bash
-RECREATE_VENV=1 VENV_PYTHON=python3 ./build_mac_app_pyinstaller.sh
+VENV_PYTHON="/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3" RECREATE_VENV=1 ./build_mac_app_pyinstaller.sh
 ```
+
+`build_all.sh` and the Makefile build targets inherit `VENV_PYTHON` and `RECREATE_VENV` when those variables are supplied. Do not set `RECREATE_VENV=1` for an ordinary build with the existing managed environment.
 
 ## Build scripts
 
@@ -192,11 +194,14 @@ Build fails with `Operation not permitted` on `.venv/.gitignore`:
 
 ```bash
 chflags -R nouchg .venv
-# or remove the venv entirely
-rm -rf .venv
+./build_all.sh
 ```
 
-Then rerun `./build_all.sh` from the current builder folder.
+If the environment must be recreated instead, use the explicitly managed Python runtime:
+
+```bash
+VENV_PYTHON="/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3" RECREATE_VENV=1 ./build_all.sh
+```
 
 DMG does not open:
 

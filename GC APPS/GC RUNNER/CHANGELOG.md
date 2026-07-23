@@ -6,10 +6,26 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-07-20
+
+### Added
+- Added a `Suggested Prompts` Off/On toggle immediately after `Fast Answers` and included `SUGGESTED PROMPTS` in Prompt #35 metadata output.
+- Added the current consolidated `Enable Memory` Off/On toggle and included `ENABLE MEMORY` under the Prompt #35 Memory section.
+
+### Changed
+- Replaced the active `Reference Saved Memories`, `Reference Browser Memories`, and `Reference Chat History` controls with the consolidated `Enable Memory` control used by the current ChatGPT web settings interface.
+- Updated the canonical Prompt #35 example, Runner documentation, persistent state, and regression coverage for the current Personalization and Memory layouts.
+
+### Compatibility
+- Added backward-compatible state migration: an explicit `enable_memory` value takes precedence; otherwise, any enabled legacy memory control migrates to `ENABLE MEMORY: ON`, while all-off or absent legacy values migrate to `OFF`.
+- Legacy memory keys are omitted when migrated state is subsequently saved. Existing archived transcripts remain unchanged.
+
 ### Packaging
 - Renamed the active macOS builder directory from `Grand Chronology Runner Builder` to `GC RUNNER BUILDER` and synchronized active build paths, generated-artifact exclusions, repository safeguards, and documentation.
 - Unified the full build workflow so only the completed, verified DMG opens for installation; removed the premature raw-app copy pause and the temporary staging-volume reopen.
-- Added isolated local staging that strips File Provider metadata, automatic Runner DMG mount/staging cleanup, final disk-image verification, and an Enter-controlled installation pause after the finished DMG opens.
+- Added isolated local staging that strips File Provider metadata before application signing and DMG creation, automatic Runner DMG mount/staging cleanup, final disk-image verification, and an Enter-controlled installation pause after the finished DMG opens.
+- Made ordinary builds reuse the existing managed `.venv` interpreter automatically instead of resolving an unqualified `python3` from `PATH`; first-time creation and forced recreation now require an absolute external `VENV_PYTHON`, and Apple system or developer-tools Python runtimes are rejected.
+- Updated current build metadata and DMG naming to version `2.7.0` with bundle identifier `com.johnblattner.grandchronology.v2_7`.
 
 ### Validation
 - Confirmed the renamed builder path, recreated local builder environment, Runner regression tests, and project-level non-packaging checks pass.

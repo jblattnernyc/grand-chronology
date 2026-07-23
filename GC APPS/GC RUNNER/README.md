@@ -1,6 +1,6 @@
-# Grand Chronology Runner (v2.6.0)
+# Grand Chronology Runner (v2.7.0)
 
-Build and package the Grand Chronology Runner v2.6.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
+Build and package the Grand Chronology Runner v2.7.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
 
 ## Active Build Location
 `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER`
@@ -17,7 +17,8 @@ Build and package the Grand Chronology Runner v2.6.0 macOS application from `gc_
 
 ## Requirements
 - macOS with Xcode Command Line Tools
-- Python 3.x on PATH; current tested builder runtime is Python 3.14.5 on arm64
+- An existing managed builder environment at `GC RUNNER BUILDER/.venv`, or an explicitly selected external Python for first-time environment creation
+- Current tested builder runtime: Python 3.14.5 with Tcl/Tk 9.0.4 on arm64
 
 Install CLI tools if needed:
 ```bash
@@ -32,11 +33,12 @@ Grand Chronology Runner does not maintain or repair archived transcript files. E
 
 - A single Topic (`x`) controls every applicable prompt in the canonical sequence.
 - Prompt #1 uses the exact `What is …?` frame and the same topic as the remaining topic-dependent prompts.
-- Prompt #35 always emits the quoted `AI-GENERATED TITLE` field and the current ChatGPT settings hierarchy, including General appearance settings, GPT-5.5/GPT-5.6 Sol Intelligence choices, and Pet.
+- Prompt #35 always emits the quoted `AI-GENERATED TITLE` field and the current ChatGPT settings hierarchy, including General appearance settings, GPT-5.5/GPT-5.6 Sol Intelligence choices, Suggested Prompts, Pet, and the consolidated Enable Memory setting.
 - The default Intelligence selection is GPT-5.6 Sol with the High level.
 - Advanced includes Web Search, Canvas, ChatGPT Voice, and Connector Search; the removed Advanced Voice setting is not emitted.
 - Copy and Mark asked & Next remain permissive; structural compliance is assessed by the Verifier.
 - Ordinary field edits use debounced atomic persistence to `~/.grand_chronology_state.json`; navigation, progress changes, resets, and application close save immediately.
+- Legacy saved-memory, browser-memory, and chat-history state values migrate conservatively to the consolidated Enable Memory toggle.
 - Hard reset synchronizes both saved state and every visible control.
 
 ## Local Makefile Workflow
@@ -62,20 +64,22 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 ./build_mac_app_pyinstaller.sh
 ```
 
-The builder creates or reuses a local `.venv` inside the builder folder. By default, `VENV_PYTHON` resolves to `python3`. The script verifies that any existing `.venv` was created with the same Python implementation, version, and architecture as the requested interpreter. If the versions differ, the build stops before dependency installation or PyInstaller execution.
+The builder creates or reuses a local `.venv` inside the builder folder. For an ordinary build, leaving `VENV_PYTHON` unset automatically reuses `.venv/bin/python`; this prevents the build from accidentally selecting Apple's older `/usr/bin/python3` through `PATH`. The script verifies that an explicitly requested interpreter matches any existing `.venv` by Python implementation, version, and architecture. If the runtimes differ, the build stops before dependency installation or PyInstaller execution.
 
-To force a fresh builder environment with the current Python:
+The first build, or a forced recreation, requires the absolute path to an external Python interpreter. Unqualified commands such as `VENV_PYTHON=python3` are rejected so that `PATH` cannot silently select Apple's system or developer-tools Python. The current tested recreation command is:
 
 ```bash
-RECREATE_VENV=1 VENV_PYTHON=python3 ./build_mac_app_pyinstaller.sh
+VENV_PYTHON="/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3" RECREATE_VENV=1 ./build_mac_app_pyinstaller.sh
 ```
+
+`build_all.sh` and the Makefile build targets inherit `VENV_PYTHON` and `RECREATE_VENV` when those variables are supplied. Do not set `RECREATE_VENV=1` for an ordinary build with the existing managed environment.
 
 Output:
 - `dist/Grand Chronology Runner.app`
 
 Bundle metadata defaults:
-- Version: `2.6.0`
-- Bundle ID: `com.johnblattner.grandchronology.v2_6`
+- Version: `2.7.0`
+- Bundle ID: `com.johnblattner.grandchronology.v2_7`
 
 ## Recommended: Build Everything
 ```bash
@@ -86,7 +90,7 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 This workflow:
 1. Cleans old build artifacts (with confirmation).
 2. Builds, signs, and verifies the `.app`.
-3. Builds and verifies `release/Grand Chronology Runner v2.6.0.dmg`.
+3. Builds and verifies `release/Grand Chronology Runner v2.7.0.dmg`.
 4. Opens only the completed DMG.
 5. Waits for the user to drag the app into Applications and press Enter before the workflow finishes.
 
@@ -99,11 +103,11 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 ## Optional: DMG Only
 ```bash
 cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER"
-./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.6.0.dmg"
+./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.7.0.dmg"
 ```
 
 Output:
-- `release/Grand Chronology Runner v2.6.0.dmg`
+- `release/Grand Chronology Runner v2.7.0.dmg`
 
 ## Customization
 Edit variables at the top of `build_mac_app_pyinstaller.sh`:
@@ -124,4 +128,4 @@ Edit variables at the top of `build_mac_app_pyinstaller.sh`:
   ```
 
 ## Archival Note
-Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v2.6.0 build pipeline.
+Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v2.7.0 build pipeline.

@@ -89,6 +89,8 @@ class RunnerStatePersistenceTests(unittest.TestCase):
         self.assertEqual(state.contrast, "SYSTEM")
         self.assertEqual(state.accent_color, "DEFAULT")
         self.assertEqual(state.pet, "DEFAULT")
+        self.assertEqual(state.suggested_prompts, "OFF")
+        self.assertEqual(state.enable_memory, "OFF")
         self.assertEqual(
             [label for _value, label in gc_runner.ASSISTANT_MODEL_OPTIONS],
             ["GPT-5.5", "GPT-5.6 Sol"],
@@ -138,8 +140,25 @@ class RunnerStatePersistenceTests(unittest.TestCase):
         ]
         general_index = lines.index("GENERAL")
         self.assertEqual(lines[general_index + 1 : general_index + 7], expected_general)
+        characteristics_index = lines.index("CHARACTERISTICS")
+        self.assertEqual(
+            lines[characteristics_index + 1 : characteristics_index + 7],
+            [
+                "WARM: DEFAULT",
+                "ENTHUSIASTIC: DEFAULT",
+                "HEADERS & LISTS: DEFAULT",
+                "EMOJI: DEFAULT",
+                "FAST ANSWERS: OFF",
+                "SUGGESTED PROMPTS: OFF",
+            ],
+        )
         self.assertLess(lines.index("CUSTOM INSTRUCTIONS: NONE"), lines.index("PET: DEFAULT"))
         self.assertLess(lines.index("PET: DEFAULT"), lines.index("ABOUT YOU"))
+        memory_index = lines.index("MEMORY")
+        self.assertEqual(lines[memory_index + 1 : memory_index + 2], ["ENABLE MEMORY: OFF"])
+        self.assertNotIn("REFERENCE SAVED MEMORIES: OFF", lines)
+        self.assertNotIn("REFERENCE BROWSER MEMORIES: OFF", lines)
+        self.assertNotIn("REFERENCE CHAT HISTORY: OFF", lines)
         self.assertEqual(
             lines[lines.index("ADVANCED") + 1 : lines.index("ADVANCED") + 5],
             [
@@ -169,6 +188,18 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             with patch.object(gc_runner.os, "fsync") as fsync:
                 state.save(path, durable=False)
                 fsync.assert_not_called()
+
+    def test_new_settings_round_trip(self):
+        state = gc_runner.RunnerState(suggested_prompts="ON", enable_memory="ON")
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            state.save(path)
+
+            loaded = gc_runner.RunnerState.load(path)
+
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.suggested_prompts, "ON")
+            self.assertEqual(loaded.enable_memory, "ON")
 
     def test_ordinary_edits_are_debounced(self):
         scheduled = []
@@ -222,11 +253,54 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             self.assertEqual(loaded.contrast, "SYSTEM")
             self.assertEqual(loaded.accent_color, "DEFAULT")
             self.assertEqual(loaded.pet, "DEFAULT")
+            self.assertEqual(loaded.suggested_prompts, "OFF")
+            self.assertEqual(loaded.enable_memory, "OFF")
             self.assertEqual(loaded.current_index, 12)
             self.assertFalse(hasattr(loaded, "initial_query_subject"))
             self.assertFalse(hasattr(loaded, "session_profile"))
             self.assertFalse(hasattr(loaded, "timestamp_inserted_confirmed"))
             self.assertFalse(hasattr(loaded, "adv_advanced_voice"))
+
+    def test_legacy_memory_state_migrates_to_consolidated_toggle(self):
+        payload = {
+            "memory_saved": "OFF",
+            "memory_browser": "ON",
+            "memory_chat": "OFF",
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+
+            loaded = gc_runner.RunnerState.load(path)
+
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.enable_memory, "ON")
+            self.assertFalse(hasattr(loaded, "memory_saved"))
+            self.assertFalse(hasattr(loaded, "memory_browser"))
+            self.assertFalse(hasattr(loaded, "memory_chat"))
+
+            loaded.save(path)
+            resaved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(resaved["enable_memory"], "ON")
+            self.assertNotIn("memory_saved", resaved)
+            self.assertNotIn("memory_browser", resaved)
+            self.assertNotIn("memory_chat", resaved)
+
+    def test_explicit_enable_memory_takes_precedence_over_legacy_state(self):
+        payload = {
+            "enable_memory": "OFF",
+            "memory_saved": "ON",
+            "memory_browser": "ON",
+            "memory_chat": "ON",
+        }
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+
+            loaded = gc_runner.RunnerState.load(path)
+
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.enable_memory, "OFF")
 
     def test_saved_gpt_55_selection_is_preserved(self):
         payload = {"assistant_model": "5.5"}

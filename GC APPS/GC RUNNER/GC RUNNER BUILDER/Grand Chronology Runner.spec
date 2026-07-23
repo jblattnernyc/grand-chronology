@@ -47,5 +47,5 @@ app = BUNDLE(
     coll,
     name='Grand Chronology Runner.app',
     icon='icon-windowed.icns',
-    bundle_identifier='com.johnblattner.grandchronology.v2_6',
+    bundle_identifier='com.johnblattner.grandchronology.v2_7',
 )
