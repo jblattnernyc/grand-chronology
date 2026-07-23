@@ -36,7 +36,7 @@ Grand Chronology Runner does not maintain or repair archived transcript files. E
 - Prompt #35 always emits the quoted `AI-GENERATED TITLE` field and the current ChatGPT settings hierarchy, including General appearance settings, GPT-5.5/GPT-5.6 Sol Intelligence choices, Suggested Prompts, Pet, and the consolidated Enable Memory setting.
 - The default Intelligence selection is GPT-5.6 Sol with the High level.
 - Advanced includes Web Search, Canvas, ChatGPT Voice, and Connector Search; the removed Advanced Voice setting is not emitted.
-- Copy and Mark asked & Next remain permissive; structural compliance is assessed by the Verifier.
+- Copy and Mark asked & Next remain permissive; structural compliance may be assessed directly from the session record or with an optional tool such as the Grand Chronology Verifier.
 - Ordinary field edits use debounced atomic persistence to `~/.grand_chronology_state.json`; navigation, progress changes, resets, and application close save immediately.
 - Legacy saved-memory, browser-memory, and chat-history state values migrate conservatively to the consolidated Enable Memory toggle.
 - Hard reset synchronizes both saved state and every visible control.

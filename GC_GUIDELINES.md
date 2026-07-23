@@ -38,12 +38,12 @@ Examples:
 - `GC PREHISTORY`
 - `GC MUSIC`
 
-Official topic folders are reserved for verified, protocol-compliant Grand Chronology sessions. A transcript should remain in a topic folder only when it satisfies the fixed 35-prompt protocol, includes the required Prompt #35 metadata block, and has passed structural verification. For new official sessions, the current Prompt #35 timestamp convention remains required even though the Verifier may classify recognized former timestamp conventions without automatically treating them as whole-document failures.
+Official topic folders are reserved for protocol-compliant Grand Chronology sessions. A transcript should remain in a topic folder only when the session record satisfies the fixed 35-prompt protocol, includes the required Prompt #35 metadata block, and uses the applicable timestamp convention. Protocol compliance is determined from the session record itself and does not depend on the use of any particular application. The Grand Chronology Verifier is an entirely optional advisory tool. Running it, obtaining `PASS`, or generating a Verifier report is never required to complete, classify, archive, index, retain, or recognize a session as official. For new official sessions, the current Prompt #35 timestamp convention remains required independently of whether the Verifier is used.
 
 Each model-generation folder may also include these non-topic folders:
 
 - `GC EXTRA CHATS`: Legitimate duplicate or test conversations that use the complete 35-prompt sequence, usually to compare behavior across the same model or to preserve additional valid runs. `GC EXTRA CHATS` is not the default location for protocol-error sessions.
-- `GC SUPPLEMENTARY MATERIALS`: Authentic project artifacts that should be preserved but should not be treated as verified official topic sessions.
+- `GC SUPPLEMENTARY MATERIALS`: Authentic project artifacts that should be preserved but should not be treated as protocol-compliant official topic sessions.
 
 Within `GC SUPPLEMENTARY MATERIALS`, use these categories consistently:
 
@@ -376,7 +376,9 @@ python3 "GC APPS/GC RUNNER/gc_runner.py"
 
 ### Grand Chronology Verifier
 
-Purpose: validate Grand Chronology Markdown exports for required structure, prompt/response alternation, canonical prompt stems, Prompt #35 identity metadata, timestamp convention status, timestamp consistency, and protocol indicators.
+Optional purpose: analyze Grand Chronology Markdown exports for required structure, prompt/response alternation, canonical prompt stems, Prompt #35 identity metadata, timestamp convention status, timestamp consistency, and protocol indicators.
+
+Status: entirely optional and advisory. A Verifier result describes how a selected file compares with the application's current rules. It does not determine official status, supersede the canonical methodology, or replace review of the session record. No Grand Chronology workflow requires the application to be run.
 
 Canonical source:
 
@@ -398,7 +400,7 @@ Preserved historical Verifier material:
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/docs/Old Builds and Builders`
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/docs/GC AI`
 
-Recommended command from the Verifier directory:
+Optional launch command from the Verifier directory:
 
 ```bash
 cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER"
@@ -435,7 +437,7 @@ python3 "GC APPS/GC NLP/gc_nlp.py"
 
 ### Grand Chronology MCP Server
 
-Purpose: provide read-only Model Context Protocol access to the Grand Chronology SQLite index, archive metadata, search results, timestamp-audit summaries, duplicate checks, bounded transcript excerpts, and Verifier-backed Markdown transcript summaries.
+Purpose: provide read-only Model Context Protocol access to the Grand Chronology SQLite index, archive metadata, search results, timestamp-audit summaries, duplicate checks, bounded transcript excerpts, and optional Verifier-backed Markdown transcript summaries.
 
 Canonical source:
 

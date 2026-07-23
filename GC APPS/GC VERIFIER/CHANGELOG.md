@@ -11,6 +11,10 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 - Added isolated local staging that strips File Provider metadata before application signing and DMG creation, strict staged-bundle signature verification, final disk-image verification, cleanup of temporary DMG resources, and an Enter-controlled installation pause after the finished DMG opens.
 - Made ordinary builds reuse the existing managed `.venv` interpreter automatically instead of resolving an unqualified `python3` from `PATH`; first-time creation and forced recreation now require an absolute external `VENV_PYTHON`, and Apple system or developer-tools Python runtimes are rejected.
 
+### Documentation
+
+- Defined the Verifier as an entirely optional advisory application whose PASS/FAIL results do not determine session completion, classification, archival placement, indexing, retention, or official status.
+
 ### Validation
 
 - Confirmed the renamed builder path, recreated local builder environment, Verifier regression tests, and project-level non-packaging checks pass.

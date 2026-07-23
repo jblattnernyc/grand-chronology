@@ -26,7 +26,7 @@ def _load_verifier_module(verifier_path: str):
 
 
 def verify_transcript(path: Path, verifier_path: Path) -> Dict[str, Any]:
-    """Run the existing Verifier analyzer and return a compact structured result."""
+    """Run optional Verifier analysis and return a compact advisory result."""
     if path.suffix.lower() not in {".md", ".markdown"}:
         raise UnsupportedTranscriptError("Verifier integration currently supports Markdown transcripts only.")
 

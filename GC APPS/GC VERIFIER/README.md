@@ -1,6 +1,10 @@
 # Grand Chronology Verifier
 
-This directory contains the active Verifier source script and live documentation for the Grand Chronology Verifier GUI application. The app verifies Grand Chronology Markdown exports, including ChatGPT exports and supported local-Ollama transcripts, checks the required 35 prompt/response pairs, and produces audit outputs and insights.
+This directory contains the active Verifier source script and live documentation for the Grand Chronology Verifier GUI application. The app optionally analyzes Grand Chronology Markdown exports, including ChatGPT exports and supported local-Ollama transcripts, checks the required 35 prompt/response pairs, and produces audit outputs and insights.
+
+## Optional Advisory Status
+
+Grand Chronology Verifier is an entirely optional advisory application. Its output describes how a selected file compares with the application's current rules. It does not determine official status, supersede the canonical methodology, or replace review of the session record. Running the application, obtaining `PASS`, or generating a report is never required to complete, classify, archive, index, retain, or recognize a Grand Chronology session as official. The absence of a Verifier result is not a protocol defect.
 
 The active source file is:
 
@@ -122,7 +126,7 @@ Normalization behavior:
 - Consecutive assistant blocks are merged into the same normalized assistant response.
 - Inactive Superpower `<details>` blocks whose summary begins `Alternative branch:` are excluded from active protocol counting.
 - An `Alternative branch:` block carrying the HTML `open` attribute remains active and is not discarded.
-- PASS/FAIL uses the normalized 35 USER / 35 ASSISTANT sequence.
+- The advisory PASS/FAIL result uses the normalized 35 USER / 35 ASSISTANT sequence.
 - Reports and exports include raw USER, ASSISTANT, and THOUGHTS block counts, ignored inactive alternative-branch counts, and assistant merge counts.
 - All active `<details open>` material remains part of the analyzed sequence.
 

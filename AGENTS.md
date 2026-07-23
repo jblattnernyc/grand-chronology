@@ -106,7 +106,7 @@ Reference timestamp pattern:
 4. Each active topic directory should include its associated Microsoft Excel `.xlsx` index where applicable. Legacy Apple Numbers `.numbers` files may remain as preserved originals or historical migration sources, but they should not be treated as the active working spreadsheet format.
 5. Archived historical material and superseded documentation snapshots remain in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE`
-6. Official topic folders are reserved for verified, protocol-compliant official sessions.
+6. Official topic folders are reserved for protocol-compliant official sessions. Their status depends on the session record, not on a required application run.
 7. `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
 8. `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
 9. `GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS` is reserved for authentic completed sessions that were intended to be official but failed the protocol because of a prompt omission, malformed Prompt #35 metadata, or a significant prompt wording error.
@@ -149,7 +149,7 @@ Rules:
    - AI-generated title
    - Filename
    - Notes, when applicable
-7. Run verifier checks before considering the session complete.
+7. Confirm from the session record that the applicable protocol requirements are satisfied. The method of review is discretionary; use of the Grand Chronology Verifier is optional and is never a completion requirement.
 8. After a transcript has been placed under `GC TEXT FILES`, treat that archived transcript file as immutable.
 
 ## Application Stack Responsibilities
@@ -158,13 +158,13 @@ Rules:
    - Purpose: Generate and guide the canonical 35-prompt workflow.
 2. Verifier:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/gc_verifier.py`
-   - Purpose: Validate structure, alternation, prompt stems, metadata completeness, and protocol indicators.
+   - Purpose: Optionally analyze structure, alternation, prompt stems, metadata completeness, and protocol indicators.
 3. NLP:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC NLP/gc_nlp.py`
    - Purpose: Retrieval and grounded Q/A over archived transcripts.
 4. MCP Server:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py`
-   - Purpose: Read-only MCP access to archive search, metadata inspection, timestamp audits, duplicate checks, and Verifier-backed transcript summaries.
+   - Purpose: Read-only MCP access to archive search, metadata inspection, timestamp audits, duplicate checks, and optional Verifier-backed transcript summaries.
 
 ## Repository-Owned Codex Skill
 
@@ -177,7 +177,7 @@ Rules:
 5. Do not make routine checks or recovery tests create or alter personal Codex configuration under `~/.codex`; local skill activation remains an explicit user setup operation.
 
 ## Quality Assurance Gates
-Before finalizing a session, verify:
+Before finalizing a session, review the session record and confirm:
 1. Exactly 35 USER prompts and 35 ASSISTANT responses.
 2. Correct USER/ASSISTANT alternation.
 3. Prompt #1 uses the canonical `What is <nonempty subject>?` frame, and prompt stems 2 to 34 match the canonical sequence. A contextual qualifier in Prompt #1 is permitted.
@@ -187,7 +187,7 @@ Before finalizing a session, verify:
 7. Transcript is stored in the correct topic directory.
 8. Spreadsheet metadata is updated.
 
-The Verifier's document-level status remains binary (`PASS` or `FAIL`). A `PASS` indicates structural validity under the Verifier's current rules; it does not by itself prove that the file uses the newest timestamp convention. For newly created official sessions, contributors must also review the timestamp convention status and confirm that it is current.
+No particular application is required to complete this review. If the optional Verifier is used, its document-level status remains binary (`PASS` or `FAIL`). A `PASS` is advisory: it indicates structural validity under the Verifier's current rules, does not determine official status, and does not by itself prove that the file uses the newest timestamp convention. For newly created official sessions, the timestamp in the session record must use the current convention independently of whether the Verifier is used.
 
 ## Writing and Content Standards
 All AI-generated analytical content for this project must:
@@ -207,7 +207,7 @@ All AI-generated analytical content for this project must:
 6. When working on the SQLite index package, do not modify archived session transcripts; improve the indexer, schema, queries, or documentation instead.
 7. Treat clone creation, validation, and removal as one recovery-test operation. Never redirect recovery cleanup toward the primary workspace or another existing directory.
 
-## Recommended Validation Commands
+## Recommended Source-Maintenance Commands
 From repository root:
 
 ```bash
@@ -222,7 +222,7 @@ python3 "GC APPS/GC NLP/gc_nlp.py"
 python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --help
 ```
 
-For source-maintenance validation, prefer the Makefile checks because they are non-destructive and do not launch GUI applications. Direct Python launch commands remain useful when an app launch is explicitly required.
+For source-maintenance validation, prefer the Makefile checks because they are non-destructive and do not launch GUI applications. Direct Python launch commands remain optional and useful when an application launch is explicitly requested or relevant to a software change. These commands do not define the completion requirements for an official session.
 
 ## Definition of Done (Official Session)
 A session is complete only when all conditions are met:
@@ -230,8 +230,8 @@ A session is complete only when all conditions are met:
 2. Prompt #35 metadata and timestamp fully present.
 3. Markdown export archived in the correct directory.
 4. Corresponding `.xlsx` spreadsheet record updated.
-5. Verifier run indicates structural compliance for the session.
-6. Timestamp convention status is current for newly created official sessions.
+5. The session record satisfies the required structural protocol.
+6. The timestamp uses the current convention for newly created official sessions.
 
 ## Change Control
 When updating this document:

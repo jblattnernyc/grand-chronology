@@ -41,7 +41,7 @@ Perform read-only inspection. Use the canonical documents, repository state, SQL
 4. Software and operational quality
 5. Factual or scholarly reliability
 
-Do not equate Verifier `PASS` with factual correctness. State that `PASS` establishes structural validity under current rules unless independent source review has occurred.
+If the optional Verifier is used, do not equate `PASS` with official status or factual correctness. State that `PASS` is an advisory result describing structural validity under the application's current rules. The absence of a Verifier run or report is not a defect, protocol error, or incomplete workflow.
 
 ### Create an official session
 
@@ -52,19 +52,19 @@ Do not equate Verifier `PASS` with factual correctness. State that `PASS` establ
 5. Build Prompt #35 with the required identity, settings, timestamp, archival marker, and closing summary request.
 6. Use `SESSION PROFILE: LOCAL_OLLAMA` only for the approved Local Ollama exception; do not waive other Prompt #35 requirements.
 7. Export into a temporary staging location outside `GC TEXT FILES`.
-8. Run the Verifier in staging when possible. Classify the export before final placement as official, extra chat, draft, or protocol error.
+8. Review the staged export against the canonical protocol and classify it before final placement as official, extra chat, draft, or protocol error. The Grand Chronology Verifier may be used as an optional aid but is never required.
 9. Place the new export directly into its final authorized folder, then treat it as immutable.
 10. Update the corresponding `.xlsx` index and rebuild or audit the SQLite index as required.
-11. Run the final documented verification and review timestamp-convention status.
+11. Complete the final documented review of protocol conformance and the timestamp convention without requiring any particular application.
 
 Never correct a failed export in place. Preserve it in the appropriate supplementary classification and create a new session if correction is required.
 
 ### Verify or classify transcripts
 
-- Use Grand Chronology Verifier for Markdown protocol analysis.
+- Inspect the transcript directly against the canonical protocol. The Grand Chronology Verifier may be used as an optional aid but must never be treated as required.
 - Check exactly 35 normalized USER and 35 normalized ASSISTANT turns, alternation, canonical prompt stems, Prompt #35 identity metadata, terminal timestamp structure, and the closing request.
-- Report document status and timestamp-convention status separately.
-- Treat recognized historical timestamp conventions as archival classifications according to current Verifier behavior and canonical policy.
+- Report protocol conformance and timestamp-convention status separately, regardless of the review method.
+- Treat recognized historical timestamp conventions as archival classifications according to canonical policy.
 - When an existing official-folder transcript fails current rules, do not relocate it. Record the discrepancy additively and recommend a replacement session when appropriate.
 
 ### Work on the SQLite index
@@ -81,7 +81,7 @@ Never correct a failed export in place. Preserve it in the appropriate supplemen
 Respect component boundaries:
 
 - Runner: canonical prompt generation, Prompt #35 preparation, and session state
-- Verifier: structural and metadata auditing
+- Verifier: optional structural and metadata auditing
 - NLP: grounded retrieval and citation-backed answers over selected transcripts
 - MCP server: bounded, read-only archive access
 
@@ -120,13 +120,13 @@ make index-gaps
 make index-timestamps
 ```
 
-Run GUI applications, interactive NLP sessions, database rebuilds, packaging, or network recovery only when the task requires them. Report skipped dependencies and untested surfaces explicitly.
+Run the Verifier GUI only when the user expressly requests it or chooses it as an optional aid. Run other GUI applications, interactive NLP sessions, database rebuilds, packaging, or network recovery only when the task requires them. Report skipped dependencies and untested surfaces explicitly.
 
 For archive-wide audits, reconcile at least:
 
 - Filesystem transcript count against SQLite session count
 - Duplicate checksums and duplicate ISO timestamps
-- Topic-folder classification against Verifier results
+- Topic-folder classification against canonical protocol requirements
 - Spreadsheet filename records against existing files
 - Current versus historical timestamp conventions
 - Git and filesystem immutability protections

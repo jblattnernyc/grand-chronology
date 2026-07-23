@@ -24,7 +24,7 @@ Primary responsibilities:
 
 1. Provide structured archive search, metadata lookup, and audit summaries.
 2. Reuse the existing SQLite index as the cataloging source.
-3. Reuse the existing Verifier analyzer for Markdown verification summaries where practical.
+3. Provide optional, on-demand Verifier-backed Markdown summaries by reusing the existing analyzer where practical.
 4. Preserve transcript immutability by omitting write, rename, move, and delete operations.
 5. Provide machine-facing tools that are safer than unrestricted filesystem or SQL access.
 
@@ -37,6 +37,7 @@ Primary responsibilities:
 5. Search and retrieval tools must use bounded result limits.
 6. The server must not fabricate missing metadata. Missing or unparseable fields should remain reported as missing.
 7. Generated reports, if added in a future version, must not be written to official transcript folders.
+8. Verifier-backed results are advisory. The server must not treat a missing Verifier result as a defect or use `PASS` or `FAIL` to determine session completion, archival classification, or official status.
 
 ## Scope and Boundaries
 
@@ -45,7 +46,7 @@ This server may:
 1. Read `gc_text_files.sqlite`.
 2. Read indexed transcript text for bounded excerpts.
 3. Read canonical project documentation as MCP resources.
-4. Call the existing Verifier analyzer on indexed Markdown transcripts.
+4. Optionally call the existing Verifier analyzer on indexed Markdown transcripts when that analysis is specifically requested.
 5. Return structured JSON-like data through MCP tools.
 
 This server must not:

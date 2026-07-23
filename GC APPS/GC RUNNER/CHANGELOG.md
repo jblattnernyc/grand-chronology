@@ -6,6 +6,10 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+### Documentation
+
+- Clarified that structural compliance depends on the session record and that Grand Chronology Verifier use is entirely optional.
+
 ## [2.7.0] - 2026-07-20
 
 ### Added

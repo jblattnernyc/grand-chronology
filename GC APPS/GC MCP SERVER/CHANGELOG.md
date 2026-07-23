@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-07-23
+
+- Clarified that Verifier-backed MCP analysis is optional and on demand.
+- Documented that Verifier `PASS` and `FAIL` results are advisory and do not determine session completion, archival classification, indexing, retention, or official status.
+- Updated the machine-facing MCP tool description and regression coverage so AI clients receive the Verifier's optional and advisory status directly through tool metadata.
+
 ## 2026-07-09
 
 - Added per-session index-versus-disk integrity reporting for direct metadata, excerpt, body, metadata-resource, and Verifier-backed retrieval responses.
