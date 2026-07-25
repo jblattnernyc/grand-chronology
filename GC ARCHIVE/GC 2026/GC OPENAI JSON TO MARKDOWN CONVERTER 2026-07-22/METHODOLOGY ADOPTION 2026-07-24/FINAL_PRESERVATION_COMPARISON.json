@@ -1,0 +1,42 @@
+{
+  "authorized_change_paths": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/README.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md"
+  ],
+  "baseline_git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n? GC APPS/GC OPENAI EXPORT STAGER/\n",
+    "status_short": "## main...origin/main\n?? \"GC APPS/GC OPENAI EXPORT STAGER/\"\n",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_diff_size_bytes": 0
+  },
+  "baseline_overall_entry_count": 1300,
+  "created_at_utc": "2026-07-24T22:20:46.951340Z",
+  "current_git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n1 .M N... 100644 100644 100644 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e AGENTS.md\n1 .M N... 100644 100644 100644 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 GC_GUIDELINES.md\n1 .M N... 100644 100644 100644 5d464749aaab6f0760cace249cd71824ce81d252 5d464749aaab6f0760cace249cd71824ce81d252 README.md\n1 .M N... 100644 100644 100644 87be474b1f956254cbeeff768bfe5a9bfac72c6c 87be474b1f956254cbeeff768bfe5a9bfac72c6c USER_GUIDE.md\n? GC APPS/GC OPENAI EXPORT STAGER/\n",
+    "status_short": "## main...origin/main\n M AGENTS.md\n M GC_GUIDELINES.md\n M README.md\n M USER_GUIDE.md\n?? \"GC APPS/GC OPENAI EXPORT STAGER/\"\n",
+    "tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "tracked_diff_size_bytes": 25974
+  },
+  "current_overall_entry_count": 1300,
+  "git_branch_unchanged": true,
+  "git_head_unchanged": true,
+  "immutable_categories_unchanged": true,
+  "missing_authorized_changes": [],
+  "observed_authorized_changes": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/README.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md"
+  ],
+  "record_type": "methodology_adoption_preservation_comparison",
+  "result": "PASS",
+  "schema_version": "1.0",
+  "unauthorized_difference_count": 0,
+  "unauthorized_differences": []
+}

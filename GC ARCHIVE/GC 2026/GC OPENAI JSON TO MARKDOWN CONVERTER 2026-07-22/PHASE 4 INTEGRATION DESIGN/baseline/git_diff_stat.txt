@@ -1,0 +1,64 @@
+ AGENTS.md                                          |   5 +-
+ GC APPS/GC RUNNER/CHANGELOG.md                     |  16 ++++
+ .../GC RUNNER BUILDER/Grand Chronology Runner.spec |   2 +-
+ GC APPS/GC RUNNER/GC RUNNER BUILDER/build_all.sh   |   4 +-
+ .../GC RUNNER BUILDER/build_mac_app_pyinstaller.sh |  62 +++++++++++++---
+ .../GC RUNNER BUILDER/clean_old_builds.sh          |   1 +
+ .../GC RUNNER/GC RUNNER BUILDER/make_app_dmg.sh    |   2 +-
+ GC APPS/GC RUNNER/Makefile                         |   2 +-
+ GC APPS/GC RUNNER/README.md                        |  30 ++++----
+ GC APPS/GC RUNNER/USER_GUIDE.md                    |  12 ++-
+ GC APPS/GC RUNNER/gc_runner.py                     |  81 +++++++++++++--------
+ GC APPS/GC RUNNER/test_gc_runner.py                |  74 +++++++++++++++++++
+ GC APPS/GC VERIFIER/CHANGELOG.md                   |   1 +
+ GC APPS/GC VERIFIER/GC VERIFIER BUILDER/README.txt |  10 +++
+ .../build_mac_app_pyinstaller.sh                   |  58 ++++++++++++---
+ GC APPS/GC VERIFIER/README.md                      |  19 +++--
+ GC TEXT FILES/GC GPT-4.1/GC AI/GC GPT-4.1 AI.xlsx  | Bin 5425 -> 5882 bytes
+ .../GC COSMOLOGY/GC GPT-4.1 COSMOLOGY.xlsx         | Bin 6582 -> 7035 bytes
+ .../GC GPT-4.1/GC EXTRA CHATS/GC EXTRA CHATS.xlsx  | Bin 5607 -> 6054 bytes
+ .../GC GPT-4.1/GC MUSIC/GC GPT-4.1 MUSIC.xlsx      | Bin 5503 -> 5772 bytes
+ .../GC DRAFTS/GC GPT-4.1 DRAFTS.xlsx               | Bin 5220 -> 5677 bytes
+ .../GC TECHNOLOGY/GC GPT-4.1 TECHNOLOGY.xlsx       | Bin 5112 -> 5566 bytes
+ .../EARLY COSMIC CHATS DIRECTORY.xlsx              | Bin 9085 -> 9570 bytes
+ .../EARLY EXTRA CHATS/EARLY EXTRA CHATS.xlsx       | Bin 7983 -> 8490 bytes
+ .../EARLY GPT-4 ADDENDUM/EARLY GPT-4 ADDENDUM.xlsx | Bin 6581 -> 7053 bytes
+ .../EARLY GPT-4 DIRECTORY.xlsx                     | Bin 9083 -> 9518 bytes
+ .../EARLY TEST DIRECTORY/EARLY TEST DIRECTORY.xlsx | Bin 6682 -> 7183 bytes
+ .../EXTRA CHATS DIRECTORY.xlsx                     | Bin 7191 -> 7664 bytes
+ GC TEXT FILES/GC GPT-5.0/GC AI/GC AI.xlsx          | Bin 4602 -> 5014 bytes
+ .../GC GPT-5.0/GC COSMOLOGY/GC COSMOLOGY.xlsx      | Bin 5324 -> 5776 bytes
+ .../GC GPT-5.0/GC INDUSTRY/GC INDUSTRY.xlsx        | Bin 4880 -> 5323 bytes
+ .../GC GPT-5.0/GC TECHNOLOGY/GC TECHNOLOGY.xlsx    | Bin 4635 -> 5042 bytes
+ GC TEXT FILES/GC GPT-5.2/GC AI/GC AI.xlsx          | Bin 5200 -> 5659 bytes
+ .../GC GPT-5.2/GC COSMOLOGY/GC COSMOLOGY.xlsx      | Bin 5254 -> 5707 bytes
+ GC TEXT FILES/GC GPT-5.2/GC FIELDS/GC FIELDS.xlsx  | Bin 6210 -> 6671 bytes
+ .../GC GPT-5.2/GC INDUSTRY/GC INDUSTRY.xlsx        | Bin 4638 -> 5048 bytes
+ .../GC GPT-5.2/GC MUSIC ERAS/GC MUSIC ERAS.xlsx    | Bin 4639 -> 5049 bytes
+ .../GC MUSIC GENRES/GC MUSIC GENRES.xlsx           | Bin 5153 -> 5613 bytes
+ .../GC PROTOCOL ERRORS/GC PROTOCOL ERRORS.xlsx     | Bin 4842 -> 5247 bytes
+ .../GC GPT-5.4/GC EXTRA CHATS/GC EXTRA CHATS.xlsx  | Bin 6626 -> 7095 bytes
+ .../GC GPT-5.4/GC MILITARY/GC MILITARY.xlsx        | Bin 5792 -> 6260 bytes
+ .../GC DRAFTS/GC DRAFTS.xlsx                       | Bin 5763 -> 6211 bytes
+ .../GC PROTOCOL ERRORS/GC PROTOCOL ERRORS.xlsx     | Bin 5044 -> 5448 bytes
+ GC TEXT FILES/GC GPT-5.4/GC USA/GC USA.xlsx        | Bin 4598 -> 5007 bytes
+ GC TEXT FILES/GC GPT-5.5/GC AI/GC AI.xlsx          | Bin 5662 -> 5811 bytes
+ .../GC EXPERIMENTAL/GC EXPERIMENTAL.xlsx           | Bin 5731 -> 6205 bytes
+ GC TEXT FILES/GC GPT-5.5/GC FIELDS/GC FIELDS.xlsx  | Bin 4997 -> 5154 bytes
+ .../GC DRAFTS/GC DRAFTS.xlsx                       | Bin 4952 -> 5360 bytes
+ .../GC ITERATIVE REFINEMENT TEMPLATE.rtf           | Bin 4525 -> 0 bytes
+ .../GC GPT-5.5/GC TECHNOLOGY/GC TECHNOLOGY.xlsx    | Bin 5763 -> 5907 bytes
+ GC TEXT FILES/GC GPT-5.6/GC AI/GC AI.xlsx          | Bin 9726 -> 5712 bytes
+ .../GC GPT-5.6/GC COSMOLOGY/GC COSMOLOGY.xlsx      | Bin 9735 -> 5881 bytes
+ .../GC GPT-5.6/GC EXTRA CHATS/GC EXTRA CHATS.xlsx  | Bin 4416 -> 4809 bytes
+ GC TEXT FILES/GC GPT-5.6/GC FIELDS/GC FIELDS.xlsx  | Bin 5265 -> 5707 bytes
+ GC TEXT FILES/GC GPT-5.6/GC MATH/GC MATH.xlsx      | Bin 5676 -> 6125 bytes
+ GC TEXT FILES/GC GPT-5.6/GC MUSIC/GC MUSIC.xlsx    | Bin 5239 -> 9418 bytes
+ .../GC GPT-5.6/GC QUANTUM/GC QUANTUM.xlsx          | Bin 5647 -> 6105 bytes
+ .../GC GPT-5.6/GC TECHNOLOGY/GC TECHNOLOGY.xlsx    | Bin 9832 -> 5700 bytes
+ .../GC GPT-OSS-20B/GC COSMOLOGY/GC COSMOLOGY.xlsx  | Bin 5586 -> 6056 bytes
+ .../GC EXTRA CHATS/GC EXTRA CHATS.xlsx             | Bin 4969 -> 5416 bytes
+ .../GC DRAFTS/GC DRAFTS.xlsx                       | Bin 7089 -> 7590 bytes
+ GC_GUIDELINES.md                                   |   9 ++-
+ skills/grand-chronology/SKILL.md                   |   5 +-
+ 63 files changed, 308 insertions(+), 85 deletions(-)

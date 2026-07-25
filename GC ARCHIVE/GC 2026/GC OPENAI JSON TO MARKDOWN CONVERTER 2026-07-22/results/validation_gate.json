@@ -1,0 +1,29 @@
+{
+  "authorized_for_gc_text_files": false,
+  "evaluated_at_utc": "2026-07-23T01:24:20.578523Z",
+  "method_checks": {
+    "all_content_round_trips_exact": true,
+    "all_july6_ids_retained": true,
+    "all_present_assets_signature_validated": true,
+    "automated_tests_pass": true,
+    "both_zip_checksums_match": true,
+    "both_zip_integrity_tests_pass": true,
+    "no_classification_regressions": true,
+    "no_media_signature_failures": true,
+    "no_structural_errors": true,
+    "phase3_package_validation_passes": true,
+    "phase3_pilot_sources_unchanged": true,
+    "protected_sources_and_git_status_unchanged": true,
+    "schema_key_sets_stable": true,
+    "twenty_nine_ids_added": true,
+    "unchanged_conversions_deterministic": true
+  },
+  "phase3_method_validated": true,
+  "proceed_to_gc_text_files": false,
+  "remaining_blockers": [
+    "252 current conversations require citation disposition.",
+    "Two visible asset pointers are absent from both official exports.",
+    "Methodology, Verifier handoff, and archive-placement integration require separate authorization."
+  ],
+  "technically_qualified_for_integration_design": true
+}

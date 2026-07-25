@@ -6,10 +6,9 @@
 
 # Private repository boundary
 #
-# These trees remain part of the local Grand Chronology workspace but are not
-# part of the private scholarly-core Git repository. GC PUBLIC EDITION retains
-# its own independent Git history.
-/GC ARCHIVE/
+# GC ARCHIVE is part of the private scholarly-core Git repository as an
+# append-only historical-preservation tree. GC PUBLIC EDITION retains its own
+# independent Git history.
 /GC QUEUES/
 /GC PUBLIC EDITION/
 

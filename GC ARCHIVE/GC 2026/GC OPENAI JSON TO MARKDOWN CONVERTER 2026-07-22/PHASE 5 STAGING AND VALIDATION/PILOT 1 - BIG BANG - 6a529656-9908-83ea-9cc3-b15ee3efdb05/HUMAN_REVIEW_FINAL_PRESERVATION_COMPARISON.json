@@ -1,0 +1,127 @@
+{
+  "authorized_output_boundary": {
+    "authorized_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05",
+    "boundary_violation_count": 0,
+    "new_records_are_additive": true
+  },
+  "compared_at_utc": "2026-07-24T23:26:04Z",
+  "git": {
+    "baseline_branch": "main",
+    "baseline_head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "baseline_tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "baseline_tracked_diff_size_bytes": 25974,
+    "branch_unchanged": true,
+    "current_branch": "main",
+    "current_head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "current_status": [
+      "M AGENTS.md",
+      "M GC_GUIDELINES.md",
+      "M README.md",
+      "M USER_GUIDE.md",
+      "?? GC APPS/GC OPENAI EXPORT STAGER/"
+    ],
+    "current_tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "current_tracked_diff_size_bytes": 25974,
+    "head_unchanged": true,
+    "preexisting_status_unchanged": true,
+    "tracked_diff_unchanged": true
+  },
+  "new_review_records_before_this_comparison": [
+    {
+      "path": "ARCHIVE_ACCEPTANCE_REQUEST_PREPARED_NOT_SUBMITTED.json",
+      "sha256": "2c58b45c57653f6c3668f907241ca2e48b047790b14d34f121ead4636201c816",
+      "size_bytes": 2022
+    },
+    {
+      "path": "HUMAN_REVIEW_COMPLETED.json",
+      "sha256": "c7ed1e64f237da0688cb2ee2e112a40e5d4644fa8cec94ad4455e577526949ce",
+      "size_bytes": 9681
+    },
+    {
+      "path": "HUMAN_REVIEW_OWNER_AUTHORIZATION_RECEIPT.md",
+      "sha256": "3b16628d46afde574bebe2f6e18040553cfc6a43cdb2f1c41ee5d14818a88b44",
+      "size_bytes": 2611
+    },
+    {
+      "path": "HUMAN_REVIEW_REPORT.md",
+      "sha256": "b70c32eda2f1aee043f6b04da18bc8c7bf4b38a7bf298ae2796fc98945a7c656",
+      "size_bytes": 8336
+    },
+    {
+      "path": "PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+      "sha256": "191ab0d00ff8a481b2ccf9dcd431601099fc90d23c0ed0ea3121eae128f378b4",
+      "size_bytes": 1869
+    },
+    {
+      "path": "PRE_HUMAN_REVIEW_PRESERVATION_BASELINE.json",
+      "sha256": "815eda46631885562cd5051ba29c7baa51c6e3d9e4ce8aa34d88e0c68979059a",
+      "size_bytes": 3047
+    }
+  ],
+  "pilot_evidence_preservation": {
+    "existing_file_count_verified_from_pre_review_inventory": 19,
+    "existing_file_difference_count": 0,
+    "existing_file_inventory": "PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+    "existing_file_inventory_verification": "PASS",
+    "original_pilot_checksum_entries_verified": 18,
+    "original_pilot_checksum_verification": "PASS",
+    "package_checksum_entries_verified": 4,
+    "package_checksum_verification": "PASS",
+    "stager_manifest_sha256": "2001a0c6be5ab74ccf36e96b65f7036d68bf95cefaf158a702fbcfac20526adc",
+    "stager_transcript_sha256": "43ab68c1fc5769c13ad3a85d8a43b46614aa85aeeac50744e6f97f3b3f9c03d0"
+  },
+  "protected_baseline_comparison": {
+    "baseline": "PRE_PILOT_PRESERVATION_BASELINE.json",
+    "checked_entry_count": 1305,
+    "difference_count": 0,
+    "result": "PASS",
+    "verified_categories": {
+      "archived_transcripts": 436,
+      "completed_methodology_adoption_evidence": 12,
+      "completed_phase1_through_phase5_evidence": 582,
+      "exact_archived_comparison_reference": 1,
+      "exact_authorized_source_zip": 1,
+      "gc_text_files_nontranscript": 86,
+      "methodology_instructions_and_skill": 5,
+      "protected_application_source": 149,
+      "stager_complete_implementation": 33
+    }
+  },
+  "record_type": "gc_pilot1_human_review_final_preservation_comparison",
+  "result": "PASS",
+  "schema_version": "1.0",
+  "specific_confirmations": {
+    "acceptance_request_submitted": false,
+    "all_archived_transcripts_unchanged": true,
+    "archived_big_bang_transcript_unchanged": true,
+    "completed_methodology_adoption_evidence_unchanged": true,
+    "completed_phase1_through_phase5_evidence_unchanged": true,
+    "database_or_index_changed": false,
+    "factual_review_performed": false,
+    "gc_text_files_nontranscript_content_unchanged": true,
+    "grand_chronology_verifier_executed": false,
+    "methodology_or_repository_skill_changed": false,
+    "network_or_external_retrieval_used": false,
+    "official_export_zip_unchanged": true,
+    "package_or_completed_pilot_record_modified": false,
+    "runner_verifier_nlp_mcp_source_unchanged": true,
+    "spreadsheet_changed": false,
+    "spreadsheet_opened": false,
+    "stager_implementation_changed": false,
+    "stager_package_unchanged": true,
+    "write_under_gc_text_files": false
+  },
+  "status_after_review": {
+    "archive_authorization_status": "NOT_AUTHORIZED",
+    "asset_status": "NOT_APPLICABLE",
+    "citation_status": "CLEAR",
+    "conversion_fidelity_status": "EXACT",
+    "factual_review_status": "NOT_REVIEWED",
+    "package_integrity_status": "VERIFIED",
+    "protocol_review_status": "CONFORMING",
+    "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE",
+    "session_classification": "COMPLETE_PROTOCOL_CONFORMING_SESSION",
+    "stager_status": "READY",
+    "timestamp_convention_status": "CURRENT"
+  }
+}

@@ -1,0 +1,219 @@
+{
+  "asset_summary": {
+    "asset_mode": "package",
+    "asset_validation_failure_count": 1,
+    "missing_asset_count": 1,
+    "packaging_ready": false,
+    "quarantine_category_counts": {
+      "ASSET_SOURCE_MISSING": 1
+    },
+    "resolved_asset_count": 0,
+    "signature_policy": "MAGIC_HEADER_MATCHES_DECLARED_ORIGINAL_FILENAME",
+    "signature_validated_asset_count": 0,
+    "visible_asset_count": 1
+  },
+  "assets_materialized": false,
+  "authorized_for_gc_text_files": false,
+  "census_evidence_selection_reasons": [
+    "Visible asset missing from official export"
+  ],
+  "census_strict_failure_categories": [
+    "MISSING_VISIBLE_ASSET"
+  ],
+  "census_strict_status": "REVIEW_REQUIRED",
+  "citation_quarantine": {
+    "category_counts": {},
+    "items": [],
+    "status": "CLEAR"
+  },
+  "citation_summary": {
+    "all_primary_metadata_url_count": 0,
+    "expected_inline_source_url_count": 0,
+    "quarantine_category_counts": {},
+    "quarantine_item_count": 0,
+    "raw_internal_reference_count": 0,
+    "resolved_wrapper_count": 0,
+    "source_citation_without_url_count": 0,
+    "unresolved_wrapper_count": 0,
+    "wrapper_count": 0
+  },
+  "conversation_id": "67d25de1-0334-8006-b13d-2b0f1c6a8b7d",
+  "converter_version": "0.4.0-phase3",
+  "create_time": 1741839841.148331,
+  "current_node": "87aedc5c-300e-489c-b6de-b1311fd3a9f7",
+  "default_model_slug": "o3-mini-high",
+  "derivative_omitted_reason": "ASSET_SIDECAR_NOT_MATERIALIZED_BY_CENSUS",
+  "diagnostics": {
+    "active_branch_node_count": 3,
+    "asset_mode": "package",
+    "asset_quarantine_category_counts": {
+      "ASSET_SOURCE_MISSING": 1
+    },
+    "asset_validation_failure_count": 1,
+    "escaped_role_marker_line_count": 0,
+    "excluded_nodes": [
+      {
+        "node_id": "client-created-root",
+        "reason": "no_message"
+      }
+    ],
+    "excluded_reason_counts": {
+      "no_message": 1
+    },
+    "missing_asset_count": 1,
+    "no_visible_messages": false,
+    "resolved_asset_count": 0,
+    "signature_validated_asset_count": 0,
+    "unsupported_visible_parts": [],
+    "visible_asset_count": 1,
+    "visible_assets": [
+      {
+        "asset_index": 1,
+        "asset_pointer": "file-service://file-RGJpZh14NqNg9yDXZUYrCD",
+        "content_type": "multimodal_text",
+        "declared_media_type": "",
+        "destination_filename": "",
+        "detected_media_type": "",
+        "detected_suffix": "",
+        "header_prefix_hex": "",
+        "height": 1080,
+        "markdown_alt": "file-service://file-RGJpZh14NqNg9yDXZUYrCD",
+        "markdown_relative_path": "",
+        "media_type": "",
+        "node_id": "880a1381-1b7b-402d-9e81-f9d43898759c",
+        "original_filename": "",
+        "part_index": 0,
+        "pointer_scheme": "file-service",
+        "quarantine_category": "ASSET_SOURCE_MISSING",
+        "resolved_export_filename": "",
+        "role": "user",
+        "signature_family": "",
+        "signature_validation_status": "NOT_EVALUATED",
+        "source_exists": false,
+        "source_path": "",
+        "source_sha256": "",
+        "source_size_bytes": 0,
+        "width": 1920
+      }
+    ],
+    "visible_message_count": 2
+  },
+  "generated_at_utc": "2026-07-23T01:15:06.931733Z",
+  "message_inventory": [
+    {
+      "assets": [
+        {
+          "asset_index": 1,
+          "asset_pointer": "file-service://file-RGJpZh14NqNg9yDXZUYrCD",
+          "content_type": "multimodal_text",
+          "declared_media_type": "",
+          "destination_filename": "",
+          "detected_media_type": "",
+          "detected_suffix": "",
+          "header_prefix_hex": "",
+          "height": 1080,
+          "markdown_alt": "file-service://file-RGJpZh14NqNg9yDXZUYrCD",
+          "markdown_relative_path": "",
+          "media_type": "",
+          "node_id": "880a1381-1b7b-402d-9e81-f9d43898759c",
+          "original_filename": "",
+          "part_index": 0,
+          "pointer_scheme": "file-service",
+          "quarantine_category": "ASSET_SOURCE_MISSING",
+          "resolved_export_filename": "",
+          "role": "user",
+          "signature_family": "",
+          "signature_validation_status": "NOT_EVALUATED",
+          "source_exists": false,
+          "source_path": "",
+          "source_sha256": "",
+          "source_size_bytes": 0,
+          "width": 1920
+        }
+      ],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "multimodal_text",
+      "create_time": 1741839840.873,
+      "escaped_role_marker_line_count": 0,
+      "index": 0,
+      "markdown_characters": 153,
+      "model_slug": null,
+      "node_id": "880a1381-1b7b-402d-9e81-f9d43898759c",
+      "rendered_characters": 153,
+      "role": "user",
+      "source_characters": 153
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1741839841.423564,
+      "escaped_role_marker_line_count": 0,
+      "index": 1,
+      "markdown_characters": 8684,
+      "model_slug": "o3-mini-high",
+      "node_id": "87aedc5c-300e-489c-b6de-b1311fd3a9f7",
+      "rendered_characters": 8684,
+      "role": "assistant",
+      "source_characters": 8684
+    }
+  ],
+  "output_markdown_path": "",
+  "output_markdown_sha256": "",
+  "prototype_status": "REVIEW_REQUIRED",
+  "source_shard": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/conversations-007.json",
+  "source_shard_sha256": "dab90166baaef1c65d43b5f372223027e339a3edfcd91f69a2f3a4f1c9ce8225",
+  "title": "Quantum Teleportation with Qiskit",
+  "update_time": 1745290655.064811,
+  "validation": {
+    "citation_fidelity": "PRESERVED",
+    "content_fidelity": "EXACT",
+    "conversation_id": "67d25de1-0334-8006-b13d-2b0f1c6a8b7d",
+    "expected_inline_source_urls": [],
+    "expected_message_count": 2,
+    "expected_roles": [
+      "user",
+      "assistant"
+    ],
+    "missing_expected_source_urls": [],
+    "observed_message_count": 2,
+    "observed_roles": [
+      "user",
+      "assistant"
+    ],
+    "rendered_source_urls": [],
+    "source_citation_without_url_count": 0,
+    "unresolved_citation_wrapper_count": 0,
+    "unresolved_internal_reference_count": 0,
+    "validation_pass": true
+  },
+  "visible_model_slugs": [
+    "o3-mini-high"
+  ]
+}

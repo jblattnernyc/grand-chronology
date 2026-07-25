@@ -41,20 +41,8 @@ if [ "$remote_main_oid" != "$zero_oid" ]; then
         --base "$remote_main_oid" --head "$local_main_oid"
 fi
 
-secret_pattern='sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|AIza[0-9A-Za-z_-]{35}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----'
-secret_matches=$(mktemp)
-trap 'rm -f "$secret_matches"' EXIT HUP INT TERM
-if git grep -I -l -E "$secret_pattern" "$local_main_oid" -- > "$secret_matches"; then
-    printf '%s\n' "Refusing to push main because high-confidence credential patterns were found in:" >&2
-    sed 's/^/  /' "$secret_matches" >&2
-    exit 1
-else
-    grep_status=$?
-    if [ "$grep_status" -ne 1 ]; then
-        printf '%s\n' "Credential scan failed before pushing main." >&2
-        exit "$grep_status"
-    fi
-fi
+python3 "$repo_root/GC TEXT FILES/GC INDEX/check_committed_credentials.py" \
+    --tree "$local_main_oid"
 
 make -C "$repo_root" check
 make -C "$repo_root" index-rebuild-check

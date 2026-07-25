@@ -1,0 +1,93 @@
+{
+  "cases": [
+    {
+      "asset_records": 0,
+      "conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+      "copied_assets": 0,
+      "errors": [],
+      "name": "lexington_control_ready",
+      "package_status": "READY",
+      "passed": true,
+      "source_asset_hashes_unchanged": true
+    },
+    {
+      "asset_records": 0,
+      "conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+      "copied_assets": 0,
+      "errors": [],
+      "name": "bunker_hill_control_ready",
+      "package_status": "READY",
+      "passed": true,
+      "source_asset_hashes_unchanged": true
+    },
+    {
+      "asset_records": 1,
+      "conversation_id": "68db32a5-8d30-832c-a34b-e35faac3e0da",
+      "copied_assets": 1,
+      "errors": [],
+      "name": "single_asset_ready",
+      "package_status": "READY",
+      "passed": true,
+      "source_asset_hashes_unchanged": true
+    },
+    {
+      "asset_records": 32,
+      "conversation_id": "68a9f390-9208-8330-a03a-323ba9f200a3",
+      "copied_assets": 32,
+      "errors": [],
+      "name": "maximum_asset_ready",
+      "package_status": "READY",
+      "passed": true,
+      "source_asset_hashes_unchanged": true
+    },
+    {
+      "asset_records": 13,
+      "conversation_id": "683f4766-3790-8006-9657-bb375f0cae0e",
+      "copied_assets": 13,
+      "errors": [],
+      "name": "asset_and_citation_quarantine",
+      "package_status": "QUARANTINE",
+      "passed": true,
+      "source_asset_hashes_unchanged": true
+    },
+    {
+      "asset_records": 0,
+      "conversation_id": "6a592882-c6d4-83ea-8f4e-9676cbe94212",
+      "copied_assets": 0,
+      "errors": [],
+      "name": "invalid_url_quarantine",
+      "package_status": "QUARANTINE",
+      "passed": true,
+      "source_asset_hashes_unchanged": true
+    },
+    {
+      "conversation_id": "67d25de1-0334-8006-b13d-2b0f1c6a8b7d",
+      "errors": [],
+      "expected_outcome": "STRICT_REFUSAL_CONFIRMED",
+      "name": "missing_asset_refusal",
+      "partial_package_exists": false,
+      "passed": true
+    },
+    {
+      "conversation_id": "69e91501-c058-83ea-aece-9aef15e6d77c",
+      "errors": [],
+      "expected_outcome": "STRICT_REFUSAL_CONFIRMED",
+      "name": "unresolved_wrapper_refusal",
+      "partial_package_exists": false,
+      "passed": true
+    }
+  ],
+  "package_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/phase2_pilot_packages",
+  "summary": {
+    "authorized_for_gc_text_files": false,
+    "cases": 8,
+    "copied_assets_verified": 46,
+    "created_packages": 6,
+    "failed": 0,
+    "passed": 8,
+    "source_zip_checksum_matches_expected": true,
+    "source_zip_sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+    "strict_refusals_without_partial_package": 2
+  },
+  "validated_at_utc": "2026-07-23T01:00:46.820527Z"
+}

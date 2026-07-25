@@ -4,10 +4,11 @@ import unittest
 
 from check_git_repository import (
     Change,
+    is_historical_archive_path,
     is_transcript_path,
     parse_name_status,
+    preservation_violations,
     scope_violation,
-    transcript_violations,
 )
 
 
@@ -31,18 +32,45 @@ class GitRepositoryGuardTests(unittest.TestCase):
         )
 
     def test_only_new_transcript_additions_are_permitted(self):
-        violations, additions = transcript_violations(
+        violations, transcript_additions, archive_additions = preservation_violations(
             [
                 Change("A", None, "GC TEXT FILES/GC GPT-5.6/new.md"),
                 Change("M", None, "GC TEXT FILES/GC GPT-5.5/existing.md"),
                 Change("M", None, "GC TEXT FILES/GC INDEX/README.md"),
             ]
         )
-        self.assertEqual(additions, 1)
+        self.assertEqual(transcript_additions, 1)
+        self.assertEqual(archive_additions, 0)
         self.assertEqual(violations, ["M\tGC TEXT FILES/GC GPT-5.5/existing.md"])
 
+    def test_historical_archive_is_append_only(self):
+        self.assertTrue(is_historical_archive_path("GC ARCHIVE/GC 2026/report.md"))
+        violations, transcript_additions, archive_additions = preservation_violations(
+            [
+                Change("A", None, "GC ARCHIVE/GC 2026/new-report.md"),
+                Change("M", None, "GC ARCHIVE/GC 2025/existing-report.md"),
+                Change("D", "GC ARCHIVE/GC 2024/old-report.md", None),
+            ]
+        )
+        self.assertEqual(transcript_additions, 0)
+        self.assertEqual(archive_additions, 1)
+        self.assertEqual(
+            violations,
+            [
+                "M\tGC ARCHIVE/GC 2025/existing-report.md",
+                "D\tGC ARCHIVE/GC 2024/old-report.md",
+            ],
+        )
+
+    def test_scope_accepts_historical_archive_and_rejects_disposables(self):
+        self.assertIsNone(scope_violation("GC ARCHIVE/GC 2026/audit_summary.json"))
+        self.assertIsNone(scope_violation("GC ARCHIVE/GC 2025/prototype.sqlite"))
+        self.assertIsNotNone(scope_violation("GC ARCHIVE/.DS_Store"))
+        self.assertIsNotNone(
+            scope_violation("GC ARCHIVE/GC 2026/__pycache__/report.pyc")
+        )
+
     def test_scope_rejects_private_and_generated_paths(self):
-        self.assertIsNotNone(scope_violation("GC ARCHIVE/example.pdf"))
         self.assertIsNotNone(scope_violation("GC PUBLIC EDITION/README.md"))
         self.assertIsNotNone(
             scope_violation(

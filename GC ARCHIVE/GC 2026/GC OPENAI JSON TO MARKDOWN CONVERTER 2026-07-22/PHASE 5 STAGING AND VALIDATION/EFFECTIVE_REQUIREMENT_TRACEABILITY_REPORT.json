@@ -1,0 +1,1885 @@
+{
+  "acceptance_report": {
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/EFFECTIVE_ACCEPTANCE_REPORT.json",
+    "sha256": "592556cc18ceceb13dc3ba2f4b92049cc60ded32c06da0de44f779548ad644a7"
+  },
+  "authority": "SUPERSEDING_PHASE5_AUTHORIZATION_APPROVED_AS_WRITTEN",
+  "base_requirements": {
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 4 INTEGRATION DESIGN/requirements.json",
+    "sha256": "4f2d9fea627038247bdf576c0bb7abbda09b27d24ccacdb7f738e96b33f9d411"
+  },
+  "phase4b_delta": {
+    "applied_only_to_nine_identified_requirements": true,
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 4B VERIFIER OPTIONALITY ALIGNMENT/REQUIREMENTS_DELTA.json",
+    "sha256": "f666b625171c61965892958c95c44a04f6873200bf2feec03968ce631d0d3969"
+  },
+  "record_type": "phase5_effective_requirement_traceability_report",
+  "recorded_at_utc": "2026-07-24T21:52:42.291552Z",
+  "requirements": [
+    {
+      "acceptance_test_outcomes": {
+        "AT-001": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-002": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-003": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-001",
+        "AT-002",
+        "AT-003"
+      ],
+      "authorization_stage": "Phase 5 Runner or SOP implementation",
+      "effective_acceptance_criterion": "A nonempty exact ID is present in the session record and later equals the unique official-export JSON conversation ID selected by the converter.",
+      "effective_statement": "The session operator shall record the exact ChatGPT conversation ID before archiving or otherwise losing convenient access to the conversation.",
+      "implementation_surfaces": [
+        "stager.py:select_exact_conversation",
+        "prepare-review"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "conversation_identity",
+      "requirement_id": "REQ-ID-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-001": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-039": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-043": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-001",
+        "AT-036",
+        "AT-039",
+        "AT-043"
+      ],
+      "authorization_stage": "Phase 5 staging implementation",
+      "effective_acceptance_criterion": "The review record confirms exact ID equality and contextual identity checks.",
+      "effective_statement": "The operator shall reconcile the recorded ID with the conversation title, Prompt #1, Prompt #35, and official-export record before accepting the selection.",
+      "implementation_surfaces": [
+        "stager.py:select_exact_conversation",
+        "prepare-review"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "conversation_identity",
+      "requirement_id": "REQ-ID-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-004": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-049": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-004",
+        "AT-049"
+      ],
+      "authorization_stage": "Methodology adoption",
+      "effective_acceptance_criterion": "The package record identifies an official OpenAI ZIP and contains no Superpower file as a source.",
+      "effective_statement": "The operational workflow shall obtain data through an official OpenAI data export and shall not use Superpower Markdown as an input authority.",
+      "implementation_surfaces": [
+        "stager.py:extracted_export",
+        "stager.py:source_record"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "official_export",
+      "requirement_id": "REQ-EXP-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-004": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-005": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-006": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-050": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-004",
+        "AT-005",
+        "AT-006",
+        "AT-050"
+      ],
+      "authorization_stage": "Phase 5 staging implementation",
+      "effective_acceptance_criterion": "ZIP checksum, byte size, acquisition date, integrity-test result, and custody location are recorded and reverify successfully.",
+      "effective_statement": "The unmodified official OpenAI ZIP shall be retained as the package-level preservation master and shall receive a SHA-256 checksum before extraction.",
+      "implementation_surfaces": [
+        "stager.py:extracted_export",
+        "stager.py:source_record"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "official_export",
+      "requirement_id": "REQ-EXP-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-006": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-050": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-006",
+        "AT-050"
+      ],
+      "authorization_stage": "Phase 5 staging implementation",
+      "effective_acceptance_criterion": "Pre- and post-conversion ZIP, source-shard, and used-asset hashes are identical; an extraction-member inventory is retained.",
+      "effective_statement": "Extraction shall be performed into a read-only working-evidence location without altering ZIP contents, JSON shards, asset files, names, timestamps, or bytes.",
+      "implementation_surfaces": [
+        "stager.py:extracted_export",
+        "stager.py:source_record"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "official_export",
+      "requirement_id": "REQ-EXP-003",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-001": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-002": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-003": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-001",
+        "AT-002",
+        "AT-003"
+      ],
+      "authorization_stage": "Phase 5 staging implementation",
+      "effective_acceptance_criterion": "Selection result count equals one and the manifest records the source shard and conversation ID.",
+      "effective_statement": "Conversation selection shall use exact ID equality across all official JSON shards and shall require exactly one match.",
+      "implementation_surfaces": [
+        "stager.py:select_exact_conversation"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "selection",
+      "requirement_id": "REQ-SEL-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-031": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-032": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-031",
+        "AT-032"
+      ],
+      "authorization_stage": "Phase 5 production packaging",
+      "effective_acceptance_criterion": "Manifest records atomic commit; destination did not preexist; failure tests leave no partial destination.",
+      "effective_statement": "Each conversation package shall be assembled completely in a program-created temporary sibling and committed by one atomic directory operation to a destination that does not exist.",
+      "implementation_surfaces": [
+        "stager.py:stage_export",
+        "stager.py:_rename_noreplace"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "atomic_packaging",
+      "requirement_id": "REQ-PKG-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-007": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-010": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-018": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-007",
+        "AT-010",
+        "AT-018"
+      ],
+      "authorization_stage": "Phase 5 staging implementation",
+      "effective_acceptance_criterion": "Every attempt has one terminal status; READY has no quarantine items; QUARANTINE is explicitly non-archival; REFUSED emits no transcript package.",
+      "effective_statement": "READY, QUARANTINE, and REFUSED shall remain mutually exclusive outcomes with machine-readable reason categories.",
+      "implementation_surfaces": [
+        "stager.py:_status_from_conversion",
+        "status-separation specification"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "status_model",
+      "requirement_id": "REQ-PKG-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-004": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-006": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-017": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-046": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-004",
+        "AT-006",
+        "AT-017",
+        "AT-046"
+      ],
+      "authorization_stage": "Phase 5 manifest schema",
+      "effective_acceptance_criterion": "All required fields are nonplaceholder, checksums reverify, and the schema version is recorded.",
+      "effective_statement": "The manifest shall record converter version and source identity, ZIP and shard hashes, conversation ID, output hashes, citation findings, asset findings, copied-asset hashes, validation dimensions, and authorization state.",
+      "implementation_surfaces": [
+        "stager.py:stage_export manifest construction",
+        "versioned manifest schema"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "manifest",
+      "requirement_id": "REQ-PKG-003",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-010": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-011": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-012": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-013": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-014": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-015": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-010",
+        "AT-011",
+        "AT-012",
+        "AT-013",
+        "AT-014",
+        "AT-015"
+      ],
+      "authorization_stage": "Methodology and Phase 5 implementation",
+      "effective_acceptance_criterion": "Every rendered source URL is traceable to message-level official-export content references; no externally discovered URL appears.",
+      "effective_statement": "Conversion and review shall never invent, search for, infer, normalize into existence, or substitute a missing citation URL.",
+      "implementation_surfaces": [
+        "converter_core.py:render_citations",
+        "stager.py:_status_from_conversion"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "citations",
+      "requirement_id": "REQ-CIT-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-010": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-011": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-012": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-013": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-014": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-015": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-010",
+        "AT-011",
+        "AT-012",
+        "AT-013",
+        "AT-014",
+        "AT-015"
+      ],
+      "authorization_stage": "Phase 5 production schema",
+      "effective_acceptance_criterion": "RAW_INTERNAL_REFERENCE, SOURCE_CITATION_INVALID_URL_PLACEHOLDER, SOURCE_CITATION_WITHOUT_USABLE_URL, UNRESOLVED_WRAPPER_NO_MATCHING_REFERENCE, UNRESOLVED_WRAPPER_UNPARSEABLE_TOKEN, and UNRESOLVED_WRAPPER_NO_CONTENT_REFERENCES are individually representable.",
+      "effective_statement": "The converter shall preserve the six defined citation-quarantine categories and record message index, node ID, role, token or wrapper evidence, and rendered surface for each item.",
+      "implementation_surfaces": [
+        "converter_core.py:render_citations",
+        "stager.py:_status_from_conversion"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "citations",
+      "requirement_id": "REQ-CIT-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-010": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-011": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-012": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-013": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-014": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-015": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-010",
+        "AT-011",
+        "AT-012",
+        "AT-013",
+        "AT-014",
+        "AT-015"
+      ],
+      "authorization_stage": "Methodology adoption",
+      "effective_acceptance_criterion": "READY implies citation quarantine count zero and citation_fidelity PRESERVED.",
+      "effective_statement": "Any citation-quarantine item shall prevent strict READY and official topic-folder archive acceptance.",
+      "implementation_surfaces": [
+        "converter_core.py:render_citations",
+        "stager.py:_status_from_conversion"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "citations",
+      "requirement_id": "REQ-CIT-003",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-016": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-016"
+      ],
+      "authorization_stage": "Phase 5 regression policy",
+      "effective_acceptance_criterion": "The manifest records the non-source annotation resolution method and the rendered text is visibly labeled as a tool annotation.",
+      "effective_statement": "Recognized non-source tool annotations may remain nonquarantine only when rendered as explicit tool annotations and when no source-URL claim is made.",
+      "implementation_surfaces": [
+        "converter_core.py:render_citations",
+        "stager.py:_status_from_conversion"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "citations",
+      "requirement_id": "REQ-CIT-004",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-010": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-015": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-044": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-010",
+        "AT-015",
+        "AT-044"
+      ],
+      "authorization_stage": "Any future exception policy",
+      "effective_acceptance_criterion": "Production configuration contains no citation-waiver switch capable of yielding READY.",
+      "effective_statement": "No citation exception shall be introduced during initial production adoption; any later supplementary exception requires a separate methodology decision and must never produce READY.",
+      "implementation_surfaces": [
+        "converter_core.py:render_citations",
+        "stager.py:_status_from_conversion"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "citations",
+      "requirement_id": "REQ-CIT-005",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-018": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-018"
+      ],
+      "authorization_stage": "Phase 5 production policy",
+      "effective_acceptance_criterion": "MISSING_VISIBLE_ASSET or ASSET_SOURCE_MISSING produces REFUSED and zero partial package files.",
+      "effective_statement": "A visible pointer whose file is absent from the official export shall cause hard strict refusal and no archive-candidate transcript package.",
+      "implementation_surfaces": [
+        "stager.py:_copy_and_validate_assets",
+        "stager.py:decode_image_fully"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "assets",
+      "requirement_id": "REQ-AST-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-019": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-019"
+      ],
+      "authorization_stage": "Phase 5 production policy",
+      "effective_acceptance_criterion": "Only explicitly supported official-export schemes resolve; all others produce ASSET_POINTER_SCHEME_UNSUPPORTED.",
+      "effective_statement": "Unsupported asset-pointer schemes shall be fail-closed and individually categorized.",
+      "implementation_surfaces": [
+        "stager.py:_copy_and_validate_assets",
+        "stager.py:decode_image_fully"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "assets",
+      "requirement_id": "REQ-AST-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-020": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-020"
+      ],
+      "authorization_stage": "Phase 5 media gate",
+      "effective_acceptance_criterion": "Every READY asset has a recognized signature family and detected media type.",
+      "effective_statement": "An unrecognized file signature shall prevent READY.",
+      "implementation_surfaces": [
+        "stager.py:_copy_and_validate_assets",
+        "stager.py:decode_image_fully"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "assets",
+      "requirement_id": "REQ-AST-003",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-021": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-021"
+      ],
+      "authorization_stage": "Phase 5 media gate",
+      "effective_acceptance_criterion": "Every READY asset records both declared and detected media types.",
+      "effective_statement": "A missing declared media type shall prevent READY even when the file header is recognized.",
+      "implementation_surfaces": [
+        "stager.py:_copy_and_validate_assets",
+        "stager.py:decode_image_fully"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "assets",
+      "requirement_id": "REQ-AST-004",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-022": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-022"
+      ],
+      "authorization_stage": "Phase 5 media gate",
+      "effective_acceptance_criterion": "Every READY asset has signature_validation_status MATCH.",
+      "effective_statement": "A declared/detected media-type mismatch shall prevent READY.",
+      "implementation_surfaces": [
+        "stager.py:_copy_and_validate_assets",
+        "stager.py:decode_image_fully"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "assets",
+      "requirement_id": "REQ-AST-005",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-017": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-023": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-024": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-025": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-026": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-027": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-017",
+        "AT-023",
+        "AT-024",
+        "AT-025",
+        "AT-026",
+        "AT-027"
+      ],
+      "authorization_stage": "Phase 5 new implementation",
+      "effective_acceptance_criterion": "Each sidecar fully decodes under recorded decoder name/version and resource limits; output dimensions or frame inventory are recorded where applicable.",
+      "effective_statement": "Production READY shall additionally require bounded decoder-level validation of every present visible asset after header validation and after sidecar copy.",
+      "implementation_surfaces": [
+        "stager.py:_copy_and_validate_assets",
+        "stager.py:decode_image_fully"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "assets",
+      "requirement_id": "REQ-AST-006",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-017": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-018": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-027": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-017",
+        "AT-018",
+        "AT-027"
+      ],
+      "authorization_stage": "Methodology and Phase 5 implementation",
+      "effective_acceptance_criterion": "Every visible asset instance maps to an unchanged checksum-matching official-export file and package sidecar.",
+      "effective_statement": "The workflow shall prohibit silent asset omission, external retrieval, substitution, reconstruction, transcoding, recompression, repair, or inferred replacement.",
+      "implementation_surfaces": [
+        "stager.py:_copy_and_validate_assets",
+        "stager.py:decode_image_fully"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "assets",
+      "requirement_id": "REQ-AST-007",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-007": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-008": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-009": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-028": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-030": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-007",
+        "AT-008",
+        "AT-009",
+        "AT-028",
+        "AT-030"
+      ],
+      "authorization_stage": "Phase 5 production gate",
+      "effective_acceptance_criterion": "content_fidelity equals EXACT and parsed Markdown reproduces the selected official JSON visible messages exactly.",
+      "effective_statement": "READY shall require an exact ordered visible role-and-content round trip under the versioned converter visibility policy.",
+      "implementation_surfaces": [
+        "converter_core.py:validate_rendered_markdown",
+        "stager.py:_status_from_conversion"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "content_fidelity",
+      "requirement_id": "REQ-FID-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-037": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-038": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-036",
+        "AT-037",
+        "AT-038"
+      ],
+      "authorization_stage": "Any later voluntary advisory use; no Phase 5 Verifier authority",
+      "effective_acceptance_criterion": "A complete Stager package requires no Verifier report. If a voluntary report is linked, it is labeled OPTIONAL_ADVISORY and its analyzed-source hash equals the reviewed Markdown hash.",
+      "effective_statement": "The Grand Chronology Verifier is optional and shall not be invoked, orchestrated, adapted, tested, or required by the Phase 5 Stager. If an operator voluntarily generates a Verifier report outside the Stager and later links it as advisory evidence, the report may identify the analyzed Markdown SHA-256.",
+      "implementation_surfaces": [
+        "generic optional-advisory separation; no Verifier interface"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "SUPERSEDED_IN_PART",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "verifier_handoff",
+      "requirement_id": "REQ-VER-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-037": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-036",
+        "AT-037"
+      ],
+      "authorization_stage": "Any separately authorized future Verifier modification",
+      "effective_acceptance_criterion": "Any voluntarily created report preserves the application's existing advisory PASS or FAIL and diagnostic fields without making converter-fidelity, official-status, or factual-accuracy claims.",
+      "effective_statement": "If the Grand Chronology Verifier is voluntarily used, its advisory responsibility remains limited to transcript structure, canonical prompts, alternation, Prompt #35 metadata and timestamp parsing, required terminal markers, and documented protocol diagnostics.",
+      "implementation_surfaces": [
+        "generic optional-advisory separation; no Verifier interface"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "RETAINED_CONDITIONALLY",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "verifier_handoff",
+      "requirement_id": "REQ-VER-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-039": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-040": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-039",
+        "AT-040"
+      ],
+      "authorization_stage": "Per-session human review and any later placement authorization",
+      "effective_acceptance_criterion": "The review record confirms protocol conformance from the session record and records a current timestamp convention without requiring a Verifier report.",
+      "effective_statement": "A newly created official-session candidate shall require a direct, recorded confirmation that the session record satisfies the applicable Grand Chronology protocol and that timestamp_convention_status is current. The review method is discretionary and no application result is required.",
+      "implementation_surfaces": [
+        "method-neutral human-review fields and AT-039/AT-040"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "SUPERSEDED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "timestamp",
+      "requirement_id": "REQ-VER-003",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-037": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-039": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-040": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-037",
+        "AT-039",
+        "AT-040"
+      ],
+      "authorization_stage": "Review-form implementation and later methodology adoption",
+      "effective_acceptance_criterion": "The review record contains a separate factual_review_status and does not derive it from Stager status, protocol review, or optional advisory evidence.",
+      "effective_statement": "If a Verifier PASS exists, it shall not be represented as proof of official status or factual, historical, scientific, or scholarly accuracy. Factual or scholarly review shall remain a separate judgment whether or not any Verifier report exists.",
+      "implementation_surfaces": [
+        "USER_GUIDE.md: status separation"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "RETAINED_CONDITIONALLY",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "scholarly_quality",
+      "requirement_id": "REQ-QLT-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-039": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-040": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-041": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-042": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-043": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-036",
+        "AT-039",
+        "AT-040",
+        "AT-041",
+        "AT-042",
+        "AT-043"
+      ],
+      "authorization_stage": "Phase 5 review-record preparation and later human review",
+      "effective_acceptance_criterion": "A dated manual-review record contains an explicit decision for every required surface and the reviewed checksums. An absent Verifier report is valid and does not leave a required field incomplete.",
+      "effective_statement": "A named human reviewer shall inspect the Markdown, manifest, citation inventory, asset inventory, Prompt #35, timestamp status, proposed filename, topic placement, and proposed spreadsheet metadata before requesting archive authorization. Optional advisory evidence shall be reviewed only if voluntarily supplied.",
+      "implementation_surfaces": [
+        "stager.py:prepare_review",
+        "stager.py:review_completeness"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "SUPERSEDED_IN_PART",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "manual_review",
+      "requirement_id": "REQ-REV-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-041": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-041"
+      ],
+      "authorization_stage": "Methodology adoption and per-session placement",
+      "effective_acceptance_criterion": "Filename matches YYYY-M-D H-M-S-Topic_With_Underscores.md, contains no trailing punctuation, and is unique at the target.",
+      "effective_statement": "The proposed final filename shall use the current Grand Chronology timestamp-leading convention and derive its date and time from the validated Prompt #35 Eastern Time timestamp, not from export, filesystem, or conversation-creation time.",
+      "implementation_surfaces": [
+        "prepare-review human field; no automatic approval"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "filename",
+      "requirement_id": "REQ-NAME-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-040": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-042": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-040",
+        "AT-042"
+      ],
+      "authorization_stage": "Per-session archive authorization",
+      "effective_acceptance_criterion": "The review record names one existing authorized target folder and explains official eligibility.",
+      "effective_statement": "Topic, model-generation, and official/supplementary classification shall be assigned by a human before placement.",
+      "implementation_surfaces": [
+        "prepare-review human field; UNDECIDED default"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "topic_classification",
+      "requirement_id": "REQ-CLASS-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-044": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-044"
+      ],
+      "authorization_stage": "Per-session archive placement",
+      "effective_acceptance_criterion": "A retained authorization record exactly identifies the source and destination and predates the write.",
+      "effective_statement": "No transcript shall be written under GC TEXT FILES without explicit authorization naming the staged package checksum, final absolute path, and final filename.",
+      "implementation_surfaces": [
+        "stager.py:require_output_path",
+        "prepare-review acceptance template"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "authorization",
+      "requirement_id": "REQ-AUTH-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-045": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-045"
+      ],
+      "authorization_stage": "Per-session spreadsheet update",
+      "effective_acceptance_criterion": "A retained authorization record identifies the workbook and values and predates the write.",
+      "effective_statement": "No spreadsheet shall be modified without explicit authorization naming the workbook, worksheet or table context, and exact proposed row values.",
+      "implementation_surfaces": [
+        "stager.py:require_output_path",
+        "prepare-review acceptance template"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "authorization",
+      "requirement_id": "REQ-AUTH-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-031": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-044": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-031",
+        "AT-044"
+      ],
+      "authorization_stage": "Per-session archive placement",
+      "effective_acceptance_criterion": "Target did not exist, final SHA-256 equals the reviewed staged checksum, and the final path is recorded.",
+      "effective_statement": "Authorized placement shall create a new final transcript without overwriting and shall verify that its bytes equal the reviewed staged Markdown checksum.",
+      "implementation_surfaces": [
+        "prohibited Phase 5 boundary; additive simulation only"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "archive_placement",
+      "requirement_id": "REQ-ARC-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-047": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-048": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-050": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-047",
+        "AT-048",
+        "AT-050"
+      ],
+      "authorization_stage": "Methodology adoption",
+      "effective_acceptance_criterion": "Subsequent workflows use read-only access and checksum auditing; correction records are separate files or sessions.",
+      "effective_statement": "After successful final placement, the transcript shall be treated as immutable and shall not be edited, overwritten, renamed, moved, deleted, reformatted, or repaired.",
+      "implementation_surfaces": [
+        "immutable packages; additive reconciliation and correction"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "archive_immutability",
+      "requirement_id": "REQ-ARC-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-004": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-006": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-046": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-004",
+        "AT-006",
+        "AT-046"
+      ],
+      "authorization_stage": "Retention policy adoption",
+      "effective_acceptance_criterion": "Every retained component has one declared class and the hierarchy is recorded without treating Markdown as master.",
+      "effective_statement": "The retention record shall distinguish preservation master, visible-content authority, working evidence, human-readable derivative, and generated validation record.",
+      "implementation_surfaces": [
+        "manifest.json contract",
+        "PACKAGE_CHECKSUMS.sha256 contract"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "retention",
+      "requirement_id": "REQ-RET-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-037": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-038": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-046": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-036",
+        "AT-037",
+        "AT-038",
+        "AT-046"
+      ],
+      "authorization_stage": "Retention system implementation",
+      "effective_acceptance_criterion": "Every mandatory component is present and reverifies. Optional advisory evidence is either absent without defect or present with an explicit label, source association, and checksum.",
+      "effective_statement": "The official ZIP, ZIP checksum, conversation ID, converter identity, Markdown, manifest, asset sidecars, source and destination checksums, Stager validation results, review record, authorization, and final archive hash shall be retained permanently as one linked evidence unit. A Verifier or other optional advisory report and its checksum belong to the unit only if voluntarily generated and retained.",
+      "implementation_surfaces": [
+        "manifest.json contract",
+        "PACKAGE_CHECKSUMS.sha256 contract"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "SUPERSEDED_IN_PART",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "retention",
+      "requirement_id": "REQ-RET-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-006": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-006"
+      ],
+      "authorization_stage": "Retention policy implementation",
+      "effective_acceptance_criterion": "Either the extraction is present and verified or a test reproduces the relevant shard and asset hashes from the ZIP.",
+      "effective_statement": "The extracted export may be retained as read-only working evidence or regenerated from the master ZIP only when a documented extraction recipe and member-hash inventory are retained.",
+      "implementation_surfaces": [
+        "manifest.json contract",
+        "PACKAGE_CHECKSUMS.sha256 contract"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "retention",
+      "requirement_id": "REQ-RET-003",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-007": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-046": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-007",
+        "AT-046"
+      ],
+      "authorization_stage": "Phase 5 release process",
+      "effective_acceptance_criterion": "The exact converter implementation can be recovered and its identity equals the manifest.",
+      "effective_statement": "The converter version shall be retained as both a human-readable version and an immutable source identity such as a release checksum or repository commit.",
+      "implementation_surfaces": [
+        "manifest.json contract",
+        "PACKAGE_CHECKSUMS.sha256 contract"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "retention",
+      "requirement_id": "REQ-RET-004",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-047": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-048": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-047",
+        "AT-048"
+      ],
+      "authorization_stage": "Per-correction authorization",
+      "effective_acceptance_criterion": "Erratum, annotation, superseding derivative, or replacement session is stored separately and identifies the original by path and checksum.",
+      "effective_statement": "Corrections to an archived transcript shall be additive and shall never alter the archived transcript bytes, path, or filename.",
+      "implementation_surfaces": [
+        "stager.py:build_additive_correction_relationship"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "corrections",
+      "requirement_id": "REQ-COR-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-048": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-048"
+      ],
+      "authorization_stage": "Future errata system",
+      "effective_acceptance_criterion": "The relationship is bidirectionally discoverable through retained metadata or an external catalog.",
+      "effective_statement": "Every corrective record shall state its relationship type, reason, author, date, original transcript checksum, and any superseding record checksum without claiming deletion or replacement of the original evidence.",
+      "implementation_surfaces": [
+        "stager.py:build_additive_correction_relationship"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "corrections",
+      "requirement_id": "REQ-COR-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-029": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-029"
+      ],
+      "authorization_stage": "Each material schema change",
+      "effective_acceptance_criterion": "Supported schema profile matches a validated profile or a separately approved test corpus passes exact round trips and package checks.",
+      "effective_statement": "Any materially new official-export schema key, content type, reference type, part shape, or asset behavior shall fail closed until regression analysis and tests establish compatibility.",
+      "implementation_surfaces": [
+        "stager.py:compare_schema_profile"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "schema_regression",
+      "requirement_id": "REQ-SCH-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-033": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-034": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-035": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-044": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-045": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-033",
+        "AT-034",
+        "AT-035",
+        "AT-044",
+        "AT-045"
+      ],
+      "authorization_stage": "Phase 5 staging implementation",
+      "effective_acceptance_criterion": "Boundary tests reject direct, relative, parent-traversal, and symlinked protected destinations.",
+      "effective_statement": "Production staging shall reject output paths inside GC TEXT FILES, spreadsheet paths, SQLite paths, official-export directories, and preserved converter-evidence directories, including symlink-resolved equivalents.",
+      "implementation_surfaces": [
+        "stager.py:require_output_path"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "write_guards",
+      "requirement_id": "REQ-GRD-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-037": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-038": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-043": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-036",
+        "AT-037",
+        "AT-038",
+        "AT-043"
+      ],
+      "authorization_stage": "Superseding Phase 5 component creation",
+      "effective_acceptance_criterion": "The component has a documented boundary, contains no Verifier import or invocation path, requires no Verifier report, and writes only to authorized Phase 5 locations.",
+      "effective_statement": "The export-staging utility shall own official-export intake, exact-ID selection, copied converter execution, decoder validation, evidence-package state, manifest and audit records, review-record preparation, and authorization guards. It shall not own Grand Chronology Verifier orchestration, protocol adjudication, official-session classification, factual review, or archive placement.",
+      "implementation_surfaces": [
+        "cli.py four-command surface",
+        "AGENTS.md"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "SUPERSEDED_IN_PART",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "application_architecture",
+      "requirement_id": "REQ-APP-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-050": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-050"
+      ],
+      "authorization_stage": "Explicit Runner modification",
+      "effective_acceptance_criterion": "Canonical prompts and Prompt #35 remain unchanged; state migration is backward compatible; ID is optional until adoption.",
+      "effective_statement": "If modified, the Runner may add a validated conversation-ID field and copy/export handoff metadata but shall not parse official exports, convert transcripts, validate protocol, or write the archive.",
+      "implementation_surfaces": [
+        "Runner protected and unchanged; Phase 5 owns no Runner changes"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "runner",
+      "requirement_id": "REQ-APP-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-037": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-038": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-050": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-036",
+        "AT-037",
+        "AT-038",
+        "AT-050"
+      ],
+      "authorization_stage": "Any separately authorized future Verifier enhancement",
+      "effective_acceptance_criterion": "Phase 5 leaves Verifier source, documentation, tests, GUI behavior, PASS/FAIL semantics, and interfaces unchanged and does not depend on them.",
+      "effective_statement": "No Verifier interface or source change is required or authorized for Phase 5. Any future headless, adapter, or integration interface remains an optional enhancement requiring separate explicit authorization.",
+      "implementation_surfaces": [
+        "generic optional-advisory separation; no Verifier interface"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "DEFERRED_OUT_OF_SCOPE",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "verifier",
+      "requirement_id": "REQ-APP-003",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-044": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-049": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-044",
+        "AT-049"
+      ],
+      "authorization_stage": "Operational adoption",
+      "effective_acceptance_criterion": "Operational SOP contains no Superpower step and the operational profile cannot accidentally export through it.",
+      "effective_statement": "Superpower ChatGPT shall be removed or disabled in the operational Grand Chronology browser profile; any retained installation shall be confined to a separate nonoperational comparison profile.",
+      "implementation_surfaces": [
+        "Phase 5 non-adoption boundary"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "superpower_retirement",
+      "requirement_id": "REQ-OPS-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-031": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-032": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-050": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-031",
+        "AT-032",
+        "AT-050"
+      ],
+      "authorization_stage": "Phase 5 rollback implementation",
+      "effective_acceptance_criterion": "Rollback tests remove only program-created temporary staging state and leave masters and prior packages unchanged.",
+      "effective_statement": "Before archive placement, rollback shall consist only of abandoning or retaining staged derivatives and restoring no protected source because protected sources were never modified.",
+      "implementation_surfaces": [
+        "atomic no-overwrite package construction",
+        "additive reconciliation"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "rollback",
+      "requirement_id": "REQ-RBK-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-047": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-048": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-047",
+        "AT-048"
+      ],
+      "authorization_stage": "Archive recovery policy",
+      "effective_acceptance_criterion": "A spreadsheet or catalog failure creates a reconciliation task or record while the transcript remains immutable.",
+      "effective_statement": "After a transcript is successfully placed, later workflow failure shall not be rolled back by deleting or changing the transcript; reconciliation shall be additive.",
+      "implementation_surfaces": [
+        "additive reconciliation; protected sources unchanged"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "recovery",
+      "requirement_id": "REQ-RBK-002",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-001": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-002": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-003": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-004": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-005": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-006": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-007": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-008": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-009": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-010": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-011": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-012": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-013": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-014": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-015": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-016": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-017": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-018": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-019": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-020": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-021": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-022": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-023": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-024": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-025": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-026": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-027": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-028": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-029": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-030": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-031": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-032": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-033": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-034": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-035": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-036": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-037": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-038": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-039": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-040": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-041": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-042": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-043": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-044": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-045": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-046": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-047": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-048": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-049": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-050": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-001",
+        "AT-002",
+        "AT-003",
+        "AT-004",
+        "AT-005",
+        "AT-006",
+        "AT-007",
+        "AT-008",
+        "AT-009",
+        "AT-010",
+        "AT-011",
+        "AT-012",
+        "AT-013",
+        "AT-014",
+        "AT-015",
+        "AT-016",
+        "AT-017",
+        "AT-018",
+        "AT-019",
+        "AT-020",
+        "AT-021",
+        "AT-022",
+        "AT-023",
+        "AT-024",
+        "AT-025",
+        "AT-026",
+        "AT-027",
+        "AT-028",
+        "AT-029",
+        "AT-030",
+        "AT-031",
+        "AT-032",
+        "AT-033",
+        "AT-034",
+        "AT-035",
+        "AT-036",
+        "AT-037",
+        "AT-038",
+        "AT-039",
+        "AT-040",
+        "AT-041",
+        "AT-042",
+        "AT-043",
+        "AT-044",
+        "AT-045",
+        "AT-046",
+        "AT-047",
+        "AT-048",
+        "AT-049",
+        "AT-050"
+      ],
+      "authorization_stage": "Superseding Phase 5 test authorization",
+      "effective_acceptance_criterion": "All fifty effective test identifiers pass from a clean authorized staging root without invoking or testing the Grand Chronology Verifier and produce a signed or checksum-backed report.",
+      "effective_statement": "Production adoption shall require a passing acceptance suite covering READY, every citation category, every asset category, decoder failures, schema change, atomic refusal, path guards, absence of any required Verifier dependency, optional-evidence separation, method-neutral timestamp and protocol review, retention, and preservation comparison.",
+      "implementation_surfaces": [
+        "tests/test_acceptance.py",
+        "tests/test_unit.py",
+        "tests/test_cli.py"
+      ],
+      "phase4b_applied": true,
+      "phase4b_treatment": "SUPERSEDED_IN_PART",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "acceptance_testing",
+      "requirement_id": "REQ-TST-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-004": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-031": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-032": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        },
+        "AT-046": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-004",
+        "AT-031",
+        "AT-032",
+        "AT-046"
+      ],
+      "authorization_stage": "Phase 5 audit implementation",
+      "effective_acceptance_criterion": "The audit record links the complete lifecycle from conversation ID through final archive checksum or terminal refusal.",
+      "effective_statement": "Every conversion and acceptance attempt shall retain an append-only audit record with timestamps, responsible roles, tool versions, source and output checksums, outcomes, reasons, and authorization identifiers.",
+      "implementation_surfaces": [
+        "lifecycle.ndjson",
+        "manifest and refusal records"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "audit_record",
+      "requirement_id": "REQ-AUD-001",
+      "separate_authorization_still_required": true
+    },
+    {
+      "acceptance_test_outcomes": {
+        "AT-049": {
+          "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+          "outcome": "PASS"
+        }
+      },
+      "acceptance_tests": [
+        "AT-049"
+      ],
+      "authorization_stage": "Phase 5 architecture and operational adoption",
+      "effective_acceptance_criterion": "The production workflow is local and network-independent after the user obtains the official export through the authorized OpenAI process.",
+      "effective_statement": "The conversion, validation, and review workflow shall not upload, transmit, publish, email, or otherwise send conversation or package contents to an external service.",
+      "implementation_surfaces": [
+        "local-only implementation and AT-049 static scan"
+      ],
+      "phase4b_applied": false,
+      "phase4b_treatment": "UNCHANGED",
+      "phase5_status": "SATISFIED_WITHIN_AUTHORIZED_PHASE5_SCOPE",
+      "policy_area": "external_actions",
+      "requirement_id": "REQ-EXT-001",
+      "separate_authorization_still_required": true
+    }
+  ],
+  "schema_version": "1.0",
+  "stager_version": "1.0.1-phase5",
+  "summary": {
+    "archive_authorization_claimed": false,
+    "effective_requirement_count": 50,
+    "not_satisfied": 0,
+    "operational_adoption_claimed": false,
+    "phase4b_modified_requirements": 9,
+    "satisfied_within_phase5_scope": 50,
+    "unchanged_requirements": 41
+  },
+  "verifier_invoked": false
+}

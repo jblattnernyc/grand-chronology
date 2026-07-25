@@ -1,0 +1,80 @@
+{
+  "content_key_presence_counts": {
+    "content": 9401,
+    "content_type": 126350,
+    "parts": 85594,
+    "source_analysis_msg_id": 31353,
+    "thoughts": 31353,
+    "user_instructions": 2,
+    "user_profile": 2
+  },
+  "content_reference_type_counts": {
+    "alt_text": 1,
+    "attribution": 990,
+    "entity": 3371,
+    "file": 6356,
+    "file_navlist": 4,
+    "forecast": 1,
+    "grouped_webpages": 35500,
+    "grouped_webpages_model_predicted_fallback": 34,
+    "hidden": 1706,
+    "image_group": 1,
+    "image_inline": 33,
+    "image_v2": 131,
+    "nav_list": 98,
+    "product_entity": 4,
+    "products": 17,
+    "sources_footnote": 5683,
+    "stock": 1,
+    "tldr": 1,
+    "video": 1,
+    "webpage": 95,
+    "webpage_extended": 5397
+  },
+  "content_type_counts": {
+    "multimodal_text": 485,
+    "reasoning_recap": 9401,
+    "text": 85109,
+    "thoughts": 31353,
+    "user_editable_context": 2
+  },
+  "conversations": 2465,
+  "mapping_nodes": 128815,
+  "message_key_presence_counts": {
+    "author": 126350,
+    "content": 126350,
+    "create_time": 126350,
+    "id": 126350,
+    "metadata": 103275
+  },
+  "messages": 126350,
+  "node_key_presence_counts": {
+    "id": 128815,
+    "message": 128815,
+    "parent": 128815
+  },
+  "part_shape_counts": {
+    "dict:image_asset_pointer": 656,
+    "str": 85594
+  },
+  "top_level_key_presence_counts": {
+    "conversation_id": 2465,
+    "conversation_template_id": 2465,
+    "create_time": 2465,
+    "current_node": 2465,
+    "default_model_slug": 2465,
+    "id": 2465,
+    "is_archived": 2465,
+    "is_do_not_remember": 2465,
+    "is_read_only": 2465,
+    "is_starred": 2465,
+    "is_study_mode": 2465,
+    "mapping": 2465,
+    "memory_scope": 2465,
+    "pinned_time": 2465,
+    "plugin_ids": 2465,
+    "title": 2465,
+    "update_time": 2465,
+    "voice": 2465
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "record_type": "phase5_protected_root_inventory",
+  "schema_version": "1.0",
+  "status": "ACTIVE",
+  "authorized_write_roots": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION"
+  ],
+  "protected_roots": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES",
+      "protection": "NO_WRITE_NO_MOVE_NO_RENAME_NO_DELETE",
+      "reason": "Immutable transcripts, spreadsheets, and index materials"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER",
+      "protection": "NO_MODIFICATION_NO_EXECUTION",
+      "reason": "Protected existing application"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER",
+      "protection": "NO_MODIFICATION_NO_IMPORT_NO_INVOCATION_NO_TEST",
+      "reason": "Phase 4B Verifier-independence boundary"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC NLP",
+      "protection": "NO_MODIFICATION_NO_EXECUTION",
+      "reason": "Protected existing application"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER",
+      "protection": "NO_MODIFICATION_NO_EXECUTION",
+      "reason": "Protected existing application"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22",
+      "except_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION",
+      "protection": "READ_ONLY_COMPLETED_EVIDENCE",
+      "reason": "Completed Phase 1-4B preservation record"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT",
+      "protection": "READ_ONLY_OFFICIAL_EXPORT_EVIDENCE",
+      "reason": "Official OpenAI ZIPs and extracted working evidence"
+    }
+  ],
+  "protected_individual_files": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/skills/grand-chronology/SKILL.md"
+  ],
+  "guard_rules": {
+    "resolve_symlinks_before_authorization": true,
+    "reject_existing_output_destinations": true,
+    "reject_parent_traversal": true,
+    "reject_spreadsheet_destinations": true,
+    "reject_sqlite_destinations": true,
+    "reject_official_export_destinations": true,
+    "reject_completed_converter_evidence_destinations": true
+  }
+}
+

@@ -1,0 +1,122 @@
+{
+  "record_type": "gc_pilot2_human_review_pre_preservation_baseline",
+  "schema_version": "1.0",
+  "created_at_utc": "2026-07-25T00:36:04Z",
+  "pilot_identifier": "PILOT_2_MUSICAL_PROTOLANGUAGE_6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "authorization": {
+    "decision": "APPROVED_AS_WRITTEN",
+    "owner": "John Blattner",
+    "receipt": "HUMAN_REVIEW_OWNER_AUTHORIZATION_RECEIPT.md",
+    "receipt_sha256": "3842d1d76b9a7578305acbc2df8173201f26b7108b2999935c3eab8e407b6972"
+  },
+  "authorized_output_boundary": {
+    "authorized_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b",
+    "new_records_must_be_additive": true,
+    "existing_pilot_records_may_be_modified": false,
+    "network_authorized": false,
+    "verifier_authorized": false,
+    "factual_review_authorized": false,
+    "retention_decision_authorized": false,
+    "pilot_closeout_authorized": false
+  },
+  "existing_pilot2_evidence": {
+    "file_count": 19,
+    "inventory": "PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+    "inventory_sha256": "dbcab86b9e4a191c75bc846a41c17996867e36eb85daaa09eee6dfcd9a4a7280",
+    "inventory_entries_verified": 19,
+    "inventory_verification": "PASS",
+    "original_checksum_manifest": "CHECKSUMS.sha256",
+    "original_checksum_entries_verified": 18,
+    "original_checksum_verification": "PASS",
+    "package_checksum_entries_verified": 4,
+    "package_checksum_verification": "PASS",
+    "stager_manifest_sha256": "be504d2400737b789ee9c0cb1a6e97463bdaca685c98fd3130999324281ec5cf",
+    "stager_transcript_sha256": "e7536c22e267fd2855d9c2955016434cc9508d587543c71030004b057f097e54"
+  },
+  "protected_project_baseline": {
+    "source_record": "PRE_PILOT_PRESERVATION_BASELINE.json",
+    "overall_entry_count": 1334,
+    "overall_combined_sha256": "bca010354ec275bc9ee902ffd5174df5354540016bde4bdaa12c6629d4c9fa9f",
+    "categories": {
+      "archived_markdown_and_text_transcripts": {
+        "entry_count": 436,
+        "combined_sha256": "152b595dad20e33a64884c7665665932aea84eefcfe72b13b9a64e2a639d1d1e"
+      },
+      "complete_closed_pilot1_evidence": {
+        "entry_count": 29,
+        "combined_sha256": "3676ee35178848c6cc9c4b545a302628a026168e20f11cbc328f0d25e7eb714d"
+      },
+      "completed_methodology_adoption_evidence": {
+        "entry_count": 12,
+        "combined_sha256": "c9193c766dda7da5a1cab0c5ace8779bace3517a12992878642f895faebb1414"
+      },
+      "completed_phase1_through_phase5_evidence": {
+        "entry_count": 582,
+        "combined_sha256": "eb607ade880b01d2164ab3061b035cff1c2923885816a989f202413e2ddef133"
+      },
+      "exact_archived_comparison_reference": {
+        "entry_count": 1,
+        "combined_sha256": "2052a2ff6df9dae9656c3b6c0ea4d3a235ee6f5c7c6111a53c8219c3be3bd80d"
+      },
+      "exact_authorized_source_zip": {
+        "entry_count": 1,
+        "combined_sha256": "c2bab7cf8e9379d4a8767b0d8edb142ffeab682818129297cb47d3d2690ee459"
+      },
+      "gc_text_files_nontranscript_content": {
+        "entry_count": 86,
+        "combined_sha256": "9c51d6f59b372bc02071789ebbee1112dd85c2842b496b9ff4f8679721883f5d"
+      },
+      "methodology_instructions_and_repository_skill": {
+        "entry_count": 5,
+        "combined_sha256": "e6ea66dd2699155297982b47a602d7d9cb308722776dc7b0a9dcf32ddcf9bdcf"
+      },
+      "protected_runner_verifier_nlp_mcp_source": {
+        "entry_count": 149,
+        "combined_sha256": "1cd3464daed4fda484c209c579ca2e727c47fd28357a63722015bfbcc4b01df9"
+      },
+      "stager_complete_implementation_and_documentation": {
+        "entry_count": 33,
+        "combined_sha256": "10a9c0dcaa58f7fad28d4e6ab9ef2e73fe17fd259ce8810a59f0c93ffa8aa375"
+      }
+    }
+  },
+  "exact_inputs": {
+    "official_export_zip": {
+      "path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+      "size_bytes": 494138962,
+      "sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92"
+    },
+    "archived_comparison_transcript": {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md",
+      "size_bytes": 279608,
+      "sha256": "d1f07d69501f408b12feb19990509c733376ebd4ad338fedb5fe8b3aebb27d8d"
+    }
+  },
+  "git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "tracked_diff_head_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "tracked_diff_head_size_bytes": 25974,
+    "tracked_diff_cached_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_diff_cached_size_bytes": 0,
+    "preexisting_changed_or_untracked_paths": [
+      "AGENTS.md",
+      "GC_GUIDELINES.md",
+      "README.md",
+      "USER_GUIDE.md",
+      "GC APPS/GC OPENAI EXPORT STAGER/"
+    ]
+  },
+  "specific_confirmations": {
+    "all_original_pilot2_evidence_verified": true,
+    "package_verified": true,
+    "archived_transcript_unchanged": true,
+    "official_export_zip_unchanged": true,
+    "write_under_gc_text_files": false,
+    "spreadsheet_opened": false,
+    "database_or_index_opened": false,
+    "grand_chronology_verifier_executed": false,
+    "network_or_external_retrieval_used": false,
+    "git_write_operation_performed": false
+  }
+}

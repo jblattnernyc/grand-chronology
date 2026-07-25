@@ -8,6 +8,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Added
 
+- 2026-07-25: Added SHA-256 recovery-manifest validation for tracked `GC ARCHIVE` files and append-only historical-archive safeguards.
+- 2026-07-25: Added committed and staged credential scanning with five exact SHA-256-approved public-source URL false positives and focused regression tests.
 - 2026-07-12: Added the explicit private-repository temporary recovery-clone utility and network-independent recovery-safety regression tests.
 - 2026-07-11: Added Git repository scope and archived-transcript immutability safeguards with focused regression tests.
 - 2026-07-11: Added `source-check`, `git-scope-check`, and `git-archive-check` Makefile targets.
@@ -16,6 +18,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Changed
 
+- 2026-07-25: Expanded the private Git recovery boundary to include preservation-significant historical evidence under `GC ARCHIVE`.
+- 2026-07-25: Extended immutability checks to permit new `GC ARCHIVE` additions while rejecting modifications, deletions, renames, or moves of existing tracked records.
 - 2026-07-12: Updated the Git repository scope safeguard and its regression coverage for the active `GC RUNNER BUILDER` and `GC VERIFIER BUILDER` directory names.
 - 2026-07-11: Classified `gc_text_files.sqlite` as a reproducible local catalog excluded from Git while retaining the transcripts, schema, queries, builder, tests, and documentation as canonical version-controlled source.
 - 2026-07-09: Clarified that `gc_text_files.sqlite` is the sole authoritative generated catalog filename.
@@ -32,6 +36,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-07-25: Documented tracked `GC ARCHIVE` recovery, append-only behavior, credential false-positive handling, and the continuing requirement for metadata-preserving backups.
 - 2026-07-12: Added the root Git recovery guide and synchronized repository, user, agent, index-package, and Makefile guidance for hook activation and recovery testing.
 - 2026-07-11: Documented clean-clone source validation, local database rebuilding, private repository scope, and transcript immutability enforcement.
 - 2026-07-09: Documented that no `gc_text_index.db` alias or placeholder is used by the index package.

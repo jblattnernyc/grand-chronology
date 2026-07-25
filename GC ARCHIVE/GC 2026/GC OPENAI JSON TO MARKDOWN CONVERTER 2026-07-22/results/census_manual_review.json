@@ -1,0 +1,152 @@
+{
+  "asset_summary": {
+    "active_visible_image_pointer_instances": 655,
+    "authorized_for_gc_text_files": false,
+    "generated_at_utc": "2026-07-23T00:32:09.187992Z",
+    "instances_with_original_filename": 653,
+    "instances_without_original_filename": 2,
+    "pointer_scheme_counts": {
+      "file-service": 446,
+      "sediment": 209
+    },
+    "resolved_pointer_instances": 653,
+    "source_export_directory": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52",
+    "source_files_copied": 0,
+    "total_referenced_asset_bytes_unique": 266442264,
+    "unique_asset_pointers": 655,
+    "unique_resolved_export_files": 653,
+    "unresolved_pointer_instances": 2
+  },
+  "cases": [
+    {
+      "case": "Lexington positive control",
+      "conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+      "finding": "READY",
+      "observations": [
+        "The Ray Raphael passage omitted by Superpower Markdown is present.",
+        "All 82 citation wrappers resolve and no internal reference remains.",
+        "The package was committed atomically and is marked unauthorized for GC TEXT FILES."
+      ]
+    },
+    {
+      "case": "Bunker Hill positive control",
+      "conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+      "finding": "READY",
+      "observations": [
+        "The frontal-assault passage omitted by Superpower Markdown is present.",
+        "All 84 citation wrappers resolve, including a usable National Park Service link."
+      ]
+    },
+    {
+      "case": "Single-asset package",
+      "conversation_id": "68db32a5-8d30-832c-a34b-e35faac3e0da",
+      "finding": "READY",
+      "observations": [
+        "One PNG was copied to a collision-safe sidecar filename.",
+        "The relative Markdown link, source hash, and copied-file hash agree."
+      ]
+    },
+    {
+      "case": "Maximum-asset package",
+      "conversation_id": "68a9f390-9208-8330-a03a-323ba9f200a3",
+      "finding": "READY",
+      "observations": [
+        "All 32 visible assets were packaged with relative links and checksums.",
+        "No asset or source-package hash changed."
+      ]
+    },
+    {
+      "case": "Asset and citation quarantine",
+      "conversation_id": "683f4766-3790-8006-9657-bb375f0cae0e",
+      "finding": "QUARANTINE",
+      "observations": [
+        "All 13 assets were packaged successfully.",
+        "Six raw internal references remain individually recorded as RAW_INTERNAL_REFERENCE."
+      ]
+    },
+    {
+      "case": "Invalid URL quarantine",
+      "conversation_id": "6a592882-c6d4-83ea-8f4e-9676cbe94212",
+      "finding": "QUARANTINE",
+      "observations": [
+        "The official invalid-URL placeholder remains visible for diagnosis.",
+        "The manifest records SOURCE_CITATION_INVALID_URL_PLACEHOLDER."
+      ]
+    },
+    {
+      "case": "Strict missing-asset refusal",
+      "conversation_id": "67d25de1-0334-8006-b13d-2b0f1c6a8b7d",
+      "finding": "STRICT_REFUSAL",
+      "observations": [
+        "The official export lacks the visible referenced file.",
+        "No partial package directory was left behind."
+      ]
+    },
+    {
+      "case": "Strict unresolved-wrapper refusal",
+      "conversation_id": "69e91501-c058-83ea-aece-9aef15e6d77c",
+      "finding": "STRICT_REFUSAL",
+      "observations": [
+        "Sixty-five wrappers remain unresolved.",
+        "No partial package directory was left behind."
+      ]
+    },
+    {
+      "case": "Literal role-marker collision",
+      "conversation_ids": [
+        "6896508a-dd14-8329-afe5-ba8ba0f7e603",
+        "689951d4-dfc4-832d-840a-eb949599ea28",
+        "6a484b48-3afc-83ea-a855-83fc1393971e"
+      ],
+      "finding": "FORMATTING_ONLY",
+      "observations": [
+        "Nine literal role-marker lines are reversibly escaped.",
+        "All three conversations retain exact visible wording and message counts."
+      ]
+    },
+    {
+      "case": "Missing exported assets",
+      "conversation_ids": [
+        "67d25de1-0334-8006-b13d-2b0f1c6a8b7d",
+        "67ecd0ef-6e5c-8006-9cc3-bdc08edd43ae"
+      ],
+      "finding": "REVIEW_REQUIRED",
+      "observations": [
+        "Two visible pointers have no corresponding official-export file.",
+        "Neither is reconstructed, inferred, or silently omitted."
+      ]
+    }
+  ],
+  "control_status": {
+    "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908": "PASS",
+    "6a5fb132-a034-83ea-ba7e-5dd245f14940": "PASS"
+  },
+  "manual_review_pass": true,
+  "phase2_package_validation_summary": {
+    "authorized_for_gc_text_files": false,
+    "cases": 8,
+    "copied_assets_verified": 46,
+    "created_packages": 6,
+    "failed": 0,
+    "passed": 8,
+    "source_zip_checksum_matches_expected": true,
+    "source_zip_sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+    "strict_refusals_without_partial_package": 2
+  },
+  "phase2_pilot_summary": {
+    "authorized_for_gc_text_files": false,
+    "cases": 8,
+    "copied_assets": 46,
+    "partial_packages": 0,
+    "quarantine_packages": 2,
+    "ready_packages": 4,
+    "run_at_utc": "2026-07-23T00:53:45.503770Z",
+    "source_zip_sha256_after": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+    "source_zip_sha256_before": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+    "source_zip_unchanged": true,
+    "strict_refusals": 2
+  },
+  "review_scope": "Phase 2 atomic packages, strict refusals, positive controls, census evidence, and missing-asset records",
+  "reviewed_at_utc": "2026-07-23T01:01:07.436604Z",
+  "reviewer": "Codex, under user authorization"
+}

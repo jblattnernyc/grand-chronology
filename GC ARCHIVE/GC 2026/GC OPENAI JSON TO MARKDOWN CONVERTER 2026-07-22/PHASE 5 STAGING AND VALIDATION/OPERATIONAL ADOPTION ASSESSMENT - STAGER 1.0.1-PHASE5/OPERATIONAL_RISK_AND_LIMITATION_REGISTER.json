@@ -1,0 +1,115 @@
+{
+  "record_type": "gc_openai_export_stager_operational_risk_and_limitation_register",
+  "schema_version": "1.0",
+  "operational_adoption_status": "NOT_AUTHORIZED",
+  "risks": [
+    {
+      "id": "R-001",
+      "title": "No live asset-bearing official pilot",
+      "finding": "PARTIALLY_SATISFIED",
+      "severity": "MEDIUM",
+      "verified_basis": "Phase 1-5 evidence validates present, missing, same-export, copy, digest, signature, full decoder, multi-asset, PNG, JPEG, GIF, and WebP paths. Both completed official pilots record zero applicable assets.",
+      "inference": "Synthetic and corpus validation strongly supports the control design, but routine asset-bearing use has not been demonstrated through the complete owner-authorized pilot lifecycle.",
+      "condition": "Limit any initial adoption to asset-free sessions, or separately authorize and complete one asset-bearing official-export pilot before asset-bearing operational use."
+    },
+    {
+      "id": "R-002",
+      "title": "Excluded local evidence has unverified backup coverage",
+      "finding": "NOT_EVALUATED",
+      "severity": "HIGH",
+      "verified_basis": "GC ARCHIVE and other local trees are intentionally excluded from the primary repository, and project documentation requires independent backup coverage. No reviewed local record proves current backup coverage.",
+      "inference": "Loss of the local archive could remove validation, pilot, and assessment evidence even if the tracked application source is recoverable.",
+      "condition": "Before operational adoption, obtain a distinct owner decision establishing acceptable independent backup coverage for excluded Stager evidence and official-export source material. This assessment neither creates nor verifies a backup."
+    },
+    {
+      "id": "R-003",
+      "title": "Pilot 2 VERSION.json checksum transcription inconsistency",
+      "finding": "PARTIALLY_SATISFIED",
+      "severity": "LOW",
+      "verified_basis": "PILOT_COMMAND_AND_RUNTIME_RECORD.md records 3978ff7d142c7b4a6f82d7627b179f70c8fc8137d9f38a6f8b855c6510639489, while the current file and three other sealed Pilot 2 records establish 3978ff7d4f13de3041689546b915ba76970efecc09bb94e3c7cb81f72d6f0340.",
+      "inference": "The error is a narrative transcription defect and does not indicate application or package corruption.",
+      "condition": "Preserve Pilot 2 unchanged and create a separately authorized additive reconciliation record, or explicitly adopt this assessment's reconciliation as the controlling clarification."
+    },
+    {
+      "id": "R-004",
+      "title": "Validated Stager tree is untracked in the current Git worktree",
+      "finding": "PARTIALLY_SATISFIED",
+      "severity": "HIGH",
+      "verified_basis": "Git status shows the entire GC APPS/GC OPENAI EXPORT STAGER tree as untracked. Root AGENTS.md, GC_GUIDELINES.md, README.md, and USER_GUIDE.md contain preexisting unstaged modifications. The cached diff is empty.",
+      "inference": "The release is checksum-verifiable locally but is not yet protected by the repository's normal source-control and clone-recovery boundary.",
+      "condition": "Before operational adoption, use a new owner-authorized Git workflow to review, validate, track, and preserve the exact validated Stager and methodology state. No Git write is authorized by this assessment."
+    },
+    {
+      "id": "R-005",
+      "title": "Runtime reproducibility depends on controlled Python and Pillow versions",
+      "finding": "PARTIALLY_SATISFIED",
+      "severity": "LOW",
+      "verified_basis": "Phase 5 and both pilots record Python 3.12.13 and Pillow 12.2.0. The Stager has no runtime network requirement.",
+      "inference": "A materially different local decoder or interpreter could change acceptance behavior unless the documented environment is maintained.",
+      "condition": "Operational instructions should require confirmation of the supported local runtime before each separately authorized use."
+    },
+    {
+      "id": "R-006",
+      "title": "Assessment did not independently reprocess the official export",
+      "finding": "PARTIALLY_SATISFIED",
+      "severity": "LOW",
+      "verified_basis": "The owner prohibited processing any export ZIP or conversation. Completed pilot baselines record 1148 of 1148 July 21 source-package checksums verified, and those records are checksum-sealed.",
+      "inference": "The assessment verifies the integrity of completed evidence, not the source ZIP contents anew.",
+      "condition": "Treat the completed source-package verification as the controlling evidence for this assessment; do not represent this assessment as a new export-integrity run."
+    },
+    {
+      "id": "R-007",
+      "title": "Technical READY remains narrower than official acceptance",
+      "finding": "SATISFIED",
+      "severity": "BOUNDARY",
+      "verified_basis": "Methodology, documentation, and both pilots keep protocol, timestamp, classification, factual, archival, and operational decisions separate from technical status.",
+      "inference": "Operational users must continue to avoid treating READY as permission to archive or as factual approval.",
+      "condition": "Retain the existing human-review and owner-authorization boundaries without relaxation."
+    }
+  ],
+  "adoption_conditions": [
+    {
+      "id": "C-001",
+      "condition": "Preserve the exact validated Stager and adopted methodology state through a separately authorized repository workflow.",
+      "addresses": [
+        "R-004"
+      ]
+    },
+    {
+      "id": "C-002",
+      "condition": "Establish owner-accepted independent backup coverage for excluded evidence and official-export source material.",
+      "addresses": [
+        "R-002"
+      ]
+    },
+    {
+      "id": "C-003",
+      "condition": "Bound initial use to asset-free sessions unless a separately authorized asset-bearing pilot is completed.",
+      "addresses": [
+        "R-001"
+      ]
+    },
+    {
+      "id": "C-004",
+      "condition": "Resolve the Pilot 2 VERSION.json checksum transcription additively without modifying completed evidence.",
+      "addresses": [
+        "R-003"
+      ]
+    },
+    {
+      "id": "C-005",
+      "condition": "Maintain the validated local runtime and the existing technical-versus-human decision boundaries.",
+      "addresses": [
+        "R-005",
+        "R-007"
+      ]
+    }
+  ],
+  "additional_pilot_assessment": {
+    "technically_justified": true,
+    "exact_untested_behavior": "A complete live owner-authorized staging lifecycle for a real official-export conversation containing at least one same-export asset, including source resolution, copy, source-and-destination digest equality, signature validation, full decoder validation, package inventory, retained package verification, and incomplete-by-default review preparation.",
+    "scope_limit": "Another asset-free pilot is not technically justified by the evidence. An asset-bearing pilot is required only to extend operational confidence to asset-bearing sessions; it is not required if adoption remains explicitly asset-free."
+  },
+  "backup_coverage_status": "NOT_EVALUATED",
+  "unresolved_risk_status": "PARTIALLY_SATISFIED"
+}

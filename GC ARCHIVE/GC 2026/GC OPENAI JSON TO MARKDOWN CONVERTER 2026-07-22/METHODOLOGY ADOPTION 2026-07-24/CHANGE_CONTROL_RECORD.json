@@ -1,0 +1,50 @@
+{
+  "authorization": {
+    "decision": "APPROVED_AS_WRITTEN",
+    "owner": "John Blattner",
+    "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PROPOSED_LATER_METHODOLOGY_CHANGE_AUTHORIZATION_FINAL.md",
+    "source_sha256": "1f2ade804bbc8958879a7bc7ed54e73c7a7bec4469b1d2fc01c007d78a0f3d1e"
+  },
+  "change_type": "methodology_and_operator_documentation_adoption",
+  "completed_at_utc": "2026-07-24T22:21:10Z",
+  "git": {
+    "branch": "main",
+    "commit_created": false,
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "pull_request_created": false,
+    "push_performed": false,
+    "tag_created": false
+  },
+  "implementation": {
+    "changed_paths": [
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/README.md",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md"
+    ],
+    "stager_source_changed": false,
+    "stager_version_adopted": "1.0.1-phase5"
+  },
+  "prohibited_actions": {
+    "archive_placement_performed": false,
+    "external_transmission_performed": false,
+    "live_pilot_performed": false,
+    "official_export_modified": false,
+    "spreadsheet_modified": false,
+    "superpower_removed": false,
+    "transcript_modified": false,
+    "verifier_executed": false,
+    "verifier_required": false
+  },
+  "record_type": "grand_chronology_methodology_change_control",
+  "schema_version": "1.0",
+  "validation": {
+    "completed_phase5_checksums_failed": 0,
+    "completed_phase5_checksums_verified": 274,
+    "documentation_assertions_passed": 18,
+    "documentation_assertions_total": 18,
+    "final_preservation_entry_count": 1300,
+    "final_preservation_result": "PASS",
+    "unauthorized_difference_count": 0
+  }
+}

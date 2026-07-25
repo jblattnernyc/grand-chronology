@@ -1,0 +1,119 @@
+{
+  "authorized_pilot_output_root_excluded_from_protected_comparison": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05",
+  "baseline_git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n1 .M N... 100644 100644 100644 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e AGENTS.md\n1 .M N... 100644 100644 100644 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 GC_GUIDELINES.md\n1 .M N... 100644 100644 100644 5d464749aaab6f0760cace249cd71824ce81d252 5d464749aaab6f0760cace249cd71824ce81d252 README.md\n1 .M N... 100644 100644 100644 87be474b1f956254cbeeff768bfe5a9bfac72c6c 87be474b1f956254cbeeff768bfe5a9bfac72c6c USER_GUIDE.md\n? GC APPS/GC OPENAI EXPORT STAGER/\n",
+    "status_short": "## main...origin/main\n M AGENTS.md\n M GC_GUIDELINES.md\n M README.md\n M USER_GUIDE.md\n?? \"GC APPS/GC OPENAI EXPORT STAGER/\"\n",
+    "tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "tracked_diff_size_bytes": 25974
+  },
+  "baseline_overall_combined_sha256": "6ec0277dfecacb3684d53b037a3f8a8259038f63a58fad991a75c7d15fd70803",
+  "baseline_overall_entry_count": 1305,
+  "categories": {
+    "archived_transcripts": {
+      "baseline_combined_sha256": "3df079499c317954133e41282fc8cecd158ee0330d219b3c360a9f94d4e7eeae",
+      "combined_sha256": "3df079499c317954133e41282fc8cecd158ee0330d219b3c360a9f94d4e7eeae",
+      "entry_count": 436,
+      "file_count": 436,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "completed_methodology_adoption_evidence": {
+      "baseline_combined_sha256": "c9193c766dda7da5a1cab0c5ace8779bace3517a12992878642f895faebb1414",
+      "combined_sha256": "c9193c766dda7da5a1cab0c5ace8779bace3517a12992878642f895faebb1414",
+      "entry_count": 12,
+      "file_count": 12,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "completed_phase1_through_phase5_evidence": {
+      "baseline_combined_sha256": "eb607ade880b01d2164ab3061b035cff1c2923885816a989f202413e2ddef133",
+      "combined_sha256": "eb607ade880b01d2164ab3061b035cff1c2923885816a989f202413e2ddef133",
+      "entry_count": 582,
+      "file_count": 582,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "exact_archived_comparison_reference": {
+      "baseline_combined_sha256": "afcfe05638748c6678ac8a1ba4825ddca558f8b9b104318c551b0ba75e8ab866",
+      "combined_sha256": "afcfe05638748c6678ac8a1ba4825ddca558f8b9b104318c551b0ba75e8ab866",
+      "entry_count": 1,
+      "file_count": 1,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "exact_authorized_source_zip": {
+      "baseline_combined_sha256": "c2bab7cf8e9379d4a8767b0d8edb142ffeab682818129297cb47d3d2690ee459",
+      "combined_sha256": "c2bab7cf8e9379d4a8767b0d8edb142ffeab682818129297cb47d3d2690ee459",
+      "entry_count": 1,
+      "file_count": 1,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "gc_text_files_nontranscript": {
+      "baseline_combined_sha256": "0148e7c563e9276bd8c85f0a6ff4d37551a6546bf5b88c5d390ddeef98e0fd73",
+      "combined_sha256": "0148e7c563e9276bd8c85f0a6ff4d37551a6546bf5b88c5d390ddeef98e0fd73",
+      "entry_count": 86,
+      "file_count": 86,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "methodology_instructions_and_skill": {
+      "baseline_combined_sha256": "79a930cf644742c9216d326f74276f74e1ff22f6fea8baea980bd7caa33dface",
+      "combined_sha256": "79a930cf644742c9216d326f74276f74e1ff22f6fea8baea980bd7caa33dface",
+      "entry_count": 5,
+      "file_count": 5,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "protected_application_source": {
+      "baseline_combined_sha256": "f633d02054cfaae098f7a92ec791ce30876218519406aee917599fb8d0b7dc24",
+      "combined_sha256": "f633d02054cfaae098f7a92ec791ce30876218519406aee917599fb8d0b7dc24",
+      "entry_count": 149,
+      "file_count": 149,
+      "symlink_count": 0,
+      "unchanged": true
+    },
+    "stager_complete_implementation": {
+      "baseline_combined_sha256": "be2a50cd60c0ef95c2c92e2e58acf101adc37277f4114ea36188693cfa168204",
+      "combined_sha256": "be2a50cd60c0ef95c2c92e2e58acf101adc37277f4114ea36188693cfa168204",
+      "entry_count": 33,
+      "file_count": 33,
+      "symlink_count": 0,
+      "unchanged": true
+    }
+  },
+  "compared_at_utc": "2026-07-24T22:55:43.418992Z",
+  "current_git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n1 .M N... 100644 100644 100644 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e AGENTS.md\n1 .M N... 100644 100644 100644 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 GC_GUIDELINES.md\n1 .M N... 100644 100644 100644 5d464749aaab6f0760cace249cd71824ce81d252 5d464749aaab6f0760cace249cd71824ce81d252 README.md\n1 .M N... 100644 100644 100644 87be474b1f956254cbeeff768bfe5a9bfac72c6c 87be474b1f956254cbeeff768bfe5a9bfac72c6c USER_GUIDE.md\n? GC APPS/GC OPENAI EXPORT STAGER/\n",
+    "status_short": "## main...origin/main\n M AGENTS.md\n M GC_GUIDELINES.md\n M README.md\n M USER_GUIDE.md\n?? \"GC APPS/GC OPENAI EXPORT STAGER/\"\n",
+    "tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "tracked_diff_size_bytes": 25974
+  },
+  "current_overall_combined_sha256": "6ec0277dfecacb3684d53b037a3f8a8259038f63a58fad991a75c7d15fd70803",
+  "current_overall_entry_count": 1305,
+  "git_state_unchanged": true,
+  "overall_digest_unchanged": true,
+  "protected_difference_count": 0,
+  "protected_differences": [],
+  "protected_sources_unchanged": true,
+  "record_type": "grand_chronology_openai_export_stager_live_pilot_final_preservation_comparison",
+  "result": "PASS",
+  "schema_version": "1.0",
+  "specific_confirmations": {
+    "completed_methodology_adoption_evidence_unchanged": true,
+    "completed_phase1_through_phase5_evidence_unchanged": true,
+    "every_archived_transcript_unchanged": true,
+    "exact_archived_big_bang_transcript_unchanged": true,
+    "exact_official_zip_unchanged": true,
+    "gc_text_files_nontranscript_unchanged_including_spreadsheets_and_index": true,
+    "methodology_instructions_and_skill_unchanged": true,
+    "network_used_by_comparison": false,
+    "runner_verifier_nlp_mcp_source_unchanged": true,
+    "stager_implementation_unchanged": true,
+    "verifier_executed_by_comparison": false
+  }
+}

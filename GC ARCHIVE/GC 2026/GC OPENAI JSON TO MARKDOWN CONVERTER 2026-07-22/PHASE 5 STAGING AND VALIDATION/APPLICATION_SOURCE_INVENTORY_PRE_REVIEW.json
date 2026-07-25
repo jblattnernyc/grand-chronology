@@ -1,0 +1,163 @@
+{
+  "application_inventory_sha256": "bf5110caedd3e8b804528bc0800399a6d91ccc2dd251d932dff885d89d1a71d7",
+  "application_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER",
+  "created_at_utc": "2026-07-24T20:46:58.173658Z",
+  "file_count": 30,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "57a35c75275ff2ed79dbff1676ee9e31132fd795d1837a6aa485ea8a964ac5c4",
+      "size_bytes": 5431
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "eaabf43a1c2392df00034c7bbb77ed6c984aa8c541f2b0cb81e3f24b53204878",
+      "size_bytes": 1049
+    },
+    {
+      "path": "README.md",
+      "sha256": "c7a536770013237be25bc74c483ebb35b4f5329299bb541f9d383e30b0e3e3cf",
+      "size_bytes": 3670
+    },
+    {
+      "path": "SOURCE_IDENTITY.json",
+      "sha256": "2521fa88790e4d45425552b330bf5c9388ceb05a8fdcfbcdd85fdd24d2aab863",
+      "size_bytes": 1458
+    },
+    {
+      "path": "USER_GUIDE.md",
+      "sha256": "b2234d562fade0e632d437a46ebad9206377fc5d7ff9108a065ffe274a7bfb00",
+      "size_bytes": 5704
+    },
+    {
+      "path": "VERSION.json",
+      "sha256": "f420fcc76370f17cb79003c3cabd9b11525cdfbef66f3b082d9cf61106f09974",
+      "size_bytes": 336
+    },
+    {
+      "path": "fixtures/README.md",
+      "sha256": "4aabb2c1c976a988d4cbd9aa52aa6c7eec36c1c0824e13bdee79dd0055a0ca08",
+      "size_bytes": 982
+    },
+    {
+      "path": "gc_openai_export_stager.py",
+      "sha256": "f1d1a542ee49cdac5e9fd41509aa0b57ca532d560d03f32699c1ad6789034438",
+      "size_bytes": 414
+    },
+    {
+      "path": "phase3_source_snapshot/converter_core.py",
+      "sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "size_bytes": 53091
+    },
+    {
+      "path": "phase3_source_snapshot/gc_openai_json_to_markdown.py",
+      "sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "size_bytes": 3311
+    },
+    {
+      "path": "schemas/evidence_package_manifest.schema.json",
+      "sha256": "c057ddaa0e13ffc093b22bd26147c6c09e75c4c5b46bfa920d066fcf89a285c9",
+      "size_bytes": 3323
+    },
+    {
+      "path": "schemas/phase3_schema_july21.json",
+      "sha256": "cdb8d5254abded136219bff52c78a21ca83f90ca24b3eba99576d408a0da1326",
+      "size_bytes": 1820
+    },
+    {
+      "path": "schemas/phase3_schema_july6.json",
+      "sha256": "7c3393a293fe8e76e560849e7abf24471d1882ac557f498a122fbb47513b7f34",
+      "size_bytes": 1820
+    },
+    {
+      "path": "schemas/refusal_record.schema.json",
+      "sha256": "51bbb505384f5b8c1270efdf7e1d0ef5a544d91c3f68ba36f663d22bab266007",
+      "size_bytes": 2380
+    },
+    {
+      "path": "schemas/review_bundle.schema.json",
+      "sha256": "576c0c3a6245456acc1bf5d9fbc577c7c8a4e1b8b34e3fca29e8f38004cb1bf4",
+      "size_bytes": 2448
+    },
+    {
+      "path": "src/gc_openai_export_stager/__init__.py",
+      "sha256": "d8c334d72e36baf1b4c4d936d339006c8fc09f9ce45925acf247014b66b392a8",
+      "size_bytes": 112
+    },
+    {
+      "path": "src/gc_openai_export_stager/cli.py",
+      "sha256": "b22030fbf20c42701b6bf844da2069bf6aebf32563f418d39252ff1f2d790249",
+      "size_bytes": 2778
+    },
+    {
+      "path": "src/gc_openai_export_stager/converter_core.py",
+      "sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "size_bytes": 53091
+    },
+    {
+      "path": "src/gc_openai_export_stager/phase3_cli_reference.py",
+      "sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "size_bytes": 3311
+    },
+    {
+      "path": "src/gc_openai_export_stager/stager.py",
+      "sha256": "4ae2a3b1e01278cf0f46df0955e291816ef90662f8055e55e5a803327108791e",
+      "size_bytes": 75302
+    },
+    {
+      "path": "tests/fixture_factory.py",
+      "sha256": "9fb90edaf42a64f9158d68ab609d23978e5d70544033297074da26d99683cfde",
+      "size_bytes": 7466
+    },
+    {
+      "path": "tests/test_acceptance.py",
+      "sha256": "ca4d885dd2e99f05ca69136bd1cb8fc0da350d5133c196041680daef3848e3a3",
+      "size_bytes": 31680
+    },
+    {
+      "path": "tests/test_cli.py",
+      "sha256": "c8cfcbaae265cf56bb9c425b0f3f53873699bed67cd32f5e8f20ce3761846487",
+      "size_bytes": 4995
+    },
+    {
+      "path": "tests/test_unit.py",
+      "sha256": "276c335a4080769e99571bd7af62a3e43e32654d3a1a8ef91e56381d76440567",
+      "size_bytes": 6276
+    },
+    {
+      "path": "tools/build_application_inventory.py",
+      "sha256": "8fc37f932f391c74fa3fcf121814e0d30261774bfe91772f14c7cc6c83334b9e",
+      "size_bytes": 2334
+    },
+    {
+      "path": "tools/build_effective_acceptance_report.py",
+      "sha256": "0e8abd95b9fc30b422200574bd1295cc0ac4e9c6c0093c1de293b5b47cf9f573",
+      "size_bytes": 4759
+    },
+    {
+      "path": "tools/build_effective_traceability.py",
+      "sha256": "f3779150f00db3bfcd96dbcb3fccfc1d1f5a50b39f5109cea8842ce84e538eb2",
+      "size_bytes": 10815
+    },
+    {
+      "path": "tools/build_manual_review_surfaces.py",
+      "sha256": "5166ecba7774ad504d97c071a5eeb790f61f3a675f7072b03072609cb624732d",
+      "size_bytes": 6471
+    },
+    {
+      "path": "tools/run_boundary_audit.py",
+      "sha256": "3f2e8fa58e1fa55b5e0bf8f7966ded3e7d5258aa173119bf0da16f5e2e3b7d15",
+      "size_bytes": 5173
+    },
+    {
+      "path": "tools/run_test_evidence.py",
+      "sha256": "f34c53742993272b24ec27d03e7a986ab7220da3e51538a5e769a3f31b3ffb14",
+      "size_bytes": 5666
+    }
+  ],
+  "record_type": "phase5_stager_application_source_inventory",
+  "schema_version": "1.0",
+  "stager_version": "1.0.0-phase5",
+  "symlink_count": 0,
+  "symlinks": []
+}

@@ -1,0 +1,146 @@
+{
+  "audited_at_utc": "2026-07-24T20:46:22.304860Z",
+  "command_surface": [
+    "inspect",
+    "prepare-review",
+    "stage",
+    "verify-package"
+  ],
+  "copied_phase3_sources": [
+    {
+      "expected_sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "matches": true,
+      "observed_sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "path": "phase3_source_snapshot/converter_core.py"
+    },
+    {
+      "expected_sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "matches": true,
+      "observed_sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "path": "phase3_source_snapshot/gc_openai_json_to_markdown.py"
+    },
+    {
+      "expected_sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "matches": true,
+      "observed_sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "path": "src/gc_openai_export_stager/converter_core.py"
+    },
+    {
+      "expected_sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "matches": true,
+      "observed_sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "path": "src/gc_openai_export_stager/phase3_cli_reference.py"
+    }
+  ],
+  "record_type": "phase5_static_boundary_audit",
+  "runtime_files": [
+    {
+      "forbidden_imports": [],
+      "forbidden_runtime_literals": [],
+      "imports": [
+        "stager"
+      ],
+      "path": "src/gc_openai_export_stager/__init__.py",
+      "sha256": "d8c334d72e36baf1b4c4d936d339006c8fc09f9ce45925acf247014b66b392a8"
+    },
+    {
+      "forbidden_imports": [],
+      "forbidden_runtime_literals": [],
+      "imports": [
+        "__future__",
+        "argparse",
+        "json",
+        "pathlib",
+        "stager"
+      ],
+      "path": "src/gc_openai_export_stager/cli.py",
+      "sha256": "b22030fbf20c42701b6bf844da2069bf6aebf32563f418d39252ff1f2d790249"
+    },
+    {
+      "forbidden_imports": [],
+      "forbidden_runtime_literals": [],
+      "imports": [
+        "__future__",
+        "collections",
+        "datetime",
+        "hashlib",
+        "json",
+        "mimetypes",
+        "os",
+        "pathlib",
+        "re",
+        "shutil",
+        "tempfile",
+        "typing",
+        "unicodedata"
+      ],
+      "path": "src/gc_openai_export_stager/converter_core.py",
+      "sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593"
+    },
+    {
+      "forbidden_imports": [],
+      "forbidden_runtime_literals": [],
+      "imports": [
+        "__future__",
+        "argparse",
+        "converter_core",
+        "json",
+        "pathlib",
+        "sys"
+      ],
+      "path": "src/gc_openai_export_stager/phase3_cli_reference.py",
+      "sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836"
+    },
+    {
+      "forbidden_imports": [],
+      "forbidden_runtime_literals": [],
+      "imports": [
+        "PIL",
+        "__future__",
+        "collections",
+        "contextlib",
+        "copy",
+        "ctypes",
+        "dataclasses",
+        "datetime",
+        "errno",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "re",
+        "shutil",
+        "signal",
+        "stat",
+        "tempfile",
+        "time",
+        "typing",
+        "warnings",
+        "zipfile",
+        "zlib"
+      ],
+      "path": "src/gc_openai_export_stager/stager.py",
+      "sha256": "4ae2a3b1e01278cf0f46df0955e291816ef90662f8055e55e5a803327108791e"
+    },
+    {
+      "forbidden_imports": [],
+      "forbidden_runtime_literals": [],
+      "imports": [
+        "__future__",
+        "gc_openai_export_stager.cli",
+        "pathlib",
+        "sys"
+      ],
+      "path": "gc_openai_export_stager.py",
+      "sha256": "f1d1a542ee49cdac5e9fd41509aa0b57ca532d560d03f32699c1ad6789034438"
+    }
+  ],
+  "runtime_network_interface_present": false,
+  "schema_version": "1.0",
+  "spreadsheet_or_database_runtime_interface_present": false,
+  "stager_version": "1.0.0-phase5",
+  "status": "PASS",
+  "verifier_invoked": false,
+  "verifier_runtime_interface_present": false,
+  "violations": []
+}

@@ -1,0 +1,9 @@
+{
+  "errors": 0,
+  "failures": 0,
+  "output": "test_active_branch_excludes_inactive_sibling (test_fidelity.FidelityCoreTests.test_active_branch_excludes_inactive_sibling) ... ok\ntest_ambiguous_match_is_not_forced (test_fidelity.FidelityCoreTests.test_ambiguous_match_is_not_forced) ... ok\ntest_content_omission_is_not_normalized_away (test_fidelity.FidelityCoreTests.test_content_omission_is_not_normalized_away) ... ok\ntest_incomplete_protocol_fails_separately_from_fidelity (test_fidelity.FidelityCoreTests.test_incomplete_protocol_fails_separately_from_fidelity) ... ok\ntest_legacy_filename_clock_uses_human_date_as_explicit_match_signal (test_fidelity.FidelityCoreTests.test_legacy_filename_clock_uses_human_date_as_explicit_match_signal) ... ok\ntest_markdown_parser_preserves_consecutive_assistant_messages (test_fidelity.FidelityCoreTests.test_markdown_parser_preserves_consecutive_assistant_messages) ... ok\ntest_output_boundary_rejects_external_path (test_fidelity.FidelityCoreTests.test_output_boundary_rejects_external_path) ... ok\ntest_semantic_normalization_is_presentational_only (test_fidelity.FidelityCoreTests.test_semantic_normalization_is_presentational_only) ... ok\ntest_unique_content_fingerprint_match (test_fidelity.FidelityCoreTests.test_unique_content_fingerprint_match) ... ok\ntest_visible_messages_keep_preamble_and_exclude_tool_recipient (test_fidelity.FidelityCoreTests.test_visible_messages_keep_preamble_and_exclude_tool_recipient) ... ok\n\n----------------------------------------------------------------------\nRan 10 tests in 0.005s\n\nOK\n",
+  "run_at_utc": "2026-07-22T23:35:48.058656+00:00",
+  "skipped": 0,
+  "successful": true,
+  "tests_run": 10
+}

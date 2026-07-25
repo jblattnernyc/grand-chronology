@@ -1,0 +1,111 @@
+# Grand Chronology Draft Runner Changelog
+
+This changelog records material changes to the personal, nonofficial Grand Chronology Draft Runner. It does not form part of the official Grand Chronology Runner release history and does not alter the canonical 35-prompt protocol.
+
+The format follows the established Grand Chronology Runner changelog structure. Version labels apply only to this personal tool.
+
+## [Unreleased]
+
+No unreleased changes.
+
+## [0.3.0-personal] - 2026-07-21
+
+### Changed
+
+- Added the **Suggested Prompts** toggle immediately after **Fast Answers** in the interface and Prompt #35 metadata.
+- Replaced the deprecated saved-memory, browser-memory, and chat-history controls with the current consolidated **Enable Memory** toggle.
+- Advanced the personal state schema from version 1 to version 2 while retaining the separate personal state path and six-prompt profile identifier.
+- Updated current parity provenance to Grand Chronology Runner v2.7.0 and its reviewed source checksum.
+- Preserved the six canonical draft prompts, fixed draft Notes field, and saved text in disabled custom fields.
+
+### Migration and Reliability
+
+- Added deterministic migration from the three legacy memory fields: any legacy `ON` value becomes `enable_memory: ON`; all legacy values off or absent become `OFF`; an explicit current `enable_memory` value takes precedence.
+- Ensured the next state save omits deprecated memory keys while retaining topic, progress, navigation position, custom modes, and custom text.
+- Verified the v0.2.1-personal source and personal state before applying the schema migration.
+- Continued to reject the official Runner state path for loading and saving.
+
+### Validation
+
+- Added embedded regression tests for defaults, Prompt #35 field ordering, deprecated-field absence, every legacy memory migration path, explicit-value precedence, progress preservation, custom-text preservation, and schema-2 serialization.
+- Expanded the graphical-interface smoke test to require **Suggested Prompts** and **Enable Memory** and to reject all three deprecated memory labels.
+- Validated with the managed Python 3.14.5 and Tk 9.0.4 runtime.
+- Confirmed that the official Runner source and official Runner state file remained unchanged.
+
+### Documentation
+
+- Updated launch and test commands to use the explicit managed Python 3.14.5 executable.
+- Documented the state migration, current settings parity, and continued draft-only archival classification.
+
+## [0.2.1-personal] - 2026-07-19
+
+### Changed
+
+- Added the party popper emoji to the completion title, producing `Grand Chronology draft sequence complete 🎉` with the same final placement used by the official Grand Chronology Runner.
+- Retained the draft-specific completion wording and nonofficial classification.
+
+### Validation
+
+- Added a graphical-interface regression assertion for the exact completion title.
+- Confirmed Python compilation, embedded self-tests, graphical-interface smoke tests, and completion-banner behavior pass.
+- Confirmed the official Runner source remained unchanged.
+
+### Documentation
+
+- Updated the personal tool version and interface notes in `README.md`.
+
+## [0.2.0-personal] - 2026-07-19
+
+### Changed
+
+- Reworked the graphical interface to follow the official Grand Chronology Runner's principal visual and interaction conventions.
+- Replaced dropdown setting controls with compact radio-button groups using the official internal values and display labels.
+- Restored the official field hierarchy, helper text, side-by-side Developer and User fields, conditional custom fields, navigation labels, prompt card, and completion-banner structure.
+- Changed current-prompt headings to display their original canonical identifiers, including `Question 14`, `Question 30`, and `Question 31`.
+- Retained a single-row navigator containing canonical identifiers `1`, `2`, `14`, `30`, `31`, and `35`.
+- Preserved the explicit personal-tool warning, six-prompt progress total, draft-specific completion language, and unpackaged Python/Tkinter launch model.
+
+### Reliability
+
+- Added controlled graphical warnings for personal state-save failures while preserving atomic temporary-file replacement.
+- Preserved the separate personal state file and the fail-closed prohibition against using the official Runner state path.
+- Preserved compatibility with state created by `0.1.0-personal` without changing the state schema.
+
+### Validation
+
+- Expanded graphical-interface smoke checks to require radio-button settings, prohibit dropdown choice fields, verify all six canonical navigation buttons, and confirm default conditional-field states.
+- Verified Prompt #35 remains identical to the official Runner output except for the approved fixed draft Notes field.
+- Verified canonical numbering, progress transitions, completion behavior, reset behavior, hard-reset behavior, existing-state loading, and simulated save-error handling.
+- Confirmed the official Runner source and official state file remained unchanged.
+
+### Documentation
+
+- Documented interface parity, native unpackaged-runtime differences, state-save warnings, and expanded graphical-interface validation in `README.md`.
+
+## [0.1.0-personal] - 2026-07-19
+
+### Added
+
+- Created a self-contained, personal Python/Tkinter Runner for canonical Prompts #1, #2, #14, #30, #31, and #35.
+- Preserved the selected prompts' exact canonical wording and original relative order without renumbering them as 1–6.
+- Added Prompt #35 generation using the current GPT-5.6 identity, settings, personalization, and timestamp-placeholder structure.
+- Added the fixed Prompt #35 field: `NOTES: This intentional Grand Chronology draft uses canonical Prompts #1, #2, #14, #30, #31, and #35; it is not an official 35-prompt session.`
+- Added prompt copying, optional canonical numbering, progress tracking, direct canonical navigation, reset controls, and a completion banner.
+- Added a dedicated profile identifier and a separate personal state file at `~/.grand_chronology_draft_runner_state.json`.
+- Added embedded non-GUI self-tests, a graphical-interface construction smoke test, `--self-test`, `--ui-smoke-test`, and `--version` command-line options.
+
+### Safety
+
+- Added explicit refusal to load or overwrite the official Runner state file at `~/.grand_chronology_state.json`.
+- Kept the tool outside the official application stack under `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`.
+- Excluded automatic prompt submission, ChatGPT control, transcript export, archive modification, spreadsheet updates, Verifier execution, SQLite index operations, packaging, and official Runner modification.
+- Classified resulting conversations as intentional drafts that are ineligible for official 35-prompt status or an official Verifier `PASS`.
+
+### Provenance
+
+- Derived the personal implementation from Grand Chronology Runner v2.6.0.
+- Recorded the official source path and derivation SHA-256 checksum in `README.md`.
+
+### Documentation
+
+- Added `README.md` with status, provenance, selected prompt profile, Prompt #35 behavior, launch instructions, testing commands, state separation, archival classification, operational scope, safety boundaries, and maintenance guidance.

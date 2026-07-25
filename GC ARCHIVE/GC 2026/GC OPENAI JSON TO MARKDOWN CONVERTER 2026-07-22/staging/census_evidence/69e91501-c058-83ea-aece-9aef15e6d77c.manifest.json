@@ -1,0 +1,221 @@
+{
+  "authorized_for_gc_text_files": false,
+  "census_evidence_selection_reasons": [
+    "Highest unresolved citation-wrapper count"
+  ],
+  "census_strict_failure_categories": [
+    "UNRESOLVED_CITATION"
+  ],
+  "census_strict_status": "REVIEW_REQUIRED",
+  "citation_summary": {
+    "all_primary_metadata_url_count": 0,
+    "expected_inline_source_url_count": 0,
+    "resolved_wrapper_count": 0,
+    "source_citation_without_url_count": 0,
+    "unresolved_wrapper_count": 65,
+    "wrapper_count": 65
+  },
+  "conversation_id": "69e91501-c058-83ea-aece-9aef15e6d77c",
+  "converter_version": "0.2.0-prototype",
+  "create_time": 1776882947.808616,
+  "current_node": "2e08ed4d-8071-4d29-a9f0-b1314442e1bb",
+  "default_model_slug": "gpt-5-4-thinking",
+  "diagnostics": {
+    "active_branch_node_count": 6,
+    "escaped_role_marker_line_count": 0,
+    "excluded_nodes": [
+      {
+        "node_id": "client-created-root",
+        "reason": "no_message"
+      },
+      {
+        "node_id": "6b48ffdb-e8c9-4a55-b228-fe6a81cf0b78",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "cd36dfba-3b44-4e9e-b63d-b163492f7e04",
+        "reason": "hidden_content_type:reasoning_recap"
+      }
+    ],
+    "excluded_reason_counts": {
+      "hidden_content_type:reasoning_recap": 1,
+      "hidden_content_type:thoughts": 1,
+      "no_message": 1
+    },
+    "no_visible_messages": false,
+    "unsupported_visible_parts": [],
+    "visible_message_count": 3
+  },
+  "generated_at_utc": "2026-07-23T00:29:28.487497Z",
+  "message_inventory": [
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1776882945.526,
+      "escaped_role_marker_line_count": 0,
+      "index": 0,
+      "markdown_characters": 192,
+      "model_slug": null,
+      "node_id": "32b292a5-f791-4d1b-a0ab-593006410d1e",
+      "rendered_characters": 192,
+      "role": "user",
+      "source_characters": 192
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1776886202.429,
+      "escaped_role_marker_line_count": 0,
+      "index": 1,
+      "markdown_characters": 34,
+      "model_slug": null,
+      "node_id": "e7a296c3-6134-4d4c-a81b-bca95e4d7e9b",
+      "rendered_characters": 34,
+      "role": "user",
+      "source_characters": 34
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 65,
+        "unresolved_wrappers": [
+          "citeturn3view0turn6view0turn6view1turn29view0turn11view0turn12view0",
+          "citeturn32view0turn32view1turn19search1turn23view0turn24view0turn27view0turn29view0",
+          "citeturn22view4turn22view5turn21view2",
+          "citeturn32view0turn35view0turn34view4",
+          "citeturn32view1turn33view0turn33view1",
+          "citeturn19search2turn19search1",
+          "citeturn23view0turn14view8",
+          "citeturn24view0turn27view0turn29view0turn30view0turn31view0",
+          "citeturn11view0",
+          "citeturn11view1turn15view3",
+          "citeturn11view2turn11view3",
+          "citeturn11view4turn11view5",
+          "citeturn11view6turn14view8",
+          "citeturn11view7turn15view6",
+          "citeturn11view8turn15view5",
+          "citeturn11view9turn14view9",
+          "citeturn12view0turn12view1turn16view0",
+          "citeturn35view0turn34view4turn34view5",
+          "citeturn35view0turn34view4turn34view5",
+          "citeturn32view1turn33view0",
+          "citeturn11view2turn11view3",
+          "citeturn19search2turn19search1",
+          "citeturn11view4turn11view5",
+          "citeturn23view0",
+          "citeturn11view6turn14view8",
+          "citeturn24view0turn25view1turn25view4turn25view5",
+          "citeturn11view7turn15view6",
+          "citeturn11view8turn15view5",
+          "citeturn27view0turn28view0",
+          "citeturn28view0",
+          "citeturn11view9turn14view9",
+          "citeturn29view0turn30view0turn31view0",
+          "citeturn29view0turn30view0turn31view0",
+          "citeturn12view0turn12view1turn16view0",
+          "citeturn35view0turn32view1turn23view0",
+          "citeturn19search2turn19search1",
+          "citeturn28view0turn31view0",
+          "citeturn11view0turn12view0turn16view0",
+          "citeturn32view0turn32view1turn19search1turn23view0turn24view0turn27view0turn29view0",
+          "citeturn29view0turn12view1turn16view0turn41search0turn43view0",
+          "citeturn32view0turn19search1turn23view0turn24view0turn27view0turn31view0",
+          "citeturn29view0turn41search0turn43view0turn21view2",
+          "citeturn35view0turn34view4",
+          "citeturn33view0turn33view1",
+          "citeturn19search1",
+          "citeturn23view0turn14view8",
+          "citeturn24view0",
+          "citeturn28view0",
+          "citeturn31view0turn41search0",
+          "citeturn35view0turn33view0",
+          "citeturn23view0",
+          "citeturn24view0turn15view5",
+          "citeturn28view0turn31view0",
+          "citeturn35view0turn33view0turn19search1turn23view0turn28view0turn31view0",
+          "citeturn11view1turn11view3turn11view6turn11view8turn12view1",
+          "citeturn11view0turn11view7turn11view9",
+          "citeturn11view2turn11view5turn12view0",
+          "citeturn35view0turn34view4turn34view5",
+          "citeturn33view0turn19search1",
+          "citeturn32view0turn23view0turn24view0turn31view0",
+          "citeturn12view1turn16view0turn41search0turn43view0",
+          "citeturn22view4turn21view2turn37search0turn38search0turn36search1turn40search14",
+          "citeturn32view0turn32view1turn23view0turn24view0turn27view0turn29view0",
+          "citeturn21view2turn41search0turn43view0",
+          "citeturn3view0turn32view0turn32view1turn19search1turn23view0turn24view0turn27view0turn29view0"
+        ],
+        "wrapper_count": 65
+      },
+      "content_type": "text",
+      "create_time": 1776886203.189244,
+      "escaped_role_marker_line_count": 0,
+      "index": 2,
+      "markdown_characters": 22921,
+      "model_slug": "gpt-5-4-thinking",
+      "node_id": "2e08ed4d-8071-4d29-a9f0-b1314442e1bb",
+      "rendered_characters": 22921,
+      "role": "assistant",
+      "source_characters": 22921
+    }
+  ],
+  "output_markdown_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/census_evidence/69e91501-c058-83ea-aece-9aef15e6d77c.md",
+  "output_markdown_sha256": "7aa605cf73d073960ea448a1b159042260fa36c9f0fdfce38bf7bf50877d17dc",
+  "prototype_status": "REVIEW_REQUIRED",
+  "source_shard": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/conversations-017.json",
+  "source_shard_sha256": "589772a728ecd8313cd0a09fe6a8a343ebef5b15a80c3a7a901aaf7771411acc",
+  "title": "CS50AI Guide Request",
+  "update_time": 1776897387.316054,
+  "validation": {
+    "citation_fidelity": "DEGRADED",
+    "content_fidelity": "EXACT",
+    "conversation_id": "69e91501-c058-83ea-aece-9aef15e6d77c",
+    "expected_inline_source_urls": [],
+    "expected_message_count": 3,
+    "expected_roles": [
+      "user",
+      "user",
+      "assistant"
+    ],
+    "missing_expected_source_urls": [],
+    "observed_message_count": 3,
+    "observed_roles": [
+      "user",
+      "user",
+      "assistant"
+    ],
+    "rendered_source_urls": [],
+    "source_citation_without_url_count": 0,
+    "unresolved_citation_wrapper_count": 65,
+    "unresolved_internal_reference_count": 191,
+    "validation_pass": false
+  },
+  "visible_model_slugs": [
+    "gpt-5-4-thinking"
+  ]
+}

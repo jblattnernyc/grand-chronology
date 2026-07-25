@@ -1,0 +1,178 @@
+{
+  "application_inventory_sha256": "82d0924fe56577b6a7922f25d9f3b289238945da4ec7f79ab8856cc2dd9dddd4",
+  "application_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER",
+  "created_at_utc": "2026-07-24T21:45:00.803817Z",
+  "file_count": 33,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "57a35c75275ff2ed79dbff1676ee9e31132fd795d1837a6aa485ea8a964ac5c4",
+      "size_bytes": 5431
+    },
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "bd8c8186691ebd48276c54ba18f4e1805db5a3228bcc0f6b8b1c27ef23c0066f",
+      "size_bytes": 2294
+    },
+    {
+      "path": "README.md",
+      "sha256": "11a38128e7d37369ba25086d0d1b5b61fed99cae5072e41c9da62ebd52db39a6",
+      "size_bytes": 4104
+    },
+    {
+      "path": "RELEASE_CHECKSUMS.sha256",
+      "sha256": "03fedff7a29688e7128e3101edc8000519a80006397323369f3b44fbd4771b20",
+      "size_bytes": 3098
+    },
+    {
+      "path": "SOURCE_IDENTITY.json",
+      "sha256": "2521fa88790e4d45425552b330bf5c9388ceb05a8fdcfbcdd85fdd24d2aab863",
+      "size_bytes": 1458
+    },
+    {
+      "path": "USER_GUIDE.md",
+      "sha256": "d4294abec31c8c3a34fc71190ce328d6ee89387b0e56715c6e76fcee5a538c9e",
+      "size_bytes": 6997
+    },
+    {
+      "path": "VERSION.json",
+      "sha256": "3978ff7d4f13de3041689546b915ba76970efecc09bb94e3c7cb81f72d6f0340",
+      "size_bytes": 336
+    },
+    {
+      "path": "fixtures/README.md",
+      "sha256": "4aabb2c1c976a988d4cbd9aa52aa6c7eec36c1c0824e13bdee79dd0055a0ca08",
+      "size_bytes": 982
+    },
+    {
+      "path": "gc_openai_export_stager.py",
+      "sha256": "f1d1a542ee49cdac5e9fd41509aa0b57ca532d560d03f32699c1ad6789034438",
+      "size_bytes": 414
+    },
+    {
+      "path": "phase3_source_snapshot/converter_core.py",
+      "sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "size_bytes": 53091
+    },
+    {
+      "path": "phase3_source_snapshot/gc_openai_json_to_markdown.py",
+      "sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "size_bytes": 3311
+    },
+    {
+      "path": "schemas/evidence_package_manifest.schema.json",
+      "sha256": "0b96726cfee5cca37c346692b3fcc0bf654357032d99bcffacb89066e65a487b",
+      "size_bytes": 3706
+    },
+    {
+      "path": "schemas/phase3_schema_july21.json",
+      "sha256": "cdb8d5254abded136219bff52c78a21ca83f90ca24b3eba99576d408a0da1326",
+      "size_bytes": 1820
+    },
+    {
+      "path": "schemas/phase3_schema_july6.json",
+      "sha256": "7c3393a293fe8e76e560849e7abf24471d1882ac557f498a122fbb47513b7f34",
+      "size_bytes": 1820
+    },
+    {
+      "path": "schemas/refusal_record.schema.json",
+      "sha256": "2965d92f2b455b9383a4c39216915944b36668a6b8ebab987c11ca8fc85a32d3",
+      "size_bytes": 3062
+    },
+    {
+      "path": "schemas/review_bundle.schema.json",
+      "sha256": "576c0c3a6245456acc1bf5d9fbc577c7c8a4e1b8b34e3fca29e8f38004cb1bf4",
+      "size_bytes": 2448
+    },
+    {
+      "path": "src/gc_openai_export_stager/__init__.py",
+      "sha256": "d8c334d72e36baf1b4c4d936d339006c8fc09f9ce45925acf247014b66b392a8",
+      "size_bytes": 112
+    },
+    {
+      "path": "src/gc_openai_export_stager/cli.py",
+      "sha256": "b22030fbf20c42701b6bf844da2069bf6aebf32563f418d39252ff1f2d790249",
+      "size_bytes": 2778
+    },
+    {
+      "path": "src/gc_openai_export_stager/converter_core.py",
+      "sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "size_bytes": 53091
+    },
+    {
+      "path": "src/gc_openai_export_stager/phase3_cli_reference.py",
+      "sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "size_bytes": 3311
+    },
+    {
+      "path": "src/gc_openai_export_stager/stager.py",
+      "sha256": "f249a50399cd4a63e37547afc25e4e04d708f99aa6dc7b6a158d6d9846c93cef",
+      "size_bytes": 126101
+    },
+    {
+      "path": "tests/fixture_factory.py",
+      "sha256": "9fb90edaf42a64f9158d68ab609d23978e5d70544033297074da26d99683cfde",
+      "size_bytes": 7466
+    },
+    {
+      "path": "tests/test_acceptance.py",
+      "sha256": "2d42fec9ecd83e4491375f4632dd046e9993edbbd278fdfe69aa2b3d3a04e4fa",
+      "size_bytes": 39889
+    },
+    {
+      "path": "tests/test_cli.py",
+      "sha256": "d0ffb8dcf29fa71145ff111611f1c0452e529e8c2c9f7679e7efc1a98e9be3cc",
+      "size_bytes": 5519
+    },
+    {
+      "path": "tests/test_unit.py",
+      "sha256": "a26f6cb5304e0f9dd48cdaec8d1a29be0fd2127de63b607d65b489b2bcfed3b3",
+      "size_bytes": 21457
+    },
+    {
+      "path": "tools/build_application_inventory.py",
+      "sha256": "8fc37f932f391c74fa3fcf121814e0d30261774bfe91772f14c7cc6c83334b9e",
+      "size_bytes": 2334
+    },
+    {
+      "path": "tools/build_effective_acceptance_report.py",
+      "sha256": "29bd13d3ef927a8bf0c186daae651db476db8a3a889945225a101b5161815af5",
+      "size_bytes": 6456
+    },
+    {
+      "path": "tools/build_effective_traceability.py",
+      "sha256": "efe89fff620a15aec344f3f59603ffc4752a3199de24a9c0fae80365f689af02",
+      "size_bytes": 11323
+    },
+    {
+      "path": "tools/build_manual_review_surfaces.py",
+      "sha256": "fbae004b88e75649f81b22a29412678dc7fe8d23ad2fed7b6ddf79809b9a9fc1",
+      "size_bytes": 12902
+    },
+    {
+      "path": "tools/build_release_checksums.py",
+      "sha256": "69ba83375988f763652462238fb82d90ba13868675857b5d0ac69ebe3dade527",
+      "size_bytes": 1673
+    },
+    {
+      "path": "tools/run_boundary_audit.py",
+      "sha256": "97250dbdbcb0cd688f1aaa37d1ba49b22a59686665a50cf827943af9a24b9030",
+      "size_bytes": 6065
+    },
+    {
+      "path": "tools/run_test_evidence.py",
+      "sha256": "f34c53742993272b24ec27d03e7a986ab7220da3e51538a5e769a3f31b3ffb14",
+      "size_bytes": 5666
+    },
+    {
+      "path": "tools/verify_retained_manual_surfaces.py",
+      "sha256": "c60fab44f0aea76f1257f81327378cc6c8f2e33c216c32e2c60355acf7e308b3",
+      "size_bytes": 2035
+    }
+  ],
+  "record_type": "phase5_stager_application_source_inventory",
+  "schema_version": "1.0",
+  "stager_version": "1.0.1-phase5",
+  "symlink_count": 0,
+  "symlinks": []
+}

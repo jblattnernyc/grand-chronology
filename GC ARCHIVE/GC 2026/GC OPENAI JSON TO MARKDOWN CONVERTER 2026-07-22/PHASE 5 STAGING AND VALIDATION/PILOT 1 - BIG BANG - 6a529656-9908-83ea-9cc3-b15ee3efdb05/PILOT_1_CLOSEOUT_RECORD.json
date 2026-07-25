@@ -1,0 +1,99 @@
+{
+  "acceptance_boundary": {
+    "archive_acceptance_request_submitted": false,
+    "archive_authorization_status": "NOT_AUTHORIZED",
+    "prepared_acceptance_request": {
+      "path": "ARCHIVE_ACCEPTANCE_REQUEST_PREPARED_NOT_SUBMITTED.json",
+      "sha256": "2c58b45c57653f6c3668f907241ca2e48b047790b14d34f121ead4636201c816",
+      "status": "PREPARED_NOT_SUBMITTED_NOT_AUTHORIZATION"
+    },
+    "spreadsheet_write_requested": false
+  },
+  "accepted_findings": {
+    "archive_authorization_status": "NOT_AUTHORIZED",
+    "asset_status": "NOT_APPLICABLE",
+    "citation_status": "CLEAR",
+    "conversion_fidelity_status": "EXACT",
+    "factual_review_status": "NOT_REVIEWED",
+    "package_integrity_status": "VERIFIED",
+    "protocol_review_status": "CONFORMING",
+    "session_classification": "COMPLETE_PROTOCOL_CONFORMING_SESSION",
+    "stager_status": "READY",
+    "timestamp_convention_status": "CURRENT"
+  },
+  "closure": {
+    "closed_at_utc": "2026-07-24T23:32:11Z",
+    "closed_by_owner": "John Blattner",
+    "new_record_count": 2,
+    "new_records": [
+      "OWNER_CLOSEOUT_DECISION_RECEIPT.md",
+      "PILOT_1_CLOSEOUT_RECORD.json"
+    ],
+    "pilot_status": "CLOSED"
+  },
+  "closeout_compliance": {
+    "application_changed": false,
+    "archive_placement_performed": false,
+    "database_or_index_operation_performed": false,
+    "git_operation_performed": false,
+    "methodology_changed": false,
+    "network_or_external_retrieval_used": false,
+    "second_pilot_conducted": false,
+    "spreadsheet_operation_performed": false,
+    "verifier_invoked": false,
+    "write_under_gc_text_files": false
+  },
+  "conversation_id": "6a529656-9908-83ea-9cc3-b15ee3efdb05",
+  "future_owner_decision_required_before": [
+    "ARCHIVE_PLACEMENT",
+    "SPREADSHEET_OR_INDEX_OPERATION",
+    "APPLICATION_OR_METHODOLOGY_CHANGE",
+    "SECOND_PILOT",
+    "GIT_OPERATION",
+    "PUBLICATION_OR_EXTERNAL_TRANSMISSION",
+    "BROADER_OPERATIONAL_ADOPTION"
+  ],
+  "operational_adoption_status": "NOT_AUTHORIZED",
+  "owner_decision": {
+    "decision": "ACCEPTED_AS_WRITTEN",
+    "owner": "John Blattner",
+    "receipt": "OWNER_CLOSEOUT_DECISION_RECEIPT.md",
+    "receipt_sha256": "93dd4d793f3eba2bbc56d4f504840fd3489d472add7729ff4cfe223625f6f6a3",
+    "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE"
+  },
+  "pilot_evidence_directory": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05",
+  "pilot_identifier": "PILOT_1_BIG_BANG_6a529656-9908-83ea-9cc3-b15ee3efdb05",
+  "preservation_evidence": {
+    "final_preservation_comparison": {
+      "path": "HUMAN_REVIEW_FINAL_PRESERVATION_COMPARISON.json",
+      "result": "PASS",
+      "sha256": "db1d3b938719b3b9a51cf9c2976fe1da781f3f07f7c8f625dc43e9da69e19518"
+    },
+    "human_review_checksum_entries_verified_before_closeout": 7,
+    "human_review_checksum_manifest": {
+      "path": "HUMAN_REVIEW_CHECKSUMS.sha256",
+      "sha256": "d0058882f39df16aedc51aecad2f260fc6a9a7800e39d5b0a5ee748e64358c5a",
+      "verification_result": "PASS"
+    },
+    "prior_pilot_and_package_records_modified": false
+  },
+  "record_type": "gc_openai_export_stager_pilot_closeout_record",
+  "retention": {
+    "archive_duplicate_proposed": false,
+    "existing_archived_superpower_transcript_remains_immutable": true,
+    "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE",
+    "stager_package_location_unchanged": true
+  },
+  "review_evidence": {
+    "completed_review": {
+      "path": "HUMAN_REVIEW_COMPLETED.json",
+      "sha256": "c7ed1e64f237da0688cb2ee2e112a40e5d4644fa8cec94ad4455e577526949ce"
+    },
+    "review_report": {
+      "path": "HUMAN_REVIEW_REPORT.md",
+      "sha256": "b70c32eda2f1aee043f6b04da18bc8c7bf4b38a7bf298ae2796fc98945a7c656"
+    }
+  },
+  "schema_version": "1.0",
+  "stager_version": "1.0.1-phase5"
+}

@@ -29,6 +29,7 @@ MCP := $(MCP_DIR)/run_gc_mcp_server.py
 
 INDEX_DIR := $(ROOT)/GC TEXT FILES/GC INDEX
 INDEX_GIT_GUARD := $(INDEX_DIR)/check_git_repository.py
+INDEX_CREDENTIAL_GUARD := $(INDEX_DIR)/check_committed_credentials.py
 INDEX_GIT_RECOVERY := $(INDEX_DIR)/run_git_recovery_test.py
 RECOVERY_ALLOW_SOURCE_CHANGES ?= 0
 
@@ -81,6 +82,7 @@ paths-check: ## Confirm that active project files and application entry points e
 	@test -f "$(INDEX_DIR)/USER_GUIDE.md"
 	@test -f "$(INDEX_DIR)/CHANGELOG.md"
 	@test -f "$(INDEX_GIT_GUARD)"
+	@test -f "$(INDEX_CREDENTIAL_GUARD)"
 	@test -f "$(INDEX_GIT_RECOVERY)"
 	@test -f "$(RUNNER)"
 	@test -f "$(VERIFIER)"
@@ -106,7 +108,7 @@ docs-check: ## Check active documentation for known misspellings and active-path
 	@printf "Active documentation string check passed.\n"
 
 .PHONY: check
-check: paths-check docs-check index-source-check runner-check verifier-check nlp-check mcp-check git-scope-check ## Run non-destructive project and application checks.
+check: paths-check docs-check index-source-check runner-check verifier-check nlp-check mcp-check git-scope-check credential-check ## Run non-destructive project and application checks.
 	@printf "Grand Chronology checks completed.\n"
 
 .PHONY: index-help
@@ -138,11 +140,19 @@ git-scope-check: ## Reject forbidden, embedded, generated, or unexpectedly large
 	@$(PYTHON) "$(INDEX_GIT_GUARD)" scope
 
 .PHONY: archive-git-check
-archive-git-check: ## Reject staged modifications, deletions, or renames of archived transcripts.
+archive-git-check: ## Reject staged changes to existing transcripts or historical archive records.
 	@$(PYTHON) "$(INDEX_GIT_GUARD)" immutability
 
+.PHONY: credential-check
+credential-check: ## Scan the committed tree for high-confidence credential patterns.
+	@$(PYTHON) "$(INDEX_CREDENTIAL_GUARD)" --tree HEAD
+
+.PHONY: staged-credential-check
+staged-credential-check: ## Scan the staged index for high-confidence credential patterns.
+	@$(PYTHON) "$(INDEX_CREDENTIAL_GUARD)" --staged
+
 .PHONY: git-check
-git-check: git-scope-check archive-git-check ## Run all local Git repository safeguards.
+git-check: git-scope-check archive-git-check credential-check staged-credential-check ## Run all local Git repository safeguards.
 	@printf "Grand Chronology Git safeguards passed.\n"
 
 .PHONY: git-hooks-install
