@@ -97,13 +97,14 @@ The active applications are located in `GC APPS/`.
 | Application | Source | Primary Use |
 | --- | --- | --- |
 | Grand Chronology Runner | `GC APPS/GC RUNNER/gc_runner.py` | Guides the canonical 35-prompt session workflow. |
+| Grand Chronology OpenAI Export Stager | `GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py` | Selects one exact conversation from an explicitly supplied official OpenAI export ZIP and creates a deterministic technical-fidelity evidence package for later human review. |
 | Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Optionally checks Markdown exports for prompt count, alternation, prompt stems, and Prompt #35 metadata. |
 | GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Performs retrieval and grounded question answering over selected archived transcripts. |
 | GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Provides read-only MCP tools and resources for archive search, metadata inspection, audits, and optional Verifier summaries. |
 
 Each application has its own `README.md`, `AGENTS.md`, and `CHANGELOG.md`. Use the application-specific documentation for build steps, app-specific troubleshooting, and release details.
 
-Each application also has a local `Makefile` for routine source maintenance. From the repository root, use `make runner-check`, `make verifier-check`, `make nlp-check`, and `make mcp-check` to delegate to those local checks. From inside an application folder, use `make help` to view local targets. The local `check` targets are non-destructive and compile the Python entry point without launching the GUI, starting an interactive NLP session, or launching the MCP server.
+The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces for routine source maintenance. From the repository root, use `make runner-check`, `make verifier-check`, `make nlp-check`, and `make mcp-check` to delegate to those local checks. From inside one of those application folders, use `make help` to view local targets. The local `check` targets are non-destructive and compile the Python entry point without launching the GUI, starting an interactive NLP session, or launching the MCP server. The Stager uses its documented four-command CLI and the deterministic validation command in its own `README.md`.
 
 ## 4. Before Starting a Session
 
@@ -191,6 +192,84 @@ YYYY-M-D H-M-S-Topic_With_Underscores.md
 Preserve original export filenames when they are already compliant.
 
 After the exported transcript has been placed under `GC TEXT FILES`, do not modify, overwrite, rename, move, or delete that archived transcript file. Corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation.
+
+## 7A. Optional OpenAI Export Stager Preparation
+
+The validated Grand Chronology OpenAI Export Stager, version `1.0.1-phase5`, is adopted as an available local preparation workflow. It supplements the existing Superpower Markdown-export workflow and does not replace or remove it.
+
+The Stager accepts:
+
+1. one explicitly supplied official OpenAI export ZIP;
+2. one exact conversation ID; and
+3. new output paths beneath the Stager's authorized staging root.
+
+The current release enforces output beneath:
+
+```text
+/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION
+```
+
+Its interface can be reviewed without processing a live export:
+
+```bash
+python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" --help
+```
+
+The documented command sequence is:
+
+```bash
+python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" inspect \
+  --source-zip "/absolute/path/to/official-openai-export.zip" \
+  --conversation-id "EXACT-CONVERSATION-ID" \
+  --record "/authorized/phase5/staging/inspection.json"
+
+python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" stage \
+  --source-zip "/absolute/path/to/official-openai-export.zip" \
+  --conversation-id "EXACT-CONVERSATION-ID" \
+  --package-dir "/authorized/phase5/staging/new-package"
+
+python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" verify-package \
+  --package-dir "/authorized/phase5/staging/new-package" \
+  --record "/authorized/phase5/staging/package-verification.json"
+
+python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" prepare-review \
+  --package-dir "/authorized/phase5/staging/new-package" \
+  --record "/authorized/phase5/staging/review.json"
+```
+
+These commands document the adopted interface; this methodology change does not authorize a live run. A distinct owner authorization is required before the first official-export pilot.
+
+`inspect` records ZIP integrity, the complete member inventory, shard discovery, exact selected-conversation identity, associated visible assets, and schema-profile comparison. `stage` reconstructs the active visible branch, validates ordered role-and-content fidelity, applies citation and asset gates, and creates an atomic no-overwrite evidence package. `verify-package` independently rechecks the retained source authority, transformation, manifests, inventories, checksums, assets, and package immutability. `prepare-review` creates an incomplete-by-default human-review record containing only known technical evidence.
+
+The Stager reports three technical outcomes:
+
+| Outcome | Meaning |
+| --- | --- |
+| `READY` | Mandatory technical transformation, citation, asset, and package-integrity gates passed. |
+| `QUARANTINE` | Transformable evidence was preserved, but at least one mandatory citation-quarantine category remains. |
+| `REFUSED` | A mandatory gate failed; no transcript package is created. |
+
+Technical `READY` does not mean protocol-complete, timestamp-current, official, factually reliable, correctly named, correctly classified, correctly placed, entered in a spreadsheet, accepted, or archive-authorized. A technically `READY` package may still be human-classified as `DRAFT`.
+
+Keep the following statuses independent:
+
+- `stager_status`
+- `conversion_fidelity_status`
+- `citation_status`
+- `asset_status`
+- `package_integrity_status`
+- `protocol_review_status`
+- `timestamp_convention_status`
+- `session_classification`
+- `factual_review_status`
+- `archive_authorization_status`
+- `optional_advisory_evidence`
+
+Direct human review of the session record—not any required application—determines protocol conformance, timestamp currency, official or draft classification, filename approval, topic placement, spreadsheet values, factual or scholarly review, and whether to request later archival placement. The Stager does not write `GC TEXT FILES` or spreadsheets. Do not copy a package or its transcript into the archive merely because it is technically `READY`.
+
+The Grand Chronology Verifier remains entirely optional. The Stager does not require a Verifier report, an empty `optional_advisory_evidence` list is valid, and an absent report is not an error, warning, incomplete field, or acceptance blocker. If a generic optional evidence reference is mismatched, only that optional association is invalid.
+
+The workflow uses no runtime network access or external service. Citation URLs are never invented, searched for, inferred, substituted, or waived. Only assets present in the same official export are authoritative; the Stager performs no external retrieval, silent omission, substitution, reconstruction, repair, transcoding, recompression, or inferred replacement.
 
 ## 8. Storing Files Correctly
 

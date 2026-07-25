@@ -152,17 +152,32 @@ Rules:
 7. Confirm from the session record that the applicable protocol requirements are satisfied. The method of review is discretionary; use of the Grand Chronology Verifier is optional and is never a completion requirement.
 8. After a transcript has been placed under `GC TEXT FILES`, treat that archived transcript file as immutable.
 
+## Optional OpenAI Export Stager Boundary
+
+1. The Grand Chronology OpenAI Export Stager, version `1.0.1-phase5`, is an adopted local preparation workflow that supplements the existing Superpower Markdown-export workflow.
+2. The first use with an official OpenAI export requires a distinct owner authorization; methodology adoption alone does not authorize a live pilot.
+3. Stager outputs must remain beneath its authorized staging root outside `GC TEXT FILES`. Never treat a Stager package or technical `READY` status as authorization to place a transcript, edit a spreadsheet, or update an index.
+4. `READY`, `QUARANTINE`, and `REFUSED` are technical Stager outcomes only. Keep technical fidelity, citation, asset, package integrity, protocol review, timestamp review, classification, factual review, and archive authorization as separate statuses.
+5. Direct human review of the session record determines protocol conformance, timestamp currency, session classification, filename approval, topic placement, spreadsheet values, factual or scholarly review, and any later archive request.
+6. `prepare-review` must leave human determinations and acceptance-request fields incomplete by default.
+7. The Grand Chronology Verifier remains entirely optional and is never a Stager prerequisite. Empty generic optional advisory evidence is valid, and an absent Verifier report must not create an error, warning, incomplete field, or acceptance blocker.
+8. The Stager uses no runtime network access or external retrieval. Do not infer, invent, substitute, repair, or reconstruct missing citation or asset authority.
+
 ## Application Stack Responsibilities
 1. Runner:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
    - Purpose: Generate and guide the canonical 35-prompt workflow.
-2. Verifier:
+2. OpenAI Export Stager:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py`
+   - Purpose: Select one exact conversation from an explicitly supplied official OpenAI export ZIP and create a deterministic technical-fidelity evidence package for later human review.
+   - Boundary: Does not determine protocol, timestamp, classification, filename, topic, spreadsheet, factual, official, or archive-authorization status and never writes `GC TEXT FILES`.
+3. Verifier:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC VERIFIER/gc_verifier.py`
    - Purpose: Optionally analyze structure, alternation, prompt stems, metadata completeness, and protocol indicators.
-3. NLP:
+4. NLP:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC NLP/gc_nlp.py`
    - Purpose: Retrieval and grounded Q/A over archived transcripts.
-4. MCP Server:
+5. MCP Server:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py`
    - Purpose: Read-only MCP access to archive search, metadata inspection, timestamp audits, duplicate checks, and optional Verifier-backed transcript summaries.
 
@@ -206,6 +221,7 @@ All AI-generated analytical content for this project must:
 5. Document any substantive workflow change in the relevant changelog, documentation file, or project notes.
 6. When working on the SQLite index package, do not modify archived session transcripts; improve the indexer, schema, queries, or documentation instead.
 7. Treat clone creation, validation, and removal as one recovery-test operation. Never redirect recovery cleanup toward the primary workspace or another existing directory.
+8. Do not infer authority to run a live Stager pilot, place a Stager-derived transcript, or edit a spreadsheet from the Stager's adopted-methodology status or a technical `READY` result.
 
 ## Recommended Source-Maintenance Commands
 From repository root:
@@ -216,6 +232,7 @@ make runner-check
 make verifier-check
 make nlp-check
 make mcp-check
+python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" --help
 python3 "GC APPS/GC RUNNER/gc_runner.py"
 python3 "GC APPS/GC VERIFIER/gc_verifier.py"
 python3 "GC APPS/GC NLP/gc_nlp.py"

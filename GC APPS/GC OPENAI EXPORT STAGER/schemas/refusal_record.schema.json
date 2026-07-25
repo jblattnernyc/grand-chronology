@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:grand-chronology:openai-export-stager:refusal-record:1.0",
+  "title": "Grand Chronology OpenAI Export Stager Refusal Record",
+  "type": "object",
+  "required": [
+    "record_type",
+    "schema_version",
+    "terminal_outcome",
+    "stager_status",
+    "conversion_fidelity_status",
+    "citation_status",
+    "asset_status",
+    "package_integrity_status",
+    "protocol_review_status",
+    "timestamp_convention_status",
+    "session_classification",
+    "factual_review_status",
+    "archive_authorization_status",
+    "optional_advisory_evidence",
+    "conversation_id",
+    "official_zip_sha256_before",
+    "official_zip_sha256_after",
+    "official_zip_unchanged",
+    "failure_categories",
+    "lifecycle_audit",
+    "responsible_role",
+    "authorization_identifier",
+    "transcript_package_created",
+    "authorized_for_gc_text_files",
+    "external_retrieval_attempted",
+    "substitution_attempted",
+    "verifier_invoked"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "gc_openai_export_stager_refusal"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "terminal_outcome": {
+      "const": "REFUSED"
+    },
+    "stager_status": {
+      "const": "REFUSED"
+    },
+    "conversion_fidelity_status": {
+      "const": "FAILED_OR_NOT_RUN"
+    },
+    "citation_status": {
+      "const": "NOT_READY"
+    },
+    "asset_status": {
+      "const": "NOT_READY"
+    },
+    "package_integrity_status": {
+      "const": "NO_PACKAGE"
+    },
+    "protocol_review_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "timestamp_convention_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "session_classification": {
+      "const": "UNDECIDED"
+    },
+    "factual_review_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "archive_authorization_status": {
+      "const": "NOT_AUTHORIZED"
+    },
+    "optional_advisory_evidence": {
+      "type": "array",
+      "default": []
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "official_zip_unchanged": {
+      "type": "boolean"
+    },
+    "failure_categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "transcript_package_created": {
+      "const": false
+    },
+    "lifecycle_audit": {
+      "type": "object",
+      "required": [
+        "event",
+        "recorded_at_utc",
+        "responsible_role",
+        "stager_version",
+        "outcome",
+        "reason_categories",
+        "authorization_identifier",
+        "verifier_invoked"
+      ]
+    },
+    "responsible_role": {
+      "const": "Phase 5 Stager"
+    },
+    "authorization_identifier": {
+      "const": "PHASE5_APPROVED_AS_WRITTEN"
+    },
+    "authorized_for_gc_text_files": {
+      "const": false
+    },
+    "external_retrieval_attempted": {
+      "const": false
+    },
+    "substitution_attempted": {
+      "const": false
+    },
+    "verifier_invoked": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}
