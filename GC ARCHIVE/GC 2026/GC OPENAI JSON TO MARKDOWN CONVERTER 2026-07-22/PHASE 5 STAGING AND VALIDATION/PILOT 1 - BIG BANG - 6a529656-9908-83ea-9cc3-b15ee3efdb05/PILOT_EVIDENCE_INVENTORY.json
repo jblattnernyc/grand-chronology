@@ -1,0 +1,186 @@
+{
+  "additive_pilot_evidence_file_count": 12,
+  "all_paths_within_authorized_pilot_root": true,
+  "created_at_utc": "2026-07-24T22:58:31.995093Z",
+  "directories": [
+    {
+      "mode_octal": "0700",
+      "relative_path": "STAGER_PACKAGE",
+      "stat_flags": 0
+    }
+  ],
+  "expected_final_additions": [
+    "PILOT_EVIDENCE_INVENTORY.json",
+    "CHECKSUMS.sha256"
+  ],
+  "expected_final_file_count": 19,
+  "files": [
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/EXACT_INPUT_AND_PROVENANCE_RECORD.md",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "EXACT_INPUT_AND_PROVENANCE_RECORD.md",
+      "sha256": "2f08a489b9f19a7210cfbda093bee7806bc5529a478f632f3f9b5d3827a77978",
+      "size_bytes": 3363,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/FINAL_PILOT_REPORT.md",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "FINAL_PILOT_REPORT.md",
+      "sha256": "6996dbf0c4fa2956cbd6e81ca4b96b008d6497cafac19f1b0478d7683d8889a4",
+      "size_bytes": 5802,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/FINAL_PRESERVATION_COMPARISON.json",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "FINAL_PRESERVATION_COMPARISON.json",
+      "sha256": "9cc698f6fe233d5484ce6db8dfeee7402c215d2e965aad2378f4390dbfd21bdd",
+      "size_bytes": 6855,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/HUMAN_REVIEW_INCOMPLETE.json",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0600",
+      "relative_path": "HUMAN_REVIEW_INCOMPLETE.json",
+      "sha256": "cae255c7e460be0a19881bba4a04e353193c93655f07ba3826067b08a3abd69f",
+      "size_bytes": 3952,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/INSPECTION_RECORD.json",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0600",
+      "relative_path": "INSPECTION_RECORD.json",
+      "sha256": "977f593802ddffa4bcae4ea1f9039a86de7ff88400cec484953fca5b5e996f4a",
+      "size_bytes": 533111,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/OWNER_AUTHORIZATION_RECEIPT.md",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "OWNER_AUTHORIZATION_RECEIPT.md",
+      "sha256": "e51a23bd953d92fcc9f90b195935eb5193fbcfce5d3ecafc928635c02b95363d",
+      "size_bytes": 3664,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/PACKAGE_VERIFICATION.json",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0600",
+      "relative_path": "PACKAGE_VERIFICATION.json",
+      "sha256": "30e5502ac87f04e9ab1c5cb54e652ed5a7560bddba71e2968471cbac75cb2867",
+      "size_bytes": 1398,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/PILOT_COMMAND_AND_RUNTIME_RECORD.md",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PILOT_COMMAND_AND_RUNTIME_RECORD.md",
+      "sha256": "564ce2d82ba210974dce59cdc85e7cf898dde4124ed78d57c0ed83e61cd4584d",
+      "size_bytes": 5504,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/PILOT_VALIDATION_REPORT.md",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PILOT_VALIDATION_REPORT.md",
+      "sha256": "ecf634bde5ecf7fd77195070ed07c7565fcf113527c43e69970f947d90704d14",
+      "size_bytes": 8682,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/PRE_PILOT_PRESERVATION_BASELINE.json",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PRE_PILOT_PRESERVATION_BASELINE.json",
+      "sha256": "0a2a91253e2d49b12b1852e3b71551c29c953749ea0b03b1825fc5fdc36badfc",
+      "size_bytes": 611457,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON.json",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON.json",
+      "sha256": "ae206a84ac5edf9cf25b5b2f89149db19799f963e6687d1c7a2d87750ae3da65",
+      "size_bytes": 227951,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON_REPORT.md",
+      "classification": "ADDITIVE_PILOT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON_REPORT.md",
+      "sha256": "de92a06820e3f0a38736d38f27876e93da67b7638d1611817b25c4acd7aab152",
+      "size_bytes": 7268,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+      "sha256": "eb11dc19dfca8f74bf311779d038865c45671c9125318bdc0c1055706e68fcf3",
+      "size_bytes": 332,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/STAGER_PACKAGE/lifecycle.ndjson",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/lifecycle.ndjson",
+      "sha256": "c35c56ebd8b14faff33d4be3aad52e6b4adb975b06c6d96c2633273a7d498e99",
+      "size_bytes": 584,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/STAGER_PACKAGE/manifest.json",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/manifest.json",
+      "sha256": "2001a0c6be5ab74ccf36e96b65f7036d68bf95cefaf158a702fbcfac20526adc",
+      "size_bytes": 687079,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/STAGER_PACKAGE/package_inventory.json",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/package_inventory.json",
+      "sha256": "85e95071233a2ae2b6a89158ce6b1c80463732b06f879544d5e7ad1a2fb91b55",
+      "size_bytes": 748,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05/STAGER_PACKAGE/transcript.md",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/transcript.md",
+      "sha256": "43ab68c1fc5769c13ad3a85d8a43b46614aa85aeeac50744e6f97f3b3f9c03d0",
+      "size_bytes": 229148,
+      "stat_flags": 64
+    }
+  ],
+  "inventory_construction_rule": "This inventory lists every file and directory present immediately before PILOT_EVIDENCE_INVENTORY.json was written. The inventory file and the later CHECKSUMS.sha256 manifest are declared final construction additions and are intentionally not self-inventoried.",
+  "network_used": false,
+  "package_file_count": 5,
+  "package_integrity_status": "VERIFIED",
+  "package_verification_status": "PASS",
+  "pilot_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05",
+  "pre_inventory_combined_sha256": "e44767473317a087420da8b633994be40467a7ac2488c3e2f7025bb5438f4fda",
+  "pre_inventory_directory_count": 1,
+  "pre_inventory_file_count": 17,
+  "record_type": "grand_chronology_openai_export_stager_live_pilot_evidence_inventory",
+  "schema_version": "1.0",
+  "symlink_count": 0,
+  "symlinks": [],
+  "verifier_invoked": false
+}

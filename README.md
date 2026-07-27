@@ -33,18 +33,17 @@ If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`
 
 ### Private Git Repository Boundary
 
-The private Grand Chronology Git repository tracks the canonical methodology, project documentation, repository-owned Codex skill, application source and active builders, archived transcripts, spreadsheet indexes, and reproducible SQLite index source. The following local workspace trees are intentionally excluded from the private repository and require separate backup coverage:
+The private Grand Chronology Git repository tracks the canonical methodology, project documentation, repository-owned Codex skill, application source and active builders, append-only historical evidence under `GC ARCHIVE`, archived transcripts, spreadsheet indexes, and reproducible SQLite index source. The following local workspace tree is intentionally excluded from the private repository and requires separate backup coverage:
 
-- `GC ARCHIVE/`
 - `GC PUBLIC EDITION/`, which retains its own independent public Git history
 
-The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, build products, historical builder snapshots, generated audit reports, and Autorunner `outputs/runs` directories remain untracked.
+The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, active build products, generated audit reports outside `GC ARCHIVE`, and Autorunner `outputs/runs` directories remain untracked. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are tracked as fixed evidence.
 
-A clone of the private repository therefore restores the scholarly transcript corpus and reproducible project source, but it does not replace backups of excluded workspace material. Existing transcript files remain immutable after they enter `GC TEXT FILES`; repository safeguards permit new transcript additions while rejecting modifications, deletions, renames, or moves of existing transcript records.
+A clone of the private repository restores the scholarly transcript corpus, historical project archive, and reproducible project source, but it does not replace backups of excluded workspace material or macOS filesystem metadata. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records.
 
-Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects archived-transcript changes, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. The current private repository has no server-side `main` protection under its present GitHub plan, so every clone must activate the hook before it is permitted to push `main`.
+Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and `GC ARCHIVE` records, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. The current private repository has no server-side `main` protection under its present GitHub plan, so every clone must activate the hook before it is permitted to push `main`.
 
-Run `make recovery-test` from a clean, synchronized `main` checkout to clone the private repository into a program-owned temporary directory, validate the recovered project and rebuilt SQLite index, compare archived-transcript checksums, and remove the temporary clone. See `GIT_RECOVERY.md` for the complete procedure and safety model.
+Run `make recovery-test` from a clean, synchronized `main` checkout to clone the private repository into a program-owned temporary directory, validate the recovered project and rebuilt SQLite index, compare archived-transcript and historical-archive checksums, and remove the temporary clone. See `GIT_RECOVERY.md` for the complete procedure and safety model.
 
 ## Transcript Immutability
 
@@ -135,7 +134,7 @@ This methodology adoption is not a live pilot. Separate owner authorization is r
 
 ## Grand Chronology Codex Skill
 
-The repository-owned Codex skill is located at `skills/grand-chronology`. It directs Codex to the canonical methodology and applicable `AGENTS.md` files, enforces transcript immutability, routes work across the Runner, OpenAI Export Stager, Verifier, NLP, MCP server, SQLite index, and spreadsheet workflows, and preserves the distinction between technical preparation, archival integrity, protocol conformance, and scholarly validation.
+The repository-owned Codex skill is located at `skills/grand-chronology`. It directs Codex to the canonical methodology and applicable `AGENTS.md` files, enforces transcript and historical-archive immutability, routes work across the Runner, OpenAI Export Stager, Verifier, NLP, MCP server, SQLite index, and spreadsheet workflows, and preserves the distinction between technical preparation, archival integrity, protocol conformance, and scholarly validation.
 
 The skill does not replace `GC_GUIDELINES.md`, the root `AGENTS.md`, or an applicable nested `AGENTS.md`. Those documents retain their established authority. The repository stores the skill source, while a local symbolic link under `~/.codex/skills/grand-chronology` makes the same source discoverable to Codex. See `USER_GUIDE.md` for post-clone activation instructions.
 

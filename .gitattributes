@@ -18,6 +18,10 @@ Makefile text eol=lf
 "GC TEXT FILES/**/*.md" -text diff
 "GC TEXT FILES/**/*.txt" -text diff
 
+# Historical archive files are also evidentiary records. Preserve every
+# tracked file byte-for-byte, including legacy text line endings.
+"GC ARCHIVE/**" -text
+
 # Binary and package formats
 *.xlsx binary
 *.numbers binary

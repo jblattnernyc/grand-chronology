@@ -1,0 +1,73 @@
+{
+  "audit_datetime_local": "2026-07-05T21:27:31-04:00",
+  "final_review_generated_for": "Grand Chronology spreadsheet migration and accounting audit",
+  "conclusion": "PASS_WITH_CAVEATS",
+  "core_migration_conclusion": "PASS",
+  "active_accounting_conclusion": "PASS_WITH_STRUCTURAL_CAVEATS",
+  "factual_content_review_conclusion": "NOT_PERFORMED",
+  "counts": {
+    "xlsx_total": 44,
+    "active_xlsx_under_gc_text_files": 41,
+    "active_numbers_under_gc_text_files": 0,
+    "archived_original_numbers": 42,
+    "all_numbers_files": 43,
+    "manifest_rows": 42,
+    "active_workbooks": 41,
+    "active_data_rows": 632,
+    "active_transcript_files_accounted": 427,
+    "active_rows_with_filename": 307,
+    "placeholder_or_planning_rows_without_filename": 205,
+    "csv_like_files_checked": 17
+  },
+  "validation": {
+    "xlsx_zip_openxml_failures": 0,
+    "openpyxl_formula_cells": 0,
+    "openpyxl_error_cells": 0,
+    "artifact_tool_import_failures": 0,
+    "artifact_tool_sheet_inspect_failures": 0,
+    "artifact_tool_error_scan_failures": 0,
+    "csv_read_failures": 0,
+    "csv_empty_files": 0
+  },
+  "accounting": {
+    "active_filename_check_failures": 0,
+    "active_workbooks_without_file_name_column": 2,
+    "missing_referenced_transcripts": 0,
+    "unindexed_same_folder_transcripts": 0,
+    "duplicate_filenames": 0,
+    "duplicate_iso_timestamps": 0,
+    "row_count_mismatches": 0
+  },
+  "post_migration_current_excel_updates": [
+    {
+      "path": "GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/GC DRAFTS.xlsx",
+      "classification": "post_migration_active_index_update",
+      "current_sha256": "7a94ff7ca7d8c26b832d23e050149c3ff1d326af6344d96bd49914018f7f5c46",
+      "recorded_migration_sha256": "6c23db507155897f78391ea8dd54fb52290912b1a1f0cf287bdc67a4f69c6aaa",
+      "evidence": [
+        "Migration manifest mtime: 2026-07-04 12:47:51 EDT.",
+        "Current workbook mtime: 2026-07-04 16:23:14 EDT.",
+        "Newly indexed draft transcript mtime: 2026-07-04 16:12:17 EDT.",
+        "The current workbook has five transcript rows and the folder contains five transcript files.",
+        "The added July 4 row is listed in GC TEXT FILES/GC INDEX/non_35x35_affected_sessions_chronological.csv."
+      ]
+    }
+  ],
+  "standalone_archive_xlsx_files": [
+    {
+      "path": "GC ARCHIVE/GC 2026/EARLY EXTRA CHATS.xlsx",
+      "classification": "historical_snapshot_not_active_source_of_truth",
+      "notes": "Valid workbook. It is older than the active EARLY EXTRA CHATS workbook, lacks the active NOTES column, and lacks two rows now present in the active workbook."
+    },
+    {
+      "path": "GC ARCHIVE/GC 2026/GC GPT-4.1 DRAFTS.xlsx",
+      "classification": "historical_snapshot_value_equivalent_to_active_after_title_row_offset",
+      "notes": "Valid workbook. Its values match the active GPT-4.1 drafts workbook once the active Excel title row is disregarded."
+    }
+  ],
+  "caveats": [
+    "Two early GPT-4 active workbooks do not contain a FILE NAME column, so exact filename-level reconciliation is not structurally possible for them; their row counts match the transcript-file counts in their folders.",
+    "Several active workbooks contain planning or placeholder rows without filenames or timestamps. These are not unaccounted transcripts because there are no same-folder transcript files missing from the indexes.",
+    "This audit validates spreadsheet conversion fidelity, archive accounting, and transcript index coverage. It does not independently verify the factual correctness of every historical claim inside the archived transcripts."
+  ]
+}

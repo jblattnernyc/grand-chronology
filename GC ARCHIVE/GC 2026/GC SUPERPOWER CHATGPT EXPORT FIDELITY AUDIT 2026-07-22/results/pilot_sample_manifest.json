@@ -1,0 +1,843 @@
+[
+  {
+    "apparent_model_generation": "GC GPT-5.6 (Superpower 8.3.0 control)",
+    "candidate_count": 1,
+    "classification": "control_staging",
+    "embedded_conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/SUPERPOWER CHATGPT TEMPORARY STAGING/2026-07-22-conversations/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md",
+    "sample_index": 1,
+    "selection_reason": "known positive control 6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+    "selection_traits": [
+      "direct_id",
+      "long_response",
+      "official_web_citations",
+      "positive_control"
+    ],
+    "sha256": "44174258a44ff7a5e10de185b6d9aef68ca9fbf0522a26971dcd5603a9a6798a",
+    "size_bytes": 88037,
+    "source_scope": "superpower_staging_control",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.6 (Superpower 8.3.0 control)",
+    "candidate_count": 1,
+    "classification": "control_staging",
+    "embedded_conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/SUPERPOWER CHATGPT TEMPORARY STAGING/2026-07-22-conversations (1)/2026-7-21 13-49-43-Battle_of_Bunker_Hill.md",
+    "sample_index": 2,
+    "selection_reason": "known positive control 6a5fb132-a034-83ea-ba7e-5dd245f14940",
+    "selection_traits": [
+      "direct_id",
+      "long_response",
+      "official_web_citations",
+      "positive_control"
+    ],
+    "sha256": "d680288a8ebdda13463d0718c1890dc58abcbe6e1ec02a690845012c1d648f28",
+    "size_bytes": 59597,
+    "source_scope": "superpower_staging_control",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-4",
+    "candidate_count": 50,
+    "classification": "test_chat",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 120,
+    "match_signals": [
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "684cfa2b-0c9c-8006-910b-2d7e271323eb",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4/EARLY TEST DIRECTORY/0-27-23-Big_Bang_Overview.md",
+    "sample_index": 3,
+    "selection_reason": "cautious title/time/prompt reconciliation",
+    "selection_traits": [
+      "class:test_chat",
+      "long_response",
+      "model:GC GPT-4",
+      "official_web_citations",
+      "reconciled_match",
+      "title_time_reconciliation",
+      "with_internal_citations"
+    ],
+    "sha256": "8d34f4b907255441585c4a297bc312a40a640dafacec1c6d391bd2bb26efa3fc",
+    "size_bytes": 158560,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "684cfa2b-0c9c-8006-910b-2d7e271323eb",
+      "67ef4e1a-4f44-8006-bbd0-352437e508a2",
+      "67f0c190-6858-8006-ac69-1fd16da52f4d",
+      "6800585f-b414-8006-a13b-82d358d4894c",
+      "68005d73-848c-8006-9337-7510ba3bac27"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4",
+    "candidate_count": 25,
+    "classification": "test_chat",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 120,
+    "match_signals": [
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "684e460a-bf18-8006-98d9-a0c3d869c6df",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4/EARLY TEST DIRECTORY/0-3-22-Planck_Epoch_Overview.md",
+    "sample_index": 4,
+    "selection_reason": "cautious title/time/prompt reconciliation",
+    "selection_traits": [
+      "class:test_chat",
+      "long_response",
+      "model:GC GPT-4",
+      "official_web_citations",
+      "reconciled_match",
+      "title_time_reconciliation",
+      "with_internal_citations"
+    ],
+    "sha256": "3b434bc0d491051e8444c59d49423e77b8a2ac31edf42e4249bcfd7f5687009d",
+    "size_bytes": 201489,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "684e460a-bf18-8006-98d9-a0c3d869c6df",
+      "67381187-d144-8006-930c-9bce9405050d",
+      "67b41a08-24e8-8006-9896-4739829f924f",
+      "67ce1777-ae6c-8006-aa03-ad99afef93e7",
+      "67e8ab35-34e0-8006-9bb2-a273d033083c"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4",
+    "candidate_count": 4,
+    "classification": "test_chat",
+    "embedded_conversation_id": "",
+    "match_confidence": "MEDIUM",
+    "match_method": "ai_generated_title+derived_filename_time_2s",
+    "match_score": 90,
+    "match_signals": [
+      "ai_generated_title",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "684121c7-49fc-8006-b8f2-f8286b9a56c8",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4/EARLY TEST DIRECTORY/0-49-11-Inflationary_Epoch_Explained.md",
+    "sample_index": 5,
+    "selection_reason": "cautious title/time/prompt reconciliation",
+    "selection_traits": [
+      "class:test_chat",
+      "long_response",
+      "model:GC GPT-4",
+      "official_without_web_citations",
+      "reconciled_match",
+      "title_time_reconciliation",
+      "without_internal_citations"
+    ],
+    "sha256": "06e7388601895e4aafe778f6930e1050879127755e44eb4736504ea9cf28577d",
+    "size_bytes": 319142,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "684121c7-49fc-8006-b8f2-f8286b9a56c8",
+      "6738be02-dffc-8006-a464-b82b87bbaafc",
+      "6826ae54-4f50-8006-96cb-d5b70e4c7cf4",
+      "8bf01235-f89b-426a-a24d-5e8a0952df61"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4",
+    "candidate_count": 13,
+    "classification": "test_chat",
+    "embedded_conversation_id": "",
+    "match_confidence": "MEDIUM",
+    "match_method": "ai_generated_title+derived_filename_time_2s",
+    "match_score": 90,
+    "match_signals": [
+      "ai_generated_title",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "68368c26-8438-8006-8d97-4b53a1c30552",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4/EARLY TEST DIRECTORY/0-8-6-Planck_Epoch_Overview.md",
+    "sample_index": 6,
+    "selection_reason": "cautious title/time/prompt reconciliation",
+    "selection_traits": [
+      "class:test_chat",
+      "model:GC GPT-4",
+      "official_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "with_internal_citations"
+    ],
+    "sha256": "d0ce34800a9701c297d87250aa8dae984bfe9ff3286ce1145afc3bd3963f89a4",
+    "size_bytes": 142574,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "68368c26-8438-8006-8d97-4b53a1c30552",
+      "67381187-d144-8006-930c-9bce9405050d",
+      "67b41a08-24e8-8006-9896-4739829f924f",
+      "67cbb80c-6b60-8006-b2f7-b5d81b6a7a63",
+      "67ce1777-ae6c-8006-aa03-ad99afef93e7"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.4",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "69e93910-2d08-83ea-9124-48f61e686516",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "69e93910-2d08-83ea-9124-48f61e686516",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.4/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-4-22 17-10-28-Big_Bang_Explanation.md",
+    "sample_index": 7,
+    "selection_reason": "stratified coverage: class:draft, model:GC GPT-5.4",
+    "selection_traits": [
+      "class:draft",
+      "direct_id",
+      "model:GC GPT-5.4",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "aca29d3d0c39fa714f734108a5305f2d2ae16c91b09bd97099b6294709bbda72",
+    "size_bytes": 6069,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.0",
+    "candidate_count": 1,
+    "classification": "official_topic",
+    "embedded_conversation_id": "690abfde-4ac0-8329-a03a-f5e9caa003f1",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "690abfde-4ac0-8329-a03a-f5e9caa003f1",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.0/GC COSMOLOGY/2025-11-4 22-9-18-Planck_Epoch_explanation.md",
+    "sample_index": 8,
+    "selection_reason": "stratified coverage: class:official_topic, model:GC GPT-5.0",
+    "selection_traits": [
+      "class:official_topic",
+      "direct_id",
+      "model:GC GPT-5.0",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "5272c0eaaf7e5640db099c1f8dc827f5acb0b2bb46611091e3458f91920b0ebe",
+    "size_bytes": 104042,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.2",
+    "candidate_count": 1,
+    "classification": "protocol_error",
+    "embedded_conversation_id": "69877941-13f4-832d-8f22-7cf8e57fc6d3",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "69877941-13f4-832d-8f22-7cf8e57fc6d3",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.2/GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS/2026-2-7 12-41-21-AI_in_Fiction.md",
+    "sample_index": 9,
+    "selection_reason": "stratified coverage: class:protocol_error, model:GC GPT-5.2",
+    "selection_traits": [
+      "class:protocol_error",
+      "direct_id",
+      "long_response",
+      "model:GC GPT-5.2",
+      "official_web_citations",
+      "with_internal_citations"
+    ],
+    "sha256": "5998dca96ce5a18e46226fbd53110be52dbb021a82eb809c58389f2bfe3271fd",
+    "size_bytes": 261227,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 4,
+    "classification": "extra_chat",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "68423790-6c64-8006-b8ca-a2ae57d4319c",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC EXTRA CHATS/20-34-24-AI_Winter_Overview.md",
+    "sample_index": 10,
+    "selection_reason": "stratified coverage: class:extra_chat, model:GC GPT-4.1",
+    "selection_traits": [
+      "class:extra_chat",
+      "model:GC GPT-4.1",
+      "official_without_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "with_internal_citations"
+    ],
+    "sha256": "a796c53e51f8c4614c7316cfb96885f3bf27f14be721fbc0a057e1bc7a8c2b6c",
+    "size_bytes": 99738,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "68423790-6c64-8006-b8ca-a2ae57d4319c",
+      "6844b745-4c7c-8006-ab6e-dd6696fef904",
+      "68437551-c5f8-8006-9d64-b5da405a6f19",
+      "674d44d0-98c4-8006-a5ad-32ff710b60c8"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.5",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "69eaf00c-7d58-83ea-9e96-3a03a9193a95",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "69eaf00c-7d58-83ea-9e96-3a03a9193a95",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-4-24 0-22-37-Big_Bang_Theory_Explained.md",
+    "sample_index": 11,
+    "selection_reason": "stratified coverage: model:GC GPT-5.5",
+    "selection_traits": [
+      "class:draft",
+      "direct_id",
+      "model:GC GPT-5.5",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "ade2f04e6d2a27e84768fe571970ebcdb0c249c4539b41c32c3eac48997e60ad",
+    "size_bytes": 6565,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.6",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md",
+    "sample_index": 12,
+    "selection_reason": "stratified coverage: model:GC GPT-5.6",
+    "selection_traits": [
+      "class:draft",
+      "direct_id",
+      "model:GC GPT-5.6",
+      "official_web_citations",
+      "short_or_medium_response",
+      "with_internal_citations"
+    ],
+    "sha256": "44174258a44ff7a5e10de185b6d9aef68ca9fbf0522a26971dcd5603a9a6798a",
+    "size_bytes": 88037,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.4",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "69e17f44-8c60-83ea-b374-627f86ab0b32",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "69e17f44-8c60-83ea-b374-627f86ab0b32",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.4/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-4-16 20-31-1-Big_Bang_Theory_Explained.md",
+    "sample_index": 13,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "direct_id",
+      "model:GC GPT-5.4",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "c38a6bd4abd8c72ea143206f059522baea3d72cbc3585dc6c4502c0d0434e129",
+    "size_bytes": 9749,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.5",
+    "candidate_count": 1,
+    "classification": "experimental",
+    "embedded_conversation_id": "6a29b94c-62e0-83ea-8108-8627f45ca8c1",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6a29b94c-62e0-83ea-8108-8627f45ca8c1",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC EXPERIMENTAL/2026-6-10 15-21-54-Clarification_Request.md",
+    "sample_index": 14,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:experimental",
+      "direct_id",
+      "model:GC GPT-5.5",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "1f7a0d586964694f30f4d5fcd79f576ceade8de3569f6e8995356d43071ba66c",
+    "size_bytes": 23682,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.4",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "69e29737-3130-83ea-a3fc-d8dfac6acd5a",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "69e29737-3130-83ea-a3fc-d8dfac6acd5a",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.4/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-4-17 16-26-7-Big_Bang_Explained.md",
+    "sample_index": 15,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "direct_id",
+      "model:GC GPT-5.4",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "dff88ac2d8c5a5af6fc393b50f1ecbb3e0445668531e8390b21daaa64303123e",
+    "size_bytes": 28954,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.4",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "69e25043-d814-83ea-b46d-1846efb4ad60",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "69e25043-d814-83ea-b46d-1846efb4ad60",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.4/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-4-17 11-24-1-Big_Bang_Explanation.md",
+    "sample_index": 16,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "direct_id",
+      "model:GC GPT-5.4",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "b1418f1ef488c56a75dcbec145786afb47969a270dabd4ca44415a228be052c8",
+    "size_bytes": 29713,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.4",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "69e265cb-a418-83ea-aaa1-150432d652e1",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "69e265cb-a418-83ea-aaa1-150432d652e1",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.4/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-4-17 12-55-21-Big_Bang_Explanation.md",
+    "sample_index": 17,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "direct_id",
+      "model:GC GPT-5.4",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "7d58569632556b00818c681639d0df9aab410938266c1128faee215ced6d91b1",
+    "size_bytes": 30989,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-5.5",
+    "candidate_count": 1,
+    "classification": "experimental",
+    "embedded_conversation_id": "6a21cf0d-5850-83ea-bd1d-aa9305a293d1",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6a21cf0d-5850-83ea-bd1d-aa9305a293d1",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC EXPERIMENTAL/2026-6-4 15-17-44-Clarification_Request.md",
+    "sample_index": 18,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:experimental",
+      "direct_id",
+      "model:GC GPT-5.5",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "76e289161c6b1b7a11081271cbcf2c68fcae7cdfdbf7ad0af3f7ef20886cee1f",
+    "size_bytes": 35087,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 4,
+    "classification": "draft",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "682978ea-d1ac-8006-96dc-f5849ff5fc31",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2-6-34-Genetic_Recombination_Explained.md",
+    "sample_index": 19,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "model:GC GPT-4.1",
+      "official_without_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "without_internal_citations"
+    ],
+    "sha256": "3c2fd88ce380a8d13f14d338fcfe183c9f258feb242be952021d4fde11f7ce01",
+    "size_bytes": 16892,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "682978ea-d1ac-8006-96dc-f5849ff5fc31",
+      "2dd6229f-e4b2-43fe-9371-a71876714083",
+      "bde52acd-6a30-43bd-84cd-b6359c9c6b6f",
+      "c727800e-1c28-4824-b75c-ed588364b78f"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6855f156-16e8-8006-9ae9-d713e6974970",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/19-40-6-Cosmic_Night_Overview.md",
+    "sample_index": 20,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "model:GC GPT-4.1",
+      "official_without_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "without_internal_citations"
+    ],
+    "sha256": "1953f9a93f669978bcb31bc4af1cb4950b05ddfb1f0e5bc287cfd5f1f815223c",
+    "size_bytes": 18127,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "6855f156-16e8-8006-9ae9-d713e6974970"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6854c491-7c80-8006-b869-390fe138b404",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/22-16-49-Cosmic_Evening_Interpretation.md",
+    "sample_index": 21,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "model:GC GPT-4.1",
+      "official_without_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "without_internal_citations"
+    ],
+    "sha256": "ed1f851bf84f006958b12d2d33771d112fb4c859e10cbf737114d28d7e63ce60",
+    "size_bytes": 18265,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "6854c491-7c80-8006-b869-390fe138b404"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6844a842-f538-8006-a060-62767d697ce6",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/16-59-47-AI_Summer_Overview.md",
+    "sample_index": 22,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "model:GC GPT-4.1",
+      "official_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "with_internal_citations"
+    ],
+    "sha256": "a8293bb6cf7bcaf3465fe6877c4ef183569461f3bf0cfc33cca4bde9800afedc",
+    "size_bytes": 18559,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "6844a842-f538-8006-a060-62767d697ce6"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 1,
+    "classification": "draft",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "685500ea-a104-8006-9572-e412ceb31042",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2-34-18-Cosmic_Night_Meaning.md",
+    "sample_index": 23,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:draft",
+      "model:GC GPT-4.1",
+      "official_without_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "without_internal_citations"
+    ],
+    "sha256": "abea18646ab245eb8a3373fe91f7ab6960210d5934291107c46695f71c12b92f",
+    "size_bytes": 20149,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "685500ea-a104-8006-9572-e412ceb31042"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4",
+    "candidate_count": 1,
+    "classification": "extra_chat",
+    "embedded_conversation_id": "3d49c69e-fd90-41c4-a8bb-5fbc507b1023",
+    "match_confidence": "HIGH",
+    "match_method": "conversation_id",
+    "match_score": 1000,
+    "match_signals": [
+      "conversation_id"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "3d49c69e-fd90-41c4-a8bb-5fbc507b1023",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4/EARLY EXTRA CHATS/2024-5-20 23-24-57-Particle_Epoch__Early_Cosmic_Evolution.md",
+    "sample_index": 24,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:extra_chat",
+      "direct_id",
+      "model:GC GPT-4",
+      "official_without_web_citations",
+      "short_or_medium_response",
+      "without_internal_citations"
+    ],
+    "sha256": "d06251c0d6b1273b9dcb8b2c96f996430f0b8f15401c5ebec2dc1d9f501fef72",
+    "size_bytes": 57983,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": []
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 2,
+    "classification": "official_topic",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "68855596-5810-8321-a29f-d2355fe25df6",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC TECHNOLOGY/18-24-28-Third_generation_computers.md",
+    "sample_index": 25,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:official_topic",
+      "model:GC GPT-4.1",
+      "official_without_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "without_internal_citations"
+    ],
+    "sha256": "e7b9bfb91a602348cd5bcdf7de396666db1f344d159ab8805639b1b590492612",
+    "size_bytes": 81458,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "68855596-5810-8321-a29f-d2355fe25df6",
+      "6a11bdf5-dbb8-83ea-a99e-2fdab2a4f77c"
+    ]
+  },
+  {
+    "apparent_model_generation": "GC GPT-4.1",
+    "candidate_count": 4,
+    "classification": "official_topic",
+    "embedded_conversation_id": "",
+    "match_confidence": "HIGH",
+    "match_method": "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s",
+    "match_score": 220,
+    "match_signals": [
+      "user_sequence_fingerprint",
+      "ai_generated_title",
+      "first_prompt",
+      "derived_filename_time_2s"
+    ],
+    "match_status": "MATCHED",
+    "matched_conversation_id": "6858bb26-83e0-8006-83a0-50d32bdd15b9",
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC COSMOLOGY/22-25-42-Nuclear_Epoch_Overview.md",
+    "sample_index": 26,
+    "selection_reason": "stratified coverage: corpus diversity",
+    "selection_traits": [
+      "class:official_topic",
+      "model:GC GPT-4.1",
+      "official_without_web_citations",
+      "reconciled_match",
+      "short_or_medium_response",
+      "title_time_reconciliation",
+      "without_internal_citations"
+    ],
+    "sha256": "7201de9b2b27dd3e500690bd5b3f5bb85bfe68e61d58e80c2e9a314fc1cd10bd",
+    "size_bytes": 83111,
+    "source_scope": "gc_text_files_archive",
+    "top_candidates": [
+      "6858bb26-83e0-8006-83a0-50d32bdd15b9",
+      "6743fa25-9bcc-8006-9964-1e98fe7df72f",
+      "6743f9b2-09f8-8006-acd3-ca378c4c2d25",
+      "68588c9b-2fe0-8006-8919-2cfbdf3313c3"
+    ]
+  }
+]

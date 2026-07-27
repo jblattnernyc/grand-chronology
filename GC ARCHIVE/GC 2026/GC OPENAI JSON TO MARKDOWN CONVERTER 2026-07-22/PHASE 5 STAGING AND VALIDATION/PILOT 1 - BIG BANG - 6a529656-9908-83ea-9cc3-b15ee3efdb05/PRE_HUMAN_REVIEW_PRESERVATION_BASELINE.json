@@ -1,0 +1,72 @@
+{
+  "authorization": {
+    "decision": "AUTHORIZED_AS_PROPOSED",
+    "owner": "John Blattner",
+    "receipt": "HUMAN_REVIEW_OWNER_AUTHORIZATION_RECEIPT.md",
+    "scope": "BOUNDED_DIRECT_HUMAN_REVIEW_ONLY"
+  },
+  "captured_at_utc": "2026-07-24T23:18:35Z",
+  "exact_inputs": {
+    "archived_comparison_reference": {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/2026-7-11 15-15-47-Big_Bang_Explanation.md",
+      "sha256": "25ff674662f34314034c801f072a64f4e8fb8dde00d46a4b989f8324ceafed9c",
+      "size_bytes": 216846
+    },
+    "conversation_id": "6a529656-9908-83ea-9cc3-b15ee3efdb05",
+    "official_export_zip": {
+      "path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+      "sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+      "size_bytes": 494138962
+    }
+  },
+  "git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "preexisting_status": [
+      "M AGENTS.md",
+      "M GC_GUIDELINES.md",
+      "M README.md",
+      "M USER_GUIDE.md",
+      "?? GC APPS/GC OPENAI EXPORT STAGER/"
+    ],
+    "tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "tracked_diff_size_bytes": 25974
+  },
+  "pilot_evidence": {
+    "existing_file_count_before_human_review_records": 19,
+    "existing_file_inventory": "PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+    "package_checksum_entries_verified": 4,
+    "package_checksum_verification": "PASS",
+    "pilot_checksum_entries_verified": 18,
+    "pilot_checksum_verification": "PASS",
+    "stager_manifest_sha256": "2001a0c6be5ab74ccf36e96b65f7036d68bf95cefaf158a702fbcfac20526adc",
+    "stager_transcript_sha256": "43ab68c1fc5769c13ad3a85d8a43b46614aa85aeeac50744e6f97f3b3f9c03d0",
+    "stager_transcript_size_bytes": 229148
+  },
+  "prior_protected_baseline_revalidation": {
+    "baseline": "PRE_PILOT_PRESERVATION_BASELINE.json",
+    "checked_entry_count": 1305,
+    "content_difference_count": 0,
+    "result": "PASS",
+    "verified_categories": {
+      "archived_transcripts": 436,
+      "completed_methodology_adoption_evidence": 12,
+      "completed_phase1_through_phase5_evidence": 582,
+      "exact_archived_comparison_reference": 1,
+      "exact_authorized_source_zip": 1,
+      "gc_text_files_nontranscript": 86,
+      "methodology_instructions_and_skill": 5,
+      "protected_application_source": 149,
+      "stager_complete_implementation": 33
+    }
+  },
+  "record_type": "gc_pilot1_pre_human_review_preservation_baseline",
+  "schema_version": "1.0",
+  "write_boundary": {
+    "authorized_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 1 - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05",
+    "network_used": false,
+    "protected_sources_modified": false,
+    "verifier_invoked": false
+  }
+}
+

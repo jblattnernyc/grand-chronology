@@ -106,6 +106,7 @@ Reference timestamp pattern:
 4. Each active topic directory should include its associated Microsoft Excel `.xlsx` index where applicable. Legacy Apple Numbers `.numbers` files may remain as preserved originals or historical migration sources, but they should not be treated as the active working spreadsheet format.
 5. Archived historical material and superseded documentation snapshots remain in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE`
+   This tree is tracked in the private repository as append-only historical evidence. Existing tracked files must not be modified, renamed, moved, or deleted; new historical records may be added.
 6. Official topic folders are reserved for protocol-compliant official sessions. Their status depends on the session record, not on a required application run.
 7. `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
 8. `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
@@ -117,15 +118,17 @@ Reference timestamp pattern:
 
 ## Private Git Repository Policy
 
-1. Track the canonical methodology, project documentation, repository-owned project skills, application source, active builder source and assets, archived transcripts, spreadsheet indexes, and reproducible SQLite index source.
-2. Do not track `GC ARCHIVE` or `GC PUBLIC EDITION`; these local trees require separate backup coverage, and `GC PUBLIC EDITION` retains its own Git history.
-3. Do not track the reproducible `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database, SQLite sidecars, downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, or Autorunner `outputs/runs` directories.
-4. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
-5. Run `make git-check` before committing. Run `make index-rebuild-check` when a local database must be generated or refreshed.
-6. Do not treat a Git remote as a complete backup of excluded local workspace material.
-7. Every new clone must run `make git-hooks-install` before it is permitted to push `main`; the current private repository has no server-side `main` protection under its present GitHub plan.
-8. Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout. An authorized pre-commit implementation test may use `RECOVERY_ALLOW_SOURCE_CHANGES=1`, but transcript changes remain prohibited.
-9. A recovery test must use only its program-created temporary directory, remove that directory afterward, and never infer authorization to commit, push, create tags, or modify GitHub settings.
+1. Track the canonical methodology, project documentation, repository-owned project skills, application source, active builder source and assets, `GC ARCHIVE` historical evidence, archived transcripts, spreadsheet indexes, and reproducible SQLite index source.
+2. Track `GC ARCHIVE` as an append-only historical-preservation tree. Existing tracked archive files may not be modified, deleted, renamed, or moved; new historical records remain permitted.
+3. Do not track `GC PUBLIC EDITION`; it retains its own Git history and requires separate backup coverage.
+4. Do not track the reproducible `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database, SQLite sidecars, downloaded models, dependency folders, active application build products, generated reports outside `GC ARCHIVE`, or Autorunner `outputs/runs` directories. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are eligible for tracking as fixed evidence.
+5. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
+6. Git preserves tracked file content and names but does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. Maintain an independent metadata-preserving backup of `GC ARCHIVE`.
+7. Run `make git-check` before committing. Run `make index-rebuild-check` when a local database must be generated or refreshed.
+8. Do not treat a Git remote as a complete backup of excluded local workspace material or untracked filesystem metadata.
+9. Every new clone must run `make git-hooks-install` before it is permitted to push `main`; the current private repository has no server-side `main` protection under its present GitHub plan.
+10. Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout. An authorized pre-commit implementation test may use `RECOVERY_ALLOW_SOURCE_CHANGES=1`, but transcript or historical-archive changes remain prohibited.
+11. A recovery test must use only its program-created temporary directory, remove that directory afterward, and never infer authorization to commit, push, create tags, or modify GitHub settings.
 
 ## Filename Convention
 Use timestamp-leading filenames for official markdown sessions:
@@ -221,7 +224,8 @@ All AI-generated analytical content for this project must:
 5. Document any substantive workflow change in the relevant changelog, documentation file, or project notes.
 6. When working on the SQLite index package, do not modify archived session transcripts; improve the indexer, schema, queries, or documentation instead.
 7. Treat clone creation, validation, and removal as one recovery-test operation. Never redirect recovery cleanup toward the primary workspace or another existing directory.
-8. Do not infer authority to run a live Stager pilot, place a Stager-derived transcript, or edit a spreadsheet from the Stager's adopted-methodology status or a technical `READY` result.
+8. Treat existing tracked files under `GC ARCHIVE` as immutable historical evidence. Add new records rather than revising or replacing existing ones.
+9. Do not infer authority to run a live Stager pilot, place a Stager-derived transcript, or edit a spreadsheet from the Stager's adopted-methodology status or a technical `READY` result.
 
 ## Recommended Source-Maintenance Commands
 From repository root:

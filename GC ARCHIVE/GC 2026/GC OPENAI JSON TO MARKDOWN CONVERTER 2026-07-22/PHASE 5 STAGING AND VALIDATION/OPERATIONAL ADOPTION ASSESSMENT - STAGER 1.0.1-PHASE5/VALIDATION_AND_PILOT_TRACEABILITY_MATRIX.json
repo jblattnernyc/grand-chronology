@@ -1,0 +1,223 @@
+{
+  "record_type": "gc_openai_export_stager_validation_and_pilot_traceability_matrix",
+  "schema_version": "1.0",
+  "stager_version": "1.0.1-phase5",
+  "finding_vocabulary": [
+    "SATISFIED",
+    "PARTIALLY_SATISFIED",
+    "NOT_SATISFIED",
+    "NOT_EVALUATED"
+  ],
+  "categories": [
+    {
+      "number": 1,
+      "category": "Validated Stager identity and checksum",
+      "finding": "SATISFIED",
+      "evidence": "VERSION.json; RELEASE_CHECKSUMS.sha256; APPLICATION_SOURCE_INVENTORY_FINAL.json; PHASE5_FINAL_VALIDATION_REPORT.md",
+      "basis": "Version 1.0.1-phase5, 32 release entries, and validated application inventory SHA-256 82d0924fe56577b6a7922f25d9f3b289238945da4ec7f79ab8856cc2dd9dddd4 were independently checksum-verified."
+    },
+    {
+      "number": 2,
+      "category": "Four-command interface and documented lifecycle",
+      "finding": "SATISFIED",
+      "evidence": "Stager README.md; USER_GUIDE.md; CHANGELOG.md; STATIC_BOUNDARY_AUDIT_FINAL.json",
+      "basis": "The documented and audited interface contains exactly inspect, stage, verify-package, and prepare-review."
+    },
+    {
+      "number": 3,
+      "category": "Runtime and dependency control",
+      "finding": "SATISFIED",
+      "evidence": "AUTOMATED_TEST_EVIDENCE_FINAL.json; PHASE5_FINAL_VALIDATION_REPORT.md; Pilot 1 and Pilot 2 runtime records",
+      "basis": "Phase 5 validated Python 3.12.13 and Pillow 12.2.0, and the two pilots recorded the same controlled local runtime."
+    },
+    {
+      "number": 4,
+      "category": "Full ZIP integrity testing and inventory",
+      "finding": "SATISFIED",
+      "evidence": "Phase 1-3 source_package_checksums.csv; source_package_verification.json; Pilot baselines",
+      "basis": "Completed evidence records full inventory and 1148 of 1148 July 21 source-package checksum entries verified. The assessment did not reopen the ZIP."
+    },
+    {
+      "number": 5,
+      "category": "Exact-ID selection across all conversation shards",
+      "finding": "SATISFIED",
+      "evidence": "Phase 1-5 tests; Pilot 1 and Pilot 2 INSPECTION_RECORD.json",
+      "basis": "Both pilots scanned 25 shards and 2465 conversations and selected exactly one distinct requested conversation ID."
+    },
+    {
+      "number": 6,
+      "category": "Zero-, multiple-, approximate-, partial-, title-, and ambiguous-match refusal behavior",
+      "finding": "SATISFIED",
+      "evidence": "EFFECTIVE_ACCEPTANCE_REPORT.json; AUTOMATED_TEST_EVIDENCE_FINAL.json; refusal schemas and retained surfaces",
+      "basis": "Validated acceptance cases require exact unique ID selection and refuse all listed nonexact or ambiguous cases."
+    },
+    {
+      "number": 7,
+      "category": "Schema-profile handling",
+      "finding": "SATISFIED",
+      "evidence": "SCHEMA_COMPATIBILITY_RECORD_FINAL.md; schemas; automated tests",
+      "basis": "July 6 and July 21 schema profiles and unsupported-profile refusal were validated."
+    },
+    {
+      "number": 8,
+      "category": "Active-visible-branch reconstruction",
+      "finding": "SATISFIED",
+      "evidence": "Phase 1-3 census; Phase 5 tests; both pilot inspection and package manifests",
+      "basis": "Reconstruction follows current_node and the active visible branch; Pilot 1 and Pilot 2 reconstructed distinct branches."
+    },
+    {
+      "number": 9,
+      "category": "Ordered visible role-and-content round-trip fidelity",
+      "finding": "SATISFIED",
+      "evidence": "Phase 1-3 census and cross-export reports; Phase 5 tests; both package verifications",
+      "basis": "Ordered visible role-and-content fidelity passed across the corpus and in both completed pilots."
+    },
+    {
+      "number": 10,
+      "category": "Citation-resolution and six-category quarantine behavior",
+      "finding": "SATISFIED",
+      "evidence": "Phase 1-3 census; Phase 5 acceptance evidence; manual review surfaces; both pilot reports",
+      "basis": "All six quarantine categories were validated. Pilot 1 resolved 80 wrappers and Pilot 2 resolved 236 wrappers with no quarantine findings."
+    },
+    {
+      "number": 11,
+      "category": "Strict READY requirement of zero citation-quarantine findings",
+      "finding": "SATISFIED",
+      "evidence": "EFFECTIVE_ACCEPTANCE_REPORT.json; retained citation-quarantine surface; both package manifests",
+      "basis": "READY is prohibited when any citation-quarantine finding exists; both pilots reached READY only with zero findings."
+    },
+    {
+      "number": 12,
+      "category": "Same-export-only asset authority",
+      "finding": "SATISFIED",
+      "evidence": "Phase 2-5 tests, schemas, retained asset surfaces, and documentation",
+      "basis": "Validated controls allow asset authority only from the selected export."
+    },
+    {
+      "number": 13,
+      "category": "Missing-asset refusal behavior",
+      "finding": "SATISFIED",
+      "evidence": "Phase 1-3 census; Phase 5 tests and acceptance evidence",
+      "basis": "Two missing-asset corpus cases and synthetic negative cases produced refusal as designed."
+    },
+    {
+      "number": 14,
+      "category": "Signature and decoder validation where applicable",
+      "finding": "SATISFIED",
+      "evidence": "FINAL_DECODER_VALIDATION_RECORD.md; automated tests; retained PNG, JPEG, GIF, and WebP surfaces",
+      "basis": "Signature checks and full Pillow decoding were validated for supported formats and failure cases."
+    },
+    {
+      "number": 15,
+      "category": "Deterministic READY, QUARANTINE, and REFUSED outcomes",
+      "finding": "SATISFIED",
+      "evidence": "Phase 2-5 acceptance evidence; retained packages; both pilot reports",
+      "basis": "Technical outcomes are deterministic from exactness, citation, asset, and structural gates."
+    },
+    {
+      "number": 16,
+      "category": "Protected-root, symlink, atomic-creation, and no-overwrite safeguards",
+      "finding": "SATISFIED",
+      "evidence": "Phase 4-5 requirements, automated tests, source-bound verification records, and package retention policy",
+      "basis": "Protected roots, symlink rejection, atomic directory creation, no-overwrite behavior, read-only mode, and deny ACL controls were validated."
+    },
+    {
+      "number": 17,
+      "category": "Package inventory and checksum verification",
+      "finding": "SATISFIED",
+      "evidence": "Package schemas; retained surfaces; Pilot 1 and Pilot 2 PACKAGE_VERIFICATION.json and PACKAGE_CHECKSUMS.sha256",
+      "basis": "Both four-file pilot packages and all retained validation packages verified without checksum failure."
+    },
+    {
+      "number": 18,
+      "category": "Immutable completed manifests and additive lifecycle records",
+      "finding": "SATISFIED",
+      "evidence": "Retention policy; methodology records; both pilot initial, human-review, and closeout manifests",
+      "basis": "Completed manifests remained sealed; later human and closeout decisions were recorded additively."
+    },
+    {
+      "number": 19,
+      "category": "Incomplete-by-default human-review preparation",
+      "finding": "SATISFIED",
+      "evidence": "Phase 4B and Phase 5 acceptance evidence; both HUMAN_REVIEW_INCOMPLETE.json records",
+      "basis": "prepare-review left human determinations and acceptance fields incomplete in both pilots."
+    },
+    {
+      "number": 20,
+      "category": "Separation of technical and human-review statuses",
+      "finding": "SATISFIED",
+      "evidence": "Methodology adoption; Stager documentation; both pilot review and closeout records",
+      "basis": "READY did not decide protocol, timestamp, classification, factual, archival, or operational status."
+    },
+    {
+      "number": 21,
+      "category": "Independence from the Grand Chronology Verifier",
+      "finding": "SATISFIED",
+      "evidence": "Phase 4B records; Phase 5 static boundary audit; both pilot command records",
+      "basis": "Verifier use is optional and prohibited as a Stager dependency; neither pilot nor this assessment used it."
+    },
+    {
+      "number": 22,
+      "category": "Absence of runtime network access and external repair",
+      "finding": "SATISFIED",
+      "evidence": "Static boundary audit; Stager documentation; both pilot records",
+      "basis": "No runtime network path, external retrieval, or authority repair was found or used."
+    },
+    {
+      "number": 23,
+      "category": "Preservation results from validation, Pilot 1, and Pilot 2",
+      "finding": "SATISFIED",
+      "evidence": "Phase 5 final preservation comparison; Pilot 1 final comparisons; Pilot 2 final and closeout comparisons",
+      "basis": "All completed preservation comparisons passed with no protected-source or archive mutation."
+    },
+    {
+      "number": 24,
+      "category": "Repeatability across Pilot 1 and Pilot 2",
+      "finding": "SATISFIED",
+      "evidence": "Distinct pilot inspection, package, verification, review, comparison, and closeout records",
+      "basis": "Two distinct complete 35-prompt sessions independently produced exact READY packages, verified checksums, incomplete-by-default review bundles, and closed additive evidence."
+    },
+    {
+      "number": 25,
+      "category": "Citation-intensive coverage demonstrated by Pilot 2",
+      "finding": "SATISFIED",
+      "evidence": "Pilot 2 inspection, package manifest, validation report, and archived comparison",
+      "basis": "Pilot 2 resolved 236 citation wrappers to 94 expected source URLs with zero quarantine findings."
+    },
+    {
+      "number": 26,
+      "category": "Asset-path coverage actually demonstrated by completed evidence",
+      "finding": "PARTIALLY_SATISFIED",
+      "evidence": "Phase 1-5 corpus and synthetic asset evidence; both pilot package manifests",
+      "basis": "Corpus and synthetic evidence cover present, missing, multi-asset, PNG, JPEG, GIF, and WebP paths. Pilot 1 and Pilot 2 each had zero applicable assets, so no live official pilot demonstrated the production asset-copy path."
+    },
+    {
+      "number": 27,
+      "category": "Known untested or weakly tested surfaces",
+      "finding": "PARTIALLY_SATISFIED",
+      "evidence": "Phase 5 validation reports and both pilot reports",
+      "basis": "The principal untested operational surface is a live asset-bearing official-export session. Long-term restore from independent backup was also not tested."
+    },
+    {
+      "number": 28,
+      "category": "Operational instructions, usability, and reproducibility",
+      "finding": "SATISFIED",
+      "evidence": "Stager README.md, USER_GUIDE.md, four-command lifecycle, and two pilot command records",
+      "basis": "Instructions are bounded, explicit, and reproducible, and the same lifecycle was followed for two distinct sessions."
+    },
+    {
+      "number": 29,
+      "category": "Backup and disaster-recovery limitations affecting locally excluded evidence",
+      "finding": "NOT_EVALUATED",
+      "evidence": "Root README.md and USER_GUIDE.md; Git status; owner boundary",
+      "basis": "Documentation requires independent backup for GC ARCHIVE and other excluded local trees, but no local evidence proves current backup coverage and the assessment was prohibited from creating or verifying a backup."
+    },
+    {
+      "number": 30,
+      "category": "Residual risk relevant to routine bounded use",
+      "finding": "PARTIALLY_SATISFIED",
+      "evidence": "Git baseline, Pilot 2 runtime record, asset coverage comparison, and backup documentation",
+      "basis": "Residual risks are specific and conditionable: untracked Stager source, unverified excluded-tree backup coverage, no live asset-bearing pilot, and one sealed Pilot 2 checksum transcription inconsistency."
+    }
+  ]
+}

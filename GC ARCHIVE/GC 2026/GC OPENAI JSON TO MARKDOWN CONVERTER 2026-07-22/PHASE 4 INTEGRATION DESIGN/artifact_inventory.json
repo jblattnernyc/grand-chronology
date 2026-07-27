@@ -1,0 +1,273 @@
+{
+  "record_type": "phase4_artifact_inventory",
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-07-23T01:59:06Z",
+  "checksum_algorithm": "SHA-256",
+  "self_inventory_exclusions": [
+    "artifact_inventory.json",
+    "CHECKSUMS.sha256"
+  ],
+  "artifact_count": 52,
+  "artifacts": [
+    {
+      "path": "ACCEPTANCE_TEST_PLAN.md",
+      "size_bytes": 6509,
+      "sha256": "189b3e5d1c7889fd937ca1a12e3d31e02ab5d567672fa9832279cdcc4641c272"
+    },
+    {
+      "path": "ASSET_AND_MEDIA_POLICY.md",
+      "size_bytes": 3934,
+      "sha256": "60bd442d7144e8b45971594cfba7dad36ccbd4a88e13cc85cec5f4d0ff6845e9"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "size_bytes": 1517,
+      "sha256": "45761d6c064ed0b9d785e60f7b6c6c27746f477eacffd47b74a3da61cfe82e4a"
+    },
+    {
+      "path": "CITATION_QUARANTINE_POLICY.md",
+      "size_bytes": 4633,
+      "sha256": "111195007b8c62b1b41e52493bb015bcb27680dd08fa1ed13a3af3a4787cc7ea"
+    },
+    {
+      "path": "EXECUTIVE_DECISION_MEMO.md",
+      "size_bytes": 6113,
+      "sha256": "038b004cecbfd3e70bd1b8c94e48ad1c4269d307b1e2d762bf7620b9acfbdffa"
+    },
+    {
+      "path": "EXISTING_TRANSCRIPT_TREATMENT.md",
+      "size_bytes": 3320,
+      "sha256": "019218c8b2e1ee2f5e72bf7bc850f735ce3a0fb61c21f5cbd9f1473624be00eb"
+    },
+    {
+      "path": "IMPLEMENTATION_SEQUENCE.md",
+      "size_bytes": 4319,
+      "sha256": "ee0c79b72c9d5e104f80eb4bbee70eefef79799ceacbffe309fb8ecab8052687"
+    },
+    {
+      "path": "PACKAGE_AND_MANIFEST_RETENTION_POLICY.md",
+      "size_bytes": 4709,
+      "sha256": "b3dc9b76da3cfb847d16a0d97eb4c264386921816c6027b3592e8fb2bcde2f89"
+    },
+    {
+      "path": "PHASE4_FINAL_REPORT.md",
+      "size_bytes": 8728,
+      "sha256": "fa6bc464ae16c9d0c9dacc828c8f3c7cb1c97a330d4b906fca5d350b75cbfc9e"
+    },
+    {
+      "path": "PRESERVATION_BASELINE.md",
+      "size_bytes": 2026,
+      "sha256": "689981e93482981365a690062290c4909739000e2efc687a4936d121dc4355fb"
+    },
+    {
+      "path": "PROPOSED_APPLICATION_CHANGES.md",
+      "size_bytes": 5385,
+      "sha256": "51f9c486cc5bbb21b4c3f6caac75d368d65fe0cb26a039339a764d9481898dae"
+    },
+    {
+      "path": "PROPOSED_METHODOLOGY_CHANGES.md",
+      "size_bytes": 10105,
+      "sha256": "2cb90386a39f073e5153868adfcefaeeb0b1943b5fdfe8209e5d310e9cb20c4f"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 5108,
+      "sha256": "2bad998f8972d06917adb84d5841a98f34c2b51f8880c66959c2ac95bf9cdd36"
+    },
+    {
+      "path": "RISK_REGISTER.md",
+      "size_bytes": 5180,
+      "sha256": "aaeceb2e3f48a6f599da8b9214353c69e7874e6b20f53353fbaf0ff7fa98b0f6"
+    },
+    {
+      "path": "ROLLBACK_AND_RECOVERY_PLAN.md",
+      "size_bytes": 4712,
+      "sha256": "d8860191c50f38b57aa975033e92969ed5edbbeac71f5715d5c9355c6d1ef4d8"
+    },
+    {
+      "path": "STAGING_REVIEW_AND_ACCEPTANCE_GATES.md",
+      "size_bytes": 4701,
+      "sha256": "5b45f58320db900d8e899107cc3293be7fb7c002ecea232f8ded6a820fcbc7f3"
+    },
+    {
+      "path": "STANDARD_OPERATING_PROCEDURE_DRAFT.md",
+      "size_bytes": 5361,
+      "sha256": "e3f01c6191d191665ed0a9e663df552e5ed0d3a73b24d0498b9f5b585fe7d08c"
+    },
+    {
+      "path": "TARGET_WORKFLOW_SPECIFICATION.md",
+      "size_bytes": 7485,
+      "sha256": "9f5d1ad7cd955e8bf20b97caa004aa765188cd9583dc65c7d07296b4549662e0"
+    },
+    {
+      "path": "TRACEABILITY_MATRIX.md",
+      "size_bytes": 2268,
+      "sha256": "5109cf7dd8cf3fde7fe05353e8cc1ff6631be2585a27932270e2b2b9fdf8ff90"
+    },
+    {
+      "path": "VERIFIER_HANDOFF_SPECIFICATION.md",
+      "size_bytes": 3682,
+      "sha256": "8b5f1d8fc02dccd714fb1479952b8bca3bda71f1e1211c0f39641df3b66bc79d"
+    },
+    {
+      "path": "acceptance_request_template.json",
+      "size_bytes": 852,
+      "sha256": "aa54c0ad7de646e763e46a91805d0ea6962f7704cf1920dbf902e8746ef98643"
+    },
+    {
+      "path": "baseline/BASELINE_CHECKSUMS.sha256",
+      "size_bytes": 1931,
+      "sha256": "06915a001545143aee4207e2996cff6bcb2c3660381a120ceac3eb72ca6b0464"
+    },
+    {
+      "path": "baseline/baseline_metadata.txt",
+      "size_bytes": 469,
+      "sha256": "3add2467bcbf7aff5166509f3dbad79dc1c8a53e7460ddee6f03b0bce55184c0"
+    },
+    {
+      "path": "baseline/git_diff_binary.sha256",
+      "size_bytes": 68,
+      "sha256": "aa47b1a051cb4579986175389b47c93241d707d471a094a45745cd7145079c77"
+    },
+    {
+      "path": "baseline/git_diff_stat.txt",
+      "size_bytes": 4689,
+      "sha256": "40e3576c6fa6925e19b532d204e2fc39341e700e1415dc8c0d39ebf9e29322c0"
+    },
+    {
+      "path": "baseline/git_status_porcelain_v2.txt",
+      "size_bytes": 10964,
+      "sha256": "1250a703b56b103fcb6b9956690fa21707eaa75ad6bad31d2e5ca8c4823dbf94"
+    },
+    {
+      "path": "baseline/git_status_short.txt",
+      "size_bytes": 4064,
+      "sha256": "760684814de8e567a1f1a985823e5e233d61691b2c36a244e6636fa09cd2afd3"
+    },
+    {
+      "path": "baseline/prior_converter_artifacts.sha256",
+      "size_bytes": 57383,
+      "sha256": "09ba8909c75000777b7e4688d43c5d5fcd3b29b8ded1f82a25a5d3d42aa196cc"
+    },
+    {
+      "path": "baseline/tracked_worktree.sha256",
+      "size_bytes": 95250,
+      "sha256": "761d95c55a158573aa7b5e2c952f8b158f0070aae5613b966d335572339a3ef3"
+    },
+    {
+      "path": "baseline/untracked_worktree.sha256",
+      "size_bytes": 984,
+      "sha256": "fdde7b680b11884489b45ce22d4cbd3bd668d221623bd2bdde82a8e2fe61b42d"
+    },
+    {
+      "path": "decisions.json",
+      "size_bytes": 9364,
+      "sha256": "bd0886e4cf9b0b63a47782ed9684833378a7e53bdebe378fc7dc3800b0ad34ba"
+    },
+    {
+      "path": "logs/ACTIVITY_LOG.md",
+      "size_bytes": 1713,
+      "sha256": "eb02ae97e716315e80b7a4d9bee2cdb0f90ac87340f1f3f5a279f5bca370ebfa"
+    },
+    {
+      "path": "manual_review_record_template.json",
+      "size_bytes": 1770,
+      "sha256": "278ce195864857f074d510615935ab6a6beaf7fdc972fe144508238fe5792d34"
+    },
+    {
+      "path": "refusal_record_template.json",
+      "size_bytes": 563,
+      "sha256": "bac38c99cc59b71267a5111102745457e1421510de2ff817d9c4edf1410b2be0"
+    },
+    {
+      "path": "requirements.json",
+      "size_bytes": 39234,
+      "sha256": "4f2d9fea627038247bdf576c0bb7abbda09b27d24ccacdb7f738e96b33f9d411"
+    },
+    {
+      "path": "tools/compare_preservation_snapshot.sh",
+      "size_bytes": 2606,
+      "sha256": "5d4041da31385f347c814dd64fee8f6d9a422757c29bb5c3e02f2c08533e2cd5"
+    },
+    {
+      "path": "tools/create_preservation_snapshot.sh",
+      "size_bytes": 2351,
+      "sha256": "4e75d49c72a13f9c0d45d389d96ccf48f35543dce008756988e463a823900b6b"
+    },
+    {
+      "path": "tools/generate_artifact_inventory.sh",
+      "size_bytes": 1493,
+      "sha256": "0c255d037bb50965eebf61812e8f3cda3cdf57b3f79c418a3b83197d1dcf1043"
+    },
+    {
+      "path": "tools/generate_traceability.sh",
+      "size_bytes": 802,
+      "sha256": "60c86507401c8900be5b5f674b913a6823c57529672bdd7b91e7acc200e2f5bd"
+    },
+    {
+      "path": "tools/validate_phase4.sh",
+      "size_bytes": 6341,
+      "sha256": "3b4d27e269904fde2294e8cfc8b91b75bd04f375481b41f07cab1ac1a736709e"
+    },
+    {
+      "path": "traceability_matrix.csv",
+      "size_bytes": 24346,
+      "sha256": "d5b2818932c606c966a2b5db7b5432125561e2b3cbb71862404ac8df5d4e574c"
+    },
+    {
+      "path": "validation/PHASE4_VALIDATION_REPORT.json",
+      "size_bytes": 224,
+      "sha256": "59bf00c9996ea2e9ada88565c60d6ae85f5eade986c84af6e4c7ed1b939f9e13"
+    },
+    {
+      "path": "validation/PHASE4_VALIDATION_REPORT.txt",
+      "size_bytes": 2351,
+      "sha256": "b8cd82aacae445a6531a0d51ebb7e394622d2f053bed3b18dd55249e2739cffd"
+    },
+    {
+      "path": "validation/PRESERVATION_COMPARISON.txt",
+      "size_bytes": 324,
+      "sha256": "13fc8f652627ad0f61bca7c5c00874c15ea87034109a15f5b63a453ef0041e06"
+    },
+    {
+      "path": "validation/final_snapshot/FINAL_SNAPSHOT_CHECKSUMS.sha256",
+      "size_bytes": 1811,
+      "sha256": "fd6de343b472219b9974fb38f7773d456dea5dcc9788937346641badeb4262a2"
+    },
+    {
+      "path": "validation/final_snapshot/git_diff_binary.sha256",
+      "size_bytes": 68,
+      "sha256": "aa47b1a051cb4579986175389b47c93241d707d471a094a45745cd7145079c77"
+    },
+    {
+      "path": "validation/final_snapshot/git_diff_stat.txt",
+      "size_bytes": 4689,
+      "sha256": "40e3576c6fa6925e19b532d204e2fc39341e700e1415dc8c0d39ebf9e29322c0"
+    },
+    {
+      "path": "validation/final_snapshot/git_status_porcelain_v2.txt",
+      "size_bytes": 10964,
+      "sha256": "1250a703b56b103fcb6b9956690fa21707eaa75ad6bad31d2e5ca8c4823dbf94"
+    },
+    {
+      "path": "validation/final_snapshot/git_status_short.txt",
+      "size_bytes": 4064,
+      "sha256": "760684814de8e567a1f1a985823e5e233d61691b2c36a244e6636fa09cd2afd3"
+    },
+    {
+      "path": "validation/final_snapshot/prior_converter_artifacts.sha256",
+      "size_bytes": 57383,
+      "sha256": "09ba8909c75000777b7e4688d43c5d5fcd3b29b8ded1f82a25a5d3d42aa196cc"
+    },
+    {
+      "path": "validation/final_snapshot/tracked_worktree.sha256",
+      "size_bytes": 95250,
+      "sha256": "761d95c55a158573aa7b5e2c952f8b158f0070aae5613b966d335572339a3ef3"
+    },
+    {
+      "path": "validation/final_snapshot/untracked_worktree.sha256",
+      "size_bytes": 984,
+      "sha256": "fdde7b680b11884489b45ce22d4cbd3bd668d221623bd2bdde82a8e2fe61b42d"
+    }
+  ]
+}

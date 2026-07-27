@@ -36,8 +36,10 @@ It contains:
 | `gc_queries.sql` | Saved query companion for recurring inventory, audit, search, and review tasks. |
 | `build_gc_text_index.py` | Rebuild script that scans session files and recreates the database. |
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
-| `check_git_repository.py` | Private-repository scope and archived-transcript safeguard. |
-| `test_git_repository.py` | Regression tests for Git scope and transcript safeguards. |
+| `check_git_repository.py` | Private-repository scope and append-only preservation safeguard. |
+| `check_committed_credentials.py` | High-confidence committed and staged credential scanner. |
+| `test_git_repository.py` | Regression tests for Git scope and preservation safeguards. |
+| `test_committed_credentials.py` | Regression tests for credential scanning and exact false-positive handling. |
 | `run_git_recovery_test.py` | Explicit private-repository temporary recovery-clone validation. |
 | `test_git_recovery.py` | Network-independent recovery-safety regression tests. |
 | `README.md` | Technical reference for the database structure and common commands. |
@@ -111,7 +113,7 @@ These regression tests include recovery safety and validation logic without cont
 make recovery-test
 ```
 
-The full target requires authenticated GitHub access, creates and removes a program-owned temporary clone, and is not part of ordinary `make check`. Consult the root `GIT_RECOVERY.md` before using the authorized implementation mode for a source checkout with non-transcript changes.
+The full target requires authenticated GitHub access, creates and removes a program-owned temporary clone, compares both transcript and `GC ARCHIVE` SHA-256 manifests, and is not part of ordinary `make check`. Consult the root `GIT_RECOVERY.md` before using the authorized implementation mode for a source checkout with non-preservation source changes.
 
 Rebuild and then validate:
 
@@ -399,7 +401,7 @@ sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
 
 ## Maintenance Standards
 
-Preserve the distinction between source files and generated index files. The session transcripts under `GC TEXT FILES` are immutable archival source records. The SQLite database is a generated catalog that can be rebuilt from those records.
+Preserve the distinction between source files and generated index files. The session transcripts under `GC TEXT FILES` are immutable archival source records, and tracked `GC ARCHIVE` files are append-only historical evidence. The SQLite database is a generated catalog that can be rebuilt from the transcript records.
 
 When changing the indexer:
 

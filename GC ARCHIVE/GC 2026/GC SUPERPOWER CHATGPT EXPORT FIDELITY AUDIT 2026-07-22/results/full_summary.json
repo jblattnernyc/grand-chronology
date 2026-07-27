@@ -1,0 +1,292 @@
+{
+  "ambiguous": 0,
+  "by_citation_fidelity": {
+    "DEGRADED": {
+      "citation_degradation": 107,
+      "defective": 93,
+      "exact": 7,
+      "examined": 107,
+      "formatting_only": 7,
+      "matched": 107,
+      "unmatched_or_ambiguous": 0
+    },
+    "NOT_APPLICABLE": {
+      "citation_degradation": 0,
+      "defective": 1,
+      "exact": 50,
+      "examined": 54,
+      "formatting_only": 3,
+      "matched": 54,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_classification": {
+    "draft": {
+      "citation_degradation": 2,
+      "defective": 1,
+      "exact": 11,
+      "examined": 17,
+      "formatting_only": 0,
+      "matched": 12,
+      "unmatched_or_ambiguous": 0
+    },
+    "experimental": {
+      "citation_degradation": 12,
+      "defective": 6,
+      "exact": 2,
+      "examined": 14,
+      "formatting_only": 6,
+      "matched": 14,
+      "unmatched_or_ambiguous": 0
+    },
+    "extra_chat": {
+      "citation_degradation": 9,
+      "defective": 7,
+      "exact": 4,
+      "examined": 15,
+      "formatting_only": 2,
+      "matched": 13,
+      "unmatched_or_ambiguous": 0
+    },
+    "official_topic": {
+      "citation_degradation": 72,
+      "defective": 67,
+      "exact": 40,
+      "examined": 112,
+      "formatting_only": 2,
+      "matched": 109,
+      "unmatched_or_ambiguous": 3
+    },
+    "protocol_error": {
+      "citation_degradation": 2,
+      "defective": 2,
+      "exact": 0,
+      "examined": 2,
+      "formatting_only": 0,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    },
+    "test_chat": {
+      "citation_degradation": 10,
+      "defective": 11,
+      "exact": 0,
+      "examined": 11,
+      "formatting_only": 0,
+      "matched": 11,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_match_confidence": {
+    "HIGH": {
+      "citation_degradation": 97,
+      "defective": 83,
+      "exact": 57,
+      "examined": 150,
+      "formatting_only": 10,
+      "matched": 150,
+      "unmatched_or_ambiguous": 0
+    },
+    "MEDIUM": {
+      "citation_degradation": 10,
+      "defective": 11,
+      "exact": 0,
+      "examined": 11,
+      "formatting_only": 0,
+      "matched": 11,
+      "unmatched_or_ambiguous": 0
+    },
+    "NONE": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 0,
+      "examined": 10,
+      "formatting_only": 0,
+      "matched": 0,
+      "unmatched_or_ambiguous": 3
+    }
+  },
+  "by_match_method": {
+    "ai_generated_title+derived_filename_time_2s": {
+      "citation_degradation": 10,
+      "defective": 11,
+      "exact": 0,
+      "examined": 11,
+      "formatting_only": 0,
+      "matched": 11,
+      "unmatched_or_ambiguous": 0
+    },
+    "ai_generated_title+first_prompt+derived_filename_time_2s": {
+      "citation_degradation": 7,
+      "defective": 7,
+      "exact": 0,
+      "examined": 7,
+      "formatting_only": 0,
+      "matched": 7,
+      "unmatched_or_ambiguous": 0
+    },
+    "conversation_id": {
+      "citation_degradation": 84,
+      "defective": 76,
+      "exact": 11,
+      "examined": 97,
+      "formatting_only": 10,
+      "matched": 97,
+      "unmatched_or_ambiguous": 0
+    },
+    "no_conservative_candidate": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 0,
+      "examined": 3,
+      "formatting_only": 0,
+      "matched": 0,
+      "unmatched_or_ambiguous": 3
+    },
+    "non_chatgpt_provider_without_direct_match": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 0,
+      "examined": 7,
+      "formatting_only": 0,
+      "matched": 0,
+      "unmatched_or_ambiguous": 0
+    },
+    "user_sequence_fingerprint+ai_generated_title+first_prompt": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 3,
+      "examined": 3,
+      "formatting_only": 0,
+      "matched": 3,
+      "unmatched_or_ambiguous": 0
+    },
+    "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s": {
+      "citation_degradation": 6,
+      "defective": 0,
+      "exact": 43,
+      "examined": 43,
+      "formatting_only": 0,
+      "matched": 43,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_model_generation": {
+    "GC GPT-4": {
+      "citation_degradation": 10,
+      "defective": 11,
+      "exact": 0,
+      "examined": 13,
+      "formatting_only": 2,
+      "matched": 13,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-4.1": {
+      "citation_degradation": 8,
+      "defective": 2,
+      "exact": 46,
+      "examined": 49,
+      "formatting_only": 0,
+      "matched": 48,
+      "unmatched_or_ambiguous": 1
+    },
+    "GC GPT-5.0": {
+      "citation_degradation": 6,
+      "defective": 6,
+      "exact": 3,
+      "examined": 11,
+      "formatting_only": 0,
+      "matched": 9,
+      "unmatched_or_ambiguous": 2
+    },
+    "GC GPT-5.2": {
+      "citation_degradation": 34,
+      "defective": 34,
+      "exact": 0,
+      "examined": 34,
+      "formatting_only": 0,
+      "matched": 34,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.4": {
+      "citation_degradation": 21,
+      "defective": 21,
+      "exact": 5,
+      "examined": 26,
+      "formatting_only": 0,
+      "matched": 26,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.5": {
+      "citation_degradation": 24,
+      "defective": 16,
+      "exact": 3,
+      "examined": 27,
+      "formatting_only": 8,
+      "matched": 27,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.6": {
+      "citation_degradation": 4,
+      "defective": 4,
+      "exact": 0,
+      "examined": 4,
+      "formatting_only": 0,
+      "matched": 4,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-OSS-20B": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 0,
+      "examined": 7,
+      "formatting_only": 0,
+      "matched": 0,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_response_length": {
+    "long": {
+      "citation_degradation": 90,
+      "defective": 81,
+      "exact": 14,
+      "examined": 102,
+      "formatting_only": 7,
+      "matched": 102,
+      "unmatched_or_ambiguous": 0
+    },
+    "medium": {
+      "citation_degradation": 17,
+      "defective": 13,
+      "exact": 40,
+      "examined": 56,
+      "formatting_only": 3,
+      "matched": 56,
+      "unmatched_or_ambiguous": 0
+    },
+    "short": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 3,
+      "examined": 3,
+      "formatting_only": 0,
+      "matched": 3,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "citation_degradation": 107,
+  "content_addition": 90,
+  "content_omission": 6,
+  "defective_content": 94,
+  "exact_content": 57,
+  "formatting_only_content": 10,
+  "generated_at_utc": "2026-07-22T23:31:04.225766+00:00",
+  "label": "full",
+  "match_rate_among_examined": 0.94152,
+  "matched": 161,
+  "outside_official_export_coverage": 7,
+  "protocol_fail": 117,
+  "protocol_pass": 54,
+  "reordered_or_duplicated": 2,
+  "transcripts_examined": 171,
+  "unmatched": 3
+}

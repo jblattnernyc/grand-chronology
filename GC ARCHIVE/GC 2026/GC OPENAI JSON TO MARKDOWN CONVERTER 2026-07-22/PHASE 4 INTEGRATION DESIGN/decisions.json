@@ -1,0 +1,113 @@
+{
+  "record_type": "phase4_integration_design_decisions",
+  "schema_version": "1.0",
+  "project": "Grand Chronology OpenAI JSON-to-Markdown Converter Phase 4",
+  "decision_date": "2026-07-22",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "decisions": [
+    {
+      "decision_id": "DEC-001",
+      "area": "adoption",
+      "question": "Is the converter technically ready to replace Superpower Markdown?",
+      "decision": "Yes as the technical replacement foundation; no for immediate production or GC TEXT FILES use.",
+      "rationale": "Phase 3 established exact visible-content round trips for all 4,901 census conversions, deterministic retained-conversation output, stable observed schema sets, valid present-asset signatures, 32 passing tests, and passing package validation. Operational policy, methodology, decoder validation, application packaging, and archive authorization remain outstanding.",
+      "evidence": ["E-P3-REPORT", "E-P3-CROSS", "E-P3-CENSUS", "E-P3-GATE"]
+    },
+    {
+      "decision_id": "DEC-002",
+      "area": "source_authority",
+      "question": "What is the authority hierarchy?",
+      "decision": "The unmodified official OpenAI ZIP is the package preservation master; official OpenAI conversation JSON is the visible-content authority; manifests and checksums are provenance evidence; Markdown is a replaceable derivative; Superpower evidence is historical or diagnostic only.",
+      "rationale": "This hierarchy permits deterministic regeneration while preserving vendor-origin evidence and preventing a browser-extension derivative from becoming the master.",
+      "evidence": ["E-P3-REPORT", "E-P3-CROSS", "E-P3-REQUIREMENTS"]
+    },
+    {
+      "decision_id": "DEC-003",
+      "area": "citations",
+      "question": "Should citation-quarantined conversations be eligible for strict READY or official topic-folder archiving?",
+      "decision": "No. Every defined citation-quarantine category remains disqualifying for strict READY and for official Grand Chronology topic-folder acceptance.",
+      "rationale": "A missing or unresolved source link cannot be reconstructed without adding information that is absent from the official visible-content authority. Exact prose preservation does not establish citation fidelity.",
+      "evidence": ["E-P3-CENSUS", "E-P3-REPORT", "E-P3-REQUIREMENTS"]
+    },
+    {
+      "decision_id": "DEC-004",
+      "area": "citation_alternatives",
+      "question": "Should a narrow citation exception be introduced?",
+      "decision": "No new exception is recommended for initial production adoption. Diagnostic QUARANTINE packages may be retained outside GC TEXT FILES. A future supplementary-evidence collection could be considered only under a separately approved policy and must never be labeled READY or strict fidelity.",
+      "rationale": "The existing recognized non-source tool-annotation rendering is not a citation exception because it is explicitly labeled and does not claim to be a source URL. Introducing an archive exception now would weaken the clearest fidelity boundary.",
+      "evidence": ["E-P3-CENSUS", "E-P3-REQUIREMENTS", "E-P3-GATE"]
+    },
+    {
+      "decision_id": "DEC-005",
+      "area": "assets",
+      "question": "What is the disposition of a conversation with an absent official-export asset?",
+      "decision": "Hard strict refusal. Production must emit no archive-candidate transcript package; it may emit only a non-archival refusal record identifying the missing pointer and source package.",
+      "rationale": "Both tested exports omit the same two referenced asset files. Silent omission, substitution, or reconstruction would create a derivative not supported by the preservation master.",
+      "evidence": ["E-P3-REPORT", "E-P3-CENSUS", "E-P3-CROSS"]
+    },
+    {
+      "decision_id": "DEC-006",
+      "area": "media_validation",
+      "question": "Should decoder-level media verification supplement file-header validation?",
+      "decision": "Yes for production READY packages. File-header validation remains required, and successful bounded full decoding must be added as an independent gate.",
+      "rationale": "Phase 3 explicitly established format identity, not complete byte-stream validity. Full decoding materially reduces the risk of retaining truncated or internally corrupt image sidecars.",
+      "evidence": ["E-P3-REPORT", "E-P3-CENSUS", "E-P3-REQUIREMENTS"]
+    },
+    {
+      "decision_id": "DEC-007",
+      "area": "acceptance_dimensions",
+      "question": "How should converter, Verifier, metadata, and factual judgments relate?",
+      "decision": "Treat converter fidelity, citation and asset fidelity, Verifier protocol conformance, Prompt #35 and timestamp currency, archival metadata quality, and factual or scholarly reliability as separate recorded dimensions.",
+      "rationale": "Converter EXACT does not establish protocol PASS; Verifier PASS does not establish factual accuracy; recognized historical timestamps do not satisfy the current convention required for a newly created official session.",
+      "evidence": ["E-P3-CROSS", "E-P3-CENSUS", "E-P3-REQUIREMENTS"]
+    },
+    {
+      "decision_id": "DEC-008",
+      "area": "retention",
+      "question": "Which materials must be retained permanently?",
+      "decision": "Retain the official ZIP and checksum, export-member inventory or reproducible extraction record, exact conversation ID, converter version and source identity, staged Markdown, manifest, all asset sidecars, source and destination checksums, converter validation, Verifier result, manual review record, authorization record, final archive path, and final transcript checksum.",
+      "rationale": "The complete evidence chain is required to reproduce the derivative and prove which source bytes, decisions, and validations supported acceptance.",
+      "evidence": ["E-P3-REPORT", "E-P3-REQUIREMENTS", "E-P3-GATE"]
+    },
+    {
+      "decision_id": "DEC-009",
+      "area": "application_architecture",
+      "question": "Where should integration orchestration reside?",
+      "decision": "Create a future staging/export utility that owns ZIP verification, exact-ID selection, converter invocation, decoder validation, package review state, Verifier handoff, and authorization guards. The Runner may record the conversation ID; the Verifier remains a separate protocol auditor.",
+      "rationale": "This preserves the existing component missions and avoids coupling protocol semantics to vendor-export parsing.",
+      "evidence": ["E-P3-REQUIREMENTS", "E-P3-GATE", "E-P3-REPORT"]
+    },
+    {
+      "decision_id": "DEC-010",
+      "area": "archival_writes",
+      "question": "When may transcript and spreadsheet writes occur?",
+      "decision": "Only after all staging gates pass and the owner grants explicit target-specific archive-placement authorization and explicit target-specific spreadsheet authorization. Phase 5 implementation authorization must not imply either write authorization.",
+      "rationale": "Archive and spreadsheet mutations have distinct consequences and must not follow automatically from technical validation.",
+      "evidence": ["E-P3-REQUIREMENTS", "E-P3-GATE", "E-P3-REPORT"]
+    },
+    {
+      "decision_id": "DEC-011",
+      "area": "existing_records",
+      "question": "How should existing archived defects be treated?",
+      "decision": "Never repair, rename, relocate, overwrite, or delete an existing GC TEXT FILES transcript. Use external errata, annotations, index metadata, a superseding derivative outside the immutable record, or a separately created replacement session linked to the original.",
+      "rationale": "Historical defects are part of the preserved evidence and must remain traceable.",
+      "evidence": ["E-P3-REPORT", "E-P3-CENSUS", "E-P3-REQUIREMENTS"]
+    },
+    {
+      "decision_id": "DEC-012",
+      "area": "superpower",
+      "question": "What should happen to Superpower ChatGPT operational use?",
+      "decision": "Remove or disable Superpower ChatGPT in the Grand Chronology operational browser profile. Retain historical Superpower files unchanged; if comparison use continues, confine the extension to a separate nonoperational browser profile and label its output as historical or defect evidence.",
+      "rationale": "The extension is no longer needed for the target workflow and its continued operational presence creates source-authority and operator-selection risk.",
+      "evidence": ["E-P3-REPORT", "E-P3-CROSS", "E-P3-GATE"]
+    },
+    {
+      "decision_id": "DEC-013",
+      "area": "phase5_authorization",
+      "question": "What authorization should be requested before Phase 5?",
+      "decision": "Request a bounded implementation authorization to create a production-owned staging utility from a copy of the validated converter, add decoder and regression gates, add an optional Runner conversation-ID field, add a documented headless Verifier interface, update associated application documentation and changelogs, and replace the Superpower methodology language. The authorization must prohibit GC TEXT FILES, spreadsheet, SQLite, official-export, and Phase 1–3 artifact mutations.",
+      "rationale": "This scope implements the design while preserving a separate decision point for any live archive pilot.",
+      "evidence": ["E-P3-REQUIREMENTS", "E-P3-GATE", "E-P3-REPORT"]
+    }
+  ]
+}

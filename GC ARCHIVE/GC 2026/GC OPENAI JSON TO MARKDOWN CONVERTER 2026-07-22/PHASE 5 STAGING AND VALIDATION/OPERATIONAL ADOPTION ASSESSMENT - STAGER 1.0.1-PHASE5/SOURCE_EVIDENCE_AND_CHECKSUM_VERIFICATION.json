@@ -1,0 +1,171 @@
+{
+  "record_type": "gc_openai_export_stager_source_evidence_and_checksum_verification",
+  "schema_version": "1.0",
+  "assessment_scope": "Completed Phase 1-5 validation, methodology-adoption, Pilot 1, and Pilot 2 evidence for Stager 1.0.1-phase5",
+  "verification_boundary": {
+    "completed_evidence_modified": false,
+    "export_zip_or_conversation_processed": false,
+    "stager_executed": false,
+    "verifier_executed_or_used": false,
+    "network_used": false,
+    "current_files_were_hashed_read_only": true
+  },
+  "manifest_discovery": {
+    "sha256_manifest_or_checksum_files_discovered": 53,
+    "parsed_checksum_records": 2430,
+    "current_file_digest_matches": 2384,
+    "opaque_digest_stream_records": 2,
+    "historical_worktree_snapshot_records_not_compared_as_current_evidence": 44,
+    "applicable_completed_manifest_failures": 0,
+    "finding": "SATISFIED",
+    "interpretation": "The 44 noncurrent observations consist of 42 changed and 2 absent paths recorded inside Phase 4 historical tracked, untracked, prior-artifact, and diff snapshot inventories. Those inventories describe the worktree at Phase 4 and are not assertions about the present worktree. Their immutable inventory-file bytes are verified by the enclosing Phase 4 CHECKSUMS.sha256 manifest, which passed 53 of 53 entries. The present Git state is independently committed in the assessment baseline."
+  },
+  "key_manifest_verifications": [
+    {
+      "identity": "Phase 1-3 artifact_checksums.csv",
+      "sha256": "63acb893c9148dc0cdf09858a9d20670d7e98e1900bc6f2f3fdce957b8033ede",
+      "entries": 233,
+      "assessment_direct_entry_verification": true,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Phase 3 July 21 source_package_checksums.csv",
+      "sha256": "a5239979aec7271eb38fa8131ef9cef7704425b2d7d07a1bab7cb14994a12250",
+      "entries": 1148,
+      "assessment_direct_entry_verification": false,
+      "completed_verification_records_reviewed": true,
+      "completed_recorded_failures": 0,
+      "finding": "SATISFIED",
+      "interpretation": "The manifest file and completed reports are checksum-protected. Pilot baselines record 1148 of 1148 source-package entries verified. The assessment did not reopen or process the export ZIP because the owner expressly prohibited export processing."
+    },
+    {
+      "identity": "Phase 3 cross-export phase3_source_checksums.csv",
+      "sha256": "ddb044305e3d2df685fd9fd489ac2f15f8edfaf070b2da6978e779e598c716b6",
+      "entries": 2288,
+      "assessment_direct_entry_verification": false,
+      "completed_verification_records_reviewed": true,
+      "finding": "SATISFIED",
+      "interpretation": "The manifest is preserved in the validated Phase 1-3 artifact set. Source-package contents were not reprocessed during this assessment."
+    },
+    {
+      "identity": "Phase 4 CHECKSUMS.sha256",
+      "sha256": "4644369a5cfa01f4629d3b639496b6a479ecf712aca2214d56640f42a83c1077",
+      "entries": 53,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Phase 4A CHECKSUMS.sha256",
+      "sha256": "c233eab5088fc05a4b634f083c0369b37802f0969f082a43bb263c2104e5419b",
+      "entries": 6,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Phase 4B CHECKSUMS.sha256",
+      "sha256": "862c97ae1236a741f5bcc23f1b49d9f9fe25533affdbc2e74edb9680e75167cc",
+      "entries": 10,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Phase 5 CHECKSUMS_FINAL.sha256",
+      "sha256": "554de81f4119a1067da41cb67f6248de8420eccf36b94310c5b010327dd173b3",
+      "entries": 274,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Methodology adoption CHECKSUMS.sha256",
+      "sha256": "5ff85ead6fba03ccb4e0950f838890393554fe9db57c0a4b1b8d25fcb946a071",
+      "entries": 11,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Pilot 1 initial CHECKSUMS.sha256",
+      "sha256": "a42ac3f8787c862c3a73d45ac76265aabc5fcf8dbfade53dea9360e9470377ac",
+      "entries": 18,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Pilot 1 human-review checksums",
+      "sha256": "d0058882f39df16aedc51aecad2f260fc6a9a7800e39d5b0a5ee748e64358c5a",
+      "entries": 7,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Pilot 1 package checksums",
+      "sha256": "eb11dc19dfca8f74bf311779d038865c45671c9125318bdc0c1055706e68fcf3",
+      "entries": 4,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Pilot 2 initial CHECKSUMS.sha256",
+      "sha256": "280da89593f19a18a82024538045a618ad3b97b6fed59601ac9404809797f574",
+      "entries": 18,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Pilot 2 human-review checksums",
+      "sha256": "da25efe91da22a14e0547379b98a2abd780b143e7bef14c6fc2a5ddb850cd93f",
+      "entries": 7,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Pilot 2 closeout checksums",
+      "sha256": "4dbb36a596b21f211f316b70d4e76c814b9e4434c045142b5a851799eae10580",
+      "entries": 31,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Pilot 2 package checksums",
+      "sha256": "7d1bbb03c597ba9899d9c8e3bada86703f7a11ed646739dd328c9cf892ba9b7b",
+      "entries": 4,
+      "failures": 0,
+      "finding": "SATISFIED"
+    },
+    {
+      "identity": "Stager RELEASE_CHECKSUMS.sha256",
+      "sha256": "03fedff7a29688e7128e3101edc8000519a80006397323369f3b44fbd4771b20",
+      "entries": 32,
+      "failures": 0,
+      "finding": "SATISFIED"
+    }
+  ],
+  "stager_identity": {
+    "version": "1.0.1-phase5",
+    "validated_application_inventory_sha256": "82d0924fe56577b6a7922f25d9f3b289238945da4ec7f79ab8856cc2dd9dddd4",
+    "entrypoint_sha256": "f1d1a542ee49cdac5e9fd41509aa0b57ca532d560d03f32699c1ad6789034438",
+    "version_json_sha256": "3978ff7d4f13de3041689546b915ba76970efecc09bb94e3c7cb81f72d6f0340",
+    "current_33_file_tree_commitment_sha256": "8e46aac0c3da6b6c6329e9c3a31848fc234394ba991bea86603a34262893f74f",
+    "finding": "SATISFIED"
+  },
+  "evidence_consistency_exception": {
+    "record": "Pilot 2/PILOT_COMMAND_AND_RUNTIME_RECORD.md",
+    "recorded_version_json_sha256": "3978ff7d142c7b4a6f82d7627b179f70c8fc8137d9f38a6f8b855c6510639489",
+    "verified_version_json_sha256": "3978ff7d4f13de3041689546b915ba76970efecc09bb94e3c7cb81f72d6f0340",
+    "correct_value_also_recorded_in": [
+      "Pilot 2/OWNER_AUTHORIZATION_RECEIPT.md",
+      "Pilot 2/EXACT_INPUT_AND_PROVENANCE_RECORD.md",
+      "Pilot 2/PRE_PILOT_PRESERVATION_BASELINE.json"
+    ],
+    "completed_record_checksum_integrity": "SATISFIED",
+    "internal_narrative_consistency": "PARTIALLY_SATISFIED",
+    "effect": "This is a sealed transcription inconsistency, not evidence corruption and not a Stager execution failure. It should be reconciled additively before operational adoption."
+  },
+  "status_boundaries": {
+    "validation_evidence_integrity_status": "SATISFIED",
+    "methodology_adoption_evidence_status": "SATISFIED",
+    "pilot_1_evidence_integrity_status": "SATISFIED",
+    "pilot_2_evidence_integrity_status": "PARTIALLY_SATISFIED"
+  },
+  "overall_finding": "PARTIALLY_SATISFIED"
+}

@@ -1,0 +1,36 @@
+{
+  "archive_authorization_status": "NOT_AUTHORIZED",
+  "asset_status": "NOT_READY",
+  "authorized_for_gc_text_files": false,
+  "canonical_conversation_json_sha256": "4bb7d1e0375ba4574e6da4d35bbaed2b17057ece3a20c1acf855f3eacc753c6d",
+  "citation_status": "NOT_READY",
+  "conversation_id": "11111111-2222-3333-4444-555555555555",
+  "conversion_fidelity_status": "FAILED_OR_NOT_RUN",
+  "external_retrieval_attempted": false,
+  "factual_review_status": "NOT_REVIEWED",
+  "failure_categories": [
+    "ASSET_SOURCE_MISSING"
+  ],
+  "failure_details": [
+    "ASSET_SOURCE_MISSING"
+  ],
+  "failure_message": "Conversion failed a strict technical-fidelity gate",
+  "official_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces/synthetic-inputs/missing-asset.zip",
+  "official_zip_sha256": "03d050d6b3a64c58a587146dda424729676159fdcf1afffb1c4796222686f4c8",
+  "optional_advisory_evidence": [],
+  "package_integrity_status": "NO_PACKAGE",
+  "protocol_review_status": "NOT_REVIEWED",
+  "record_type": "gc_openai_export_stager_refusal",
+  "recorded_at_utc": "2026-07-24T20:43:43.952680Z",
+  "schema_version": "1.0",
+  "session_classification": "UNDECIDED",
+  "source_shard_member": "conversations-000.json",
+  "source_shard_sha256": "1d3cd392a8890bdabb4b8fa13a052ec94285f56b8f2117b3ef71e136e0b58743",
+  "stager_status": "REFUSED",
+  "stager_version": "1.0.0-phase5",
+  "substitution_attempted": false,
+  "terminal_outcome": "REFUSED",
+  "timestamp_convention_status": "NOT_REVIEWED",
+  "transcript_package_created": false,
+  "verifier_invoked": false
+}

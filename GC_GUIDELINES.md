@@ -52,6 +52,14 @@ Within `GC SUPPLEMENTARY MATERIALS`, use these categories consistently:
 
 `GC TEXT FILES/GC INDEX` contains the official local SQLite index package for searching, auditing, and reviewing archived Grand Chronology session files. The index accounts for current `.md` exports and preserved legacy `.txt` session files, including detailed timestamp convention classifications. Its implementation and maintenance instructions are documented locally in that directory. The canonical transcripts, schema, queries, builder, tests, and documentation are version-controlled; the reproducible `gc_text_files.sqlite` catalog is generated locally and excluded from Git. The index package may rebuild generated index artifacts inside `GC TEXT FILES/GC INDEX`; this exception does not authorize changes to archived transcript files elsewhere under `GC TEXT FILES`.
 
+## HISTORICAL PROJECT ARCHIVE
+
+`GC ARCHIVE` preserves historical project material, superseded documentation snapshots, frozen development evidence, source exports retained for provenance, migration records, and finalized historical reports. It is tracked in the private Grand Chronology Git repository as an append-only preservation tree.
+
+Existing tracked files under `GC ARCHIVE` must not be modified, overwritten, renamed, moved, or deleted. New historical records may be added when their provenance and preservation purpose are clear. Generated output does not become eligible for tracking merely because it exists; it must be deliberately retained under `GC ARCHIVE` as fixed historical evidence.
+
+Finder metadata, Python bytecode, dependency caches, and similar disposable filesystem artifacts remain excluded. Git preserves tracked content and paths but does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. The private Git remote is therefore an additional content-recovery layer, not a substitute for an independent metadata-preserving backup.
+
 ## ARCHIVAL IMMUTABILITY OF TRANSCRIPTS
 
 The archived transcript file is the primary evidentiary record of a Grand Chronology session. After a transcript has been placed under `GC TEXT FILES`, it must remain unchanged. Do not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`.

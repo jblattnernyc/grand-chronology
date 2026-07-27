@@ -1,0 +1,110 @@
+{
+  "added_entries": [],
+  "baseline_categories": {
+    "archived_transcripts": {
+      "combined_sha256": "1ff415a044a6b7052efd7ceebcc61715ced780ec9e4dc01ca5c27bb2d78ffd40",
+      "entry_count": 436,
+      "regular_file_count": 436,
+      "symlink_count": 0
+    },
+    "completed_phase1_through_phase4b": {
+      "combined_sha256": "2886309614c9f255c1e6819e363ce01d7e3605784acc541dba24dfa538457867",
+      "entry_count": 307,
+      "regular_file_count": 307,
+      "symlink_count": 0
+    },
+    "gc_text_files_nontranscript": {
+      "combined_sha256": "0707ba1c6a4f80cfe80b41361af3b2da737db671cb64239774a3238a275462fc",
+      "entry_count": 86,
+      "regular_file_count": 86,
+      "symlink_count": 0
+    },
+    "methodology_and_instructions": {
+      "combined_sha256": "8cae13d2b57570c3f0ee0cb428b59f6cb0563d127062029abf158476c2dc5d5f",
+      "entry_count": 9,
+      "regular_file_count": 9,
+      "symlink_count": 0
+    },
+    "official_export_source_evidence": {
+      "combined_sha256": "9274ae40cc3e0bce91fd087c8421cef13a72430e7c3a0116d8ff2f72f60229d9",
+      "entry_count": 2,
+      "regular_file_count": 2,
+      "symlink_count": 0
+    },
+    "protected_applications": {
+      "combined_sha256": "1e1c2a6aaca8dced3a74637d808aee8bf94cf857d5748b6aee0f02a3990d3652",
+      "entry_count": 149,
+      "regular_file_count": 149,
+      "symlink_count": 0
+    }
+  },
+  "baseline_created_at_utc": "2026-07-24T20:10:28.299959Z",
+  "baseline_git": {
+    "branch": "main",
+    "diff_binary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diff_binary_size_bytes": 0,
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n",
+    "status_short": "## main...origin/main\n"
+  },
+  "baseline_overall_combined_sha256": "58deae7c6d5a1732e1006f7d3821f2ff05f2ea3b8324f6fea27f1dd6bebbe674",
+  "changed_entries": [],
+  "compared_at_utc": "2026-07-24T21:52:31.497313Z",
+  "current_categories": {
+    "archived_transcripts": {
+      "combined_sha256": "1ff415a044a6b7052efd7ceebcc61715ced780ec9e4dc01ca5c27bb2d78ffd40",
+      "entry_count": 436,
+      "regular_file_count": 436,
+      "symlink_count": 0
+    },
+    "completed_phase1_through_phase4b": {
+      "combined_sha256": "2886309614c9f255c1e6819e363ce01d7e3605784acc541dba24dfa538457867",
+      "entry_count": 307,
+      "regular_file_count": 307,
+      "symlink_count": 0
+    },
+    "gc_text_files_nontranscript": {
+      "combined_sha256": "0707ba1c6a4f80cfe80b41361af3b2da737db671cb64239774a3238a275462fc",
+      "entry_count": 86,
+      "regular_file_count": 86,
+      "symlink_count": 0
+    },
+    "methodology_and_instructions": {
+      "combined_sha256": "8cae13d2b57570c3f0ee0cb428b59f6cb0563d127062029abf158476c2dc5d5f",
+      "entry_count": 9,
+      "regular_file_count": 9,
+      "symlink_count": 0
+    },
+    "official_export_source_evidence": {
+      "combined_sha256": "9274ae40cc3e0bce91fd087c8421cef13a72430e7c3a0116d8ff2f72f60229d9",
+      "entry_count": 2,
+      "regular_file_count": 2,
+      "symlink_count": 0
+    },
+    "protected_applications": {
+      "combined_sha256": "1e1c2a6aaca8dced3a74637d808aee8bf94cf857d5748b6aee0f02a3990d3652",
+      "entry_count": 149,
+      "regular_file_count": 149,
+      "symlink_count": 0
+    }
+  },
+  "current_git": {
+    "branch": "main",
+    "diff_binary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "diff_binary_size_bytes": 0,
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n? GC APPS/GC OPENAI EXPORT STAGER/\n",
+    "status_short": "## main...origin/main\n?? \"GC APPS/GC OPENAI EXPORT STAGER/\"\n"
+  },
+  "current_overall_combined_sha256": "58deae7c6d5a1732e1006f7d3821f2ff05f2ea3b8324f6fea27f1dd6bebbe674",
+  "missing_entries": [],
+  "overall_outcome": "PASS",
+  "protected_entries_added_unexpectedly": 0,
+  "protected_entries_changed": 0,
+  "protected_entries_missing": 0,
+  "protected_sources_unchanged": true,
+  "record_type": "phase5_preservation_comparison",
+  "schema_version": "1.0",
+  "status": "PASS",
+  "verifier_executed_by_this_tool": false
+}

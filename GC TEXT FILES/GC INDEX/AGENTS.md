@@ -43,6 +43,7 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 6. Keep legacy `.txt` sessions accounted for alongside Markdown sessions.
 7. Keep documentation synchronized with user-facing behavior.
 8. Use formal, professional American English in documentation and changelog entries.
+9. Treat tracked `GC ARCHIVE` files as append-only historical evidence. Git-safeguard work may checksum and validate them but must not modify, rename, move, or delete them.
 
 ## File Responsibilities
 
@@ -54,8 +55,10 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_text_files.sqlite` | Generated database catalog. |
 | `Makefile` | Provides local maintenance, validation, and cleanup commands. |
 | `.gitignore` | Excludes the reproducible generated catalog and transient local artifacts while keeping canonical source visible. |
-| `check_git_repository.py` | Enforces private-repository scope and archived-transcript immutability. |
+| `check_git_repository.py` | Enforces private-repository scope and append-only preservation for archived transcripts and `GC ARCHIVE`. |
+| `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with a narrow digest allowlist for reviewed false positives. |
 | `test_git_repository.py` | Tests Git scope and transcript safeguards. |
+| `test_committed_credentials.py` | Tests credential detection and exact false-positive handling. |
 | `run_git_recovery_test.py` | Creates, validates, and removes an isolated recovery clone of the private repository. |
 | `test_git_recovery.py` | Tests recovery safety and validation logic without using the network. |
 | `README.md` | Technical reference for the index package. |
@@ -180,8 +183,10 @@ Do not ignore or remove the following canonical package files without explicit i
 - `gc_queries.sql`
 - `build_gc_text_index.py`
 - `check_git_repository.py`
+- `check_committed_credentials.py`
 - `test_build_gc_text_index.py`
 - `test_git_repository.py`
+- `test_committed_credentials.py`
 - `run_git_recovery_test.py`
 - `test_git_recovery.py`
 - `README.md`

@@ -1,0 +1,205 @@
+{
+  "authorized_for_gc_text_files": false,
+  "classification_regressions": 0,
+  "converter_version": "0.4.0-phase3",
+  "elapsed_seconds": 14.821,
+  "id_retention": {
+    "july21_additional_ids": [
+      "6a4c1bdd-fc84-83ea-bc2a-583f7233ec24",
+      "6a4d2693-9140-83ea-a7ba-e8d868b6cdcf",
+      "6a4d2bbc-5a0c-83ea-8266-8c426dac6ebf",
+      "6a4da246-81ac-83ea-bb71-779dbdf52943",
+      "6a4da44d-ef84-83ea-8e92-09591ca2c39e",
+      "6a4e8a2f-aed0-83ea-9d76-027d6bbfaf4b",
+      "6a4e981b-7610-83ea-aac4-6587ef47c81c",
+      "6a4ead4c-1fd8-83ea-9784-86b706611c23",
+      "6a506887-2c7c-83ea-8728-b04a8f9da7ae",
+      "6a506dab-1260-83ea-ba04-f3493171af25",
+      "6a5071a3-2500-83ea-a40c-e7d664b7ce7f",
+      "6a51bfb5-2238-83ea-82d2-d2a25f21a8f0",
+      "6a529656-9908-83ea-9cc3-b15ee3efdb05",
+      "6a52c5bc-4e04-83ea-bc7e-2b6514fb578e",
+      "6a551736-d168-83ea-86de-16355ad4983f",
+      "6a553846-15a0-83ea-b300-75e65aa93117",
+      "6a55488d-c64c-83ea-afd2-1b27cf4c4142",
+      "6a554b84-590c-83ea-891d-ed219518fe48",
+      "6a554efe-cd9c-83ea-8f88-e58fa5dbe553",
+      "6a55846b-eac4-83ea-9810-5d7c79999ad8",
+      "6a55c56c-9958-83ea-860d-6d34bb60b557",
+      "6a566ff9-82e8-83ea-b2fb-c6d67891bf90",
+      "6a592882-c6d4-83ea-8f4e-9676cbe94212",
+      "6a5a57dc-3bec-83ea-a0d9-f20390ebe878",
+      "6a5adf8f-62e4-83ea-afc1-ce4ec79f70bc",
+      "6a5ae2cb-6884-83ea-963a-30f9786df86b",
+      "6a5bb547-f9c4-83ea-a5a7-cc227d7e7f27",
+      "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+      "6a5fb132-a034-83ea-ba7e-5dd245f14940"
+    ],
+    "july21_ids": 2465,
+    "july6_ids": 2436,
+    "july6_ids_absent_from_july21": [],
+    "shared_ids": 2436
+  },
+  "july21": {
+    "asset_media_validation_failure_conversations": 0,
+    "citation_quarantine_conversations": 252,
+    "conversations": 2465,
+    "exact_content_round_trips": 2465,
+    "failure_combinations": {
+      "MISSING_VISIBLE_ASSET": 2,
+      "PASS": 2211,
+      "UNRESOLVED_CITATION": 252
+    },
+    "missing_asset_conversations": 2,
+    "missing_asset_instances": 2,
+    "review_required": 254,
+    "signature_validated_asset_instances": 653,
+    "strict_pass": 2211,
+    "structural_errors": 0,
+    "unique_ids": 2465,
+    "visible_asset_instances": 655
+  },
+  "july6": {
+    "asset_media_validation_failure_conversations": 0,
+    "citation_quarantine_conversations": 244,
+    "conversations": 2436,
+    "exact_content_round_trips": 2436,
+    "failure_combinations": {
+      "MISSING_VISIBLE_ASSET": 2,
+      "PASS": 2190,
+      "UNRESOLVED_CITATION": 244
+    },
+    "missing_asset_conversations": 2,
+    "missing_asset_instances": 2,
+    "review_required": 246,
+    "signature_validated_asset_instances": 653,
+    "strict_pass": 2190,
+    "structural_errors": 0,
+    "unique_ids": 2436,
+    "visible_asset_instances": 655
+  },
+  "prior_source_unchanged_during_run": true,
+  "retained_conversation_comparison_counts": {
+    "SOURCE_METADATA_CHANGED_CONVERSION_STABLE": 17,
+    "UNCHANGED_SOURCE_AND_CONVERSION": 2419
+  },
+  "run_at_utc": "2026-07-23T01:15:23.720192Z",
+  "schema_key_diff": {
+    "content_key_presence_counts": {
+      "absent_from_july21": [],
+      "added_in_july21": [],
+      "shared": 7
+    },
+    "content_reference_type_counts": {
+      "absent_from_july21": [],
+      "added_in_july21": [],
+      "shared": 21
+    },
+    "content_type_counts": {
+      "absent_from_july21": [],
+      "added_in_july21": [],
+      "shared": 5
+    },
+    "message_key_presence_counts": {
+      "absent_from_july21": [],
+      "added_in_july21": [],
+      "shared": 5
+    },
+    "node_key_presence_counts": {
+      "absent_from_july21": [],
+      "added_in_july21": [],
+      "shared": 3
+    },
+    "part_shape_counts": {
+      "absent_from_july21": [],
+      "added_in_july21": [],
+      "shared": 2
+    },
+    "top_level_key_presence_counts": {
+      "absent_from_july21": [],
+      "added_in_july21": [],
+      "shared": 18
+    }
+  },
+  "source_packages": [
+    {
+      "actual_zip_sha256": "db35d5ccb3821af324f2a002e2b64d753af950b2e3263c5a6c534d144dc00d0d",
+      "checksum_match": true,
+      "conversation_shards": 25,
+      "expected_zip_sha256": "db35d5ccb3821af324f2a002e2b64d753af950b2e3263c5a6c534d144dc00d0d",
+      "export_directory": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-06-14-53-30-0520ecb14eec4c2f8d92bd088c67c15b",
+      "label": "JULY_6",
+      "shard_hashes": {
+        "conversations-000.json": "19ce7556b455bb63d6266cb6a723c758ab7701c00e4bb7d5b7e291c8e7cd4ef8",
+        "conversations-001.json": "5c5e38c587260700aaf3beaa493acea56bf2aa24843f06e0afef94fb047aecae",
+        "conversations-002.json": "14789130b90259b4fb18f71176c0ca9b212ce7dfc58209dcfbe5fa907ca388ce",
+        "conversations-003.json": "6ac98ca1c63a82c8788f4cb4cebbfca63ff89fe0b717939b2cc6417651cec660",
+        "conversations-004.json": "adddbbbb8a32ea6cc9e666aaf784e00880865a9dc34e5b96d8f7a5e1a2cba4f8",
+        "conversations-005.json": "c89e405f4c83b49b18216cec93e2d02d8aafad1501031d7077352a5595a357e2",
+        "conversations-006.json": "37a9a8e0a627eb5b71a19ed0d1cf6f64d2e3b32a0938a54c54d8195d4673b57b",
+        "conversations-007.json": "dab90166baaef1c65d43b5f372223027e339a3edfcd91f69a2f3a4f1c9ce8225",
+        "conversations-008.json": "3f87613be7bebdb2df34dea0d8354f10b492ef92975aa25b475d9dea0915bf46",
+        "conversations-009.json": "196818ebbc3f72aeafc461bc9fed554b23f0de3ff791d7dd9ba39bf578551534",
+        "conversations-010.json": "79694e52e5b56398c9cf8075f67089050736ce3f208e15cbe30878482f383964",
+        "conversations-011.json": "c6a713c932c8bbb45e8c35851cfb1e54cd6a7092128f3302ccdf35c6cfc7c85f",
+        "conversations-012.json": "8a012fba5e136ec53a713f2432ee6aaa60b5ec12a5e17508567e84398a12d6fa",
+        "conversations-013.json": "94f85364c2c4fbbc4024bacdfd582393449abb9783237835b3233cab90e6a223",
+        "conversations-014.json": "e5dae22cc26e91f35ef668a629452aac8347a42f6280e6d12dfe767d1d924237",
+        "conversations-015.json": "f077cc41320a840acd4b133b58358f2cba98af687ca9f6d85592be842677e54a",
+        "conversations-016.json": "659ce456b56285c9dbf861f6aea6d6695206fa00aac75995dadab826eca6dc79",
+        "conversations-017.json": "0b41acad86b8aef3472e4329e3d38c7895733002945bb280d73247cb1c8867dc",
+        "conversations-018.json": "443fc0ec8d842942cc4ab3c2ac9889e3dd612f013866ab6536a5f53da8a3c9e6",
+        "conversations-019.json": "fa3f80d1f329354c3162f5a170d48d52b6e414e2eda28e02550adde4a9469d2f",
+        "conversations-020.json": "0a38292fbb83f27fa888685dea8cd6e77d929b71e1cfeea2580dab83a7eff648",
+        "conversations-021.json": "67292a53444736c07c7d1cb3beea0492114d8dc399b7a9a6eec836f716f541f9",
+        "conversations-022.json": "1d354674b1bb8f698d995d870ab4c9fa2af897c927024b313b55782498ead2d6",
+        "conversations-023.json": "b1cf94a20fc94ec9eeeb17fcaf4ea4900bfee7481bc97664c2ecb237ddd19fcf",
+        "conversations-024.json": "6692f86b2c2d93b7691584532d49d96303c492e1cd5a5b5b75f688e21be9e098"
+      },
+      "source_zip": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-06-14-53-30-0520ecb14eec4c2f8d92bd088c67c15b.zip",
+      "source_zip_size_bytes": 489100325,
+      "zip_first_bad_member": "",
+      "zip_integrity_pass": true
+    },
+    {
+      "actual_zip_sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+      "checksum_match": true,
+      "conversation_shards": 25,
+      "expected_zip_sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+      "export_directory": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52",
+      "label": "JULY_21",
+      "shard_hashes": {
+        "conversations-000.json": "19ce7556b455bb63d6266cb6a723c758ab7701c00e4bb7d5b7e291c8e7cd4ef8",
+        "conversations-001.json": "5c5e38c587260700aaf3beaa493acea56bf2aa24843f06e0afef94fb047aecae",
+        "conversations-002.json": "14789130b90259b4fb18f71176c0ca9b212ce7dfc58209dcfbe5fa907ca388ce",
+        "conversations-003.json": "6ac98ca1c63a82c8788f4cb4cebbfca63ff89fe0b717939b2cc6417651cec660",
+        "conversations-004.json": "adddbbbb8a32ea6cc9e666aaf784e00880865a9dc34e5b96d8f7a5e1a2cba4f8",
+        "conversations-005.json": "c89e405f4c83b49b18216cec93e2d02d8aafad1501031d7077352a5595a357e2",
+        "conversations-006.json": "37a9a8e0a627eb5b71a19ed0d1cf6f64d2e3b32a0938a54c54d8195d4673b57b",
+        "conversations-007.json": "dab90166baaef1c65d43b5f372223027e339a3edfcd91f69a2f3a4f1c9ce8225",
+        "conversations-008.json": "3f87613be7bebdb2df34dea0d8354f10b492ef92975aa25b475d9dea0915bf46",
+        "conversations-009.json": "196818ebbc3f72aeafc461bc9fed554b23f0de3ff791d7dd9ba39bf578551534",
+        "conversations-010.json": "79694e52e5b56398c9cf8075f67089050736ce3f208e15cbe30878482f383964",
+        "conversations-011.json": "c6a713c932c8bbb45e8c35851cfb1e54cd6a7092128f3302ccdf35c6cfc7c85f",
+        "conversations-012.json": "8a012fba5e136ec53a713f2432ee6aaa60b5ec12a5e17508567e84398a12d6fa",
+        "conversations-013.json": "94f85364c2c4fbbc4024bacdfd582393449abb9783237835b3233cab90e6a223",
+        "conversations-014.json": "e5dae22cc26e91f35ef668a629452aac8347a42f6280e6d12dfe767d1d924237",
+        "conversations-015.json": "f077cc41320a840acd4b133b58358f2cba98af687ca9f6d85592be842677e54a",
+        "conversations-016.json": "659ce456b56285c9dbf861f6aea6d6695206fa00aac75995dadab826eca6dc79",
+        "conversations-017.json": "589772a728ecd8313cd0a09fe6a8a343ebef5b15a80c3a7a901aaf7771411acc",
+        "conversations-018.json": "72c48d70b92dfe11c90ff4565a2548667e888b6ccda4a6783d0fc5659f649322",
+        "conversations-019.json": "0467c951a434ee905bde8355871a5cf229fee229cacebec56513bf340ae9c739",
+        "conversations-020.json": "6342aaeba5a156c07ecee7801822545c24a23f7598bfaded4a569af561b34f77",
+        "conversations-021.json": "c08283ab1c406924b9da40a1ba06e3b6101adb9745c61242c2912cc9c40bee66",
+        "conversations-022.json": "ba62875381d4481717fbb006ce98ba4b2d62f22ac59d1ffef71770b9cfa3dca2",
+        "conversations-023.json": "1bf95d04c56ab7b6eb4968221b2ca0e279f2679f6c7dddc036d3a469920cd37c",
+        "conversations-024.json": "6332f211685906be1d2fd8f6110e4602278bde6a1bf042f694bbf6ad6785f772"
+      },
+      "source_zip": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+      "source_zip_size_bytes": 494138962,
+      "zip_first_bad_member": "",
+      "zip_integrity_pass": true
+    }
+  ],
+  "unchanged_source_conversion_determinism_pass": true
+}

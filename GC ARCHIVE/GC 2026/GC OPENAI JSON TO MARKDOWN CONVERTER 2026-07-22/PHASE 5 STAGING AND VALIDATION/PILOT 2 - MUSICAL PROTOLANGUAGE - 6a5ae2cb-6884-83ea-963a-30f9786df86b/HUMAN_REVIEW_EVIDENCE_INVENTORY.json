@@ -1,0 +1,76 @@
+{
+  "record_type": "gc_pilot2_human_review_evidence_inventory",
+  "schema_version": "1.0",
+  "created_at_utc": "2026-07-25T00:42:34.066146Z",
+  "pilot_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "human_review_evidence_files": [
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_COMPLETED.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_COMPLETED.json",
+      "sha256": "4928f12aac5804155ece537000600608682289efef8cdad540ed3a4ac2ba08e2",
+      "size_bytes": 13672,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_FINAL_PRESERVATION_COMPARISON.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_FINAL_PRESERVATION_COMPARISON.json",
+      "sha256": "77a16fc260c4d81b06f9c9d5085a3b5be35dd37d8fa884bbf4ffb853f909df1b",
+      "size_bytes": 6488,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_OWNER_AUTHORIZATION_RECEIPT.md",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_OWNER_AUTHORIZATION_RECEIPT.md",
+      "sha256": "3842d1d76b9a7578305acbc2df8173201f26b7108b2999935c3eab8e407b6972",
+      "size_bytes": 3924,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_REPORT.md",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_REPORT.md",
+      "sha256": "b7dfaae6a50cdf10bffe06ff14d1c2046e982ba38784f5ba573cfb06743cac31",
+      "size_bytes": 12600,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+      "sha256": "dbcab86b9e4a191c75bc846a41c17996867e36eb85daaa09eee6dfcd9a4a7280",
+      "size_bytes": 1871,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PRE_HUMAN_REVIEW_PRESERVATION_BASELINE.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PRE_HUMAN_REVIEW_PRESERVATION_BASELINE.json",
+      "sha256": "5e5d38e22675c23c246e046b594c6adf5a8b12655bdbeb49bfbc956535be7658",
+      "size_bytes": 5507,
+      "stat_flags": 64
+    }
+  ],
+  "pre_inventory_file_count": 6,
+  "pre_inventory_combined_sha256": "1475f1682f0b6c040d02c7a7ab62835f26990ea486d24be869c4a597c8ed1b32",
+  "expected_final_additions": [
+    "HUMAN_REVIEW_EVIDENCE_INVENTORY.json",
+    "HUMAN_REVIEW_CHECKSUMS.sha256"
+  ],
+  "expected_final_human_review_file_count": 8,
+  "all_paths_within_authorized_pilot_root": true,
+  "new_records_are_additive": true,
+  "existing_pilot2_file_count_preserved": 19,
+  "retention_decision_made": false,
+  "pilot2_closed": false,
+  "network_used": false,
+  "verifier_invoked": false
+}

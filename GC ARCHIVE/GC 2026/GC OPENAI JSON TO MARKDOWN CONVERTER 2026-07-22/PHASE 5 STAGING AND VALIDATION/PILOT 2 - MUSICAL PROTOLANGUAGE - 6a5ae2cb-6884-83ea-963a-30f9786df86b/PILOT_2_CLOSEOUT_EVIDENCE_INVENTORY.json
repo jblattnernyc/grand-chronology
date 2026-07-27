@@ -1,0 +1,298 @@
+{
+  "record_type": "gc_pilot2_closeout_evidence_inventory",
+  "schema_version": "1.0",
+  "created_at_utc": "2026-07-25T00:49:32.018869Z",
+  "pilot_identifier": "PILOT_2_MUSICAL_PROTOLANGUAGE_6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "pilot_status": "CLOSED",
+  "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE",
+  "pilot_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "inventory_construction_rule": "This inventory lists every file present immediately before PILOT_2_CLOSEOUT_EVIDENCE_INVENTORY.json was written. The inventory file and the later PILOT_2_CLOSEOUT_CHECKSUMS.sha256 manifest are declared final construction additions and are intentionally not self-inventoried.",
+  "files": [
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/CHECKSUMS.sha256",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "CHECKSUMS.sha256",
+      "sha256": "280da89593f19a18a82024538045a618ad3b97b6fed59601ac9404809797f574",
+      "size_bytes": 1788,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/EXACT_INPUT_AND_PROVENANCE_RECORD.md",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "EXACT_INPUT_AND_PROVENANCE_RECORD.md",
+      "sha256": "1e6c6900df64c4c071620bb8d1fe66ef796e771fb568dc55fda2c9f03f8f4349",
+      "size_bytes": 4723,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/FINAL_PILOT_2_REPORT.md",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "FINAL_PILOT_2_REPORT.md",
+      "sha256": "1483aa4759a130228e1bb203ad63fef822a3f709b5e1a2ec312df3de734db27d",
+      "size_bytes": 10628,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/FINAL_PRESERVATION_COMPARISON.json",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "FINAL_PRESERVATION_COMPARISON.json",
+      "sha256": "8ba9bd4dcf18ed0a4dde954c0cd39c5eb6f60dc4b2cf146605e2c6603ad5e098",
+      "size_bytes": 7034,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_CHECKSUMS.sha256",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_CHECKSUMS.sha256",
+      "sha256": "da25efe91da22a14e0547379b98a2abd780b143e7bef14c6fc2a5ddb850cd93f",
+      "size_bytes": 725,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_COMPLETED.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_COMPLETED.json",
+      "sha256": "4928f12aac5804155ece537000600608682289efef8cdad540ed3a4ac2ba08e2",
+      "size_bytes": 13672,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_EVIDENCE_INVENTORY.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_EVIDENCE_INVENTORY.json",
+      "sha256": "a0f22c8d527e98c3c881f852c0ab64e3ee81877ad66abe4a5cef2f6c69b41f5f",
+      "size_bytes": 4468,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_FINAL_PRESERVATION_COMPARISON.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_FINAL_PRESERVATION_COMPARISON.json",
+      "sha256": "77a16fc260c4d81b06f9c9d5085a3b5be35dd37d8fa884bbf4ffb853f909df1b",
+      "size_bytes": 6488,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_INCOMPLETE.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0600",
+      "relative_path": "HUMAN_REVIEW_INCOMPLETE.json",
+      "sha256": "5035dda0dd264808aeb0e3cafb74ad267e3adf2fbc4a71b70f1f8c11d3687892",
+      "size_bytes": 3965,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_OWNER_AUTHORIZATION_RECEIPT.md",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_OWNER_AUTHORIZATION_RECEIPT.md",
+      "sha256": "3842d1d76b9a7578305acbc2df8173201f26b7108b2999935c3eab8e407b6972",
+      "size_bytes": 3924,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/HUMAN_REVIEW_REPORT.md",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "HUMAN_REVIEW_REPORT.md",
+      "sha256": "b7dfaae6a50cdf10bffe06ff14d1c2046e982ba38784f5ba573cfb06743cac31",
+      "size_bytes": 12600,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/INSPECTION_RECORD.json",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0600",
+      "relative_path": "INSPECTION_RECORD.json",
+      "sha256": "327fd2d1802e77144c24fe720313e21c4846a103e55ce3a8c22fb702104ca2c2",
+      "size_bytes": 533119,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/OWNER_AUTHORIZATION_RECEIPT.md",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "OWNER_AUTHORIZATION_RECEIPT.md",
+      "sha256": "2acd3b6fc744f94c50788bf8b81bb34f77753cac750f62beba72bc2e2bb5229e",
+      "size_bytes": 4779,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/OWNER_CLOSEOUT_DECISION_RECEIPT.md",
+      "classification": "ADDITIVE_PILOT2_CLOSEOUT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "OWNER_CLOSEOUT_DECISION_RECEIPT.md",
+      "sha256": "0170265fc4110d14842c3edcb11bf90103fc3dd829df927e05ef3bc8a912bf52",
+      "size_bytes": 2964,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PACKAGE_VERIFICATION.json",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0600",
+      "relative_path": "PACKAGE_VERIFICATION.json",
+      "sha256": "134850849494cd9dee802140f04365b55057fbbc70bbb489a0c6102a11bd9556",
+      "size_bytes": 1411,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PILOT_2_CLOSEOUT_FINAL_PRESERVATION_COMPARISON.json",
+      "classification": "ADDITIVE_PILOT2_CLOSEOUT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PILOT_2_CLOSEOUT_FINAL_PRESERVATION_COMPARISON.json",
+      "sha256": "c30e95f164a0af92cb1ae18555268bc0f34d74e837ea4795fe4f6154d61b6c38",
+      "size_bytes": 6854,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PILOT_2_CLOSEOUT_RECORD.json",
+      "classification": "ADDITIVE_PILOT2_CLOSEOUT_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PILOT_2_CLOSEOUT_RECORD.json",
+      "sha256": "77d5af8d58383218def245f75fe8680aad27f0e06a55652cbd08b922bea925bb",
+      "size_bytes": 4767,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PILOT_COMMAND_AND_RUNTIME_RECORD.md",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PILOT_COMMAND_AND_RUNTIME_RECORD.md",
+      "sha256": "8378edefe9f2102cdd2cd0829fe1e2046c7e487ee9681159671572d2cbfc01d3",
+      "size_bytes": 7200,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PILOT_EVIDENCE_INVENTORY.json",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PILOT_EVIDENCE_INVENTORY.json",
+      "sha256": "a502289d6b8a72aad05a45e7c0e17261e33da9878f34f1da4a8fbecb5839530c",
+      "size_bytes": 11044,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PILOT_VALIDATION_REPORT.md",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PILOT_VALIDATION_REPORT.md",
+      "sha256": "d746163056afc8110edda457b821eddffb3e40a0eb6cdf96fc50456a54481d1b",
+      "size_bytes": 10047,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+      "sha256": "dbcab86b9e4a191c75bc846a41c17996867e36eb85daaa09eee6dfcd9a4a7280",
+      "size_bytes": 1871,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PRE_HUMAN_REVIEW_PRESERVATION_BASELINE.json",
+      "classification": "ADDITIVE_PILOT2_HUMAN_REVIEW_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PRE_HUMAN_REVIEW_PRESERVATION_BASELINE.json",
+      "sha256": "5e5d38e22675c23c246e046b594c6adf5a8b12655bdbeb49bfbc956535be7658",
+      "size_bytes": 5507,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PRE_PILOT_PRESERVATION_BASELINE.json",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "PRE_PILOT_PRESERVATION_BASELINE.json",
+      "sha256": "8c167d9f3e2df8c4b2fb3a3d1f8962501fad119e337d512a1f124f414fcebe6f",
+      "size_bytes": 641863,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON.json",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON.json",
+      "sha256": "ea2aef7f92b36f1b3ab0c564ea86ff62269bc7bb19a4151945f17bfb0619dabb",
+      "size_bytes": 524214,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON_REPORT.md",
+      "classification": "ADDITIVE_PILOT2_TECHNICAL_EVIDENCE",
+      "mode_octal": "0644",
+      "relative_path": "READ_ONLY_ARCHIVED_TRANSCRIPT_COMPARISON_REPORT.md",
+      "sha256": "a5160da61be0b317260767635f2e1fe2c5715e230293db5a5f60c3c96fd0cb8f",
+      "size_bytes": 8013,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+      "sha256": "7d1bbb03c597ba9899d9c8e3bada86703f7a11ed646739dd328c9cf892ba9b7b",
+      "size_bytes": 332,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/STAGER_PACKAGE/lifecycle.ndjson",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/lifecycle.ndjson",
+      "sha256": "72c8510d483f322b8a4abebfd6631cac345c40b3ffc5ed1408fe696dab468fbc",
+      "size_bytes": 584,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/STAGER_PACKAGE/manifest.json",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/manifest.json",
+      "sha256": "be504d2400737b789ee9c0cb1a6e97463bdaca685c98fd3130999324281ec5cf",
+      "size_bytes": 841571,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/STAGER_PACKAGE/package_inventory.json",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/package_inventory.json",
+      "sha256": "21b2a5c47e0d2355b2686f88b4968f0a971849f6ae9ebce919723256a6c8609e",
+      "size_bytes": 748,
+      "stat_flags": 64
+    },
+    {
+      "absolute_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/STAGER_PACKAGE/transcript.md",
+      "classification": "IMMUTABLE_STAGER_PACKAGE_CONTENT",
+      "mode_octal": "0444",
+      "relative_path": "STAGER_PACKAGE/transcript.md",
+      "sha256": "e7536c22e267fd2855d9c2955016434cc9508d587543c71030004b057f097e54",
+      "size_bytes": 323995,
+      "stat_flags": 64
+    }
+  ],
+  "pre_inventory_file_count": 30,
+  "pre_inventory_combined_sha256": "5ac48984720dc140a2f39a80913de54a7788351fea4e8355ca89632a4170f46f",
+  "existing_pre_closeout_file_count": 27,
+  "new_closeout_file_count_before_inventory": 3,
+  "expected_final_additions": [
+    "PILOT_2_CLOSEOUT_EVIDENCE_INVENTORY.json",
+    "PILOT_2_CLOSEOUT_CHECKSUMS.sha256"
+  ],
+  "expected_final_file_count": 32,
+  "all_paths_within_authorized_pilot_root": true,
+  "symlink_count": 0,
+  "new_records_are_additive": true,
+  "archive_authorization_status": "NOT_AUTHORIZED",
+  "operational_adoption_status": "NOT_AUTHORIZED",
+  "network_used": false,
+  "verifier_invoked": false
+}

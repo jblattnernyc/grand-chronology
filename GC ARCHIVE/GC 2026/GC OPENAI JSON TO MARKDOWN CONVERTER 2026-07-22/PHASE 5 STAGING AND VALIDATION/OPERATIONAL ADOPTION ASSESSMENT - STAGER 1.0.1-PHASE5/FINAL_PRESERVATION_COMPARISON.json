@@ -1,0 +1,174 @@
+{
+  "record_type": "gc_openai_export_stager_operational_adoption_final_preservation_comparison",
+  "schema_version": "1.0",
+  "completed_at_local": "2026-07-24T23:10:03-0400",
+  "completed_at_utc": "2026-07-25T03:10:03Z",
+  "completed_at_unix": 1784949003,
+  "baseline_record": "PRE_ASSESSMENT_PRESERVATION_BASELINE.json",
+  "comparison_method": "Repeated SHA-256 category commitments over the same deterministic path classifications and repeated read-only Git branch, HEAD, status, tracked-diff, and cached-diff observations.",
+  "protected_category_comparisons": {
+    "completed_phase1_through_phase5_validation_evidence": {
+      "baseline_entry_count": 582,
+      "final_entry_count": 582,
+      "baseline_sha256": "647d20c85bfcdfc0f44c708d543d396ca320f302193930f14873d2bc440d2948",
+      "final_sha256": "647d20c85bfcdfc0f44c708d543d396ca320f302193930f14873d2bc440d2948",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "methodology_adoption_evidence": {
+      "baseline_entry_count": 12,
+      "final_entry_count": 12,
+      "baseline_sha256": "8945cfee391f1180f8067e8896ad6c48e6f743a4ef6fe2d5d10f939819abde24",
+      "final_sha256": "8945cfee391f1180f8067e8896ad6c48e6f743a4ef6fe2d5d10f939819abde24",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "completed_pilot_1_evidence": {
+      "baseline_entry_count": 29,
+      "final_entry_count": 29,
+      "baseline_sha256": "999efdcd98e316c306927bf0bfdca2cb772ae4081469caae1e9c7b463a596a3f",
+      "final_sha256": "999efdcd98e316c306927bf0bfdca2cb772ae4081469caae1e9c7b463a596a3f",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "completed_pilot_2_evidence": {
+      "baseline_entry_count": 32,
+      "final_entry_count": 32,
+      "baseline_sha256": "75cef6e53139d9460ffca317d7aa1146fc77844d92f3f83d307970854a7a79fe",
+      "final_sha256": "75cef6e53139d9460ffca317d7aa1146fc77844d92f3f83d307970854a7a79fe",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "stager_implementation_and_documentation": {
+      "baseline_entry_count": 33,
+      "final_entry_count": 33,
+      "baseline_sha256": "8e46aac0c3da6b6c6329e9c3a31848fc234394ba991bea86603a34262893f74f",
+      "final_sha256": "8e46aac0c3da6b6c6329e9c3a31848fc234394ba991bea86603a34262893f74f",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "protected_runner_verifier_nlp_mcp_tracked_source": {
+      "baseline_entry_count": 149,
+      "final_entry_count": 149,
+      "baseline_sha256": "6b4f8f8617540b48103ab3c5be24fbe78f2bcc76cd62ed5f2ea5213e57ea54b0",
+      "final_sha256": "6b4f8f8617540b48103ab3c5be24fbe78f2bcc76cd62ed5f2ea5213e57ea54b0",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "governing_documents_and_repository_skill": {
+      "baseline_entry_count": 5,
+      "final_entry_count": 5,
+      "baseline_sha256": "4e988aab14d413f0363c2ef137c2da028f334c4cea36026f58c279010afc1c75",
+      "final_sha256": "4e988aab14d413f0363c2ef137c2da028f334c4cea36026f58c279010afc1c75",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "gc_text_files_markdown_and_text": {
+      "baseline_entry_count": 436,
+      "final_entry_count": 436,
+      "baseline_sha256": "0528994d27f0c71a8aae37344e68b9b6e66a3dc3c08ba72753c7e8b73c8717a8",
+      "final_sha256": "0528994d27f0c71a8aae37344e68b9b6e66a3dc3c08ba72753c7e8b73c8717a8",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    },
+    "gc_text_files_non_markdown_and_text": {
+      "baseline_entry_count": 86,
+      "final_entry_count": 86,
+      "baseline_sha256": "70fa97b021cbc254653c911561306be8c6ddb8e10dc7589404e18a36ee0a0deb",
+      "final_sha256": "70fa97b021cbc254653c911561306be8c6ddb8e10dc7589404e18a36ee0a0deb",
+      "unchanged": true,
+      "finding": "SATISFIED"
+    }
+  },
+  "overall_category_commitment": {
+    "baseline_sha256": "05b9248c0dc4e3c8e78801071e6c0b6be5b7ecf104fc4a647be6b737065a2a2c",
+    "final_sha256": "05b9248c0dc4e3c8e78801071e6c0b6be5b7ecf104fc4a647be6b737065a2a2c",
+    "unchanged": true,
+    "finding": "SATISFIED"
+  },
+  "git_comparison": {
+    "branch": {
+      "baseline": "main",
+      "final": "main",
+      "unchanged": true
+    },
+    "head": {
+      "baseline": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+      "final": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+      "unchanged": true
+    },
+    "status_porcelain_v2": {
+      "baseline_sha256": "c21308b7d49806e2f45b908e423ed02749cbb13734fe1d5336969d3d23b8dc22",
+      "final_sha256": "c21308b7d49806e2f45b908e423ed02749cbb13734fe1d5336969d3d23b8dc22",
+      "baseline_size_bytes": 2636,
+      "final_size_bytes": 2636,
+      "unchanged": true
+    },
+    "tracked_diff_binary": {
+      "baseline_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+      "final_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+      "baseline_size_bytes": 25974,
+      "final_size_bytes": 25974,
+      "unchanged": true
+    },
+    "cached_diff_binary": {
+      "baseline_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "final_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "baseline_size_bytes": 0,
+      "final_size_bytes": 0,
+      "unchanged": true
+    },
+    "git_write_operation_performed": false,
+    "read_only_git_inspection_performed": true,
+    "finding": "SATISFIED"
+  },
+  "assessment_checksum_verification": {
+    "manifest": "CHECKSUMS.sha256",
+    "relative_paths": true,
+    "covered_preceding_files": 10,
+    "entries_verified": 10,
+    "failures": 0,
+    "manifest_sha256": "88a9b7a08239581b5c14bd164b0a4ac759f8ab32f3c09af3f270bb710469eb33",
+    "finding": "SATISFIED"
+  },
+  "assessment_json_parse_verification": {
+    "json_file_count_in_final_deliverable_set": 8,
+    "parse_failures": 0,
+    "finding": "SATISFIED"
+  },
+  "write_scope_verification": {
+    "required_final_assessment_file_count": 13,
+    "new_outputs_outside_authorized_assessment_directory": 0,
+    "writes_beneath_gc_text_files": 0,
+    "completed_evidence_modified": false,
+    "archived_transcripts_modified": false,
+    "spreadsheets_databases_indexes_or_sidecars_modified": false,
+    "application_documentation_methodology_or_skill_modified": false,
+    "finding": "SATISFIED"
+  },
+  "execution_boundary_verification": {
+    "stager_executed_imported_launched_tested_or_emulated": false,
+    "verifier_executed_imported_launched_tested_emulated_or_depended_upon": false,
+    "export_zip_or_conversation_processed": false,
+    "network_or_external_retrieval_used": false,
+    "spreadsheet_opened": false,
+    "database_index_or_sidecar_opened_or_queried": false,
+    "backup_created_modified_or_verified": false,
+    "assessment_evidence_published_or_externally_transmitted": false,
+    "finding": "SATISFIED"
+  },
+  "preexisting_git_changes": {
+    "modified_tracked_files": [
+      "AGENTS.md",
+      "GC_GUIDELINES.md",
+      "README.md",
+      "USER_GUIDE.md"
+    ],
+    "untracked_tree": "GC APPS/GC OPENAI EXPORT STAGER/",
+    "assessment_output_effect_on_git_state": "NONE",
+    "preserved": true
+  },
+  "final_preservation_status": "SATISFIED",
+  "operational_adoption_status": "NOT_AUTHORIZED",
+  "verification_note": "An initial final aggregate-hash command contained a Ruby syntax error and produced no hash result or write. The corrected read-only command produced the final commitments recorded above."
+}
