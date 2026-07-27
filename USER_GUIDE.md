@@ -196,6 +196,8 @@ After the exported transcript has been placed under `GC TEXT FILES`, do not modi
 
 The validated Grand Chronology OpenAI Export Stager, version `1.0.1-phase5`, is adopted as an available local preparation workflow. It supplements the existing Superpower Markdown-export workflow and does not replace or remove it.
 
+Operational adoption is limited initially to asset-free sessions. Asset-bearing operational use remains unauthorized until a separately authorized asset-bearing official pilot completes the required same-export asset-resolution, copy, digest, signature, decoder, package-inventory, verification, and preservation checks.
+
 The Stager accepts:
 
 1. one explicitly supplied official OpenAI export ZIP;
@@ -236,7 +238,7 @@ python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" prepare-rev
   --record "/authorized/phase5/staging/review.json"
 ```
 
-These commands document the adopted interface; this methodology change does not authorize a live run. A distinct owner authorization is required before the first official-export pilot.
+These commands document the adopted interface; operational adoption does not authorize a live run. A distinct owner authorization is required before the first operational use with an official OpenAI export, which must remain asset-free unless the operational scope is later expanded through a separate owner decision following the required asset-bearing official pilot.
 
 `inspect` records ZIP integrity, the complete member inventory, shard discovery, exact selected-conversation identity, associated visible assets, and schema-profile comparison. `stage` reconstructs the active visible branch, validates ordered role-and-content fidelity, applies citation and asset gates, and creates an atomic no-overwrite evidence package. `verify-package` independently rechecks the retained source authority, transformation, manifests, inventories, checksums, assets, and package immutability. `prepare-review` creates an incomplete-by-default human-review record containing only known technical evidence.
 

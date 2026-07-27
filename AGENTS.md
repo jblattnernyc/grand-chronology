@@ -158,13 +158,15 @@ Rules:
 ## Optional OpenAI Export Stager Boundary
 
 1. The Grand Chronology OpenAI Export Stager, version `1.0.1-phase5`, is an adopted local preparation workflow that supplements the existing Superpower Markdown-export workflow.
-2. The first use with an official OpenAI export requires a distinct owner authorization; methodology adoption alone does not authorize a live pilot.
-3. Stager outputs must remain beneath its authorized staging root outside `GC TEXT FILES`. Never treat a Stager package or technical `READY` status as authorization to place a transcript, edit a spreadsheet, or update an index.
-4. `READY`, `QUARANTINE`, and `REFUSED` are technical Stager outcomes only. Keep technical fidelity, citation, asset, package integrity, protocol review, timestamp review, classification, factual review, and archive authorization as separate statuses.
-5. Direct human review of the session record determines protocol conformance, timestamp currency, session classification, filename approval, topic placement, spreadsheet values, factual or scholarly review, and any later archive request.
-6. `prepare-review` must leave human determinations and acceptance-request fields incomplete by default.
-7. The Grand Chronology Verifier remains entirely optional and is never a Stager prerequisite. Empty generic optional advisory evidence is valid, and an absent Verifier report must not create an error, warning, incomplete field, or acceptance blocker.
-8. The Stager uses no runtime network access or external retrieval. Do not infer, invent, substitute, repair, or reconstruct missing citation or asset authority.
+2. Operational adoption is limited initially to asset-free sessions.
+3. Asset-bearing operational use remains unauthorized until a separately authorized asset-bearing official pilot has completed the required same-export asset-resolution, copy, digest, signature, decoder, package-inventory, verification, and preservation checks.
+4. The first operational use with an official OpenAI export requires a distinct owner authorization; operational adoption alone does not authorize a live run.
+5. Stager outputs must remain beneath its authorized staging root outside `GC TEXT FILES`. Never treat a Stager package or technical `READY` status as authorization to place a transcript, edit a spreadsheet, or update an index.
+6. `READY`, `QUARANTINE`, and `REFUSED` are technical Stager outcomes only. Keep technical fidelity, citation, asset, package integrity, protocol review, timestamp review, classification, factual review, and archive authorization as separate statuses.
+7. Direct human review of the session record determines protocol conformance, timestamp currency, session classification, filename approval, topic placement, spreadsheet values, factual or scholarly review, and any later archive request.
+8. `prepare-review` must leave human determinations and acceptance-request fields incomplete by default.
+9. The Grand Chronology Verifier remains entirely optional and is never a Stager prerequisite. Empty generic optional advisory evidence is valid, and an absent Verifier report must not create an error, warning, incomplete field, or acceptance blocker.
+10. The Stager uses no runtime network access or external retrieval. Do not infer, invent, substitute, repair, or reconstruct missing citation or asset authority.
 
 ## Application Stack Responsibilities
 1. Runner:

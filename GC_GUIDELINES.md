@@ -342,6 +342,8 @@ Keyboard Shortcuts: Time Stamper
 
 The validated Grand Chronology OpenAI Export Stager, version `1.0.1-phase5`, is an available local preparation workflow for selecting and faithfully transforming one conversation from an explicitly supplied official OpenAI export ZIP. It supplements, and does not replace or remove, the existing Superpower Markdown-export workflow.
 
+Operational adoption was authorized on July 27, 2026, initially for asset-free sessions only. Asset-bearing operational use remains unauthorized until a separately authorized asset-bearing official pilot has completed the required same-export asset resolution, copy, digest, signature, decoder, package-inventory, verification, and preservation checks.
+
 The Stager requires an explicit source ZIP, an exact conversation ID, and an explicit new output destination. Its four commands are:
 
 - `inspect`: inspect ZIP integrity, all conversation shards, exact conversation identity, associated assets, and schema compatibility.
@@ -371,7 +373,7 @@ Direct human review of the session record determines protocol conformance, times
 
 The Grand Chronology Verifier remains entirely optional. A Verifier report is not required by the Stager, an empty `optional_advisory_evidence` list is valid, and an absent report is not an error, warning, incomplete field, or acceptance blocker. A mismatched generic optional-evidence reference invalidates only that optional association.
 
-This methodology adoption does not constitute a live pilot. The first use of the Stager with an official OpenAI export requires a separate, explicit owner authorization. Any later placement under `GC TEXT FILES` and any spreadsheet update remain distinct, human-controlled archival actions and are not authorized by a Stager technical result.
+Operational adoption does not authorize a live run. The first operational use of the Stager with an official OpenAI export requires a separate, explicit owner authorization and must remain within the asset-free scope unless that scope is later expanded by a distinct owner decision following the required asset-bearing official pilot. Any later placement under `GC TEXT FILES` and any spreadsheet update remain distinct, human-controlled archival actions and are not authorized by a Stager technical result.
 
 ## GRAND CHRONOLOGY APPLICATIONS
 
@@ -421,7 +423,7 @@ python3 "GC APPS/GC RUNNER/gc_runner.py"
 
 Purpose: locally inspect an explicitly supplied official OpenAI export ZIP, select exactly one conversation by exact conversation ID across all shards, and create a deterministic technical-fidelity evidence package for later human review.
 
-Status: available local preparation workflow, version `1.0.1-phase5`. It is not a protocol, timestamp, classification, filename, topic, spreadsheet, factual-review, or archival-placement authority. It never writes `GC TEXT FILES`, and a technical `READY` result is not an official-status or archive-authorization determination.
+Status: operationally adopted local preparation workflow, version `1.0.1-phase5`, limited initially to asset-free sessions. It is not a protocol, timestamp, classification, filename, topic, spreadsheet, factual-review, or archival-placement authority. It never writes `GC TEXT FILES`, and a technical `READY` result is not an official-status or archive-authorization determination. Asset-bearing operational use remains unauthorized pending the separately authorized official pilot required to validate the complete live asset-bearing lifecycle.
 
 Canonical source:
 
@@ -444,7 +446,7 @@ python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" verify-pack
 python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" prepare-review --package-dir "/authorized/staging/new-package" --record "/authorized/staging/review.json"
 ```
 
-The first official-export pilot remains separately authorization-gated. These commands document the adopted interface; they do not authorize a live run.
+The first operational use with an official OpenAI export remains separately authorization-gated. These commands document the adopted interface; they do not authorize a live run.
 
 ### Grand Chronology Verifier
 
