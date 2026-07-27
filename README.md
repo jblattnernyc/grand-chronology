@@ -126,11 +126,13 @@ The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces
 
 The validated Stager, version `1.0.1-phase5`, is adopted as an available local preparation workflow. It supplements the existing Superpower Markdown-export workflow; it does not replace it. The Stager requires an explicit official export ZIP, an exact conversation ID, and new output paths in an authorized staging location outside `GC TEXT FILES`.
 
+Operational adoption is limited initially to asset-free sessions. Asset-bearing operational use remains unauthorized until a separately authorized asset-bearing official pilot completes the required same-export asset-resolution, copy, digest, signature, decoder, package-inventory, verification, and preservation checks.
+
 The Stager reports technical `READY`, `QUARANTINE`, or `REFUSED` outcomes. `READY` establishes technical transformation and package fidelity only. It does not establish protocol conformance, timestamp currency, official status, session classification, filename or topic approval, factual reliability, spreadsheet completion, or archive authorization. `prepare-review` leaves all human determinations incomplete by default.
 
 The Grand Chronology Verifier remains entirely optional and is never a Stager prerequisite. An empty generic optional-advisory-evidence list is valid. Direct human review of the session record remains authoritative for every protocol, classification, naming, placement, spreadsheet, factual, and archival decision.
 
-This methodology adoption is not a live pilot. Separate owner authorization is required before the first official-export pilot, and later archival placement or spreadsheet work remains a distinct authorization-controlled action.
+Operational adoption does not authorize a live run. Separate owner authorization is required before the first operational use with an official OpenAI export, and later archival placement or spreadsheet work remains a distinct authorization-controlled action.
 
 ## Grand Chronology Codex Skill
 
@@ -190,7 +192,7 @@ The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`,
 8. Optionally run Grand Chronology Verifier and review its advisory results.
 9. Preserve protocol-error or incomplete sessions in the appropriate supplementary folder instead of editing the exported transcript.
 
-The Stager alternative does not perform steps 5–9, and technical `READY` does not authorize them. The first official-export Stager pilot requires separate owner authorization.
+The Stager alternative does not perform steps 5–9, and technical `READY` does not authorize them. The first operational use with an official OpenAI export requires separate owner authorization and must remain asset-free unless the operational scope is later expanded through a distinct owner decision following the required asset-bearing official pilot.
 
 ## Contributor Rules
 

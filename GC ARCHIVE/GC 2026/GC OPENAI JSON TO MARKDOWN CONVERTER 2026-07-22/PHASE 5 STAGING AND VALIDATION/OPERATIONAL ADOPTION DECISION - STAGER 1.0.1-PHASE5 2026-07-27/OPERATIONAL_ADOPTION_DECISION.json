@@ -1,0 +1,55 @@
+{
+  "record_type": "gc_openai_export_stager_operational_adoption_decision",
+  "schema_version": "1.0",
+  "project": "Grand Chronology",
+  "owner": "John Blattner",
+  "decision_date": "2026-07-27",
+  "receipt_recorded_at_utc": "2026-07-27T23:36:10Z",
+  "application": "Grand Chronology OpenAI Export Stager",
+  "application_version": "1.0.1-phase5",
+  "assessed_release_manifest_sha256": "03fedff7a29688e7128e3101edc8000519a80006397323369f3b44fbd4771b20",
+  "version_record_sha256": "3978ff7d4f13de3041689546b915ba76970efecc09bb94e3c7cb81f72d6f0340",
+  "assessment_recommendation": "RECOMMEND_CONDITIONAL_ADOPTION",
+  "condition_resolution": {
+    "source_control_preservation": {
+      "status": "SATISFIED",
+      "basis": "The assessed Stager source and adopted methodology were merged through private PR #2. Commit 9dc4cafc2b17a7ecf93ee6e90ee9d75e65e49946 is an ancestor of main commit e30454feb8d34505202492a54f898b74cef1a5eb."
+    },
+    "content_recovery_coverage": {
+      "status": "OWNER_ACCEPTED_WITH_METADATA_LIMITATION",
+      "basis": "The owner accepts the private Git repository as adequate independent content-recovery coverage for tracked GC ARCHIVE evidence and relevant source material contained within that tree. Git does not constitute metadata-complete backup coverage."
+    },
+    "asset_bearing_coverage": {
+      "status": "CONDITION_APPLIED_AS_SCOPE_LIMIT",
+      "basis": "Operational adoption is limited to asset-free sessions. Asset-bearing operational use remains unauthorized pending the required separately authorized asset-bearing official pilot."
+    },
+    "pilot_2_checksum_transcription": {
+      "status": "RECONCILED_ADDITIVELY",
+      "basis": "PILOT_2_CHECKSUM_TRANSCRIPTION_RECONCILIATION.md records the incorrect narrative transcription and the independently verified VERSION.json digest without changing the sealed Pilot 2 record."
+    },
+    "runtime_and_human_decision_boundaries": {
+      "status": "SATISFIED_AND_MANDATORY",
+      "basis": "The Stager remains a local technical-preparation workflow. Technical outcomes remain separate from protocol, timestamp, classification, factual, archival, spreadsheet, index, and operational decisions."
+    }
+  },
+  "authorized_scope": {
+    "operational_adoption_status": "AUTHORIZED_ASSET_FREE_ONLY",
+    "asset_free_operational_scope": "AUTHORIZED",
+    "asset_bearing_operational_scope": "NOT_AUTHORIZED",
+    "first_live_official_export_use": "NOT_AUTHORIZED",
+    "archive_placement": "NOT_AUTHORIZED",
+    "spreadsheet_modification": "NOT_AUTHORIZED",
+    "sqlite_index_modification": "NOT_AUTHORIZED",
+    "factual_approval": "NOT_AUTHORIZED",
+    "publication_or_external_transmission": "NOT_AUTHORIZED",
+    "pull_request_merge": "NOT_AUTHORIZED"
+  },
+  "technical_status_boundaries": {
+    "ready_is_technical_only": true,
+    "verifier_is_optional": true,
+    "runtime_network_access_authorized": false,
+    "external_citation_or_asset_repair_authorized": false,
+    "writes_to_gc_text_files_authorized": false
+  },
+  "decision_effect": "Grand Chronology OpenAI Export Stager version 1.0.1-phase5 is operationally adopted as the current bounded official-export staging workflow for asset-free sessions only. No live run is authorized by this decision."
+}

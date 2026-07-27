@@ -1,0 +1,122 @@
+{
+  "record_type": "gc_openai_export_stager_decision_evidence_and_preservation_verification",
+  "schema_version": "1.0",
+  "created_at_utc": "2026-07-27T23:36:10Z",
+  "decision_base": {
+    "branch_base_commit": "e30454feb8d34505202492a54f898b74cef1a5eb",
+    "origin_main_commit": "e30454feb8d34505202492a54f898b74cef1a5eb",
+    "origin_main_synchronized": true,
+    "working_tree_clean_before_branch_creation": true
+  },
+  "source_control_evidence": {
+    "archive_pull_request": {
+      "number": 3,
+      "state": "MERGED",
+      "merge_commit": "b726cd20b085b45c8b17eaf26c4e51e4c6e84fbc",
+      "head_commit": "14cb996dcda10268befee5da2a47861324efa020",
+      "tracked_gc_archive_files": 1377,
+      "github_actions_status": "SUCCESS"
+    },
+    "stager_pull_request": {
+      "number": 2,
+      "state": "MERGED",
+      "merge_commit": "e30454feb8d34505202492a54f898b74cef1a5eb",
+      "assessed_source_commit": "9dc4cafc2b17a7ecf93ee6e90ee9d75e65e49946",
+      "post_archive_integration_head_commit": "1f694d18c825b04ca8b7d92d891e5dd44ef88d9b",
+      "changed_files": 37,
+      "github_actions_status": "SUCCESS"
+    },
+    "current_main_github_actions": {
+      "workflow": "Grand Chronology checks",
+      "run_id": 30313612402,
+      "status": "COMPLETED",
+      "conclusion": "SUCCESS"
+    },
+    "archive_merge_is_ancestor_of_current_main": true,
+    "assessed_stager_commit_is_ancestor_of_current_main": true
+  },
+  "recovery_evidence": {
+    "prior_clean_clone_network_recovery_test": {
+      "status": "OWNER_ATTESTED_PASS",
+      "tracked_gc_archive_files_reported": 1377,
+      "indexed_sessions_reported": 432,
+      "rerun_under_this_authorization": false
+    },
+    "local_read_only_corroboration": {
+      "tracked_gc_archive_files": 1377,
+      "tracked_markdown_and_text_files_under_gc_text_files": 436,
+      "sqlite_indexed_sessions": 432,
+      "sqlite_quick_check": "ok"
+    },
+    "backup_coverage_status": "OWNER_ACCEPTED_CONTENT_RECOVERY_WITH_METADATA_LIMITATION"
+  },
+  "sealed_evidence_verification": {
+    "operational_adoption_assessment": {
+      "manifest": "OPERATIONAL ADOPTION ASSESSMENT - STAGER 1.0.1-PHASE5/CHECKSUMS.sha256",
+      "manifest_sha256": "88a9b7a08239581b5c14bd164b0a4ac759f8ab32f3c09af3f270bb710469eb33",
+      "verified_entries": 10,
+      "failed_entries": 0
+    },
+    "pilot_2_closeout": {
+      "manifest": "PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/PILOT_2_CLOSEOUT_CHECKSUMS.sha256",
+      "manifest_sha256": "4dbb36a596b21f211f316b70d4e76c814b9e4434c045142b5a851799eae10580",
+      "verified_entries": 31,
+      "failed_entries": 0
+    },
+    "pilot_2_stager_package": {
+      "manifest": "PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b/STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+      "verified_entries": 4,
+      "failed_entries": 0
+    },
+    "relevant_json_parse_result": {
+      "parsed_files": 24,
+      "failed_files": 0
+    },
+    "stager_release_checksums": {
+      "manifest_sha256": "03fedff7a29688e7128e3101edc8000519a80006397323369f3b44fbd4771b20",
+      "verified_entries": 32,
+      "failed_entries": 0
+    }
+  },
+  "pilot_2_reconciliation_evidence": {
+    "sealed_runtime_record_sha256": "8378edefe9f2102cdd2cd0829fe1e2046c7e487ee9681159671572d2cbfc01d3",
+    "incorrectly_transcribed_version_record_sha256": "3978ff7d142c7b4a6f82d7627b179f70c8fc8137d9f38a6f8b855c6510639489",
+    "verified_version_record_sha256": "3978ff7d4f13de3041689546b915ba76970efecc09bb94e3c7cb81f72d6f0340",
+    "sealed_pilot_2_record_modified": false
+  },
+  "preservation_baseline": {
+    "git_commit": "e30454feb8d34505202492a54f898b74cef1a5eb",
+    "gc_archive_tree_oid": "5e4390634a5a4e222d6a2be5053ca74e3aced7d9",
+    "gc_text_files_tree_oid": "eea5654010cfc426052fbe7b11bd5272770bab06",
+    "tracked_gc_archive_files": 1377,
+    "tracked_markdown_and_text_files_under_gc_text_files": 436,
+    "preexisting_git_changes": 0
+  },
+  "authorized_changes": {
+    "new_adoption_decision_records": 6,
+    "modified_active_governing_documents": [
+      "AGENTS.md",
+      "GC_GUIDELINES.md",
+      "README.md",
+      "USER_GUIDE.md"
+    ]
+  },
+  "validation": {
+    "make_check": "PASS",
+    "make_git_check": "PASS",
+    "assessment_manifest_verification": "PASS",
+    "pilot_2_manifest_verification": "PASS",
+    "stager_release_manifest_verification": "PASS",
+    "assessment_and_pilot_json_parse": "PASS",
+    "decision_json_parse": "PASS",
+    "decision_checksum_manifest": "CREATED_AND_VERIFIED_AFTER_PRECEDING_RECORD_FINALIZATION"
+  },
+  "final_preservation_comparison": {
+    "existing_gc_archive_records_changed": false,
+    "gc_text_files_changed": false,
+    "sealed_assessment_changed": false,
+    "sealed_pilot_2_changed": false,
+    "application_source_changed": false,
+    "writes_outside_authorized_scope": false
+  }
+}
