@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:grand-chronology:openai-export-stager:evidence-package-manifest:1.0",
+  "title": "Grand Chronology OpenAI Export Stager Evidence Package Manifest",
+  "type": "object",
+  "required": [
+    "record_type",
+    "schema_version",
+    "stager_version",
+    "phase3_engine",
+    "conversation_id",
+    "source",
+    "selected_source_identity",
+    "stager_status",
+    "conversion_fidelity_status",
+    "citation_status",
+    "asset_status",
+    "package_integrity_status",
+    "protocol_review_status",
+    "timestamp_convention_status",
+    "session_classification",
+    "factual_review_status",
+    "archive_authorization_status",
+    "optional_advisory_evidence",
+    "conversion",
+    "assets",
+    "package",
+    "authorized_for_gc_text_files",
+    "verifier_invoked"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "gc_openai_export_stager_evidence_package_manifest"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "stager_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "phase3_engine": {
+      "type": "object",
+      "required": [
+        "engine_version",
+        "copied_working_source_sha256",
+        "immutable_phase3_snapshot_sha256",
+        "phase3_cli_snapshot_sha256"
+      ]
+    },
+    "conversation_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "source_zip_sha256_before",
+        "source_zip_sha256_after",
+        "source_zip_unchanged",
+        "zip_integrity_status",
+        "member_inventory",
+        "extraction",
+        "selection"
+      ]
+    },
+    "selected_source_identity": {
+      "type": "object",
+      "required": [
+        "source_shard_member",
+        "source_shard_sha256",
+        "canonical_conversation_json_sha256",
+        "current_node"
+      ]
+    },
+    "stager_status": {
+      "enum": [
+        "READY",
+        "QUARANTINE"
+      ]
+    },
+    "conversion_fidelity_status": {
+      "const": "EXACT"
+    },
+    "citation_status": {
+      "enum": [
+        "CLEAR",
+        "QUARANTINE"
+      ]
+    },
+    "asset_status": {
+      "enum": [
+        "COMPLETE",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "package_integrity_status": {
+      "const": "CHECKSUM_INVENTORY_CREATED"
+    },
+    "protocol_review_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "timestamp_convention_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "session_classification": {
+      "const": "UNDECIDED"
+    },
+    "factual_review_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "archive_authorization_status": {
+      "const": "NOT_AUTHORIZED"
+    },
+    "optional_advisory_evidence": {
+      "type": "array",
+      "default": []
+    },
+    "conversion": {
+      "type": "object",
+      "required": [
+        "diagnostics",
+        "validation",
+        "citation_quarantine",
+        "message_inventory"
+      ]
+    },
+    "assets": {
+      "type": "object",
+      "required": [
+        "same_export_only",
+        "decoder_identity",
+        "decoder_limits",
+        "items",
+        "silent_omission",
+        "external_retrieval",
+        "substitution",
+        "repair",
+        "transcoding",
+        "recompression"
+      ]
+    },
+    "package": {
+      "type": "object",
+      "required": [
+        "atomic_no_overwrite_commit",
+        "manifest_immutable_after_commit",
+        "transcript_sha256",
+        "checksum_inventory",
+        "package_inventory",
+        "lifecycle_audit"
+      ]
+    },
+    "authorized_for_gc_text_files": {
+      "const": false
+    },
+    "verifier_invoked": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}

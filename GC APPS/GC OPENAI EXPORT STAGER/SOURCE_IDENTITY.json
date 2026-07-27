@@ -1,0 +1,37 @@
+{
+  "record_type": "gc_openai_export_stager_source_identity",
+  "schema_version": "1.0",
+  "application": "Grand Chronology OpenAI Export Stager",
+  "application_version": "1.0.0-phase5",
+  "identity_status": "INITIAL_COPIED_SOURCE_BEFORE_PRODUCTION_MODIFICATION",
+  "created_at_utc": "2026-07-24T20:12:00Z",
+  "phase3_source_version": "0.4.0-phase3",
+  "phase3_source_snapshot": [
+    {
+      "path": "phase3_source_snapshot/converter_core.py",
+      "size_bytes": 53091,
+      "sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593"
+    },
+    {
+      "path": "phase3_source_snapshot/gc_openai_json_to_markdown.py",
+      "size_bytes": 3311,
+      "sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836"
+    }
+  ],
+  "initial_working_copies": [
+    {
+      "path": "src/gc_openai_export_stager/converter_core.py",
+      "size_bytes": 53091,
+      "sha256_before_modification": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593"
+    },
+    {
+      "path": "src/gc_openai_export_stager/phase3_cli_reference.py",
+      "size_bytes": 3311,
+      "sha256_before_modification": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836"
+    }
+  ],
+  "production_identity_rule": "Release identity is the SHA-256 digest of the sorted application source inventory recorded in RELEASE_CHECKSUMS.sha256.",
+  "phase3_archive_imported_at_runtime": false,
+  "phase3_archive_executed_by_phase5": false
+}
+

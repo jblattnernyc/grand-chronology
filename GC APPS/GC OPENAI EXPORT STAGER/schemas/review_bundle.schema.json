@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:grand-chronology:openai-export-stager:review-bundle:1.0",
+  "title": "Grand Chronology OpenAI Export Stager Review Bundle",
+  "type": "object",
+  "required": [
+    "record_type",
+    "schema_version",
+    "technical_evidence",
+    "stager_status",
+    "conversion_fidelity_status",
+    "citation_status",
+    "asset_status",
+    "package_integrity_status",
+    "protocol_review_status",
+    "timestamp_convention_status",
+    "session_classification",
+    "factual_review_status",
+    "archive_authorization_status",
+    "optional_advisory_evidence",
+    "manual_review",
+    "manual_review_completeness",
+    "acceptance_request",
+    "authorized_for_gc_text_files",
+    "verifier_invoked"
+  ],
+  "properties": {
+    "record_type": {
+      "const": "gc_openai_export_stager_review_bundle"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "optional_advisory_evidence": {
+      "type": "array",
+      "default": []
+    },
+    "manual_review_completeness": {
+      "type": "object",
+      "required": [
+        "status",
+        "missing_required_fields",
+        "optional_advisory_evidence_required",
+        "optional_advisory_evidence_absence_is_valid"
+      ],
+      "properties": {
+        "status": {
+          "const": "REVIEW_INCOMPLETE"
+        },
+        "optional_advisory_evidence_required": {
+          "const": false
+        },
+        "optional_advisory_evidence_absence_is_valid": {
+          "const": true
+        }
+      }
+    },
+    "acceptance_request": {
+      "type": "object",
+      "required": [
+        "status",
+        "requested",
+        "owner_decision"
+      ],
+      "properties": {
+        "status": {
+          "const": "UNCOMPLETED_TEMPLATE_NOT_AUTHORIZATION"
+        },
+        "requested": {
+          "const": false
+        },
+        "owner_decision": {
+          "const": "PENDING"
+        }
+      }
+    },
+    "protocol_review_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "timestamp_convention_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "session_classification": {
+      "const": "UNDECIDED"
+    },
+    "factual_review_status": {
+      "const": "NOT_REVIEWED"
+    },
+    "archive_authorization_status": {
+      "const": "NOT_AUTHORIZED"
+    },
+    "authorized_for_gc_text_files": {
+      "const": false
+    },
+    "verifier_invoked": {
+      "const": false
+    }
+  },
+  "additionalProperties": true
+}
