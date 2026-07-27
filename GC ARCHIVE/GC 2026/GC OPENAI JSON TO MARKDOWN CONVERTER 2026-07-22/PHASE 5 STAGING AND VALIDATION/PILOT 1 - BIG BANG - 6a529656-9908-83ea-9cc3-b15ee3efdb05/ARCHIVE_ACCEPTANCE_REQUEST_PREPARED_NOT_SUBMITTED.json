@@ -1,0 +1,36 @@
+{
+  "archive_placement_request": {
+    "absolute_final_path": "",
+    "no_overwrite_confirmed": null,
+    "requested": false
+  },
+  "authorization_identifier": "",
+  "conversation_id": "6a529656-9908-83ea-9cc3-b15ee3efdb05",
+  "converter_package_status": "READY",
+  "decided_at": "",
+  "decision_notes": "The completed direct review recommends retaining the verified Stager package as supplemental Pilot 1 preservation evidence. The same conversation already has an immutable archived Superpower transcript, the two derivatives are not byte-identical, and no second archival filename or spreadsheet row has been approved. This prepared record is not submitted and provides no authority for archive or spreadsheet action.",
+  "evidence_unit_id": "PILOT_1_BIG_BANG_6a529656-9908-83ea-9cc3-b15ee3efdb05",
+  "factual_review_status": "NOT_REVIEWED",
+  "manual_review_record_sha256": "c7ed1e64f237da0688cb2ee2e112a40e5d4644fa8cec94ad4455e577526949ce",
+  "manual_review_report_sha256": "b70c32eda2f1aee043f6b04da18bc8c7bf4b38a7bf298ae2796fc98945a7c656",
+  "manifest_sha256": "2001a0c6be5ab74ccf36e96b65f7036d68bf95cefaf158a702fbcfac20526adc",
+  "owner": "John Blattner",
+  "owner_decision": "PENDING_IF_LATER_SUBMITTED",
+  "prepared_at_utc": "2026-07-24T23:25:08Z",
+  "prepared_by": "OpenAI Codex acting under John Blattner's explicit human-review authorization",
+  "protocol_review_status": "CONFORMING",
+  "record_type": "grand_chronology_archive_acceptance_request",
+  "requester": "NOT_SUBMITTED",
+  "review_recommendation": "DO_NOT_SUBMIT_CURRENTLY__RETAIN_AS_SUPPLEMENTAL_PILOT_EVIDENCE",
+  "schema_version": "1.0",
+  "spreadsheet_write_request": {
+    "absolute_workbook_path": "",
+    "exact_row_values": {},
+    "requested": false,
+    "worksheet_or_table_context": ""
+  },
+  "staged_markdown_sha256": "43ab68c1fc5769c13ad3a85d8a43b46614aa85aeeac50744e6f97f3b3f9c03d0",
+  "status": "PREPARED_NOT_SUBMITTED_NOT_AUTHORIZATION",
+  "timestamp_convention_status": "CURRENT",
+  "verifier_status": "NOT_INVOKED_NOT_REQUIRED"
+}

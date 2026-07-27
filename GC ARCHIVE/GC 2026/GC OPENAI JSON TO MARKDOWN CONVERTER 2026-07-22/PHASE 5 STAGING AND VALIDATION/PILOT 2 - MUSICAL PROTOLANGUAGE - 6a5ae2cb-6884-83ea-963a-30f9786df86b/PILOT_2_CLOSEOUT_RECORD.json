@@ -1,0 +1,109 @@
+{
+  "record_type": "gc_openai_export_stager_pilot_closeout_record",
+  "schema_version": "1.0",
+  "stager_version": "1.0.1-phase5",
+  "pilot_identifier": "PILOT_2_MUSICAL_PROTOLANGUAGE_6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "conversation_id": "6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "pilot_evidence_directory": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "owner_decision": {
+    "decision": "APPROVED_AS_WRITTEN",
+    "owner": "John Blattner",
+    "receipt": "OWNER_CLOSEOUT_DECISION_RECEIPT.md",
+    "receipt_sha256": "0170265fc4110d14842c3edcb11bf90103fc3dd829df927e05ef3bc8a912bf52",
+    "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE"
+  },
+  "accepted_closeout_basis": {
+    "stager_status": "READY",
+    "conversion_fidelity_status": "EXACT",
+    "citation_status": "CLEAR",
+    "asset_status": "NOT_APPLICABLE",
+    "package_integrity_status": "VERIFIED",
+    "protocol_review_status": "CONFORMING",
+    "timestamp_convention_status": "CURRENT",
+    "session_classification": "COMPLETE_PROTOCOL_CONFORMING_SESSION",
+    "factual_review_status": "NOT_REVIEWED",
+    "archive_authorization_status": "NOT_AUTHORIZED"
+  },
+  "retention": {
+    "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE",
+    "retention_location": "UNCHANGED_EXISTING_PILOT_2_EVIDENCE_DIRECTORY",
+    "stager_package_location_unchanged": true,
+    "existing_archived_superpower_transcript_remains_immutable": true,
+    "archive_duplicate_proposed": false,
+    "archive_placement_authorized": false,
+    "spreadsheet_or_index_action_authorized": false
+  },
+  "closure": {
+    "pilot_status": "CLOSED",
+    "closed_by_owner": "John Blattner",
+    "closed_at_utc": "2026-07-25T00:47:16Z",
+    "new_closeout_record_count": 5,
+    "new_closeout_records": [
+      "OWNER_CLOSEOUT_DECISION_RECEIPT.md",
+      "PILOT_2_CLOSEOUT_RECORD.json",
+      "PILOT_2_CLOSEOUT_FINAL_PRESERVATION_COMPARISON.json",
+      "PILOT_2_CLOSEOUT_EVIDENCE_INVENTORY.json",
+      "PILOT_2_CLOSEOUT_CHECKSUMS.sha256"
+    ]
+  },
+  "review_evidence": {
+    "completed_review": {
+      "path": "HUMAN_REVIEW_COMPLETED.json",
+      "sha256": "4928f12aac5804155ece537000600608682289efef8cdad540ed3a4ac2ba08e2"
+    },
+    "review_report": {
+      "path": "HUMAN_REVIEW_REPORT.md",
+      "sha256": "b7dfaae6a50cdf10bffe06ff14d1c2046e982ba38784f5ba573cfb06743cac31"
+    }
+  },
+  "preservation_evidence": {
+    "human_review_final_preservation_comparison": {
+      "path": "HUMAN_REVIEW_FINAL_PRESERVATION_COMPARISON.json",
+      "sha256": "77a16fc260c4d81b06f9c9d5085a3b5be35dd37d8fa884bbf4ffb853f909df1b",
+      "result": "PASS"
+    },
+    "human_review_checksum_manifest": {
+      "path": "HUMAN_REVIEW_CHECKSUMS.sha256",
+      "sha256": "da25efe91da22a14e0547379b98a2abd780b143e7bef14c6fc2a5ddb850cd93f",
+      "entries_verified_before_closeout": 7,
+      "verification_result": "PASS"
+    },
+    "package_manifest_sha256": "be504d2400737b789ee9c0cb1a6e97463bdaca685c98fd3130999324281ec5cf",
+    "stager_transcript_sha256": "e7536c22e267fd2855d9c2955016434cc9508d587543c71030004b057f097e54",
+    "final_closeout_preservation_record": "PILOT_2_CLOSEOUT_FINAL_PRESERVATION_COMPARISON.json",
+    "final_closeout_checksum_manifest": "PILOT_2_CLOSEOUT_CHECKSUMS.sha256",
+    "prior_pilot_and_human_review_records_modified": false
+  },
+  "acceptance_boundary": {
+    "archive_acceptance_request_prepared": false,
+    "archive_acceptance_request_submitted": false,
+    "archive_authorization_status": "NOT_AUTHORIZED",
+    "spreadsheet_write_requested": false,
+    "database_or_index_operation_requested": false
+  },
+  "closeout_compliance": {
+    "application_changed": false,
+    "archive_placement_performed": false,
+    "database_or_index_operation_performed": false,
+    "factual_or_scholarly_review_performed": false,
+    "git_operation_performed": false,
+    "methodology_or_documentation_changed": false,
+    "network_or_external_retrieval_used": false,
+    "later_pilot_conducted": false,
+    "publication_or_external_transmission_performed": false,
+    "spreadsheet_operation_performed": false,
+    "verifier_invoked": false,
+    "write_under_gc_text_files": false
+  },
+  "operational_adoption_status": "NOT_AUTHORIZED",
+  "future_owner_decision_required_before": [
+    "ARCHIVE_PLACEMENT",
+    "SPREADSHEET_DATABASE_OR_INDEX_OPERATION",
+    "FACTUAL_OR_SCHOLARLY_VALIDATION",
+    "APPLICATION_TRANSCRIPT_FORMAT_DOCUMENTATION_OR_METHODOLOGY_CHANGE",
+    "LATER_PILOT",
+    "GIT_OPERATION",
+    "PUBLICATION_OR_EXTERNAL_TRANSMISSION",
+    "BROADER_OPERATIONAL_ADOPTION"
+  ]
+}

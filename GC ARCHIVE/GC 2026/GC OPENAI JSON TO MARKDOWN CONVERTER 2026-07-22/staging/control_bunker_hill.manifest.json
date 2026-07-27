@@ -1,0 +1,1497 @@
+{
+  "authorized_for_gc_text_files": false,
+  "citation_summary": {
+    "all_primary_metadata_url_count": 46,
+    "expected_inline_source_url_count": 46,
+    "resolved_wrapper_count": 84,
+    "unresolved_wrapper_count": 0,
+    "wrapper_count": 84
+  },
+  "conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+  "converter_version": "0.1.0-prototype",
+  "create_time": 1784656183.280035,
+  "current_node": "039dd07a-88c6-404e-9106-7627dde47772",
+  "default_model_slug": "gpt-5-6-thinking",
+  "diagnostics": {
+    "active_branch_node_count": 32,
+    "excluded_nodes": [
+      {
+        "node_id": "client-created-root",
+        "reason": "no_message"
+      },
+      {
+        "node_id": "877dc99b-0b5a-4e26-8b9f-8ea7610f9f3f",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "266fd58a-28c6-431f-87c7-16420a09d761",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "6befb8ca-22eb-4cab-b18a-4acf7217a7e3",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "afcc7ebe-3881-48a4-ba79-1e997fb2696b",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "3de47c1b-7f6b-4533-a9af-88115d68112c",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "d198aabf-a1a6-413d-bd69-8ca5ae458f54",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "cee17c3a-01d7-4871-b519-2fa774e7df6f",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "f82a7262-5a49-43ca-9028-d01dd0149e04",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "721508db-7bcb-4adb-8517-0a9060b23b68",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "f503d5f5-78de-4c72-b037-3e66314b79e0",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "592e878b-a8c4-42fb-b3ae-681ff160494d",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "49a71706-f16a-47c3-bcea-935432c7056e",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "72dc895e-4b34-40c8-b00c-c846afc1674e",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "abd2a90b-d843-4578-b0aa-e86b845cb70d",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "eac9cb67-5d66-4948-87ae-27cdf8325e51",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "7467e56f-5323-4ad5-bef5-d921ae16f304",
+        "reason": "hidden_content_type:reasoning_recap"
+      }
+    ],
+    "excluded_reason_counts": {
+      "hidden_content_type:reasoning_recap": 6,
+      "hidden_content_type:thoughts": 10,
+      "no_message": 1
+    },
+    "unsupported_visible_parts": [],
+    "visible_message_count": 15
+  },
+  "generated_at_utc": "2026-07-22T23:56:11.055402Z",
+  "message_inventory": [
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656181.874,
+      "index": 0,
+      "model_slug": null,
+      "node_id": "1d4084df-8e74-47c1-aaed-50c565cad89f",
+      "rendered_characters": 34,
+      "role": "user",
+      "source_characters": 34
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com",
+          "https://www.war.gov/News/Feature-Stories/Story/Article/4211509/commemorating-the-250th-anniversary-of-the-battle-of-bunker-hill/?utm_source=chatgpt.com"
+        ],
+        "expected_inline_source_urls": [
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com",
+          "https://www.war.gov/News/Feature-Stories/Story/Article/4211509/commemorating-the-250th-anniversary-of-the-battle-of-bunker-hill/?utm_source=chatgpt.com"
+        ],
+        "rendered_inline_source_urls": [
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com",
+          "https://www.war.gov/News/Feature-Stories/Story/Article/4211509/commemorating-the-250th-anniversary-of-the-battle-of-bunker-hill/?utm_source=chatgpt.com"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn152079image1",
+            "kind": "i",
+            "method": "sequential_content_reference",
+            "rendered": "[![Commemorating the 250th Anniversary of the Battle of Bunker Hill > U.S. Department of War > Story | U.S. Department of War](https://images.openai.com/static-rsc-4/s8Ym_0oGbZ38cMLmWJngP-e5Bj5yP2cEAnLKfR0EoFSNVdMDEareAgaOhmBbrWsyNP3GL5ZqXqWtlmibQ_Wjzr1ltR20U0kxbhMpn9kusEIMZL-EQsKeC3W1ESHWMu3jy1JJW67JRmHYfTlp0SBRQsFvGBNV4Mwuh9zpQiQCldE?purpose=inline)](https://www.war.gov/News/Feature-Stories/Story/Article/4211509/commemorating-the-250th-anniversary-of-the-battle-of-bunker-hill/?utm_source=chatgpt.com)",
+            "urls": [
+              "https://www.war.gov/News/Feature-Stories/Story/Article/4211509/commemorating-the-250th-anniversary-of-the-battle-of-bunker-hill/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn152079search0turn152079search1turn152079search2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn152079search1turn152079search2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn152079search1turn152079news21",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn152079search2turn152079search3turn152079news21",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 5,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 5
+      },
+      "content_type": "text",
+      "create_time": 1784656191.21797,
+      "index": 1,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "626960db-bd8c-4886-95b5-f2d74d5f3603",
+      "rendered_characters": 2290,
+      "role": "assistant",
+      "source_characters": 1561
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656288.26,
+      "index": 2,
+      "model_slug": null,
+      "node_id": "c7190fff-d499-4714-bea2-93f952a01e84",
+      "rendered_characters": 60,
+      "role": "user",
+      "source_characters": 60
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656289.875386,
+      "index": 3,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "f1b1f5b2-f2fc-4dee-a739-249acf2f24bb",
+      "rendered_characters": 169,
+      "role": "assistant",
+      "source_characters": 169
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/",
+          "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text",
+          "https://tse3.mm.bing.net/th/id/OIP.V6GNf9G20Dya1OsORRUongHaIb?r=0&pid=Api",
+          "https://www.loc.gov/resource/g3764b.ar090900/?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+          "https://www.nps.gov/articles/000/william-prescott.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com"
+        ],
+        "expected_inline_source_urls": [
+          "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/",
+          "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text",
+          "https://tse3.mm.bing.net/th/id/OIP.V6GNf9G20Dya1OsORRUongHaIb?r=0&pid=Api",
+          "https://www.loc.gov/resource/g3764b.ar090900/?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+          "https://www.nps.gov/articles/000/william-prescott.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com"
+        ],
+        "rendered_inline_source_urls": [
+          "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/",
+          "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text",
+          "https://tse3.mm.bing.net/th/id/OIP.V6GNf9G20Dya1OsORRUongHaIb?r=0&pid=Api",
+          "https://www.loc.gov/resource/g3764b.ar090900/?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+          "https://www.nps.gov/articles/000/william-prescott.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn331167image0",
+            "kind": "i",
+            "method": "sequential_content_reference",
+            "rendered": "[![A plan of the action at Bunkers-Hill, on the 17th. of June, 1775 ...](https://tse3.mm.bing.net/th/id/OIP.V6GNf9G20Dya1OsORRUongHaIb?r=0&pid=Api)](https://www.loc.gov/resource/g3764b.ar090900/?utm_source=chatgpt.com)",
+            "urls": [
+              "https://tse3.mm.bing.net/th/id/OIP.V6GNf9G20Dya1OsORRUongHaIb?r=0&pid=Api",
+              "https://www.loc.gov/resource/g3764b.ar090900/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn447381search1turn273373view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view2turn721677view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([U.S. Army Center of Military History](https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/))",
+            "urls": [
+              "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view0turn721677view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn447381search3turn273373view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn447381search4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view4turn273373view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([NPGallery](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text))",
+            "urls": [
+              "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view4turn721677view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([NPGallery](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text))",
+            "urls": [
+              "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view0turn273373view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn721677view0turn447381search11",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([NPGallery](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text))",
+            "urls": [
+              "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text"
+            ]
+          },
+          {
+            "internal_reference": "turn721677view0turn721677view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/bunker-hill-battlefield.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/bunker-hill-battlefield.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn721677view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn721677view0turn273373view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn721677view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn721677view4turn273373view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view4turn721677view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([NPGallery](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text))",
+            "urls": [
+              "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view4turn721677view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([NPGallery](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text))",
+            "urls": [
+              "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view4turn273373view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([NPGallery](https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text))",
+            "urls": [
+              "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text"
+            ]
+          },
+          {
+            "internal_reference": "turn447381search1turn273373view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view1turn721677view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/bunker-hill-battlefield.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/bunker-hill-battlefield.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn903873search0turn721677view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/william-prescott.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/william-prescott.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn721677view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn273373view2turn273373view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([U.S. Army Center of Military History](https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/))",
+            "urls": [
+              "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 26,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 26
+      },
+      "content_type": "text",
+      "create_time": 1784656330.0262,
+      "index": 4,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "6055763c-d0aa-4077-94c3-15692f915c44",
+      "rendered_characters": 16647,
+      "role": "assistant",
+      "source_characters": 14994
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656475.492,
+      "index": 5,
+      "model_slug": null,
+      "node_id": "8a25d35e-125e-4eb6-9eb4-7043b253cfb2",
+      "rendered_characters": 65,
+      "role": "user",
+      "source_characters": 65
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://home.nps.gov/articles/000/revolutionary-war-diary-of-moses-sleeper.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.bostonglobe.com/2025/06/17/arts/battle-bunker-hill-ken-burns/?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=imargtegqnnstfvg&utm_source=chatgpt.com",
+          "https://www.nps.gov/cowp/learn/historyculture/revolutionary-war-timeline.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com"
+        ],
+        "expected_inline_source_urls": [
+          "https://home.nps.gov/articles/000/revolutionary-war-diary-of-moses-sleeper.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.bostonglobe.com/2025/06/17/arts/battle-bunker-hill-ken-burns/?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=imargtegqnnstfvg&utm_source=chatgpt.com",
+          "https://www.nps.gov/cowp/learn/historyculture/revolutionary-war-timeline.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com"
+        ],
+        "rendered_inline_source_urls": [
+          "https://home.nps.gov/articles/000/revolutionary-war-diary-of-moses-sleeper.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.bostonglobe.com/2025/06/17/arts/battle-bunker-hill-ken-burns/?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=imargtegqnnstfvg&utm_source=chatgpt.com",
+          "https://www.nps.gov/cowp/learn/historyculture/revolutionary-war-timeline.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn993880image3",
+            "kind": "i",
+            "method": "sequential_content_reference",
+            "rendered": "[![PBS releases clip of Ken Burns's American Revolution documentary](https://images.openai.com/static-rsc-4/wT0orz_s71b5SA3vD9tojsZVZ1H7t0YPHk4X3rnSAgF4SPMfUGQuhsQFREJcVVsT0C5WFfmylxeujQBFnCOa6oWz87x9PvyjSB_oEY8g1r_LCl4DUKf_kjp1izOtlnhw8hNhomawxH7sFMKWWyLAoFuHcJFDPoDk7c9q02Ckc28?purpose=inline)](https://www.bostonglobe.com/2025/06/17/arts/battle-bunker-hill-ken-burns/?utm_source=chatgpt.com)",
+            "urls": [
+              "https://www.bostonglobe.com/2025/06/17/arts/battle-bunker-hill-ken-burns/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search2turn993880search9",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search5turn993880search8",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search5",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search5",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search8turn993880search11turn993880search17",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search9",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search1turn993880search18",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search1turn993880search8",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/articles/000/revolutionary-war-diary-of-moses-sleeper.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/articles/000/revolutionary-war-diary-of-moses-sleeper.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search4turn993880search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search2turn993880search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search6turn993880search17",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=imargtegqnnstfvg&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=imargtegqnnstfvg&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search0turn993880search5",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/cowp/learn/historyculture/revolutionary-war-timeline.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/cowp/learn/historyculture/revolutionary-war-timeline.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn993880search8turn407439search17",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 21,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 21
+      },
+      "content_type": "text",
+      "create_time": 1784656491.013295,
+      "index": 6,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "4884df5f-0159-4fc5-a512-07b3161dd8ed",
+      "rendered_characters": 9615,
+      "role": "assistant",
+      "source_characters": 7660
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656580.074,
+      "index": 7,
+      "model_slug": null,
+      "node_id": "b83e11e2-e227-4501-93d3-bbc00e9fc305",
+      "rendered_characters": 56,
+      "role": "user",
+      "source_characters": 56
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656581.588099,
+      "index": 8,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "37e6b09b-ca37-43a8-b6d8-f46222100e09",
+      "rendered_characters": 197,
+      "role": "assistant",
+      "source_characters": 197
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+          "https://npshistory.com/publications/long/newsletter/v7n1.pdf?utm_source=chatgpt.com",
+          "https://online.ucpress.edu/tph/article/25/2/55/89724/Commemoration-Public-Art-and-the-Changing-Meaning",
+          "https://www.jstor.org/stable/1842096?utm_source=chatgpt.com",
+          "https://www.kirkusreviews.com/book-reviews/james-l-nelson/fire-and-sword/?utm_source=chatgpt.com",
+          "https://www.kirkusreviews.com/book-reviews/paul-lockhart/whites-their-eyes-bunker-hill-washington/?utm_source=chatgpt.com",
+          "https://www.loc.gov/item/02002992/?utm_source=chatgpt.com",
+          "https://www.masshist.org/features/bunker-hill/guidebhbib?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+          "https://www.nps.gov/articles/000/salem-poor-patriot-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-burning-of-charlestown.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/media/video/view.htm?id=07158666-b589-4891-ad9a-b83fc974c88c&utm_source=chatgpt.com",
+          "https://www.nps.gov/planyourvisit/event-details.htm?id=8998A4C5-0403-DEF9-3406E72D7E228FE7&utm_source=chatgpt.com"
+        ],
+        "expected_inline_source_urls": [
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+          "https://npshistory.com/publications/long/newsletter/v7n1.pdf?utm_source=chatgpt.com",
+          "https://online.ucpress.edu/tph/article/25/2/55/89724/Commemoration-Public-Art-and-the-Changing-Meaning",
+          "https://www.jstor.org/stable/1842096?utm_source=chatgpt.com",
+          "https://www.kirkusreviews.com/book-reviews/james-l-nelson/fire-and-sword/?utm_source=chatgpt.com",
+          "https://www.kirkusreviews.com/book-reviews/paul-lockhart/whites-their-eyes-bunker-hill-washington/?utm_source=chatgpt.com",
+          "https://www.loc.gov/item/02002992/?utm_source=chatgpt.com",
+          "https://www.masshist.org/features/bunker-hill/guidebhbib?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+          "https://www.nps.gov/articles/000/salem-poor-patriot-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-burning-of-charlestown.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/media/video/view.htm?id=07158666-b589-4891-ad9a-b83fc974c88c&utm_source=chatgpt.com",
+          "https://www.nps.gov/planyourvisit/event-details.htm?id=8998A4C5-0403-DEF9-3406E72D7E228FE7&utm_source=chatgpt.com"
+        ],
+        "rendered_inline_source_urls": [
+          "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+          "https://npshistory.com/publications/long/newsletter/v7n1.pdf?utm_source=chatgpt.com",
+          "https://online.ucpress.edu/tph/article/25/2/55/89724/Commemoration-Public-Art-and-the-Changing-Meaning",
+          "https://www.jstor.org/stable/1842096?utm_source=chatgpt.com",
+          "https://www.kirkusreviews.com/book-reviews/james-l-nelson/fire-and-sword/?utm_source=chatgpt.com",
+          "https://www.kirkusreviews.com/book-reviews/paul-lockhart/whites-their-eyes-bunker-hill-washington/?utm_source=chatgpt.com",
+          "https://www.loc.gov/item/02002992/?utm_source=chatgpt.com",
+          "https://www.masshist.org/features/bunker-hill/guidebhbib?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+          "https://www.nps.gov/articles/000/salem-poor-patriot-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/the-burning-of-charlestown.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/media/video/view.htm?id=07158666-b589-4891-ad9a-b83fc974c88c&utm_source=chatgpt.com",
+          "https://www.nps.gov/planyourvisit/event-details.htm?id=8998A4C5-0403-DEF9-3406E72D7E228FE7&utm_source=chatgpt.com"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn802852search0turn338824view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn608595search0turn608595search2turn608595search11turn608595search55",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([The Library of Congress](https://www.loc.gov/item/02002992/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.loc.gov/item/02002992/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn338824view0turn338824view1turn608595search14turn608595search20",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn202587search4turn202587search23",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Massachusetts Historical Society](https://www.masshist.org/features/bunker-hill/guidebhbib?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.masshist.org/features/bunker-hill/guidebhbib?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn202587search1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([JSTOR](https://www.jstor.org/stable/1842096?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.jstor.org/stable/1842096?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn338824view4turn202587search4turn885300search14",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm))",
+            "urls": [
+              "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn885300search9",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn885300search3turn885300search4turn885300search7",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Kirkus Reviews](https://www.kirkusreviews.com/book-reviews/paul-lockhart/whites-their-eyes-bunker-hill-washington/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.kirkusreviews.com/book-reviews/paul-lockhart/whites-their-eyes-bunker-hill-washington/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn885300search1turn885300search2turn202587search0turn202587search22",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Kirkus Reviews](https://www.kirkusreviews.com/book-reviews/james-l-nelson/fire-and-sword/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.kirkusreviews.com/book-reviews/james-l-nelson/fire-and-sword/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn802852search29turn338824view5turn802852search32",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([NPS History](https://npshistory.com/publications/long/newsletter/v7n1.pdf?utm_source=chatgpt.com))",
+            "urls": [
+              "https://npshistory.com/publications/long/newsletter/v7n1.pdf?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn544867search0turn544867search2turn544867search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/salem-poor-patriot-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/salem-poor-patriot-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn826268search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-burning-of-charlestown.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-burning-of-charlestown.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn338824view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn338824view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([University of California Press](https://online.ucpress.edu/tph/article/25/2/55/89724/Commemoration-Public-Art-and-the-Changing-Meaning))",
+            "urls": [
+              "https://online.ucpress.edu/tph/article/25/2/55/89724/Commemoration-Public-Art-and-the-Changing-Meaning"
+            ]
+          },
+          {
+            "internal_reference": "turn826268search12turn826268search13",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/media/video/view.htm?id=07158666-b589-4891-ad9a-b83fc974c88c&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/media/video/view.htm?id=07158666-b589-4891-ad9a-b83fc974c88c&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn826268search2turn826268news21",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/planyourvisit/event-details.htm?id=8998A4C5-0403-DEF9-3406E72D7E228FE7&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/planyourvisit/event-details.htm?id=8998A4C5-0403-DEF9-3406E72D7E228FE7&utm_source=chatgpt.com"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 16,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 16
+      },
+      "content_type": "text",
+      "create_time": 1784656639.311043,
+      "index": 9,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "dbf85d53-b30d-4866-b06b-742bfa6f7c8c",
+      "rendered_characters": 18889,
+      "role": "assistant",
+      "source_characters": 17884
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656886.64,
+      "index": 10,
+      "model_slug": null,
+      "node_id": "593b6236-9dd1-4482-bb08-014ce8272228",
+      "rendered_characters": 87,
+      "role": "user",
+      "source_characters": 87
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784656887.556663,
+      "index": 11,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "268c1e12-69af-4434-9b5a-08f6d3ef4d09",
+      "rendered_characters": 166,
+      "role": "assistant",
+      "source_characters": 166
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://academic.oup.com/ahr/article-abstract/1/3/401/124626?utm_source=chatgpt.com",
+          "https://catalog.hathitrust.org/Record/000362305?utm_source=chatgpt.com",
+          "https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com",
+          "https://en.wikipedia.org/wiki/Bibliography_of_the_American_Revolutionary_War?utm_source=chatgpt.com",
+          "https://history.army.mil/portals/143/Images/Publications/catalog/70-6-1.pdf?utm_source=chatgpt.com",
+          "https://search.worldcat.org/title/History-of-Bunker-Hill-battle-%3A-with-a-plan/oclc/3554258?utm_source=chatgpt.com",
+          "https://www.masshist.org/publications/adams-papers/index.php/volume/PJA03/pageid/PJA03p43?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/bhma.htm",
+          "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+          "https://www.nps.gov/articles/000/bunker-hill-memory.htm",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/quintal-patriotsofcolor.htm",
+          "https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf"
+        ],
+        "expected_inline_source_urls": [
+          "https://academic.oup.com/ahr/article-abstract/1/3/401/124626?utm_source=chatgpt.com",
+          "https://catalog.hathitrust.org/Record/000362305?utm_source=chatgpt.com",
+          "https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com",
+          "https://en.wikipedia.org/wiki/Bibliography_of_the_American_Revolutionary_War?utm_source=chatgpt.com",
+          "https://history.army.mil/portals/143/Images/Publications/catalog/70-6-1.pdf?utm_source=chatgpt.com",
+          "https://search.worldcat.org/title/History-of-Bunker-Hill-battle-%3A-with-a-plan/oclc/3554258?utm_source=chatgpt.com",
+          "https://www.masshist.org/publications/adams-papers/index.php/volume/PJA03/pageid/PJA03p43?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/bhma.htm",
+          "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+          "https://www.nps.gov/articles/000/bunker-hill-memory.htm",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/quintal-patriotsofcolor.htm",
+          "https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf"
+        ],
+        "rendered_inline_source_urls": [
+          "https://academic.oup.com/ahr/article-abstract/1/3/401/124626?utm_source=chatgpt.com",
+          "https://catalog.hathitrust.org/Record/000362305?utm_source=chatgpt.com",
+          "https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com",
+          "https://en.wikipedia.org/wiki/Bibliography_of_the_American_Revolutionary_War?utm_source=chatgpt.com",
+          "https://history.army.mil/portals/143/Images/Publications/catalog/70-6-1.pdf?utm_source=chatgpt.com",
+          "https://search.worldcat.org/title/History-of-Bunker-Hill-battle-%3A-with-a-plan/oclc/3554258?utm_source=chatgpt.com",
+          "https://www.masshist.org/publications/adams-papers/index.php/volume/PJA03/pageid/PJA03p43?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/bhma.htm",
+          "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+          "https://www.nps.gov/articles/000/bunker-hill-memory.htm",
+          "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/bost/learn/historyculture/quintal-patriotsofcolor.htm",
+          "https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn793639search10turn793639search22turn878034search16",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Massachusetts Historical Society](https://www.masshist.org/publications/adams-papers/index.php/volume/PJA03/pageid/PJA03p43?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.masshist.org/publications/adams-papers/index.php/volume/PJA03/pageid/PJA03p43?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn820669view0turn974015view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Westfield State University](https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf))",
+            "urls": [
+              "https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf"
+            ]
+          },
+          {
+            "internal_reference": "turn820669view3turn820669view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/bhma.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/bhma.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn793639search41",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([WorldCat](https://search.worldcat.org/title/History-of-Bunker-Hill-battle-%3A-with-a-plan/oclc/3554258?utm_source=chatgpt.com))",
+            "urls": [
+              "https://search.worldcat.org/title/History-of-Bunker-Hill-battle-%3A-with-a-plan/oclc/3554258?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn878034search3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([HathiTrust Digital Library](https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com))",
+            "urls": [
+              "https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn820669view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn878034search0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([OUP Academic](https://academic.oup.com/ahr/article-abstract/1/3/401/124626?utm_source=chatgpt.com))",
+            "urls": [
+              "https://academic.oup.com/ahr/article-abstract/1/3/401/124626?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn878034search3turn793639search48",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([HathiTrust Digital Library](https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com))",
+            "urls": [
+              "https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn878034search2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([HathiTrust Digital Library](https://catalog.hathitrust.org/Record/000362305?utm_source=chatgpt.com))",
+            "urls": [
+              "https://catalog.hathitrust.org/Record/000362305?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn614091search0turn614091search2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn793639search44turn878034search5",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([U.S. Army Center of Military History](https://history.army.mil/portals/143/Images/Publications/catalog/70-6-1.pdf?utm_source=chatgpt.com))",
+            "urls": [
+              "https://history.army.mil/portals/143/Images/Publications/catalog/70-6-1.pdf?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn820669view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/bunker-hill-memory.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/bunker-hill-memory.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn820669view0turn974015view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Westfield State University](https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf))",
+            "urls": [
+              "https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf"
+            ]
+          },
+          {
+            "internal_reference": "turn820669view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/bost/learn/historyculture/quintal-patriotsofcolor.htm))",
+            "urls": [
+              "https://www.nps.gov/bost/learn/historyculture/quintal-patriotsofcolor.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn671539search33turn878034news39",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Wikipedia](https://en.wikipedia.org/wiki/Bibliography_of_the_American_Revolutionary_War?utm_source=chatgpt.com))",
+            "urls": [
+              "https://en.wikipedia.org/wiki/Bibliography_of_the_American_Revolutionary_War?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn820669view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/bunker-hill-memory.htm))",
+            "urls": [
+              "https://www.nps.gov/articles/000/bunker-hill-memory.htm"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 16,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 16
+      },
+      "content_type": "text",
+      "create_time": 1784656961.059726,
+      "index": 12,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "55ed135e-a04d-49b3-a5b7-8bc31ccc9773",
+      "rendered_characters": 16845,
+      "role": "assistant",
+      "source_characters": 15628
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784657186.152,
+      "index": 13,
+      "model_slug": null,
+      "node_id": "fa6342c6-381f-4245-b1d4-e2d9a7e55f6c",
+      "rendered_characters": 1846,
+      "role": "user",
+      "source_characters": 1846
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784657187.358853,
+      "index": 14,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "039dd07a-88c6-404e-9106-7627dde47772",
+      "rendered_characters": 5821,
+      "role": "assistant",
+      "source_characters": 5821
+    }
+  ],
+  "output": {
+    "manifest_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/control_bunker_hill.manifest.json",
+    "markdown_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/control_bunker_hill.md",
+    "markdown_sha256": "9522a5a6fe71a7349bfad2d503264cfb5ec9529bd7a971ca31f06634e2ba1f8a",
+    "markdown_size_bytes": 73431
+  },
+  "prototype_status": "PASS",
+  "source": {
+    "export_directory": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52",
+    "source_shard": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/conversations-018.json",
+    "source_shard_sha256_after": "72c48d70b92dfe11c90ff4565a2548667e888b6ccda4a6783d0fc5659f649322",
+    "source_shard_sha256_before": "72c48d70b92dfe11c90ff4565a2548667e888b6ccda4a6783d0fc5659f649322",
+    "source_unchanged": true,
+    "source_zip": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+    "source_zip_sha256_after": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+    "source_zip_sha256_before": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92"
+  },
+  "title": "Battle of Bunker Hill",
+  "update_time": 1784658377.387081,
+  "validation": {
+    "citation_fidelity": "PRESERVED",
+    "content_fidelity": "EXACT",
+    "conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+    "expected_inline_source_urls": [
+      "https://academic.oup.com/ahr/article-abstract/1/3/401/124626?utm_source=chatgpt.com",
+      "https://catalog.hathitrust.org/Record/000362305?utm_source=chatgpt.com",
+      "https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com",
+      "https://en.wikipedia.org/wiki/Bibliography_of_the_American_Revolutionary_War?utm_source=chatgpt.com",
+      "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/",
+      "https://history.army.mil/portals/143/Images/Publications/catalog/70-6-1.pdf?utm_source=chatgpt.com",
+      "https://home.nps.gov/articles/000/revolutionary-war-diary-of-moses-sleeper.htm?utm_source=chatgpt.com",
+      "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+      "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text",
+      "https://npshistory.com/publications/long/newsletter/v7n1.pdf?utm_source=chatgpt.com",
+      "https://online.ucpress.edu/tph/article/25/2/55/89724/Commemoration-Public-Art-and-the-Changing-Meaning",
+      "https://search.worldcat.org/title/History-of-Bunker-Hill-battle-%3A-with-a-plan/oclc/3554258?utm_source=chatgpt.com",
+      "https://tse3.mm.bing.net/th/id/OIP.V6GNf9G20Dya1OsORRUongHaIb?r=0&pid=Api",
+      "https://www.bostonglobe.com/2025/06/17/arts/battle-bunker-hill-ken-burns/?utm_source=chatgpt.com",
+      "https://www.jstor.org/stable/1842096?utm_source=chatgpt.com",
+      "https://www.kirkusreviews.com/book-reviews/james-l-nelson/fire-and-sword/?utm_source=chatgpt.com",
+      "https://www.kirkusreviews.com/book-reviews/paul-lockhart/whites-their-eyes-bunker-hill-washington/?utm_source=chatgpt.com",
+      "https://www.loc.gov/item/02002992/?utm_source=chatgpt.com",
+      "https://www.loc.gov/resource/g3764b.ar090900/?utm_source=chatgpt.com",
+      "https://www.masshist.org/features/bunker-hill/guidebhbib?utm_source=chatgpt.com",
+      "https://www.masshist.org/publications/adams-papers/index.php/volume/PJA03/pageid/PJA03p43?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/bhma.htm",
+      "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+      "https://www.nps.gov/articles/000/bunker-hill-memory.htm",
+      "https://www.nps.gov/articles/000/salem-poor-patriot-of-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+      "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/the-burning-of-charlestown.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/william-prescott.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/bunker-hill-battlefield.htm",
+      "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=imargtegqnnstfvg&utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/quintal-patriotsofcolor.htm",
+      "https://www.nps.gov/cowp/learn/historyculture/revolutionary-war-timeline.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/media/video/view.htm?id=07158666-b589-4891-ad9a-b83fc974c88c&utm_source=chatgpt.com",
+      "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/planyourvisit/event-details.htm?id=8998A4C5-0403-DEF9-3406E72D7E228FE7&utm_source=chatgpt.com",
+      "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com",
+      "https://www.war.gov/News/Feature-Stories/Story/Article/4211509/commemorating-the-250th-anniversary-of-the-battle-of-bunker-hill/?utm_source=chatgpt.com",
+      "https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf"
+    ],
+    "expected_message_count": 15,
+    "expected_roles": [
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant"
+    ],
+    "missing_expected_source_urls": [],
+    "observed_message_count": 15,
+    "observed_roles": [
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant"
+    ],
+    "rendered_source_urls": [
+      "https://academic.oup.com/ahr/article-abstract/1/3/401/124626?utm_source=chatgpt.com",
+      "https://catalog.hathitrust.org/Record/000362305?utm_source=chatgpt.com",
+      "https://catalog.hathitrust.org/Record/002907875?utm_source=chatgpt.com",
+      "https://en.wikipedia.org/wiki/Bibliography_of_the_American_Revolutionary_War?utm_source=chatgpt.com",
+      "https://history.army.mil/Research/Reference-Topics/Army-Campaigns/Brief-Summaries/Revolutionary-War-Campaigns/",
+      "https://history.army.mil/portals/143/Images/Publications/catalog/70-6-1.pdf?utm_source=chatgpt.com",
+      "https://home.nps.gov/articles/000/revolutionary-war-diary-of-moses-sleeper.htm?utm_source=chatgpt.com",
+      "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+      "https://home.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://npgallery.nps.gov/NRHP/GetAsset/NHLS/66000138_text",
+      "https://npshistory.com/publications/long/newsletter/v7n1.pdf?utm_source=chatgpt.com",
+      "https://online.ucpress.edu/tph/article/25/2/55/89724/Commemoration-Public-Art-and-the-Changing-Meaning",
+      "https://search.worldcat.org/title/History-of-Bunker-Hill-battle-%3A-with-a-plan/oclc/3554258?utm_source=chatgpt.com",
+      "https://tse3.mm.bing.net/th/id/OIP.V6GNf9G20Dya1OsORRUongHaIb?r=0&pid=Api",
+      "https://www.bostonglobe.com/2025/06/17/arts/battle-bunker-hill-ken-burns/?utm_source=chatgpt.com",
+      "https://www.jstor.org/stable/1842096?utm_source=chatgpt.com",
+      "https://www.kirkusreviews.com/book-reviews/james-l-nelson/fire-and-sword/?utm_source=chatgpt.com",
+      "https://www.kirkusreviews.com/book-reviews/paul-lockhart/whites-their-eyes-bunker-hill-washington/?utm_source=chatgpt.com",
+      "https://www.loc.gov/item/02002992/?utm_source=chatgpt.com",
+      "https://www.loc.gov/resource/g3764b.ar090900/?utm_source=chatgpt.com",
+      "https://www.masshist.org/features/bunker-hill/guidebhbib?utm_source=chatgpt.com",
+      "https://www.masshist.org/publications/adams-papers/index.php/volume/PJA03/pageid/PJA03p43?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/bhma.htm",
+      "https://www.nps.gov/articles/000/breeds-v-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/bunker-hill-changing-memories.htm",
+      "https://www.nps.gov/articles/000/bunker-hill-memory.htm",
+      "https://www.nps.gov/articles/000/salem-poor-patriot-of-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/siege-of-boston-overview.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm",
+      "https://www.nps.gov/articles/000/the-battle-of-bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/the-burning-of-charlestown.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/william-prescott.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/bunker-hill-battlefield.htm",
+      "https://www.nps.gov/articles/bunker-hill-battlefield.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=imargtegqnnstfvg&utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/bhm.htm?ms=liorg&utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/bhm.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/bost/learn/historyculture/quintal-patriotsofcolor.htm",
+      "https://www.nps.gov/cowp/learn/historyculture/revolutionary-war-timeline.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/media/video/view.htm?id=07158666-b589-4891-ad9a-b83fc974c88c&utm_source=chatgpt.com",
+      "https://www.nps.gov/places/breeds-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/places/bunker-hill.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/planyourvisit/event-details.htm?id=8998A4C5-0403-DEF9-3406E72D7E228FE7&utm_source=chatgpt.com",
+      "https://www.nps.gov/waro/learn/historyculture/timeline-of-the-war-for-independence.htm?utm_source=chatgpt.com",
+      "https://www.war.gov/News/Feature-Stories/Story/Article/4211509/commemorating-the-250th-anniversary-of-the-battle-of-bunker-hill/?utm_source=chatgpt.com",
+      "https://www.westfield.ma.edu/historical-journal/wp-content/uploads/2018/06/Cray-winter-2001-combined.pdf"
+    ],
+    "unresolved_citation_wrapper_count": 0,
+    "unresolved_internal_reference_count": 0,
+    "validation_pass": true
+  },
+  "visible_model_slugs": [
+    "gpt-5-6-thinking"
+  ]
+}

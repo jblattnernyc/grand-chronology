@@ -1,0 +1,154 @@
+{
+  "record_type": "gc_openai_export_stager_pilot2_closeout_final_preservation_comparison",
+  "schema_version": "1.0",
+  "compared_at_utc": "2026-07-25T00:48:18.408105Z",
+  "result": "PASS",
+  "pilot_identifier": "PILOT_2_MUSICAL_PROTOLANGUAGE_6a5ae2cb-6884-83ea-963a-30f9786df86b",
+  "owner_decision": "APPROVED_AS_WRITTEN",
+  "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE",
+  "pilot_status": "CLOSED",
+  "authorized_output_boundary": {
+    "authorized_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/PILOT 2 - MUSICAL PROTOLANGUAGE - 6a5ae2cb-6884-83ea-963a-30f9786df86b",
+    "boundary_violation_count": 0,
+    "new_records_are_additive": true
+  },
+  "existing_pilot2_evidence_preservation": {
+    "pre_closeout_existing_file_count": 27,
+    "original_pilot_file_count": 19,
+    "human_review_file_count": 8,
+    "existing_file_difference_count": 0,
+    "original_pilot_checksum_manifest": {
+      "path": "CHECKSUMS.sha256",
+      "sha256": "280da89593f19a18a82024538045a618ad3b97b6fed59601ac9404809797f574",
+      "entries_verified": 18,
+      "verification_result": "PASS"
+    },
+    "human_review_checksum_manifest": {
+      "path": "HUMAN_REVIEW_CHECKSUMS.sha256",
+      "sha256": "da25efe91da22a14e0547379b98a2abd780b143e7bef14c6fc2a5ddb850cd93f",
+      "entries_verified": 7,
+      "verification_result": "PASS"
+    },
+    "pre_human_review_existing_evidence_manifest": {
+      "path": "PRE_HUMAN_REVIEW_PILOT_EVIDENCE.sha256",
+      "sha256": "dbcab86b9e4a191c75bc846a41c17996867e36eb85daaa09eee6dfcd9a4a7280",
+      "entries_verified": 19,
+      "verification_result": "PASS"
+    },
+    "package_checksum_entries_verified": 4,
+    "package_checksum_verification": "PASS",
+    "stager_manifest_sha256": "be504d2400737b789ee9c0cb1a6e97463bdaca685c98fd3130999324281ec5cf",
+    "stager_transcript_sha256": "e7536c22e267fd2855d9c2955016434cc9508d587543c71030004b057f097e54"
+  },
+  "protected_baseline_comparison": {
+    "baseline": "PRE_PILOT_PRESERVATION_BASELINE.json",
+    "checked_entry_count": 1334,
+    "difference_count": 0,
+    "differences": [],
+    "result": "PASS",
+    "overall_combined_sha256": "bca010354ec275bc9ee902ffd5174df5354540016bde4bdaa12c6629d4c9fa9f",
+    "verified_categories": {
+      "archived_markdown_and_text_transcripts": 436,
+      "complete_closed_pilot1_evidence": 29,
+      "completed_methodology_adoption_evidence": 12,
+      "completed_phase1_through_phase5_evidence": 582,
+      "exact_archived_comparison_reference": 1,
+      "exact_authorized_source_zip": 1,
+      "gc_text_files_nontranscript_content": 86,
+      "methodology_instructions_and_repository_skill": 5,
+      "protected_runner_verifier_nlp_mcp_source": 149,
+      "stager_complete_implementation_and_documentation": 33
+    }
+  },
+  "new_closeout_records_before_this_comparison": [
+    {
+      "path": "OWNER_CLOSEOUT_DECISION_RECEIPT.md",
+      "sha256": "0170265fc4110d14842c3edcb11bf90103fc3dd829df927e05ef3bc8a912bf52",
+      "size_bytes": 2964
+    },
+    {
+      "path": "PILOT_2_CLOSEOUT_RECORD.json",
+      "sha256": "77d5af8d58383218def245f75fe8680aad27f0e06a55652cbd08b922bea925bb",
+      "size_bytes": 4767
+    }
+  ],
+  "exact_input_confirmation": {
+    "official_export_zip": {
+      "path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+      "size_bytes": 494138962,
+      "sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+      "unchanged": true
+    },
+    "archived_comparison_transcript": {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md",
+      "size_bytes": 279608,
+      "sha256": "d1f07d69501f408b12feb19990509c733376ebd4ad338fedb5fe8b3aebb27d8d",
+      "unchanged": true
+    }
+  },
+  "git": {
+    "baseline_branch": "main",
+    "current_branch": "main",
+    "branch_unchanged": true,
+    "baseline_head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "current_head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "head_unchanged": true,
+    "baseline_tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "current_tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "baseline_tracked_diff_size_bytes": 25974,
+    "current_tracked_diff_size_bytes": 25974,
+    "tracked_diff_unchanged": true,
+    "cached_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cached_diff_size_bytes": 0,
+    "preexisting_status_unchanged": true,
+    "current_status": [
+      "M AGENTS.md",
+      "M GC_GUIDELINES.md",
+      "M README.md",
+      "M USER_GUIDE.md",
+      "?? GC APPS/GC OPENAI EXPORT STAGER/"
+    ],
+    "git_write_operation_performed": false
+  },
+  "specific_confirmations": {
+    "all_archived_transcripts_unchanged": true,
+    "archived_musical_protolanguage_transcript_unchanged": true,
+    "official_export_zip_unchanged": true,
+    "gc_text_files_nontranscript_content_unchanged": true,
+    "stager_implementation_changed": false,
+    "stager_package_unchanged": true,
+    "prior_pilot_or_human_review_record_modified": false,
+    "runner_verifier_nlp_mcp_source_unchanged": true,
+    "completed_phase1_through_phase5_evidence_unchanged": true,
+    "completed_methodology_adoption_evidence_unchanged": true,
+    "complete_closed_pilot1_evidence_unchanged": true,
+    "methodology_documentation_or_repository_skill_changed": false,
+    "spreadsheet_opened": false,
+    "spreadsheet_changed": false,
+    "database_or_index_opened": false,
+    "database_or_index_changed": false,
+    "write_under_gc_text_files": false,
+    "grand_chronology_verifier_executed": false,
+    "network_or_external_retrieval_used": false,
+    "factual_or_scholarly_review_performed": false,
+    "archive_placement_performed": false,
+    "publication_or_external_transmission_performed": false,
+    "later_pilot_conducted": false,
+    "operational_adoption_authorized": false
+  },
+  "status_at_closeout": {
+    "stager_status": "READY",
+    "conversion_fidelity_status": "EXACT",
+    "citation_status": "CLEAR",
+    "asset_status": "NOT_APPLICABLE",
+    "package_integrity_status": "VERIFIED",
+    "protocol_review_status": "CONFORMING",
+    "timestamp_convention_status": "CURRENT",
+    "session_classification": "COMPLETE_PROTOCOL_CONFORMING_SESSION",
+    "factual_review_status": "NOT_REVIEWED",
+    "archive_authorization_status": "NOT_AUTHORIZED",
+    "retention_decision": "RETAIN_PILOT_PACKAGE_AS_SUPPLEMENTAL_PRESERVATION_EVIDENCE",
+    "pilot_status": "CLOSED",
+    "operational_adoption_status": "NOT_AUTHORIZED"
+  }
+}

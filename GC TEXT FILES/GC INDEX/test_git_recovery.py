@@ -8,9 +8,11 @@ from pathlib import Path
 
 from run_git_recovery_test import (
     RecoveryError,
+    changed_historical_archive_paths,
     changed_transcript_paths,
     compare_manifests,
     find_present_excluded_paths,
+    historical_archive_manifest,
     recovery_workspace,
     redact_credentials,
     transcript_manifest,
@@ -79,8 +81,10 @@ class GitRecoveryTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             self.assertEqual(find_present_excluded_paths(root), [])
-            (root / "GC ARCHIVE").mkdir()
-            self.assertEqual(find_present_excluded_paths(root), ["GC ARCHIVE"])
+            (root / "GC PUBLIC EDITION").mkdir()
+            self.assertEqual(
+                find_present_excluded_paths(root), ["GC PUBLIC EDITION"]
+            )
 
     def test_database_validation_uses_manifest_count_and_hashes(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -186,6 +190,38 @@ class GitRecoveryTests(unittest.TestCase):
             self.assertEqual(
                 changed_transcript_paths(root),
                 ["GC TEXT FILES/GC GPT-5.6/new.md"],
+            )
+
+    def test_historical_archive_manifest_and_change_detection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(["git", "init", "-q"], cwd=root, check=True)
+            archive_file = root / "GC ARCHIVE/GC 2026/report.md"
+            archive_file.parent.mkdir(parents=True)
+            archive_file.write_text("historical report\n", encoding="utf-8")
+            subprocess.run(["git", "add", "."], cwd=root, check=True)
+            subprocess.run(
+                [
+                    "git",
+                    "-c",
+                    "user.name=Test User",
+                    "-c",
+                    "user.email=test@example.invalid",
+                    "commit",
+                    "-q",
+                    "-m",
+                    "fixture",
+                ],
+                cwd=root,
+                check=True,
+            )
+            manifest = historical_archive_manifest(root)
+            self.assertEqual(list(manifest), ["GC ARCHIVE/GC 2026/report.md"])
+            self.assertEqual(changed_historical_archive_paths(root), [])
+            archive_file.write_text("changed report\n", encoding="utf-8")
+            self.assertEqual(
+                changed_historical_archive_paths(root),
+                ["GC ARCHIVE/GC 2026/report.md"],
             )
 
 

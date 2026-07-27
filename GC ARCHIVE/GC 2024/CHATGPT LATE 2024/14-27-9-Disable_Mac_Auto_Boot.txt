@@ -1,0 +1,46 @@
+>> USER: How to I prevent my Mac from starting up when I open the lid? It is a 2019 MacBook Pro 13" with 4 Thunderbolt ports.
+
+>> ASSISTANT: To prevent your 2019 MacBook Pro 13" from automatically starting up when you open the lid, you can use the Terminal to modify this setting. Here's a step-by-step guide on how to do this:
+
+1. **Open Terminal:**
+   - You can find the Terminal application in the `Utilities` folder within your `Applications` folder, or you can search for it using Spotlight (press `Command + Space` and type "Terminal").
+
+2. **Enter the Command:**
+   - In the Terminal window, type the following command to prevent your MacBook from automatically powering on when the lid is opened:
+     ```
+     sudo nvram AutoBoot=%00
+     ```
+   - Press `Enter`. You will likely be prompted to enter your administrator password. This is the password you use to log into your Mac.
+
+3. **Restart Your Mac:**
+   - After entering the command, close the Terminal and restart your Mac to apply the changes.
+
+This command changes the NVRAM setting responsible for controlling the auto-boot feature. By setting `AutoBoot` to `%00`, you disable the feature that automatically turns on your MacBook when you open the lid.
+
+If you ever want to revert this change and allow your MacBook to auto-boot again when the lid is opened, you can use the following command in the Terminal:
+```
+sudo nvram AutoBoot=%03
+```
+This will reset the auto-boot feature to its default setting. Remember to restart your Mac after making this change to ensure it takes effect.
+
+>> USER: When I implement this, what will display on the screen upon opening the lid?
+
+>> ASSISTANT: When you implement the command to prevent your MacBook Pro from automatically starting up when you open the lid, opening the lid will not turn on the MacBook or display anything on the screen. The screen will remain off because the system does not initiate the boot process automatically.
+
+To start using the MacBook after opening the lid, you will need to manually press the power button to boot up the system. Once you do this, the MacBook will start as usual, and you will see the typical boot process, including the Apple logo and a progress bar, leading to the login screen or your desktop if you've disabled the login requirement.
+
+>> USER: Will it show the battery percentage?
+
+>> ASSISTANT: No, when you disable the auto-boot feature on your MacBook Pro and open the lid, the display will not turn on automatically to show anything, including the battery percentage. The screen will remain completely off until you manually power on the MacBook by pressing the power button.
+
+Once you power on the MacBook, you can then see the battery percentage as part of the boot process or on your desktop, depending on your system settings and battery status. If your MacBook's battery is critically low or completely depleted, it may not start immediately, and you might need to connect it to a power source before it will boot up.
+
+>> USER: Please use Web Browsing.
+
+>> ASSISTANT: When you disable the auto-boot feature on your 2019 MacBook Pro and then open the lid, the display should initially remain off. If you press the power button to wake the computer, the display will briefly show the battery level before allowing you to start the system. If the battery is very low or completely depleted, you might see a battery icon indicating the need to charge before the system can boot up properly.
+
+It's worth noting that this behavior where the battery level is shown briefly after pressing the power button, and before the system starts, is part of how the MacBook manages its power states and provides immediate feedback on battery status if the system cannot boot due to low power. This feature is intended to inform you right away if the battery charge is insufficient to power on the system, avoiding confusion about why the computer might not be starting.
+
+>> USER: After making the change, do I have to restart it or will shutting it down suffice?
+
+>> ASSISTANT: After making the change to the NVRAM settings on your MacBook Pro, simply shutting down the computer will suffice. There is no need for a restart if you are immediately going to power the system off anyway. The new setting is saved to the NVRAM instantly, so it retains the changes even when the computer is turned off. The next time you turn on your MacBook, it will adhere to the new settings you configured.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the Grand Chronology Git scope and transcript immutability."""
+"""Validate Grand Chronology Git scope and preservation immutability."""
 
 from __future__ import annotations
 
@@ -12,11 +12,11 @@ from pathlib import Path, PurePosixPath
 
 TEXT_ROOT = "GC TEXT FILES/"
 INDEX_ROOT = "GC TEXT FILES/GC INDEX/"
+ARCHIVE_ROOT = "GC ARCHIVE/"
 GENERATED_DATABASE = "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
 DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
 
 FORBIDDEN_PREFIXES = (
-    "GC ARCHIVE/",
     "GC QUEUES/",
     "GC PUBLIC EDITION/",
     "GC APPS/GC RUNNER/docs/Grand Chronology Runner v1 Builder/",
@@ -81,6 +81,10 @@ def is_transcript_path(path: str | None) -> bool:
     return PurePosixPath(path).suffix.lower() in {".md", ".txt"}
 
 
+def is_historical_archive_path(path: str | None) -> bool:
+    return bool(path and path.startswith(ARCHIVE_ROOT))
+
+
 def scope_violation(path: str) -> str | None:
     if path == GENERATED_DATABASE:
         return "generated SQLite catalog"
@@ -88,6 +92,13 @@ def scope_violation(path: str) -> str | None:
         return "excluded project tree"
 
     pure = PurePosixPath(path)
+    if path.startswith(ARCHIVE_ROOT):
+        if pure.name == ".DS_Store" or "__pycache__" in pure.parts:
+            return "disposable archive metadata or cache"
+        if pure.suffix.lower() in {".pyc", ".pyo"}:
+            return "disposable archive bytecode"
+        return None
+
     if any(component in FORBIDDEN_COMPONENTS for component in pure.parts):
         return "generated dependency or cache directory"
     if "GC AUTORUNNER" in pure.parts and "outputs" in pure.parts and "runs" in pure.parts:
@@ -132,45 +143,81 @@ def parse_name_status(data: bytes) -> list[Change]:
     return changes
 
 
-def transcript_violations(changes: list[Change]) -> tuple[list[str], int]:
+def preservation_violations(
+    changes: list[Change],
+) -> tuple[list[str], int, int]:
     violations: list[str] = []
-    additions = 0
+    transcript_additions = 0
+    archive_additions = 0
     for change in changes:
         code = change.status[:1]
         old_is_transcript = is_transcript_path(change.old_path)
         new_is_transcript = is_transcript_path(change.new_path)
         if code == "A" and new_is_transcript:
-            additions += 1
+            transcript_additions += 1
+            continue
+        old_is_archive = is_historical_archive_path(change.old_path)
+        new_is_archive = is_historical_archive_path(change.new_path)
+        if code == "A" and new_is_archive:
+            archive_additions += 1
             continue
         if old_is_transcript or new_is_transcript:
             path_text = change.new_path or change.old_path or "<unknown>"
             violations.append(f"{change.status}\t{path_text}")
-    return violations, additions
+        elif old_is_archive or new_is_archive:
+            path_text = change.new_path or change.old_path or "<unknown>"
+            violations.append(f"{change.status}\t{path_text}")
+    return violations, transcript_additions, archive_additions
 
 
 def staged_changes() -> list[Change]:
     data = run_git(
-        ["diff", "--cached", "--name-status", "-z", "--find-renames", "--", "GC TEXT FILES"]
+        [
+            "diff",
+            "--cached",
+            "--name-status",
+            "-z",
+            "--find-renames",
+            "--",
+            "GC TEXT FILES",
+            "GC ARCHIVE",
+        ]
     )
     return parse_name_status(data)
 
 
 def ranged_changes(base: str, head: str) -> list[Change]:
     data = run_git(
-        ["diff", "--name-status", "-z", "--find-renames", base, head, "--", "GC TEXT FILES"]
+        [
+            "diff",
+            "--name-status",
+            "-z",
+            "--find-renames",
+            base,
+            head,
+            "--",
+            "GC TEXT FILES",
+            "GC ARCHIVE",
+        ]
     )
     return parse_name_status(data)
 
 
 def check_immutability(base: str | None, head: str) -> int:
     changes = ranged_changes(base, head) if base else staged_changes()
-    violations, additions = transcript_violations(changes)
+    violations, transcript_additions, archive_additions = preservation_violations(
+        changes
+    )
     if violations:
-        print("Archived transcript immutability violations:", file=sys.stderr)
+        print("Preservation immutability violations:", file=sys.stderr)
         for violation in violations:
             print(f"  {violation}", file=sys.stderr)
         return 1
-    print(f"Transcript immutability check passed; permitted additions: {additions}.")
+    print(
+        "Preservation immutability check passed; "
+        f"permitted transcript additions: {transcript_additions}; "
+        f"permitted historical-archive additions: {archive_additions}."
+    )
     return 0
 
 
@@ -214,7 +261,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    immutability = subparsers.add_parser("immutability", help="Reject changes to archived transcripts")
+    immutability = subparsers.add_parser(
+        "immutability",
+        help="Reject changes to archived transcripts and historical archive records",
+    )
     immutability.add_argument("--base", help="Base Git revision; omit to inspect staged changes")
     immutability.add_argument("--head", default="HEAD", help="Head revision used with --base")
 

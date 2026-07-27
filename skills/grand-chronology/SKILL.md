@@ -24,6 +24,7 @@ Do not treat this skill as a substitute for the canonical project documents. Use
 - Handle corrections through additive errata, annotations, revised sessions, spreadsheet or SQLite metadata, supplementary documentation, or a separately created replacement session.
 - Preserve user-owned changes in a dirty worktree. Inspect `git status --short --branch` before repository edits and avoid unrelated files.
 - Keep generated reports, caches, build products, temporary exports, and scratch files outside official transcript folders.
+- Treat existing tracked files under `GC ARCHIVE` as append-only historical evidence. Permit new records, but do not modify, rename, move, or delete existing tracked archive files.
 - Rebuild generated artifacts only in locations explicitly authorized by project policy, such as `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`.
 - Do not infer permission to commit, push, create a pull request, modify GitHub settings, or run the network recovery test.
 
@@ -103,7 +104,8 @@ Do not move responsibilities between components without explicit authorization a
 - Read `GIT_RECOVERY.md` and the index-package recovery instructions completely.
 - Run `make git-check` before a commit when committing is explicitly authorized.
 - Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout.
-- Never treat Git as a complete backup of excluded trees such as `GC ARCHIVE` or `GC PUBLIC EDITION`.
+- Treat Git as a content-recovery layer for tracked `GC ARCHIVE` files, not as a metadata-complete backup; Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps.
+- Never treat Git as a complete backup of excluded trees such as `GC PUBLIC EDITION`.
 - Never broaden a recovery test into permission to push, tag, or change remote settings.
 
 ## Validate proportionately

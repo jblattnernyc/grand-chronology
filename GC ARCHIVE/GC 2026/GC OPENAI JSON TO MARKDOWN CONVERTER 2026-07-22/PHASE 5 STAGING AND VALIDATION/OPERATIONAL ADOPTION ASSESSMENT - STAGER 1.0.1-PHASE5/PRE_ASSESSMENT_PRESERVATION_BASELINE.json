@@ -1,0 +1,126 @@
+{
+  "record_type": "gc_openai_export_stager_operational_adoption_pre_assessment_preservation_baseline",
+  "schema_version": "1.0",
+  "authorization_decision": "APPROVED_AS_WRITTEN",
+  "operational_adoption_status": "NOT_AUTHORIZED",
+  "created_at_local": "2026-07-24T22:59:10-0400",
+  "created_at_utc": "2026-07-25T02:59:10Z",
+  "created_at_unix": 1784948350,
+  "repository_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY",
+  "authorized_assessment_directory": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/OPERATIONAL ADOPTION ASSESSMENT - STAGER 1.0.1-PHASE5",
+  "destination_preexistence_check": {
+    "checked_file_directory_and_symlink_forms": true,
+    "result_before_creation": "ABSENT"
+  },
+  "hash_method": {
+    "file_digest": "SHA-256",
+    "category_commitment": "SHA-256 over lexicographically sorted lines of type, repository-relative path, byte size, and file SHA-256; symlinks, if present, are committed by link target",
+    "files_opened_as_data_structures": false,
+    "spreadsheets_opened": false,
+    "databases_or_indexes_opened_or_queried": false,
+    "applications_executed": false
+  },
+  "classification_notes": [
+    "The completed Phase 1–5 validation category excludes the separately reported methodology-adoption, Pilot 1, Pilot 2, and authorized assessment directories.",
+    "The protected Runner, Verifier, NLP, and MCP Server category covers the 149 repository-tracked source and documentation files in those application trees and excludes generated dependencies and build products.",
+    "All 436 Markdown and text files beneath GC TEXT FILES are protected as one category. All remaining 86 files beneath GC TEXT FILES, including spreadsheets, databases, index source and artifacts, and sidecars where present, are protected as a second category."
+  ],
+  "protected_categories": {
+    "completed_phase1_through_phase5_validation_evidence": {
+      "entry_count": 582,
+      "file_count": 582,
+      "symlink_count": 0,
+      "total_bytes": 79528442,
+      "combined_sha256": "647d20c85bfcdfc0f44c708d543d396ca320f302193930f14873d2bc440d2948"
+    },
+    "methodology_adoption_evidence": {
+      "entry_count": 12,
+      "file_count": 12,
+      "symlink_count": 0,
+      "total_bytes": 1478520,
+      "combined_sha256": "8945cfee391f1180f8067e8896ad6c48e6f743a4ef6fe2d5d10f939819abde24"
+    },
+    "completed_pilot_1_evidence": {
+      "entry_count": 29,
+      "file_count": 29,
+      "symlink_count": 0,
+      "total_bytes": 2389746,
+      "combined_sha256": "999efdcd98e316c306927bf0bfdca2cb772ae4081469caae1e9c7b463a596a3f"
+    },
+    "completed_pilot_2_evidence": {
+      "entry_count": 32,
+      "file_count": 32,
+      "symlink_count": 0,
+      "total_bytes": 3022800,
+      "combined_sha256": "75cef6e53139d9460ffca317d7aa1146fc77844d92f3f83d307970854a7a79fe"
+    },
+    "stager_implementation_and_documentation": {
+      "entry_count": 33,
+      "file_count": 33,
+      "symlink_count": 0,
+      "total_bytes": 402550,
+      "combined_sha256": "8e46aac0c3da6b6c6329e9c3a31848fc234394ba991bea86603a34262893f74f"
+    },
+    "protected_runner_verifier_nlp_mcp_tracked_source": {
+      "entry_count": 149,
+      "file_count": 149,
+      "symlink_count": 0,
+      "total_bytes": 9664839,
+      "combined_sha256": "6b4f8f8617540b48103ab3c5be24fbe78f2bcc76cd62ed5f2ea5213e57ea54b0"
+    },
+    "governing_documents_and_repository_skill": {
+      "entry_count": 5,
+      "file_count": 5,
+      "symlink_count": 0,
+      "total_bytes": 112150,
+      "combined_sha256": "4e988aab14d413f0363c2ef137c2da028f334c4cea36026f58c279010afc1c75"
+    },
+    "gc_text_files_markdown_and_text": {
+      "entry_count": 436,
+      "file_count": 436,
+      "symlink_count": 0,
+      "total_bytes": 47773205,
+      "combined_sha256": "0528994d27f0c71a8aae37344e68b9b6e66a3dc3c08ba72753c7e8b73c8717a8"
+    },
+    "gc_text_files_non_markdown_and_text": {
+      "entry_count": 86,
+      "file_count": 86,
+      "symlink_count": 0,
+      "total_bytes": 65982537,
+      "combined_sha256": "70fa97b021cbc254653c911561306be8c6ddb8e10dc7589404e18a36ee0a0deb"
+    }
+  },
+  "overall_category_commitment_sha256": "05b9248c0dc4e3c8e78801071e6c0b6be5b7ecf104fc4a647be6b737065a2a2c",
+  "git_baseline": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2_sha256": "c21308b7d49806e2f45b908e423ed02749cbb13734fe1d5336969d3d23b8dc22",
+    "status_porcelain_v2_size_bytes": 2636,
+    "tracked_diff_binary_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "tracked_diff_binary_size_bytes": 25974,
+    "cached_diff_binary_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cached_diff_binary_size_bytes": 0,
+    "preexisting_changes": {
+      "modified_tracked_files": [
+        "AGENTS.md",
+        "GC_GUIDELINES.md",
+        "README.md",
+        "USER_GUIDE.md"
+      ],
+      "untracked_tree": "GC APPS/GC OPENAI EXPORT STAGER/",
+      "assessment_outputs_visible_to_git": false,
+      "assessment_outputs_location_is_git_excluded": true
+    }
+  },
+  "boundary_state": {
+    "network_used": false,
+    "stager_executed_or_imported": false,
+    "verifier_executed_imported_or_depended_upon": false,
+    "export_zip_or_conversation_processed": false,
+    "spreadsheet_opened_or_modified": false,
+    "database_index_or_sidecar_opened_queried_rebuilt_or_modified": false,
+    "git_write_operation_performed": false,
+    "write_beneath_gc_text_files": false,
+    "write_outside_authorized_assessment_directory": false
+  }
+}

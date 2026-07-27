@@ -1,0 +1,95 @@
+{
+  "authorized_change_paths": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/README.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md"
+  ],
+  "baseline_git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n? GC APPS/GC OPENAI EXPORT STAGER/\n",
+    "status_short": "## main...origin/main\n?? \"GC APPS/GC OPENAI EXPORT STAGER/\"\n",
+    "tracked_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_diff_size_bytes": 0
+  },
+  "baseline_overall_entry_count": 1300,
+  "created_at_utc": "2026-07-24T22:20:11.697918Z",
+  "current_git": {
+    "branch": "main",
+    "head": "0ebe39b6024bec6740a143b0e4d57238486da5fc",
+    "status_porcelain_v2": "# branch.oid 0ebe39b6024bec6740a143b0e4d57238486da5fc\n# branch.head main\n# branch.upstream origin/main\n# branch.ab +0 -0\n1 .M N... 100644 100644 100644 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e 48d1b11b5d75d58b7de0cbb8711b92ba58b7310e AGENTS.md\n1 .M N... 100644 100644 100644 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 1c5a2da4ffa353e2e6d33557a87f48556ae2ff99 GC_GUIDELINES.md\n1 .M N... 100644 100644 100644 5d464749aaab6f0760cace249cd71824ce81d252 5d464749aaab6f0760cace249cd71824ce81d252 README.md\n1 .M N... 100644 100644 100644 87be474b1f956254cbeeff768bfe5a9bfac72c6c 87be474b1f956254cbeeff768bfe5a9bfac72c6c USER_GUIDE.md\n? GC APPS/GC OPENAI EXPORT STAGER/\n",
+    "status_short": "## main...origin/main\n M AGENTS.md\n M GC_GUIDELINES.md\n M README.md\n M USER_GUIDE.md\n?? \"GC APPS/GC OPENAI EXPORT STAGER/\"\n",
+    "tracked_diff_sha256": "d2cd59f64f9a00f425f7c0eae0381cfdc490a1afdf9e9f12b8cf4c22aea1bb26",
+    "tracked_diff_size_bytes": 25974
+  },
+  "current_overall_entry_count": 1304,
+  "git_branch_unchanged": true,
+  "git_head_unchanged": true,
+  "immutable_categories_unchanged": false,
+  "missing_authorized_changes": [],
+  "observed_authorized_changes": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/AGENTS.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/README.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md"
+  ],
+  "record_type": "methodology_adoption_preservation_comparison",
+  "result": "FAIL",
+  "schema_version": "1.0",
+  "unauthorized_difference_count": 4,
+  "unauthorized_differences": [
+    {
+      "after": {
+        "category": "stager_implementation",
+        "kind": "file",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/__init__.cpython-314.pyc",
+        "sha256": "4d2f5681a6fbd7ad48256c27e7b999e1020ad0cf5e0f4496825ba9081eebbd8f",
+        "size_bytes": 345
+      },
+      "before": null,
+      "category": "stager_implementation",
+      "change": "added",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/__init__.cpython-314.pyc"
+    },
+    {
+      "after": {
+        "category": "stager_implementation",
+        "kind": "file",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/cli.cpython-314.pyc",
+        "sha256": "36d9eccd362eee71e258961da7604328847c600abee8d033a7cba82adda95318",
+        "size_bytes": 4110
+      },
+      "before": null,
+      "category": "stager_implementation",
+      "change": "added",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/cli.cpython-314.pyc"
+    },
+    {
+      "after": {
+        "category": "stager_implementation",
+        "kind": "file",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/converter_core.cpython-314.pyc",
+        "sha256": "ff5f9582a37dbdf60b5f7c00bc1bb58acfadb27490f632952ad41e10357b3fc6",
+        "size_bytes": 72442
+      },
+      "before": null,
+      "category": "stager_implementation",
+      "change": "added",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/converter_core.cpython-314.pyc"
+    },
+    {
+      "after": {
+        "category": "stager_implementation",
+        "kind": "file",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/stager.cpython-314.pyc",
+        "sha256": "25ad2eab795a7c97a0ddc38d18fc111bb3462b69cfb458a8d8afb9eb33f9844c",
+        "size_bytes": 148021
+      },
+      "before": null,
+      "category": "stager_implementation",
+      "change": "added",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/src/gc_openai_export_stager/__pycache__/stager.cpython-314.pyc"
+    }
+  ]
+}

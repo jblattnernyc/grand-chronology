@@ -1,0 +1,325 @@
+{
+  "by_classification": {
+    "draft": {
+      "citation_degradation": 2,
+      "defective": 1,
+      "exact": 11,
+      "examined": 17,
+      "formatting_only": 0,
+      "matched": 12,
+      "unmatched_or_ambiguous": 0
+    },
+    "experimental": {
+      "citation_degradation": 12,
+      "defective": 6,
+      "exact": 2,
+      "examined": 14,
+      "formatting_only": 6,
+      "matched": 14,
+      "unmatched_or_ambiguous": 0
+    },
+    "extra_chat": {
+      "citation_degradation": 9,
+      "defective": 7,
+      "exact": 4,
+      "examined": 15,
+      "formatting_only": 2,
+      "matched": 13,
+      "unmatched_or_ambiguous": 0
+    },
+    "official_topic": {
+      "citation_degradation": 72,
+      "defective": 67,
+      "exact": 40,
+      "examined": 112,
+      "formatting_only": 2,
+      "matched": 109,
+      "unmatched_or_ambiguous": 3
+    },
+    "protocol_error": {
+      "citation_degradation": 2,
+      "defective": 2,
+      "exact": 0,
+      "examined": 2,
+      "formatting_only": 0,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    },
+    "test_chat": {
+      "citation_degradation": 10,
+      "defective": 11,
+      "exact": 0,
+      "examined": 11,
+      "formatting_only": 0,
+      "matched": 11,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_model_generation": {
+    "GC GPT-4": {
+      "citation_degradation": 10,
+      "defective": 11,
+      "exact": 0,
+      "examined": 13,
+      "formatting_only": 2,
+      "matched": 13,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-4.1": {
+      "citation_degradation": 8,
+      "defective": 2,
+      "exact": 46,
+      "examined": 49,
+      "formatting_only": 0,
+      "matched": 48,
+      "unmatched_or_ambiguous": 1
+    },
+    "GC GPT-5.0": {
+      "citation_degradation": 6,
+      "defective": 6,
+      "exact": 3,
+      "examined": 11,
+      "formatting_only": 0,
+      "matched": 9,
+      "unmatched_or_ambiguous": 2
+    },
+    "GC GPT-5.2": {
+      "citation_degradation": 34,
+      "defective": 34,
+      "exact": 0,
+      "examined": 34,
+      "formatting_only": 0,
+      "matched": 34,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.4": {
+      "citation_degradation": 21,
+      "defective": 21,
+      "exact": 5,
+      "examined": 26,
+      "formatting_only": 0,
+      "matched": 26,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.5": {
+      "citation_degradation": 24,
+      "defective": 16,
+      "exact": 3,
+      "examined": 27,
+      "formatting_only": 8,
+      "matched": 27,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.6": {
+      "citation_degradation": 4,
+      "defective": 4,
+      "exact": 0,
+      "examined": 4,
+      "formatting_only": 0,
+      "matched": 4,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-OSS-20B": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 0,
+      "examined": 7,
+      "formatting_only": 0,
+      "matched": 0,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_response_length": {
+    "long": {
+      "citation_degradation": 90,
+      "defective": 81,
+      "exact": 14,
+      "examined": 102,
+      "formatting_only": 7,
+      "matched": 102,
+      "unmatched_or_ambiguous": 0
+    },
+    "medium": {
+      "citation_degradation": 17,
+      "defective": 13,
+      "exact": 40,
+      "examined": 56,
+      "formatting_only": 3,
+      "matched": 56,
+      "unmatched_or_ambiguous": 0
+    },
+    "short": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 3,
+      "examined": 3,
+      "formatting_only": 0,
+      "matched": 3,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_year": {
+    "2024": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 0,
+      "formatting_only": 2,
+      "matched": 2
+    },
+    "2025": {
+      "citation_degradation": 24,
+      "defective": 19,
+      "exact": 49,
+      "formatting_only": 0,
+      "matched": 68
+    },
+    "2026": {
+      "citation_degradation": 83,
+      "defective": 75,
+      "exact": 8,
+      "formatting_only": 8,
+      "matched": 91
+    }
+  },
+  "citations": {
+    "citation_bearing_matched_transcripts": 107,
+    "degraded_citation_transcripts": 107,
+    "markdown_with_any_official_url_overlap": 2,
+    "markdown_with_any_usable_external_url": 9
+  },
+  "corpus": {
+    "ambiguous": 0,
+    "direct_id_matches": 97,
+    "eligible_chatgpt_markdown": 164,
+    "eligible_match_rate": 0.981707,
+    "gpt_oss_outside_coverage": 7,
+    "high_confidence_matches": 150,
+    "markdown_inventory": 171,
+    "matched": 161,
+    "medium_confidence_matches": 11,
+    "reconciled_matches": 64,
+    "unmatched": 3
+  },
+  "fidelity": {
+    "citation_degradation": 107,
+    "content_addition": 90,
+    "content_omission": 6,
+    "defective": 94,
+    "exact": 57,
+    "formatting_only": 10,
+    "fully_acceptable_content_and_citations": 53,
+    "reordered_or_duplicated": 2
+  },
+  "mechanisms": {
+    "branch_divergence_or_order_findings": [
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC EXPERIMENTAL/2026-6-11 19-46-33-What_is_nothing.md",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC TECHNOLOGY/2026-6-26 13-20-43-Zeroth_Generation_Programming.md"
+    ],
+    "content_additions_with_hidden_thought_heading": 88,
+    "omissions": [
+      {
+        "classification": "experimental",
+        "deleted_tokens": 22231,
+        "findings": [
+          "CITATION_DEGRADATION",
+          "CONTENT_ADDITION",
+          "CONTENT_OMISSION",
+          "REORDERED_OR_DUPLICATED"
+        ],
+        "inserted_tokens": 22309,
+        "model_generation": "GC GPT-5.5",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC EXPERIMENTAL/2026-6-11 19-46-33-What_is_nothing.md"
+      },
+      {
+        "classification": "official_topic",
+        "deleted_tokens": 22358,
+        "findings": [
+          "CITATION_DEGRADATION",
+          "CONTENT_ADDITION",
+          "CONTENT_OMISSION",
+          "REORDERED_OR_DUPLICATED"
+        ],
+        "inserted_tokens": 22786,
+        "model_generation": "GC GPT-5.5",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC TECHNOLOGY/2026-6-26 13-20-43-Zeroth_Generation_Programming.md"
+      },
+      {
+        "classification": "official_topic",
+        "deleted_tokens": 534,
+        "findings": [
+          "CITATION_DEGRADATION",
+          "CONTENT_OMISSION"
+        ],
+        "inserted_tokens": 0,
+        "model_generation": "GC GPT-5.6",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/2026-7-11 15-15-47-Big_Bang_Explanation.md"
+      },
+      {
+        "classification": "official_topic",
+        "deleted_tokens": 1195,
+        "findings": [
+          "CITATION_DEGRADATION",
+          "CONTENT_OMISSION"
+        ],
+        "inserted_tokens": 0,
+        "model_generation": "GC GPT-5.6",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/2026-7-16 14-53-4-Planck_Epoch_Explanation.md"
+      },
+      {
+        "classification": "official_topic",
+        "deleted_tokens": 2238,
+        "findings": [
+          "CITATION_DEGRADATION",
+          "CONTENT_OMISSION"
+        ],
+        "inserted_tokens": 0,
+        "model_generation": "GC GPT-5.6",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md"
+      },
+      {
+        "classification": "draft",
+        "deleted_tokens": 805,
+        "findings": [
+          "CITATION_DEGRADATION",
+          "CONTENT_OMISSION"
+        ],
+        "inserted_tokens": 0,
+        "model_generation": "GC GPT-5.6",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md"
+      }
+    ],
+    "other_content_addition_paths": [
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC EXPERIMENTAL/2026-6-11 19-46-33-What_is_nothing.md",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC TECHNOLOGY/2026-6-26 13-20-43-Zeroth_Generation_Programming.md"
+    ],
+    "other_content_additions": 2
+  },
+  "metadata": {
+    "protocol_fail": 117,
+    "protocol_pass": 54,
+    "quality": {
+      "ABSENT": 22,
+      "COMPLETE": 80,
+      "PARTIAL": 69
+    },
+    "timestamp_convention": {
+      "CURRENT": 27,
+      "HISTORICAL": 55,
+      "INCOMPLETE_OR_ABSENT": 89
+    }
+  },
+  "outside_coverage_paths": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-OSS-20B/GC EXTRA CHATS/2026-6-29 11-49-3-The_Big_Bang.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-OSS-20B/GC EXTRA CHATS/2026-6-29 21-33-29-The_Big_Bang.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-6-29 1-42-58-The_Big_Bang_Incomplete_Phase_3_Ollama_Autorunner_Pilot.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-6-30 12-32-31-The_Big_Bang_Incomplete_Ollama_Autorunner_Draft.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-2 19-31-54-The_Battles_of_Lexington_and_Concord_Incomplete_Ollama_Autorunner_Pilot_Draft.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-3 17-58-6-The_Battles_Of_Lexington_And_Concord_Incomplete_Ollama_Autorunner_Draft.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-4 16-8-6-The_Battles_Of_Lexington_And_Concord_Incomplete_Ollama_Autorunner_Draft.md"
+  ],
+  "unmatched_paths": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4.1/GC AI/23-26-5-Dartmouth_AI_Workshop_Summary.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.0/GC AI/22-43-12-AI_Boom_Overview.md",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.0/GC COSMOLOGY/23-49-46-Planck_Epoch_explanation.md"
+  ]
+}

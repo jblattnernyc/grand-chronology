@@ -1,0 +1,21 @@
+dimension,value,citation_degradation,defective,exact,examined,formatting_only,matched,unmatched_or_ambiguous
+by_model_generation,GC GPT-4,10,11,0,13,2,13,0
+by_model_generation,GC GPT-4.1,8,2,46,49,0,48,1
+by_model_generation,GC GPT-5.0,6,6,3,11,0,9,2
+by_model_generation,GC GPT-5.2,34,34,0,34,0,34,0
+by_model_generation,GC GPT-5.4,21,21,5,26,0,26,0
+by_model_generation,GC GPT-5.5,24,16,3,27,8,27,0
+by_model_generation,GC GPT-5.6,4,4,0,4,0,4,0
+by_model_generation,GC GPT-OSS-20B,0,0,0,7,0,0,0
+by_classification,draft,2,1,11,17,0,12,0
+by_classification,experimental,12,6,2,14,6,14,0
+by_classification,extra_chat,9,7,4,15,2,13,0
+by_classification,official_topic,72,67,40,112,2,109,3
+by_classification,protocol_error,2,2,0,2,0,2,0
+by_classification,test_chat,10,11,0,11,0,11,0
+by_response_length,long,90,81,14,102,7,102,0
+by_response_length,medium,17,13,40,56,3,56,0
+by_response_length,short,0,0,3,3,0,3,0
+by_year,2024,0,0,0,,2,2,
+by_year,2025,24,19,49,,0,68,
+by_year,2026,83,75,8,,8,91,

@@ -25,11 +25,11 @@ DEFAULT_GITHUB_REPOSITORY = "jblattnernyc/grand-chronology-private"
 DEFAULT_BRANCH = "main"
 DEFAULT_WORKFLOW = "check.yml"
 DATABASE_PATH = Path("GC TEXT FILES/GC INDEX/gc_text_files.sqlite")
+ARCHIVE_PATH = Path("GC ARCHIVE")
 HOOK_PATH = Path(".githooks/pre-push")
 ZERO_OID = "0" * 40
 
 EXCLUDED_CLONE_PATHS = (
-    Path("GC ARCHIVE"),
     Path("GC PUBLIC EDITION"),
     DATABASE_PATH,
     Path("GC APPS/GC RUNNER/docs/Grand Chronology Runner v1 Builder"),
@@ -54,6 +54,7 @@ class RecoveryResult:
     head: str
     tracked_files: int
     transcript_files: int
+    historical_archive_files: int
     sqlite_sessions: int
     workflow_url: str
     source_worktree_clean: bool
@@ -141,6 +142,26 @@ def changed_transcript_paths(root: Path) -> list[str]:
     return sorted({path for path in [*changed, *untracked] if is_transcript_path(path)})
 
 
+def changed_historical_archive_paths(root: Path) -> list[str]:
+    changed = run_command(
+        ["git", "diff", "--name-only", "-z", "HEAD", "--", ARCHIVE_PATH.as_posix()],
+        cwd=root,
+    ).stdout.split("\0")
+    untracked = run_command(
+        [
+            "git",
+            "ls-files",
+            "--others",
+            "--exclude-standard",
+            "-z",
+            "--",
+            ARCHIVE_PATH.as_posix(),
+        ],
+        cwd=root,
+    ).stdout.split("\0")
+    return sorted(path for path in [*changed, *untracked] if path)
+
+
 def transcript_manifest(root: Path) -> dict[str, str]:
     paths = run_command(
         ["git", "ls-files", "-z", "--", "GC TEXT FILES"], cwd=root
@@ -150,6 +171,21 @@ def transcript_manifest(root: Path) -> dict[str, str]:
         source = root / relative_path
         if not source.is_file():
             raise RecoveryError(f"Tracked transcript is missing: {relative_path}")
+        manifest[relative_path] = hashlib.sha256(source.read_bytes()).hexdigest()
+    return manifest
+
+
+def historical_archive_manifest(root: Path) -> dict[str, str]:
+    paths = run_command(
+        ["git", "ls-files", "-z", "--", ARCHIVE_PATH.as_posix()], cwd=root
+    ).stdout.split("\0")
+    manifest: dict[str, str] = {}
+    for relative_path in sorted(path for path in paths if path):
+        source = root / relative_path
+        if not source.is_file():
+            raise RecoveryError(
+                f"Tracked historical archive file is missing: {relative_path}"
+            )
         manifest[relative_path] = hashlib.sha256(source.read_bytes()).hexdigest()
     return manifest
 
@@ -170,7 +206,7 @@ def compare_manifests(
             details.append(f"additional={len(additional)}")
         if altered:
             details.append(f"altered={len(altered)}")
-        raise RecoveryError(f"Transcript manifest mismatch ({label}): {', '.join(details)}")
+        raise RecoveryError(f"File manifest mismatch ({label}): {', '.join(details)}")
 
 
 def find_present_excluded_paths(root: Path) -> list[str]:
@@ -326,7 +362,16 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
             "The source repository contains transcript changes: "
             + ", ".join(source_transcript_changes)
         )
+    source_archive_changes = changed_historical_archive_paths(source_root)
+    if source_archive_changes:
+        raise RecoveryError(
+            "The source repository contains historical archive changes: "
+            + ", ".join(source_archive_changes)
+        )
     source_manifest_before = transcript_manifest(source_root)
+    source_archive_manifest_before = historical_archive_manifest(source_root)
+    if not source_archive_manifest_before:
+        raise RecoveryError("The tracked historical archive is empty.")
     visibility, workflow_url = verify_github_state(
         DEFAULT_GITHUB_REPOSITORY, source_head, DEFAULT_WORKFLOW
     )
@@ -365,6 +410,12 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
             )
         clone_manifest = transcript_manifest(clone)
         compare_manifests(source_manifest_before, clone_manifest, label="recovery clone")
+        clone_archive_manifest = historical_archive_manifest(clone)
+        compare_manifests(
+            source_archive_manifest_before,
+            clone_archive_manifest,
+            label="historical archive recovery clone",
+        )
 
         run_command(["make", "git-hooks-install"], cwd=clone)
         verify_hook_guards(clone, DEFAULT_REPOSITORY_URL, source_head)
@@ -383,7 +434,16 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
 
         if changed_transcript_paths(clone):
             raise RecoveryError("Validation changed one or more archived transcripts in the clone.")
+        if changed_historical_archive_paths(clone):
+            raise RecoveryError(
+                "Validation changed one or more historical archive files in the clone."
+            )
         compare_manifests(clone_manifest, transcript_manifest(clone), label="post-validation clone")
+        compare_manifests(
+            clone_archive_manifest,
+            historical_archive_manifest(clone),
+            label="post-validation historical archive clone",
+        )
         run_command(["git", "diff", "--exit-code"], cwd=clone)
         run_command(["git", "diff", "--cached", "--exit-code"], cwd=clone)
         if not working_tree_clean(clone):
@@ -394,11 +454,17 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
             transcript_manifest(source_root),
             label="source workspace after recovery test",
         )
+        compare_manifests(
+            source_archive_manifest_before,
+            historical_archive_manifest(source_root),
+            label="source historical archive after recovery test",
+        )
         result = RecoveryResult(
             visibility=visibility,
             head=source_head,
             tracked_files=tracked_files,
             transcript_files=len(clone_manifest),
+            historical_archive_files=len(clone_archive_manifest),
             sqlite_sessions=sqlite_sessions,
             workflow_url=workflow_url,
             source_worktree_clean=source_clean,
@@ -416,7 +482,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--allow-source-changes",
         action="store_true",
-        help="Permit authorized non-transcript source changes during implementation validation.",
+        help="Permit authorized non-preservation source changes during implementation validation.",
     )
     parser.add_argument(
         "--temporary-parent",
@@ -433,6 +499,8 @@ def print_result(result: RecoveryResult) -> None:
     print(f"tracked_files={result.tracked_files}")
     print(f"transcript_files={result.transcript_files}")
     print("transcript_hashes=identical")
+    print(f"historical_archive_files={result.historical_archive_files}")
+    print("historical_archive_hashes=identical")
     print(f"sqlite_sessions={result.sqlite_sessions}")
     print("sqlite_integrity=ok")
     print("hook_activation=passed")

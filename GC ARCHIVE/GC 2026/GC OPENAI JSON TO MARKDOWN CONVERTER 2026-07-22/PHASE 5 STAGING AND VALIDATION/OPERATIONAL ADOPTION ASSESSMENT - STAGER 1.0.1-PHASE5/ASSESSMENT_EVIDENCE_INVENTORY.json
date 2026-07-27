@@ -1,0 +1,108 @@
+{
+  "record_type": "gc_openai_export_stager_operational_adoption_assessment_evidence_inventory",
+  "schema_version": "1.0",
+  "authorized_directory": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/OPERATIONAL ADOPTION ASSESSMENT - STAGER 1.0.1-PHASE5",
+  "required_deliverable_count": 13,
+  "records": [
+    {
+      "order": 1,
+      "path": "OWNER_AUTHORIZATION_RECEIPT.md",
+      "role": "Records the owner's APPROVED_AS_WRITTEN assessment authorization and nonauthorization boundaries.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 2,
+      "path": "PRE_ASSESSMENT_PRESERVATION_BASELINE.json",
+      "role": "Commits protected evidence, project files, GC TEXT FILES content, and Git state before substantive assessment writing.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 3,
+      "path": "SOURCE_EVIDENCE_AND_CHECKSUM_VERIFICATION.json",
+      "role": "Records source-evidence identity, applicable manifest verification, and the Pilot 2 checksum consistency exception.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 4,
+      "path": "VALIDATION_AND_PILOT_TRACEABILITY_MATRIX.json",
+      "role": "Evaluates the thirty required assessment categories using the authorized finding vocabulary.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 5,
+      "path": "PILOT_REPEATABILITY_COMPARISON.json",
+      "role": "Derives and compares Pilot 1 and Pilot 2 results without merging their distinct evidence.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 6,
+      "path": "OPERATIONAL_RISK_AND_LIMITATION_REGISTER.json",
+      "role": "Records unresolved risks, limitations, adoption conditions, and the exact behavior justifying an additional pilot.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 7,
+      "path": "OPERATIONAL_ADOPTION_ASSESSMENT.json",
+      "role": "Provides structured status boundaries, mandatory-gate results, recommendation, and conditions.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 8,
+      "path": "OPERATIONAL_ADOPTION_ASSESSMENT_REPORT.md",
+      "role": "Provides the complete human-readable assessment and advisory recommendation.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 9,
+      "path": "ASSESSMENT_COMMAND_AND_RUNTIME_RECORD.md",
+      "role": "Records read-only commands, runtime identity, anomalies, and prohibited operations not performed.",
+      "state_at_inventory_creation": "CREATED"
+    },
+    {
+      "order": 10,
+      "path": "ASSESSMENT_EVIDENCE_INVENTORY.json",
+      "role": "Inventories all thirteen authorized deliverables and their sealing sequence.",
+      "state_at_inventory_creation": "THIS_RECORD"
+    },
+    {
+      "order": 11,
+      "path": "CHECKSUMS.sha256",
+      "role": "Seals deliverables 1 through 10 using relative paths.",
+      "state_at_inventory_creation": "PENDING_SEAL"
+    },
+    {
+      "order": 12,
+      "path": "FINAL_PRESERVATION_COMPARISON.json",
+      "role": "Compares final protected state and Git state with the pre-assessment baseline and validates JSON and assessment checksums.",
+      "state_at_inventory_creation": "PENDING_FINAL_VERIFICATION"
+    },
+    {
+      "order": 13,
+      "path": "FINAL_ASSESSMENT_REPORT.md",
+      "role": "Records the final verified recommendation, preservation conclusion, manifest identity, created-file list, and authority boundary.",
+      "state_at_inventory_creation": "PENDING_FINAL_VERIFICATION"
+    }
+  ],
+  "sealing_rule": {
+    "checksum_manifest_covers_orders": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "checksum_paths_are_relative": true,
+    "orders_1_through_10_must_not_change_after_sealing": true,
+    "checksum_manifest_own_sha256_reported_separately": true,
+    "final_records_created_after_sealing": [
+      12,
+      13
+    ]
+  },
+  "operational_adoption_status": "NOT_AUTHORIZED"
+}

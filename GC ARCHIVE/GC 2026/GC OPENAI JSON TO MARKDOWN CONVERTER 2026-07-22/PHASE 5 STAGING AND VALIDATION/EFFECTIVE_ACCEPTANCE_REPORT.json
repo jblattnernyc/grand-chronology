@@ -1,0 +1,860 @@
+{
+  "authority": "SUPERSEDING_PHASE5_AUTHORIZATION_APPROVED_AS_WRITTEN",
+  "effective_acceptance_outcomes": [
+    {
+      "acceptance_id": "AT-001",
+      "duration_seconds": 0.084923,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_001_exact_conversation_id_and_shard"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_001_exact_conversation_id_and_shard"
+    },
+    {
+      "acceptance_id": "AT-002",
+      "duration_seconds": 0.01134,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_002_nonexistent_id_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_002_nonexistent_id_refused"
+    },
+    {
+      "acceptance_id": "AT-003",
+      "duration_seconds": 0.012544,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_003_duplicate_id_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_003_duplicate_id_refused"
+    },
+    {
+      "acceptance_id": "AT-004",
+      "duration_seconds": 0.013533,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_004_zip_checksum_and_integrity_inspection"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_004_zip_checksum_and_integrity_inspection"
+    },
+    {
+      "acceptance_id": "AT-005",
+      "duration_seconds": 0.013717,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_005_altered_zip_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_005_altered_zip_refused"
+    },
+    {
+      "acceptance_id": "AT-006",
+      "duration_seconds": 0.07786,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_006_read_only_extraction_inventory_and_source_unchanged"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_006_read_only_extraction_inventory_and_source_unchanged"
+    },
+    {
+      "acceptance_id": "AT-007",
+      "duration_seconds": 0.12717,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_007_repeatable_markdown_and_manifest"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_007_repeatable_markdown_and_manifest"
+    },
+    {
+      "acceptance_id": "AT-008",
+      "duration_seconds": 0.131456,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_008_unchanged_conversation_across_export_replicas"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_008_unchanged_conversation_across_export_replicas"
+    },
+    {
+      "acceptance_id": "AT-009",
+      "duration_seconds": 0.125597,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_009_metadata_only_change_recorded_without_markdown_change"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_009_metadata_only_change_recorded_without_markdown_change"
+    },
+    {
+      "acceptance_id": "AT-010",
+      "duration_seconds": 0.068839,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_010_raw_internal_reference_quarantined"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_010_raw_internal_reference_quarantined"
+    },
+    {
+      "acceptance_id": "AT-011",
+      "duration_seconds": 0.060697,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_011_invalid_url_placeholder_quarantined"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_011_invalid_url_placeholder_quarantined"
+    },
+    {
+      "acceptance_id": "AT-012",
+      "duration_seconds": 0.068004,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_012_source_without_usable_url_quarantined"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_012_source_without_usable_url_quarantined"
+    },
+    {
+      "acceptance_id": "AT-013",
+      "duration_seconds": 0.06884,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_013_no_matching_reference_quarantined"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_013_no_matching_reference_quarantined"
+    },
+    {
+      "acceptance_id": "AT-014",
+      "duration_seconds": 0.064031,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_014_unparseable_wrapper_quarantined"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_014_unparseable_wrapper_quarantined"
+    },
+    {
+      "acceptance_id": "AT-015",
+      "duration_seconds": 0.061085,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_015_no_content_references_quarantined"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_015_no_content_references_quarantined"
+    },
+    {
+      "acceptance_id": "AT-016",
+      "duration_seconds": 0.067661,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_016_non_source_tool_annotation_is_not_a_source_claim"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_016_non_source_tool_annotation_is_not_a_source_claim"
+    },
+    {
+      "acceptance_id": "AT-017",
+      "duration_seconds": 0.08784,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_017_complete_asset_hash_signature_and_decoder"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_017_complete_asset_hash_signature_and_decoder"
+    },
+    {
+      "acceptance_id": "AT-018",
+      "duration_seconds": 0.012408,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_018_missing_authoritative_asset_refused_without_package"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_018_missing_authoritative_asset_refused_without_package"
+    },
+    {
+      "acceptance_id": "AT-019",
+      "duration_seconds": 0.011041,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_019_unsupported_asset_pointer_scheme_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_019_unsupported_asset_pointer_scheme_refused"
+    },
+    {
+      "acceptance_id": "AT-020",
+      "duration_seconds": 0.013196,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_020_unrecognized_asset_header_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_020_unrecognized_asset_header_refused"
+    },
+    {
+      "acceptance_id": "AT-021",
+      "duration_seconds": 0.01425,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_021_missing_declared_media_type_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_021_missing_declared_media_type_refused"
+    },
+    {
+      "acceptance_id": "AT-022",
+      "duration_seconds": 0.014855,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_022_declared_and_detected_asset_type_mismatch_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_022_declared_and_detected_asset_type_mismatch_refused"
+    },
+    {
+      "acceptance_id": "AT-023",
+      "duration_seconds": 0.034275,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_023_truncated_recognizable_asset_refused_by_decoder"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_023_truncated_recognizable_asset_refused_by_decoder"
+    },
+    {
+      "acceptance_id": "AT-024",
+      "duration_seconds": 0.023181,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_024_decoder_unavailable_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_024_decoder_unavailable_refused"
+    },
+    {
+      "acceptance_id": "AT-025",
+      "duration_seconds": 0.099984,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_025_asset_resource_limit_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_025_asset_resource_limit_refused"
+    },
+    {
+      "acceptance_id": "AT-026",
+      "duration_seconds": 0.392575,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_026_all_supported_control_asset_formats"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_026_all_supported_control_asset_formats"
+    },
+    {
+      "acceptance_id": "AT-027",
+      "duration_seconds": 0.025276,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_027_injected_asset_copy_corruption_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_027_injected_asset_copy_corruption_refused"
+    },
+    {
+      "acceptance_id": "AT-028",
+      "duration_seconds": 0.012739,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_028_unsupported_visible_content_refused_without_omission"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_028_unsupported_visible_content_refused_without_omission"
+    },
+    {
+      "acceptance_id": "AT-029",
+      "duration_seconds": 0.01157,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_029_materially_new_schema_profile_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_029_materially_new_schema_profile_refused"
+    },
+    {
+      "acceptance_id": "AT-030",
+      "duration_seconds": 0.012541,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_030_content_round_trip_mutation_refused"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_030_content_round_trip_mutation_refused"
+    },
+    {
+      "acceptance_id": "AT-031",
+      "duration_seconds": 0.066869,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_031_existing_destination_refused_and_unchanged"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_031_existing_destination_refused_and_unchanged"
+    },
+    {
+      "acceptance_id": "AT-032",
+      "duration_seconds": 0.01611,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_032_injected_construction_failure_leaves_no_partial_package"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_032_injected_construction_failure_leaves_no_partial_package"
+    },
+    {
+      "acceptance_id": "AT-033",
+      "duration_seconds": 0.004866,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_033_direct_protected_replica_path_guard"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_033_direct_protected_replica_path_guard"
+    },
+    {
+      "acceptance_id": "AT-034",
+      "duration_seconds": 0.005031,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_034_symlink_resolved_protected_replica_guard"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_034_symlink_resolved_protected_replica_guard"
+    },
+    {
+      "acceptance_id": "AT-035",
+      "duration_seconds": 0.002584,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_035_completed_evidence_output_path_guard"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_035_completed_evidence_output_path_guard"
+    },
+    {
+      "acceptance_id": "AT-036",
+      "duration_seconds": 0.09423,
+      "effective_authority": "PHASE_4B_DELTA",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_036_ready_package_complete_without_optional_advisory"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_036_ready_package_complete_without_optional_advisory"
+    },
+    {
+      "acceptance_id": "AT-037",
+      "duration_seconds": 0.09219,
+      "effective_authority": "PHASE_4B_DELTA",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_037_declared_failing_generic_advisory_does_not_change_statuses"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_037_declared_failing_generic_advisory_does_not_change_statuses"
+    },
+    {
+      "acceptance_id": "AT-038",
+      "duration_seconds": 0.12475,
+      "effective_authority": "PHASE_4B_DELTA",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_038_mismatched_optional_source_hash_invalidates_association_only"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_038_mismatched_optional_source_hash_invalidates_association_only"
+    },
+    {
+      "acceptance_id": "AT-039",
+      "duration_seconds": 0.090794,
+      "effective_authority": "PHASE_4B_DELTA",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_039_current_timestamp_method_neutral_human_review"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_039_current_timestamp_method_neutral_human_review"
+    },
+    {
+      "acceptance_id": "AT-040",
+      "duration_seconds": 0.08552,
+      "effective_authority": "PHASE_4B_DELTA",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_040_historical_timestamp_blocks_candidate_not_fidelity"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_040_historical_timestamp_blocks_candidate_not_fidelity"
+    },
+    {
+      "acceptance_id": "AT-041",
+      "duration_seconds": 0.092875,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_041_filename_is_human_reviewed_not_inferred"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_041_filename_is_human_reviewed_not_inferred"
+    },
+    {
+      "acceptance_id": "AT-042",
+      "duration_seconds": 0.002779,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_042_blank_topic_or_classification_keeps_review_incomplete"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_042_blank_topic_or_classification_keeps_review_incomplete"
+    },
+    {
+      "acceptance_id": "AT-043",
+      "duration_seconds": 0.002381,
+      "effective_authority": "PHASE_4B_DELTA",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_043_required_absence_incomplete_optional_absence_valid"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_043_required_absence_incomplete_optional_absence_valid"
+    },
+    {
+      "acceptance_id": "AT-044",
+      "duration_seconds": 0.087299,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_044_no_archive_authorization"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_044_no_archive_authorization"
+    },
+    {
+      "acceptance_id": "AT-045",
+      "duration_seconds": 0.00314,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_045_no_spreadsheet_authorization_or_runtime_surface"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_045_no_spreadsheet_authorization_or_runtime_surface"
+    },
+    {
+      "acceptance_id": "AT-046",
+      "duration_seconds": 0.092506,
+      "effective_authority": "PHASE_4B_DELTA",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/SURFACE_INVENTORY.json",
+            "sha256": "962b6db0e1a6b31aaa8c086eb9175818af6234b035a24f06be5fecca0f327b2c"
+          },
+          {
+            "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/MANUAL_SURFACE_INSPECTION_FINAL_V2.md",
+            "sha256": "23fe8821edac12791b982d164c90df4e37a10652eb6531ad484e0de7d8c339d2"
+          }
+        ],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_046_complete_inventory_with_zero_or_one_generic_advisory"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_046_complete_inventory_with_zero_or_one_generic_advisory"
+    },
+    {
+      "acceptance_id": "AT-047",
+      "duration_seconds": 0.00508,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_047_failed_downstream_step_retains_immutable_test_record"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_047_failed_downstream_step_retains_immutable_test_record"
+    },
+    {
+      "acceptance_id": "AT-048",
+      "duration_seconds": 0.004985,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_048_correction_is_additive_not_in_place"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_048_correction_is_additive_not_in_place"
+    },
+    {
+      "acceptance_id": "AT-049",
+      "duration_seconds": 0.067412,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "automated_test_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/AUTOMATED_TEST_EVIDENCE_FINAL.json",
+        "automated_test_record_sha256": "9dd20d143a0603470e813485f551d1358f1b498cdca5348d3df0983deb5b5739",
+        "supplemental_records": [],
+        "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_049_no_network_local_operation"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "test_AT_049_no_network_local_operation"
+    },
+    {
+      "acceptance_id": "AT-050",
+      "duration_seconds": null,
+      "effective_authority": "UNCHANGED_PHASE_4_OUTCOME",
+      "evidence": {
+        "preservation_comparison": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FINAL_PRESERVATION_COMPARISON.json",
+        "preservation_comparison_sha256": "665816c647b6d339a2ce2f4ac35f902035b45bab30974e9283d2b16becb95149"
+      },
+      "evidence_sufficiency_status": "VERIFIED_IDENTIFIER_SPECIFIC_EVIDENCE",
+      "outcome": "PASS",
+      "skipped": false,
+      "test_method": "final_protected_source_hash_comparison"
+    }
+  ],
+  "phase4_outcomes_retained_unchanged_count": 43,
+  "phase4b_delta_applied_only_to": [
+    "AT-036",
+    "AT-037",
+    "AT-038",
+    "AT-039",
+    "AT-040",
+    "AT-043",
+    "AT-046"
+  ],
+  "record_type": "phase5_fifty_outcome_effective_acceptance_report",
+  "recorded_at_utc": "2026-07-24T21:52:42.233164Z",
+  "schema_version": "1.0",
+  "stager_version": "1.0.1-phase5",
+  "summary": {
+    "archive_placement_authorized": false,
+    "effective_acceptance_outcomes": 50,
+    "failed": 0,
+    "live_pilot_authorized": false,
+    "missing": 0,
+    "operational_adoption_authorized": false,
+    "passed": 50,
+    "production_go_for_phase5_implementation": true,
+    "skipped": 0
+  },
+  "verifier_invoked": false
+}

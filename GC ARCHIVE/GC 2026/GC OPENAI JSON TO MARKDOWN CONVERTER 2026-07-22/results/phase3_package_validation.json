@@ -1,0 +1,75 @@
+{
+  "cases": [
+    {
+      "conversation_id": "68db32a5-8d30-832c-a34b-e35faac3e0da",
+      "copied_assets": 1,
+      "errors": [],
+      "export_label": "JULY_21",
+      "name": "july21_single_asset_ready",
+      "package_status": "READY",
+      "passed": true,
+      "validated_media_signatures": 1
+    },
+    {
+      "conversation_id": "68db32a5-8d30-832c-a34b-e35faac3e0da",
+      "copied_assets": 1,
+      "errors": [],
+      "export_label": "JULY_6",
+      "name": "july6_single_asset_ready",
+      "package_status": "READY",
+      "passed": true,
+      "validated_media_signatures": 1
+    },
+    {
+      "conversation_id": "68a9f390-9208-8330-a03a-323ba9f200a3",
+      "copied_assets": 32,
+      "errors": [],
+      "export_label": "JULY_21",
+      "name": "july21_maximum_asset_ready",
+      "package_status": "READY",
+      "passed": true,
+      "validated_media_signatures": 32
+    },
+    {
+      "conversation_id": "6a592882-c6d4-83ea-8f4e-9676cbe94212",
+      "copied_assets": 0,
+      "errors": [],
+      "export_label": "JULY_21",
+      "name": "july21_invalid_url_quarantine",
+      "package_status": "QUARANTINE",
+      "passed": true,
+      "validated_media_signatures": 0
+    },
+    {
+      "conversation_id": "67d25de1-0334-8006-b13d-2b0f1c6a8b7d",
+      "errors": [],
+      "export_label": "JULY_21",
+      "name": "july21_missing_asset_refusal",
+      "partial_package_exists": false,
+      "passed": true
+    }
+  ],
+  "package_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/phase3_pilot_packages",
+  "source_zip_checks": {
+    "JULY_21": {
+      "expected": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+      "sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92"
+    },
+    "JULY_6": {
+      "expected": "db35d5ccb3821af324f2a002e2b64d753af950b2e3263c5a6c534d144dc00d0d",
+      "sha256": "db35d5ccb3821af324f2a002e2b64d753af950b2e3263c5a6c534d144dc00d0d"
+    }
+  },
+  "summary": {
+    "authorized_for_gc_text_files": false,
+    "cases": 5,
+    "copied_assets_verified": 34,
+    "created_packages": 4,
+    "failed": 0,
+    "media_signatures_verified": 34,
+    "passed": 5,
+    "source_zip_checksums_match": true,
+    "strict_refusals_without_partial_package": 1
+  },
+  "validated_at_utc": "2026-07-23T01:22:37.783518Z"
+}

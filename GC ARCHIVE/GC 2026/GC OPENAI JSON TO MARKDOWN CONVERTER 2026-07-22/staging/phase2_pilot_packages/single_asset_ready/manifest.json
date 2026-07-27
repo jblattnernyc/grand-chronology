@@ -1,0 +1,1349 @@
+{
+  "asset_summary": {
+    "asset_mode": "package",
+    "missing_asset_count": 0,
+    "packaging_ready": true,
+    "quarantine_category_counts": {},
+    "resolved_asset_count": 1,
+    "visible_asset_count": 1
+  },
+  "authorized_for_gc_text_files": false,
+  "citation_quarantine": {
+    "category_counts": {},
+    "items": [],
+    "status": "CLEAR"
+  },
+  "citation_summary": {
+    "all_primary_metadata_url_count": 2,
+    "expected_inline_source_url_count": 2,
+    "quarantine_category_counts": {},
+    "quarantine_item_count": 0,
+    "raw_internal_reference_count": 0,
+    "resolved_wrapper_count": 42,
+    "source_citation_without_url_count": 0,
+    "unresolved_wrapper_count": 0,
+    "wrapper_count": 42
+  },
+  "conversation_id": "68db32a5-8d30-832c-a34b-e35faac3e0da",
+  "converter_version": "0.3.0-phase2",
+  "create_time": 1759195814.500954,
+  "current_node": "a1aefad9-7447-4d8e-b97a-16d5acaf71d6",
+  "default_model_slug": "gpt-5-thinking",
+  "diagnostics": {
+    "active_branch_node_count": 50,
+    "asset_mode": "package",
+    "asset_quarantine_category_counts": {},
+    "escaped_role_marker_line_count": 0,
+    "excluded_nodes": [
+      {
+        "node_id": "client-created-root",
+        "reason": "no_message"
+      },
+      {
+        "node_id": "294a4b9f-0dfd-4fe7-9e0b-a89572f61fe9",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "a1aa9118-5001-4018-ab69-cdd6edbfddc7",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "434df834-ab78-446e-b91c-a3b1b7a8eb47",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "48d044f4-82d1-450e-893f-5de863d74921",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "ee2ccfbf-1171-4649-a78b-0c43bb4b2af9",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "47eea265-05b2-48de-9ff0-d3845ed427c4",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "20fd6d67-7620-4b8e-b411-c821c847d70c",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "fe6af0da-8d98-4e2c-bd41-6a0e25fdc237",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "8a05b551-ed26-4a53-8272-4555c5277d21",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "bc236427-c3d6-4290-b536-137b6be34df7",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "f1d4deeb-7c86-4737-8ed8-805370a1b9d9",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "0e077e64-aca3-446e-a4ef-6837b728bdfe",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "8e75ad9b-de10-4ef3-8a48-30e6e2d7a15f",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "15548418-917c-4333-ad78-f990c09e6c77",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "3e627f27-20d7-4346-bf5b-35d191f5cd92",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "7d385010-5e9e-4b83-a785-ee4f9aa923eb",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "41db6ca7-af85-4e1f-b453-b80e28763150",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "35e24d11-131a-43e8-ae64-5dcc94a0b368",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "b7d38118-a404-4e7c-9412-723a84db8cdf",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "02cf0d38-5df6-4678-8cc6-9b78b669303b",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "535341dd-d24f-4676-9a1c-3f7e51f0d704",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "600c3cfe-dff0-49cc-9133-3319efd3cd4f",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "3ef74508-7e39-449b-a680-dd6870bfbdf0",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "f9ca5025-7fec-4c47-8658-e5a3d2d3bc76",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "95276b67-df1e-4df4-aa27-be20c88a4558",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "4a0daa2f-6b1f-45cd-a58b-04eaae134231",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "f7062908-17cb-4454-9df0-3c87c792938d",
+        "reason": "hidden_content_type:reasoning_recap"
+      }
+    ],
+    "excluded_reason_counts": {
+      "hidden_content_type:reasoning_recap": 11,
+      "hidden_content_type:thoughts": 16,
+      "no_message": 1
+    },
+    "missing_asset_count": 0,
+    "no_visible_messages": false,
+    "resolved_asset_count": 1,
+    "unsupported_visible_parts": [],
+    "visible_asset_count": 1,
+    "visible_assets": [
+      {
+        "asset_index": 1,
+        "asset_pointer": "sediment://file_0000000007dc61f6be3866665194e667",
+        "content_type": "multimodal_text",
+        "destination_filename": "asset-0001-d66a18e2e6d51b03.png",
+        "height": 216,
+        "markdown_alt": "radioshack-logo.png",
+        "markdown_kind": "image",
+        "markdown_relative_path": "assets/asset-0001-d66a18e2e6d51b03.png",
+        "media_type": "image/png",
+        "node_id": "6d2b5c12-b308-4a6a-8a95-9ce8d352ae03",
+        "original_filename": "radioshack-logo.png",
+        "part_index": 0,
+        "pointer_scheme": "sediment",
+        "quarantine_category": "",
+        "resolved_export_filename": "file_0000000007dc61f6be3866665194e667.dat",
+        "role": "user",
+        "source_exists": true,
+        "source_path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/file_0000000007dc61f6be3866665194e667.dat",
+        "source_sha256": "d66a18e2e6d51b0329382866f5310536e2e0780992e4fc98a358f667269a28e7",
+        "source_size_bytes": 20970,
+        "width": 1500
+      }
+    ],
+    "visible_message_count": 22
+  },
+  "generated_at_utc": "2026-07-23T00:53:37.856796Z",
+  "message_inventory": [
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759195813.259,
+      "escaped_role_marker_line_count": 0,
+      "index": 0,
+      "markdown_characters": 126,
+      "model_slug": null,
+      "node_id": "b4f96a89-380a-4900-a9af-bce7983731e5",
+      "rendered_characters": 126,
+      "role": "user",
+      "source_characters": 126
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/",
+          "https://getbootstrap.com/docs/5.3/components/navbar/?utm_source=chatgpt.com"
+        ],
+        "expected_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/",
+          "https://getbootstrap.com/docs/5.3/components/navbar/?utm_source=chatgpt.com"
+        ],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/",
+          "https://getbootstrap.com/docs/5.3/components/navbar/?utm_source=chatgpt.com"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn1view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn1view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn2search6turn2search4turn2search5",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Bootstrap](https://getbootstrap.com/docs/5.3/components/navbar/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://getbootstrap.com/docs/5.3/components/navbar/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn1view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn1view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 5,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 5
+      },
+      "content_type": "text",
+      "create_time": 1759195937.724799,
+      "escaped_role_marker_line_count": 0,
+      "index": 1,
+      "markdown_characters": 14324,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "43a9eb8d-0aae-491a-ad6f-4b0f34ccbffa",
+      "rendered_characters": 14324,
+      "role": "assistant",
+      "source_characters": 14147
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759196228.749,
+      "escaped_role_marker_line_count": 0,
+      "index": 2,
+      "markdown_characters": 181,
+      "model_slug": null,
+      "node_id": "efedeb30-078e-4e77-a35c-a2ffe9f05959",
+      "rendered_characters": 181,
+      "role": "user",
+      "source_characters": 181
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "expected_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 8,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 8
+      },
+      "content_type": "text",
+      "create_time": 1759196235.413887,
+      "escaped_role_marker_line_count": 0,
+      "index": 3,
+      "markdown_characters": 7188,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "ee93ca06-07d2-43f4-8167-077e0b478aca",
+      "rendered_characters": 7188,
+      "role": "assistant",
+      "source_characters": 6924
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759196855.527,
+      "escaped_role_marker_line_count": 0,
+      "index": 4,
+      "markdown_characters": 34,
+      "model_slug": null,
+      "node_id": "aedd4705-fe66-487a-96ec-8a72ee02b700",
+      "rendered_characters": 34,
+      "role": "user",
+      "source_characters": 34
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "expected_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 22,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 22
+      },
+      "content_type": "text",
+      "create_time": 1759196868.541966,
+      "escaped_role_marker_line_count": 0,
+      "index": 5,
+      "markdown_characters": 6353,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "3b8af856-a927-4452-8c7b-599f58a63580",
+      "rendered_characters": 6353,
+      "role": "assistant",
+      "source_characters": 5627
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759197254.022,
+      "escaped_role_marker_line_count": 0,
+      "index": 6,
+      "markdown_characters": 768,
+      "model_slug": null,
+      "node_id": "f304d1bb-5a8b-4192-b059-755ad136e778",
+      "rendered_characters": 768,
+      "role": "user",
+      "source_characters": 768
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "expected_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [
+          "https://cs50.harvard.edu/x/practice/redo/"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          },
+          {
+            "internal_reference": "turn0view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([edX](https://cs50.harvard.edu/x/practice/redo/))",
+            "urls": [
+              "https://cs50.harvard.edu/x/practice/redo/"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 7,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 7
+      },
+      "content_type": "text",
+      "create_time": 1759197271.224363,
+      "escaped_role_marker_line_count": 0,
+      "index": 7,
+      "markdown_characters": 7201,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "44bf9fe8-7bf5-4407-be5e-7e91cd87ee9a",
+      "rendered_characters": 7201,
+      "role": "assistant",
+      "source_characters": 6970
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759197463.804,
+      "escaped_role_marker_line_count": 0,
+      "index": 8,
+      "markdown_characters": 34,
+      "model_slug": null,
+      "node_id": "99226635-05b8-4166-be97-c3a95290ade8",
+      "rendered_characters": 34,
+      "role": "user",
+      "source_characters": 34
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759197465.465618,
+      "escaped_role_marker_line_count": 0,
+      "index": 9,
+      "markdown_characters": 15835,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "7227428b-9544-493d-be55-1a9baccb1ba4",
+      "rendered_characters": 15835,
+      "role": "assistant",
+      "source_characters": 15835
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759197628.106,
+      "escaped_role_marker_line_count": 0,
+      "index": 10,
+      "markdown_characters": 57,
+      "model_slug": null,
+      "node_id": "8640e19b-3398-4535-aa28-f05ca2995793",
+      "rendered_characters": 57,
+      "role": "user",
+      "source_characters": 57
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759197629.410281,
+      "escaped_role_marker_line_count": 0,
+      "index": 11,
+      "markdown_characters": 1571,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "dcdc22f2-e4c0-471a-8306-de4abeae064a",
+      "rendered_characters": 1571,
+      "role": "assistant",
+      "source_characters": 1571
+    },
+    {
+      "assets": [
+        {
+          "asset_index": 1,
+          "asset_pointer": "sediment://file_0000000007dc61f6be3866665194e667",
+          "content_type": "multimodal_text",
+          "destination_filename": "asset-0001-d66a18e2e6d51b03.png",
+          "height": 216,
+          "markdown_alt": "radioshack-logo.png",
+          "markdown_kind": "image",
+          "markdown_relative_path": "assets/asset-0001-d66a18e2e6d51b03.png",
+          "media_type": "image/png",
+          "node_id": "6d2b5c12-b308-4a6a-8a95-9ce8d352ae03",
+          "original_filename": "radioshack-logo.png",
+          "part_index": 0,
+          "pointer_scheme": "sediment",
+          "quarantine_category": "",
+          "resolved_export_filename": "file_0000000007dc61f6be3866665194e667.dat",
+          "role": "user",
+          "source_exists": true,
+          "source_path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/file_0000000007dc61f6be3866665194e667.dat",
+          "source_sha256": "d66a18e2e6d51b0329382866f5310536e2e0780992e4fc98a358f667269a28e7",
+          "source_size_bytes": 20970,
+          "width": 1500
+        }
+      ],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "multimodal_text",
+      "create_time": 1759198316.657,
+      "escaped_role_marker_line_count": 0,
+      "index": 12,
+      "markdown_characters": 251,
+      "model_slug": null,
+      "node_id": "6d2b5c12-b308-4a6a-8a95-9ce8d352ae03",
+      "rendered_characters": 251,
+      "role": "user",
+      "source_characters": 251
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198321.638846,
+      "escaped_role_marker_line_count": 0,
+      "index": 13,
+      "markdown_characters": 1313,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "0e030c19-1298-48e7-8303-b45e24d1bb40",
+      "rendered_characters": 1313,
+      "role": "assistant",
+      "source_characters": 1313
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198522.944,
+      "escaped_role_marker_line_count": 0,
+      "index": 14,
+      "markdown_characters": 182,
+      "model_slug": null,
+      "node_id": "14ba8573-bdf4-4857-84aa-784ebb34ac53",
+      "rendered_characters": 182,
+      "role": "user",
+      "source_characters": 182
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198525.013348,
+      "escaped_role_marker_line_count": 0,
+      "index": 15,
+      "markdown_characters": 837,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "cbddabb8-1538-451d-985b-2a2185991f16",
+      "rendered_characters": 837,
+      "role": "assistant",
+      "source_characters": 837
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198664.626,
+      "escaped_role_marker_line_count": 0,
+      "index": 16,
+      "markdown_characters": 6097,
+      "model_slug": null,
+      "node_id": "9e9577ff-5b5d-4476-97bc-8caeeda58d67",
+      "rendered_characters": 6097,
+      "role": "user",
+      "source_characters": 6097
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198665.908953,
+      "escaped_role_marker_line_count": 0,
+      "index": 17,
+      "markdown_characters": 1342,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "54e85dd9-30d7-4249-a59d-a63fe143cc39",
+      "rendered_characters": 1342,
+      "role": "assistant",
+      "source_characters": 1342
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198794.103,
+      "escaped_role_marker_line_count": 0,
+      "index": 18,
+      "markdown_characters": 44,
+      "model_slug": null,
+      "node_id": "85f80820-9152-43f7-89a3-ba0cae876e4b",
+      "rendered_characters": 44,
+      "role": "user",
+      "source_characters": 44
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198795.351367,
+      "escaped_role_marker_line_count": 0,
+      "index": 19,
+      "markdown_characters": 6420,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "a06f3b82-1644-4e02-923e-3964aa7a4e48",
+      "rendered_characters": 6420,
+      "role": "assistant",
+      "source_characters": 6420
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198985.174,
+      "escaped_role_marker_line_count": 0,
+      "index": 20,
+      "markdown_characters": 108,
+      "model_slug": null,
+      "node_id": "80533ab4-4deb-4138-b649-5ccc32b82cf2",
+      "rendered_characters": 108,
+      "role": "user",
+      "source_characters": 108
+    },
+    {
+      "assets": [],
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "quarantine_category_counts": {},
+        "quarantine_items": [],
+        "raw_internal_reference_count": 0,
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1759198986.58774,
+      "escaped_role_marker_line_count": 0,
+      "index": 21,
+      "markdown_characters": 698,
+      "model_slug": "gpt-5-thinking",
+      "node_id": "a1aefad9-7447-4d8e-b97a-16d5acaf71d6",
+      "rendered_characters": 698,
+      "role": "assistant",
+      "source_characters": 698
+    }
+  ],
+  "package": {
+    "asset_directory_relative_path": "assets",
+    "atomic_directory_commit": true,
+    "copied_asset_count": 1,
+    "copied_assets": [
+      {
+        "asset_index": 1,
+        "destination_relative_path": "assets/asset-0001-d66a18e2e6d51b03.png",
+        "destination_sha256": "d66a18e2e6d51b0329382866f5310536e2e0780992e4fc98a358f667269a28e7",
+        "destination_size_bytes": 20970,
+        "source_path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/file_0000000007dc61f6be3866665194e667.dat",
+        "source_sha256_after": "d66a18e2e6d51b0329382866f5310536e2e0780992e4fc98a358f667269a28e7",
+        "source_sha256_before": "d66a18e2e6d51b0329382866f5310536e2e0780992e4fc98a358f667269a28e7"
+      }
+    ],
+    "format_version": "1.0",
+    "manifest_relative_path": "manifest.json",
+    "markdown_relative_path": "transcript.md",
+    "markdown_sha256": "1a7db32abede4168d7c0485cbd571d54fd809c46fd19fbf94254ce3e955f20ad",
+    "markdown_size_bytes": 71663,
+    "package_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/phase2_pilot_packages/single_asset_ready",
+    "package_status": "READY"
+  },
+  "prototype_status": "PASS",
+  "source": {
+    "export_directory": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52",
+    "source_shard": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/conversations-013.json",
+    "source_shard_sha256_after": "94f85364c2c4fbbc4024bacdfd582393449abb9783237835b3233cab90e6a223",
+    "source_shard_sha256_before": "94f85364c2c4fbbc4024bacdfd582393449abb9783237835b3233cab90e6a223",
+    "source_unchanged": true,
+    "source_zip": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+    "source_zip_sha256_after": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+    "source_zip_sha256_before": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92"
+  },
+  "title": "Radio Shack Redo Help",
+  "update_time": 1759374810.48742,
+  "validation": {
+    "citation_fidelity": "PRESERVED",
+    "content_fidelity": "EXACT",
+    "conversation_id": "68db32a5-8d30-832c-a34b-e35faac3e0da",
+    "expected_inline_source_urls": [
+      "https://cs50.harvard.edu/x/practice/redo/",
+      "https://getbootstrap.com/docs/5.3/components/navbar/?utm_source=chatgpt.com"
+    ],
+    "expected_message_count": 22,
+    "expected_roles": [
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant"
+    ],
+    "missing_expected_source_urls": [],
+    "observed_message_count": 22,
+    "observed_roles": [
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant"
+    ],
+    "rendered_source_urls": [
+      "https://cdn.cs50.net/2022/fall/labs/8/redo.zip",
+      "https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/css/bootstrap.min.css\"",
+      "https://cdn.jsdelivr.net/npm/bootstrap@5.2.0/dist/js/bootstrap.bundle.min.js\"",
+      "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css\"",
+      "https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js\"",
+      "https://cs50.harvard.edu/x/practice/redo/",
+      "https://getbootstrap.com/docs/5.0/layout/grid/",
+      "https://getbootstrap.com/docs/5.3/components/carousel/",
+      "https://getbootstrap.com/docs/5.3/components/navbar/",
+      "https://getbootstrap.com/docs/5.3/components/navbar/?utm_source=chatgpt.com",
+      "https://placehold.co/1200x360?text=Buy+1+Get+1\"",
+      "https://placehold.co/1200x360?text=RadioShack+Hero\"",
+      "https://placehold.co/1200x360?text=Summer+Sale\"",
+      "https://placehold.co/600x360?text=Audio+Gear\"",
+      "https://placehold.co/600x360?text=Components\"",
+      "https://placehold.co/600x360?text=DIY+Kits\"",
+      "https://placehold.co/600x400?text=Audio\"",
+      "https://placehold.co/600x400?text=Bluetooth+Speaker\"",
+      "https://placehold.co/600x400?text=Components\"",
+      "https://placehold.co/600x400?text=DIY+Kit\"",
+      "https://placehold.co/600x400?text=LED+Assortment\"",
+      "https://placehold.co/600x400?text=Raspberry+Pi+Kit\"",
+      "https://placehold.co/600x400?text=Starter+Soldering+Kit\"",
+      "https://placehold.co/900x500?text=Buy+1+Get+1\"",
+      "https://placehold.co/900x500?text=Clearance\"",
+      "https://placehold.co/900x500?text=Summer+Sale\""
+    ],
+    "source_citation_without_url_count": 0,
+    "unresolved_citation_wrapper_count": 0,
+    "unresolved_internal_reference_count": 0,
+    "validation_pass": true
+  },
+  "visible_model_slugs": [
+    "gpt-5-thinking"
+  ]
+}

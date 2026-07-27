@@ -1,0 +1,265 @@
+{
+  "ambiguous": 0,
+  "by_citation_fidelity": {
+    "DEGRADED": {
+      "citation_degradation": 9,
+      "defective": 7,
+      "exact": 2,
+      "examined": 9,
+      "formatting_only": 0,
+      "matched": 9,
+      "unmatched_or_ambiguous": 0
+    },
+    "NOT_APPLICABLE": {
+      "citation_degradation": 0,
+      "defective": 1,
+      "exact": 14,
+      "examined": 17,
+      "formatting_only": 2,
+      "matched": 17,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_classification": {
+    "control_staging": {
+      "citation_degradation": 2,
+      "defective": 2,
+      "exact": 0,
+      "examined": 2,
+      "formatting_only": 0,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    },
+    "draft": {
+      "citation_degradation": 2,
+      "defective": 1,
+      "exact": 11,
+      "examined": 12,
+      "formatting_only": 0,
+      "matched": 12,
+      "unmatched_or_ambiguous": 0
+    },
+    "experimental": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 1,
+      "examined": 2,
+      "formatting_only": 1,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    },
+    "extra_chat": {
+      "citation_degradation": 1,
+      "defective": 0,
+      "exact": 1,
+      "examined": 2,
+      "formatting_only": 1,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    },
+    "official_topic": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 3,
+      "examined": 3,
+      "formatting_only": 0,
+      "matched": 3,
+      "unmatched_or_ambiguous": 0
+    },
+    "protocol_error": {
+      "citation_degradation": 1,
+      "defective": 1,
+      "exact": 0,
+      "examined": 1,
+      "formatting_only": 0,
+      "matched": 1,
+      "unmatched_or_ambiguous": 0
+    },
+    "test_chat": {
+      "citation_degradation": 3,
+      "defective": 4,
+      "exact": 0,
+      "examined": 4,
+      "formatting_only": 0,
+      "matched": 4,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_match_confidence": {
+    "HIGH": {
+      "citation_degradation": 8,
+      "defective": 6,
+      "exact": 16,
+      "examined": 24,
+      "formatting_only": 2,
+      "matched": 24,
+      "unmatched_or_ambiguous": 0
+    },
+    "MEDIUM": {
+      "citation_degradation": 1,
+      "defective": 2,
+      "exact": 0,
+      "examined": 2,
+      "formatting_only": 0,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_match_method": {
+    "ai_generated_title+derived_filename_time_2s": {
+      "citation_degradation": 1,
+      "defective": 2,
+      "exact": 0,
+      "examined": 2,
+      "formatting_only": 0,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    },
+    "ai_generated_title+first_prompt+derived_filename_time_2s": {
+      "citation_degradation": 2,
+      "defective": 2,
+      "exact": 0,
+      "examined": 2,
+      "formatting_only": 0,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    },
+    "conversation_id": {
+      "citation_degradation": 4,
+      "defective": 4,
+      "exact": 8,
+      "examined": 14,
+      "formatting_only": 2,
+      "matched": 14,
+      "unmatched_or_ambiguous": 0
+    },
+    "user_sequence_fingerprint+ai_generated_title+first_prompt+derived_filename_time_2s": {
+      "citation_degradation": 2,
+      "defective": 0,
+      "exact": 8,
+      "examined": 8,
+      "formatting_only": 0,
+      "matched": 8,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_model_generation": {
+    "GC GPT-4": {
+      "citation_degradation": 3,
+      "defective": 4,
+      "exact": 0,
+      "examined": 5,
+      "formatting_only": 1,
+      "matched": 5,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-4.1": {
+      "citation_degradation": 2,
+      "defective": 0,
+      "exact": 8,
+      "examined": 8,
+      "formatting_only": 0,
+      "matched": 8,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.0": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 1,
+      "examined": 1,
+      "formatting_only": 0,
+      "matched": 1,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.2": {
+      "citation_degradation": 1,
+      "defective": 1,
+      "exact": 0,
+      "examined": 1,
+      "formatting_only": 0,
+      "matched": 1,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.4": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 5,
+      "examined": 5,
+      "formatting_only": 0,
+      "matched": 5,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.5": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 2,
+      "examined": 3,
+      "formatting_only": 1,
+      "matched": 3,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.6": {
+      "citation_degradation": 1,
+      "defective": 1,
+      "exact": 0,
+      "examined": 1,
+      "formatting_only": 0,
+      "matched": 1,
+      "unmatched_or_ambiguous": 0
+    },
+    "GC GPT-5.6 (Superpower 8.3.0 control)": {
+      "citation_degradation": 2,
+      "defective": 2,
+      "exact": 0,
+      "examined": 2,
+      "formatting_only": 0,
+      "matched": 2,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "by_response_length": {
+    "long": {
+      "citation_degradation": 3,
+      "defective": 4,
+      "exact": 0,
+      "examined": 4,
+      "formatting_only": 0,
+      "matched": 4,
+      "unmatched_or_ambiguous": 0
+    },
+    "medium": {
+      "citation_degradation": 6,
+      "defective": 4,
+      "exact": 13,
+      "examined": 19,
+      "formatting_only": 2,
+      "matched": 19,
+      "unmatched_or_ambiguous": 0
+    },
+    "short": {
+      "citation_degradation": 0,
+      "defective": 0,
+      "exact": 3,
+      "examined": 3,
+      "formatting_only": 0,
+      "matched": 3,
+      "unmatched_or_ambiguous": 0
+    }
+  },
+  "citation_degradation": 9,
+  "content_addition": 5,
+  "content_omission": 3,
+  "defective_content": 8,
+  "exact_content": 16,
+  "formatting_only_content": 2,
+  "generated_at_utc": "2026-07-22T23:30:49.394677+00:00",
+  "label": "pilot",
+  "match_rate_among_examined": 1.0,
+  "matched": 26,
+  "outside_official_export_coverage": 0,
+  "protocol_fail": 23,
+  "protocol_pass": 3,
+  "reordered_or_duplicated": 0,
+  "transcripts_examined": 26,
+  "unmatched": 0
+}

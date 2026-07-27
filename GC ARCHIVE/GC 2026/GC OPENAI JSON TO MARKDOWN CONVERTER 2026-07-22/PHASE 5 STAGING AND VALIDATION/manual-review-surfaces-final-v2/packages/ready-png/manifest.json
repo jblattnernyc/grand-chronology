@@ -1,0 +1,758 @@
+{
+  "archive_authorization_status": "NOT_AUTHORIZED",
+  "asset_status": "COMPLETE",
+  "assets": {
+    "copied_asset_count": 1,
+    "decoder_identity": {
+      "available": true,
+      "backends": {
+        "jpg": "6.2",
+        "libtiff": "4.7.1",
+        "webp": "1.6.0",
+        "zlib": "1.3.1.zlib-ng"
+      },
+      "decoder": "Pillow",
+      "python_version": "3.12.13",
+      "version": "12.2.0"
+    },
+    "decoder_limits": {
+      "max_decode_seconds": 30.0,
+      "max_estimated_decoded_bytes": 419430400,
+      "max_frames": 1000,
+      "max_height": 20000,
+      "max_pixels_per_frame": 100000000,
+      "max_source_bytes": 104857600,
+      "max_width": 20000
+    },
+    "external_retrieval": false,
+    "items": [
+      {
+        "asset_index": 1,
+        "asset_pointer": "file-service://file-png",
+        "declared_media_type": "image/png",
+        "destination_decoder": {
+          "completed_within_time_limit": true,
+          "decoded_media_type": "image/png",
+          "decoder_identity": {
+            "available": true,
+            "backends": {
+              "jpg": "6.2",
+              "libtiff": "4.7.1",
+              "webp": "1.6.0",
+              "zlib": "1.3.1.zlib-ng"
+            },
+            "decoder": "Pillow",
+            "python_version": "3.12.13",
+            "version": "12.2.0"
+          },
+          "detected_format": "PNG",
+          "estimated_decoded_bytes": 144,
+          "frame_count": 1,
+          "frames": [
+            {
+              "height": 6,
+              "index": 0,
+              "mode": "RGB",
+              "width": 8
+            }
+          ],
+          "full_stream_decoded": true,
+          "limits": {
+            "max_decode_seconds": 30.0,
+            "max_estimated_decoded_bytes": 419430400,
+            "max_frames": 1000,
+            "max_height": 20000,
+            "max_pixels_per_frame": 100000000,
+            "max_source_bytes": 104857600,
+            "max_width": 20000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "destination_relative_path": "assets/asset-0001-540cbdaa8cadb62c.png",
+        "destination_sha256": "540cbdaa8cadb62ca548a759fe67e4972437bb5a224e3082cd3fa7b04c3aa90e",
+        "destination_size_bytes": 77,
+        "detected_media_type": "image/png",
+        "original_filename": "control.png",
+        "resolved_export_filename": "file-png.dat",
+        "signature_family": "PNG",
+        "source_decoder": {
+          "completed_within_time_limit": true,
+          "decoded_media_type": "image/png",
+          "decoder_identity": {
+            "available": true,
+            "backends": {
+              "jpg": "6.2",
+              "libtiff": "4.7.1",
+              "webp": "1.6.0",
+              "zlib": "1.3.1.zlib-ng"
+            },
+            "decoder": "Pillow",
+            "python_version": "3.12.13",
+            "version": "12.2.0"
+          },
+          "detected_format": "PNG",
+          "estimated_decoded_bytes": 144,
+          "frame_count": 1,
+          "frames": [
+            {
+              "height": 6,
+              "index": 0,
+              "mode": "RGB",
+              "width": 8
+            }
+          ],
+          "full_stream_decoded": true,
+          "limits": {
+            "max_decode_seconds": 30.0,
+            "max_estimated_decoded_bytes": 419430400,
+            "max_frames": 1000,
+            "max_height": 20000,
+            "max_pixels_per_frame": 100000000,
+            "max_source_bytes": 104857600,
+            "max_width": 20000
+          },
+          "status": "PASS",
+          "warnings": []
+        },
+        "source_member": "file-png.dat",
+        "source_sha256_after": "540cbdaa8cadb62ca548a759fe67e4972437bb5a224e3082cd3fa7b04c3aa90e",
+        "source_sha256_before": "540cbdaa8cadb62ca548a759fe67e4972437bb5a224e3082cd3fa7b04c3aa90e",
+        "source_size_bytes": 77,
+        "unchanged_copy": true
+      }
+    ],
+    "recompression": false,
+    "repair": false,
+    "same_export_only": true,
+    "silent_omission": false,
+    "substitution": false,
+    "transcoding": false,
+    "visible_asset_count": 1
+  },
+  "authorized_for_gc_text_files": false,
+  "citation_status": "CLEAR",
+  "conversation_id": "11111111-2222-3333-4444-555555555555",
+  "conversion": {
+    "asset_summary": {
+      "asset_mode": "package",
+      "asset_validation_failure_count": 0,
+      "missing_asset_count": 0,
+      "packaging_ready": true,
+      "quarantine_category_counts": {},
+      "resolved_asset_count": 1,
+      "signature_policy": "MAGIC_HEADER_MATCHES_DECLARED_ORIGINAL_FILENAME",
+      "signature_validated_asset_count": 1,
+      "visible_asset_count": 1
+    },
+    "authorized_for_gc_text_files": false,
+    "citation_quarantine": {
+      "category_counts": {},
+      "items": [],
+      "status": "CLEAR"
+    },
+    "citation_summary": {
+      "all_primary_metadata_url_count": 0,
+      "expected_inline_source_url_count": 0,
+      "quarantine_category_counts": {},
+      "quarantine_item_count": 0,
+      "raw_internal_reference_count": 0,
+      "resolved_wrapper_count": 0,
+      "source_citation_without_url_count": 0,
+      "unresolved_wrapper_count": 0,
+      "wrapper_count": 0
+    },
+    "conversation_id": "11111111-2222-3333-4444-555555555555",
+    "converter_version": "0.4.0-phase3",
+    "create_time": 1.0,
+    "current_node": "assistant-node",
+    "default_model_slug": "gpt-5",
+    "diagnostics": {
+      "active_branch_node_count": 3,
+      "asset_mode": "package",
+      "asset_quarantine_category_counts": {},
+      "asset_validation_failure_count": 0,
+      "escaped_role_marker_line_count": 0,
+      "excluded_nodes": [
+        {
+          "node_id": "root",
+          "reason": "no_message"
+        }
+      ],
+      "excluded_reason_counts": {
+        "no_message": 1
+      },
+      "missing_asset_count": 0,
+      "no_visible_messages": false,
+      "resolved_asset_count": 1,
+      "signature_validated_asset_count": 1,
+      "unsupported_visible_parts": [],
+      "visible_asset_count": 1,
+      "visible_assets": [
+        {
+          "asset_index": 1,
+          "asset_pointer": "file-service://file-png",
+          "content_type": "multimodal_text",
+          "declared_media_type": "image/png",
+          "destination_filename": "asset-0001-540cbdaa8cadb62c.png",
+          "detected_media_type": "image/png",
+          "detected_suffix": ".png",
+          "header_prefix_hex": "89504e470d0a1a0a0000000d49484452",
+          "height": 2,
+          "markdown_alt": "control.png",
+          "markdown_kind": "image",
+          "markdown_relative_path": "assets/asset-0001-540cbdaa8cadb62c.png",
+          "media_type": "image/png",
+          "node_id": "assistant-node",
+          "original_filename": "control.png",
+          "part_index": 1,
+          "pointer_scheme": "file-service",
+          "quarantine_category": "",
+          "resolved_export_filename": "file-png.dat",
+          "role": "assistant",
+          "signature_family": "PNG",
+          "signature_validation_status": "MATCH",
+          "source_exists": true,
+          "source_member": "file-png.dat",
+          "source_sha256": "540cbdaa8cadb62ca548a759fe67e4972437bb5a224e3082cd3fa7b04c3aa90e",
+          "source_size_bytes": 77,
+          "width": 2
+        }
+      ],
+      "visible_message_count": 2
+    },
+    "message_inventory": [
+      {
+        "assets": [],
+        "citation": {
+          "all_primary_metadata_urls": [],
+          "expected_inline_source_urls": [],
+          "quarantine_category_counts": {},
+          "quarantine_items": [],
+          "raw_internal_reference_count": 0,
+          "rendered_inline_source_urls": [],
+          "resolutions": [],
+          "resolved_wrapper_count": 0,
+          "source_citation_without_url_count": 0,
+          "unresolved_wrapper_count": 0,
+          "unresolved_wrappers": [],
+          "wrapper_count": 0
+        },
+        "content_type": "text",
+        "create_time": 1.0,
+        "escaped_role_marker_line_count": 0,
+        "index": 0,
+        "markdown_characters": 39,
+        "model_slug": null,
+        "node_id": "user-node",
+        "rendered_characters": 39,
+        "role": "user",
+        "source_characters": 39
+      },
+      {
+        "assets": [
+          {
+            "asset_index": 1,
+            "asset_pointer": "file-service://file-png",
+            "content_type": "multimodal_text",
+            "declared_media_type": "image/png",
+            "destination_filename": "asset-0001-540cbdaa8cadb62c.png",
+            "detected_media_type": "image/png",
+            "detected_suffix": ".png",
+            "header_prefix_hex": "89504e470d0a1a0a0000000d49484452",
+            "height": 2,
+            "markdown_alt": "control.png",
+            "markdown_kind": "image",
+            "markdown_relative_path": "assets/asset-0001-540cbdaa8cadb62c.png",
+            "media_type": "image/png",
+            "node_id": "assistant-node",
+            "original_filename": "control.png",
+            "part_index": 1,
+            "pointer_scheme": "file-service",
+            "quarantine_category": "",
+            "resolved_export_filename": "file-png.dat",
+            "role": "assistant",
+            "signature_family": "PNG",
+            "signature_validation_status": "MATCH",
+            "source_exists": true,
+            "source_member": "file-png.dat",
+            "source_sha256": "540cbdaa8cadb62ca548a759fe67e4972437bb5a224e3082cd3fa7b04c3aa90e",
+            "source_size_bytes": 77,
+            "width": 2
+          }
+        ],
+        "citation": {
+          "all_primary_metadata_urls": [],
+          "expected_inline_source_urls": [],
+          "quarantine_category_counts": {},
+          "quarantine_items": [],
+          "raw_internal_reference_count": 0,
+          "rendered_inline_source_urls": [],
+          "resolutions": [],
+          "resolved_wrapper_count": 0,
+          "source_citation_without_url_count": 0,
+          "unresolved_wrapper_count": 0,
+          "unresolved_wrappers": [],
+          "wrapper_count": 0
+        },
+        "content_type": "multimodal_text",
+        "create_time": 2.0,
+        "escaped_role_marker_line_count": 0,
+        "index": 1,
+        "markdown_characters": 69,
+        "model_slug": null,
+        "node_id": "assistant-node",
+        "rendered_characters": 69,
+        "role": "assistant",
+        "source_characters": 69
+      }
+    ],
+    "prototype_status": "PASS",
+    "title": "Synthetic Phase 5 Fixture",
+    "update_time": 2.0,
+    "validation": {
+      "citation_fidelity": "PRESERVED",
+      "content_fidelity": "EXACT",
+      "conversation_id": "11111111-2222-3333-4444-555555555555",
+      "expected_inline_source_urls": [],
+      "expected_message_count": 2,
+      "expected_roles": [
+        "user",
+        "assistant"
+      ],
+      "missing_expected_source_urls": [],
+      "observed_message_count": 2,
+      "observed_roles": [
+        "user",
+        "assistant"
+      ],
+      "rendered_source_urls": [],
+      "source_citation_without_url_count": 0,
+      "unresolved_citation_wrapper_count": 0,
+      "unresolved_internal_reference_count": 0,
+      "validation_pass": true
+    },
+    "visible_model_slugs": []
+  },
+  "conversion_fidelity_status": "EXACT",
+  "factual_review_status": "NOT_REVIEWED",
+  "operational_adoption_status": "NOT_AUTHORIZED",
+  "optional_advisory_evidence": [],
+  "package": {
+    "atomic_no_overwrite_commit": true,
+    "checksum_inventory": "PACKAGE_CHECKSUMS.sha256",
+    "format_version": "1.0",
+    "lifecycle_audit": "lifecycle.ndjson",
+    "manifest_immutable_after_commit": true,
+    "package_inventory": "package_inventory.json",
+    "transcript_relative_path": "transcript.md",
+    "transcript_sha256": "65e06e5cca37a822525107cba5520be2939e465544d15ca989202c2a8df1750a",
+    "transcript_size_bytes": 163
+  },
+  "package_integrity_status": "CHECKSUM_INVENTORY_CREATED",
+  "phase3_engine": {
+    "active_branch_function": "converter_core.active_branch",
+    "copied_working_source": "src/gc_openai_export_stager/converter_core.py",
+    "copied_working_source_sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+    "engine_version": "0.4.0-phase3",
+    "immutable_phase3_snapshot": "phase3_source_snapshot/converter_core.py",
+    "immutable_phase3_snapshot_sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+    "phase3_cli_snapshot_sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+    "renderer_function": "converter_core.render_markdown",
+    "round_trip_function": "converter_core.validate_rendered_markdown",
+    "visible_message_function": "converter_core.visible_messages"
+  },
+  "protocol_review_status": "NOT_REVIEWED",
+  "record_type": "gc_openai_export_stager_evidence_package_manifest",
+  "schema_version": "1.0",
+  "selected_source_identity": {
+    "canonical_conversation_json_sha256": "3149cf2d0a38f3e7cb09bb50b53d9bec55ebfa8ffa0a7179327e5eed65fdf701",
+    "current_node": "assistant-node",
+    "source_shard_member": "conversations-000.json",
+    "source_shard_sha256": "68214c6e980e6efc06764b7b12ccd8c4bda5d1c3c7d3fca747e462b0db5dee13"
+  },
+  "session_classification": "UNDECIDED",
+  "source": {
+    "authority_class": "OFFICIAL_OPENAI_ZIP_PRESERVATION_MASTER",
+    "extraction": {
+      "files_read_only_during_analysis": true,
+      "limits": {
+        "max_compression_ratio": 2000.0,
+        "max_member_uncompressed_bytes": 2147483648,
+        "max_members": 20000,
+        "max_total_uncompressed_bytes": 21474836480
+      },
+      "python_version": "3.12.13",
+      "recipe_version": "1.0",
+      "reproducible_from_zip_and_inventory": true,
+      "source_member_timestamps_applied": true,
+      "source_names_preserved": true,
+      "tool": "Python zipfile with Stager bounded streaming extractor",
+      "working_evidence_identity": "zip-sha256-4f381b8f75d889173cecaa96",
+      "working_evidence_retained": false,
+      "zipfile_module": "stdlib"
+    },
+    "member_count": 3,
+    "member_inventory": [
+      {
+        "compressed_size": 371,
+        "compression_method": 8,
+        "crc32": "1c363dd0",
+        "date_time": [
+          2026,
+          7,
+          24,
+          17,
+          41,
+          46
+        ],
+        "extracted_sha256": "68214c6e980e6efc06764b7b12ccd8c4bda5d1c3c7d3fca747e462b0db5dee13",
+        "file_size": 935,
+        "is_directory": false,
+        "member_name": "conversations-000.json"
+      },
+      {
+        "compressed_size": 32,
+        "compression_method": 8,
+        "crc32": "d3f133c9",
+        "date_time": [
+          2026,
+          7,
+          24,
+          17,
+          41,
+          46
+        ],
+        "extracted_sha256": "97d5b7bdeed7a3a2775f7bab78ae3cc5d0ce2f8b6c44d6fc36386d6156899777",
+        "file_size": 31,
+        "is_directory": false,
+        "member_name": "conversation_asset_file_names.json"
+      },
+      {
+        "compressed_size": 72,
+        "compression_method": 8,
+        "crc32": "28bb4a43",
+        "date_time": [
+          2026,
+          7,
+          24,
+          17,
+          41,
+          46
+        ],
+        "extracted_sha256": "540cbdaa8cadb62ca548a759fe67e4972437bb5a224e3082cd3fa7b04c3aa90e",
+        "file_size": 77,
+        "is_directory": false,
+        "member_name": "file-png.dat"
+      }
+    ],
+    "selection": {
+      "active_branch_node_count": 3,
+      "active_visible_branch_policy": "COPIED_PHASE3_CURRENT_NODE_TO_ROOT",
+      "associated_asset_count": 1,
+      "associated_assets": [
+        {
+          "asset_index": 1,
+          "asset_pointer": "file-service://file-png",
+          "content_type": "multimodal_text",
+          "declared_media_type": "image/png",
+          "destination_filename": "asset-0001-540cbdaa8cadb62c.png",
+          "detected_media_type": "image/png",
+          "detected_suffix": ".png",
+          "header_prefix_hex": "89504e470d0a1a0a0000000d49484452",
+          "height": 2,
+          "markdown_alt": "control.png",
+          "markdown_kind": "image",
+          "markdown_relative_path": "assets/asset-0001-540cbdaa8cadb62c.png",
+          "media_type": "image/png",
+          "node_id": "assistant-node",
+          "original_filename": "control.png",
+          "part_index": 1,
+          "pointer_scheme": "file-service",
+          "quarantine_category": "",
+          "resolved_export_filename": "file-png.dat",
+          "role": "assistant",
+          "signature_family": "PNG",
+          "signature_validation_status": "MATCH",
+          "source_exists": true,
+          "source_member": "file-png.dat",
+          "source_sha256": "540cbdaa8cadb62ca548a759fe67e4972437bb5a224e3082cd3fa7b04c3aa90e",
+          "source_size_bytes": 77,
+          "width": 2
+        }
+      ],
+      "canonical_conversation_json_sha256": "3149cf2d0a38f3e7cb09bb50b53d9bec55ebfa8ffa0a7179327e5eed65fdf701",
+      "canonical_json_recipe": "UTF-8; sorted keys; no insignificant whitespace",
+      "conversation_id": "11111111-2222-3333-4444-555555555555",
+      "conversation_shard_count": 1,
+      "conversation_shards": [
+        {
+          "conversation_records": 1,
+          "relative_path": "conversations-000.json",
+          "sha256": "68214c6e980e6efc06764b7b12ccd8c4bda5d1c3c7d3fca747e462b0db5dee13",
+          "size_bytes": 935,
+          "unique_nonempty_ids": 1
+        }
+      ],
+      "current_node": "assistant-node",
+      "match_count": 1,
+      "match_method": "EXACT_ID_EQUALITY_ACROSS_ALL_SHARDS",
+      "schema_comparison": {
+        "comparison_policy": "NO_UNVALIDATED_OBSERVED_KEY_OR_SHAPE",
+        "dimensions": {
+          "content_key_presence_counts": {
+            "allowed": [
+              "content",
+              "content_type",
+              "parts",
+              "source_analysis_msg_id",
+              "thoughts",
+              "user_instructions",
+              "user_profile"
+            ],
+            "observed": [
+              "content_type",
+              "parts"
+            ],
+            "unknown": [],
+            "validated_but_unobserved": [
+              "content",
+              "source_analysis_msg_id",
+              "thoughts",
+              "user_instructions",
+              "user_profile"
+            ]
+          },
+          "content_reference_type_counts": {
+            "allowed": [
+              "alt_text",
+              "attribution",
+              "entity",
+              "file",
+              "file_navlist",
+              "forecast",
+              "grouped_webpages",
+              "grouped_webpages_model_predicted_fallback",
+              "hidden",
+              "image_group",
+              "image_inline",
+              "image_v2",
+              "nav_list",
+              "product_entity",
+              "products",
+              "sources_footnote",
+              "stock",
+              "tldr",
+              "video",
+              "webpage",
+              "webpage_extended"
+            ],
+            "observed": [],
+            "unknown": [],
+            "validated_but_unobserved": [
+              "alt_text",
+              "attribution",
+              "entity",
+              "file",
+              "file_navlist",
+              "forecast",
+              "grouped_webpages",
+              "grouped_webpages_model_predicted_fallback",
+              "hidden",
+              "image_group",
+              "image_inline",
+              "image_v2",
+              "nav_list",
+              "product_entity",
+              "products",
+              "sources_footnote",
+              "stock",
+              "tldr",
+              "video",
+              "webpage",
+              "webpage_extended"
+            ]
+          },
+          "content_type_counts": {
+            "allowed": [
+              "multimodal_text",
+              "reasoning_recap",
+              "text",
+              "thoughts",
+              "user_editable_context"
+            ],
+            "observed": [
+              "multimodal_text",
+              "text"
+            ],
+            "unknown": [],
+            "validated_but_unobserved": [
+              "reasoning_recap",
+              "thoughts",
+              "user_editable_context"
+            ]
+          },
+          "message_key_presence_counts": {
+            "allowed": [
+              "author",
+              "content",
+              "create_time",
+              "id",
+              "metadata"
+            ],
+            "observed": [
+              "author",
+              "content",
+              "create_time",
+              "id",
+              "metadata"
+            ],
+            "unknown": [],
+            "validated_but_unobserved": []
+          },
+          "node_key_presence_counts": {
+            "allowed": [
+              "id",
+              "message",
+              "parent"
+            ],
+            "observed": [
+              "id",
+              "message",
+              "parent"
+            ],
+            "unknown": [],
+            "validated_but_unobserved": []
+          },
+          "part_shape_counts": {
+            "allowed": [
+              "dict:image_asset_pointer",
+              "str"
+            ],
+            "observed": [
+              "dict:image_asset_pointer",
+              "str"
+            ],
+            "unknown": [],
+            "validated_but_unobserved": []
+          },
+          "top_level_key_presence_counts": {
+            "allowed": [
+              "conversation_id",
+              "conversation_template_id",
+              "create_time",
+              "current_node",
+              "default_model_slug",
+              "id",
+              "is_archived",
+              "is_do_not_remember",
+              "is_read_only",
+              "is_starred",
+              "is_study_mode",
+              "mapping",
+              "memory_scope",
+              "pinned_time",
+              "plugin_ids",
+              "title",
+              "update_time",
+              "voice"
+            ],
+            "observed": [
+              "conversation_id",
+              "create_time",
+              "current_node",
+              "default_model_slug",
+              "id",
+              "mapping",
+              "title",
+              "update_time"
+            ],
+            "unknown": [],
+            "validated_but_unobserved": [
+              "conversation_template_id",
+              "is_archived",
+              "is_do_not_remember",
+              "is_read_only",
+              "is_starred",
+              "is_study_mode",
+              "memory_scope",
+              "pinned_time",
+              "plugin_ids",
+              "voice"
+            ]
+          }
+        },
+        "schema_compatibility_status": "VALIDATED",
+        "unknown_items": [],
+        "validated_profile_files": [
+          {
+            "path": "schemas/phase3_schema_july6.json",
+            "sha256": "7c3393a293fe8e76e560849e7abf24471d1882ac557f498a122fbb47513b7f34"
+          },
+          {
+            "path": "schemas/phase3_schema_july21.json",
+            "sha256": "cdb8d5254abded136219bff52c78a21ca83f90ca24b3eba99576d408a0da1326"
+          }
+        ]
+      },
+      "schema_profile": {
+        "content_key_presence_counts": {
+          "content_type": 2,
+          "parts": 2
+        },
+        "content_reference_type_counts": {},
+        "content_type_counts": {
+          "multimodal_text": 1,
+          "text": 1
+        },
+        "conversations": 1,
+        "mapping_nodes": 3,
+        "message_key_presence_counts": {
+          "author": 2,
+          "content": 2,
+          "create_time": 2,
+          "id": 2,
+          "metadata": 2
+        },
+        "messages": 2,
+        "node_key_presence_counts": {
+          "id": 3,
+          "message": 3,
+          "parent": 3
+        },
+        "part_shape_counts": {
+          "dict:image_asset_pointer": 1,
+          "str": 2
+        },
+        "top_level_key_presence_counts": {
+          "conversation_id": 1,
+          "create_time": 1,
+          "current_node": 1,
+          "default_model_slug": 1,
+          "id": 1,
+          "mapping": 1,
+          "title": 1,
+          "update_time": 1
+        }
+      },
+      "source_shard_member": "conversations-000.json",
+      "source_shard_sha256": "68214c6e980e6efc06764b7b12ccd8c4bda5d1c3c7d3fca747e462b0db5dee13",
+      "title": "Synthetic Phase 5 Fixture",
+      "unsupported_visible_parts": [],
+      "visible_message_count": 2
+    },
+    "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/ready-png.zip",
+    "source_zip_observed_mtime_utc": "2026-07-24T21:41:46.340931Z",
+    "source_zip_original_filename": "ready-png.zip",
+    "source_zip_sha256_after": "4f381b8f75d889173cecaa96f024ad2f94df6d60604443d2543d1440b03be865",
+    "source_zip_sha256_before": "4f381b8f75d889173cecaa96f024ad2f94df6d60604443d2543d1440b03be865",
+    "source_zip_size_bytes": 861,
+    "source_zip_unchanged": true,
+    "superpower_used_as_source": false,
+    "zip_integrity_status": "PASS"
+  },
+  "stager_status": "READY",
+  "stager_version": "1.0.1-phase5",
+  "timestamp_convention_status": "NOT_REVIEWED",
+  "verifier_invoked": false
+}

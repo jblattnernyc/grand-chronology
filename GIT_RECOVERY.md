@@ -14,16 +14,17 @@ The default and protected-by-procedure branch is `main`.
 
 ## Recovery Boundary
 
-A successful clone restores the canonical methodology, project documentation, repository-owned Codex skill source, application and active-builder source, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the private repository.
+A successful clone restores the canonical methodology, project documentation, repository-owned Codex skill source, application and active-builder source, append-only historical evidence under `GC ARCHIVE`, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the private repository.
 
 The following paths are deliberately absent from a recovery clone:
 
-- `GC ARCHIVE/`
 - `GC PUBLIC EDITION/`
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`
 - Downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
 The excluded local trees remain outside this Git recovery procedure. `GC PUBLIC EDITION` also retains its own independent Git history. The generated SQLite database is reconstructed from tracked transcripts, schema, builder source, and extraction rules.
+
+Tracked `GC ARCHIVE` files are restored by a clone and verified through a separate SHA-256 manifest comparison. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. A successful Git recovery therefore proves tracked content recovery, not metadata-complete restoration; maintain an independent metadata-preserving backup.
 
 The clone restores `skills/grand-chronology`, including `SKILL.md` and `agents/openai.yaml`, but it does not recreate the local discovery link at `~/.codex/skills/grand-chronology`. Recreate that link explicitly through the post-clone procedure in `USER_GUIDE.md`. The recovery utility must not create or modify personal Codex configuration under the user's home directory.
 
@@ -37,7 +38,7 @@ The tracked `.githooks/pre-push` hook therefore provides the local fallback. Git
 make git-hooks-install
 ```
 
-The hook rejects deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts, scans committed content for high-confidence credential patterns, and runs the complete project and SQLite validation before a push. The hook can protect only clones in which it has been activated.
+The hook rejects deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and tracked historical-archive records, scans committed content for high-confidence credential patterns, and runs the complete project and SQLite validation before a push. Five exact, reviewed public-source URL fragments are approved by SHA-256 digest so they do not weaken the general credential rule. The hook can protect only clones in which it has been activated.
 
 ## Automated Recovery Test
 
@@ -60,16 +61,16 @@ The command performs the following operations:
 
 1. Confirms that the source checkout is on `main` and that `HEAD`, the local `origin/main` reference, and the private remote `main` commit agree.
 2. Confirms through GitHub that the repository is private, that `main` is the default branch, and that the workflow result for the exact recovery commit succeeded.
-3. Verifies that the source checkout contains no archived-transcript changes.
+3. Verifies that the source checkout contains no archived-transcript or tracked historical-archive changes.
 4. Creates a uniquely named, program-owned temporary directory through Python's `TemporaryDirectory` interface.
 5. Clones only `main`, without tags, into that temporary directory.
 6. Runs Git object-integrity and repository-scope checks.
 7. Confirms that excluded trees and the generated SQLite database are initially absent.
-8. Generates SHA-256 manifests for all tracked archived transcripts and compares the source and clone byte-for-byte.
+8. Generates separate SHA-256 manifests for all tracked archived transcripts and `GC ARCHIVE` files and compares the source and clone byte-for-byte.
 9. Activates the tracked pre-push hook and simulates its `main` deletion and non-fast-forward rejection paths without contacting or modifying the remote.
 10. Runs `make check`, `make index-rebuild-check`, and `make git-check` in the clone.
 11. Confirms SQLite integrity, required build metadata, dynamic session counts, and agreement between database checksums and transcript checksums.
-12. Confirms that validation changed no archived transcript or tracked file and that the clone remains clean.
+12. Confirms that validation changed no archived transcript, tracked historical-archive record, or other tracked file and that the clone remains clean.
 13. Removes the program-owned temporary directory after success or failure.
 
 The utility reports current file and session counts, but it does not hardcode them as permanent requirements. The inventory is expected to grow as new sessions are added through the official workflow.
@@ -82,7 +83,7 @@ The normal recovery test requires a clean source checkout. During an explicitly 
 make recovery-test RECOVERY_ALLOW_SOURCE_CHANGES=1
 ```
 
-This exception does not permit transcript changes. The utility still requires all working archived transcripts to match the remote baseline, and it reports that authorized source changes were present. This mode must not be used to conceal unreviewed transcript additions or modifications.
+This exception does not permit transcript or historical-archive changes. The utility still requires all working archived transcripts and tracked `GC ARCHIVE` files to match the remote baseline, and it reports that authorized source changes were present. This mode must not be used to conceal unreviewed preservation additions or modifications.
 
 ## Manual Clean-Clone Procedure
 
@@ -100,7 +101,7 @@ make git-check
 git status --short
 ```
 
-The final Git status must be clean. The locally generated `gc_text_files.sqlite` database must exist and remain ignored. A manual procedure does not replace transcript-manifest comparison when another trusted copy is available.
+The final Git status must be clean. The locally generated `gc_text_files.sqlite` database must exist and remain ignored. A manual procedure does not replace transcript or historical-archive manifest comparison when another trusted copy is available.
 
 ## Interpreting the Result
 
@@ -110,6 +111,8 @@ A successful automated test reports:
 - Exact tested commit
 - Dynamically discovered tracked-file and transcript counts
 - Identical transcript SHA-256 manifests
+- Dynamically discovered historical-archive file count
+- Identical historical-archive SHA-256 manifests
 - Successful SQLite reconstruction and integrity
 - Successful hook activation and guard simulations
 - Successful project and Git checks
@@ -129,7 +132,7 @@ The recovery utility must:
 4. Create its own temporary directory and never accept an arbitrary cleanup target.
 5. Never call `rm -rf`.
 6. Never modify the primary source repository.
-7. Never modify, overwrite, rename, move, or delete archived transcripts.
+7. Never modify, overwrite, rename, move, or delete archived transcripts or tracked historical-archive records.
 8. Never commit, push, create tags, or modify GitHub settings.
 9. Remove the temporary recovery directory after either success or failure.
 

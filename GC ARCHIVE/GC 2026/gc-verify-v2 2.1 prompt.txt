@@ -1,0 +1,9 @@
+Could you please analyze my Grand Chronology Verifier application [gc_verify_v2.py] in depth? I have attached the guidelines to the Grand Chronology project: [GC GUIDELINES.pdf]?
+
+Could you please make the following changes?:
+
+1. Allow for the topic (x) to be a large string of text containing additional context? Example: Q1: "What is the Medieval period in music?" or "What is the Pre-solar Nebula Era in the formation of the Solar System?"
+
+2. Allow for a mismatch in Q1 for sessions that require additional context in the initial query that is not repeated in Q2-Q35. Example: Q1: "What is the November Revolution in physics?", Q2: "Could you please explain the November Revolution in depth?", Q3: "Are there any other terms for the November Revolution?"...
+
+Please do not implement any changes until we are finished brainstorming and I give final confirmation.

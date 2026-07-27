@@ -1,0 +1,768 @@
+{
+  "acceptance_id_set_validation": {
+    "exact_match": true,
+    "expected": [
+      "AT-001",
+      "AT-002",
+      "AT-003",
+      "AT-004",
+      "AT-005",
+      "AT-006",
+      "AT-007",
+      "AT-008",
+      "AT-009",
+      "AT-010",
+      "AT-011",
+      "AT-012",
+      "AT-013",
+      "AT-014",
+      "AT-015",
+      "AT-016",
+      "AT-017",
+      "AT-018",
+      "AT-019",
+      "AT-020",
+      "AT-021",
+      "AT-022",
+      "AT-023",
+      "AT-024",
+      "AT-025",
+      "AT-026",
+      "AT-027",
+      "AT-028",
+      "AT-029",
+      "AT-030",
+      "AT-031",
+      "AT-032",
+      "AT-033",
+      "AT-034",
+      "AT-035",
+      "AT-036",
+      "AT-037",
+      "AT-038",
+      "AT-039",
+      "AT-040",
+      "AT-041",
+      "AT-042",
+      "AT-043",
+      "AT-044",
+      "AT-045",
+      "AT-046",
+      "AT-047",
+      "AT-048",
+      "AT-049"
+    ],
+    "observed": [
+      "AT-001",
+      "AT-002",
+      "AT-003",
+      "AT-004",
+      "AT-005",
+      "AT-006",
+      "AT-007",
+      "AT-008",
+      "AT-009",
+      "AT-010",
+      "AT-011",
+      "AT-012",
+      "AT-013",
+      "AT-014",
+      "AT-015",
+      "AT-016",
+      "AT-017",
+      "AT-018",
+      "AT-019",
+      "AT-020",
+      "AT-021",
+      "AT-022",
+      "AT-023",
+      "AT-024",
+      "AT-025",
+      "AT-026",
+      "AT-027",
+      "AT-028",
+      "AT-029",
+      "AT-030",
+      "AT-031",
+      "AT-032",
+      "AT-033",
+      "AT-034",
+      "AT-035",
+      "AT-036",
+      "AT-037",
+      "AT-038",
+      "AT-039",
+      "AT-040",
+      "AT-041",
+      "AT-042",
+      "AT-043",
+      "AT-044",
+      "AT-045",
+      "AT-046",
+      "AT-047",
+      "AT-048",
+      "AT-049"
+    ]
+  },
+  "network_used": false,
+  "protected_archive_or_spreadsheet_fixture_used": false,
+  "record_type": "phase5_automated_test_evidence",
+  "recorded_at_utc": "2026-07-24T21:44:49.863052Z",
+  "results": [
+    {
+      "acceptance_id": "AT-001",
+      "detail": null,
+      "duration_seconds": 0.084923,
+      "method": "test_AT_001_exact_conversation_id_and_shard",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_001_exact_conversation_id_and_shard"
+    },
+    {
+      "acceptance_id": "AT-002",
+      "detail": null,
+      "duration_seconds": 0.01134,
+      "method": "test_AT_002_nonexistent_id_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_002_nonexistent_id_refused"
+    },
+    {
+      "acceptance_id": "AT-003",
+      "detail": null,
+      "duration_seconds": 0.012544,
+      "method": "test_AT_003_duplicate_id_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_003_duplicate_id_refused"
+    },
+    {
+      "acceptance_id": "AT-004",
+      "detail": null,
+      "duration_seconds": 0.013533,
+      "method": "test_AT_004_zip_checksum_and_integrity_inspection",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_004_zip_checksum_and_integrity_inspection"
+    },
+    {
+      "acceptance_id": "AT-005",
+      "detail": null,
+      "duration_seconds": 0.013717,
+      "method": "test_AT_005_altered_zip_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_005_altered_zip_refused"
+    },
+    {
+      "acceptance_id": "AT-006",
+      "detail": null,
+      "duration_seconds": 0.07786,
+      "method": "test_AT_006_read_only_extraction_inventory_and_source_unchanged",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_006_read_only_extraction_inventory_and_source_unchanged"
+    },
+    {
+      "acceptance_id": "AT-007",
+      "detail": null,
+      "duration_seconds": 0.12717,
+      "method": "test_AT_007_repeatable_markdown_and_manifest",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_007_repeatable_markdown_and_manifest"
+    },
+    {
+      "acceptance_id": "AT-008",
+      "detail": null,
+      "duration_seconds": 0.131456,
+      "method": "test_AT_008_unchanged_conversation_across_export_replicas",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_008_unchanged_conversation_across_export_replicas"
+    },
+    {
+      "acceptance_id": "AT-009",
+      "detail": null,
+      "duration_seconds": 0.125597,
+      "method": "test_AT_009_metadata_only_change_recorded_without_markdown_change",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_009_metadata_only_change_recorded_without_markdown_change"
+    },
+    {
+      "acceptance_id": "AT-010",
+      "detail": null,
+      "duration_seconds": 0.068839,
+      "method": "test_AT_010_raw_internal_reference_quarantined",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_010_raw_internal_reference_quarantined"
+    },
+    {
+      "acceptance_id": "AT-011",
+      "detail": null,
+      "duration_seconds": 0.060697,
+      "method": "test_AT_011_invalid_url_placeholder_quarantined",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_011_invalid_url_placeholder_quarantined"
+    },
+    {
+      "acceptance_id": "AT-012",
+      "detail": null,
+      "duration_seconds": 0.068004,
+      "method": "test_AT_012_source_without_usable_url_quarantined",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_012_source_without_usable_url_quarantined"
+    },
+    {
+      "acceptance_id": "AT-013",
+      "detail": null,
+      "duration_seconds": 0.06884,
+      "method": "test_AT_013_no_matching_reference_quarantined",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_013_no_matching_reference_quarantined"
+    },
+    {
+      "acceptance_id": "AT-014",
+      "detail": null,
+      "duration_seconds": 0.064031,
+      "method": "test_AT_014_unparseable_wrapper_quarantined",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_014_unparseable_wrapper_quarantined"
+    },
+    {
+      "acceptance_id": "AT-015",
+      "detail": null,
+      "duration_seconds": 0.061085,
+      "method": "test_AT_015_no_content_references_quarantined",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_015_no_content_references_quarantined"
+    },
+    {
+      "acceptance_id": "AT-016",
+      "detail": null,
+      "duration_seconds": 0.067661,
+      "method": "test_AT_016_non_source_tool_annotation_is_not_a_source_claim",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_016_non_source_tool_annotation_is_not_a_source_claim"
+    },
+    {
+      "acceptance_id": "AT-017",
+      "detail": null,
+      "duration_seconds": 0.08784,
+      "method": "test_AT_017_complete_asset_hash_signature_and_decoder",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_017_complete_asset_hash_signature_and_decoder"
+    },
+    {
+      "acceptance_id": "AT-018",
+      "detail": null,
+      "duration_seconds": 0.012408,
+      "method": "test_AT_018_missing_authoritative_asset_refused_without_package",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_018_missing_authoritative_asset_refused_without_package"
+    },
+    {
+      "acceptance_id": "AT-019",
+      "detail": null,
+      "duration_seconds": 0.011041,
+      "method": "test_AT_019_unsupported_asset_pointer_scheme_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_019_unsupported_asset_pointer_scheme_refused"
+    },
+    {
+      "acceptance_id": "AT-020",
+      "detail": null,
+      "duration_seconds": 0.013196,
+      "method": "test_AT_020_unrecognized_asset_header_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_020_unrecognized_asset_header_refused"
+    },
+    {
+      "acceptance_id": "AT-021",
+      "detail": null,
+      "duration_seconds": 0.01425,
+      "method": "test_AT_021_missing_declared_media_type_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_021_missing_declared_media_type_refused"
+    },
+    {
+      "acceptance_id": "AT-022",
+      "detail": null,
+      "duration_seconds": 0.014855,
+      "method": "test_AT_022_declared_and_detected_asset_type_mismatch_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_022_declared_and_detected_asset_type_mismatch_refused"
+    },
+    {
+      "acceptance_id": "AT-023",
+      "detail": null,
+      "duration_seconds": 0.034275,
+      "method": "test_AT_023_truncated_recognizable_asset_refused_by_decoder",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_023_truncated_recognizable_asset_refused_by_decoder"
+    },
+    {
+      "acceptance_id": "AT-024",
+      "detail": null,
+      "duration_seconds": 0.023181,
+      "method": "test_AT_024_decoder_unavailable_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_024_decoder_unavailable_refused"
+    },
+    {
+      "acceptance_id": "AT-025",
+      "detail": null,
+      "duration_seconds": 0.099984,
+      "method": "test_AT_025_asset_resource_limit_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_025_asset_resource_limit_refused"
+    },
+    {
+      "acceptance_id": "AT-026",
+      "detail": null,
+      "duration_seconds": 0.392575,
+      "method": "test_AT_026_all_supported_control_asset_formats",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_026_all_supported_control_asset_formats"
+    },
+    {
+      "acceptance_id": "AT-027",
+      "detail": null,
+      "duration_seconds": 0.025276,
+      "method": "test_AT_027_injected_asset_copy_corruption_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_027_injected_asset_copy_corruption_refused"
+    },
+    {
+      "acceptance_id": "AT-028",
+      "detail": null,
+      "duration_seconds": 0.012739,
+      "method": "test_AT_028_unsupported_visible_content_refused_without_omission",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_028_unsupported_visible_content_refused_without_omission"
+    },
+    {
+      "acceptance_id": "AT-029",
+      "detail": null,
+      "duration_seconds": 0.01157,
+      "method": "test_AT_029_materially_new_schema_profile_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_029_materially_new_schema_profile_refused"
+    },
+    {
+      "acceptance_id": "AT-030",
+      "detail": null,
+      "duration_seconds": 0.012541,
+      "method": "test_AT_030_content_round_trip_mutation_refused",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_030_content_round_trip_mutation_refused"
+    },
+    {
+      "acceptance_id": "AT-031",
+      "detail": null,
+      "duration_seconds": 0.066869,
+      "method": "test_AT_031_existing_destination_refused_and_unchanged",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_031_existing_destination_refused_and_unchanged"
+    },
+    {
+      "acceptance_id": "AT-032",
+      "detail": null,
+      "duration_seconds": 0.01611,
+      "method": "test_AT_032_injected_construction_failure_leaves_no_partial_package",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_032_injected_construction_failure_leaves_no_partial_package"
+    },
+    {
+      "acceptance_id": "AT-033",
+      "detail": null,
+      "duration_seconds": 0.004866,
+      "method": "test_AT_033_direct_protected_replica_path_guard",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_033_direct_protected_replica_path_guard"
+    },
+    {
+      "acceptance_id": "AT-034",
+      "detail": null,
+      "duration_seconds": 0.005031,
+      "method": "test_AT_034_symlink_resolved_protected_replica_guard",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_034_symlink_resolved_protected_replica_guard"
+    },
+    {
+      "acceptance_id": "AT-035",
+      "detail": null,
+      "duration_seconds": 0.002584,
+      "method": "test_AT_035_completed_evidence_output_path_guard",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_035_completed_evidence_output_path_guard"
+    },
+    {
+      "acceptance_id": "AT-036",
+      "detail": null,
+      "duration_seconds": 0.09423,
+      "method": "test_AT_036_ready_package_complete_without_optional_advisory",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_036_ready_package_complete_without_optional_advisory"
+    },
+    {
+      "acceptance_id": "AT-037",
+      "detail": null,
+      "duration_seconds": 0.09219,
+      "method": "test_AT_037_declared_failing_generic_advisory_does_not_change_statuses",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_037_declared_failing_generic_advisory_does_not_change_statuses"
+    },
+    {
+      "acceptance_id": "AT-038",
+      "detail": null,
+      "duration_seconds": 0.12475,
+      "method": "test_AT_038_mismatched_optional_source_hash_invalidates_association_only",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_038_mismatched_optional_source_hash_invalidates_association_only"
+    },
+    {
+      "acceptance_id": "AT-039",
+      "detail": null,
+      "duration_seconds": 0.090794,
+      "method": "test_AT_039_current_timestamp_method_neutral_human_review",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_039_current_timestamp_method_neutral_human_review"
+    },
+    {
+      "acceptance_id": "AT-040",
+      "detail": null,
+      "duration_seconds": 0.08552,
+      "method": "test_AT_040_historical_timestamp_blocks_candidate_not_fidelity",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_040_historical_timestamp_blocks_candidate_not_fidelity"
+    },
+    {
+      "acceptance_id": "AT-041",
+      "detail": null,
+      "duration_seconds": 0.092875,
+      "method": "test_AT_041_filename_is_human_reviewed_not_inferred",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_041_filename_is_human_reviewed_not_inferred"
+    },
+    {
+      "acceptance_id": "AT-042",
+      "detail": null,
+      "duration_seconds": 0.002779,
+      "method": "test_AT_042_blank_topic_or_classification_keeps_review_incomplete",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_042_blank_topic_or_classification_keeps_review_incomplete"
+    },
+    {
+      "acceptance_id": "AT-043",
+      "detail": null,
+      "duration_seconds": 0.002381,
+      "method": "test_AT_043_required_absence_incomplete_optional_absence_valid",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_043_required_absence_incomplete_optional_absence_valid"
+    },
+    {
+      "acceptance_id": "AT-044",
+      "detail": null,
+      "duration_seconds": 0.087299,
+      "method": "test_AT_044_no_archive_authorization",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_044_no_archive_authorization"
+    },
+    {
+      "acceptance_id": "AT-045",
+      "detail": null,
+      "duration_seconds": 0.00314,
+      "method": "test_AT_045_no_spreadsheet_authorization_or_runtime_surface",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_045_no_spreadsheet_authorization_or_runtime_surface"
+    },
+    {
+      "acceptance_id": "AT-046",
+      "detail": null,
+      "duration_seconds": 0.092506,
+      "method": "test_AT_046_complete_inventory_with_zero_or_one_generic_advisory",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_046_complete_inventory_with_zero_or_one_generic_advisory"
+    },
+    {
+      "acceptance_id": "AT-047",
+      "detail": null,
+      "duration_seconds": 0.00508,
+      "method": "test_AT_047_failed_downstream_step_retains_immutable_test_record",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_047_failed_downstream_step_retains_immutable_test_record"
+    },
+    {
+      "acceptance_id": "AT-048",
+      "detail": null,
+      "duration_seconds": 0.004985,
+      "method": "test_AT_048_correction_is_additive_not_in_place",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_048_correction_is_additive_not_in_place"
+    },
+    {
+      "acceptance_id": "AT-049",
+      "detail": null,
+      "duration_seconds": 0.067412,
+      "method": "test_AT_049_no_network_local_operation",
+      "outcome": "PASS",
+      "test_id": "test_acceptance.Phase5AcceptanceTests.test_AT_049_no_network_local_operation"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.37139,
+      "method": "test_cli_full_local_evidence_flow",
+      "outcome": "PASS",
+      "test_id": "test_cli.StagerCliTests.test_cli_full_local_evidence_flow"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.064809,
+      "method": "test_cli_refusal_returns_nonzero_without_package",
+      "outcome": "PASS",
+      "test_id": "test_cli.StagerCliTests.test_cli_refusal_returns_nonzero_without_package"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.002892,
+      "method": "test_parser_exposes_exact_reduced_command_set",
+      "outcome": "PASS",
+      "test_id": "test_cli.StagerCliTests.test_parser_exposes_exact_reduced_command_set"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.002792,
+      "method": "test_canonical_json_hash_ignores_key_order",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_canonical_json_hash_ignores_key_order"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.002658,
+      "method": "test_empty_human_review_is_incomplete_without_optional_defect",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_empty_human_review_is_incomplete_without_optional_defect"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.002728,
+      "method": "test_false_review_confirmations_remain_incomplete",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_false_review_confirmations_remain_incomplete"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.005112,
+      "method": "test_optional_evidence_invalid_digest_is_not_associated",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_optional_evidence_invalid_digest_is_not_associated"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.005118,
+      "method": "test_optional_evidence_requires_only_generic_fields",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_optional_evidence_requires_only_generic_fields"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.048568,
+      "method": "test_post_commit_acl_finalization_failure_rolls_back_package",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_post_commit_acl_finalization_failure_rolls_back_package"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.044098,
+      "method": "test_post_immutability_commit_failure_cleans_flagged_temporary_tree",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_post_immutability_commit_failure_cleans_flagged_temporary_tree"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.010719,
+      "method": "test_refusal_records_pre_post_hash_and_lifecycle",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_refusal_records_pre_post_hash_and_lifecycle"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.006277,
+      "method": "test_release_checksum_inventory_matches_complete_application",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_release_checksum_inventory_matches_complete_application"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.130926,
+      "method": "test_verify_rejects_coherently_erased_citation_quarantine",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_verify_rejects_coherently_erased_citation_quarantine"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.15935,
+      "method": "test_verify_rejects_coherently_fabricated_decoder_evidence",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_verify_rejects_coherently_fabricated_decoder_evidence"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.1221,
+      "method": "test_verify_rejects_coherently_rehashed_false_manifest_transcript_hash",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_verify_rejects_coherently_rehashed_false_manifest_transcript_hash"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.13171,
+      "method": "test_verify_rejects_coherently_rehashed_out_of_source_transcript",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_verify_rejects_coherently_rehashed_out_of_source_transcript"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.079578,
+      "method": "test_verify_rejects_unlisted_package_symlink",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_verify_rejects_unlisted_package_symlink"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.099235,
+      "method": "test_versioned_schemas_match_generated_record_contracts",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_versioned_schemas_match_generated_record_contracts"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.01271,
+      "method": "test_working_evidence_root_symlink_is_refused_before_extraction",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_working_evidence_root_symlink_is_refused_before_extraction"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.0102,
+      "method": "test_zip_member_limit_is_refused",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_zip_member_limit_is_refused"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.009213,
+      "method": "test_zip_path_traversal_is_refused",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_zip_path_traversal_is_refused"
+    },
+    {
+      "acceptance_id": null,
+      "detail": null,
+      "duration_seconds": 0.00938,
+      "method": "test_zip_symlink_member_is_refused",
+      "outcome": "PASS",
+      "test_id": "test_unit.StagerUnitTests.test_zip_symlink_member_is_refused"
+    }
+  ],
+  "runtime": {
+    "bytecode_disabled": true,
+    "decoder": {
+      "available": true,
+      "backends": {
+        "jpg": "6.2",
+        "libtiff": "4.7.1",
+        "webp": "1.6.0",
+        "zlib": "1.3.1.zlib-ng"
+      },
+      "decoder": "Pillow",
+      "python_version": "3.12.13",
+      "version": "12.2.0"
+    },
+    "platform": "macOS-26.5.2-arm64-arm-64bit",
+    "python_executable": "/Users/john-blattner/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "python_version": "3.12.13",
+    "pythonhashseed": "0"
+  },
+  "schema_version": "1.0",
+  "source_files": [
+    {
+      "path": "gc_openai_export_stager.py",
+      "sha256": "f1d1a542ee49cdac5e9fd41509aa0b57ca532d560d03f32699c1ad6789034438",
+      "size_bytes": 414
+    },
+    {
+      "path": "src/gc_openai_export_stager/__init__.py",
+      "sha256": "d8c334d72e36baf1b4c4d936d339006c8fc09f9ce45925acf247014b66b392a8",
+      "size_bytes": 112
+    },
+    {
+      "path": "src/gc_openai_export_stager/cli.py",
+      "sha256": "b22030fbf20c42701b6bf844da2069bf6aebf32563f418d39252ff1f2d790249",
+      "size_bytes": 2778
+    },
+    {
+      "path": "src/gc_openai_export_stager/converter_core.py",
+      "sha256": "74b1232b83cabf2f97903909b63c8e1bdfd332dcc28325c4adfd037c5d697593",
+      "size_bytes": 53091
+    },
+    {
+      "path": "src/gc_openai_export_stager/phase3_cli_reference.py",
+      "sha256": "b9479806d339ebc7913fb76ea5f2d7a2a8e6e8b65e56f41f4835170ab0c13836",
+      "size_bytes": 3311
+    },
+    {
+      "path": "src/gc_openai_export_stager/stager.py",
+      "sha256": "f249a50399cd4a63e37547afc25e4e04d708f99aa6dc7b6a158d6d9846c93cef",
+      "size_bytes": 126101
+    },
+    {
+      "path": "tests/fixture_factory.py",
+      "sha256": "9fb90edaf42a64f9158d68ab609d23978e5d70544033297074da26d99683cfde",
+      "size_bytes": 7466
+    },
+    {
+      "path": "tests/test_acceptance.py",
+      "sha256": "2d42fec9ecd83e4491375f4632dd046e9993edbbd278fdfe69aa2b3d3a04e4fa",
+      "size_bytes": 39889
+    },
+    {
+      "path": "tests/test_cli.py",
+      "sha256": "d0ffb8dcf29fa71145ff111611f1c0452e529e8c2c9f7679e7efc1a98e9be3cc",
+      "size_bytes": 5519
+    },
+    {
+      "path": "tests/test_unit.py",
+      "sha256": "a26f6cb5304e0f9dd48cdaec8d1a29be0fd2127de63b607d65b489b2bcfed3b3",
+      "size_bytes": 21457
+    }
+  ],
+  "stager_version": "1.0.1-phase5",
+  "summary": {
+    "acceptance_tests_executed": 49,
+    "acceptance_tests_passed": 49,
+    "at_050_reserved_for_final_preservation_comparison": true,
+    "elapsed_seconds": 4.097836,
+    "errors": 0,
+    "failures": 0,
+    "overall_outcome": "PASS",
+    "passed": 71,
+    "skipped": 0,
+    "tests_run": 71
+  },
+  "unittest_transcript": "test_AT_001_exact_conversation_id_and_shard (test_acceptance.Phase5AcceptanceTests.test_AT_001_exact_conversation_id_and_shard) ... ok\ntest_AT_002_nonexistent_id_refused (test_acceptance.Phase5AcceptanceTests.test_AT_002_nonexistent_id_refused) ... ok\ntest_AT_003_duplicate_id_refused (test_acceptance.Phase5AcceptanceTests.test_AT_003_duplicate_id_refused) ... ok\ntest_AT_004_zip_checksum_and_integrity_inspection (test_acceptance.Phase5AcceptanceTests.test_AT_004_zip_checksum_and_integrity_inspection) ... ok\ntest_AT_005_altered_zip_refused (test_acceptance.Phase5AcceptanceTests.test_AT_005_altered_zip_refused) ... ok\ntest_AT_006_read_only_extraction_inventory_and_source_unchanged (test_acceptance.Phase5AcceptanceTests.test_AT_006_read_only_extraction_inventory_and_source_unchanged) ... ok\ntest_AT_007_repeatable_markdown_and_manifest (test_acceptance.Phase5AcceptanceTests.test_AT_007_repeatable_markdown_and_manifest) ... ok\ntest_AT_008_unchanged_conversation_across_export_replicas (test_acceptance.Phase5AcceptanceTests.test_AT_008_unchanged_conversation_across_export_replicas) ... ok\ntest_AT_009_metadata_only_change_recorded_without_markdown_change (test_acceptance.Phase5AcceptanceTests.test_AT_009_metadata_only_change_recorded_without_markdown_change) ... ok\ntest_AT_010_raw_internal_reference_quarantined (test_acceptance.Phase5AcceptanceTests.test_AT_010_raw_internal_reference_quarantined) ... ok\ntest_AT_011_invalid_url_placeholder_quarantined (test_acceptance.Phase5AcceptanceTests.test_AT_011_invalid_url_placeholder_quarantined) ... ok\ntest_AT_012_source_without_usable_url_quarantined (test_acceptance.Phase5AcceptanceTests.test_AT_012_source_without_usable_url_quarantined) ... ok\ntest_AT_013_no_matching_reference_quarantined (test_acceptance.Phase5AcceptanceTests.test_AT_013_no_matching_reference_quarantined) ... ok\ntest_AT_014_unparseable_wrapper_quarantined (test_acceptance.Phase5AcceptanceTests.test_AT_014_unparseable_wrapper_quarantined) ... ok\ntest_AT_015_no_content_references_quarantined (test_acceptance.Phase5AcceptanceTests.test_AT_015_no_content_references_quarantined) ... ok\ntest_AT_016_non_source_tool_annotation_is_not_a_source_claim (test_acceptance.Phase5AcceptanceTests.test_AT_016_non_source_tool_annotation_is_not_a_source_claim) ... ok\ntest_AT_017_complete_asset_hash_signature_and_decoder (test_acceptance.Phase5AcceptanceTests.test_AT_017_complete_asset_hash_signature_and_decoder) ... ok\ntest_AT_018_missing_authoritative_asset_refused_without_package (test_acceptance.Phase5AcceptanceTests.test_AT_018_missing_authoritative_asset_refused_without_package) ... ok\ntest_AT_019_unsupported_asset_pointer_scheme_refused (test_acceptance.Phase5AcceptanceTests.test_AT_019_unsupported_asset_pointer_scheme_refused) ... ok\ntest_AT_020_unrecognized_asset_header_refused (test_acceptance.Phase5AcceptanceTests.test_AT_020_unrecognized_asset_header_refused) ... ok\ntest_AT_021_missing_declared_media_type_refused (test_acceptance.Phase5AcceptanceTests.test_AT_021_missing_declared_media_type_refused) ... ok\ntest_AT_022_declared_and_detected_asset_type_mismatch_refused (test_acceptance.Phase5AcceptanceTests.test_AT_022_declared_and_detected_asset_type_mismatch_refused) ... ok\ntest_AT_023_truncated_recognizable_asset_refused_by_decoder (test_acceptance.Phase5AcceptanceTests.test_AT_023_truncated_recognizable_asset_refused_by_decoder) ... ok\ntest_AT_024_decoder_unavailable_refused (test_acceptance.Phase5AcceptanceTests.test_AT_024_decoder_unavailable_refused) ... ok\ntest_AT_025_asset_resource_limit_refused (test_acceptance.Phase5AcceptanceTests.test_AT_025_asset_resource_limit_refused) ... ok\ntest_AT_026_all_supported_control_asset_formats (test_acceptance.Phase5AcceptanceTests.test_AT_026_all_supported_control_asset_formats) ... ok\ntest_AT_027_injected_asset_copy_corruption_refused (test_acceptance.Phase5AcceptanceTests.test_AT_027_injected_asset_copy_corruption_refused) ... ok\ntest_AT_028_unsupported_visible_content_refused_without_omission (test_acceptance.Phase5AcceptanceTests.test_AT_028_unsupported_visible_content_refused_without_omission) ... ok\ntest_AT_029_materially_new_schema_profile_refused (test_acceptance.Phase5AcceptanceTests.test_AT_029_materially_new_schema_profile_refused) ... ok\ntest_AT_030_content_round_trip_mutation_refused (test_acceptance.Phase5AcceptanceTests.test_AT_030_content_round_trip_mutation_refused) ... ok\ntest_AT_031_existing_destination_refused_and_unchanged (test_acceptance.Phase5AcceptanceTests.test_AT_031_existing_destination_refused_and_unchanged) ... ok\ntest_AT_032_injected_construction_failure_leaves_no_partial_package (test_acceptance.Phase5AcceptanceTests.test_AT_032_injected_construction_failure_leaves_no_partial_package) ... ok\ntest_AT_033_direct_protected_replica_path_guard (test_acceptance.Phase5AcceptanceTests.test_AT_033_direct_protected_replica_path_guard) ... ok\ntest_AT_034_symlink_resolved_protected_replica_guard (test_acceptance.Phase5AcceptanceTests.test_AT_034_symlink_resolved_protected_replica_guard) ... ok\ntest_AT_035_completed_evidence_output_path_guard (test_acceptance.Phase5AcceptanceTests.test_AT_035_completed_evidence_output_path_guard) ... ok\ntest_AT_036_ready_package_complete_without_optional_advisory (test_acceptance.Phase5AcceptanceTests.test_AT_036_ready_package_complete_without_optional_advisory) ... ok\ntest_AT_037_declared_failing_generic_advisory_does_not_change_statuses (test_acceptance.Phase5AcceptanceTests.test_AT_037_declared_failing_generic_advisory_does_not_change_statuses) ... ok\ntest_AT_038_mismatched_optional_source_hash_invalidates_association_only (test_acceptance.Phase5AcceptanceTests.test_AT_038_mismatched_optional_source_hash_invalidates_association_only) ... ok\ntest_AT_039_current_timestamp_method_neutral_human_review (test_acceptance.Phase5AcceptanceTests.test_AT_039_current_timestamp_method_neutral_human_review) ... ok\ntest_AT_040_historical_timestamp_blocks_candidate_not_fidelity (test_acceptance.Phase5AcceptanceTests.test_AT_040_historical_timestamp_blocks_candidate_not_fidelity) ... ok\ntest_AT_041_filename_is_human_reviewed_not_inferred (test_acceptance.Phase5AcceptanceTests.test_AT_041_filename_is_human_reviewed_not_inferred) ... ok\ntest_AT_042_blank_topic_or_classification_keeps_review_incomplete (test_acceptance.Phase5AcceptanceTests.test_AT_042_blank_topic_or_classification_keeps_review_incomplete) ... ok\ntest_AT_043_required_absence_incomplete_optional_absence_valid (test_acceptance.Phase5AcceptanceTests.test_AT_043_required_absence_incomplete_optional_absence_valid) ... ok\ntest_AT_044_no_archive_authorization (test_acceptance.Phase5AcceptanceTests.test_AT_044_no_archive_authorization) ... ok\ntest_AT_045_no_spreadsheet_authorization_or_runtime_surface (test_acceptance.Phase5AcceptanceTests.test_AT_045_no_spreadsheet_authorization_or_runtime_surface) ... ok\ntest_AT_046_complete_inventory_with_zero_or_one_generic_advisory (test_acceptance.Phase5AcceptanceTests.test_AT_046_complete_inventory_with_zero_or_one_generic_advisory) ... ok\ntest_AT_047_failed_downstream_step_retains_immutable_test_record (test_acceptance.Phase5AcceptanceTests.test_AT_047_failed_downstream_step_retains_immutable_test_record) ... ok\ntest_AT_048_correction_is_additive_not_in_place (test_acceptance.Phase5AcceptanceTests.test_AT_048_correction_is_additive_not_in_place) ... ok\ntest_AT_049_no_network_local_operation (test_acceptance.Phase5AcceptanceTests.test_AT_049_no_network_local_operation) ... ok\ntest_cli_full_local_evidence_flow (test_cli.StagerCliTests.test_cli_full_local_evidence_flow) ... ok\ntest_cli_refusal_returns_nonzero_without_package (test_cli.StagerCliTests.test_cli_refusal_returns_nonzero_without_package) ... ok\ntest_parser_exposes_exact_reduced_command_set (test_cli.StagerCliTests.test_parser_exposes_exact_reduced_command_set) ... ok\ntest_canonical_json_hash_ignores_key_order (test_unit.StagerUnitTests.test_canonical_json_hash_ignores_key_order) ... ok\ntest_empty_human_review_is_incomplete_without_optional_defect (test_unit.StagerUnitTests.test_empty_human_review_is_incomplete_without_optional_defect) ... ok\ntest_false_review_confirmations_remain_incomplete (test_unit.StagerUnitTests.test_false_review_confirmations_remain_incomplete) ... ok\ntest_optional_evidence_invalid_digest_is_not_associated (test_unit.StagerUnitTests.test_optional_evidence_invalid_digest_is_not_associated) ... ok\ntest_optional_evidence_requires_only_generic_fields (test_unit.StagerUnitTests.test_optional_evidence_requires_only_generic_fields) ... ok\ntest_post_commit_acl_finalization_failure_rolls_back_package (test_unit.StagerUnitTests.test_post_commit_acl_finalization_failure_rolls_back_package) ... ok\ntest_post_immutability_commit_failure_cleans_flagged_temporary_tree (test_unit.StagerUnitTests.test_post_immutability_commit_failure_cleans_flagged_temporary_tree) ... ok\ntest_refusal_records_pre_post_hash_and_lifecycle (test_unit.StagerUnitTests.test_refusal_records_pre_post_hash_and_lifecycle) ... ok\ntest_release_checksum_inventory_matches_complete_application (test_unit.StagerUnitTests.test_release_checksum_inventory_matches_complete_application) ... ok\ntest_verify_rejects_coherently_erased_citation_quarantine (test_unit.StagerUnitTests.test_verify_rejects_coherently_erased_citation_quarantine) ... ok\ntest_verify_rejects_coherently_fabricated_decoder_evidence (test_unit.StagerUnitTests.test_verify_rejects_coherently_fabricated_decoder_evidence) ... ok\ntest_verify_rejects_coherently_rehashed_false_manifest_transcript_hash (test_unit.StagerUnitTests.test_verify_rejects_coherently_rehashed_false_manifest_transcript_hash) ... ok\ntest_verify_rejects_coherently_rehashed_out_of_source_transcript (test_unit.StagerUnitTests.test_verify_rejects_coherently_rehashed_out_of_source_transcript) ... ok\ntest_verify_rejects_unlisted_package_symlink (test_unit.StagerUnitTests.test_verify_rejects_unlisted_package_symlink) ... ok\ntest_versioned_schemas_match_generated_record_contracts (test_unit.StagerUnitTests.test_versioned_schemas_match_generated_record_contracts) ... ok\ntest_working_evidence_root_symlink_is_refused_before_extraction (test_unit.StagerUnitTests.test_working_evidence_root_symlink_is_refused_before_extraction) ... ok\ntest_zip_member_limit_is_refused (test_unit.StagerUnitTests.test_zip_member_limit_is_refused) ... ok\ntest_zip_path_traversal_is_refused (test_unit.StagerUnitTests.test_zip_path_traversal_is_refused) ... ok\ntest_zip_symlink_member_is_refused (test_unit.StagerUnitTests.test_zip_symlink_member_is_refused) ... ok\n\n----------------------------------------------------------------------\nRan 71 tests in 4.098s\n\nOK\n",
+  "verifier_invoked": false
+}

@@ -37,18 +37,17 @@ Use the following files and folders as the main orientation points.
 
 ### Git Repository and Backup Boundary
 
-The private Git repository includes the root methodology and documentation, the repository-owned Grand Chronology Codex skill, `GC APPS` source and active builder files, archived transcripts and spreadsheet indexes under `GC TEXT FILES`, and reproducible index source under `GC TEXT FILES/GC INDEX`.
+The private Git repository includes the root methodology and documentation, the repository-owned Grand Chronology Codex skill, `GC APPS` source and active builder files, append-only historical evidence under `GC ARCHIVE`, archived transcripts and spreadsheet indexes under `GC TEXT FILES`, and reproducible index source under `GC TEXT FILES/GC INDEX`.
 
 The following remain local and are not restored by cloning the private repository:
 
-- `GC ARCHIVE`
 - `GC PUBLIC EDITION`, which is maintained as an independent public repository
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`, which is rebuilt locally
 - Downloaded NLP models, virtual environments, build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
-Maintain independent backups of every excluded tree. After cloning the private repository, restore excluded local material from backup, obtain `GC PUBLIC EDITION` separately, and run `make index-rebuild-check` to create and validate the local SQLite database.
+Maintain independent backups of every excluded tree. Also maintain a metadata-preserving backup of `GC ARCHIVE`, because Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
 
-Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts while allowing new transcript additions.
+Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions.
 
 After cloning, activate the tracked local pre-push hook once:
 
@@ -56,7 +55,7 @@ After cloning, activate the tracked local pre-push hook once:
 make git-hooks-install
 ```
 
-The hook protects `main` against deletion and non-fast-forward pushes, scans for high-confidence credential patterns, checks transcript immutability against the remote branch, and runs the full project and SQLite validation. This local protection applies only to clones in which the hook has been activated.
+The hook protects `main` against deletion and non-fast-forward pushes, scans for high-confidence credential patterns, checks transcript and historical-archive immutability against the remote branch, and runs the full project and SQLite validation. This local protection applies only to clones in which the hook has been activated.
 
 The current private repository does not have server-side `main` protection under its present GitHub plan. Every new clone must therefore run `make git-hooks-install` before it is permitted to push `main`.
 
@@ -88,7 +87,7 @@ Run the deterministic clean-clone recovery test from a clean, synchronized `main
 make recovery-test
 ```
 
-The command validates the private remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
+The command validates the private remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript and historical-archive SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
 
 ## 3. Working Applications
 
@@ -398,8 +397,9 @@ Use this checklist after major documentation or application changes:
 7. Confirm active Verifier references use `gc_verifier.py`.
 8. Remove disposable files such as `.DS_Store` or `__pycache__` when appropriate.
 9. Preserve archived historical material unless removal is explicitly authorized.
-10. Run `make git-check` before committing repository changes.
-11. Run `make recovery-test` after substantive Git recovery or safeguard changes and confirm that the temporary clone was removed.
+10. Treat tracked `GC ARCHIVE` files as append-only preservation records; add new evidence instead of revising existing files.
+11. Run `make git-check` before committing repository changes.
+12. Run `make recovery-test` after substantive Git recovery or safeguard changes and confirm that the temporary clone was removed.
 
 The root Makefile provides a non-destructive documentation and path check:
 

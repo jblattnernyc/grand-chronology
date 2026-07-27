@@ -1,0 +1,53 @@
+{
+  "reviewed_at_utc": "2026-07-22T23:29:00Z",
+  "reviewer": "Codex",
+  "exact_case_reviewed": true,
+  "exact_case": {
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.0/GC COSMOLOGY/2025-11-4 22-9-18-Planck_Epoch_explanation.md",
+    "sha256": "5272c0eaaf7e5640db099c1f8dc827f5acb0b2bb46611091e3458f91920b0ebe",
+    "finding": "EXACT",
+    "review_note": "All 70 visible role/text messages were surface-exact after documented citation-wrapper normalization. Heading, list, paragraph, and table-row counts also agreed."
+  },
+  "formatting_only_case_reviewed": true,
+  "formatting_only_case": {
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.5/GC EXPERIMENTAL/2026-6-10 15-21-54-Clarification_Request.md",
+    "sha256": "1f7a0d586964694f30f4d5fcd79f576ceade8de3569f6e8995356d43071ba66c",
+    "finding": "FORMATTING_ONLY",
+    "review_note": "The first and representative surface difference was a harmless double-space versus single-space difference in 'Could you please explain ?  in depth?'; semantic wording and structure agreed."
+  },
+  "defective_case_reviewed": true,
+  "defective_cases": [
+    {
+      "conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+      "title": "Battles of Lexington and Concord",
+      "finding": [
+        "CONTENT_OMISSION",
+        "CITATION_DEGRADATION"
+      ],
+      "review_note": "The control omits 805 semantic tokens across substantive historiographical passages, adds no semantic tokens, preserves none of 61 cited source URLs, and contains 25 unresolved internal references."
+    },
+    {
+      "conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+      "title": "Battle of Bunker Hill",
+      "finding": [
+        "CONTENT_OMISSION",
+        "CITATION_DEGRADATION"
+      ],
+      "review_note": "The control omits 713 semantic tokens across substantive narrative and historiographical passages, adds no semantic tokens, preserves none of 70 cited source URLs, and contains 30 unresolved internal references."
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-4/EARLY TEST DIRECTORY/0-27-23-Big_Bang_Overview.md",
+      "finding": [
+        "CONTENT_ADDITION",
+        "CITATION_DEGRADATION"
+      ],
+      "review_note": "Manual source inspection confirms that the Markdown includes hidden '## Thoughts' passages between visible user prompts and assistant answers; the current official export excludes those hidden nodes from the visible branch."
+    }
+  ],
+  "normalization_rules_reviewed": true,
+  "normalization_review_note": "Citation wrappers, Unicode normalization, line endings, outer blank lines, trailing whitespace, and Markdown presentation syntax were reviewed. Substantive words, names, dates, numbers, and order remain outside normalization.",
+  "match_confidence_rules_reviewed": true,
+  "match_review_note": "Direct IDs are decisive. No-ID matches require independently corroborated title, prompt/content fingerprints, and when available a filename or explicitly derived legacy date/time signal. Ties and insufficiently separated candidates remain ambiguous or unmatched.",
+  "controls_matched_correctly": true,
+  "pilot_method_reliably_distinguishes_formatting_from_content_loss": true
+}

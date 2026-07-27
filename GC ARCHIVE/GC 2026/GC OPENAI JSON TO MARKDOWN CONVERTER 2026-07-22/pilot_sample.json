@@ -1,0 +1,50 @@
+[
+  {
+    "conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+    "criteria": ["positive_control", "GPT-5.6", "web_citations", "known_content_omission"]
+  },
+  {
+    "conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+    "criteria": ["positive_control", "GPT-5.6", "web_citations", "image_citation", "known_content_omission"]
+  },
+  {
+    "conversation_id": "6844b745-4c7c-8006-ab6e-dd6696fef904",
+    "criteria": ["GPT-4.1", "long_response", "web_citations", "archived_exact_control"]
+  },
+  {
+    "conversation_id": "682eb74b-be08-8006-94a5-7256c929f66f",
+    "criteria": ["GPT-4.1", "inactive_nodes", "long_response", "no_web_citations"]
+  },
+  {
+    "conversation_id": "6910bb43-b594-8333-8c83-08d9b7c5fecc",
+    "criteria": ["GPT-5.0", "long_response", "no_web_citations", "archived_exact_control"]
+  },
+  {
+    "conversation_id": "69562823-72c4-832a-a188-ddb373a7d096",
+    "criteria": ["GPT-5.2", "long_response", "web_citations", "missing_official_citation_metadata"]
+  },
+  {
+    "conversation_id": "69bb77de-e280-8325-81d6-8871b2a7593d",
+    "criteria": ["GPT-5.4", "long_response", "web_citations", "missing_official_citation_metadata"]
+  },
+  {
+    "conversation_id": "6a2b7c3e-d50c-83ea-a640-bc59d201a9ec",
+    "criteria": ["GPT-5.5", "long_response", "web_citations", "archived_exact_control"]
+  },
+  {
+    "conversation_id": "6a2acd56-cb9c-83ea-9432-688b90f79f29",
+    "criteria": ["GPT-5.5", "long_response", "web_citations", "calculator_reference", "archived_formatting_control"]
+  },
+  {
+    "conversation_id": "6a529656-9908-83ea-9cc3-b15ee3efdb05",
+    "criteria": ["GPT-5.6", "long_response", "web_citations", "known_superpower_omission"]
+  },
+  {
+    "conversation_id": "6a592882-c6d4-83ea-8f4e-9676cbe94212",
+    "criteria": ["GPT-5.6", "long_response", "web_citations", "known_superpower_omission"]
+  },
+  {
+    "conversation_id": "6a5ae2cb-6884-83ea-963a-30f9786df86b",
+    "criteria": ["GPT-5.6", "long_response", "web_citations", "known_superpower_omission"]
+  }
+]

@@ -1,0 +1,51 @@
+PASS required_file README.md
+PASS required_file CHANGELOG.md
+PASS required_file EXECUTIVE_DECISION_MEMO.md
+PASS required_file TARGET_WORKFLOW_SPECIFICATION.md
+PASS required_file STANDARD_OPERATING_PROCEDURE_DRAFT.md
+PASS required_file CITATION_QUARANTINE_POLICY.md
+PASS required_file ASSET_AND_MEDIA_POLICY.md
+PASS required_file PACKAGE_AND_MANIFEST_RETENTION_POLICY.md
+PASS required_file STAGING_REVIEW_AND_ACCEPTANCE_GATES.md
+PASS required_file VERIFIER_HANDOFF_SPECIFICATION.md
+PASS required_file EXISTING_TRANSCRIPT_TREATMENT.md
+PASS required_file PROPOSED_METHODOLOGY_CHANGES.md
+PASS required_file PROPOSED_APPLICATION_CHANGES.md
+PASS required_file ACCEPTANCE_TEST_PLAN.md
+PASS required_file ROLLBACK_AND_RECOVERY_PLAN.md
+PASS required_file IMPLEMENTATION_SEQUENCE.md
+PASS required_file RISK_REGISTER.md
+PASS required_file TRACEABILITY_MATRIX.md
+PASS required_file PHASE4_FINAL_REPORT.md
+PASS required_file PRESERVATION_BASELINE.md
+PASS required_file decisions.json
+PASS required_file requirements.json
+PASS required_file traceability_matrix.csv
+PASS required_file manual_review_record_template.json
+PASS required_file acceptance_request_template.json
+PASS required_file refusal_record_template.json
+PASS json_valid decisions.json
+PASS json_valid requirements.json
+PASS json_valid manual_review_record_template.json
+PASS json_valid acceptance_request_template.json
+PASS json_valid refusal_record_template.json
+PASS requirements count=50 unique=50 complete=50 evidence_valid=50
+PASS decisions count=13 unique=13
+PASS traceability_csv rows=50 header=1
+PASS citation_category RAW_INTERNAL_REFERENCE
+PASS citation_category SOURCE_CITATION_INVALID_URL_PLACEHOLDER
+PASS citation_category SOURCE_CITATION_WITHOUT_USABLE_URL
+PASS citation_category UNRESOLVED_WRAPPER_NO_MATCHING_REFERENCE
+PASS citation_category UNRESOLVED_WRAPPER_UNPARSEABLE_TOKEN
+PASS citation_category UNRESOLVED_WRAPPER_NO_CONTENT_REFERENCES
+PASS asset_category ASSET_POINTER_SCHEME_UNSUPPORTED
+PASS asset_category ASSET_SOURCE_MISSING
+PASS asset_category ASSET_SIGNATURE_UNRECOGNIZED
+PASS asset_category ASSET_DECLARED_MEDIA_TYPE_MISSING
+PASS asset_category ASSET_SIGNATURE_MEDIA_TYPE_MISMATCH
+PASS asset_category ASSET_DECODER_FAILURE
+PASS no_symlinks
+PASS no_spreadsheet_or_database_artifacts
+PASS no_unresolved_todo_or_tbd
+FINAL_STATUS PASS
+validated_at_utc=2026-07-23T01:58:58Z

@@ -26,8 +26,10 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_queries.sql` | Saved companion queries for inventory, audit, search, and export-style review. |
 | `build_gc_text_index.py` | Rebuild script that scans `GC TEXT FILES` and recreates the database. |
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
-| `check_git_repository.py` | Enforces the private repository boundary and archived-transcript immutability. |
-| `test_git_repository.py` | Focused regression tests for Git scope and transcript safeguards. |
+| `check_git_repository.py` | Enforces the private repository boundary and append-only preservation for archived transcripts and `GC ARCHIVE`. |
+| `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with exact reviewed false-positive digests. |
+| `test_git_repository.py` | Focused regression tests for Git scope and preservation safeguards. |
+| `test_committed_credentials.py` | Focused regression tests for credential detection and allowlist precision. |
 | `run_git_recovery_test.py` | Runs the explicit private-repository temporary recovery-clone validation. |
 | `test_git_recovery.py` | Network-independent regression tests for recovery safety and validation logic. |
 | `USER_GUIDE.md` | Practical guide for rebuilding, validating, searching, and maintaining the index. |
@@ -165,7 +167,8 @@ Common targets:
 | `test` | Run focused parser, Git-safeguard, and recovery-safety regression tests. |
 | `source-check` | Validate reproducible source, tests, and documentation without requiring the generated database. |
 | `git-scope-check` | Reject forbidden, embedded, generated, or unexpectedly large tracked files. |
-| `git-archive-check` | Reject staged changes to existing archived transcripts while allowing additions. |
+| `git-archive-check` | Reject staged changes to existing archived transcripts and `GC ARCHIVE` records while allowing additions. |
+| `credential-check` | Scan the committed tree for high-confidence credential patterns. |
 | `validate` | Run standard non-destructive database validation queries. |
 | `check` | Run package path checks, Python compile check, regression tests, and database validation. |
 | `rebuild-check` | Rebuild the database and then run the full check sequence. |
@@ -179,7 +182,7 @@ Common targets:
 | `clean-preview` | List disposable local cache and SQLite sidecar files. |
 | `clean` | Remove disposable local cache and SQLite sidecar files. |
 
-The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. See the root `GIT_RECOVERY.md` for the complete procedure.
+The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. See the root `GIT_RECOVERY.md` for the complete procedure.
 
 ## Basic Validation
 

@@ -1,0 +1,136 @@
+{
+  "created_at_utc": "2026-07-24T21:41:47.046373Z",
+  "fixture_authority": "SYNTHETIC_ONLY",
+  "generic_optional_advisory_fixture": {
+    "executed": false,
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/human-review-fixtures/generic-optional-advisory-link.json",
+    "sha256": "018da9ab85db6f564a5c7122dfa7fcf9c37fcbfc354303f9a9e7d6226028bcbd"
+  },
+  "method_neutral_human_review_fixtures": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/human-review-fixtures/current-timestamp-review.json",
+      "sha256": "b88f8ff7509c0d4d2ca0bfa1f2eab63dd525c0beb1ee0438e8a592fb87315df7"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/human-review-fixtures/historical-timestamp-review.json",
+      "sha256": "ec14fe61d53326155df3ae4a504e27aa7c627f4d6e140c2cba428ca4f1a5bd6b"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/human-review-fixtures/ready-but-draft-incomplete.json",
+      "sha256": "62b59f2e5793dfb869cdb48083410d9f2a4b3190d8273ae951ce0d18cc639faf"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/human-review-fixtures/generic-optional-advisory-source-mismatch.json",
+      "sha256": "064b81c9f581f250dbba6959c7a55ecebac9cebdc0cf6ef6975adab1a65872f9"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/human-review-fixtures/filename-derivation-and-uniqueness.json",
+      "sha256": "18e8268bb7139224b82ea43482d99f78e371cccc8e7b53eab092729246467ac0"
+    }
+  ],
+  "network_used": false,
+  "official_export_used": false,
+  "package_verification": {
+    "package_count": 7,
+    "pass_count": 7,
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/PACKAGE_VERIFICATION.json",
+    "sha256": "c358b4bab8d0635f3aa98536a04aac3b81e9e98efb0bfa671cbf020ac10c1322"
+  },
+  "real_transcript_used": false,
+  "record_type": "phase5_manual_review_surface_inventory",
+  "schema_version": "1.0",
+  "spreadsheet_used": false,
+  "surface_count": 8,
+  "surfaces": [
+    {
+      "asset_count": 0,
+      "citation_quarantine_count": 0,
+      "label": "ready-no-asset",
+      "manifest_sha256": "09057169bb83b50640581a8348449bc3d92c9fcbf572055fa6ca4b9d9772bd8d",
+      "package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/ready-no-asset",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/ready-no-asset.zip",
+      "source_zip_sha256": "94d5fe7346460ed1cbd9aa5fb260f1e3b751f94af87e33c0566231a6557ccc1e",
+      "stager_status": "READY",
+      "transcript_sha256": "bfe8203260ffdcf2d163eb9efaa37032b5b68af25304e0040ea3806139cef148"
+    },
+    {
+      "asset_count": 1,
+      "citation_quarantine_count": 0,
+      "label": "ready-png",
+      "manifest_sha256": "e4bfb97ca5791a134bb4ced4ee655c055e69b34e11d4e9b77c6974866e8290d3",
+      "package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/ready-png",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/ready-png.zip",
+      "source_zip_sha256": "4f381b8f75d889173cecaa96f024ad2f94df6d60604443d2543d1440b03be865",
+      "stager_status": "READY",
+      "transcript_sha256": "65e06e5cca37a822525107cba5520be2939e465544d15ca989202c2a8df1750a"
+    },
+    {
+      "asset_count": 1,
+      "citation_quarantine_count": 0,
+      "label": "ready-jpeg",
+      "manifest_sha256": "eb2ed40666f22c15de3c13c1a8699c76f10a7915aabf95f82fd5e11754682aa9",
+      "package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/ready-jpeg",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/ready-jpeg.zip",
+      "source_zip_sha256": "8abbde4ab48f588473acfb4f9f9453aae0713f5f9a7b5877376888a889de619c",
+      "stager_status": "READY",
+      "transcript_sha256": "f0ab35e828cb6f0c71bf30ad6d8ca9dd82a4a49fe84d00226e49389bc90dc1c4"
+    },
+    {
+      "asset_count": 1,
+      "citation_quarantine_count": 0,
+      "label": "ready-gif",
+      "manifest_sha256": "06b5f66423be87dee2ff986cafb492be4b05cb6018b1696eb581738429f05771",
+      "package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/ready-gif",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/ready-gif.zip",
+      "source_zip_sha256": "4c43ac56eee0630c2cd2f34378c3c26bc7bc3854c791c7517ed66a6cebc4c94c",
+      "stager_status": "READY",
+      "transcript_sha256": "1de849377aae4ed23bf7be04d4ba697f6c53240b8dc1c9a0cbf7f167da42d189"
+    },
+    {
+      "asset_count": 1,
+      "citation_quarantine_count": 0,
+      "label": "ready-webp",
+      "manifest_sha256": "11ddfead4fc98163985001ee5f837992e99916b683b15dadbe3c3d210414d841",
+      "package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/ready-webp",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/ready-webp.zip",
+      "source_zip_sha256": "e19a4ad43e7f5e72d50eb4cf36d2297e6ce5808f7973a5c06a2b7febcff0096b",
+      "stager_status": "READY",
+      "transcript_sha256": "694acdda1b47c96072396a8a56a158a68866876a5b5e5e609122e21ea895add8"
+    },
+    {
+      "asset_count": 2,
+      "citation_quarantine_count": 0,
+      "label": "ready-multi-asset",
+      "manifest_sha256": "a777797d3f352375fb8770167c2863790d74bbe44c9cd79165d064672421342f",
+      "package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/ready-multi-asset",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/ready-multi-asset.zip",
+      "source_zip_sha256": "3b1f02ed73fbf321615b2a859a74b6361c57b1e45694058b863ce8c03ea57bb4",
+      "stager_status": "READY",
+      "transcript_sha256": "745766ea8818d0d9f387281c3ecb50be4fa60978f355487b0d9d1279201c2d08"
+    },
+    {
+      "asset_count": 0,
+      "citation_quarantine_count": 1,
+      "label": "citation-quarantine",
+      "manifest_sha256": "2181f8432b3d0df32faf5991b737ff8c06344806c54f584f5faf1e6d527dd985",
+      "package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/citation-quarantine",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/citation-quarantine.zip",
+      "source_zip_sha256": "5289f3abb916cb540a2be7f81922ba5f1fbe70b592bfcd848d7c375a3368f129",
+      "stager_status": "QUARANTINE",
+      "transcript_sha256": "5cbe93d75fdffe6dca973429c6c5235869356708a3bf8605ac1c817ce9daf91f"
+    },
+    {
+      "failure_categories": [
+        "ASSET_SOURCE_MISSING"
+      ],
+      "label": "missing-asset-refusal",
+      "refusal_record": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/packages/missing-asset.refusal.json",
+      "refusal_record_sha256": "8da4069454ed487c89f885c1f0d7c2132f7f4602b675b4db540fd9b0113a3b39",
+      "source_zip": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/manual-review-surfaces-final-v2/synthetic-inputs/missing-asset.zip",
+      "source_zip_sha256": "bca133b1dc187422bff011f278fdff9577e816a2fcfe8a7fff07b8563b4f798b",
+      "stager_status": "REFUSED",
+      "transcript_package_created": false
+    }
+  ],
+  "verifier_invoked": false
+}

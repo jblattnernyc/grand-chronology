@@ -1,0 +1,29 @@
+{
+  "evaluated_at_utc": "2026-07-23T01:01:07.464014Z",
+  "integration_blockers": [
+    "252 conversations retain a citation-fidelity blocker.",
+    "2 visible asset pointers lack corresponding official-export files.",
+    "File-signature media-type validation remains a production-hardening requirement.",
+    "A second dated OpenAI export must pass for schema-stability evidence.",
+    "Methodology and application integration require separate authorization."
+  ],
+  "method_checks": {
+    "all_2465_ids_are_unique": true,
+    "all_content_round_trips_exact": true,
+    "all_review_cases_are_quarantined": true,
+    "asset_inventory_reconciles": true,
+    "asset_population_fully_classified": true,
+    "automated_tests_pass": true,
+    "both_positive_controls_pass": true,
+    "citation_quarantine_inventory_reconciles": true,
+    "no_structural_errors": true,
+    "official_export_has_25_shards": true,
+    "official_zip_and_shards_unchanged_during_census": true,
+    "official_zip_checksum_matches": true,
+    "phase2_packages_validate": true,
+    "protected_sources_and_git_status_unchanged": true
+  },
+  "phase2_method_validated": true,
+  "proceed_to_gc_text_files": false,
+  "proceed_to_official_workflow_integration": false
+}

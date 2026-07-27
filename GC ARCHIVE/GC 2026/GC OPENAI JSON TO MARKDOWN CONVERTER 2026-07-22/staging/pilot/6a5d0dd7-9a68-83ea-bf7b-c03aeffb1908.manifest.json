@@ -1,0 +1,1464 @@
+{
+  "authorized_for_gc_text_files": false,
+  "branch_diagnostics": {
+    "active_branch_node_count": 26,
+    "inactive_node_count": 0,
+    "mapping_node_count": 26
+  },
+  "citation_summary": {
+    "all_primary_metadata_url_count": 36,
+    "expected_inline_source_url_count": 36,
+    "resolved_wrapper_count": 82,
+    "source_citation_without_url_count": 0,
+    "unresolved_wrapper_count": 0,
+    "wrapper_count": 82
+  },
+  "conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+  "converter_version": "0.2.0-prototype",
+  "create_time": 1784483308.978386,
+  "current_node": "9ac581a8-5902-4573-b1b4-b3f6b994d906",
+  "default_model_slug": "gpt-5-6-thinking",
+  "diagnostics": {
+    "active_branch_node_count": 26,
+    "escaped_role_marker_line_count": 0,
+    "excluded_nodes": [
+      {
+        "node_id": "client-created-root",
+        "reason": "no_message"
+      },
+      {
+        "node_id": "e55aa09f-55e7-4f51-8043-a65823e78997",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "8dbe432b-826c-46be-a4c4-85a3cb670329",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "bdf39d49-d70e-4899-899c-68ed9da410ab",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "1c5f5233-df0f-4865-9722-f61ed5d810a3",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "53a95493-2f5d-40c0-80aa-e9fb94dc8356",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "998d75a6-422e-4731-9a1f-15ababaddd28",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "57cec41c-9494-49d6-ada8-eae0b9fd353a",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "1ddcfac8-4668-46b2-863b-0914668f0b91",
+        "reason": "hidden_content_type:thoughts"
+      },
+      {
+        "node_id": "34991828-ecf6-4958-83ae-d20621def7a1",
+        "reason": "hidden_content_type:reasoning_recap"
+      },
+      {
+        "node_id": "cc703d67-f1a5-44d9-89ff-67e9082ee37c",
+        "reason": "hidden_content_type:reasoning_recap"
+      }
+    ],
+    "excluded_reason_counts": {
+      "hidden_content_type:reasoning_recap": 6,
+      "hidden_content_type:thoughts": 4,
+      "no_message": 1
+    },
+    "no_visible_messages": false,
+    "unsupported_visible_parts": [],
+    "visible_message_count": 15
+  },
+  "generated_at_utc": "2026-07-23T00:37:22.020776Z",
+  "message_inventory": [
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784483307.608,
+      "escaped_role_marker_line_count": 0,
+      "index": 0,
+      "markdown_characters": 45,
+      "model_slug": null,
+      "node_id": "0c30d788-6a2c-4be6-b6ab-23f7b8e374e2",
+      "rendered_characters": 45,
+      "role": "user",
+      "source_characters": 45
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784483308.772743,
+      "escaped_role_marker_line_count": 0,
+      "index": 1,
+      "markdown_characters": 942,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "27ed7a4e-4e4c-471a-a901-178c448b522d",
+      "rendered_characters": 942,
+      "role": "assistant",
+      "source_characters": 942
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784483403.312,
+      "escaped_role_marker_line_count": 0,
+      "index": 2,
+      "markdown_characters": 71,
+      "model_slug": null,
+      "node_id": "019bd87d-ca75-4ee7-bb03-db31688980ba",
+      "rendered_characters": 71,
+      "role": "user",
+      "source_characters": 71
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784483405.864539,
+      "escaped_role_marker_line_count": 0,
+      "index": 3,
+      "markdown_characters": 147,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "d33ff5b3-adaa-4282-ba76-2410a3b1935f",
+      "rendered_characters": 147,
+      "role": "assistant",
+      "source_characters": 147
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/",
+          "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/north-bridge-questions.htm",
+          "https://www.nps.gov/mima/organization.htm",
+          "https://www.nps.gov/mima/rebellion.htm"
+        ],
+        "expected_inline_source_urls": [
+          "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/",
+          "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/north-bridge-questions.htm",
+          "https://www.nps.gov/mima/organization.htm",
+          "https://www.nps.gov/mima/rebellion.htm"
+        ],
+        "rendered_inline_source_urls": [
+          "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/",
+          "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/north-bridge-questions.htm",
+          "https://www.nps.gov/mima/organization.htm",
+          "https://www.nps.gov/mima/rebellion.htm"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn218650view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([The Library of Congress](https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/))",
+            "urls": [
+              "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/"
+            ]
+          },
+          {
+            "internal_reference": "turn831421view3turn831421view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn831421view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/organization.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/organization.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn831421view1turn822935view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/rebellion.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/rebellion.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn831421view0turn822935view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/organization.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/organization.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn822935view0turn831421view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn822935view1turn218650view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn822935view1turn196426search2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn218650view3turn822935view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/north-bridge-questions.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/north-bridge-questions.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn822935view1turn218650view3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn831421view1turn218650view3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/rebellion.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/rebellion.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn822935view2turn218650view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn218650view0turn831421view5",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn822935view3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn831421view2turn196426search1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn196426search4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn218650view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([The Library of Congress](https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/))",
+            "urls": [
+              "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/"
+            ]
+          },
+          {
+            "internal_reference": "turn218650view1turn218650view4",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([The Library of Congress](https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/))",
+            "urls": [
+              "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/"
+            ]
+          },
+          {
+            "internal_reference": "turn218650view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([The Library of Congress](https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/))",
+            "urls": [
+              "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 19,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 19
+      },
+      "content_type": "text",
+      "create_time": 1784483448.635534,
+      "escaped_role_marker_line_count": 0,
+      "index": 4,
+      "markdown_characters": 21536,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "588ab57b-078d-4d1e-bcb3-de786f99650a",
+      "rendered_characters": 21536,
+      "role": "assistant",
+      "source_characters": 20165
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784483650.336,
+      "escaped_role_marker_line_count": 0,
+      "index": 5,
+      "markdown_characters": 76,
+      "model_slug": null,
+      "node_id": "a51c60ee-e314-4bfb-944d-d44a66e0188f",
+      "rendered_characters": 76,
+      "role": "user",
+      "source_characters": 76
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+          "https://www.nps.gov/mima/planyourvisit/brochures.htm"
+        ],
+        "expected_inline_source_urls": [
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+          "https://www.nps.gov/mima/planyourvisit/brochures.htm"
+        ],
+        "rendered_inline_source_urls": [
+          "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+          "https://www.nps.gov/mima/planyourvisit/brochures.htm"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view0turn532682view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view1turn473326view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view1turn473326view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view1turn473326view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view2turn473326view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/planyourvisit/brochures.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/planyourvisit/brochures.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view2turn473326view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/planyourvisit/brochures.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/planyourvisit/brochures.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view0turn532682view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn532682view0turn473326view0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          },
+          {
+            "internal_reference": "turn473326view0turn550006search13",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 29,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 29
+      },
+      "content_type": "text",
+      "create_time": 1784483661.819387,
+      "escaped_role_marker_line_count": 0,
+      "index": 6,
+      "markdown_characters": 12647,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "306b46fa-34e1-40ec-bd54-8be3922ed57c",
+      "rendered_characters": 12647,
+      "role": "assistant",
+      "source_characters": 10574
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784483797.368,
+      "escaped_role_marker_line_count": 0,
+      "index": 7,
+      "markdown_characters": 67,
+      "model_slug": null,
+      "node_id": "734d43d7-3151-4362-a64d-17517b031ae4",
+      "rendered_characters": 67,
+      "role": "user",
+      "source_characters": 67
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784483798.895768,
+      "escaped_role_marker_line_count": 0,
+      "index": 8,
+      "markdown_characters": 131,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "c8f59e52-c0e3-41ec-8733-12cf14a1eebd",
+      "rendered_characters": 131,
+      "role": "assistant",
+      "source_characters": 131
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://books.google.com/books/about/Paul_Revere_s_Ride.html?id=u_Ow0uAM3EAC&utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/mima/learn/historyculture/the-bloody-bluff.htm?utm_source=chatgpt.com",
+          "https://teachingamericanhistory.org/document/report-on-the-battles-of-lexington-and-concord-in-an-excerpt-of-a-letter-to-the-earl-of-dartmouth/?utm_source=chatgpt.com",
+          "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+          "https://www.armyupress.army.mil/Journals/Military-Review/MR-Book-Reviews/April-2017/Book-Review-033/?utm_source=chatgpt.com",
+          "https://www.battlefields.org/learn/primary-sources/describing-events-took-place-lexington-and-concord?utm_source=chatgpt.com",
+          "https://www.historians.org/person/bernard-bailyn/?utm_source=chatgpt.com",
+          "https://www.jstor.org/stable/489758?utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+          "https://www.nam.ac.uk/explore/battle-lexington-and-concord?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/alyssa-kariofyllis-women-of-the-battle-road-paper-1.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/rebellion.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/people/prince-estabrook-of-lexington.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+          "https://www.rayraphael.com/First_American_Revolution.htm?utm_source=chatgpt.com"
+        ],
+        "expected_inline_source_urls": [
+          "https://books.google.com/books/about/Paul_Revere_s_Ride.html?id=u_Ow0uAM3EAC&utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/mima/learn/historyculture/the-bloody-bluff.htm?utm_source=chatgpt.com",
+          "https://teachingamericanhistory.org/document/report-on-the-battles-of-lexington-and-concord-in-an-excerpt-of-a-letter-to-the-earl-of-dartmouth/?utm_source=chatgpt.com",
+          "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+          "https://www.armyupress.army.mil/Journals/Military-Review/MR-Book-Reviews/April-2017/Book-Review-033/?utm_source=chatgpt.com",
+          "https://www.battlefields.org/learn/primary-sources/describing-events-took-place-lexington-and-concord?utm_source=chatgpt.com",
+          "https://www.historians.org/person/bernard-bailyn/?utm_source=chatgpt.com",
+          "https://www.jstor.org/stable/489758?utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+          "https://www.nam.ac.uk/explore/battle-lexington-and-concord?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/alyssa-kariofyllis-women-of-the-battle-road-paper-1.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/rebellion.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/people/prince-estabrook-of-lexington.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+          "https://www.rayraphael.com/First_American_Revolution.htm?utm_source=chatgpt.com"
+        ],
+        "rendered_inline_source_urls": [
+          "https://books.google.com/books/about/Paul_Revere_s_Ride.html?id=u_Ow0uAM3EAC&utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/mima/learn/historyculture/the-bloody-bluff.htm?utm_source=chatgpt.com",
+          "https://teachingamericanhistory.org/document/report-on-the-battles-of-lexington-and-concord-in-an-excerpt-of-a-letter-to-the-earl-of-dartmouth/?utm_source=chatgpt.com",
+          "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+          "https://www.armyupress.army.mil/Journals/Military-Review/MR-Book-Reviews/April-2017/Book-Review-033/?utm_source=chatgpt.com",
+          "https://www.battlefields.org/learn/primary-sources/describing-events-took-place-lexington-and-concord?utm_source=chatgpt.com",
+          "https://www.historians.org/person/bernard-bailyn/?utm_source=chatgpt.com",
+          "https://www.jstor.org/stable/489758?utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+          "https://www.nam.ac.uk/explore/battle-lexington-and-concord?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/000/alyssa-kariofyllis-women-of-the-battle-road-paper-1.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/rebellion.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/people/prince-estabrook-of-lexington.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+          "https://www.rayraphael.com/First_American_Revolution.htm?utm_source=chatgpt.com"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn882474search3turn882474search13",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Massachusetts Historical Society](https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn658516search2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([American Battlefield Trust](https://www.battlefields.org/learn/primary-sources/describing-events-took-place-lexington-and-concord?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.battlefields.org/learn/primary-sources/describing-events-took-place-lexington-and-concord?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn658516search12turn658516search13",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Teaching American History](https://teachingamericanhistory.org/document/report-on-the-battles-of-lexington-and-concord-in-an-excerpt-of-a-letter-to-the-earl-of-dartmouth/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://teachingamericanhistory.org/document/report-on-the-battles-of-lexington-and-concord-in-an-excerpt-of-a-letter-to-the-earl-of-dartmouth/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn648177search17",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/rebellion.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/mima/rebellion.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn882474search22",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn882474search5turn951107search3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([JSTOR](https://www.jstor.org/stable/489758?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.jstor.org/stable/489758?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn728990search0turn728990search1turn728990search6",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([AHA](https://www.historians.org/person/bernard-bailyn/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.historians.org/person/bernard-bailyn/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn431964search0turn431964search1turn431964search2",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Macmillan Publishers](https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn431964search7turn431964search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Google Books](https://books.google.com/books/about/Paul_Revere_s_Ride.html?id=u_Ow0uAM3EAC&utm_source=chatgpt.com))",
+            "urls": [
+              "https://books.google.com/books/about/Paul_Revere_s_Ride.html?id=u_Ow0uAM3EAC&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn658516search9turn658516search13",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn658516search0turn658516search3turn658516search5",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Army University Press](https://www.armyupress.army.mil/Journals/Military-Review/MR-Book-Reviews/April-2017/Book-Review-033/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.armyupress.army.mil/Journals/Military-Review/MR-Book-Reviews/April-2017/Book-Review-033/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn451328search0turn451328search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Ray Raphael](https://www.rayraphael.com/First_American_Revolution.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.rayraphael.com/First_American_Revolution.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn951107search2turn951107search3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn648177search2turn648177search25turn648177search36",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/people/prince-estabrook-of-lexington.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/people/prince-estabrook-of-lexington.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn728990search12turn648177search32",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/articles/000/alyssa-kariofyllis-women-of-the-battle-road-paper-1.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/articles/000/alyssa-kariofyllis-women-of-the-battle-road-paper-1.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn658516search7",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Army Museum](https://www.nam.ac.uk/explore/battle-lexington-and-concord?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nam.ac.uk/explore/battle-lexington-and-concord?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn648177search0turn648177search8turn648177search14",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/mima/learn/historyculture/the-bloody-bluff.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/mima/learn/historyculture/the-bloody-bluff.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn648177search5turn648177search6",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 18,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 18
+      },
+      "content_type": "text",
+      "create_time": 1784483870.81989,
+      "escaped_role_marker_line_count": 0,
+      "index": 9,
+      "markdown_characters": 30169,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "e9157c2d-fe95-4cde-a44f-60c4ea8df346",
+      "rendered_characters": 30169,
+      "role": "assistant",
+      "source_characters": 28646
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784484124.407,
+      "escaped_role_marker_line_count": 0,
+      "index": 10,
+      "markdown_characters": 98,
+      "model_slug": null,
+      "node_id": "f5f4d40d-d234-4395-8f0c-be52edf92c38",
+      "rendered_characters": 98,
+      "role": "user",
+      "source_characters": 98
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784484125.845001,
+      "escaped_role_marker_line_count": 0,
+      "index": 11,
+      "markdown_characters": 197,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "48023246-6b03-49bc-bb4f-2bb0e3569343",
+      "rendered_characters": 197,
+      "role": "assistant",
+      "source_characters": 197
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [
+          "https://books.google.com/books/about/The_Day_of_Concord_and_Lexington_the_Nin.html?id=eT8QqzbOE0UC&utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/mima/learn/historyculture/north-bridge-musket-ball-discovery.htm?utm_source=chatgpt.com",
+          "https://onlinebooks.library.upenn.edu/webbin/book/browse?c=x&key=Lexington%2C+Battle+of%2C+Lexington%2C+Mass.%2C+1775+--+Bibliography&type=lcsubc&utm_source=chatgpt.com",
+          "https://thenewpress.org/books/the-first-american-revolution/?utm_source=chatgpt.com",
+          "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+          "https://www.amrevmuseum.org/read-the-revolution/paul-revere-s-ride?utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=99&pid=15&utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/the-minute-man-statue.htm?utm_source=chatgpt.com",
+          "https://www.si.edu/object/lexington-and-concord-beginning-war-american-revolution%3Asiris_sil_13922?utm_source=chatgpt.com",
+          "https://www.westholmepublishing.com/book/the-road-to-concord-j-l-bell/?utm_source=chatgpt.com"
+        ],
+        "expected_inline_source_urls": [
+          "https://books.google.com/books/about/The_Day_of_Concord_and_Lexington_the_Nin.html?id=eT8QqzbOE0UC&utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/mima/learn/historyculture/north-bridge-musket-ball-discovery.htm?utm_source=chatgpt.com",
+          "https://onlinebooks.library.upenn.edu/webbin/book/browse?c=x&key=Lexington%2C+Battle+of%2C+Lexington%2C+Mass.%2C+1775+--+Bibliography&type=lcsubc&utm_source=chatgpt.com",
+          "https://thenewpress.org/books/the-first-american-revolution/?utm_source=chatgpt.com",
+          "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+          "https://www.amrevmuseum.org/read-the-revolution/paul-revere-s-ride?utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=99&pid=15&utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/the-minute-man-statue.htm?utm_source=chatgpt.com",
+          "https://www.si.edu/object/lexington-and-concord-beginning-war-american-revolution%3Asiris_sil_13922?utm_source=chatgpt.com",
+          "https://www.westholmepublishing.com/book/the-road-to-concord-j-l-bell/?utm_source=chatgpt.com"
+        ],
+        "rendered_inline_source_urls": [
+          "https://books.google.com/books/about/The_Day_of_Concord_and_Lexington_the_Nin.html?id=eT8QqzbOE0UC&utm_source=chatgpt.com",
+          "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+          "https://home.nps.gov/mima/learn/historyculture/north-bridge-musket-ball-discovery.htm?utm_source=chatgpt.com",
+          "https://onlinebooks.library.upenn.edu/webbin/book/browse?c=x&key=Lexington%2C+Battle+of%2C+Lexington%2C+Mass.%2C+1775+--+Bibliography&type=lcsubc&utm_source=chatgpt.com",
+          "https://thenewpress.org/books/the-first-american-revolution/?utm_source=chatgpt.com",
+          "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+          "https://www.amrevmuseum.org/read-the-revolution/paul-revere-s-ride?utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+          "https://www.masshist.org/database/viewer.php?item_id=99&pid=15&utm_source=chatgpt.com",
+          "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+          "https://www.nps.gov/places/the-minute-man-statue.htm?utm_source=chatgpt.com",
+          "https://www.si.edu/object/lexington-and-concord-beginning-war-american-revolution%3Asiris_sil_13922?utm_source=chatgpt.com",
+          "https://www.westholmepublishing.com/book/the-road-to-concord-j-l-bell/?utm_source=chatgpt.com"
+        ],
+        "resolutions": [
+          {
+            "internal_reference": "turn652075search0turn652075search30",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Massachusetts Historical Society](https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn652075search6",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Massachusetts Historical Society](https://www.masshist.org/database/viewer.php?item_id=99&pid=15&utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.masshist.org/database/viewer.php?item_id=99&pid=15&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search0turn548511search3",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search18",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search4turn548511search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/the-minute-man-statue.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/the-minute-man-statue.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search20",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Online Books Page](https://onlinebooks.library.upenn.edu/webbin/book/browse?c=x&key=Lexington%2C+Battle+of%2C+Lexington%2C+Mass.%2C+1775+--+Bibliography&type=lcsubc&utm_source=chatgpt.com))",
+            "urls": [
+              "https://onlinebooks.library.upenn.edu/webbin/book/browse?c=x&key=Lexington%2C+Battle+of%2C+Lexington%2C+Mass.%2C+1775+--+Bibliography&type=lcsubc&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search2turn548511search9",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Google Books](https://books.google.com/books/about/The_Day_of_Concord_and_Lexington_the_Nin.html?id=eT8QqzbOE0UC&utm_source=chatgpt.com))",
+            "urls": [
+              "https://books.google.com/books/about/The_Day_of_Concord_and_Lexington_the_Nin.html?id=eT8QqzbOE0UC&utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search1turn548511search7",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Smithsonian Institution](https://www.si.edu/object/lexington-and-concord-beginning-war-american-revolution%3Asiris_sil_13922?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.si.edu/object/lexington-and-concord-beginning-war-american-revolution%3Asiris_sil_13922?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search0",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn652075search9",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Macmillan Publishers](https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn652075search16turn652075search21turn652075search36",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Museum of the American Revolution](https://www.amrevmuseum.org/read-the-revolution/paul-revere-s-ride?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.amrevmuseum.org/read-the-revolution/paul-revere-s-ride?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn427438search2turn427438search13",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([The New Press](https://thenewpress.org/books/the-first-american-revolution/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://thenewpress.org/books/the-first-american-revolution/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn427438search7turn427438search10",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Westholme Publishing](https://www.westholmepublishing.com/book/the-road-to-concord-j-l-bell/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.westholmepublishing.com/book/the-road-to-concord-j-l-bell/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn427438search1",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn652075search9",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([Macmillan Publishers](https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com))",
+            "urls": [
+              "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com"
+            ]
+          },
+          {
+            "internal_reference": "turn548511search6",
+            "kind": "cite",
+            "method": "sequential_content_reference",
+            "rendered": "([National Park Service](https://home.nps.gov/mima/learn/historyculture/north-bridge-musket-ball-discovery.htm?utm_source=chatgpt.com))",
+            "urls": [
+              "https://home.nps.gov/mima/learn/historyculture/north-bridge-musket-ball-discovery.htm?utm_source=chatgpt.com"
+            ]
+          }
+        ],
+        "resolved_wrapper_count": 16,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 16
+      },
+      "content_type": "text",
+      "create_time": 1784484156.892146,
+      "escaped_role_marker_line_count": 0,
+      "index": 12,
+      "markdown_characters": 18531,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "464aab81-3154-44cc-b630-6093cfe8aa83",
+      "rendered_characters": 18531,
+      "role": "assistant",
+      "source_characters": 16993
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784484397.255,
+      "escaped_role_marker_line_count": 0,
+      "index": 13,
+      "markdown_characters": 1915,
+      "model_slug": null,
+      "node_id": "1832caf6-ec70-4799-bca5-fd85a3323b93",
+      "rendered_characters": 1915,
+      "role": "user",
+      "source_characters": 1915
+    },
+    {
+      "citation": {
+        "all_primary_metadata_urls": [],
+        "expected_inline_source_urls": [],
+        "rendered_inline_source_urls": [],
+        "resolutions": [],
+        "resolved_wrapper_count": 0,
+        "source_citation_without_url_count": 0,
+        "unresolved_wrapper_count": 0,
+        "unresolved_wrappers": [],
+        "wrapper_count": 0
+      },
+      "content_type": "text",
+      "create_time": 1784484398.642132,
+      "escaped_role_marker_line_count": 0,
+      "index": 14,
+      "markdown_characters": 14756,
+      "model_slug": "gpt-5-6-thinking",
+      "node_id": "9ac581a8-5902-4573-b1b4-b3f6b994d906",
+      "rendered_characters": 14756,
+      "role": "assistant",
+      "source_characters": 14756
+    }
+  ],
+  "output": {
+    "manifest_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/pilot/6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908.manifest.json",
+    "markdown_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/staging/pilot/6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908.md",
+    "markdown_sha256": "4724ad3a99cd9a8fb8c12f094160afaef6aa1e25f2665b69245a6c2901b6a97d",
+    "markdown_size_bytes": 102237
+  },
+  "pilot_criteria": [
+    "positive_control",
+    "GPT-5.6",
+    "web_citations",
+    "known_content_omission"
+  ],
+  "positive_control_evidence": {
+    "converter_markdown_size_bytes": 102237,
+    "known_omitted_passage_recovered": true,
+    "recovered_phrase": "Ray Raphael published *The First American Revolution: Before Lexington and Concord* in 2002",
+    "superpower_markdown_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/SUPERPOWER CHATGPT TEMPORARY STAGING/2026-07-22-conversations/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md",
+    "superpower_markdown_sha256": "44174258a44ff7a5e10de185b6d9aef68ca9fbf0522a26971dcd5603a9a6798a",
+    "superpower_markdown_size_bytes": 88037
+  },
+  "prototype_status": "PASS",
+  "source": {
+    "export_directory": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52",
+    "source_shard": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52/conversations-018.json",
+    "source_shard_sha256_after": "72c48d70b92dfe11c90ff4565a2548667e888b6ccda4a6783d0fc5659f649322",
+    "source_shard_sha256_before": "72c48d70b92dfe11c90ff4565a2548667e888b6ccda4a6783d0fc5659f649322",
+    "source_unchanged": true,
+    "source_zip": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+    "source_zip_sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92"
+  },
+  "title": "Battles of Lexington and Concord",
+  "update_time": 1784658373.904145,
+  "validation": {
+    "citation_fidelity": "PRESERVED",
+    "content_fidelity": "EXACT",
+    "conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+    "expected_inline_source_urls": [
+      "https://books.google.com/books/about/Paul_Revere_s_Ride.html?id=u_Ow0uAM3EAC&utm_source=chatgpt.com",
+      "https://books.google.com/books/about/The_Day_of_Concord_and_Lexington_the_Nin.html?id=eT8QqzbOE0UC&utm_source=chatgpt.com",
+      "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+      "https://home.nps.gov/mima/learn/historyculture/north-bridge-musket-ball-discovery.htm?utm_source=chatgpt.com",
+      "https://home.nps.gov/mima/learn/historyculture/the-bloody-bluff.htm?utm_source=chatgpt.com",
+      "https://onlinebooks.library.upenn.edu/webbin/book/browse?c=x&key=Lexington%2C+Battle+of%2C+Lexington%2C+Mass.%2C+1775+--+Bibliography&type=lcsubc&utm_source=chatgpt.com",
+      "https://teachingamericanhistory.org/document/report-on-the-battles-of-lexington-and-concord-in-an-excerpt-of-a-letter-to-the-earl-of-dartmouth/?utm_source=chatgpt.com",
+      "https://thenewpress.org/books/the-first-american-revolution/?utm_source=chatgpt.com",
+      "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+      "https://www.amrevmuseum.org/read-the-revolution/paul-revere-s-ride?utm_source=chatgpt.com",
+      "https://www.armyupress.army.mil/Journals/Military-Review/MR-Book-Reviews/April-2017/Book-Review-033/?utm_source=chatgpt.com",
+      "https://www.battlefields.org/learn/primary-sources/describing-events-took-place-lexington-and-concord?utm_source=chatgpt.com",
+      "https://www.historians.org/person/bernard-bailyn/?utm_source=chatgpt.com",
+      "https://www.jstor.org/stable/489758?utm_source=chatgpt.com",
+      "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/",
+      "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/",
+      "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+      "https://www.masshist.org/database/viewer.php?item_id=99&pid=15&utm_source=chatgpt.com",
+      "https://www.nam.ac.uk/explore/battle-lexington-and-concord?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/alyssa-kariofyllis-women-of-the-battle-road-paper-1.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm",
+      "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+      "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/mima/north-bridge-questions.htm",
+      "https://www.nps.gov/mima/organization.htm",
+      "https://www.nps.gov/mima/planyourvisit/brochures.htm",
+      "https://www.nps.gov/mima/rebellion.htm",
+      "https://www.nps.gov/mima/rebellion.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/people/prince-estabrook-of-lexington.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/places/the-minute-man-statue.htm?utm_source=chatgpt.com",
+      "https://www.rayraphael.com/First_American_Revolution.htm?utm_source=chatgpt.com",
+      "https://www.si.edu/object/lexington-and-concord-beginning-war-american-revolution%3Asiris_sil_13922?utm_source=chatgpt.com",
+      "https://www.westholmepublishing.com/book/the-road-to-concord-j-l-bell/?utm_source=chatgpt.com"
+    ],
+    "expected_message_count": 15,
+    "expected_roles": [
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant"
+    ],
+    "missing_expected_source_urls": [],
+    "observed_message_count": 15,
+    "observed_roles": [
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant",
+      "assistant",
+      "user",
+      "assistant"
+    ],
+    "rendered_source_urls": [
+      "https://books.google.com/books/about/Paul_Revere_s_Ride.html?id=u_Ow0uAM3EAC&utm_source=chatgpt.com",
+      "https://books.google.com/books/about/The_Day_of_Concord_and_Lexington_the_Nin.html?id=eT8QqzbOE0UC&utm_source=chatgpt.com",
+      "https://home.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+      "https://home.nps.gov/mima/learn/historyculture/north-bridge-musket-ball-discovery.htm?utm_source=chatgpt.com",
+      "https://home.nps.gov/mima/learn/historyculture/the-bloody-bluff.htm?utm_source=chatgpt.com",
+      "https://onlinebooks.library.upenn.edu/webbin/book/browse?c=x&key=Lexington%2C+Battle+of%2C+Lexington%2C+Mass.%2C+1775+--+Bibliography&type=lcsubc&utm_source=chatgpt.com",
+      "https://teachingamericanhistory.org/document/report-on-the-battles-of-lexington-and-concord-in-an-excerpt-of-a-letter-to-the-earl-of-dartmouth/?utm_source=chatgpt.com",
+      "https://thenewpress.org/books/the-first-american-revolution/?utm_source=chatgpt.com",
+      "https://us.macmillan.com/books/9781250822949/theminutemenandtheirworld/?utm_source=chatgpt.com",
+      "https://www.amrevmuseum.org/read-the-revolution/paul-revere-s-ride?utm_source=chatgpt.com",
+      "https://www.armyupress.army.mil/Journals/Military-Review/MR-Book-Reviews/April-2017/Book-Review-033/?utm_source=chatgpt.com",
+      "https://www.battlefields.org/learn/primary-sources/describing-events-took-place-lexington-and-concord?utm_source=chatgpt.com",
+      "https://www.historians.org/person/bernard-bailyn/?utm_source=chatgpt.com",
+      "https://www.jstor.org/stable/489758?utm_source=chatgpt.com",
+      "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/first-shots-of-war-1775/",
+      "https://www.loc.gov/classroom-materials/united-states-history-primary-source-timeline/american-revolution-1763-1783/overview/",
+      "https://www.masshist.org/database/viewer.php?item_id=98&pid=2&utm_source=chatgpt.com",
+      "https://www.masshist.org/database/viewer.php?item_id=99&pid=15&utm_source=chatgpt.com",
+      "https://www.nam.ac.uk/explore/battle-lexington-and-concord?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/000/alyssa-kariofyllis-women-of-the-battle-road-paper-1.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/articles/embattled-farmers-and-the-shot-heard-round-the-world-the-battles-of-lexington-and-concord-teaching-with-historic-places.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm",
+      "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm",
+      "https://www.nps.gov/mima/learn/historyculture/april-19-1775.htm/index.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/mima/learn/news/archaeology-report-released-on-parkers-revenge.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/mima/north-bridge-questions.htm",
+      "https://www.nps.gov/mima/organization.htm",
+      "https://www.nps.gov/mima/planyourvisit/brochures.htm",
+      "https://www.nps.gov/mima/rebellion.htm",
+      "https://www.nps.gov/mima/rebellion.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/people/prince-estabrook-of-lexington.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/places/1836-battle-monument.htm?utm_source=chatgpt.com",
+      "https://www.nps.gov/places/the-minute-man-statue.htm?utm_source=chatgpt.com",
+      "https://www.rayraphael.com/First_American_Revolution.htm?utm_source=chatgpt.com",
+      "https://www.si.edu/object/lexington-and-concord-beginning-war-american-revolution%3Asiris_sil_13922?utm_source=chatgpt.com",
+      "https://www.westholmepublishing.com/book/the-road-to-concord-j-l-bell/?utm_source=chatgpt.com"
+    ],
+    "source_citation_without_url_count": 0,
+    "unresolved_citation_wrapper_count": 0,
+    "unresolved_internal_reference_count": 0,
+    "validation_pass": true
+  },
+  "visible_model_slugs": [
+    "gpt-5-6-thinking"
+  ]
+}
