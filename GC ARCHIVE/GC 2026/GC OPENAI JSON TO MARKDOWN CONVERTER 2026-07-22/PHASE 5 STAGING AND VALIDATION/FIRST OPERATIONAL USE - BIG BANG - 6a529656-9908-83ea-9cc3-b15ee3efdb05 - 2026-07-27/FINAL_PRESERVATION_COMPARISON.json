@@ -1,0 +1,159 @@
+{
+  "authorization": "APPROVED_AS_WRITTEN",
+  "authorized_output": {
+    "all_persistent_outputs_within_authorized_output": true,
+    "created_file_count_before_this_comparison_record": 12,
+    "created_files_before_this_comparison_record": [
+      "HUMAN_REVIEW_INCOMPLETE.json",
+      "INSPECTION_RECORD.json",
+      "OPERATIONAL_COMMAND_AND_RUNTIME_RECORD.md",
+      "OWNER_AUTHORIZATION_RECEIPT.md",
+      "PACKAGE_VERIFICATION.json",
+      "PRE_OPERATIONAL_PRESERVATION_BASELINE.json",
+      "STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+      "STAGER_PACKAGE/lifecycle.ndjson",
+      "STAGER_PACKAGE/manifest.json",
+      "STAGER_PACKAGE/package_inventory.json",
+      "STAGER_PACKAGE/transcript.md",
+      "SUPPLEMENTAL_TRANSIENT_WORKSPACE_AUTHORIZATION_RECEIPT.md"
+    ],
+    "created_symlinks": [],
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27"
+  },
+  "baseline_catalog_entry_count": 2345,
+  "baseline_catalog_sha256": "fcfcbfaa32ac9f28d0e6a731c3c80f54e66ddf41794a55b93c1bc1e2e581b48b",
+  "baseline_record": "PRE_OPERATIONAL_PRESERVATION_BASELINE.json",
+  "catalogs_identical": true,
+  "category_results": {
+    "application_test_and_documentation_files_unchanged": true,
+    "application_test_or_documentation_files_changed": [],
+    "gc_text_files_changed": [],
+    "gc_text_files_unchanged": true,
+    "governing_methodology_and_documentation_files_unchanged": true,
+    "governing_methodology_or_documentation_files_changed": [],
+    "preexisting_gc_archive_files_changed": [],
+    "preexisting_gc_archive_files_unchanged": true,
+    "repository_skill_files_changed": [],
+    "repository_skill_files_unchanged": true,
+    "spreadsheet_database_index_and_sidecar_files_unchanged": true,
+    "spreadsheet_database_index_or_sidecar_files_changed": []
+  },
+  "changed_protected_entries": [],
+  "changed_protected_entry_count": 0,
+  "created_at_utc": "2026-07-28T03:40:46.275880Z",
+  "final_catalog_entry_count": 2345,
+  "final_catalog_sha256": "fcfcbfaa32ac9f28d0e6a731c3c80f54e66ddf41794a55b93c1bc1e2e581b48b",
+  "git_comparison": {
+    "branch_after": "main",
+    "branch_before": "main",
+    "branch_head_nonexercise_status_and_diffs_unchanged": true,
+    "cached_diff_sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cached_diff_sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "exercise_output_status_entries_after": [
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/HUMAN_REVIEW_INCOMPLETE.json",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/INSPECTION_RECORD.json",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/OPERATIONAL_COMMAND_AND_RUNTIME_RECORD.md",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/OWNER_AUTHORIZATION_RECEIPT.md",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/PACKAGE_VERIFICATION.json",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/PRE_OPERATIONAL_PRESERVATION_BASELINE.json",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/STAGER_PACKAGE/lifecycle.ndjson",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/STAGER_PACKAGE/manifest.json",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/STAGER_PACKAGE/package_inventory.json",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/STAGER_PACKAGE/transcript.md",
+        "status": "??"
+      },
+      {
+        "path": "GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27/SUPPLEMENTAL_TRANSIENT_WORKSPACE_AUTHORIZATION_RECEIPT.md",
+        "status": "??"
+      }
+    ],
+    "git_write_operation_occurred": false,
+    "head_after": "877dd2f5001fc98ea8a00632e6b8cea5284fe5fc",
+    "head_before": "877dd2f5001fc98ea8a00632e6b8cea5284fe5fc",
+    "nonexercise_status_entries_after": [],
+    "preexisting_changes": [],
+    "tracked_worktree_diff_sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tracked_worktree_diff_sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "limitations": [
+    "The authorized transient-workspace exception acknowledged that creation and removal of temporary child directories could update the existing working-evidence directory metadata; the directory is empty at final comparison.",
+    "Disposable dependency, bytecode, test-cache, and build-cache directories outside GC ARCHIVE and GC TEXT FILES were excluded from the protected file catalog; Git-tracked files remained included regardless of path."
+  ],
+  "missing_selected_entries_outside_authorized_output": [],
+  "new_selected_entries_outside_authorized_output": [],
+  "prohibited_operations_confirmation": {
+    "database_or_index_queried_rebuilt_or_modified": false,
+    "git_write_operation_occurred": false,
+    "grand_chronology_verifier_executed": false,
+    "network_or_external_retrieval_used": false,
+    "publication_or_external_transmission_occurred": false,
+    "spreadsheet_opened_or_modified": false
+  },
+  "record_type": "gc_openai_export_stager_final_preservation_comparison",
+  "schema_version": "1.0",
+  "source_zip": {
+    "baseline": {
+      "is_symlink": false,
+      "kind": "REGULAR_FILE",
+      "mode_octal": "0644",
+      "mtime_ns": 1784760884196842708,
+      "path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+      "readable": true,
+      "sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+      "size_bytes": 494138962
+    },
+    "final": {
+      "is_symlink": false,
+      "kind": "REGULAR_FILE",
+      "mode_octal": "0644",
+      "mtime_ns": 1784760884196842708,
+      "path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+      "readable": true,
+      "sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+      "size_bytes": 494138962
+    },
+    "unchanged": true
+  },
+  "status": "PASS",
+  "supplemental_transient_workspace_authorization": "APPROVED_TRANSIENT_WORKSPACE_EXCEPTION_AS_WRITTEN",
+  "transient_workspace": {
+    "authorized_directory_metadata_change_acknowledged": true,
+    "empty_after_every_stager_command": true,
+    "empty_at_final_comparison": true,
+    "final_entries": [],
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/working-evidence",
+    "persistent_output_retained_there": false
+  }
+}

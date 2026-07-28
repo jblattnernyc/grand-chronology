@@ -1,0 +1,24 @@
+{
+  "checksum_file_self_excluded": true,
+  "created_at_utc": "2026-07-28T03:36:08.144075Z",
+  "file_count_excluding_inventory_and_checksum_file": 3,
+  "files": [
+    {
+      "relative_path": "lifecycle.ndjson",
+      "sha256": "3d1da0a884f11eb9cfb4e410381e7bfb70fb397d594efa06844d737f913d8237",
+      "size_bytes": 584
+    },
+    {
+      "relative_path": "manifest.json",
+      "sha256": "2001a0c6be5ab74ccf36e96b65f7036d68bf95cefaf158a702fbcfac20526adc",
+      "size_bytes": 687079
+    },
+    {
+      "relative_path": "transcript.md",
+      "sha256": "43ab68c1fc5769c13ad3a85d8a43b46614aa85aeeac50744e6f97f3b3f9c03d0",
+      "size_bytes": 229148
+    }
+  ],
+  "record_type": "gc_openai_export_stager_package_inventory",
+  "schema_version": "1.0"
+}

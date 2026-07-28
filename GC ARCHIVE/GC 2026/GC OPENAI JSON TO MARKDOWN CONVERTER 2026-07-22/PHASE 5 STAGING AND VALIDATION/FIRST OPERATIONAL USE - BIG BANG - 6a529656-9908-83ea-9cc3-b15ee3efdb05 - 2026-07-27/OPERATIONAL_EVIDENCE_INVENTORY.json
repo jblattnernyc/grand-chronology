@@ -1,0 +1,199 @@
+{
+  "authorization": "APPROVED_AS_WRITTEN",
+  "authorized_output_directory": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI JSON TO MARKDOWN CONVERTER 2026-07-22/PHASE 5 STAGING AND VALIDATION/FIRST OPERATIONAL USE - BIG BANG - 6a529656-9908-83ea-9cc3-b15ee3efdb05 - 2026-07-27",
+  "created_at_utc": "2026-07-28T03:42:31.480889Z",
+  "entries": [
+    {
+      "creation_status": "PENDING_FINAL_SEAL",
+      "final_checksum_coverage": "SELF_NOT_LISTED; OWN_SHA256_REPORTED_AFTER_VERIFICATION",
+      "path": "CHECKSUMS.sha256",
+      "persistent_output": true,
+      "role": "final_sorted_operational_exercise_checksum_manifest",
+      "sha256": null,
+      "size_bytes": null,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "FINAL_PRESERVATION_COMPARISON.json",
+      "persistent_output": true,
+      "role": "final_protected_content_comparison",
+      "sha256": "7cd3ba947d22f68d7212fdd492d5fcee988ba8542b0d8dcc8baa0e4a9ee6949a",
+      "size_bytes": 8993,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "FIRST_OPERATIONAL_USE_REPORT.md",
+      "persistent_output": true,
+      "role": "final_operational_exercise_report",
+      "sha256": "215adb359c56a9f738534a98fa1dc1e38a5dcdc9c3f59aff89f75a1efc6481e9",
+      "size_bytes": 10087,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "HUMAN_REVIEW_INCOMPLETE.json",
+      "persistent_output": true,
+      "role": "incomplete_by_default_human_review_record",
+      "sha256": "28e48ffd443fb4b0aabffaf1c8f7daf37e825dcb4dff453e1a825017b501b8a5",
+      "size_bytes": 3979,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "INSPECTION_RECORD.json",
+      "persistent_output": true,
+      "role": "stager_inspection_record",
+      "sha256": "0d84a79b78c632578bf76ef9a4d845a89a96d80c96d51676f0066e34bbe9dd0e",
+      "size_bytes": 533111,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "OPERATIONAL_COMMAND_AND_RUNTIME_RECORD.md",
+      "persistent_output": true,
+      "role": "command_runtime_and_outcome_record",
+      "sha256": "4257cba9fc0d226cdfcf19baace5d199bb6d70cab0d305065a5a904e61a1c9d6",
+      "size_bytes": 9163,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "THIS_RECORD",
+      "final_checksum_coverage": "COVERED_AFTER_THIS_RECORD_IS_FINALIZED",
+      "path": "OPERATIONAL_EVIDENCE_INVENTORY.json",
+      "persistent_output": true,
+      "role": "operational_evidence_inventory",
+      "sha256": null,
+      "size_bytes": null,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "OWNER_AUTHORIZATION_RECEIPT.md",
+      "persistent_output": true,
+      "role": "controlling_owner_authorization_receipt",
+      "sha256": "3291a91bce8f9c8861e5131967159c21838f0bd72835e505a6d6086f2ccdd3c9",
+      "size_bytes": 6768,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "PACKAGE_VERIFICATION.json",
+      "persistent_output": true,
+      "role": "independent_package_verification_record",
+      "sha256": "9377a664dbbab97dd3562bd0b657484d1c569d0b2005f84cf6327c21eddcbaa3",
+      "size_bytes": 1425,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "PRE_OPERATIONAL_PRESERVATION_BASELINE.json",
+      "persistent_output": true,
+      "role": "pre_operational_preservation_baseline",
+      "sha256": "44c5a6464f7930c5e3fd0257356fd66801231ecdfae8ca50b72b3fa74b43b1d4",
+      "size_bytes": 1080341,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "STAGER_PACKAGE/PACKAGE_CHECKSUMS.sha256",
+      "persistent_output": true,
+      "role": "immutable_package_checksum_inventory",
+      "sha256": "81c9e5428af7d868ae4e2f4629725906188b2db257bb421d83b1fa6232d54256",
+      "size_bytes": 332,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "STAGER_PACKAGE/lifecycle.ndjson",
+      "persistent_output": true,
+      "role": "immutable_package_lifecycle_record",
+      "sha256": "3d1da0a884f11eb9cfb4e410381e7bfb70fb397d594efa06844d737f913d8237",
+      "size_bytes": 584,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "STAGER_PACKAGE/manifest.json",
+      "persistent_output": true,
+      "role": "immutable_stager_package_manifest",
+      "sha256": "2001a0c6be5ab74ccf36e96b65f7036d68bf95cefaf158a702fbcfac20526adc",
+      "size_bytes": 687079,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "STAGER_PACKAGE/package_inventory.json",
+      "persistent_output": true,
+      "role": "immutable_package_file_inventory",
+      "sha256": "7b73e5d7852d735f0811762ea2c146d3f783e36bd54f0c8ca84c17caadacad0b",
+      "size_bytes": 748,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "STAGER_PACKAGE/transcript.md",
+      "persistent_output": true,
+      "role": "technical_markdown_derivative",
+      "sha256": "43ab68c1fc5769c13ad3a85d8a43b46614aa85aeeac50744e6f97f3b3f9c03d0",
+      "size_bytes": 229148,
+      "within_authorized_output": true
+    },
+    {
+      "creation_status": "CREATED",
+      "final_checksum_coverage": "TO_BE_COVERED",
+      "path": "SUPPLEMENTAL_TRANSIENT_WORKSPACE_AUTHORIZATION_RECEIPT.md",
+      "persistent_output": true,
+      "role": "supplemental_transient_workspace_authorization_receipt",
+      "sha256": "4517012c5595a9ec905e5d10c0c1293a33de78ed890340b4785b21280ca5e673",
+      "size_bytes": 2477,
+      "within_authorized_output": true
+    }
+  ],
+  "planned_total_created_file_count": 16,
+  "preceding_hashed_file_count": 14,
+  "record_type": "gc_openai_export_stager_operational_evidence_inventory",
+  "remaining_boundaries": {
+    "archive_authorization_status": "NOT_AUTHORIZED",
+    "asset_bearing_operational_use": "NOT_AUTHORIZED",
+    "external_transmission_status": "NOT_AUTHORIZED",
+    "factual_review_status": "NOT_AUTHORIZED",
+    "publication_status": "NOT_AUTHORIZED",
+    "spreadsheet_operation_status": "NOT_AUTHORIZED",
+    "sqlite_or_index_operation_status": "NOT_AUTHORIZED"
+  },
+  "schema_version": "1.0",
+  "sealing_rule": "CHECKSUMS.sha256 is created last from every preceding regular file using sorted relative paths and is then verified. Its own SHA-256 is computed after verification and reported externally because a checksum manifest cannot list its own digest without circularity.",
+  "source_identity": {
+    "conversation_id": "6a529656-9908-83ea-9cc3-b15ee3efdb05",
+    "path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-07-21-19-34-12-fd8235ccc41d44dd98932118f80c0d52.zip",
+    "sha256": "4c52705189316b757f6ece833070f2858458eb2826d709aed7b3794830886d92",
+    "size_bytes": 494138962
+  },
+  "supplemental_transient_workspace_authorization": "APPROVED_TRANSIENT_WORKSPACE_EXCEPTION_AS_WRITTEN",
+  "technical_outcome": {
+    "asset_status": "NOT_APPLICABLE",
+    "citation_status": "CLEAR",
+    "conversion_fidelity_status": "EXACT",
+    "exact_id_match_count": 1,
+    "inspection_status": "PASS",
+    "manual_review_completeness": "REVIEW_INCOMPLETE",
+    "package_integrity_status": "VERIFIED",
+    "prepare_review_created": true,
+    "stager_status": "READY"
+  }
+}
