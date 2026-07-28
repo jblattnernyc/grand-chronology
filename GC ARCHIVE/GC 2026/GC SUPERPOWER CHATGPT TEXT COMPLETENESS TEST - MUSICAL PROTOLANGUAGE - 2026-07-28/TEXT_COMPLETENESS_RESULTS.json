@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "test_name": "Grand Chronology Superpower ChatGPT Text-Completeness Test",
+  "test_date": "2026-07-28",
+  "completed_at_utc": "2026-07-28T15:38:29Z",
+  "outcome": "PASS",
+  "scope": {
+    "text_only": true,
+    "assets": "OUT_OF_SCOPE",
+    "superpower_chatgpt_version": "8.3.0",
+    "authorized_attempt_limit": 2,
+    "attempt_count": 1,
+    "retry_performed": false,
+    "retry_reason": "Attempt 1 passed."
+  },
+  "conversation": {
+    "title": "Musical Protolanguage Theory",
+    "conversation_id": "6a5ae2cb-6884-83ea-963a-30f9786df86b",
+    "assistant": "ChatGPT (GPT-5.6 Sol)",
+    "identity_confirmed": true,
+    "identity_evidence": [
+      "The owner-provided screenshot showed https://chatgpt.com/c/6a5ae2cb-6884-83ea-963a-30f9786df86b and the title Musical Protolanguage Theory.",
+      "The exported Markdown contains https://chat.openai.com/c/6a5ae2cb-6884-83ea-963a-30f9786df86b.",
+      "Both Superpower manifests record conversation_id 6a5ae2cb-6884-83ea-963a-30f9786df86b and title Musical Protolanguage Theory."
+    ],
+    "manifest_create_time_utc": "2026-07-18T02:20:04Z",
+    "manifest_update_time_utc": "2026-07-28T15:29:24Z",
+    "manifest_is_archived": false,
+    "manifest_export_mode": "all"
+  },
+  "repository_baseline": {
+    "branch": "main",
+    "head": "7260e7c4c2e24e5be56253406731e142c6258622",
+    "upstream": "origin/main",
+    "preexisting_changes": [],
+    "authorized_directory_preexisted": false
+  },
+  "reference_transcript": {
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md",
+    "size_bytes": 279608,
+    "sha256": "d1f07d69501f408b12feb19990509c733376ebd4ad338fedb5fe8b3aebb27d8d",
+    "final_sha256_unchanged": true
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "result": "PASS",
+      "original_export": {
+        "path": "ATTEMPT_1/2026-07-28-conversations.zip",
+        "size_bytes": 80896,
+        "sha256": "39446b90e7a2eead070166e8592f42093359cb90c9974c031bf896970b59eeff"
+      },
+      "extracted_artifacts": [
+        {
+          "path": "ATTEMPT_1/EXTRACTED/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md",
+          "size_bytes": 279608,
+          "sha256": "d1f07d69501f408b12feb19990509c733376ebd4ad338fedb5fe8b3aebb27d8d"
+        },
+        {
+          "path": "ATTEMPT_1/EXTRACTED/manifest.csv",
+          "size_bytes": 252,
+          "sha256": "221d88d148627600be7419afbe0e63f244bf7aa0d76a9a7cf5c70159aa487002"
+        },
+        {
+          "path": "ATTEMPT_1/EXTRACTED/manifest.json",
+          "size_bytes": 337,
+          "sha256": "9b29960a00e60688054542dd8662583413f98c7dce59622fed31ac85673c48ef"
+        }
+      ],
+      "markdown_byte_comparison": "IDENTICAL",
+      "markdown_size_matches_reference": true,
+      "markdown_sha256_matches_reference": true
+    }
+  ],
+  "normalized_turn_results": {
+    "normalization_rule": "Coalesce consecutive Markdown role blocks bearing the same role; preserve their text and order without other content normalization.",
+    "raw_user_role_blocks": 35,
+    "raw_assistant_role_blocks": 51,
+    "normalized_user_turns": 35,
+    "normalized_assistant_turns": 35,
+    "normalized_total_turns": 70,
+    "correct_user_assistant_alternation": true,
+    "all_user_prompts_unique": true,
+    "all_assistant_responses_unique_by_sha256": true,
+    "prompt_order_matches_reference": true,
+    "prompts_1_through_34_match_canonical_wording": true,
+    "prompt_35_matches_reference": true,
+    "assistant_fragmented_response_indices": [
+      2,
+      5,
+      7,
+      8,
+      9,
+      14,
+      15,
+      18,
+      19,
+      20,
+      21,
+      23,
+      27,
+      28,
+      30,
+      32
+    ],
+    "assistant_response_character_counts_by_turn": [
+      2376,
+      21618,
+      4371,
+      2819,
+      21670,
+      6559,
+      3188,
+      9188,
+      9883,
+      5588,
+      2413,
+      1692,
+      1911,
+      6369,
+      5753,
+      7241,
+      5529,
+      8793,
+      3821,
+      9548,
+      9948,
+      9420,
+      9989,
+      1059,
+      670,
+      1104,
+      6903,
+      11019,
+      7097,
+      17654,
+      9400,
+      7995,
+      4195,
+      25245,
+      11559
+    ],
+    "assistant_response_paragraph_counts_by_turn": [
+      14,
+      149,
+      19,
+      23,
+      146,
+      6,
+      18,
+      54,
+      79,
+      33,
+      11,
+      9,
+      8,
+      14,
+      35,
+      65,
+      50,
+      58,
+      7,
+      78,
+      59,
+      100,
+      67,
+      5,
+      4,
+      6,
+      39,
+      65,
+      9,
+      109,
+      18,
+      48,
+      24,
+      182,
+      68
+    ]
+  },
+  "response_completeness": {
+    "full_response_text_matches": "35/35",
+    "response_beginnings_match": "35/35",
+    "response_endings_match": "35/35",
+    "paragraph_sequences_match": "35/35",
+    "total_assistant_paragraph_blocks_compared": 1679,
+    "longest_response_checks": [
+      {
+        "turn": 34,
+        "characters": 25245,
+        "paragraphs": 182,
+        "full_text_match": true,
+        "paragraph_sequence_match": true
+      },
+      {
+        "turn": 5,
+        "characters": 21670,
+        "paragraphs": 146,
+        "full_text_match": true,
+        "paragraph_sequence_match": true
+      },
+      {
+        "turn": 2,
+        "characters": 21618,
+        "paragraphs": 149,
+        "full_text_match": true,
+        "paragraph_sequence_match": true
+      },
+      {
+        "turn": 30,
+        "characters": 17654,
+        "paragraphs": 109,
+        "full_text_match": true,
+        "paragraph_sequence_match": true
+      },
+      {
+        "turn": 35,
+        "characters": 11559,
+        "paragraphs": 68,
+        "full_text_match": true,
+        "paragraph_sequence_match": true
+      }
+    ]
+  },
+  "prompt_35": {
+    "complete": true,
+    "bracketed_topic_present": true,
+    "ai_generated_title_present": true,
+    "assistant_identity_present": true,
+    "developer_identity_present": true,
+    "user_identity_present": true,
+    "settings_present": true,
+    "human_readable_local_timestamp": "Friday, July 17th, 2026 at 23:29:58 EDT (-04:00)",
+    "rfc_2822_timestamp": "Fri, 17 Jul 2026 23:29:58 -0400",
+    "iso_8601_timestamp": "2026-07-18T03:29:58Z",
+    "unix_timestamp": 1784345398,
+    "timestamp_fields_consistent": true,
+    "archival_marker_present": true,
+    "closing_summary_request_present": true
+  },
+  "final_summary": {
+    "present": true,
+    "complete": true,
+    "characters": 11559,
+    "bytes": 11587,
+    "paragraphs": 68,
+    "sha256": "2ad4cf5dd53ac2a74c888e8dca8b9ada0b6603f14b0df2bb9bfeb28790de51a6",
+    "matches_reference": true
+  },
+  "duplicates_and_branches": {
+    "duplicated_normalized_messages": false,
+    "unintended_regenerated_answers": false,
+    "alternate_branch_content_detected": false,
+    "content_from_another_conversation_detected": false,
+    "assessment_basis": "The normalized sequence contains 35 unique prompts and 35 unique response hashes in exact reference order, and the complete Markdown is byte-identical to the reference."
+  },
+  "textual_formatting": {
+    "assessment": "PASS",
+    "headings": {
+      "count": 542,
+      "readable_and_preserved": true
+    },
+    "unordered_list_items": {
+      "count": 935,
+      "readable_and_preserved": true
+    },
+    "ordered_list_items": {
+      "count": 548,
+      "readable_and_preserved": true
+    },
+    "table_rows_with_pipes": {
+      "count": 175,
+      "separator_lines": 18,
+      "readable_and_preserved": true
+    },
+    "block_quotation_lines": {
+      "count": 21,
+      "readable_and_preserved": true
+    },
+    "display_formula_openers": {
+      "count": 71,
+      "readable_and_preserved": true
+    },
+    "fenced_code_blocks": {
+      "count": 0,
+      "status": "NOT_PRESENT"
+    },
+    "markdown_links": {
+      "count": 0,
+      "status": "NOT_PRESENT"
+    },
+    "visible_bare_urls": {
+      "count": 1,
+      "readable_and_preserved": true
+    },
+    "textual_citations": {
+      "status": "PRESERVED",
+      "basis": "Named scholars, dated works, and bibliographic references are preserved by the byte-identical Markdown comparison."
+    }
+  },
+  "substantive_discrepancies": [],
+  "suitability": {
+    "provisional_continued_use": true,
+    "determination": "Superpower ChatGPT 8.3.0 is suitable for provisional continued use as a text-only Markdown exporter, subject to a complete pre-archive review of every export."
+  },
+  "preservation": {
+    "reference_transcript_unchanged": true,
+    "preexisting_gc_archive_files_unchanged": true,
+    "gc_text_files_unchanged": true,
+    "spreadsheets_unchanged": true,
+    "databases_and_indexes_unchanged": true,
+    "applications_unchanged": true,
+    "documentation_and_methodology_unchanged": true,
+    "root_agents_file_unchanged": true,
+    "repository_skill_unchanged": true,
+    "chatgpt_conversation_content_unchanged": true,
+    "all_new_test_files_within_authorized_directory": true,
+    "results_json_parsed_successfully": true,
+    "checksums_file_created_last": true,
+    "checksums_verified": true,
+    "git_staged": false,
+    "git_committed": false
+  },
+  "limitations": [
+    "Codex could not establish the supported Chrome-control connection after the authorized retry. The owner therefore performed the minimum manual navigation and single export action.",
+    "The source identity is supported by the owner-provided browser screenshot, the Markdown source URL, and both Superpower manifests; Codex did not independently inspect the post-export browser state.",
+    "The Superpower manifests do not expose the complete ChatGPT conversation graph. Absence of alternate branches is established from the exported active sequence and its byte-identical match to the reference, rather than from a separate graph-level audit.",
+    "The manifest update_time cannot independently distinguish ordinary viewing or export activity from a content update. The byte-identical transcript establishes that the conversational text did not change.",
+    "This result covers one conversation and one successful export attempt; it does not establish future compatibility after changes to ChatGPT or Superpower ChatGPT."
+  ]
+}
