@@ -104,7 +104,7 @@ paths-check: ## Confirm that active project files and application entry points e
 docs-check: ## Check active documentation for known misspellings and active-path drift.
 	@command -v rg >/dev/null
 	@printf "Checking active documentation for stale strings...\n"
-	@! rg -n 'SUPPLEMANTARY|GC TEXT FILES/GPT-|GC APPS/GC VERIFIER/gc_verify_v2\.py|Documents/AI/GRAND CHRONOLOGY' $(DOCS) $(INDEX_DOCS) $(APP_DOCS)
+	@! rg -n 'SUPPLEMANTARY|GC TEXT FILES/GPT-|GC APPS/GC VERIFIER/gc_verify_v2\.py|GC APPS/GC OPENAI EXPORT STAGER|Documents/AI/GRAND CHRONOLOGY' $(DOCS) $(INDEX_DOCS) $(APP_DOCS)
 	@printf "Active documentation string check passed.\n"
 
 .PHONY: check

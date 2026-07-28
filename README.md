@@ -113,30 +113,21 @@ The working Grand Chronology applications are:
 | Application | Path | Purpose |
 | --- | --- | --- |
 | Grand Chronology Runner | `GC APPS/GC RUNNER/gc_runner.py` | Generates and guides the canonical 35-prompt workflow. |
-| Grand Chronology OpenAI Export Stager | `GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py` | Locally selects one exact conversation from an official OpenAI export ZIP and creates a deterministic technical-fidelity evidence package for human review. |
 | Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Optionally analyzes exported Markdown transcripts for protocol and metadata indicators. |
 | GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Provides retrieval and grounded question answering over archived transcripts. |
 | GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Exposes read-only MCP tools and resources over the SQLite index, archive metadata, and optional Verifier summaries. |
 
 Each working application has its own local `AGENTS.md`, `README.md`, and `CHANGELOG.md`.
 
-The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces for source-level maintenance. Those Makefiles provide `help`, `run`, `check`, `python-check`, `docs-check`, `clean-preview`, and `clean` targets. The Runner and Verifier Makefiles also delegate to their tracked macOS builder scripts through `build`, `build-app`, and `build-dmg`; both expose version-related maintenance where applicable. The GC NLP Makefile includes `env-check` for validating its environment definition files. The GC MCP Server Makefile includes `test` and `run-http` targets. The Stager uses its documented four-command CLI and the deterministic validation commands in its own `README.md`.
+The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces for source-level maintenance. Those Makefiles provide `help`, `run`, `check`, `python-check`, `docs-check`, `clean-preview`, and `clean` targets. The Runner and Verifier Makefiles also delegate to their tracked macOS builder scripts through `build`, `build-app`, and `build-dmg`; both expose version-related maintenance where applicable. The GC NLP Makefile includes `env-check` for validating its environment definition files. The GC MCP Server Makefile includes `test` and `run-http` targets.
 
-### OpenAI Export Stager Boundary
+### Archived OpenAI Export Stager
 
-The validated Stager, version `1.0.1-phase5`, is adopted as an available local preparation workflow. It supplements the existing Superpower Markdown-export workflow; it does not replace it. The Stager requires an explicit official export ZIP, an exact conversation ID, and new output paths in an authorized staging location outside `GC TEXT FILES`.
-
-Operational adoption is limited initially to asset-free sessions. Asset-bearing operational use remains unauthorized until a separately authorized asset-bearing official pilot completes the required same-export asset-resolution, copy, digest, signature, decoder, package-inventory, verification, and preservation checks.
-
-The Stager reports technical `READY`, `QUARANTINE`, or `REFUSED` outcomes. `READY` establishes technical transformation and package fidelity only. It does not establish protocol conformance, timestamp currency, official status, session classification, filename or topic approval, factual reliability, spreadsheet completion, or archive authorization. `prepare-review` leaves all human determinations incomplete by default.
-
-The Grand Chronology Verifier remains entirely optional and is never a Stager prerequisite. An empty generic optional-advisory-evidence list is valid. Direct human review of the session record remains authoritative for every protocol, classification, naming, placement, spreadsheet, factual, and archival decision.
-
-Operational adoption does not authorize a live run. Separate owner authorization is required before the first operational use with an official OpenAI export, and later archival placement or spreadsheet work remains a distinct authorization-controlled action.
+Active development and operational use of Grand Chronology OpenAI Export Stager version `1.0.1-phase5` ceased by owner decision on July 28, 2026. Its statuses are `development_status: CEASED` and `operational_status: INACTIVE`. The complete application directory is preserved as historical evidence at `GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`; its preserved development, testing, validation, adoption, and operational-use records remain valid historical records but do not define an active export workflow.
 
 ## Grand Chronology Codex Skill
 
-The repository-owned Codex skill is located at `skills/grand-chronology`. It directs Codex to the canonical methodology and applicable `AGENTS.md` files, enforces transcript and historical-archive immutability, routes work across the Runner, OpenAI Export Stager, Verifier, NLP, MCP server, SQLite index, and spreadsheet workflows, and preserves the distinction between technical preparation, archival integrity, protocol conformance, and scholarly validation.
+The repository-owned Codex skill is located at `skills/grand-chronology`. It directs Codex to the canonical methodology and applicable `AGENTS.md` files, enforces transcript and historical-archive immutability, routes work across the Runner, Verifier, NLP, MCP server, SQLite index, and spreadsheet workflows, and preserves the distinction between archival integrity, protocol conformance, and scholarly validation.
 
 The skill does not replace `GC_GUIDELINES.md`, the root `AGENTS.md`, or an applicable nested `AGENTS.md`. Those documents retain their established authority. The repository stores the skill source, while a local symbolic link under `~/.codex/skills/grand-chronology` makes the same source discoverable to Codex. See `USER_GUIDE.md` for post-clone activation instructions.
 
@@ -148,12 +139,6 @@ Run from the repository root:
 make help
 make check
 make docs
-```
-
-Inspect the adopted Stager interface without running a live export:
-
-```bash
-python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" --help
 ```
 
 Project-wide application commands delegate to the local app Makefiles:
@@ -185,14 +170,12 @@ The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`,
 1. Select a topic from the current research plan or established scholarly priorities.
 2. Use Grand Chronology Runner to guide the fixed 35-prompt sequence.
 3. Insert the Prompt #35 metadata block in ChatGPT, then insert the terminal Time Stamper line as the final line.
-4. Export the conversation as Markdown through the established workflow. As a separately authorization-gated alternative preparation path, the adopted Stager can produce a technical-evidence package from an official OpenAI export ZIP and an exact conversation ID.
+4. Export the conversation as Markdown through the established workflow.
 5. Move the new Markdown file into the appropriate folder under `GC TEXT FILES/`.
 6. Update the corresponding Microsoft Excel `.xlsx` spreadsheet index.
 7. Review the session record against the canonical protocol and classify it appropriately; no particular application is required.
 8. Optionally run Grand Chronology Verifier and review its advisory results.
 9. Preserve protocol-error or incomplete sessions in the appropriate supplementary folder instead of editing the exported transcript.
-
-The Stager alternative does not perform steps 5–9, and technical `READY` does not authorize them. The first operational use with an official OpenAI export requires separate owner authorization and must remain asset-free unless the operational scope is later expanded through a distinct owner decision following the required asset-bearing official pilot.
 
 ## Contributor Rules
 

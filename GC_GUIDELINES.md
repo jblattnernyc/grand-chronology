@@ -338,46 +338,22 @@ Keyboard Shortcuts: Time Stamper
     - Notes, when applicable
 18. Archive the original conversation within ChatGPT. Press three dots (⋯) next to conversation/chat and select Archive.
 
-## OPTIONAL OPENAI EXPORT STAGER PREPARATION WORKFLOW
+## ARCHIVED OPENAI EXPORT STAGER
 
-The validated Grand Chronology OpenAI Export Stager, version `1.0.1-phase5`, is an available local preparation workflow for selecting and faithfully transforming one conversation from an explicitly supplied official OpenAI export ZIP. It supplements, and does not replace or remove, the existing Superpower Markdown-export workflow.
+Effective July 28, 2026, active development and operational use of Grand Chronology OpenAI Export Stager version `1.0.1-phase5` ceased by owner decision.
 
-Operational adoption was authorized on July 27, 2026, initially for asset-free sessions only. Asset-bearing operational use remains unauthorized until a separately authorized asset-bearing official pilot has completed the required same-export asset resolution, copy, digest, signature, decoder, package-inventory, verification, and preservation checks.
+- `development_status: CEASED`
+- `operational_status: INACTIVE`
 
-The Stager requires an explicit source ZIP, an exact conversation ID, and an explicit new output destination. Its four commands are:
+The complete application directory is preserved as an unchanged historical snapshot at:
 
-- `inspect`: inspect ZIP integrity, all conversation shards, exact conversation identity, associated assets, and schema compatibility.
-- `stage`: create a deterministic technical-evidence package for exactly one selected conversation.
-- `verify-package`: independently recheck the completed package, retained source authority, inventories, checksums, and technical-fidelity evidence.
-- `prepare-review`: create an incomplete-by-default human-review record populated only with known technical evidence.
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`
 
-The Stager must operate only in a dedicated authorized staging location outside `GC TEXT FILES`. It does not write to an official archive folder or spreadsheet, and a Stager evidence package is not itself an archived transcript. It uses no runtime network access and does not retrieve, infer, invent, substitute, repair, transcode, recompress, or reconstruct missing citations or assets. Assets are authoritative only when they are present in the same official export.
-
-The technical outcomes are `READY`, `QUARANTINE`, and `REFUSED`. `READY` means only that the selected official-export conversation was transformed and packaged with the mandatory technical-fidelity gates satisfied. It does not mean that the session is protocol-complete, official, factually reliable, correctly named, correctly classified, correctly placed, entered in a spreadsheet, or authorized for archival placement. A faithfully transformed draft may therefore be technically `READY` while remaining human-classified as `DRAFT`.
-
-The following statuses must remain separate:
-
-- `stager_status`
-- `conversion_fidelity_status`
-- `citation_status`
-- `asset_status`
-- `package_integrity_status`
-- `protocol_review_status`
-- `timestamp_convention_status`
-- `session_classification`
-- `factual_review_status`
-- `archive_authorization_status`
-- `optional_advisory_evidence`
-
-Direct human review of the session record determines protocol conformance, timestamp currency, session classification, filename approval, topic placement, spreadsheet values, factual or scholarly review, and whether to request later archival placement. `prepare-review` must leave those human determinations incomplete and must not create or imply an acceptance request.
-
-The Grand Chronology Verifier remains entirely optional. A Verifier report is not required by the Stager, an empty `optional_advisory_evidence` list is valid, and an absent report is not an error, warning, incomplete field, or acceptance blocker. A mismatched generic optional-evidence reference invalidates only that optional association.
-
-Operational adoption does not authorize a live run. The first operational use of the Stager with an official OpenAI export requires a separate, explicit owner authorization and must remain within the asset-free scope unless that scope is later expanded by a distinct owner decision following the required asset-bearing official pilot. Any later placement under `GC TEXT FILES` and any spreadsheet update remain distinct, human-controlled archival actions and are not authorized by a Stager technical result.
+The cessation decision does not invalidate or alter the preserved development, testing, validation, adoption, or operational-use records. Those records document the Stager's historical development and bounded use; they do not make the archived program an active Grand Chronology workflow or authorize its execution. The archived Stager is not used for current session export, archival placement, spreadsheet work, or index work.
 
 ## GRAND CHRONOLOGY APPLICATIONS
 
-Application source code is not embedded in this guidelines file. The canonical source for each Grand Chronology application is maintained in `GC APPS`, with app-specific documentation, changelogs, and builders kept beside the relevant application.
+Application source code is not embedded in this guidelines file. The canonical source for each active Grand Chronology application is maintained in `GC APPS`, with app-specific documentation, changelogs, and builders kept beside the relevant application. Ceased application snapshots are preserved under `GC ARCHIVE`.
 
 This file defines the Grand Chronology methodology and operating contract. If application implementation details change, update the relevant application source and app documentation first, then update this guidelines file only when the methodology, required workflow, or canonical commands change.
 
@@ -419,34 +395,21 @@ Recommended command from repository root:
 python3 "GC APPS/GC RUNNER/gc_runner.py"
 ```
 
-### Grand Chronology OpenAI Export Stager
+### Archived Grand Chronology OpenAI Export Stager
 
-Purpose: locally inspect an explicitly supplied official OpenAI export ZIP, select exactly one conversation by exact conversation ID across all shards, and create a deterministic technical-fidelity evidence package for later human review.
+Historical purpose: locally inspect an explicitly supplied official OpenAI export ZIP, select exactly one conversation by exact conversation ID across all shards, and create a deterministic technical-fidelity evidence package for later human review.
 
-Status: operationally adopted local preparation workflow, version `1.0.1-phase5`, limited initially to asset-free sessions. It is not a protocol, timestamp, classification, filename, topic, spreadsheet, factual-review, or archival-placement authority. It never writes `GC TEXT FILES`, and a technical `READY` result is not an official-status or archive-authorization determination. Asset-bearing operational use remains unauthorized pending the separately authorized official pilot required to validate the complete live asset-bearing lifecycle.
+Status:
 
-Canonical source:
+- Version: `1.0.1-phase5`
+- Development: `CEASED`
+- Operations: `INACTIVE`
 
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py`
+Preserved source and documentation:
 
-Supporting documentation:
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`
 
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/README.md`
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/USER_GUIDE.md`
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/AGENTS.md`
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC OPENAI EXPORT STAGER/CHANGELOG.md`
-
-Command summary from repository root:
-
-```bash
-python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" --help
-python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" inspect --source-zip "/absolute/path/to/export.zip" --conversation-id "exact-conversation-id" --record "/authorized/staging/inspect.json"
-python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" stage --source-zip "/absolute/path/to/export.zip" --conversation-id "exact-conversation-id" --package-dir "/authorized/staging/new-package"
-python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" verify-package --package-dir "/authorized/staging/new-package" --record "/authorized/staging/verification.json"
-python3 "GC APPS/GC OPENAI EXPORT STAGER/gc_openai_export_stager.py" prepare-review --package-dir "/authorized/staging/new-package" --record "/authorized/staging/review.json"
-```
-
-The first operational use with an official OpenAI export remains separately authorization-gated. These commands document the adopted interface; they do not authorize a live run.
+The archived directory preserves the application source, tests, schemas, release identity, and internal documentation as they existed when development and operational use ceased. It is historical evidence rather than an active application or current export method.
 
 ### Grand Chronology Verifier
 
