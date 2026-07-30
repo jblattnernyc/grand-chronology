@@ -313,30 +313,116 @@ Keyboard Shortcuts: Time Stamper
 
 ## HOW TO ARCHIVE CHATGPT CONVERSATIONS
 
-1. Open ChatGPT with the Superpower ChatGPT Google Chrome extension enabled.
-2. Open the conversation that you wish to archive.
-3. Scroll to the top using the arrow up button (↑).
-4. Click the collapsed menu icon (≡) at the top or the options menu (⋯) next to the chat title.
-5. Click Export to open the Export Selected Conversations menu.
-6. When asked “In what format do you want to export?” select Markdown from the three options (Markdown, JSON, and Text).
-7. Click Export out of the three options (Cancel, Copy to clipboard, and Export).
-8. Save the `.zip` export to a temporary working location outside `GC TEXT FILES`.
-9. Extract the `.zip` file in that temporary working location.
-10. Move the exported `.md` file from the extracted directory into the appropriate topic, supplementary, or protocol-error folder under `GC TEXT FILES`.
-11. After confirming that the `.md` file has been preserved in its final archive folder, treat that archived transcript as immutable. The temporary extracted directory and `.zip` file may then be discarded from the temporary working location.
-12. With the `.md` file highlighted, press Command + I to open Info.
-13. Move the cursor and press within the text box below “Name & Extension:”
-14. Press Command + A to Select All and highlight the file name.
-15. Press Command + C to Copy the file name.
-16. Select Locked to lock the `.md` file in the folder.
-17. Record the conversation details in the corresponding Microsoft Excel `.xlsx` spreadsheet:
-    - Topic or title of conversation/chat
-    - Date in `YYYY-MM-DD` format
-    - ISO 8601 timestamp (ISO 8601 Extended Format with UTC (Zulu) Time at second-level precision)
-    - Auto-generated/AI-generated title of conversation/chat
-    - File name of `.md` file
-    - Notes, when applicable
-18. Archive the original conversation within ChatGPT. Press three dots (⋯) next to conversation/chat and select Archive.
+Effective July 29, 2026, Mark Zhao / ChatGPTExporter.com version `6.8.1` is the adopted primary Grand Chronology individual-conversation Markdown exporter.
+
+**Status: ADOPTED — OPERATIONAL USE NOT YET AUTHORIZED**
+
+The adoption decision and operating controls are preserved in:
+
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO CHATGPT EXPORTER ADOPTION DECISION - 2026-07-29.md`
+
+Adoption does not itself authorize installation, activation, browser operation, ChatGPT access, a first production export, transcript placement, spreadsheet work, or SQLite-index work. Each operational phase requires separate owner authorization. Eligibility, adoption, installation, activation, and operational use are distinct states.
+
+### Exporter identity and version boundary
+
+For any later authorized operation:
+
+1. Use only Mark Zhao / ChatGPTExporter.com version `6.8.1`.
+2. Install only from the official authorized Chrome Web Store distribution with extension ID `ilmdofdhpnhffldihboadndccenlnfll`.
+3. Do not sideload, load unpacked source, use an unofficial mirror, or substitute a similarly named extension.
+4. Verify the exact version, identity, permissions, and disclosures before every operation.
+5. Stop if the version differs from `6.8.1`, if the official distribution no longer supplies that version, or if permissions, disclosures, account requirements, payment requirements, cloud behavior, or export behavior differ materially from the approved evidence.
+6. Do not create an exporter account, accept a trial, subscribe, pay, grant OAuth, or enable synchronization.
+7. A later exporter version must not be used until it passes a separately owner-authorized regression test and receives a new owner decision.
+
+### Dedicated browser environment
+
+Use a dedicated local, nonsynchronized Grand Chronology Chrome profile containing no unrelated extensions. Keep the exporter disabled except during one authorized export event. Do not use the profile for ordinary browsing, email, vendor accounts, or external citation navigation. Keep unrelated ChatGPT conversations closed, do not create a public share link, and do not open external citation links during export or review.
+
+The browser must ask where each download should be saved. The exact staging root must be separately approved before first operational use and must be an ordinary local directory, not a symbolic link, outside the repository and `GC TEXT FILES`, and not synchronized to a cloud service.
+
+### Exact exporter settings
+
+| Setting or function | Required value |
+|---|---|
+| Conversation scope | Current open conversation only |
+| Output format | Markdown only |
+| User messages | Include all visible user messages |
+| Assistant messages | Include all visible assistant messages |
+| Selected-message mode | Off / not used |
+| Assistant-only mode | Off / not used |
+| Folder, project, date-range, bulk, or export-all mode | Off / not used |
+| Explicit role labels | On when configurable |
+| Conversation title | On |
+| Export and message timestamps | On, matching the tested profile |
+| Conversation link | On |
+| Web sources | On |
+| Deep Research references | On |
+| Thought Process, reasoning, analysis, or hidden process | Off |
+| PDF and all parallel formats | Off / not used |
+| Cloud, synchronization, upload, Drive, remote conversion, or public sharing | Off / not used |
+| External link opening | Prohibited |
+| Conversations per operation | Exactly one |
+
+If a required setting is missing, renamed, combined, or materially changed, stop rather than infer equivalence.
+
+### Authorized-operation sequence
+
+When a separate owner authorization permits operation:
+
+1. Record the exact conversation title, full private conversation ID, intended classification, expected user/assistant counts, and intended active path.
+2. Confirm the source session is complete to the intended extent, including Prompt #35 and the final summary for an official session or the declared final exchange for an intentionally abbreviated draft.
+3. Verify the dedicated profile, exact extension identity and version, permission baseline, disclosures, and settings.
+4. Open exactly one intended private conversation without editing, regenerating, branching, renaming, sharing, archiving, or deleting it.
+5. Enable Mark Zhao only for the authorized operation.
+6. Export exactly one Markdown file to a newly created event directory in the approved staging root.
+7. Wait for download completion, then disable the extension immediately and record disablement.
+8. Before opening the file in an editor, confirm that it is a regular `.md` file and not a symbolic link; record the exporter-supplied filename, exact path, byte count, and SHA-256.
+9. Preserve the raw Markdown byte-for-byte. Keep all provenance, review notes, and checksums in a separate export-event record.
+10. Rename the staged evidence file only after the initial checksum is recorded, and confirm that its bytes remain unchanged. Use:
+    `mark-zhao-6.8.1__chat-<full-conversation-id>__export-<YYYYMMDDTHHMMSSZ>__sha256-<full-64-character-hash>__<bounded-ascii-title-slug>.md`
+11. Conduct the direct human review described below while the exporter remains disabled.
+12. Classify the source session and obtain the required human acceptance before any placement.
+13. Derive the final transcript filename from the authoritative source-session timestamp. For an official session, retain:
+    `YYYY-M-D H-M-S-Topic_With_Underscores.md`
+14. Confirm that the exact destination does not exist, that the timestamp has not been reused, and that the pre-placement byte count and SHA-256 equal the initial values.
+15. Place only an accepted file in the correct authorized folder. Recalculate byte count and SHA-256 after placement and require exact identity.
+16. Treat the transcript as immutable immediately after placement.
+17. Update the corresponding `.xlsx` spreadsheet only after accepted placement and under separate workflow authority.
+18. Perform any SQLite-index work only after the transcript and spreadsheet stages and under the separate index workflow.
+
+### Mandatory direct human review
+
+Compare the staged Markdown directly with the visible source conversation. File creation, turn counts, correct first and final text, complete Prompt #35, a complete final summary, or a repeat hash is not sufficient by itself.
+
+For every export:
+
+- match title and full conversation ID among the source, event record, and embedded Markdown link;
+- compare the complete first user message and complete final assistant response;
+- confirm role counts, order, attribution, and legitimate consecutive assistant fragments;
+- compare the opening and ending paragraph of every assistant response;
+- compare at least one distinctive interior anchor from approximately the middle of every assistant response;
+- compare the five longest or structurally densest responses paragraph by paragraph;
+- compare Prompt #35 and the final summary literally for an official session;
+- compare the declared final metadata-summary exchange for an intentionally abbreviated draft;
+- verify visible citation groups, source labels, and link targets without opening external links;
+- verify lists, tables, quotations, code, mathematics, Unicode, punctuation, and long-response interior content;
+- reject unresolved internal `turn...` reference tokens, hidden system/tool/reasoning content, unintended branches, duplication, reordering, and cross-conversation content; and
+- recalculate byte count and SHA-256 after review.
+
+Any anomaly or reviewer uncertainty requires expanded review of every paragraph and complex element in the affected response. The Grand Chronology Verifier remains entirely optional and advisory; it is not required and does not prove visible-content completeness or official status.
+
+### Failure, repeat, fallback, and suspension rules
+
+Keep every failed, questionable, incomplete, or unresolved exporter output outside `GC TEXT FILES`. Do not correct raw output in place, update a spreadsheet or SQLite index for it, overwrite it with a repeat, or use it to replace an existing transcript.
+
+A routine passing export must not be repeated. One repeat may occur only for a failed, interrupted, materially discrepant, or ambiguous first export and only when the applicable operational authorization permits it. Preserve both files and record separate filenames, times, byte counts, SHA-256 values, and review results. A first failure followed by an apparent pass requires an independently authorized reference and owner disposition before placement. More than one repeat requires separate owner authorization.
+
+Pionxzh version `2.32.3` is the approved fallback candidate, but it and Tampermonkey must not be installed, activated, or used without a separate owner decision. Mark Zhao failure or unavailability does not activate the fallback automatically.
+
+Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preservation exports. No Superpower version may be substituted without new controlled evidence and a new owner decision. Existing Superpower records and Verifier compatibility remain unchanged historical evidence.
+
+Suspend Mark Zhao operation after any version change, material ChatGPT-interface change, permission or disclosure change, identity mismatch, unexpected format or remote-conversion behavior, or mandatory review failure. Leave staged and archived files unchanged, keep unresolved output outside transcript folders, document the trigger additively, and do not activate a fallback automatically.
 
 ## ARCHIVED OPENAI EXPORT STAGER
 

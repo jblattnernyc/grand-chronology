@@ -30,6 +30,43 @@ Do not treat this skill as a substitute for the canonical project documents. Use
 
 If a request would require changing an existing transcript, stop and propose a preservation-safe additive alternative.
 
+## Route authorized ChatGPT exporter work
+
+Effective July 29, 2026, Mark Zhao / ChatGPTExporter.com version `6.8.1` is the adopted primary Grand Chronology individual-conversation Markdown exporter.
+
+**Status: ADOPTED — OPERATIONAL USE NOT YET AUTHORIZED**
+
+Adoption and documentation implementation do not authorize installation, activation, browser operation, ChatGPT access, a first production export, transcript placement, spreadsheet work, or SQLite-index work. Require separate owner authority before any operational step.
+
+When later authority expressly covers an exporter operation:
+
+1. Read the adopted workflow in `GC_GUIDELINES.md` and the additive adoption record completely before acting.
+2. Use only Mark Zhao version `6.8.1` from the official authorized Chrome Web Store distribution with extension ID `ilmdofdhpnhffldihboadndccenlnfll`; never sideload.
+3. Use a dedicated local, nonsynchronized Grand Chronology browser profile containing no unrelated extensions.
+4. Verify the exact version, identity, permissions, disclosures, account requirements, and export behavior before every event. Stop if any material condition differs from the approved evidence.
+5. Enable the exporter only for one authorized event, export exactly one current conversation as Markdown, and disable it immediately after download.
+6. Include all visible user and assistant content, explicit roles when configurable, title, timestamps, conversation link, web sources, and Deep Research references.
+7. Disable or avoid selected-message, assistant-only, bulk, folder, project, date-range, export-all, thought, reasoning, analysis, hidden-process, PDF, cloud, synchronization, upload, Drive, remote-conversion, and public-sharing functions.
+8. Do not create a public share link or open external citation links.
+9. Stage the raw `.md` file in a separately approved ordinary local, nonsymbolic, nonsynchronized location outside the repository and `GC TEXT FILES`.
+10. Record the original exporter filename, source title and conversation ID, exact version, export time, settings, byte count, and SHA-256 in a separate event record.
+11. Preserve the raw Markdown byte-for-byte and use the deterministic evidence and final transcript naming procedures in `GC_GUIDELINES.md`.
+12. Require direct human source comparison before placement, including every response boundary, an interior anchor in every response, the five longest responses paragraph by paragraph, Prompt #35 and final summary or the applicable draft-final exchange, visible citations and links, complex content, fragments, branches, hidden-process leakage, and unresolved internal tokens.
+13. Keep failed, questionable, incomplete, or exporter-damaged outputs outside `GC TEXT FILES`. Never edit raw output, repeat a passing export, replace a transcript, or update a spreadsheet or index for a failed file.
+14. Treat placement, `.xlsx` entry, and SQLite indexing as later, separately authorized stages.
+
+Pionxzh version `2.32.3` is the approved fallback candidate but must not be installed, activated, or used with Tampermonkey without a separate owner decision. Mark Zhao failure does not activate the fallback automatically.
+
+Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preservation exports. Preserve existing Superpower evidence and Verifier compatibility as historical records. Do not substitute any Superpower version without new controlled evidence and a new owner decision.
+
+A later Mark Zhao version must not be used until it passes a separately owner-authorized regression test and receives a new owner decision. Suspend operation after a version change, material ChatGPT-interface change, permission or disclosure change, identity mismatch, unexpected format or remote behavior, or mandatory review failure.
+
+The archived OpenAI Export Stager remains ceased and inactive and must not be used. The Grand Chronology Verifier remains entirely optional and advisory.
+
+Controlling adoption record:
+
+`/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO CHATGPT EXPORTER ADOPTION DECISION - 2026-07-29.md`
+
 ## Route the task
 
 ### Analyze, explain, or audit
@@ -52,7 +89,7 @@ If the optional Verifier is used, do not equate `PASS` with official status or f
 4. Preserve prompts #2 through #34 exactly and in order, substituting only the primary topic.
 5. Build Prompt #35 with the required identity, settings, timestamp, archival marker, and closing summary request.
 6. Use `SESSION PROFILE: LOCAL_OLLAMA` only for the approved Local Ollama exception; do not waive other Prompt #35 requirements.
-7. Export into a temporary staging location outside `GC TEXT FILES`.
+7. When separate owner authority permits exporter operation, follow the exact adopted Mark Zhao 6.8.1 settings, dedicated-profile, staging, provenance, raw-byte, and direct human-review controls above. Otherwise, stop before browser or exporter operation.
 8. Review the staged export against the canonical protocol and classify it before final placement as official, extra chat, draft, or protocol error. The Grand Chronology Verifier may be used as an optional aid but is never required.
 9. Place the new export directly into its final authorized folder, then treat it as immutable.
 10. Update the corresponding `.xlsx` index and rebuild or audit the SQLite index as required.
