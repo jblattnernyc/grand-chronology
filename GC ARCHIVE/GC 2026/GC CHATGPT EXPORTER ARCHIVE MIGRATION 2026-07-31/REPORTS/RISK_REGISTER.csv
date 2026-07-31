@@ -1,0 +1,26 @@
+risk_id,risk,likelihood,impact,trigger_or_failure_mode,planned_control,stop_or_recovery_response
+GC-RISK-001,Identity false match,High,High,Titles/timestamps used as identity,Require direct or approved historical UUID evidence; unresolved remains unresolved,Stop item; owner review
+GC-RISK-002,Unmatched source,Medium,High,One of three unmatched candidates enters an operational manifest,Exclude until separately resolved,Stop item
+GC-RISK-003,Branch substitution,High,High,Regenerated or alternative answer branch exported,Separate branch snapshot; visible-sequence review; owner selection,Quarantine rendition
+GC-RISK-004,Citation degradation,High,High,Source links or visible citation text missing,Mark fidelity gate; paragraph/link comparison; checksum and human review,Reject export
+GC-RISK-005,Narrative omission/addition,High,High,Visible response differs from source,Longest-response and interior-anchor review,Reject and preserve failure
+GC-RISK-006,Logical double counting,High,High,Old and new renditions both counted as sessions,Normalized logical/preferred model and count fixtures,Do not index/activate
+GC-RISK-007,Preferred-rendition error,Medium,High,Wrong rendition becomes default,Owner-bound additive preference event; rollback predecessor,Additive preference rollback
+GC-RISK-008,Active path overwrite,High,Critical,New bytes replace immutable original without controls,Distinct paths by default; exceptional validator only if approved,Stop repository operation
+GC-RISK-009,Legacy timestamp collision,Medium,High,Time-only names collapse or receive wrong year,No derivation without authority; collision register,Keep original name
+GC-RISK-010,Source-time misinterpretation,Medium,High,"Source, Prompt35, export, or placement times conflated",Typed timestamps with evidence hierarchy,Stop filename derivation
+GC-RISK-011,Checksum mismatch,Low,Critical,Any custody step changes bytes,SHA-256 at every transition; fail closed,Quarantine and trace custody
+GC-RISK-012,Workbook row mismatch,Medium,High,Rendition linked to wrong session row,External manifest; filename/ISO mapping; stable IDs,Leave workbook unchanged
+GC-RISK-013,Workbook save drift,Low,High,GUI alters formulas/styles/metadata,No GUI; metadata backup; schema-specific validation,Restore from verified backup
+GC-RISK-014,SQLite duplicate or stale index,Medium,High,FTS/counts reflect physical renditions or stale preference,Generated normalized index; preferred-only FTS; count gates,Discard and rebuild generated DB
+GC-RISK-015,Parser response shifting,Medium,Critical,Prompt/response markers paired incorrectly,Format-specific fixtures and adjacency diagnostics,Reject parser release
+GC-RISK-016,Legacy parser regression,Medium,High,TXT/Superpower/GPT-OSS become unreadable,Frozen multi-format fixtures and long-term support policy,Rollback application
+GC-RISK-017,Git guard weakening,Low,Critical,Generic bypass permits unrelated preservation changes,Ordinary guard unchanged; event-manifest validator,Stop and reject change
+GC-RISK-018,Unrelated worktree change,Low,High,Operational event includes unrelated files,Clean-state gate and exact name-status comparison,Stop event
+GC-RISK-019,Backup insufficiency,Medium,Critical,Git cannot restore metadata or backup is unverified,Metadata-preserving local backup and restore proof,No cutover
+GC-RISK-020,Interrupted wave,Medium,High,Partial placement/preference state,"Wave manifest, atomic preference activation, additive event states",Stop and reconcile item-by-item
+GC-RISK-021,Repeat-export drift,Medium,High,Second export captures different branch/version,Item-specific repeat authority; preserve both,Owner disposition
+GC-RISK-022,Exporter version/interface drift,Medium,High,Installed version or ChatGPT UI differs from evidence,Exact 6.8.1 preflight; suspend on any material change,No operation
+GC-RISK-023,Current availability overclaim,Medium,Medium,Historical match presented as current source state,Dated observation fields; no current claim without access,Correct through additive record
+GC-RISK-024,Sensitive evidence proliferation,Medium,High,Failures or transcript copies spread into project,No transcript copies here; approved restricted evidence locations,Quarantine and incident record
+GC-RISK-025,Public/private boundary confusion,Low,Critical,Private migration affects Public Edition,Explicit Public Edition exclusion,Stop and require separate project
