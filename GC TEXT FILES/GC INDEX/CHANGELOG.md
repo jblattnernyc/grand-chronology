@@ -8,6 +8,9 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Added
 
+- 2026-07-31: Added backward-compatible Mark Zhao / ChatGPTExporter.com `6.8.1` turn parsing, conservative conversation URL/UUID extraction, explicit malformed-structure refusal, and synthetic compatibility tests.
+- 2026-07-31: Added a separate, fail-closed validator for the exact four-entry GPT-5.6 transition, with synthetic coverage for the exact passing event and authorization, base, branch, population, path, collision, case, symlink, mode, checksum, completeness, commit-order, workbook, identity, and review refusals.
+
 - 2026-07-25: Added SHA-256 recovery-manifest validation for tracked `GC ARCHIVE` files and append-only historical-archive safeguards.
 - 2026-07-25: Added committed and staged credential scanning with five exact SHA-256-approved public-source URL false positives and focused regression tests.
 - 2026-07-12: Added the explicit private-repository temporary recovery-clone utility and network-independent recovery-safety regression tests.
@@ -17,6 +20,10 @@ The changelog covers the generated database, schema, index builder, saved querie
 - 2026-07-07: Added a `test` Makefile target and included the regression suite in `make check`.
 
 ### Changed
+
+- 2026-07-31: Updated `EXTRACTION_RULES_VERSION` to `2026-07-31.1` without changing schema version `4` or the physical-file-centered search model.
+- 2026-07-31: Integrated the closed transition validator into protected-main hook and CI range checks while preserving ordinary immutability behavior for all nontransition changes; a reserved transition-manifest path or trailer fails unless the complete exceptional proof validates.
+- 2026-07-31: Preserved legacy text, Superpower Markdown, local GPT-OSS/Ollama, full-text search, visible-link, Markdown, Unicode, and one-physical-file-per-session behavior.
 
 - 2026-07-25: Expanded the private Git recovery boundary to include preservation-significant historical evidence under `GC ARCHIVE`.
 - 2026-07-25: Extended immutability checks to permit new `GC ARCHIVE` additions while rejecting modifications, deletions, renames, or moves of existing tracked records.
@@ -36,6 +43,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-07-31: Documented Mark parser behavior, the unchanged physical-file-centered SQLite design, and the nonoperational, central-manifest-bound GPT-5.6 safeguard.
+
 - 2026-07-25: Documented tracked `GC ARCHIVE` recovery, append-only behavior, credential false-positive handling, and the continuing requirement for metadata-preserving backups.
 - 2026-07-12: Added the root Git recovery guide and synchronized repository, user, agent, index-package, and Makefile guidance for hook activation and recovery testing.
 - 2026-07-11: Documented clean-clone source validation, local database rebuilding, private repository scope, and transcript immutability enforcement.
@@ -47,6 +56,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 - 2026-05-16: Documented normalized Markdown turn counting and added turn-count confirmation to the new-session review workflow.
 
 ### Validation
+
+- 2026-07-31: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 4`, `extraction_rules_version = 2026-07-31.1`, and SQLite integrity `ok`; no source transcript was modified.
 
 - 2026-07-12: Confirmed the renamed active-builder path rules and regression coverage pass as part of the complete 82-test non-packaging project check.
 - 2026-07-12: Confirmed all 82 project, application, index, Git-safeguard, and recovery-safety tests pass; rebuilt the ignored SQLite catalog with 429 sessions and integrity `ok`.

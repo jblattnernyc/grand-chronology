@@ -3,6 +3,8 @@ from __future__ import annotations
 import unittest
 
 from gc_mcp_server.transcript_parser import (
+    TranscriptParseError,
+    extract_chatgpt_identity,
     get_pairing_diagnostics,
     get_prompt_pair,
     parse_transcript_messages,
@@ -111,6 +113,86 @@ Answer one.
     def test_prompt_pair_rejects_numbers_outside_protocol_range(self) -> None:
         with self.assertRaisesRegex(ValueError, "1 through 35"):
             get_prompt_pair([], 36)
+
+    def test_mark_zhao_structure_preserves_fragments_links_and_unicode(self) -> None:
+        text = """# Synthetic Session
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+
+## Prompt:
+7/31/2026, 9:00:00 AM
+What is a synthetic topic?
+
+## Response:
+7/31/2026, 9:00:01 AM
+First response with [citation](https://example.org/é).
+
+## Response:
+7/31/2026, 9:00:02 AM
+Continuation with Ω.
+
+<details>
+<summary>Alternative branch: Response: inactive</summary>
+## Response:
+7/31/2026, 9:00:03 AM
+Inactive response.
+</details>
+
+## Prompt:
+7/31/2026, 9:01:00 AM
+Could you please explain a synthetic topic in depth?
+
+## Response:
+7/31/2026, 9:01:01 AM
+Second response.
+
+---
+Powered by [ChatGPT Exporter](https://www.chatgptexporter.com)
+"""
+        messages = parse_transcript_messages(text)
+        self.assertEqual([message.role for message in messages], ["user", "assistant", "user", "assistant"])
+        self.assertIn("https://example.org/é", messages[1].content)
+        self.assertIn("Ω", messages[1].content)
+        self.assertNotIn("Inactive response", messages[1].content)
+        self.assertNotIn("Powered by", messages[-1].content)
+        self.assertTrue(get_pairing_diagnostics(messages)["adjacency_valid"])
+        identity = extract_chatgpt_identity(text)
+        self.assertEqual(identity.conversation_uuid, "11111111-2222-4333-8444-555555555555")
+
+    def test_mark_zhao_thoughts_are_excluded(self) -> None:
+        text = """# Synthetic Session
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+## Prompt:
+7/31/2026, 9:00:00 AM
+What is a synthetic topic?
+## Thoughts:
+7/31/2026, 9:00:01 AM
+Hidden process.
+## Response:
+7/31/2026, 9:00:02 AM
+Visible response.
+"""
+        messages = parse_transcript_messages(text)
+        self.assertEqual(len(messages), 2)
+        self.assertNotIn("Hidden process", messages[-1].content)
+
+    def test_mark_zhao_malformed_and_mixed_structures_fail(self) -> None:
+        orphan = """# Synthetic Session
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+## Response:
+7/31/2026, 9:00:00 AM
+Orphan response.
+"""
+        with self.assertRaisesRegex(TranscriptParseError, "no preceding Prompt"):
+            parse_transcript_messages(orphan)
+
+        mixed = """## USER
+Legacy prompt.
+## Prompt:
+7/31/2026, 9:00:00 AM
+Mark prompt.
+"""
+        with self.assertRaisesRegex(TranscriptParseError, "mixed Mark Zhao"):
+            parse_transcript_messages(mixed)
 
 
 if __name__ == "__main__":

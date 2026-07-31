@@ -15,7 +15,7 @@ echo "[step] Building and signing application..."
 echo "[step] Building and verifying DMG..."
 ./build_dmg.sh
 
-DMG_PATH="dist/Grand Chronology Verifier 2.4.3.dmg"
+DMG_PATH="dist/Grand Chronology Verifier 2.5.0.dmg"
 if [[ ! -f "$DMG_PATH" ]]; then
   echo "[error] Expected DMG was not created: $DMG_PATH"
   exit 1

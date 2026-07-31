@@ -4,12 +4,16 @@ This changelog is compiled from gc_nlp.py, environment.yml, and documentation in
 
 ## [Unreleased]
 ### Added
+- Added backward-compatible parsing for the verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata header and timestamped Prompt/Response exchanges.
+- Added conservative source conversation URL and UUID extraction plus synthetic tests for fragments, prompt adjacency, visible links and Unicode, thoughts, inactive alternatives, and malformed or mixed structures.
 - Added a local `Makefile` with `help`, `run`, `check`, `test`, `env-check`, `python-check`, `docs-check`, `clean-preview`, and `clean` targets for conservative source and environment-definition maintenance.
 - Documented the read-only archive policy for source transcript files under `GC TEXT FILES`.
 - Added focused `unittest` coverage for exact role parsing, thought exclusion, legacy text exports, prompt-response association, relevance safeguards, citation completeness, and model modes; `make check` now runs the suite.
 - Added explicit `GC_NLP_MODEL_MODE` behavior: local-only loading by default, opt-in first-run acquisition with `download`, and lightweight local retrieval with `fallback`.
 - Added backend-specific relevance assessments and an explicit insufficient-evidence result for embedding, TF-IDF, and token-overlap retrieval.
 ### Changed
+- Preserved legacy text, Superpower Markdown, and local retrieval behavior while making malformed or ambiguous Mark structures explicit parser errors.
+- Clarified that parser acceptance does not determine official status, factual correctness, source fidelity, or archival authorization.
 - Improved dependency-light retrieval for location questions by boosting direct place-answer passages and filtering non-location sentences from `where` answers.
 - Lazy-loaded NumPy inside embedding and TF-IDF query paths so overlap retrieval can still run when NumPy is unavailable.
 - Restricted current Markdown role markers to exact `## USER` and `## ASSISTANT` headings so content headings such as `## User-Friendly Operation` remain assistant content.

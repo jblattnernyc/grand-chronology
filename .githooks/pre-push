@@ -37,8 +37,9 @@ if [ "$protect_main" != "true" ]; then
 fi
 
 if [ "$remote_main_oid" != "$zero_oid" ]; then
-    python3 "$repo_root/GC TEXT FILES/GC INDEX/check_git_repository.py" immutability \
-        --base "$remote_main_oid" --head "$local_main_oid"
+    python3 "$repo_root/GC TEXT FILES/GC INDEX/check_git_repository.py" \
+        immutability-or-gpt56-transition --base "$remote_main_oid" \
+        --head "$local_main_oid" --branch main
 fi
 
 python3 "$repo_root/GC TEXT FILES/GC INDEX/check_committed_credentials.py" \

@@ -22,10 +22,33 @@ DEFAULT_EMBED_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_MODEL_MODE = "local"
 NO_EVIDENCE_MESSAGE = "No sufficiently relevant evidence was found in the selected files."
 
-MARKDOWN_ROLE_RE = re.compile(r"^##[ \t]+(USER|ASSISTANT)[ \t]*:?[ \t]*$", re.IGNORECASE)
-THOUGHTS_HEADING_RE = re.compile(r"^##[ \t]+Thoughts[ \t]*$", re.IGNORECASE)
+MARKDOWN_ROLE_RE = re.compile(r"^#{2,6}[ \t]+(USER|ASSISTANT)[ \t]*:?[ \t]*$", re.IGNORECASE)
+MARK_ZHAO_ROLE_RE = re.compile(r"^#{2,6}[ \t]*(Prompt|Response)[ \t]*:[ \t]*$", re.IGNORECASE)
+THOUGHTS_HEADING_RE = re.compile(r"^#{2,6}[ \t]+Thoughts[ \t]*:?[ \t]*$", re.IGNORECASE)
 LEGACY_ROLE_RE = re.compile(
     r"^>>[ \t]*(USER|ASSISTANT)[ \t]*:[ \t]*(.*)$",
+    re.IGNORECASE,
+)
+MARK_MESSAGE_TIMESTAMP_RE = re.compile(
+    r"^\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M$",
+    re.IGNORECASE,
+)
+DETAILS_BLOCK_RE = re.compile(
+    r"(?is)<details\b(?P<attrs>[^>]*)>\s*<summary\b[^>]*>(?P<summary>.*?)</summary>.*?</details>"
+)
+MARK_FOOTER_RE = re.compile(
+    r"(?s)\n*---\s*\nPowered by \[ChatGPT Exporter\]\(https://(?:www\.)?chatgptexporter\.com/?\)\s*$"
+)
+CHATGPT_HEADER_LINK_RE = re.compile(
+    r"(?im)^\s*\*\*Link:\*\*\s*\[(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\]\(\1\)\s*$"
+)
+CHATGPT_STANDALONE_URL_RE = re.compile(
+    r"(?im)^\s*(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$"
+)
+CHATGPT_UUID_RE = re.compile(
+    r"/(?:c|share)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
     re.IGNORECASE,
 )
 
@@ -222,6 +245,16 @@ class RelevanceAssessment:
     reason: str
 
 
+@dataclass(frozen=True)
+class ChatGPTIdentity:
+    url: Optional[str]
+    conversation_uuid: Optional[str]
+
+
+class TranscriptFormatError(ValueError):
+    """Raised when a transcript's role or source-identity structure is ambiguous."""
+
+
 class EmbeddingIndex:
     backend = "embedding"
 
@@ -375,7 +408,14 @@ def normalize_text(text: str) -> str:
     return text.strip()
 
 
-def parse_role_marker(stripped_line: str) -> Optional[Tuple[str, str]]:
+def parse_role_marker(stripped_line: str, format_profile: str = "legacy") -> Optional[Tuple[str, str]]:
+    if format_profile == "mark_zhao_6.8.1":
+        mark_match = MARK_ZHAO_ROLE_RE.fullmatch(stripped_line)
+        if mark_match:
+            role = ROLE_USER if mark_match.group(1).lower() == "prompt" else ROLE_ASSISTANT
+            return role, ""
+        return None
+
     markdown_match = MARKDOWN_ROLE_RE.fullmatch(stripped_line)
     if markdown_match:
         return markdown_match.group(1).lower(), ""
@@ -386,8 +426,64 @@ def parse_role_marker(stripped_line: str) -> Optional[Tuple[str, str]]:
     return None
 
 
+def extract_chatgpt_identity(text: str) -> ChatGPTIdentity:
+    header_urls = [match.group(1) for match in CHATGPT_HEADER_LINK_RE.finditer(text)]
+    urls = header_urls or [match.group(1) for match in CHATGPT_STANDALONE_URL_RE.finditer(text)]
+    unique_urls = list(dict.fromkeys(urls))
+    identities = {
+        match.group(1).lower()
+        for url in unique_urls
+        if (match := CHATGPT_UUID_RE.search(url)) is not None
+    }
+    if len(unique_urls) > 1 or len(identities) > 1:
+        raise TranscriptFormatError("multiple distinct ChatGPT source identities were found")
+    if not unique_urls:
+        return ChatGPTIdentity(None, None)
+    identity_match = CHATGPT_UUID_RE.search(unique_urls[0])
+    if identity_match is None:
+        raise TranscriptFormatError("ChatGPT source URL did not contain a complete UUID")
+    return ChatGPTIdentity(unique_urls[0], identity_match.group(1).lower())
+
+
+def strip_inactive_alternative_branches(text: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        attrs = match.group("attrs") or ""
+        summary = re.sub(r"<[^>]+>", "", match.group("summary") or "").strip()
+        if not summary.casefold().startswith("alternative branch:"):
+            return match.group(0)
+        if re.search(
+            r"(?:^|\s)open(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s]+))?(?=\s|$)",
+            attrs,
+            re.IGNORECASE,
+        ):
+            return match.group(0)
+        return "\n" * max(1, match.group(0).count("\n"))
+
+    return DETAILS_BLOCK_RE.sub(replace, text)
+
+
+def detect_transcript_format(text: str) -> str:
+    has_mark = any(MARK_ZHAO_ROLE_RE.fullmatch(line.strip()) for line in text.splitlines())
+    has_markdown = any(MARKDOWN_ROLE_RE.fullmatch(line.strip()) for line in text.splitlines())
+    has_legacy = any(LEGACY_ROLE_RE.fullmatch(line.strip()) for line in text.splitlines())
+    if has_mark and (has_markdown or has_legacy):
+        raise TranscriptFormatError("mixed Mark Zhao and legacy role-heading profiles")
+    if has_mark:
+        identity = extract_chatgpt_identity(text)
+        if identity.url is None or identity.conversation_uuid is None:
+            raise TranscriptFormatError(
+                "Mark Zhao provenance header is missing one unambiguous ChatGPT Link field"
+            )
+        return "mark_zhao_6.8.1"
+    return "legacy"
+
+
 def parse_gc_transcript(path: Path, include_thoughts: bool = False) -> List[Paragraph]:
     text = path.read_text(encoding="utf-8", errors="replace")
+    text = strip_inactive_alternative_branches(text)
+    format_profile = detect_transcript_format(text)
+    if format_profile == "mark_zhao_6.8.1":
+        text = MARK_FOOTER_RE.sub(lambda match: "\n" * max(1, match.group(0).count("\n")), text)
     lines = text.splitlines()
 
     paragraphs: List[Paragraph] = []
@@ -399,15 +495,23 @@ def parse_gc_transcript(path: Path, include_thoughts: bool = False) -> List[Para
     para_lines: List[str] = []
     para_start_line: Optional[int] = None
     skip_thoughts = False
+    pending_mark_timestamp = False
+    pending_mark_thought_timestamp = False
+    previous_mark_role: Optional[str] = None
+    active_mark_heading_line: Optional[int] = None
+    active_mark_has_content = False
+    inside_mark_thoughts = False
 
     def flush() -> None:
-        nonlocal para_lines, para_start_line
+        nonlocal para_lines, para_start_line, active_mark_has_content
         if not para_lines or current_role is None:
             para_lines = []
             para_start_line = None
             return
         para_text = normalize_text("\n".join(para_lines))
         if para_text:
+            if format_profile == "mark_zhao_6.8.1" and not inside_mark_thoughts:
+                active_mark_has_content = True
             if current_role == ROLE_USER:
                 pending_user_parts.append(para_text)
             paragraphs.append(
@@ -427,7 +531,17 @@ def parse_gc_transcript(path: Path, include_thoughts: bool = False) -> List[Para
     for idx, raw in enumerate(lines, 1):
         line = raw.rstrip("\n")
         stripped = line.strip()
-        role_marker = parse_role_marker(stripped)
+        role_marker = parse_role_marker(stripped, format_profile)
+
+        if pending_mark_thought_timestamp:
+            if not stripped:
+                continue
+            if not MARK_MESSAGE_TIMESTAMP_RE.fullmatch(stripped):
+                raise TranscriptFormatError(
+                    f"{path}: line {idx}: Mark Zhao Thoughts heading is not followed by a recognized timestamp"
+                )
+            pending_mark_thought_timestamp = False
+            continue
 
         if skip_thoughts:
             if role_marker is not None:
@@ -435,10 +549,30 @@ def parse_gc_transcript(path: Path, include_thoughts: bool = False) -> List[Para
             else:
                 continue
 
+        if pending_mark_timestamp:
+            if not stripped:
+                continue
+            if not MARK_MESSAGE_TIMESTAMP_RE.fullmatch(stripped):
+                raise TranscriptFormatError(
+                    f"{path}: line {idx}: Mark Zhao message heading is not followed by a recognized timestamp"
+                )
+            pending_mark_timestamp = False
+            continue
+
         if THOUGHTS_HEADING_RE.fullmatch(stripped):
             previous_role = current_role
             flush()
+            if (
+                format_profile == "mark_zhao_6.8.1"
+                and active_mark_heading_line is not None
+                and not active_mark_has_content
+            ):
+                raise TranscriptFormatError(
+                    f"{path}: line {active_mark_heading_line}: Mark Zhao message content is empty"
+                )
+            pending_mark_thought_timestamp = format_profile == "mark_zhao_6.8.1"
             if include_thoughts:
+                inside_mark_thoughts = format_profile == "mark_zhao_6.8.1"
                 if previous_role == ROLE_USER:
                     current_prompt = normalize_text("\n\n".join(pending_user_parts))
                 current_role = ROLE_ASSISTANT
@@ -451,6 +585,22 @@ def parse_gc_transcript(path: Path, include_thoughts: bool = False) -> List[Para
             next_role, inline_text = role_marker
             previous_role = current_role
             flush()
+            inside_mark_thoughts = False
+            if format_profile == "mark_zhao_6.8.1":
+                if active_mark_heading_line is not None and not active_mark_has_content:
+                    raise TranscriptFormatError(
+                        f"{path}: line {active_mark_heading_line}: Mark Zhao message content is empty"
+                    )
+                if next_role == ROLE_USER and previous_mark_role == ROLE_USER:
+                    raise TranscriptFormatError(
+                        f"{path}: line {idx}: Prompt appeared before the prior prompt received a Response"
+                    )
+                if next_role == ROLE_ASSISTANT and previous_mark_role is None:
+                    raise TranscriptFormatError(f"{path}: line {idx}: Response has no preceding Prompt")
+                previous_mark_role = next_role
+                pending_mark_timestamp = True
+                active_mark_heading_line = idx
+                active_mark_has_content = False
             section_stack = []
             if next_role == ROLE_USER:
                 current_exchange += 1
@@ -475,6 +625,8 @@ def parse_gc_transcript(path: Path, include_thoughts: bool = False) -> List[Para
                 para_lines.append(title)
             elif title:
                 flush()
+                if format_profile == "mark_zhao_6.8.1":
+                    active_mark_has_content = True
                 if level <= len(section_stack):
                     section_stack = section_stack[: max(level - 1, 0)]
                 section_stack.append(title)
@@ -492,6 +644,20 @@ def parse_gc_transcript(path: Path, include_thoughts: bool = False) -> List[Para
         para_lines.append(line)
 
     flush()
+    if pending_mark_timestamp:
+        raise TranscriptFormatError(f"{path}: final Mark Zhao message has no timestamp")
+    if pending_mark_thought_timestamp:
+        raise TranscriptFormatError(f"{path}: final Mark Zhao Thoughts block has no timestamp")
+    if (
+        format_profile == "mark_zhao_6.8.1"
+        and active_mark_heading_line is not None
+        and not active_mark_has_content
+    ):
+        raise TranscriptFormatError(
+            f"{path}: line {active_mark_heading_line}: Mark Zhao message content is empty"
+        )
+    if format_profile == "mark_zhao_6.8.1" and previous_mark_role == ROLE_USER:
+        raise TranscriptFormatError(f"{path}: final Prompt has no Response")
     return paragraphs
 
 

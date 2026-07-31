@@ -11,7 +11,12 @@ from urllib.parse import quote
 
 from .config import Settings
 from .errors import IndexDatabaseError, SessionNotFoundError, UnsupportedTranscriptError
-from .transcript_parser import get_pairing_diagnostics, get_prompt_pair, parse_transcript_messages
+from .transcript_parser import (
+    TranscriptParseError,
+    get_pairing_diagnostics,
+    get_prompt_pair,
+    parse_transcript_messages,
+)
 
 
 METADATA_COLUMNS = [
@@ -392,7 +397,10 @@ class IndexStore:
             return self.get_session_text(session, max_chars=max_chars)
 
         row = self._get_body_text(session)
-        messages = parse_transcript_messages(row["body_text"])
+        try:
+            messages = parse_transcript_messages(row["body_text"])
+        except TranscriptParseError as exc:
+            raise UnsupportedTranscriptError(f"Malformed or ambiguous transcript structure: {exc}") from exc
         pair = get_prompt_pair(messages, number)
 
         result: Dict[str, Any] = {

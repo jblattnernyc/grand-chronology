@@ -6,7 +6,7 @@ cd "$SCRIPT_DIR"
 
 # === Settings you can tweak ===
 APP_NAME="Grand Chronology Verifier"
-APP_VERSION="2.4.3"
+APP_VERSION="2.5.0"
 ENTRY="../gc_verifier.py"
 REQUIREMENTS="../requirements.txt"
 BUNDLE_ID="com.johnblattner.grandchronology.verifier"

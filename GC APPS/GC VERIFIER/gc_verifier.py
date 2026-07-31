@@ -39,7 +39,8 @@ except Exception:
 
 ALLOWED_SUFFIXES = {".md", ".markdown"}
 APP_NAME = "Grand Chronology Verifier"
-APP_VERSION = "2.4.3"
+APP_VERSION = "2.5.0"
+TRANSCRIPT_PARSER_VERSION = "2026-07-31.1"
 
 CANON_STEMS = [
     "What is x?",
@@ -102,6 +103,26 @@ ABBREVIATIONS = {
 }
 
 ROLE_SPLIT_RE = re.compile(r"(?im)^\s*#{2,6}\s*(you|user|assistant|chatgpt|thoughts)\s*$")
+MARK_ROLE_SPLIT_RE = re.compile(r"(?im)^\s*#{2,6}\s*(prompt|response|thoughts?)\s*:\s*$")
+MARK_MESSAGE_TIMESTAMP_RE = re.compile(
+    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M\s*$",
+    re.IGNORECASE,
+)
+MARK_FOOTER_RE = re.compile(
+    r"(?s)\n*---\s*\nPowered by \[ChatGPT Exporter\]\(https://(?:www\.)?chatgptexporter\.com/?\)\s*$"
+)
+CHATGPT_HEADER_LINK_RE = re.compile(
+    r"(?im)^\s*\*\*Link:\*\*\s*\[(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\]\(\1\)\s*$"
+)
+CHATGPT_STANDALONE_URL_RE = re.compile(
+    r"(?im)^\s*(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$"
+)
+CHATGPT_UUID_RE = re.compile(
+    r"/(?:c|share)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+    re.IGNORECASE,
+)
 DETAILS_BLOCK_RE = re.compile(
     r"(?is)<details\b(?P<attrs>[^>]*)>\s*<summary\b[^>]*>(?P<summary>.*?)</summary>.*?</details>"
 )
@@ -146,6 +167,10 @@ def _strip_citation_tokens(text: str) -> str:
 
 def _normalize_ws(s: str) -> str:
     return " ".join(s.strip().split())
+
+
+def _line_number(text: str, offset: int) -> int:
+    return text.count("\n", 0, offset) + 1
 
 
 def _looks_like_initialism(tok: str) -> bool:
@@ -930,7 +955,43 @@ def _markdown_role_counts(text: str) -> Dict[str, int]:
     return counts
 
 
-def _strip_inactive_alternative_branch_details(text: str) -> Tuple[str, Dict[str, int]]:
+def extract_chatgpt_identity(text: str) -> Tuple[Optional[str], Optional[str], Optional[str]]:
+    """Extract one conservative source URL and UUID without following the link."""
+    header_urls = [match.group(1) for match in CHATGPT_HEADER_LINK_RE.finditer(text)]
+    urls = header_urls or [match.group(1) for match in CHATGPT_STANDALONE_URL_RE.finditer(text)]
+    unique_urls = list(dict.fromkeys(urls))
+    identities = {
+        match.group(1).lower()
+        for url in unique_urls
+        if (match := CHATGPT_UUID_RE.search(url)) is not None
+    }
+    if len(unique_urls) > 1 or len(identities) > 1:
+        return None, None, "multiple distinct ChatGPT source identities were found"
+    if not unique_urls:
+        return None, None, None
+    identity_match = CHATGPT_UUID_RE.search(unique_urls[0])
+    if identity_match is None:
+        return None, None, "the ChatGPT source URL did not contain a complete UUID"
+    return unique_urls[0], identity_match.group(1).lower(), None
+
+
+def _mark_role_counts(text: str) -> Dict[str, int]:
+    counts = {"user": 0, "assistant": 0, "thoughts": 0}
+    for match in MARK_ROLE_SPLIT_RE.finditer(text):
+        role = match.group(1).strip().lower()
+        if role == "prompt":
+            counts["user"] += 1
+        elif role == "response":
+            counts["assistant"] += 1
+        else:
+            counts["thoughts"] += 1
+    return counts
+
+
+def _strip_inactive_alternative_branch_details(
+    text: str,
+    role_counter: Callable[[str], Dict[str, int]] = _markdown_role_counts,
+) -> Tuple[str, Dict[str, int]]:
     stats = {
         "ignored_alternative_branch_count": 0,
         "ignored_alternative_branch_user_count": 0,
@@ -952,7 +1013,7 @@ def _strip_inactive_alternative_branch_details(text: str) -> Tuple[str, Dict[str
         if is_open:
             stats["open_alternative_branch_count"] += 1
             return block
-        counts = _markdown_role_counts(block)
+        counts = role_counter(block)
         stats["ignored_alternative_branch_count"] += 1
         stats["ignored_alternative_branch_user_count"] += counts["user"]
         stats["ignored_alternative_branch_assistant_count"] += counts["assistant"]
@@ -962,12 +1023,137 @@ def _strip_inactive_alternative_branch_details(text: str) -> Tuple[str, Dict[str
     return re.sub(DETAILS_BLOCK_RE, _replace, text), stats
 
 
+def _strip_mark_message_timestamp(block: str) -> Tuple[str, Optional[str]]:
+    lines = block.splitlines()
+    first_content_index = next((index for index, line in enumerate(lines) if line.strip()), None)
+    if first_content_index is None:
+        return "", "message block is empty"
+    if not MARK_MESSAGE_TIMESTAMP_RE.fullmatch(lines[first_content_index]):
+        return block.strip(), "message heading is not followed by a recognized Mark Zhao timestamp"
+    return "\n".join(lines[first_content_index + 1 :]).strip(), None
+
+
+def _parse_mark_zhao_markdown(text: str) -> Tuple[List[Dict[str, str]], Dict[str, Any]]:
+    source_counts = _mark_role_counts(text)
+    active_text, branch_stats = _strip_inactive_alternative_branch_details(text, _mark_role_counts)
+    matches = list(MARK_ROLE_SPLIT_RE.finditer(active_text))
+    messages: List[Dict[str, str]] = []
+    parse_errors: List[str] = []
+    assistant_merge_count = 0
+    thoughts_ignored = branch_stats["ignored_alternative_branch_thoughts_count"]
+    active_counts = {"user": 0, "assistant": 0, "thoughts": 0}
+
+    source_url, source_uuid, identity_error = extract_chatgpt_identity(text)
+    if identity_error:
+        parse_errors.append(identity_error)
+    if source_url is None:
+        parse_errors.append("Mark Zhao provenance header is missing one unambiguous ChatGPT Link field")
+
+    for index, match in enumerate(matches):
+        role_tag = match.group(1).strip().lower()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(active_text)
+        block, timestamp_error = _strip_mark_message_timestamp(active_text[match.end() : end])
+        if timestamp_error:
+            parse_errors.append(f"line {_line_number(active_text, match.start())}: {timestamp_error}")
+        if role_tag.startswith("thought"):
+            active_counts["thoughts"] += 1
+            thoughts_ignored += 1
+            continue
+        role = "user" if role_tag == "prompt" else "assistant"
+        active_counts[role] += 1
+        if index == len(matches) - 1 and role == "assistant":
+            block = MARK_FOOTER_RE.sub("", block).strip()
+        if not block:
+            parse_errors.append(f"line {_line_number(active_text, match.start())}: {role_tag} content is empty")
+            continue
+        if role == "user":
+            if not messages or messages[-1].get("role") == "assistant":
+                messages.append({"role": role, "content": block})
+            else:
+                parse_errors.append(
+                    f"line {_line_number(active_text, match.start())}: Prompt appeared before the prior prompt received a response"
+                )
+                messages.append({"role": role, "content": block})
+            continue
+        if not messages or messages[-1].get("role") == "assistant":
+            if messages and messages[-1].get("role") == "assistant":
+                messages[-1]["content"] = messages[-1]["content"].rstrip() + "\n\n" + block
+                assistant_merge_count += 1
+            else:
+                parse_errors.append(
+                    f"line {_line_number(active_text, match.start())}: Response has no preceding Prompt"
+                )
+                messages.append({"role": role, "content": block})
+        else:
+            messages.append({"role": role, "content": block})
+
+    if messages and messages[-1].get("role") == "user":
+        parse_errors.append("final Prompt has no Response")
+
+    stats: Dict[str, Any] = {
+        "source_format": "mark_zhao_6.8.1",
+        "parser_version": TRANSCRIPT_PARSER_VERSION,
+        "source_conversation_url": source_url,
+        "source_conversation_uuid": source_uuid,
+        "parse_errors": list(dict.fromkeys(parse_errors)),
+        "raw_user_count": source_counts["user"],
+        "raw_assistant_count": source_counts["assistant"],
+        "raw_thoughts_count": source_counts["thoughts"],
+        "active_raw_user_count": active_counts["user"],
+        "active_raw_assistant_count": active_counts["assistant"],
+        "active_raw_thoughts_count": active_counts["thoughts"],
+        "normalized_user_count": sum(1 for message in messages if message.get("role") == "user"),
+        "normalized_assistant_count": sum(1 for message in messages if message.get("role") == "assistant"),
+        "assistant_merge_count": assistant_merge_count,
+        "thoughts_ignored": thoughts_ignored,
+        "normalization_applied": bool(
+            source_counts["thoughts"]
+            or assistant_merge_count
+            or branch_stats["ignored_alternative_branch_count"]
+        ),
+        "superpower_export_normalized": False,
+        **branch_stats,
+    }
+    return messages, stats
+
+
 def parse_transcript_markdown_with_stats(text: str) -> Tuple[List[Dict[str, str]], Dict[str, Any]]:
+    has_mark_roles = bool(MARK_ROLE_SPLIT_RE.search(text))
+    has_legacy_markdown_roles = bool(ROLE_SPLIT_RE.search(text))
+    if has_mark_roles and has_legacy_markdown_roles:
+        return [], {
+            "source_format": "ambiguous_markdown",
+            "parser_version": TRANSCRIPT_PARSER_VERSION,
+            "parse_errors": ["mixed Mark Zhao and USER/ASSISTANT role-heading profiles"],
+            "raw_user_count": 0,
+            "raw_assistant_count": 0,
+            "raw_thoughts_count": 0,
+            "active_raw_user_count": 0,
+            "active_raw_assistant_count": 0,
+            "active_raw_thoughts_count": 0,
+            "normalized_user_count": 0,
+            "normalized_assistant_count": 0,
+            "assistant_merge_count": 0,
+            "thoughts_ignored": 0,
+            "normalization_applied": False,
+            "superpower_export_normalized": False,
+            "ignored_alternative_branch_count": 0,
+            "ignored_alternative_branch_user_count": 0,
+            "ignored_alternative_branch_assistant_count": 0,
+            "ignored_alternative_branch_thoughts_count": 0,
+            "open_alternative_branch_count": 0,
+        }
+    if has_mark_roles:
+        return _parse_mark_zhao_markdown(text)
+
     source_counts = _markdown_role_counts(text)
     active_text, branch_stats = _strip_inactive_alternative_branch_details(text)
     parts = re.split(ROLE_SPLIT_RE, active_text)
     messages: List[Dict[str, str]] = []
     stats: Dict[str, Any] = {
+        "source_format": "superpower_markdown" if has_legacy_markdown_roles else "unrecognized_markdown",
+        "parser_version": TRANSCRIPT_PARSER_VERSION,
+        "parse_errors": [],
         "raw_user_count": source_counts["user"],
         "raw_assistant_count": source_counts["assistant"],
         "raw_thoughts_count": source_counts["thoughts"],
@@ -1018,7 +1204,9 @@ def parse_transcript_markdown_with_stats(text: str) -> Tuple[List[Dict[str, str]
         or stats["raw_assistant_count"] != stats["normalized_assistant_count"]
         or stats["ignored_alternative_branch_count"]
     )
-    stats["superpower_export_normalized"] = stats["normalization_applied"]
+    stats["superpower_export_normalized"] = bool(
+        has_legacy_markdown_roles and stats["normalization_applied"]
+    )
     return messages, stats
 
 
@@ -1249,6 +1437,9 @@ def analyze_messages(messages: List[Dict[str, str]], export_normalization: Optio
 
     warnings: List[str] = []
     fail_reasons: List[str] = []
+    parse_errors = [str(error) for error in export_normalization.get("parse_errors", []) if str(error)]
+    if parse_errors:
+        fail_reasons.append("Malformed or ambiguous transcript structure: " + "; ".join(parse_errors))
     if not is_35x35:
         fail_reasons.append("Not exactly 35 USER and 35 ASSISTANT messages")
     if not alternation_ok:

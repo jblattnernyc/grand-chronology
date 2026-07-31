@@ -20,11 +20,28 @@ DEFAULT_TEXT_ROOT = SCRIPT_DIR.parent
 DEFAULT_DB_PATH = SCRIPT_DIR / "gc_text_files.sqlite"
 DEFAULT_SCHEMA_PATH = SCRIPT_DIR / "gc_schema.sql"
 SCHEMA_VERSION = "4"
-EXTRACTION_RULES_VERSION = "2026-07-07.1"
+EXTRACTION_RULES_VERSION = "2026-07-31.1"
 
 MARKDOWN_ROLE_HEADING_RE = re.compile(r"(?im)^\s*#{2,6}\s+(USER|YOU|ASSISTANT|CHATGPT|THOUGHTS)\s*$")
-ALTERNATIVE_BRANCH_DETAILS_RE = re.compile(
-    r"(?is)<details\b[^>]*>\s*<summary\b[^>]*>\s*Alternative branch:.*?</summary>.*?</details>"
+MARK_ZHAO_ROLE_HEADING_RE = re.compile(r"(?im)^\s*#{2,6}\s*(PROMPT|RESPONSE|THOUGHTS?)\s*:\s*$")
+DETAILS_BLOCK_RE = re.compile(
+    r"(?is)<details\b(?P<attrs>[^>]*)>\s*<summary\b[^>]*>(?P<summary>.*?)</summary>.*?</details>"
+)
+MARK_MESSAGE_TIMESTAMP_RE = re.compile(
+    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M\s*$",
+    re.IGNORECASE,
+)
+CHATGPT_HEADER_LINK_RE = re.compile(
+    r"(?im)^\s*\*\*Link:\*\*\s*\[(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\]\(\1\)\s*$"
+)
+CHATGPT_STANDALONE_URL_RE = re.compile(
+    r"(?im)^\s*(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$"
+)
+CHATGPT_UUID_RE = re.compile(
+    r"/(?:c|share)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+    re.IGNORECASE,
 )
 
 
@@ -88,6 +105,12 @@ class SessionRecord:
     metadata_quality: str
     notes: str | None
     indexed_at: str
+
+
+@dataclass(frozen=True)
+class ChatGPTIdentity:
+    url: str | None
+    conversation_uuid: str | None
 
 
 def utc_now() -> str:
@@ -648,8 +671,34 @@ def derive_path_fields(path: Path, text_root: Path) -> tuple[str, str, str | Non
     return generation_folder, topic_folder, collection_folder, archive_status
 
 
+def extract_chatgpt_identity(text: str) -> ChatGPTIdentity:
+    """Return one complete source identity, rejecting ambiguous UUID evidence."""
+    header_urls = [match.group(1) for match in CHATGPT_HEADER_LINK_RE.finditer(text)]
+    urls = header_urls or [match.group(1) for match in CHATGPT_STANDALONE_URL_RE.finditer(text)]
+    unique_urls = list(dict.fromkeys(urls))
+    identities = {
+        match.group(1).lower()
+        for url in unique_urls
+        if (match := CHATGPT_UUID_RE.search(url)) is not None
+    }
+    if len(unique_urls) > 1 or len(identities) > 1:
+        raise ValueError("multiple distinct ChatGPT source identities were found")
+    if not unique_urls:
+        return ChatGPTIdentity(None, None)
+    identity_match = CHATGPT_UUID_RE.search(unique_urls[0])
+    if identity_match is None:
+        raise ValueError("ChatGPT source URL did not contain a complete UUID")
+    return ChatGPTIdentity(unique_urls[0], identity_match.group(1).lower())
+
+
 def extract_chat_url(text: str) -> str | None:
-    return first_match(r"^(https?://(?:chat\.openai\.com|chatgpt\.com)/[^\s]+)\s*$", text, flags=re.MULTILINE)
+    if MARK_ZHAO_ROLE_HEADING_RE.search(text):
+        return extract_chatgpt_identity(text).url
+    return first_match(
+        r"^(https?://(?:chat\.openai\.com|chatgpt\.com)/[^\s]+)\s*$",
+        text,
+        flags=re.MULTILINE,
+    )
 
 
 def source_format_for(path: Path) -> str:
@@ -738,10 +787,75 @@ def count_assistant_turns(text: str) -> int:
 
 
 def strip_inactive_alternative_branch_details(text: str) -> str:
-    return re.sub(ALTERNATIVE_BRANCH_DETAILS_RE, "\n", text)
+    def replace(match: re.Match[str]) -> str:
+        attrs = match.group("attrs") or ""
+        summary = re.sub(r"<[^>]+>", "", match.group("summary") or "").strip()
+        if not summary.casefold().startswith("alternative branch:"):
+            return match.group(0)
+        if re.search(
+            r"(?:^|\s)open(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s]+))?(?=\s|$)",
+            attrs,
+            re.IGNORECASE,
+        ):
+            return match.group(0)
+        return "\n" * max(1, match.group(0).count("\n"))
+
+    return DETAILS_BLOCK_RE.sub(replace, text)
+
+
+def _strip_mark_timestamp(block: str, line_number: int) -> str:
+    lines = block.splitlines()
+    first_content_index = next((index for index, line in enumerate(lines) if line.strip()), None)
+    if first_content_index is None:
+        raise ValueError(f"line {line_number}: Mark Zhao message block is empty")
+    if not MARK_MESSAGE_TIMESTAMP_RE.fullmatch(lines[first_content_index]):
+        raise ValueError(
+            f"line {line_number}: Mark Zhao message heading is not followed by a recognized timestamp"
+        )
+    content = "\n".join(lines[first_content_index + 1 :]).strip()
+    if not content:
+        raise ValueError(f"line {line_number}: Mark Zhao message content is empty")
+    return content
+
+
+def count_mark_zhao_turns(text: str) -> tuple[int, int]:
+    active_text = strip_inactive_alternative_branch_details(text)
+    matches = list(MARK_ZHAO_ROLE_HEADING_RE.finditer(active_text))
+    if not matches:
+        return 0, 0
+    if MARKDOWN_ROLE_HEADING_RE.search(active_text):
+        raise ValueError("mixed Mark Zhao and USER/ASSISTANT role-heading profiles")
+    identity = extract_chatgpt_identity(text)
+    if identity.url is None or identity.conversation_uuid is None:
+        raise ValueError("Mark Zhao provenance header is missing one unambiguous ChatGPT Link field")
+
+    user_turns = 0
+    assistant_turns = 0
+    previous_role: str | None = None
+    for index, match in enumerate(matches):
+        label = match.group(1).lower()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(active_text)
+        _strip_mark_timestamp(active_text[match.end() : end], active_text.count("\n", 0, match.start()) + 1)
+        if label.startswith("thought"):
+            continue
+        role = "user" if label == "prompt" else "assistant"
+        if role == "user":
+            if previous_role == "user":
+                raise ValueError("Mark Zhao Prompt appeared before the prior prompt received a Response")
+            user_turns += 1
+        elif previous_role is None:
+            raise ValueError("Mark Zhao Response has no preceding Prompt")
+        elif previous_role != "assistant":
+            assistant_turns += 1
+        previous_role = role
+    if previous_role == "user":
+        raise ValueError("Mark Zhao transcript ends with a Prompt that has no Response")
+    return user_turns, assistant_turns
 
 
 def count_markdown_role_turns(text: str) -> tuple[int, int]:
+    if MARK_ZHAO_ROLE_HEADING_RE.search(text):
+        return count_mark_zhao_turns(text)
     active_text = strip_inactive_alternative_branch_details(text)
     user_turns = 0
     assistant_turns = 0

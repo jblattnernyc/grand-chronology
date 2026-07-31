@@ -12,6 +12,12 @@ Archived transcript files under `GC TEXT FILES` are immutable preservation recor
 
 The server opens the SQLite index in read-only mode and does not expose arbitrary SQL execution.
 
+## Transcript Format Compatibility
+
+Prompt-level retrieval preserves legacy text, Superpower Markdown, and local GPT-OSS/Ollama behavior and also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata header and timestamped `## Prompt:` / `## Response:` exchanges. For Mark files, one unambiguous source conversation URL and UUID are required. Legitimate response fragments remain attached to the preceding prompt; thoughts and closed inactive alternatives are excluded; open active branches remain included.
+
+Malformed, mixed, orphaned, incomplete, or identity-ambiguous Mark structures fail explicitly instead of shifting prompt-response associations. Parsing is read-only and preserves visible links, citations, Markdown, Unicode, and source bytes. Parser acceptance does not establish official status, factual correctness, source fidelity, or archival authorization.
+
 ## Optional Verifier-Backed Analysis
 
 The `gc_verify_transcript` tool is an optional, on-demand advisory capability. Its `PASS` or `FAIL` result describes how a selected Markdown file compares with the Verifier's current rules. The result does not determine session completion, archival classification, indexing, retention, or official status, and the absence of a Verifier-backed result is not a defect.
@@ -149,10 +155,10 @@ codex exec --ephemeral --skip-git-repo-check \
   "Use the grand_chronology MCP server. Call gc_get_index_metadata and report only the session_file_count and access_mode. Do not inspect the filesystem."
 ```
 
-Expected result as of July 9, 2026:
+Expected result as of July 31, 2026:
 
 ```text
-session_file_count: 428
+session_file_count: 432
 access_mode: read_only
 ```
 

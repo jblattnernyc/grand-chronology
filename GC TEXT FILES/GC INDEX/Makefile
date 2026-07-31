@@ -15,6 +15,7 @@ BUILDER := build_gc_text_index.py
 SCHEMA := gc_schema.sql
 QUERIES := gc_queries.sql
 GIT_GUARD := check_git_repository.py
+TRANSITION_VALIDATOR := validate_gpt56_transition.py
 CREDENTIAL_GUARD := check_committed_credentials.py
 GIT_RECOVERY := run_git_recovery_test.py
 
@@ -33,10 +34,12 @@ source-paths-check: ## Confirm that reproducible index source and documentation 
 	@test -f "$(SCHEMA)"
 	@test -f "$(QUERIES)"
 	@test -f "$(GIT_GUARD)"
+	@test -f "$(TRANSITION_VALIDATOR)"
 	@test -f "$(CREDENTIAL_GUARD)"
 	@test -f "$(GIT_RECOVERY)"
 	@test -f "test_build_gc_text_index.py"
 	@test -f "test_git_repository.py"
+	@test -f "test_validate_gpt56_transition.py"
 	@test -f "test_committed_credentials.py"
 	@test -f "test_git_recovery.py"
 	@test -f "AGENTS.md"
@@ -57,13 +60,14 @@ paths-check: source-paths-check database-paths-check ## Confirm source files and
 python-check: ## Compile-check the index builder.
 	@"$(PYTHON)" -m py_compile "$(BUILDER)"
 	@"$(PYTHON)" -m py_compile "$(GIT_GUARD)"
+	@"$(PYTHON)" -m py_compile "$(TRANSITION_VALIDATOR)"
 	@"$(PYTHON)" -m py_compile "$(CREDENTIAL_GUARD)"
 	@"$(PYTHON)" -m py_compile "$(GIT_RECOVERY)"
 	@printf "Python compile check passed.\n"
 
 .PHONY: test
 test: ## Run focused index-builder and Git-safeguard regression tests.
-	@"$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_committed_credentials.py test_git_recovery.py
+	@"$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_validate_gpt56_transition.py test_committed_credentials.py test_git_recovery.py
 
 .PHONY: git-scope-check
 git-scope-check: ## Reject forbidden, embedded, generated, or unexpectedly large tracked files.

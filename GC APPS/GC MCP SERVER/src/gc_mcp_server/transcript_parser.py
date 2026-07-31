@@ -13,7 +13,32 @@ ROLE_ASSISTANT = "assistant"
 _ROLE_HEADING_RE = re.compile(
     r"(?im)^\s*#{2,6}\s*(you|user|assistant|chatgpt|thoughts)\s*$"
 )
+_MARK_ROLE_HEADING_RE = re.compile(
+    r"(?im)^\s*#{2,6}\s*(prompt|response|thoughts?)\s*:\s*$"
+)
 _LEGACY_ROLE_RE = re.compile(r"(?im)^\s*>>\s*(USER|ASSISTANT):\s*")
+_MARK_MESSAGE_TIMESTAMP_RE = re.compile(
+    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M\s*$",
+    re.IGNORECASE,
+)
+_DETAILS_BLOCK_RE = re.compile(
+    r"(?is)<details\b(?P<attrs>[^>]*)>\s*<summary\b[^>]*>(?P<summary>.*?)</summary>.*?</details>"
+)
+_MARK_FOOTER_RE = re.compile(
+    r"(?s)\n*---\s*\nPowered by \[ChatGPT Exporter\]\(https://(?:www\.)?chatgptexporter\.com/?\)\s*$"
+)
+_CHATGPT_HEADER_LINK_RE = re.compile(
+    r"(?im)^\s*\*\*Link:\*\*\s*\[(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\]\(\1\)\s*$"
+)
+_CHATGPT_STANDALONE_URL_RE = re.compile(
+    r"(?im)^\s*(https://(?:chatgpt\.com|chat\.openai\.com)/(?:c|share)/"
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\s*$"
+)
+_CHATGPT_UUID_RE = re.compile(
+    r"/(?:c|share)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -33,6 +58,18 @@ class PromptPair:
     user_prompt: Optional[Message]
     assistant_response: Optional[Message]
     pairing_status: str
+
+
+@dataclass(frozen=True)
+class ChatGPTIdentity:
+    """Conservatively extracted source-conversation identity."""
+
+    url: Optional[str]
+    conversation_uuid: Optional[str]
+
+
+class TranscriptParseError(ValueError):
+    """Raised when transcript structure is malformed or ambiguous."""
 
 
 def _line_number(text: str, offset: int) -> int:
@@ -102,9 +139,102 @@ def _parse_legacy_roles(text: str) -> List[Message]:
     return messages
 
 
+def extract_chatgpt_identity(text: str) -> ChatGPTIdentity:
+    """Extract one source URL and UUID without following external links."""
+    header_urls = [match.group(1) for match in _CHATGPT_HEADER_LINK_RE.finditer(text)]
+    urls = header_urls or [match.group(1) for match in _CHATGPT_STANDALONE_URL_RE.finditer(text)]
+    unique_urls = list(dict.fromkeys(urls))
+    identities = {
+        match.group(1).lower()
+        for url in unique_urls
+        if (match := _CHATGPT_UUID_RE.search(url)) is not None
+    }
+    if len(unique_urls) > 1 or len(identities) > 1:
+        raise TranscriptParseError("multiple distinct ChatGPT source identities were found")
+    if not unique_urls:
+        return ChatGPTIdentity(None, None)
+    match = _CHATGPT_UUID_RE.search(unique_urls[0])
+    if match is None:
+        raise TranscriptParseError("ChatGPT source URL did not contain a complete UUID")
+    return ChatGPTIdentity(unique_urls[0], match.group(1).lower())
+
+
+def _strip_inactive_alternative_branches(text: str) -> str:
+    def replace(match: re.Match[str]) -> str:
+        attrs = match.group("attrs") or ""
+        summary = re.sub(r"<[^>]+>", "", match.group("summary") or "").strip()
+        if not summary.casefold().startswith("alternative branch:"):
+            return match.group(0)
+        if re.search(
+            r"(?:^|\s)open(?:\s*=\s*(?:\"[^\"]*\"|'[^']*'|[^\s]+))?(?=\s|$)",
+            attrs,
+            re.IGNORECASE,
+        ):
+            return match.group(0)
+        return "\n" * max(1, match.group(0).count("\n"))
+
+    return _DETAILS_BLOCK_RE.sub(replace, text)
+
+
+def _mark_content(text: str, match: re.Match[str], end: int) -> tuple[str, int]:
+    block = text[match.end() : end]
+    lines = block.splitlines()
+    first_index = next((index for index, line in enumerate(lines) if line.strip()), None)
+    heading_line = _line_number(text, match.start())
+    if first_index is None:
+        raise TranscriptParseError(f"line {heading_line}: Mark Zhao message block is empty")
+    if not _MARK_MESSAGE_TIMESTAMP_RE.fullmatch(lines[first_index]):
+        raise TranscriptParseError(
+            f"line {heading_line}: Mark Zhao message heading is not followed by a recognized timestamp"
+        )
+    content = "\n".join(lines[first_index + 1 :]).strip()
+    if not content:
+        raise TranscriptParseError(f"line {heading_line}: Mark Zhao message content is empty")
+    return content, _line_number(text, match.end()) + first_index + 1
+
+
+def _parse_mark_zhao_roles(text: str) -> List[Message]:
+    identity = extract_chatgpt_identity(text)
+    if identity.url is None or identity.conversation_uuid is None:
+        raise TranscriptParseError(
+            "Mark Zhao provenance header is missing one unambiguous ChatGPT Link field"
+        )
+    matches = list(_MARK_ROLE_HEADING_RE.finditer(text))
+    messages: List[Message] = []
+    for index, match in enumerate(matches):
+        label = match.group(1).lower()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(text)
+        content, line_start = _mark_content(text, match, end)
+        if label.startswith("thought"):
+            continue
+        role = ROLE_USER if label == "prompt" else ROLE_ASSISTANT
+        if index == len(matches) - 1 and role == ROLE_ASSISTANT:
+            content = _MARK_FOOTER_RE.sub("", content).strip()
+        if role == ROLE_USER and messages and messages[-1].role == ROLE_USER:
+            raise TranscriptParseError(
+                f"line {_line_number(text, match.start())}: Prompt appeared before the prior prompt received a Response"
+            )
+        if role == ROLE_ASSISTANT and not messages:
+            raise TranscriptParseError(
+                f"line {_line_number(text, match.start())}: Response has no preceding Prompt"
+            )
+        _append_message(messages, role, content, line_start)
+    if messages and messages[-1].role == ROLE_USER:
+        raise TranscriptParseError("final Prompt has no Response")
+    return messages
+
+
 def parse_transcript_messages(text: str) -> List[Message]:
     """Parse common Grand Chronology export formats into normalized messages."""
-    return _parse_markdown_roles(text) or _parse_legacy_roles(text)
+    active_text = _strip_inactive_alternative_branches(text)
+    has_mark = bool(_MARK_ROLE_HEADING_RE.search(active_text))
+    has_markdown = bool(_ROLE_HEADING_RE.search(active_text))
+    has_legacy = bool(_LEGACY_ROLE_RE.search(active_text))
+    if has_mark and (has_markdown or has_legacy):
+        raise TranscriptParseError("mixed Mark Zhao and legacy role-heading profiles")
+    if has_mark:
+        return _parse_mark_zhao_roles(active_text)
+    return _parse_markdown_roles(active_text) or _parse_legacy_roles(active_text)
 
 
 def get_prompt_pair(messages: List[Message], prompt_number: int) -> PromptPair:

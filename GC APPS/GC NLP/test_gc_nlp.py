@@ -152,6 +152,135 @@ It occurred in the protoplanetary disk around the young Sun.
         self.assertEqual(len(passages), 2)
         self.assertEqual([passage.prompt_text for passage in passages], ["First prompt?", "Second prompt?"])
 
+    def test_mark_zhao_messages_preserve_links_unicode_and_fragment_adjacency(self):
+        paragraphs = self.parse_fixture(
+            "mark.md",
+            """# Synthetic Session
+
+**User:** Test Researcher
+**Created:** 7/31/2026 09:00:00
+**Updated:** 7/31/2026 09:30:00
+**Exported:** 7/31/2026 09:31:00
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+
+## Prompt:
+7/31/2026, 9:00:00 AM
+
+What is a synthetic topic?
+
+## Response:
+7/31/2026, 9:00:01 AM
+
+First fragment with [a citation](https://example.org/é).
+
+## Response:
+7/31/2026, 9:00:02 AM
+
+Second fragment with Unicode: Ω.
+
+## Prompt:
+7/31/2026, 9:01:00 AM
+
+Could you please explain a synthetic topic in depth?
+
+## Response:
+7/31/2026, 9:01:01 AM
+
+Second answer.
+
+---
+Powered by [ChatGPT Exporter](https://www.chatgptexporter.com)
+""",
+        )
+        assistant = [paragraph for paragraph in paragraphs if paragraph.role == gc_nlp.ROLE_ASSISTANT]
+        self.assertEqual({paragraph.exchange_index for paragraph in assistant}, {1, 2})
+        self.assertTrue(all("7/31/2026" not in paragraph.text for paragraph in paragraphs))
+        self.assertTrue(any("https://example.org/é" in paragraph.text for paragraph in assistant))
+        self.assertTrue(any("Ω" in paragraph.text for paragraph in assistant))
+        self.assertNotIn("Powered by", " ".join(paragraph.text for paragraph in paragraphs))
+        first_exchange = [paragraph for paragraph in assistant if paragraph.exchange_index == 1]
+        self.assertTrue(all(paragraph.prompt_text == "What is a synthetic topic?" for paragraph in first_exchange))
+
+    def test_mark_zhao_inactive_branch_and_thoughts_are_excluded(self):
+        paragraphs = self.parse_fixture(
+            "mark-hidden.md",
+            """# Synthetic Session
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+
+## Prompt:
+7/31/2026, 9:00:00 AM
+What is a synthetic topic?
+
+## Thoughts:
+7/31/2026, 9:00:01 AM
+Hidden process.
+
+## Response:
+7/31/2026, 9:00:02 AM
+Visible response.
+
+<details>
+<summary>Alternative branch: Response: inactive</summary>
+## Response:
+7/31/2026, 9:00:03 AM
+Inactive branch response.
+</details>
+""",
+        )
+        combined = " ".join(paragraph.text for paragraph in paragraphs)
+        self.assertIn("Visible response", combined)
+        self.assertNotIn("Hidden process", combined)
+        self.assertNotIn("Inactive branch", combined)
+
+    def test_mark_zhao_malformed_and_ambiguous_structures_fail_explicitly(self):
+        with self.assertRaisesRegex(gc_nlp.TranscriptFormatError, "no preceding Prompt"):
+            self.parse_fixture(
+                "orphan.md",
+                """# Synthetic Session
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+## Response:
+7/31/2026, 9:00:00 AM
+Orphan response.
+""",
+            )
+        with self.assertRaisesRegex(gc_nlp.TranscriptFormatError, "mixed Mark Zhao"):
+            self.parse_fixture(
+                "mixed.md",
+                """## USER
+Legacy prompt.
+## Prompt:
+7/31/2026, 9:00:00 AM
+Mark prompt.
+                """,
+            )
+        with self.assertRaisesRegex(gc_nlp.TranscriptFormatError, "content is empty"):
+            self.parse_fixture(
+                "empty-response.md",
+                """# Synthetic Session
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+## Prompt:
+7/31/2026, 9:00:00 AM
+Synthetic prompt.
+## Response:
+7/31/2026, 9:00:01 AM
+""",
+            )
+        with self.assertRaisesRegex(gc_nlp.TranscriptFormatError, "Thoughts heading"):
+            self.parse_fixture(
+                "malformed-thoughts.md",
+                """# Synthetic Session
+**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)
+## Prompt:
+7/31/2026, 9:00:00 AM
+Synthetic prompt.
+## Thoughts:
+Missing timestamp.
+## Response:
+7/31/2026, 9:00:01 AM
+Synthetic response.
+""",
+            )
+
 
 class RelevanceAndCitationTests(unittest.TestCase):
     def test_embedding_relevance_requires_topical_support_or_strong_similarity(self):

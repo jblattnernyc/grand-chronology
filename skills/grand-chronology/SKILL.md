@@ -34,6 +34,8 @@ If a request would require changing an existing transcript, stop and propose a p
 
 Effective July 29, 2026, Mark Zhao / ChatGPTExporter.com version `6.8.1` is the adopted primary Grand Chronology individual-conversation Markdown exporter.
 
+GPT-5.6 is the transition boundary. Use Mark Zhao `6.8.1` as the default only for a separately authorized GPT-5.6 preservation export. Preserve earlier model generations under their historical exporter and filename conventions. Existing Mark tests and pilots are inactive historical evidence, not official preservation exports.
+
 **Status: ADOPTED — OPERATIONAL USE NOT YET AUTHORIZED**
 
 Adoption and documentation implementation do not authorize installation, activation, browser operation, ChatGPT access, a first production export, transcript placement, spreadsheet work, or SQLite-index work. Require separate owner authority before any operational step.
@@ -50,7 +52,7 @@ When later authority expressly covers an exporter operation:
 8. Do not create a public share link or open external citation links.
 9. Stage the raw `.md` file in a separately approved ordinary local, nonsymbolic, nonsynchronized location outside the repository and `GC TEXT FILES`.
 10. Record the original exporter filename, source title and conversation ID, exact version, export time, settings, byte count, and SHA-256 in a separate event record.
-11. Preserve the raw Markdown byte-for-byte and use the deterministic evidence and final transcript naming procedures in `GC_GUIDELINES.md`.
+11. Preserve the raw Markdown byte-for-byte and retain the exact workflow-emitted filename. Never reconstruct, normalize, retimestamp, slugify, or rename it.
 12. Require direct human source comparison before placement, including every response boundary, an interior anchor in every response, the five longest responses paragraph by paragraph, Prompt #35 and final summary or the applicable draft-final exchange, visible citations and links, complex content, fragments, branches, hidden-process leakage, and unresolved internal tokens.
 13. Keep failed, questionable, incomplete, or exporter-damaged outputs outside `GC TEXT FILES`. Never edit raw output, repeat a passing export, replace a transcript, or update a spreadsheet or index for a failed file.
 14. Treat placement, `.xlsx` entry, and SQLite indexing as later, separately authorized stages.
@@ -60,6 +62,8 @@ Pionxzh version `2.32.3` is the approved fallback candidate but must not be inst
 Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preservation exports. Preserve existing Superpower evidence and Verifier compatibility as historical records. Do not substitute any Superpower version without new controlled evidence and a new owner decision.
 
 A later Mark Zhao version must not be used until it passes a separately owner-authorized regression test and receives a new owner decision. Suspend operation after a version change, material ChatGPT-interface change, permission or disclosure change, identity mismatch, unexpected format or remote behavior, or mandatory review failure.
+
+The only planned transcript-replacement exception is the exact four-record GPT-5.6 population in `GC_GUIDELINES.md`. It remains unauthorized until a later owner decision supplies the required central manifest and operational authority. The closed validator must prove exact source/archive/successor relationships, the workflow-emitted filename, conversation and branch identity, base and protected branch, matching byte counts and SHA-256 values, controlled workbook filename and Notes changes, completed fidelity review, and four ordered one-conversation commits. Any collision, path escape, unlisted path, symlink, case-only ambiguity, mode-only change, checksum mismatch, unrelated change, or incomplete event fails. Never create the operational manifest or begin the transition merely because preparatory code exists.
 
 The archived OpenAI Export Stager remains ceased and inactive and must not be used. The Grand Chronology Verifier remains entirely optional and advisory.
 

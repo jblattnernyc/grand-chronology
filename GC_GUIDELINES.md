@@ -323,6 +323,21 @@ The adoption decision and operating controls are preserved in:
 
 Adoption does not itself authorize installation, activation, browser operation, ChatGPT access, a first production export, transcript placement, spreadsheet work, or SQLite-index work. Each operational phase requires separate owner authorization. Eligibility, adoption, installation, activation, and operational use are distinct states.
 
+GPT-5.6 is the exporter transition boundary. Beginning with GPT-5.6, Mark Zhao `6.8.1` is the default exporter for a separately authorized Grand Chronology preservation export. Earlier model generations retain their historical exporter and filename conventions unless a future universal conversion receives separate owner authorization. Existing Mark tests and pilots are inactive historical evidence and are not official preservation exports.
+
+For an accepted GPT-5.6 Mark export, preserve the exact filename emitted by the authorized workflow from download through active placement. Do not reconstruct, normalize, retimestamp, slugify, or rename it. Record that exact filename in the applicable event evidence and workbook. A filename collision, source-conversation or branch ambiguity, active-directory mismatch, checksum discrepancy, incomplete direct review, or uncertain repository identity is a mandatory stop condition.
+
+The only planned exception to ordinary transcript immutability is a later-authorized, manifest-bound replacement of these four GPT-5.6 Superpower records. Phase 2 preparation does not authorize the replacement, exporter operation, workbook update, index cutover, or creation of the central transition manifest.
+
+| Order | Existing active source | Conversation ID | Exact later archive destination | Approved active successor directory | Classification |
+|---:|---|---|---|---|---|
+| 1 | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/2026-7-11 15-15-47-Big_Bang_Explanation.md` | `6a529656-9908-83ea-9cc3-b15ee3efdb05` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC COSMOLOGY/2026-7-11 15-15-47-Big_Bang_Explanation.md` | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY` | Official |
+| 2 | `GC TEXT FILES/GC GPT-5.6/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md` | `6a5ae2cb-6884-83ea-963a-30f9786df86b` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md` | `GC TEXT FILES/GC GPT-5.6/GC MUSIC` | Official |
+| 3 | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/2026-7-16 14-53-4-Planck_Epoch_Explanation.md` | `6a592882-c6d4-83ea-8f4e-9676cbe94212` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC COSMOLOGY/2026-7-16 14-53-4-Planck_Epoch_Explanation.md` | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY` | Official |
+| 4 | `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md` | `6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md` | `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS` | Draft |
+
+The exceptional Git validator is fail-closed and consumes one later, separately authorized central four-entry manifest. It must prove the exact base revision and `main` target, owner authorization, the listed source and destination relationships, byte counts and SHA-256 values, byte-identical archived originals, exact workflow-emitted Mark filenames, source conversation and branch identity, controlled workbook filename and Notes changes, completed direct fidelity review, ordered one-conversation commits, and a complete event. Any collision, unlisted or escaping path, symlink, case-only ambiguity, mode-only change, checksum mismatch, unrelated change, incomplete event, or missing proof fails. Without those exact proofs, the ordinary immutability guard remains controlling.
+
 ### Exporter identity and version boundary
 
 For any later authorized operation:
@@ -377,19 +392,16 @@ When a separate owner authorization permits operation:
 5. Enable Mark Zhao only for the authorized operation.
 6. Export exactly one Markdown file to a newly created event directory in the approved staging root.
 7. Wait for download completion, then disable the extension immediately and record disablement.
-8. Before opening the file in an editor, confirm that it is a regular `.md` file and not a symbolic link; record the exporter-supplied filename, exact path, byte count, and SHA-256.
+8. Before opening the file in an editor, confirm that it is a regular `.md` file and not a symbolic link; record the exporter-supplied filename, exact path, byte count, and SHA-256, and confirm that the filename does not collide with an existing staged or active file.
 9. Preserve the raw Markdown byte-for-byte. Keep all provenance, review notes, and checksums in a separate export-event record.
-10. Rename the staged evidence file only after the initial checksum is recorded, and confirm that its bytes remain unchanged. Use:
-    `mark-zhao-6.8.1__chat-<full-conversation-id>__export-<YYYYMMDDTHHMMSSZ>__sha256-<full-64-character-hash>__<bounded-ascii-title-slug>.md`
+10. Retain the exact workflow-emitted filename. Do not rename, reconstruct, normalize, retimestamp, or derive a replacement filename.
 11. Conduct the direct human review described below while the exporter remains disabled.
 12. Classify the source session and obtain the required human acceptance before any placement.
-13. Derive the final transcript filename from the authoritative source-session timestamp. For an official session, retain:
-    `YYYY-M-D H-M-S-Topic_With_Underscores.md`
-14. Confirm that the exact destination does not exist, that the timestamp has not been reused, and that the pre-placement byte count and SHA-256 equal the initial values.
-15. Place only an accepted file in the correct authorized folder. Recalculate byte count and SHA-256 after placement and require exact identity.
-16. Treat the transcript as immutable immediately after placement.
-17. Update the corresponding `.xlsx` spreadsheet only after accepted placement and under separate workflow authority.
-18. Perform any SQLite-index work only after the transcript and spreadsheet stages and under the separate index workflow.
+13. Confirm source conversation and branch identity, the approved active directory, the absence of any exact or case-only collision, and equality of the pre-placement byte count and SHA-256 with the initial evidence.
+14. Place only an accepted file, under its exact workflow-emitted filename, in the correct authorized folder. Recalculate byte count and SHA-256 after placement and require exact identity.
+15. Treat the transcript as immutable immediately after placement.
+16. Update the corresponding `.xlsx` spreadsheet only after accepted placement and under separate workflow authority.
+17. Perform any SQLite-index work only after the transcript and spreadsheet stages and under the separate index workflow.
 
 ### Mandatory direct human review
 

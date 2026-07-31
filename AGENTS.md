@@ -131,13 +131,10 @@ Reference timestamp pattern:
 11. A recovery test must use only its program-created temporary directory, remove that directory afterward, and never infer authorization to commit, push, create tags, or modify GitHub settings.
 
 ## Filename Convention
-Use timestamp-leading filenames for official markdown sessions:
-`YYYY-M-D H-M-S-Topic_With_Underscores.md`
 
-Rules:
-1. Preserve original export filename if already compliant.
-2. Do not reuse filename timestamps.
-3. Use underscores in topic slug; avoid trailing punctuation.
+GPT-5.6 is the exporter and filename-policy transition boundary. For any later-authorized GPT-5.6 Mark Zhao `6.8.1` preservation export, retain the exact filename emitted by the authorized workflow. Do not reconstruct, normalize, retimestamp, slugify, or rename it. Earlier model generations retain their historical timestamp-leading filename conventions unchanged unless a future universal conversion is separately authorized.
+
+Stop on any filename collision, case-only ambiguity, source or branch identity uncertainty, or mismatch between the approved active directory and the exact workflow-emitted filename.
 
 ## Required Session Workflow
 1. Select a topic from the current research plan or established scholarly priorities.
@@ -163,6 +160,8 @@ Effective July 29, 2026, Mark Zhao / ChatGPTExporter.com version `6.8.1` is the 
 
 The adoption decision authorizes the synchronized documentation amendments. It does not authorize installation, activation, browser operation, ChatGPT access, a first production export, transcript placement, spreadsheet work, or SQLite-index work. Agents must not infer operational authority from adoption status.
 
+GPT-5.6 is the transition boundary, and Mark Zhao `6.8.1` is the default beginning with that generation. Earlier generations remain unchanged. Existing Mark tests and pilots are inactive historical evidence and do not count as official preservation exports.
+
 For any later separately authorized export operation:
 
 1. Use only version `6.8.1`, installed only from the official authorized Chrome Web Store distribution with extension ID `ilmdofdhpnhffldihboadndccenlnfll`; do not sideload.
@@ -176,13 +175,15 @@ For any later separately authorized export operation:
 9. Stage the download in a separately approved ordinary local directory outside the repository and `GC TEXT FILES`, not in a symbolic link or cloud-synchronized location.
 10. Record the exact conversation title and ID, exporter version, original filename, export time, browser and operating-system versions, settings, byte count, and SHA-256 in a separate event record.
 11. Preserve the raw Markdown byte-for-byte. Do not edit, normalize, annotate, repair, or add provenance to it.
-12. Use the collision-resistant staging evidence filename and retain the canonical final transcript filename defined in `GC_GUIDELINES.md`. Stop if any destination exists or a timestamp has been reused.
+12. Preserve the exact workflow-emitted filename throughout staging and any later-authorized placement. Do not reconstruct, normalize, retimestamp, or rename it. Stop on an exact or case-only collision.
 13. Require direct human comparison with the visible source before placement. Review the first and final messages, every response boundary, an interior anchor in every assistant response, the five longest responses paragraph by paragraph, Prompt #35 and final summary or the declared draft-final exchange, citations and visible links, complex content, fragments, branches, hidden process, and unresolved internal tokens.
-14. Recalculate byte count and SHA-256 after rename, after review, immediately before placement, and immediately after placement; require exact identity.
+14. Recalculate byte count and SHA-256 after review, immediately before placement, and immediately after placement; require exact identity.
 15. Keep failed, questionable, partial, or exporter-damaged outputs outside `GC TEXT FILES`; never correct them in place.
 16. Do not repeat a passing export. A failure-related repeat requires applicable authority, preservation of both files, separate provenance, and direct comparison. A first failure followed by an apparent pass requires an independently authorized reference and owner disposition.
 17. Treat transcript placement, `.xlsx` entry, and SQLite indexing as later, separately authorized stages. Do not add exporter-provenance fields or change schemas without separate authorization.
 18. Treat the transcript as immutable immediately after authorized placement.
+
+The only planned replacement exception is the exact four-record GPT-5.6 population listed in `GC_GUIDELINES.md`: Big Bang, Musical Protolanguage Theory, Planck Epoch, and the Battles of Lexington and Concord draft. The last record must remain a draft. The exception requires a later owner authorization and one closed central four-entry manifest proving the exact source, archive, active successor, conversation and branch identity, checksums, controlled workbook filename and Notes changes, and completed fidelity review. The ordinary immutability safeguard remains controlling without that proof. Any collision, unlisted or escaping path, symlink, case-only ambiguity, mode-only change, checksum mismatch, wrong base or branch, unrelated change, or incomplete event must fail. Phase 2 does not authorize creation of that operational manifest or any migration action.
 
 Pionxzh version `2.32.3` is the approved fallback candidate, but installation, Tampermonkey use, activation, and operation require a separate owner decision. Mark Zhao unavailability or failure does not activate the fallback automatically.
 

@@ -29,6 +29,7 @@ MCP := $(MCP_DIR)/run_gc_mcp_server.py
 
 INDEX_DIR := $(ROOT)/GC TEXT FILES/GC INDEX
 INDEX_GIT_GUARD := $(INDEX_DIR)/check_git_repository.py
+INDEX_TRANSITION_VALIDATOR := $(INDEX_DIR)/validate_gpt56_transition.py
 INDEX_CREDENTIAL_GUARD := $(INDEX_DIR)/check_committed_credentials.py
 INDEX_GIT_RECOVERY := $(INDEX_DIR)/run_git_recovery_test.py
 RECOVERY_ALLOW_SOURCE_CHANGES ?= 0
@@ -82,6 +83,7 @@ paths-check: ## Confirm that active project files and application entry points e
 	@test -f "$(INDEX_DIR)/USER_GUIDE.md"
 	@test -f "$(INDEX_DIR)/CHANGELOG.md"
 	@test -f "$(INDEX_GIT_GUARD)"
+	@test -f "$(INDEX_TRANSITION_VALIDATOR)"
 	@test -f "$(INDEX_CREDENTIAL_GUARD)"
 	@test -f "$(INDEX_GIT_RECOVERY)"
 	@test -f "$(RUNNER)"

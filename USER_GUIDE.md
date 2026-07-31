@@ -183,6 +183,8 @@ This adoption does not itself authorize installation, browser or extension opera
 GC ARCHIVE/GC 2026/GC MARK ZHAO CHATGPT EXPORTER ADOPTION DECISION - 2026-07-29.md
 ```
 
+GPT-5.6 is the transition boundary. Mark Zhao `6.8.1` is the default beginning with GPT-5.6; earlier generations retain their historical exporter and filename conventions. Existing Mark tests and pilots remain inactive historical evidence rather than official preservation exports.
+
 ### Pre-export authority and environment
 
 Before any separately authorized operation:
@@ -224,9 +226,8 @@ When operation is separately authorized:
 7. Record the exporter-supplied filename and exact initial path.
 8. Record the conversation title and ID, exporter version, export start and completion times, browser and operating-system versions, settings, byte count, and SHA-256 in a separate event record.
 9. Preserve the raw Markdown byte-for-byte. Do not add provenance, correct text, normalize Markdown, or allow an editor to autosave it.
-10. After recording the initial checksum, use the collision-resistant evidence name:
-    `mark-zhao-6.8.1__chat-<full-conversation-id>__export-<YYYYMMDDTHHMMSSZ>__sha256-<full-64-character-hash>__<bounded-ascii-title-slug>.md`
-11. Recalculate byte count and SHA-256 after any rename and require exact identity.
+10. Preserve the exact workflow-emitted filename. Do not reconstruct, normalize, retimestamp, slugify, or rename it.
+11. Stop on an exact or case-only filename collision, source-conversation or branch ambiguity, active-directory mismatch, or checksum discrepancy.
 
 ### Mandatory human review
 
@@ -251,10 +252,9 @@ Any anomaly or reviewer uncertainty requires complete review of the affected res
 Only a file that passes every applicable gate may proceed to a separately authorized placement step. Before placement:
 
 1. classify the source session as official, extra chat, draft, protocol error, or other supplementary material;
-2. derive the final filename from the authoritative source-session timestamp;
-3. retain the official naming form:
-   `YYYY-M-D H-M-S-Topic_With_Underscores.md`
-4. confirm that the exact destination does not exist and the timestamp has not been reused;
+2. retain the exact filename emitted by the authorized Mark workflow;
+3. confirm the source conversation and branch identity and the approved active directory;
+4. confirm that neither an exact nor a case-only destination collision exists;
 5. confirm that the pre-placement byte count and SHA-256 match the initial raw values; and
 6. obtain the required human acceptance.
 
@@ -262,13 +262,9 @@ Recalculate byte count and SHA-256 after placement. After a transcript has been 
 
 Update the corresponding `.xlsx` spreadsheet only after accepted placement and under separate workflow authority. Perform SQLite-index work only after the transcript and spreadsheet stages and under the separate index workflow.
 
-The filename should follow the timestamp-leading convention:
+The exact workflow-emitted filename is both the recorded exporter filename and, after separately authorized acceptance and placement, the active GPT-5.6 transcript filename. Earlier model generations retain their historical timestamp-leading filenames.
 
-```text
-YYYY-M-D H-M-S-Topic_With_Underscores.md
-```
-
-Preserve an original exporter filename in the event record. Use it as the final transcript filename only when it is already compliant with the canonical convention and all collision checks pass.
+The only planned replacement exception concerns the four GPT-5.6 Superpower records listed exactly in `GC_GUIDELINES.md`. Big Bang, Musical Protolanguage Theory, and Planck Epoch retain official classifications; Battles of Lexington and Concord remains a draft. Any later event requires separate owner authorization and the central four-entry transition manifest. The fail-closed validator requires the exact source, archive, successor directory and filename, source and branch identity, base and `main` branch, byte counts, SHA-256 values, controlled workbook filename and Notes changes, completed fidelity review, and four ordered one-conversation commits. Without every proof, ordinary immutability remains in force. Phase 2 does not authorize exporter use, manifest creation, transcript replacement, workbook work, index cutover, or migration.
 
 After the exported transcript has been placed under `GC TEXT FILES`, do not modify, overwrite, rename, move, or delete that archived transcript file. Corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation.
 

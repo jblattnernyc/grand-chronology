@@ -19,6 +19,19 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 
 - Confirmed the renamed builder path, recreated local builder environment, Verifier regression tests, and project-level non-packaging checks pass.
 
+## [2.5.0] - 2026-07-31
+
+### Added
+
+- Added backward-compatible parsing for the verified Mark Zhao / ChatGPTExporter.com `6.8.1` heading, timestamp, and exchange structure.
+- Added conservative extraction of one unambiguous source conversation URL and UUID.
+- Added synthetic regression coverage for Mark prompt-response adjacency, legitimate response fragments, visible links and Unicode, thoughts, inactive and active branches, malformed structures, and mixed-format refusal.
+
+### Changed
+
+- Preserved legacy text, Superpower Markdown, and local GPT-OSS/Ollama behavior while making malformed or ambiguous Mark structures explicit document failures.
+- Clarified that parser acceptance and Verifier `PASS` do not prove official status, factual correctness, or fidelity to the visible source conversation.
+
 ## [2.4.3] - 2026-07-10
 
 ### Fixed

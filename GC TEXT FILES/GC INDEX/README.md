@@ -27,8 +27,10 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `build_gc_text_index.py` | Rebuild script that scans `GC TEXT FILES` and recreates the database. |
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
 | `check_git_repository.py` | Enforces the private repository boundary and append-only preservation for archived transcripts and `GC ARCHIVE`. |
+| `validate_gpt56_transition.py` | Fail-closed validator for the single later-authorized, central-manifest-bound four-record GPT-5.6 transition. It is not an operational manifest or migration tool. |
 | `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with exact reviewed false-positive digests. |
 | `test_git_repository.py` | Focused regression tests for Git scope and preservation safeguards. |
+| `test_validate_gpt56_transition.py` | Synthetic passing and refusal tests for the closed exceptional validator. |
 | `test_committed_credentials.py` | Focused regression tests for credential detection and allowlist precision. |
 | `run_git_recovery_test.py` | Runs the explicit private-repository temporary recovery-clone validation. |
 | `test_git_recovery.py` | Network-independent regression tests for recovery safety and validation logic. |
@@ -80,6 +82,7 @@ The builder parses both current Markdown metadata and older text-file convention
 - Current Markdown role markers from `##` through `######`, including `USER`, `YOU`, `ASSISTANT`, `CHATGPT`, and `THOUGHTS`.
 - `THOUGHTS` sections and consecutive assistant fragments are normalized for turn-count purposes.
 - Inactive Superpower `<details>` blocks whose summary begins `Alternative branch:` are excluded from primary active-path turn counts; active `<details open>` current-branch material remains countable.
+- Verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata headers and timestamped `## Prompt:` / `## Response:` exchanges. One unambiguous source conversation URL and UUID are required; consecutive response fragments retain prompt adjacency; thoughts and closed inactive alternatives are excluded; open active branches remain included.
 - `>> USER:` / `>> ASSISTANT:` turn markers.
 - `TITLE OF CONVERSATION`, `AI-GENERATED TITLE`, and `AUTO-GENERATED CONVERSATION TITLE`.
 - `ASSISTANT:`, `AI:`, `USER:`, and selected assistant-generated bullet summaries of those fields.
@@ -88,6 +91,8 @@ The builder parses both current Markdown metadata and older text-file convention
 - Split legacy timestamp blocks where the final assistant echo places RFC 2822, ISO 8601, and Unix values on separate lines.
 
 The index does not rewrite source transcripts. If a legacy file does not contain a user name or AI-generated title in any parseable form, the database leaves that field blank and records the omission in `notes`.
+
+Mixed legacy/Mark role structures, orphan responses, missing Mark message timestamps, final prompts without responses, and ambiguous Mark conversation identities fail explicitly. Visible citations, links, Markdown, Unicode, and exact source bytes remain in `body_text`. Parser acceptance does not establish official status, factual correctness, or fidelity to the visible source conversation.
 
 ## Timestamp Classification Scope
 
@@ -149,7 +154,7 @@ Current build metadata:
 | Field | Current value |
 |---|---|
 | `schema_version` | `4` |
-| `extraction_rules_version` | `2026-07-07.1` |
+| `extraction_rules_version` | `2026-07-31.1` |
 
 ## Makefile Shortcuts
 
@@ -183,6 +188,12 @@ Common targets:
 | `clean` | Remove disposable local cache and SQLite sidecar files. |
 
 The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. See the root `GIT_RECOVERY.md` for the complete procedure.
+
+## Closed GPT-5.6 Transition Safeguard
+
+The ordinary `immutability` command remains the default and is unchanged in effect. The pre-push hook and CI use `immutability-or-gpt56-transition`: nontransition changes pass under the ordinary rules, while a prohibited transcript change, reserved transition-manifest path, or transition trailer is considered exceptional only when the head commit contains exactly one manifest trailer and one later-authorization trailer. The referenced central JSON manifest must use the closed schema and exact four-entry population implemented in `validate_gpt56_transition.py`.
+
+The validator requires the exact approved base and `main` target, a checksum-bound owner-authorization record present at the base, exact source/archive/active-successor relationships, byte counts and SHA-256 values, byte-identical archived originals, exact Mark Zhao `6.8.1` workflow filenames, source conversation and branch evidence, completed direct fidelity review, controlled workbook filename and Notes cells, and exactly four linear, ordered one-conversation commits. Repeated or net-zero intermediate changes, collisions, unlisted or escaping paths, symlinks, case-only ambiguity, mode-only changes, checksum mismatches, unrelated changes, incomplete events, malformed manifests, and missing or duplicate evidence fail. There is no environment bypass or fallback. Phase 2 creates no operational manifest and authorizes no exporter operation, workbook change, transcript replacement, index cutover, or migration.
 
 ## Basic Validation
 

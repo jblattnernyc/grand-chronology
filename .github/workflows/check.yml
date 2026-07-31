@@ -37,16 +37,18 @@ jobs:
       - name: Check transcript immutability on pull requests
         if: github.event_name == 'pull_request'
         run: >-
-          python3 "GC TEXT FILES/GC INDEX/check_git_repository.py" immutability
+          python3 "GC TEXT FILES/GC INDEX/check_git_repository.py" immutability-or-gpt56-transition
           --base "${{ github.event.pull_request.base.sha }}"
           --head "${{ github.event.pull_request.head.sha }}"
+          --branch main
 
       - name: Check transcript immutability on pushes
         if: github.event_name == 'push' && github.event.before != '0000000000000000000000000000000000000000'
         run: >-
-          python3 "GC TEXT FILES/GC INDEX/check_git_repository.py" immutability
+          python3 "GC TEXT FILES/GC INDEX/check_git_repository.py" immutability-or-gpt56-transition
           --base "${{ github.event.before }}"
           --head "${{ github.sha }}"
+          --branch main
 
       - name: Confirm checks did not modify tracked files
         run: git diff --exit-code

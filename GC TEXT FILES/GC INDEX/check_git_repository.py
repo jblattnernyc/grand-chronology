@@ -4,10 +4,17 @@
 from __future__ import annotations
 
 import argparse
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
+
+from validate_gpt56_transition import (
+    MANIFEST_PATH_RE,
+    TransitionValidationError,
+    validate_transition,
+)
 
 
 TEXT_ROOT = "GC TEXT FILES/"
@@ -49,6 +56,10 @@ GENERATED_REPORT_NAMES = {
     "audit_summary.pdf",
     "run_log.txt",
 }
+
+TRANSITION_MANIFEST_TRAILER = "Grand-Chronology-Transition-Manifest"
+TRANSITION_AUTHORIZATION_TRAILER = "Grand-Chronology-Transition-Authorization"
+TRAILER_RE = re.compile(r"^([A-Za-z0-9-]+):[ \t]*(\S(?:.*\S)?)?[ \t]*$")
 
 
 @dataclass(frozen=True)
@@ -221,6 +232,75 @@ def check_immutability(base: str | None, head: str) -> int:
     return 0
 
 
+def commit_trailers(head: str) -> dict[str, list[str]]:
+    message = run_git(["show", "-s", "--format=%B", head]).decode(
+        "utf-8", errors="replace"
+    )
+    trailers: dict[str, list[str]] = {}
+    for line in message.splitlines():
+        match = TRAILER_RE.fullmatch(line)
+        if match:
+            trailers.setdefault(match.group(1), []).append(match.group(2) or "")
+    return trailers
+
+
+def check_immutability_or_transition(base: str, head: str, branch: str) -> int:
+    changes = ranged_changes(base, head)
+    violations, transcript_additions, archive_additions = preservation_violations(
+        changes
+    )
+    transition_manifest_changes = [
+        change
+        for change in changes
+        if any(
+            path is not None and MANIFEST_PATH_RE.fullmatch(path)
+            for path in (change.old_path, change.new_path)
+        )
+    ]
+    trailers = commit_trailers(head)
+    manifest_values = trailers.get(TRANSITION_MANIFEST_TRAILER, [])
+    authorization_values = trailers.get(TRANSITION_AUTHORIZATION_TRAILER, [])
+    has_transition_trailers = bool(manifest_values or authorization_values)
+    if not violations and not transition_manifest_changes and not has_transition_trailers:
+        print(
+            "Preservation immutability check passed; "
+            f"permitted transcript additions: {transcript_additions}; "
+            f"permitted historical-archive additions: {archive_additions}."
+        )
+        return 0
+
+    if len(manifest_values) != 1 or len(authorization_values) != 1:
+        if violations:
+            print("Preservation immutability violations:", file=sys.stderr)
+            for violation in violations:
+                print(f"  {violation}", file=sys.stderr)
+        print(
+            "A reserved GPT-5.6 transition manifest or trailer is present, but "
+            "the exact two transition trailers are absent or ambiguous; ordinary "
+            "preservation rules remain controlling.",
+            file=sys.stderr,
+        )
+        return 1
+
+    try:
+        validate_transition(
+            Path.cwd(),
+            manifest_values[0],
+            authorization_values[0],
+            base,
+            head,
+            branch,
+        )
+    except TransitionValidationError as exc:
+        print(f"Exceptional GPT-5.6 transition validation failed: {exc}", file=sys.stderr)
+        return 1
+    print(
+        "Exceptional GPT-5.6 four-file transition validation passed; "
+        "ordinary preservation rules remain unchanged for every other change."
+    )
+    return 0
+
+
 def check_scope(max_file_bytes: int) -> int:
     paths = split_nul(run_git(["ls-files", "-z"]))
     violations: list[str] = []
@@ -268,6 +348,14 @@ def build_parser() -> argparse.ArgumentParser:
     immutability.add_argument("--base", help="Base Git revision; omit to inspect staged changes")
     immutability.add_argument("--head", default="HEAD", help="Head revision used with --base")
 
+    transition = subparsers.add_parser(
+        "immutability-or-gpt56-transition",
+        help="Apply ordinary immutability or the single closed GPT-5.6 transition exception",
+    )
+    transition.add_argument("--base", required=True, help="Exact transition base Git revision")
+    transition.add_argument("--head", required=True, help="Transition head Git revision")
+    transition.add_argument("--branch", required=True, help="Protected target branch")
+
     scope = subparsers.add_parser("scope", help="Reject forbidden or unexpectedly large tracked files")
     scope.add_argument("--max-file-bytes", type=int, default=DEFAULT_MAX_FILE_BYTES)
     return parser
@@ -278,8 +366,10 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.command == "immutability":
             return check_immutability(args.base, args.head)
+        if args.command == "immutability-or-gpt56-transition":
+            return check_immutability_or_transition(args.base, args.head, args.branch)
         return check_scope(args.max_file_bytes)
-    except (RuntimeError, ValueError) as exc:
+    except (RuntimeError, TransitionValidationError, ValueError) as exc:
         print(f"Git repository check failed: {exc}", file=sys.stderr)
         return 2
 

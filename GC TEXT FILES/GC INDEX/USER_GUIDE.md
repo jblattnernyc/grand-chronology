@@ -36,6 +36,8 @@ It contains:
 | `gc_queries.sql` | Saved query companion for recurring inventory, audit, search, and review tasks. |
 | `build_gc_text_index.py` | Rebuild script that scans session files and recreates the database. |
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
+| `validate_gpt56_transition.py` | Closed, fail-closed validator for the separately authorized future four-record GPT-5.6 transition; not a migration tool or operational manifest. |
+| `test_validate_gpt56_transition.py` | Synthetic passing and refusal coverage for the exceptional validator. |
 | `check_git_repository.py` | Private-repository scope and append-only preservation safeguard. |
 | `check_committed_credentials.py` | High-confidence committed and staged credential scanner. |
 | `test_git_repository.py` | Regression tests for Git scope and preservation safeguards. |
@@ -237,6 +239,8 @@ The `user_turns` and `assistant_turns` fields record deterministic active-path c
 
 For Markdown exports, the indexer recognizes role headings from `##` through `######`, including `USER`, `YOU`, `ASSISTANT`, `CHATGPT`, and `THOUGHTS`.
 
+It also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata header and timestamped `## Prompt:` / `## Response:` exchanges. A Mark file must contain one unambiguous header conversation URL and UUID. Legitimate consecutive response fragments stay associated with one prompt; thoughts and closed inactive alternatives are excluded; open active branches remain included. Mixed, malformed, orphaned, incomplete, or identity-ambiguous structures fail explicitly instead of shifting exchanges.
+
 Turn-count normalization rules:
 
 - `THOUGHTS` sections are ignored for protocol turn counts.
@@ -245,6 +249,14 @@ Turn-count normalization rules:
 - Active `<details open>` current-branch material remains part of the countable transcript sequence.
 
 The source transcript text is not rewritten. The normalized counts are derived catalog fields used for audit and search.
+
+Visible citations, links, Markdown, Unicode, and exact source bytes remain in the physical-file-centered catalog. Parser acceptance does not prove official status, factual correctness, source fidelity, or archival authorization. The schema remains version `4`; no logical-session, rendition, preferred-rendition, migration-event, or historical-retrieval tables are used.
+
+## Exceptional GPT-5.6 Git Safeguard
+
+The ordinary Git immutability guard remains the default. A future replacement of the exact four GPT-5.6 records named in `GC_GUIDELINES.md` can be considered only through the separate fail-closed validator, a later owner authorization, and one exact central four-entry manifest. That manifest does not exist as part of Phase 2.
+
+The validator requires the exact base revision and protected `main` branch, owner-authorization evidence, source and branch identity, exact source/archive/successor paths, byte counts and SHA-256 values, byte-identical archived originals, the exact workflow-emitted Mark filename, controlled workbook filename and Notes changes, completed direct review, and exactly four linear, ordered one-conversation commits. A reserved transition-manifest path or trailer cannot pass as an ordinary addition. Any missing proof, repeated or net-zero intermediate change, collision, path escape, unlisted path, symlink, case-only ambiguity, mode-only change, checksum mismatch, unrelated change, or incomplete event fails. The safeguard provides no generic bypass, permissive environment flag, or silent fallback and does not authorize an exporter, migration, workbook operation, or index cutover.
 
 ## Interpreting Timestamp Conventions
 

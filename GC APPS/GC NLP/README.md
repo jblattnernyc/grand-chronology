@@ -36,7 +36,7 @@ make clean-preview
 
 ## Usage
 
-Examples assume commands are run from the Grand Chronology repository root. `GC GPT-5.6` is the current model-generation tree; because it does not yet contain a Markdown transcript, the examples use `GC GPT-5.5` as the latest populated template-conforming sample set. `GC GPT-5.2` files remain useful legacy clean-export examples.
+Examples assume commands are run from the Grand Chronology repository root. `GC GPT-5.6` is the current model-generation tree. The examples retain stable `GC GPT-5.5` template-conforming and `GC GPT-5.2` legacy clean-export sample paths.
 
 Default (file picker + interactive questions):
 
@@ -93,8 +93,10 @@ GC_NLP_OUTPUT=json python3 "GC APPS/GC NLP/gc_nlp.py" \
 
 ## Notes
 
-- Role parsing recognizes exact `## USER` and `## ASSISTANT` headings in current Markdown exports. A content heading such as `## User-Friendly Operation` remains part of the assistant response.
+- Role parsing recognizes exact legacy Markdown role headings from levels 2 through 6 and the verified Mark Zhao `6.8.1` timestamped `## Prompt:` / `## Response:` exchange structure. A content heading such as `## User-Friendly Operation` remains part of the assistant response.
 - Legacy text exports using `>> USER:` and `>> ASSISTANT:` are also supported.
+- For Mark files, one unambiguous header conversation URL and UUID are required; legitimate consecutive response fragments remain associated with one prompt, thoughts and closed inactive alternatives are excluded, and open active branches remain included.
+- Mixed, malformed, orphaned, incomplete, or identity-ambiguous Mark structures fail explicitly. Visible citations, links, Markdown, and Unicode remain intact in parsed passages. Parser acceptance does not prove official status, factual correctness, or source fidelity.
 - Each assistant passage retains its chronological exchange number and preceding user prompt. Retrieval searches the prompt and response together; citations display the response passage and its associated prompt.
 - A response is produced only when the selected files meet a backend-specific relevance threshold. Otherwise, the tool reports `No sufficiently relevant evidence was found in the selected files.` and does not attach misleading citations.
 - Every passage used to compose an answer is included in the source list; sources are not truncated to a fixed five-citation limit.

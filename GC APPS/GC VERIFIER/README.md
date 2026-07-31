@@ -70,7 +70,7 @@ chmod +x build_all.sh
 Outputs:
 
 - `dist/Grand Chronology Verifier.app`
-- `dist/Grand Chronology Verifier 2.4.3.dmg`
+- `dist/Grand Chronology Verifier 2.5.0.dmg`
 
 The full build opens only the completed, verified DMG and waits for you to drag the app into Applications. Press Enter in Terminal after the drag-and-drop step is complete.
 
@@ -129,6 +129,12 @@ Normalization behavior:
 - The advisory PASS/FAIL result uses the normalized 35 USER / 35 ASSISTANT sequence.
 - Reports and exports include raw USER, ASSISTANT, and THOUGHTS block counts, ignored inactive alternative-branch counts, and assistant merge counts.
 - All active `<details open>` material remains part of the analyzed sequence.
+
+## Mark Zhao 6.8.1 exports
+
+The Verifier also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` structure: a metadata header with one conservative ChatGPT conversation link, followed by timestamped `## Prompt:` and `## Response:` exchanges. Consecutive response fragments remain attached to the same prompt; `## Thoughts:` material and closed inactive `Alternative branch:` details are excluded, while open active branches remain included. The source URL and UUID are extracted only when the header identity is unambiguous.
+
+Mixed legacy and Mark role structures, orphan responses, missing exchange timestamps, incomplete final prompts, and ambiguous header identities cause an explicit parser failure. Parsing is read-only: visible citations, links, Markdown, Unicode, and transcript bytes are preserved. Parser acceptance and Verifier `PASS` remain advisory structural results; neither proves official status, factual correctness, or fidelity to the visible source conversation.
 
 ## Output artifacts
 
@@ -210,7 +216,7 @@ VENV_PYTHON="/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3" RECREATE_V
 DMG does not open:
 
 ```bash
-open "dist/Grand Chronology Verifier 2.4.3.dmg"
+open "dist/Grand Chronology Verifier 2.5.0.dmg"
 ```
 
 Running from source shows `AttributeError: 'NoneType' object has no attribute 'Tk'`:

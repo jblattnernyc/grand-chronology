@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-07-31
+
+- Added backward-compatible Mark Zhao / ChatGPTExporter.com `6.8.1` parsing for the verified metadata header and timestamped Prompt/Response exchange structure.
+- Added conservative source conversation URL and UUID extraction; response-fragment coalescing; thought and inactive-branch exclusion; active-branch preservation; and explicit refusal of mixed, malformed, orphaned, incomplete, or ambiguous structures.
+- Added synthetic regression coverage without copying private transcript content and preserved legacy text, Superpower Markdown, local GPT-OSS/Ollama, visible-link, Markdown, Unicode, and prompt-adjacency behavior.
+- Advanced the package version to `0.2.0`; parser acceptance remains read-only and does not prove official status, factual correctness, source fidelity, or archival authorization.
+
 ## 2026-07-23
 
 - Clarified that Verifier-backed MCP analysis is optional and on demand.

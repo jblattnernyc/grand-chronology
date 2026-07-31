@@ -17,17 +17,20 @@ mamba activate gc-nlp
 python3 "GC APPS/GC NLP/gc_nlp.py"
 ```
 
-Examples assume commands are run from the Grand Chronology repository root. `GC GPT-5.6` is the current model-generation tree; because it does not yet contain a Markdown transcript, the examples use `GC GPT-5.5` as the latest populated template-conforming sample set. `GC GPT-5.2` files remain useful legacy clean-export examples.
+Examples assume commands are run from the Grand Chronology repository root. `GC GPT-5.6` is the current model-generation tree. The examples retain stable `GC GPT-5.5` template-conforming and `GC GPT-5.2` legacy clean-export sample paths.
 
 ## How It Works
 
 - You select one or more GC transcript files.
-- The tool recognizes exact `## USER` / `## ASSISTANT` Markdown roles and legacy `>> USER:` / `>> ASSISTANT:` text roles.
+- The tool recognizes legacy Markdown role headings, legacy `>> USER:` / `>> ASSISTANT:` text roles, and the verified Mark Zhao `6.8.1` timestamped `## Prompt:` / `## Response:` structure.
+- Mark parsing requires one unambiguous header conversation URL and UUID, preserves legitimate response fragments with their prompt, excludes thoughts and closed inactive branches, and retains open active branches. Malformed, mixed, or ambiguous structures fail explicitly.
 - It retains the user prompt and chronological exchange number associated with every assistant passage.
 - It splits assistant responses into passages and ranks the combined prompt-response context by relevance.
 - It generates a concise multi-sentence summary grounded in those passages.
 - It prints citations with file name, section, and a snippet.
 - If the evidence is below the retrieval backend's relevance threshold, it returns an explicit insufficient-evidence message instead of an off-topic answer.
+
+Parsing does not rewrite the selected transcript; visible links, citations, Markdown, and Unicode remain available to retrieval. Parser acceptance does not prove official status, factual correctness, source fidelity, or archival authorization.
 
 ## Usage Patterns (No Flags)
 

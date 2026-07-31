@@ -44,6 +44,7 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 7. Keep documentation synchronized with user-facing behavior.
 8. Use formal, professional American English in documentation and changelog entries.
 9. Treat tracked `GC ARCHIVE` files as append-only historical evidence. Git-safeguard work may checksum and validate them but must not modify, rename, move, or delete them.
+10. Keep the ordinary immutability guard controlling by default. Never broaden the GPT-5.6 exceptional validator beyond its exact four-entry population, required central manifest, protected branch, identity, review, checksum, workbook, path, and commit proofs.
 
 ## File Responsibilities
 
@@ -56,8 +57,10 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `Makefile` | Provides local maintenance, validation, and cleanup commands. |
 | `.gitignore` | Excludes the reproducible generated catalog and transient local artifacts while keeping canonical source visible. |
 | `check_git_repository.py` | Enforces private-repository scope and append-only preservation for archived transcripts and `GC ARCHIVE`. |
+| `validate_gpt56_transition.py` | Enforces the closed, later-authorized central-manifest exception for exactly four GPT-5.6 records; it does not perform migration. |
 | `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with a narrow digest allowlist for reviewed false positives. |
 | `test_git_repository.py` | Tests Git scope and transcript safeguards. |
+| `test_validate_gpt56_transition.py` | Uses synthetic records to prove the exact transition pass and every refusal class. |
 | `test_committed_credentials.py` | Tests credential detection and exact false-positive handling. |
 | `run_git_recovery_test.py` | Creates, validates, and removes an isolated recovery clone of the private repository. |
 | `test_git_recovery.py` | Tests recovery safety and validation logic without using the network. |

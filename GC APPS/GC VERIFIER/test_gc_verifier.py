@@ -50,6 +50,23 @@ def build_markdown(messages, heading_level=2):
     return "\n\n".join(parts).rstrip() + "\n"
 
 
+def build_mark_zhao(messages):
+    parts = [
+        "# Synthetic Grand Chronology Session",
+        "**User:** Test Researcher  ",
+        "**Created:** 7/31/2026 09:00:00  ",
+        "**Updated:** 7/31/2026 10:00:00  ",
+        "**Exported:** 7/31/2026 10:05:00  ",
+        "**Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555]"
+        "(https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)  ",
+    ]
+    for index, message in enumerate(messages, 1):
+        heading = "## Prompt:" if message["role"] == "user" else "## Response:"
+        parts.extend([heading, f"7/31/2026, 9:{index % 60:02d}:00 AM", message["content"]])
+    parts.extend(["---", "Powered by [ChatGPT Exporter](https://www.chatgptexporter.com)"])
+    return "\n\n".join(parts).rstrip() + "\n"
+
+
 def build_chatgpt_prompt_35():
     return f"""[THE BIG BANG]
 
@@ -230,6 +247,89 @@ What were the causes of the Big Bang?
         self.assertEqual(report.user_count, 36)
         self.assertEqual(stats["ignored_alternative_branch_count"], 0)
         self.assertEqual(stats["open_alternative_branch_count"], 1)
+
+
+class MarkZhaoParsingTests(unittest.TestCase):
+    def test_verified_mark_structure_preserves_protocol_and_identity(self):
+        text = build_mark_zhao(build_messages(build_chatgpt_prompt_35()))
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+        report = gc_verifier.analyze_messages(messages, stats)
+
+        self.assertTrue(report.pass_status)
+        self.assertEqual(stats["source_format"], "mark_zhao_6.8.1")
+        self.assertEqual(stats["source_conversation_uuid"], "11111111-2222-4333-8444-555555555555")
+        self.assertEqual(report.user_count, 35)
+        self.assertEqual(report.assistant_count, 35)
+        self.assertNotIn("Powered by", messages[-1]["content"])
+
+    def test_mark_response_fragments_merge_without_shifting_exchange(self):
+        text = build_mark_zhao(
+            [
+                {"role": "user", "content": "What is a synthetic topic?"},
+                {"role": "assistant", "content": "Visible preface."},
+                {"role": "assistant", "content": "Visible continuation with [a citation](https://example.org/é)."},
+                {"role": "user", "content": "Could you please explain a synthetic topic in depth?"},
+                {"role": "assistant", "content": "Second response."},
+            ]
+        )
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+
+        self.assertEqual([message["role"] for message in messages], ["user", "assistant", "user", "assistant"])
+        self.assertEqual(stats["assistant_merge_count"], 1)
+        self.assertIn("https://example.org/é", messages[1]["content"])
+        self.assertEqual(stats["parse_errors"], [])
+
+    def test_mark_inactive_branch_and_thoughts_are_excluded(self):
+        text = build_mark_zhao(
+            [
+                {"role": "user", "content": "What is a synthetic topic?"},
+                {"role": "assistant", "content": "Visible response."},
+            ]
+        )
+        footer = "\n---\nPowered by [ChatGPT Exporter](https://www.chatgptexporter.com)\n"
+        text = text.removesuffix(footer)
+        text += """
+<details>
+<summary>Alternative branch: Response: inactive</summary>
+
+## Response:
+7/31/2026, 9:03:00 AM
+
+Inactive alternative response.
+</details>
+
+## Thoughts:
+7/31/2026, 9:04:00 AM
+
+Hidden process.
+
+---
+Powered by [ChatGPT Exporter](https://www.chatgptexporter.com)
+"""
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+
+        self.assertEqual(len(messages), 2)
+        self.assertEqual(stats["ignored_alternative_branch_count"], 1)
+        self.assertEqual(stats["thoughts_ignored"], 1)
+        self.assertNotIn("Hidden process", messages[-1]["content"])
+
+    def test_mixed_or_orphan_mark_structure_fails_explicitly(self):
+        mixed = """## USER
+Legacy prompt.
+## Prompt:
+7/31/2026, 9:00:00 AM
+Mark prompt.
+"""
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(mixed)
+        report = gc_verifier.analyze_messages(messages, stats)
+        self.assertTrue(stats["parse_errors"])
+        self.assertTrue(any("Malformed or ambiguous" in reason for reason in report.fail_reasons))
+
+        orphan = build_mark_zhao([{"role": "assistant", "content": "Orphan response."}])
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(orphan)
+        report = gc_verifier.analyze_messages(messages, stats)
+        self.assertTrue(any("no preceding Prompt" in error for error in stats["parse_errors"]))
+        self.assertFalse(report.pass_status)
 
 
 class PromptStemTests(unittest.TestCase):

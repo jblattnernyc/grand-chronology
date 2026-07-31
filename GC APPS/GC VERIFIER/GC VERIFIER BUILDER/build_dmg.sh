@@ -5,7 +5,7 @@ SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$SCRIPT_DIR"
 
 APP_NAME="Grand Chronology Verifier"
-APP_VERSION="2.4.3"
+APP_VERSION="2.5.0"
 APP_PATH="dist/${APP_NAME}.app"
 VOL_NAME="${APP_NAME}"
 BG_IMG="dmg_background.png"

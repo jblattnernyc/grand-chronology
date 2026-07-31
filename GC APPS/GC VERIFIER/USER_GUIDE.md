@@ -16,7 +16,7 @@ Use of the application is entirely optional. Its results describe how a selected
 
 ## Install (DMG)
 
-1. Open the DMG file (e.g., Grand Chronology Verifier 2.4.3.dmg).
+1. Open the DMG file (e.g., Grand Chronology Verifier 2.5.0.dmg).
 2. Drag **Grand Chronology Verifier.app** to **Applications**.
 3. Eject the DMG and launch the app from Applications.
 
@@ -37,6 +37,8 @@ When you choose to use the optional application:
 2. Click **Run**.
 3. Review results in **Overview**, **Report**, **Protocol**, and **Insights** tabs.
 4. Use **Exports** to choose outputs and select a destination folder.
+
+The Verifier supports legacy text behavior, Superpower Markdown, local GPT-OSS/Ollama metadata profiles, and the verified Mark Zhao `6.8.1` `## Prompt:` / `## Response:` structure. For Mark files, it conservatively validates the header conversation URL and UUID, message timestamps, prompt-response adjacency, response fragments, thoughts, and active versus inactive alternative branches. Malformed, mixed, or ambiguous structures fail explicitly. Visible Markdown, links, citations, Unicode, and source bytes are not rewritten. A parser success or Verifier `PASS` does not prove official status, factual correctness, source fidelity, or authorization for archival placement.
 
 ## The interface
 

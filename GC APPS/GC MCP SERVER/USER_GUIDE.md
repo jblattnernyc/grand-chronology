@@ -6,6 +6,8 @@ Use the Grand Chronology MCP Server when an AI client needs structured, read-onl
 
 It is not a replacement for the canonical methodology, the Runner, the optional Verifier GUI, GC NLP, or the SQLite index builder.
 
+The server's prompt-level parser supports legacy text, Superpower Markdown, local GPT-OSS/Ollama behavior, and the verified Mark Zhao `6.8.1` timestamped Prompt/Response structure. Mark parsing requires one unambiguous source conversation URL and UUID, keeps consecutive response fragments with their prompt, excludes thoughts and closed inactive branches, and preserves open active branches. Malformed or ambiguous structures fail explicitly. Visible links, citations, Markdown, Unicode, and transcript bytes are not rewritten. Parser acceptance does not prove official status, factual correctness, source fidelity, or archival authority.
+
 ## Basic Setup
 
 Install the MCP Python package:
@@ -78,10 +80,10 @@ codex exec --ephemeral --skip-git-repo-check \
   "Use the grand_chronology MCP server. Call gc_get_index_metadata and report only the session_file_count and access_mode. Do not inspect the filesystem."
 ```
 
-Expected result as of July 9, 2026:
+Expected result as of July 31, 2026:
 
 ```text
-session_file_count: 428
+session_file_count: 432
 access_mode: read_only
 ```
 
