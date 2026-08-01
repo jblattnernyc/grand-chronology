@@ -7,11 +7,12 @@ import copy
 import hashlib
 import json
 import os
+import sqlite3
 import subprocess
 import tempfile
 import unittest
 import zipfile
-from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from contextlib import closing, contextmanager, redirect_stderr, redirect_stdout
 from io import BytesIO, StringIO
 from pathlib import Path
 from unittest.mock import patch
@@ -22,6 +23,7 @@ from validate_gpt56_transition import (
     POPULATION,
     TRANSITION_SCOPE,
     TransitionValidationError,
+    _validate_controlled_workbook_cells,
     _validate_manifest,
     validate_transition,
 )
@@ -39,13 +41,22 @@ def digest(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def xlsx_bytes(rows: dict[int, tuple[str, str]], extra: str = "") -> bytes:
+def xlsx_bytes(
+    sheet_name: str,
+    rows: dict[int, tuple[str, str]],
+    extra: str = "",
+    structure_extra: str = "",
+) -> bytes:
     cells = []
     for row, (filename, notes) in sorted(rows.items()):
-        cells.append(
-            f'<row r="{row}"><c r="A{row}" t="inlineStr"><is><t>{escape(filename)}</t></is></c>'
-            f'<c r="B{row}" t="inlineStr"><is><t>{escape(notes)}</t></is></c></row>'
+        row_cells = (
+            f'<c r="E{row}" t="inlineStr"><is><t>{escape(filename)}</t></is></c>'
         )
+        if notes:
+            row_cells += (
+                f'<c r="F{row}" t="inlineStr"><is><t>{escape(notes)}</t></is></c>'
+            )
+        cells.append(f'<row r="{row}">{row_cells}</row>')
     if extra:
         cells.append(f'<row r="99"><c r="C99" t="inlineStr"><is><t>{escape(extra)}</t></is></c></row>')
     parts = {
@@ -53,7 +64,7 @@ def xlsx_bytes(rows: dict[int, tuple[str, str]], extra: str = "") -> bytes:
         "xl/workbook.xml": (
             '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '
             'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-            '<sheets><sheet name="Sessions" sheetId="1" r:id="rId1"/></sheets></workbook>'
+            f'<sheets><sheet name="{escape(sheet_name)}" sheetId="1" r:id="rId1"/></sheets></workbook>'
         ).encode(),
         "xl/_rels/workbook.xml.rels": (
             '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
@@ -63,7 +74,7 @@ def xlsx_bytes(rows: dict[int, tuple[str, str]], extra: str = "") -> bytes:
         ).encode(),
         "xl/worksheets/sheet1.xml": (
             '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
-            f'<sheetData>{"".join(cells)}</sheetData></worksheet>'
+            f'{structure_extra}<sheetData>{"".join(cells)}</sheetData></worksheet>'
         ).encode(),
     }
     output = BytesIO()
@@ -122,6 +133,11 @@ class SyntheticTransition:
         self.temp = tempfile.TemporaryDirectory()
         self.repo = Path(self.temp.name)
         run(self.repo, "init", "-b", "main")
+        write(
+            self.repo,
+            ".gitignore",
+            b"GC TEXT FILES/GC INDEX/gc_text_files.sqlite\n",
+        )
         self.authorization = b"Synthetic owner authorization; not operational evidence.\n"
         write(self.repo, AUTHORIZATION_PATH, self.authorization)
         self.source_data: dict[int, bytes] = {}
@@ -129,7 +145,7 @@ class SyntheticTransition:
         self.mark_paths: dict[int, str] = {}
         self.before_rows: dict[str, dict[int, tuple[str, str]]] = {}
         self.after_rows: dict[str, dict[int, tuple[str, str]]] = {}
-        workbook_row_counts: dict[str, int] = {}
+        self.sheet_names: dict[str, str] = {}
         for expected in POPULATION:
             number = expected["order"]
             source = f"Synthetic immutable Superpower record {number}.\n".encode()
@@ -147,21 +163,33 @@ class SyntheticTransition:
             self.mark_paths[number] = mark_path
             write(self.repo, expected["source_path"], source)
             workbook = expected["workbook_path"]
-            row = workbook_row_counts.get(workbook, 0) + 1
-            workbook_row_counts[workbook] = row
+            row = expected["workbook_row"]
+            self.sheet_names[workbook] = expected["workbook_sheet"]
             self.before_rows.setdefault(workbook, {})[row] = (
                 Path(expected["source_path"]).name,
                 f"Synthetic pre-transition note {number}",
             )
             self.after_rows.setdefault(workbook, {})[row] = (
                 filename,
-                f"Archived at {expected['archive_path']}; replaced by Mark Zhao 6.8.1.",
+                f"Synthetic pre-transition note {number}",
             )
         self.before_workbooks = {
-            path: xlsx_bytes(rows) for path, rows in self.before_rows.items()
+            path: xlsx_bytes(self.sheet_names[path], rows)
+            for path, rows in self.before_rows.items()
         }
+        event_rows = copy.deepcopy(self.before_rows)
+        self.event_workbooks: dict[int, tuple[bytes, bytes]] = {}
+        for expected in POPULATION:
+            number = expected["order"]
+            path = expected["workbook_path"]
+            row = expected["workbook_row"]
+            before = xlsx_bytes(self.sheet_names[path], event_rows[path])
+            event_rows[path][row] = self.after_rows[path][row]
+            after = xlsx_bytes(self.sheet_names[path], event_rows[path])
+            self.event_workbooks[number] = (before, after)
         self.after_workbooks = {
-            path: xlsx_bytes(rows) for path, rows in self.after_rows.items()
+            path: xlsx_bytes(self.sheet_names[path], rows)
+            for path, rows in event_rows.items()
         }
         self.current_rows = copy.deepcopy(self.before_rows)
         for path, data in self.before_workbooks.items():
@@ -195,15 +223,14 @@ class SyntheticTransition:
                 self._apply_event(event_number)
             commit(self.repo, "Synthetic combined transition")
         self.head = run(self.repo, "rev-parse", "HEAD")
+        self._write_database()
 
     def _manifest(self) -> dict:
         entries = []
-        row_counts: dict[str, int] = {}
         for expected in POPULATION:
             number = expected["order"]
             workbook_path = expected["workbook_path"]
-            row = row_counts.get(workbook_path, 0) + 1
-            row_counts[workbook_path] = row
+            row = expected["workbook_row"]
             source = self.source_data[number]
             mark = self.mark_data[number]
             filename = Path(self.mark_paths[number]).name
@@ -249,21 +276,19 @@ class SyntheticTransition:
                     },
                     "workbook": {
                         "path": workbook_path,
-                        "before_sha256": digest(self.before_workbooks[workbook_path]),
-                        "after_sha256": digest(self.after_workbooks[workbook_path]),
-                        "sheet_name": "Sessions",
+                        "before_sha256": digest(self.event_workbooks[number][0]),
+                        "after_sha256": digest(self.event_workbooks[number][1]),
+                        "sheet_name": expected["workbook_sheet"],
                         "row_number": row,
-                        "filename_cell": f"A{row}",
-                        "notes_cell": f"B{row}",
+                        "filename_cell": expected["filename_cell"],
                         "filename_before": before_filename,
                         "filename_after": after_filename,
-                        "notes_before": before_notes,
-                        "notes_after": after_notes,
+                        "updated_by_owner": True,
                     },
                 }
             )
         return {
-            "schema_version": "1",
+            "schema_version": "2",
             "manifest_type": "grand_chronology_gpt56_mark_zhao_transition",
             "manifest_path": MANIFEST_PATH,
             "authorization": {
@@ -285,16 +310,40 @@ class SyntheticTransition:
         write(self.repo, expected["archive_path"], self.source_data[number])
         write(self.repo, self.mark_paths[number], self.mark_data[number])
         workbook_path = expected["workbook_path"]
-        row_counts: dict[str, int] = {}
-        row = 0
-        for candidate in POPULATION:
-            candidate_workbook = candidate["workbook_path"]
-            row_counts[candidate_workbook] = row_counts.get(candidate_workbook, 0) + 1
-            if candidate["order"] == number:
-                row = row_counts[candidate_workbook]
-                break
+        row = expected["workbook_row"]
         self.current_rows[workbook_path][row] = self.after_rows[workbook_path][row]
-        write(self.repo, workbook_path, xlsx_bytes(self.current_rows[workbook_path]))
+        write(
+            self.repo,
+            workbook_path,
+            xlsx_bytes(self.sheet_names[workbook_path], self.current_rows[workbook_path]),
+        )
+
+    def _write_database(self) -> None:
+        database = self.repo / "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
+        database.parent.mkdir(parents=True, exist_ok=True)
+        with closing(sqlite3.connect(database)) as connection, connection:
+            connection.execute(
+                "CREATE TABLE sessions (relative_path TEXT NOT NULL, sha256 TEXT NOT NULL)"
+            )
+            connection.execute(
+                "CREATE TABLE index_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)"
+            )
+            rows = []
+            for path in run(self.repo, "ls-tree", "-r", "--name-only", "HEAD").splitlines():
+                if (
+                    path.startswith("GC TEXT FILES/")
+                    and not path.startswith("GC TEXT FILES/GC INDEX/")
+                    and Path(path).suffix.lower() in {".md", ".txt"}
+                ):
+                    data = (self.repo / path).read_bytes()
+                    rows.append((path.removeprefix("GC TEXT FILES/"), digest(data)))
+            connection.executemany(
+                "INSERT INTO sessions(relative_path, sha256) VALUES (?, ?)", rows
+            )
+            connection.execute(
+                "INSERT INTO index_metadata(key, value) VALUES ('session_file_count', ?)",
+                (str(len(rows)),),
+            )
 
     def rewrite_manifest(self) -> None:
         write(
@@ -323,6 +372,7 @@ class TransitionValidatorTests(unittest.TestCase):
                 fixture.base,
                 fixture.head,
                 "main",
+                expected_session_count=4,
             )
         if phrase:
             self.assertIn(phrase, str(context.exception))
@@ -336,6 +386,7 @@ class TransitionValidatorTests(unittest.TestCase):
             fixture.base,
             fixture.head,
             "main",
+            expected_session_count=4,
         )
 
     def test_ordinary_guard_is_still_default_and_transition_path_needs_trailers(self):
@@ -344,10 +395,14 @@ class TransitionValidatorTests(unittest.TestCase):
             output = StringIO()
             with redirect_stdout(output), redirect_stderr(output):
                 self.assertEqual(check_immutability(fixture.base, fixture.head), 1)
-                self.assertEqual(
-                    check_immutability_or_transition(fixture.base, fixture.head, "main"),
-                    0,
-                )
+                with patch(
+                    "validate_gpt56_transition.EXPECTED_ACTIVE_SESSION_POPULATION",
+                    4,
+                ):
+                    self.assertEqual(
+                        check_immutability_or_transition(fixture.base, fixture.head, "main"),
+                        0,
+                    )
             write(fixture.repo, "synthetic-no-trailer.txt", b"no trailer\n")
             no_trailer = commit(fixture.repo, "Remove exceptional trailers from HEAD")
             with redirect_stdout(output), redirect_stderr(output):
@@ -367,7 +422,7 @@ class TransitionValidatorTests(unittest.TestCase):
         with self.assertRaises(TransitionValidationError):
             _validate_manifest(extra, MANIFEST_PATH, AUTHORIZATION_ID, fixture.base, "main")
         manifest_file = fixture.repo / MANIFEST_PATH
-        manifest_file.write_text('{"schema_version":"1","schema_version":"1"}', encoding="utf-8")
+        manifest_file.write_text('{"schema_version":"2","schema_version":"2"}', encoding="utf-8")
         fixture.head = commit(fixture.repo, "Duplicate manifest key")
         self.assert_rejected(fixture, "duplicate JSON key")
 
@@ -449,8 +504,8 @@ class TransitionValidatorTests(unittest.TestCase):
             ("mark", "exporter_version", "6.8.2"),
             ("mark", "workflow_filename_preserved", False),
             ("workbook", "filename_after", "normalized.md"),
-            ("workbook", "notes_after", "Insufficient transition note"),
-            ("workbook", "filename_cell", "A99"),
+            ("workbook", "updated_by_owner", False),
+            ("workbook", "filename_cell", "E99"),
         )
         for section, field, value in mutations:
             manifest = copy.deepcopy(fixture.manifest)
@@ -460,7 +515,7 @@ class TransitionValidatorTests(unittest.TestCase):
                     altered = self.make_transition()
                     altered.manifest["entries"][0][section][field] = value
                     altered.rewrite_manifest()
-                    self.assert_rejected(altered, "declared row")
+                    self.assert_rejected(altered, "not approved")
                 else:
                     with self.assertRaises(TransitionValidationError):
                         _validate_manifest(manifest, MANIFEST_PATH, AUTHORIZATION_ID, fixture.base, "main")
@@ -555,14 +610,66 @@ class TransitionValidatorTests(unittest.TestCase):
         self.assert_rejected(fixture)
 
         fixture = self.make_transition()
-        path = POPULATION[1]["workbook_path"]
-        changed = xlsx_bytes(fixture.after_rows[path], extra="unauthorized cell")
-        write(fixture.repo, path, changed)
-        for entry in fixture.manifest["entries"]:
-            if entry["workbook"]["path"] == path:
-                entry["workbook"]["after_sha256"] = digest(changed)
-        fixture.rewrite_manifest()
-        self.assert_rejected(fixture, "unlisted cell")
+        entry = fixture.manifest["entries"][1]
+        path = entry["workbook"]["path"]
+        before = fixture.event_workbooks[2][0]
+        changed = xlsx_bytes(
+            fixture.sheet_names[path],
+            fixture.after_rows[path],
+            extra="unauthorized cell",
+        )
+        with self.assertRaisesRegex(TransitionValidationError, "schema"):
+            _validate_controlled_workbook_cells(
+                before, changed, path, [entry["workbook"]]
+            )
+
+    def test_notes_and_workbook_structure_changes_are_rejected(self):
+        fixture = self.make_transition()
+        entry = fixture.manifest["entries"][1]
+        path = entry["workbook"]["path"]
+        row = POPULATION[1]["workbook_row"]
+        before = fixture.event_workbooks[2][0]
+        notes_changed_rows = copy.deepcopy(fixture.before_rows[path])
+        notes_changed_rows[row] = (
+            fixture.after_rows[path][row][0],
+            "Unauthorized replacement note",
+        )
+        notes_changed = xlsx_bytes(fixture.sheet_names[path], notes_changed_rows)
+        with self.assertRaisesRegex(TransitionValidationError, "unlisted cell"):
+            _validate_controlled_workbook_cells(
+                before, notes_changed, path, [entry["workbook"]]
+            )
+
+        structure_changed = xlsx_bytes(
+            fixture.sheet_names[path],
+            fixture.after_rows[path],
+            structure_extra='<sheetViews><sheetView workbookViewId="0"/></sheetViews>',
+        )
+        with self.assertRaisesRegex(TransitionValidationError, "schema"):
+            _validate_controlled_workbook_cells(
+                before, structure_changed, path, [entry["workbook"]]
+            )
+
+    def test_sqlite_integrity_population_and_source_agreement_are_required(self):
+        fixture = self.make_transition()
+        database = fixture.repo / "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
+        with closing(sqlite3.connect(database)) as connection, connection:
+            connection.execute("UPDATE sessions SET sha256 = ? WHERE rowid = 1", ("0" * 64,))
+        self.assert_rejected(fixture, "disagrees with source transcripts")
+
+        fixture = self.make_transition()
+        database = fixture.repo / "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
+        with closing(sqlite3.connect(database)) as connection, connection:
+            connection.execute("DELETE FROM sessions WHERE rowid = 1")
+            connection.execute(
+                "UPDATE index_metadata SET value = '3' WHERE key = 'session_file_count'"
+            )
+        self.assert_rejected(fixture, "active-session population mismatch")
+
+        fixture = self.make_transition()
+        database = fixture.repo / "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
+        database.write_bytes(b"not a SQLite database")
+        self.assert_rejected(fixture, "SQLite validation failed")
 
     def test_multiple_events_in_one_commit_and_wrong_order_are_rejected(self):
         combined = self.make_transition(combine_first_two=True)
@@ -581,6 +688,7 @@ class TransitionValidatorTests(unittest.TestCase):
                 fixture.base,
                 fixture.head,
                 "main",
+                expected_session_count=4,
             )
         with self.assertRaises(TransitionValidationError):
             validate_transition(
@@ -590,6 +698,7 @@ class TransitionValidatorTests(unittest.TestCase):
                 fixture.head,
                 fixture.head,
                 "main",
+                expected_session_count=4,
             )
         fixture.manifest["authorization"]["record_sha256"] = "0" * 64
         fixture.rewrite_manifest()

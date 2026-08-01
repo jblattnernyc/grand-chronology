@@ -21,6 +21,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Changed
 
+- 2026-08-01: Simplified the closed GPT-5.6 transition validator to accept only the owner-authored change to each event's fixed, pre-existing filename cell; Notes fields and all unrelated logical workbook content are immutable, and Codex does not author workbook changes.
+- 2026-08-01: Replaced whole-file SQLite checksum expectations for the transition with integrity, exact 432-session population, and complete source path/checksum agreement gates.
 - 2026-07-31: Updated `EXTRACTION_RULES_VERSION` to `2026-07-31.1` without changing schema version `4` or the physical-file-centered search model.
 - 2026-07-31: Integrated the closed transition validator into protected-main hook and CI range checks while preserving ordinary immutability behavior for all nontransition changes; a reserved transition-manifest path or trailer fails unless the complete exceptional proof validates.
 - 2026-07-31: Preserved legacy text, Superpower Markdown, local GPT-OSS/Ollama, full-text search, visible-link, Markdown, Unicode, and one-physical-file-per-session behavior.
@@ -43,6 +45,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-08-01: Documented the owner-manual, filename-only workbook policy, the prohibition on adding or changing Notes fields, and the simplified SQLite acceptance criteria.
 - 2026-07-31: Documented Mark parser behavior, the unchanged physical-file-centered SQLite design, and the nonoperational, central-manifest-bound GPT-5.6 safeguard.
 
 - 2026-07-25: Documented tracked `GC ARCHIVE` recovery, append-only behavior, credential false-positive handling, and the continuing requirement for metadata-preserving backups.

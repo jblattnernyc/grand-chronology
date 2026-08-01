@@ -8,17 +8,21 @@ import hashlib
 import io
 import json
 import re
+import sqlite3
 import subprocess
 import sys
 import zipfile
+from contextlib import closing
 from pathlib import Path, PurePosixPath
 from typing import Any
 from xml.etree import ElementTree as ET
 
 
 MANIFEST_TYPE = "grand_chronology_gpt56_mark_zhao_transition"
-MANIFEST_SCHEMA_VERSION = "1"
+MANIFEST_SCHEMA_VERSION = "2"
 TRANSITION_SCOPE = "GPT-5.6 four-file Mark Zhao 6.8.1 transition"
+DATABASE_PATH = "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
+EXPECTED_ACTIVE_SESSION_POPULATION = 432
 MANIFEST_PATH_RE = re.compile(
     r"^GC ARCHIVE/GC 2026/GC GPT-5\.6 MARK ZHAO TRANSITION EVENT MANIFEST - \d{4}-\d{2}-\d{2}\.json$"
 )
@@ -39,6 +43,9 @@ POPULATION = (
         "archive_path": "GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC COSMOLOGY/2026-7-11 15-15-47-Big_Bang_Explanation.md",
         "active_directory": "GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY",
         "workbook_path": "GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/GC COSMOLOGY.xlsx",
+        "workbook_sheet": "Sheet 1 - GRAND CHRONOLOGY - CO",
+        "workbook_row": 3,
+        "filename_cell": "E3",
         "classification": "official",
     },
     {
@@ -48,6 +55,9 @@ POPULATION = (
         "archive_path": "GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md",
         "active_directory": "GC TEXT FILES/GC GPT-5.6/GC MUSIC",
         "workbook_path": "GC TEXT FILES/GC GPT-5.6/GC MUSIC/GC MUSIC.xlsx",
+        "workbook_sheet": "Sheet 1 - GRAND CHRONOLOGY - MU",
+        "workbook_row": 3,
+        "filename_cell": "E3",
         "classification": "official",
     },
     {
@@ -57,6 +67,9 @@ POPULATION = (
         "archive_path": "GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC COSMOLOGY/2026-7-16 14-53-4-Planck_Epoch_Explanation.md",
         "active_directory": "GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY",
         "workbook_path": "GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/GC COSMOLOGY.xlsx",
+        "workbook_sheet": "Sheet 1 - GRAND CHRONOLOGY - CO",
+        "workbook_row": 4,
+        "filename_cell": "E4",
         "classification": "official",
     },
     {
@@ -66,6 +79,9 @@ POPULATION = (
         "archive_path": "GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md",
         "active_directory": "GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS",
         "workbook_path": "GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/GC DRAFTS.xlsx",
+        "workbook_sheet": "Sheet 1 - GRAND CHRONOLOGY - DR",
+        "workbook_row": 3,
+        "filename_cell": "E3",
         "classification": "draft",
     },
 )
@@ -115,11 +131,9 @@ WORKBOOK_KEYS = {
     "sheet_name",
     "row_number",
     "filename_cell",
-    "notes_cell",
     "filename_before",
     "filename_after",
-    "notes_before",
-    "notes_after",
+    "updated_by_owner",
 }
 
 
@@ -233,22 +247,60 @@ def _validate_blob(data: bytes, spec: dict[str, Any], label: str) -> None:
         _fail(f"{label} checksum mismatch")
 
 
-def _xlsx_cells(data: bytes) -> dict[tuple[str, str], tuple[str, str, str]]:
+def _xml_projection(node: ET.Element, *, omit_cells: bool = False) -> tuple[Any, ...]:
+    children = []
+    for child in node:
+        if omit_cells and child.tag.endswith("}c"):
+            continue
+        children.append(_xml_projection(child, omit_cells=omit_cells))
+    return (
+        node.tag,
+        tuple(sorted(node.attrib.items())),
+        (node.text or "").strip(),
+        tuple(children),
+    )
+
+
+def _xlsx_snapshot(
+    data: bytes,
+) -> tuple[
+    dict[tuple[str, str], tuple[Any, ...]],
+    tuple[Any, ...],
+]:
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))
     except (zipfile.BadZipFile, OSError) as exc:
         _fail(f"workbook is not a readable XLSX ZIP package: {exc}")
     with archive:
-        names = set(archive.namelist())
+        member_names = archive.namelist()
+        if len(member_names) != len(set(member_names)):
+            _fail("workbook contains duplicate XLSX package members")
+        names = set(member_names)
         required = {"xl/workbook.xml", "xl/_rels/workbook.xml.rels"}
         if not required.issubset(names):
             _fail("workbook lacks required XLSX relationship parts")
-        shared: list[str] = []
+        shared: list[tuple[str, tuple[Any, ...]]] = []
         if "xl/sharedStrings.xml" in names:
-            root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
-            shared = ["".join(node.text or "" for node in item.iter() if node.tag.endswith("}t")) for item in root]
-        workbook = ET.fromstring(archive.read("xl/workbook.xml"))
-        rels_root = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+            try:
+                root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
+            except ET.ParseError as exc:
+                _fail(f"workbook shared-string XML is malformed: {exc}")
+            shared = [
+                (
+                    "".join(
+                        child.text or ""
+                        for child in item.iter()
+                        if child.tag.endswith("}t")
+                    ),
+                    _xml_projection(item),
+                )
+                for item in root
+            ]
+        try:
+            workbook = ET.fromstring(archive.read("xl/workbook.xml"))
+            rels_root = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+        except ET.ParseError as exc:
+            _fail(f"workbook relationship XML is malformed: {exc}")
         relationships = {node.attrib["Id"]: node.attrib["Target"] for node in rels_root}
         sheets: list[tuple[str, str]] = []
         for node in workbook.iter():
@@ -270,28 +322,92 @@ def _xlsx_cells(data: bytes) -> dict[tuple[str, str], tuple[str, str, str]]:
                     normalized_parts.append(part)
             target = "/".join(normalized_parts)
             sheets.append((node.attrib.get("name", ""), target))
-        cells: dict[tuple[str, str], tuple[str, str, str]] = {}
+        if len({name for name, _target in sheets}) != len(sheets):
+            _fail("workbook contains duplicate worksheet names")
+        cells: dict[tuple[str, str], tuple[Any, ...]] = {}
         for sheet_name, target in sheets:
             if target not in names:
                 _fail(f"workbook sheet part is missing: {target}")
-            sheet = ET.fromstring(archive.read(target))
+            try:
+                sheet = ET.fromstring(archive.read(target))
+            except ET.ParseError as exc:
+                _fail(f"workbook worksheet XML is malformed at {target}: {exc}")
             for cell in (node for node in sheet.iter() if node.tag.endswith("}c")):
                 coordinate = cell.attrib.get("r")
                 if not coordinate:
                     continue
+                key = (sheet_name, coordinate)
+                if key in cells:
+                    _fail(f"workbook contains duplicate cell coordinates at {sheet_name}!{coordinate}")
                 style = cell.attrib.get("s", "")
-                formula = next((node.text or "" for node in cell if node.tag.endswith("}f")), "")
+                formula_node = next((node for node in cell if node.tag.endswith("}f")), None)
+                formula = _xml_projection(formula_node) if formula_node is not None else None
                 value_node = next((node for node in cell if node.tag.endswith("}v")), None)
                 value = value_node.text or "" if value_node is not None else ""
-                if cell.attrib.get("t") == "s" and value:
+                cell_type = cell.attrib.get("t", "")
+                payload: tuple[Any, ...] | str | None = value
+                if cell_type == "s" and value:
                     try:
-                        value = shared[int(value)]
+                        value, payload = shared[int(value)]
                     except (IndexError, ValueError):
                         _fail(f"workbook shared-string reference is invalid at {sheet_name}!{coordinate}")
-                elif cell.attrib.get("t") == "inlineStr":
+                elif cell_type == "inlineStr":
+                    inline = next((node for node in cell if node.tag.endswith("}is")), None)
                     value = "".join(node.text or "" for node in cell.iter() if node.tag.endswith("}t"))
-                cells[(sheet_name, coordinate)] = (style, formula, value)
-        return cells
+                    payload = _xml_projection(inline) if inline is not None else None
+                other_attributes = tuple(
+                    sorted(
+                        (key, value)
+                        for key, value in cell.attrib.items()
+                        if key not in {"r", "s", "t"}
+                    )
+                )
+                cells[key] = (
+                    style,
+                    formula,
+                    value,
+                    cell_type,
+                    other_attributes,
+                    payload,
+                )
+
+        structural_parts: list[tuple[str, Any]] = []
+        for name in sorted(names):
+            if name == "xl/sharedStrings.xml":
+                continue
+            raw = archive.read(name)
+            if name.endswith((".xml", ".rels")):
+                try:
+                    root = ET.fromstring(raw)
+                except ET.ParseError as exc:
+                    _fail(f"workbook XML package member is malformed at {name}: {exc}")
+                omit_cells = name.startswith("xl/worksheets/") and name.endswith(".xml")
+                projection = _xml_projection(root, omit_cells=omit_cells)
+                if name == "docProps/core.xml":
+                    volatile = {
+                        "lastModifiedBy",
+                        "modified",
+                        "revision",
+                    }
+                    projection = (
+                        projection[0],
+                        projection[1],
+                        projection[2],
+                        tuple(
+                            child
+                            for child in projection[3]
+                            if child[0].rsplit("}", 1)[-1] not in volatile
+                        ),
+                    )
+                structural_parts.append((name, projection))
+            else:
+                structural_parts.append((name, _digest(raw)))
+        structure = (
+            tuple(sorted(names)),
+            tuple(sheets),
+            tuple(structural_parts),
+        )
+        return cells, structure
 
 
 def _validate_controlled_workbook_cells(
@@ -300,49 +416,94 @@ def _validate_controlled_workbook_cells(
     path: str,
     specs: list[dict[str, Any]],
 ) -> None:
-    before_cells = _xlsx_cells(before_data)
-    after_cells = _xlsx_cells(after_data)
+    before_cells, before_structure = _xlsx_snapshot(before_data)
+    after_cells, after_structure = _xlsx_snapshot(after_data)
+    if before_structure != after_structure:
+        _fail(f"workbook schema or unrelated package structure changed: {path}")
     allowed: set[tuple[str, str]] = set()
     for spec in specs:
-        for field in ("filename_cell", "notes_cell"):
-            coordinate = spec[field]
-            match = CELL_RE.fullmatch(coordinate) if isinstance(coordinate, str) else None
-            if not match or int(match.group(1)) != spec["row_number"]:
-                _fail(f"workbook {field} does not match the declared row")
-            key = (spec["sheet_name"], coordinate)
-            if key in allowed:
-                _fail(f"duplicate controlled workbook cell: {path}:{key}")
-            allowed.add(key)
+        coordinate = spec["filename_cell"]
+        match = CELL_RE.fullmatch(coordinate) if isinstance(coordinate, str) else None
+        if not match or int(match.group(1)) != spec["row_number"]:
+            _fail("workbook filename_cell does not match the declared row")
         filename_key = (spec["sheet_name"], spec["filename_cell"])
-        notes_key = (spec["sheet_name"], spec["notes_cell"])
-        before_filename = before_cells.get(filename_key, ("", "", ""))
-        after_filename = after_cells.get(filename_key, ("", "", ""))
-        before_notes = before_cells.get(notes_key, ("", "", ""))
-        after_notes = after_cells.get(notes_key, ("", "", ""))
+        if filename_key in allowed:
+            _fail(f"duplicate controlled workbook cell: {path}:{filename_key}")
+        allowed.add(filename_key)
+        if filename_key not in before_cells or filename_key not in after_cells:
+            _fail(f"controlled filename cell does not already exist: {path}:{filename_key}")
+        before_filename = before_cells[filename_key]
+        after_filename = after_cells[filename_key]
         if before_filename[2] != spec["filename_before"] or after_filename[2] != spec["filename_after"]:
             _fail(f"controlled filename update does not match {path}:{filename_key}")
-        if before_notes[2] != spec["notes_before"] or after_notes[2] != spec["notes_after"]:
-            _fail(f"controlled Notes update does not match {path}:{notes_key}")
-        if before_filename[:2] != after_filename[:2] or before_notes[:2] != after_notes[:2]:
-            _fail(f"controlled workbook cells changed style or formula at {path}")
+        if before_filename[0:2] != after_filename[0:2] or before_filename[1] is not None:
+            _fail(f"controlled filename cell changed style or formula at {path}")
     changed = {key for key in set(before_cells) | set(after_cells) if before_cells.get(key) != after_cells.get(key)}
     if changed != allowed:
         _fail(f"workbook contains unlisted cell changes: {path}")
 
 
-def _validate_workbooks(repo: Path, base: str, head: str, entries: list[dict[str, Any]]) -> None:
-    by_path: dict[str, list[dict[str, Any]]] = {}
-    for entry in entries:
-        workbook = entry["workbook"]
-        by_path.setdefault(workbook["path"], []).append(workbook)
-    for path, specs in by_path.items():
-        before_data = _blob(repo, base, path) or b""
-        after_data = _blob(repo, head, path) or b""
-        before_hash = _digest(before_data)
-        after_hash = _digest(after_data)
-        if any(spec["before_sha256"] != before_hash or spec["after_sha256"] != after_hash for spec in specs):
-            _fail(f"workbook checksum evidence does not match {path}")
-        _validate_controlled_workbook_cells(before_data, after_data, path, specs)
+def _transcript_manifest(repo: Path, revision: str) -> dict[str, str]:
+    manifest: dict[str, str] = {}
+    prefix = "GC TEXT FILES/"
+    index_prefix = "GC TEXT FILES/GC INDEX/"
+    for path in _paths(repo, revision):
+        if (
+            not path.startswith(prefix)
+            or path.startswith(index_prefix)
+            or PurePosixPath(path).suffix.lower() not in {".md", ".txt"}
+        ):
+            continue
+        data = _blob(repo, revision, path)
+        relative_path = path[len(prefix) :]
+        manifest[relative_path] = _digest(data or b"")
+    return manifest
+
+
+def _validate_sqlite_catalog(
+    repo: Path,
+    revision: str,
+    expected_session_count: int,
+) -> None:
+    database = repo / DATABASE_PATH
+    if not database.is_file() or database.is_symlink():
+        _fail("generated SQLite catalog is missing or is not a regular file")
+    try:
+        uri = f"{database.resolve().as_uri()}?mode=ro&immutable=1"
+        with closing(sqlite3.connect(uri, uri=True)) as connection:
+            integrity = [row[0] for row in connection.execute("PRAGMA integrity_check")]
+            if integrity != ["ok"]:
+                _fail(f"SQLite integrity check failed: {integrity!r}")
+            session_count = int(
+                connection.execute("SELECT COUNT(*) FROM sessions").fetchone()[0]
+            )
+            metadata = dict(connection.execute("SELECT key, value FROM index_metadata"))
+            if metadata.get("session_file_count") != str(session_count):
+                _fail("SQLite metadata session count does not match the sessions table")
+            if session_count != expected_session_count:
+                _fail(
+                    "SQLite active-session population mismatch: "
+                    f"expected {expected_session_count}, observed {session_count}"
+                )
+            rows = list(connection.execute("SELECT relative_path, sha256 FROM sessions"))
+    except sqlite3.DatabaseError as exc:
+        _fail(f"SQLite validation failed: {exc}")
+    database_manifest = {relative_path: sha256 for relative_path, sha256 in rows}
+    if len(database_manifest) != len(rows):
+        _fail("SQLite catalog contains duplicate transcript paths")
+    source_manifest = _transcript_manifest(repo, revision)
+    if database_manifest != source_manifest:
+        missing = sorted(set(source_manifest) - set(database_manifest))
+        extra = sorted(set(database_manifest) - set(source_manifest))
+        altered = sorted(
+            path
+            for path in set(source_manifest) & set(database_manifest)
+            if source_manifest[path] != database_manifest[path]
+        )
+        _fail(
+            "SQLite catalog disagrees with source transcripts "
+            f"(missing={len(missing)}, extra={len(extra)}, altered={len(altered)})"
+        )
 
 
 def _validate_manifest(data: Any, manifest_path: str, authorization_id: str, base: str, branch: str) -> list[dict[str, Any]]:
@@ -419,10 +580,14 @@ def _validate_manifest(data: Any, manifest_path: str, authorization_id: str, bas
         _sha(review["review_evidence_sha256"], f"entry {expected['order']}.review_evidence_sha256")
         if workbook["filename_before"] != PurePosixPath(source["path"]).name or workbook["filename_after"] != filename:
             _fail(f"entry {expected['order']} workbook filename transition is incorrect")
-        if not isinstance(workbook["notes_after"], str) or archive["path"] not in workbook["notes_after"] or "Mark Zhao 6.8.1" not in workbook["notes_after"]:
-            _fail(f"entry {expected['order']} controlled Notes value lacks required transition evidence")
-        if isinstance(workbook["row_number"], bool) or not isinstance(workbook["row_number"], int) or workbook["row_number"] < 1:
-            _fail(f"entry {expected['order']} workbook row is invalid")
+        if (
+            workbook["sheet_name"] != expected["workbook_sheet"]
+            or workbook["row_number"] != expected["workbook_row"]
+            or workbook["filename_cell"] != expected["filename_cell"]
+        ):
+            _fail(f"entry {expected['order']} workbook sheet, row, or filename cell is not approved")
+        if workbook["updated_by_owner"] is not True:
+            _fail(f"entry {expected['order']} lacks owner-authored workbook evidence")
         _sha(workbook["before_sha256"], f"entry {expected['order']}.workbook.before_sha256")
         _sha(workbook["after_sha256"], f"entry {expected['order']}.workbook.after_sha256")
     return entries
@@ -435,6 +600,7 @@ def validate_transition(
     base: str,
     head: str,
     branch: str,
+    expected_session_count: int | None = None,
 ) -> None:
     repo = repo.resolve()
     manifest_path = _safe_path(manifest_path, "manifest path")
@@ -493,8 +659,6 @@ def validate_transition(
     for workbook_path in {entry["workbook"]["path"] for entry in entries}:
         if _mode(repo, base, workbook_path) != "100644" or _mode(repo, head, workbook_path) != "100644":
             _fail(f"workbook mode changed or is not a regular file: {workbook_path}")
-    _validate_workbooks(repo, base, head, entries)
-
     commit_lines = [
         line.split()
         for line in _git(repo, "rev-list", "--reverse", "--parents", f"{base}..{head}")
@@ -536,15 +700,25 @@ def validate_transition(
         if entry["order"] == 4 and per_commit[manifest_path] != "A":
             _fail("the final transition commit does not add the central manifest")
         workbook_path = entry["workbook"]["path"]
+        before_workbook = _blob(repo, expected_parent, workbook_path) or b""
+        after_workbook = _blob(repo, commit, workbook_path) or b""
+        if (
+            _digest(before_workbook) != entry["workbook"]["before_sha256"]
+            or _digest(after_workbook) != entry["workbook"]["after_sha256"]
+        ):
+            _fail(f"workbook checksum evidence does not match entry {entry['order']}")
         _validate_controlled_workbook_cells(
-            _blob(repo, expected_parent, workbook_path) or b"",
-            _blob(repo, commit, workbook_path) or b"",
+            before_workbook,
+            after_workbook,
             workbook_path,
             [entry["workbook"]],
         )
         expected_parent = commit
     if expected_parent != head:
         _fail("transition head is not the fourth exact preservation commit")
+    if expected_session_count is None:
+        expected_session_count = EXPECTED_ACTIVE_SESSION_POPULATION
+    _validate_sqlite_catalog(repo, head, expected_session_count)
 
 
 def build_parser() -> argparse.ArgumentParser:
