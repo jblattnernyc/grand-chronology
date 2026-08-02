@@ -21,6 +21,9 @@ from xml.sax.saxutils import escape
 from check_git_repository import check_immutability, check_immutability_or_transition
 from validate_gpt56_transition import (
     POPULATION,
+    PUSH_PREPARATION_AUTHORIZATION_PATH,
+    PUSH_PREPARATION_CHANGES,
+    PUSH_PREPARATION_SUBJECT,
     TRANSITION_SCOPE,
     TransitionValidationError,
     _validate_controlled_workbook_cells,
@@ -97,7 +100,7 @@ def reserialized_xlsx(
     package_rel = "http://schemas.openxmlformats.org/package/2006/relationships"
     workbook_rel_id = "rId9" if excel_variant else "rId1"
     style_rel_id = "rId8" if excel_variant else "rId2"
-    style_index = "2" if excel_variant else "1"
+    style_index = "1"
     if excel_variant:
         shared = (
             f'<sst xmlns="{main}" count="2" uniqueCount="2">'
@@ -144,10 +147,17 @@ def reserialized_xlsx(
             '</sheetView></sheetViews>'
         )
         row_attributes = ' spans="1:5" xmlns:x14ac="urn:descent" x14ac:dyDescent="0.15"'
-        style_extra = (
-            '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" '
-            'applyFont="1"/>'
+        xml_default = "application/xml"
+        workbook_override = (
+            '<Override PartName="/xl/workbook.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
         )
+        font_family = '<family val="2"/>'
+        border_extra = "<diagonal/>"
+        num_fmt_id = "164"
+        num_fmt_code = r"yyyy\-mm\-dd"
+        alignment_flag = ' applyAlignment="1"'
+        theme_extra = "<a:objectDefaults/><a:extraClrSchemeLst/>"
     else:
         shared = ""
         cells = (
@@ -165,20 +175,28 @@ def reserialized_xlsx(
             '<selection activeCell="A1" sqref="A1"/></sheetView></sheetViews>'
         )
         row_attributes = ""
-        style_extra = ""
+        xml_default = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"
+        workbook_override = ""
+        font_family = ""
+        border_extra = ""
+        num_fmt_id = "200"
+        num_fmt_code = "yyyy-mm-dd"
+        alignment_flag = ""
+        theme_extra = ""
 
     font_name = "Calibri" if changed_style else "Arial"
     parts: dict[str, bytes] = {
         "[Content_Types].xml": (
             f'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-            '<Default Extension="xml" ContentType="application/xml"/>'
+            f'<Default Extension="xml" ContentType="{xml_default}"/>'
             '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-            '<Override PartName="/xl/workbook.xml" '
-            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+            f'{workbook_override}'
             '<Override PartName="/xl/worksheets/sheet1.xml" '
             'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
             '<Override PartName="/xl/styles.xml" '
             'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+            '<Override PartName="/xl/theme/theme1.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>'
             f'{shared_override}{metadata_overrides}</Types>'
         ).encode(),
         "_rels/.rels": (
@@ -194,17 +212,26 @@ def reserialized_xlsx(
         "xl/_rels/workbook.xml.rels": (
             f'<Relationships xmlns="{package_rel}">'
             f'<Relationship Id="{style_rel_id}" Type="{office_rel}/styles" Target="styles.xml"/>'
+            f'<Relationship Id="rId6" Type="{office_rel}/theme" Target="theme/theme1.xml"/>'
             f'<Relationship Id="{workbook_rel_id}" Type="{office_rel}/worksheet" '
             f'Target="worksheets/sheet1.xml"/>{shared_relationship}</Relationships>'
         ).encode(),
         "xl/styles.xml": (
-            f'<styleSheet xmlns="{main}"><fonts count="2"><font/><font><name val="{font_name}"/>'
-            '<sz val="11"/></font></fonts><fills count="1"><fill/></fills>'
-            '<borders count="1"><border/></borders><cellStyleXfs count="1">'
-            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
-            '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" '
-            'xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" '
-            f'xfId="0" applyFont="1"/>{style_extra}</cellXfs></styleSheet>'
+            f'<styleSheet xmlns="{main}"><numFmts count="1"><numFmt numFmtId="{num_fmt_id}" '
+            f'formatCode="{num_fmt_code}"/></numFmts><fonts count="2"><font/><font>'
+            f'<name val="{font_name}"/>{font_family}<sz val="11"/></font></fonts>'
+            '<fills count="1"><fill/></fills><borders count="2"><border/><border>'
+            f'<left style="thin"><color rgb="FF000000"/></left>{border_extra}</border></borders>'
+            '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0">'
+            '<alignment horizontal="center"/></xf></cellStyleXfs><cellXfs count="2">'
+            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'
+            f'<xf numFmtId="{num_fmt_id}" fontId="1" fillId="0" borderId="1" xfId="0" '
+            f'applyFont="1" applyBorder="1" applyNumberFormat="1"{alignment_flag}>'
+            '<alignment horizontal="center"/></xf></cellXfs></styleSheet>'
+        ).encode(),
+        "xl/theme/theme1.xml": (
+            '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Semantic">'
+            f'<a:themeElements/>{theme_extra}</a:theme>'
         ).encode(),
         "xl/worksheets/sheet1.xml": (
             f'<worksheet xmlns="{main}">{worksheet_prefix}<sheetData>'
@@ -227,6 +254,19 @@ def reserialized_xlsx(
             info = zipfile.ZipInfo(name, (2026, 8, 2, 12, 0, 0) if excel_variant else (2026, 1, 1, 0, 0, 0))
             info.compress_type = zipfile.ZIP_STORED if excel_variant else zipfile.ZIP_DEFLATED
             archive.writestr(info, parts[name])
+    return output.getvalue()
+
+
+def replace_xlsx_member(data: bytes, name: str, old: bytes, new: bytes) -> bytes:
+    with zipfile.ZipFile(BytesIO(data)) as source:
+        parts = {member: source.read(member) for member in source.namelist()}
+    if name not in parts or old not in parts[name]:
+        raise AssertionError(f"synthetic XLSX mutation target was not found: {name}")
+    parts[name] = parts[name].replace(old, new, 1)
+    output = BytesIO()
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_DEFLATED) as archive:
+        for member, member_data in parts.items():
+            archive.writestr(member, member_data)
     return output.getvalue()
 
 
@@ -273,7 +313,14 @@ def working_directory(path: Path):
 
 
 class SyntheticTransition:
-    def __init__(self, *, split_commits: bool = False):
+    def __init__(
+        self,
+        *,
+        split_commits: bool = False,
+        push_preparation: bool = False,
+        preparation_subject: str = PUSH_PREPARATION_SUBJECT,
+        preparation_extra: bool = False,
+    ):
         self.temp = tempfile.TemporaryDirectory()
         self.repo = Path(self.temp.name)
         run(self.repo, "init", "-b", "main")
@@ -283,7 +330,17 @@ class SyntheticTransition:
             b"GC TEXT FILES/GC INDEX/gc_text_files.sqlite\n",
         )
         self.authorization = b"Synthetic owner authorization; not operational evidence.\n"
-        write(self.repo, AUTHORIZATION_PATH, self.authorization)
+        self.authorization_path = (
+            PUSH_PREPARATION_AUTHORIZATION_PATH
+            if push_preparation
+            else AUTHORIZATION_PATH
+        )
+        if not push_preparation:
+            write(self.repo, self.authorization_path, self.authorization)
+        else:
+            for path, status in PUSH_PREPARATION_CHANGES.items():
+                if status == "M":
+                    write(self.repo, path, f"Synthetic pre-preparation {path}\n".encode())
         self.source_data: dict[int, bytes] = {}
         self.mark_data: dict[int, bytes] = {}
         self.mark_paths: dict[int, str] = {}
@@ -336,7 +393,18 @@ class SyntheticTransition:
         self.current_rows = copy.deepcopy(self.before_rows)
         for path, data in self.before_workbooks.items():
             write(self.repo, path, data)
-        self.base = commit(self.repo, "Synthetic protected base")
+        initial_base = commit(self.repo, "Synthetic protected base")
+        self.push_base = initial_base
+        if push_preparation:
+            write(self.repo, self.authorization_path, self.authorization)
+            for path, status in PUSH_PREPARATION_CHANGES.items():
+                if status == "M":
+                    write(self.repo, path, f"Synthetic prepared {path}\n".encode())
+            if preparation_extra:
+                write(self.repo, "UNLISTED-PREPARATION.txt", b"unrelated preparation\n")
+            self.base = commit(self.repo, preparation_subject)
+        else:
+            self.base = initial_base
         self.manifest = self._manifest()
         if split_commits:
             self._apply_event(1)
@@ -430,7 +498,7 @@ class SyntheticTransition:
                 "owner": "John Blattner",
                 "authorization_id": AUTHORIZATION_ID,
                 "authorization_date": "2026-08-01",
-                "record_path": AUTHORIZATION_PATH,
+                "record_path": self.authorization_path,
                 "record_sha256": digest(self.authorization),
                 "scope": TRANSITION_SCOPE,
                 "operational_migration_authorized": True,
@@ -523,6 +591,63 @@ class TransitionValidatorTests(unittest.TestCase):
             "main",
             expected_session_count=4,
         )
+
+    def test_exact_preparation_and_transition_can_pass_together_in_one_push(self):
+        fixture = self.make_transition(push_preparation=True)
+        validate_transition(
+            fixture.repo,
+            MANIFEST_PATH,
+            AUTHORIZATION_ID,
+            fixture.push_base,
+            fixture.head,
+            "main",
+            expected_session_count=4,
+        )
+        with working_directory(fixture.repo):
+            output = StringIO()
+            with redirect_stdout(output), redirect_stderr(output), patch(
+                "validate_gpt56_transition.EXPECTED_ACTIVE_SESSION_POPULATION",
+                4,
+            ):
+                self.assertEqual(
+                    check_immutability_or_transition(
+                        fixture.push_base,
+                        fixture.head,
+                        "main",
+                    ),
+                    0,
+                )
+
+    def test_single_push_preparation_is_closed_to_exact_subject_and_paths(self):
+        wrong_subject = self.make_transition(
+            push_preparation=True,
+            preparation_subject="Unapproved preparation",
+        )
+        with self.assertRaisesRegex(TransitionValidationError, "subject"):
+            validate_transition(
+                wrong_subject.repo,
+                MANIFEST_PATH,
+                AUTHORIZATION_ID,
+                wrong_subject.push_base,
+                wrong_subject.head,
+                "main",
+                expected_session_count=4,
+            )
+
+        unrelated = self.make_transition(
+            push_preparation=True,
+            preparation_extra=True,
+        )
+        with self.assertRaisesRegex(TransitionValidationError, "unrelated"):
+            validate_transition(
+                unrelated.repo,
+                MANIFEST_PATH,
+                AUTHORIZATION_ID,
+                unrelated.push_base,
+                unrelated.head,
+                "main",
+                expected_session_count=4,
+            )
 
     def test_ordinary_guard_is_still_default_and_transition_path_needs_trailers(self):
         fixture = self.make_transition()
@@ -782,6 +907,64 @@ class TransitionValidatorTests(unittest.TestCase):
                 "semantic.xlsx",
                 [spec],
             )
+
+    def test_excel_equivalences_do_not_hide_genuine_semantic_changes(self):
+        spec = {
+            "sheet_name": "Semantic Sheet",
+            "row_number": 3,
+            "filename_cell": "E3",
+            "filename_before": "Original Superpower.md",
+            "filename_after": "ChatGPT-Exact Mark Filename.md",
+        }
+        before = reserialized_xlsx(spec["filename_before"], excel_variant=False)
+        after = reserialized_xlsx(spec["filename_after"], excel_variant=True)
+        mutations = (
+            (
+                "visible border",
+                "xl/styles.xml",
+                b'color rgb="FF000000"',
+                b'color rgb="FFFF0000"',
+            ),
+            (
+                "number format",
+                "xl/styles.xml",
+                b'formatCode="yyyy\\-mm\\-dd"',
+                b'formatCode="mm/dd/yyyy"',
+            ),
+            (
+                "nonempty theme defaults",
+                "xl/theme/theme1.xml",
+                b"<a:objectDefaults/>",
+                b"<a:objectDefaults><a:spDef/></a:objectDefaults>",
+            ),
+            (
+                "content type",
+                "[Content_Types].xml",
+                b"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+                b"application/xml",
+            ),
+            (
+                "relationship",
+                "xl/_rels/workbook.xml.rels",
+                b'Target="worksheets/sheet1.xml"',
+                b'Target="worksheets/missing.xml"',
+            ),
+            (
+                "formula",
+                "xl/worksheets/sheet1.xml",
+                b'<c r="E3" s="1" t="s"><v>1</v></c>',
+                b'<c r="E3" s="1"><f>1+1</f><v>2</v></c>',
+            ),
+        )
+        for label, member, old, new in mutations:
+            with self.subTest(change=label), self.assertRaises(TransitionValidationError):
+                changed = replace_xlsx_member(after, member, old, new)
+                _validate_controlled_workbook_cells(
+                    before,
+                    changed,
+                    "semantic.xlsx",
+                    [spec],
+                )
 
     def test_notes_and_workbook_structure_changes_are_rejected(self):
         fixture = self.make_transition()

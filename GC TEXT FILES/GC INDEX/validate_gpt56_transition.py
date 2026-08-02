@@ -28,6 +28,16 @@ EXPECTED_ACTIVE_SESSION_POPULATION = 432
 MANIFEST_PATH_RE = re.compile(
     r"^GC ARCHIVE/GC 2026/GC GPT-5\.6 MARK ZHAO TRANSITION EVENT MANIFEST - \d{4}-\d{2}-\d{2}\.json$"
 )
+PUSH_PREPARATION_AUTHORIZATION_PATH = (
+    "GC ARCHIVE/GC 2026/GC CHATGPT EXPORTER ARCHIVE MIGRATION 2026-07-31/"
+    "EVIDENCE/PHASE 4/PHASE_4D_SIMPLIFIED_TRANSITION_COMPLETION_AUTHORIZATION - 2026-08-02.md"
+)
+PUSH_PREPARATION_SUBJECT = "Repair GPT-5.6 workbook semantic validation"
+PUSH_PREPARATION_CHANGES = {
+    PUSH_PREPARATION_AUTHORIZATION_PATH: "A",
+    "GC TEXT FILES/GC INDEX/validate_gpt56_transition.py": "M",
+    "GC TEXT FILES/GC INDEX/test_validate_gpt56_transition.py": "M",
+}
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 REVISION_RE = re.compile(r"^[0-9a-f]{40}$")
 UUID_RE = re.compile(
@@ -76,6 +86,18 @@ BOOLEAN_ATTRIBUTES = {
     "showZeros",
     "thickBot",
     "thickTop",
+}
+
+BORDER_SIDE_ELEMENTS = {
+    "left",
+    "right",
+    "top",
+    "bottom",
+    "diagonal",
+    "vertical",
+    "horizontal",
+    "start",
+    "end",
 }
 
 POPULATION = (
@@ -327,6 +349,13 @@ def _plain_xml_projection(
     local = _local_name(node.tag)
     if local in {"AlternateContent", "revisionPtr"}:
         return ("volatile",)
+    if (
+        local in {"objectDefaults", "extraClrSchemeLst"}
+        and not node.attrib
+        and not list(node)
+        and not _semantic_text(node)
+    ):
+        return ("volatile",)
     attributes: list[tuple[str, Any]] = []
     for key, value in node.attrib.items():
         namespace = _namespace(key)
@@ -433,16 +462,26 @@ def _content_types(archive: zipfile.ZipFile, names: set[str]) -> tuple[Any, ...]
         root = ET.fromstring(archive.read(path))
     except ET.ParseError as exc:
         _fail(f"workbook content-type XML is malformed: {exc}")
-    defaults: list[tuple[str, str]] = []
-    overrides: list[tuple[str, str]] = []
-    volatile = {f"/{part}" for part in VOLATILE_PARTS}
+    defaults: dict[str, str] = {}
+    overrides: dict[str, str] = {}
     for node in root:
         local = _local_name(node.tag)
         if local == "Default":
-            defaults.append((node.attrib.get("Extension", ""), node.attrib.get("ContentType", "")))
-        elif local == "Override" and node.attrib.get("PartName") not in volatile:
-            overrides.append((node.attrib.get("PartName", ""), node.attrib.get("ContentType", "")))
-    return tuple(sorted(defaults)), tuple(sorted(overrides))
+            extension = node.attrib.get("Extension", "").casefold()
+            if extension in defaults:
+                _fail("workbook contains duplicate content-type defaults")
+            defaults[extension] = node.attrib.get("ContentType", "")
+        elif local == "Override":
+            part_name = node.attrib.get("PartName", "").lstrip("/")
+            if part_name in overrides:
+                _fail("workbook contains duplicate content-type overrides")
+            overrides[part_name] = node.attrib.get("ContentType", "")
+
+    effective: list[tuple[str, str]] = []
+    for name in sorted(names - {path} - VOLATILE_PARTS):
+        extension = PurePosixPath(name).suffix.lstrip(".").casefold()
+        effective.append((name, overrides.get(name, defaults.get(extension, ""))))
+    return tuple(effective)
 
 
 def _style_component(node: ET.Element) -> tuple[Any, ...]:
@@ -455,8 +494,25 @@ def _style_component(node: ET.Element) -> tuple[Any, ...]:
             and "revision" not in _namespace(key)
         )
     )
-    children = tuple(sorted(_style_component(child) for child in node))
-    return node.tag, attributes, _semantic_text(node), children
+    local = _local_name(node.tag)
+    has_explicit_font_name = local == "font" and any(
+        _local_name(child.tag) == "name" for child in node
+    )
+    children: list[tuple[Any, ...]] = []
+    for child in node:
+        child_local = _local_name(child.tag)
+        if has_explicit_font_name and child_local == "family":
+            continue
+        if (
+            local == "border"
+            and child_local in BORDER_SIDE_ELEMENTS
+            and not child.attrib
+            and not list(child)
+            and not _semantic_text(child)
+        ):
+            continue
+        children.append(_style_component(child))
+    return node.tag, attributes, _semantic_text(node), tuple(sorted(children))
 
 
 def _style_table(archive: zipfile.ZipFile, names: set[str]) -> tuple[tuple[Any, ...], ...]:
@@ -487,7 +543,11 @@ def _style_table(archive: zipfile.ZipFile, names: set[str]) -> tuple[tuple[Any, 
             _fail(f"workbook style references an invalid {label} identifier")
 
     def num_format(raw: str) -> tuple[str, str]:
-        return ("custom", num_formats[raw]) if raw in num_formats else ("builtin", raw or "0")
+        return (
+            ("custom", num_formats[raw].replace(r"\-", "-"))
+            if raw in num_formats
+            else ("builtin", raw or "0")
+        )
 
     def xf_semantics(node: ET.Element, *, include_base: bool) -> tuple[Any, ...]:
         raw = {_local_name(key): value for key, value in node.attrib.items()}
@@ -497,6 +557,7 @@ def _style_table(archive: zipfile.ZipFile, names: set[str]) -> tuple[tuple[Any, 
                 base = xf_semantics(base_nodes[int(raw["xfId"])], include_base=False)
             except (IndexError, ValueError):
                 _fail("workbook style references an invalid base-style identifier")
+        child_semantics = tuple(sorted(_style_component(child) for child in node))
         meaningful_attributes: list[tuple[str, str]] = []
         for key, value in raw.items():
             if key in {"fontId", "fillId", "borderId", "numFmtId", "xfId"}:
@@ -506,6 +567,17 @@ def _style_table(archive: zipfile.ZipFile, names: set[str]) -> tuple[tuple[Any, 
                 if normalized == "0":
                     continue
                 value = normalized
+            if (
+                key == "applyAlignment"
+                and base is not None
+                and tuple(
+                    child for child in child_semantics if _local_name(child[0]) == "alignment"
+                )
+                == tuple(
+                    child for child in base[6] if _local_name(child[0]) == "alignment"
+                )
+            ):
+                continue
             meaningful_attributes.append((key, value))
         return (
             num_format(raw.get("numFmtId", "0")),
@@ -514,7 +586,7 @@ def _style_table(archive: zipfile.ZipFile, names: set[str]) -> tuple[tuple[Any, 
             component_at(borders, raw.get("borderId", "0"), "border") if borders else ("default-border",),
             base,
             tuple(sorted(meaningful_attributes)),
-            tuple(sorted(_style_component(child) for child in node)),
+            child_semantics,
         )
 
     cell_xfs = list(collections.get("cellXfs", ()))
@@ -997,6 +1069,48 @@ def _validate_manifest(data: Any, manifest_path: str, authorization_id: str, bas
     return entries
 
 
+def _validate_single_push_preparation(
+    repo: Path,
+    push_base: str,
+    transition_base: str,
+) -> None:
+    commit_lines = [
+        line.split()
+        for line in _git(
+            repo,
+            "rev-list",
+            "--reverse",
+            "--parents",
+            f"{push_base}..{transition_base}",
+        )
+        .decode()
+        .splitlines()
+        if line
+    ]
+    if (
+        len(commit_lines) != 1
+        or len(commit_lines[0]) != 2
+        or commit_lines[0][0] != transition_base
+        or commit_lines[0][1] != push_base
+    ):
+        _fail("single-push preparation history is not one linear commit")
+    subject = _git(repo, "show", "-s", "--format=%s", transition_base).decode().strip()
+    if subject != PUSH_PREPARATION_SUBJECT:
+        _fail("single-push preparation commit subject is not approved")
+    if _name_status(repo, push_base, transition_base) != PUSH_PREPARATION_CHANGES:
+        _fail("single-push preparation commit contains an incomplete or unrelated change")
+    if _blob(
+        repo,
+        push_base,
+        PUSH_PREPARATION_AUTHORIZATION_PATH,
+        required=False,
+    ) is not None:
+        _fail("superseding completion authorization already exists at the push base")
+    for path in PUSH_PREPARATION_CHANGES:
+        if _mode(repo, transition_base, path) != "100644":
+            _fail(f"single-push preparation path is not a regular Git blob: {path}")
+
+
 def validate_transition(
     repo: Path,
     manifest_path: str,
@@ -1010,16 +1124,37 @@ def validate_transition(
     manifest_path = _safe_path(manifest_path, "manifest path")
     if not MANIFEST_PATH_RE.fullmatch(manifest_path):
         _fail("central manifest path is outside the single approved naming/location rule")
-    base = _git(repo, "rev-parse", "--verify", f"{base}^{{commit}}").decode().strip()
+    push_base = _git(repo, "rev-parse", "--verify", f"{base}^{{commit}}").decode().strip()
     head = _git(repo, "rev-parse", "--verify", f"{head}^{{commit}}").decode().strip()
     manifest_bytes = _blob(repo, head, manifest_path)
     try:
         manifest = json.loads(manifest_bytes or b"", object_pairs_hook=_json_no_duplicates)
     except (json.JSONDecodeError, UnicodeDecodeError) as exc:
         _fail(f"central manifest is malformed JSON: {exc}")
-    entries = _validate_manifest(manifest, manifest_path, authorization_id, base, branch)
+    if not isinstance(manifest, dict) or not isinstance(manifest.get("repository"), dict):
+        _fail("manifest repository evidence is missing or malformed")
+    declared_base = manifest["repository"].get("base_revision")
+    if not isinstance(declared_base, str) or not REVISION_RE.fullmatch(declared_base):
+        _fail("manifest base revision is malformed")
+    transition_base = _git(
+        repo,
+        "rev-parse",
+        "--verify",
+        f"{declared_base}^{{commit}}",
+    ).decode().strip()
+    if transition_base != declared_base:
+        _fail("manifest base revision is not an exact full commit identifier")
+    if push_base != transition_base:
+        _validate_single_push_preparation(repo, push_base, transition_base)
+    entries = _validate_manifest(
+        manifest,
+        manifest_path,
+        authorization_id,
+        transition_base,
+        branch,
+    )
     authorization = manifest["authorization"]
-    authorization_bytes = _blob(repo, base, authorization["record_path"])
+    authorization_bytes = _blob(repo, transition_base, authorization["record_path"])
     if _digest(authorization_bytes or b"") != authorization["record_sha256"]:
         _fail("owner authorization record checksum does not match the approved base")
 
@@ -1029,14 +1164,14 @@ def validate_transition(
         expected_changes[entry["archive"]["path"]] = "A"
         expected_changes[entry["mark"]["path"]] = "A"
         expected_changes[entry["workbook"]["path"]] = "M"
-    changes = _name_status(repo, base, head)
+    changes = _name_status(repo, transition_base, head)
     if changes != expected_changes:
         missing = sorted(set(expected_changes) - set(changes))
         extra = sorted(set(changes) - set(expected_changes))
         wrong = sorted(path for path in set(changes) & set(expected_changes) if changes[path] != expected_changes[path])
         _fail(f"transition change set is incomplete or unrelated (missing={missing}, extra={extra}, wrong_status={wrong})")
 
-    all_paths = _paths(repo, base) + _paths(repo, head)
+    all_paths = _paths(repo, transition_base) + _paths(repo, head)
     for entry in entries:
         for label in ("source", "archive", "mark"):
             path = entry[label]["path"]
@@ -1046,9 +1181,9 @@ def validate_transition(
         source_path = entry["source"]["path"]
         archive_path = entry["archive"]["path"]
         mark_path = entry["mark"]["path"]
-        if _blob(repo, base, archive_path, required=False) is not None or _blob(repo, base, mark_path, required=False) is not None:
+        if _blob(repo, transition_base, archive_path, required=False) is not None or _blob(repo, transition_base, mark_path, required=False) is not None:
             _fail(f"destination collision exists at the approved base for entry {entry['order']}")
-        source_data = _blob(repo, base, source_path)
+        source_data = _blob(repo, transition_base, source_path)
         archive_data = _blob(repo, head, archive_path)
         mark_data = _blob(repo, head, mark_path)
         _validate_blob(source_data or b"", entry["source"], f"entry {entry['order']} source")
@@ -1056,16 +1191,16 @@ def validate_transition(
         _validate_blob(mark_data or b"", entry["mark"], f"entry {entry['order']} Mark successor")
         if source_data != archive_data:
             _fail(f"entry {entry['order']} archive destination is not byte-identical to its source")
-        if _mode(repo, base, source_path) != "100644" or _mode(repo, head, archive_path) != "100644" or _mode(repo, head, mark_path) != "100644":
+        if _mode(repo, transition_base, source_path) != "100644" or _mode(repo, head, archive_path) != "100644" or _mode(repo, head, mark_path) != "100644":
             _fail(f"entry {entry['order']} contains a symlink, executable, submodule, or mode-only ambiguity")
     if _mode(repo, head, manifest_path) != "100644":
         _fail("central manifest must be a regular nonexecutable Git blob")
     for workbook_path in {entry["workbook"]["path"] for entry in entries}:
-        if _mode(repo, base, workbook_path) != "100644" or _mode(repo, head, workbook_path) != "100644":
+        if _mode(repo, transition_base, workbook_path) != "100644" or _mode(repo, head, workbook_path) != "100644":
             _fail(f"workbook mode changed or is not a regular file: {workbook_path}")
     commit_lines = [
         line.split()
-        for line in _git(repo, "rev-list", "--reverse", "--parents", f"{base}..{head}")
+        for line in _git(repo, "rev-list", "--reverse", "--parents", f"{transition_base}..{head}")
         .decode()
         .splitlines()
         if line
@@ -1073,16 +1208,16 @@ def validate_transition(
     if len(commit_lines) != 1:
         _fail("transition history must contain exactly one consolidated preservation commit")
     commit_line = commit_lines[0]
-    if len(commit_line) != 2 or commit_line[0] != head or commit_line[1] != base:
+    if len(commit_line) != 2 or commit_line[0] != head or commit_line[1] != transition_base:
         _fail("transition history is not one linear consolidated commit from the approved base")
-    if _name_status(repo, base, head) != expected_changes:
+    if _name_status(repo, transition_base, head) != expected_changes:
         _fail("consolidated transition commit contains an incomplete or unrelated change")
 
     workbooks: dict[str, list[dict[str, Any]]] = {}
     for entry in entries:
         workbooks.setdefault(entry["workbook"]["path"], []).append(entry["workbook"])
     for workbook_path, specs in workbooks.items():
-        before_workbook = _blob(repo, base, workbook_path) or b""
+        before_workbook = _blob(repo, transition_base, workbook_path) or b""
         after_workbook = _blob(repo, head, workbook_path) or b""
         before_sha256 = _digest(before_workbook)
         after_sha256 = _digest(after_workbook)
