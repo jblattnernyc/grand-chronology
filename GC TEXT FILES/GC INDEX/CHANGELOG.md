@@ -21,6 +21,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Changed
 
+- 2026-08-02: Changed the closed GPT-5.6 transition topology from four sequential event commits to one consolidated four-entry commit and grouped both Cosmology filename cells into one atomic workbook comparison.
+- 2026-08-02: Replaced raw XLSX package equality with fail-closed semantic workbook validation that permits ordinary Excel serialization differences while rejecting any unapproved logical cell, effective-style, formula, Notes, sheet-structure, relationship, or other semantic change.
 - 2026-08-01: Simplified the closed GPT-5.6 transition validator to accept only the owner-authored change to each event's fixed, pre-existing filename cell; Notes fields and all unrelated logical workbook content are immutable, and Codex does not author workbook changes.
 - 2026-08-01: Replaced whole-file SQLite checksum expectations for the transition with integrity, exact 432-session population, and complete source path/checksum agreement gates.
 - 2026-07-31: Updated `EXTRACTION_RULES_VERSION` to `2026-07-31.1` without changing schema version `4` or the physical-file-centered search model.
@@ -45,6 +47,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-08-02: Documented the one-session four-cell Excel workflow, semantic workbook gate, and single consolidated transition commit while retaining the exact four-record, manifest, checksum, identity, path, protected-branch, and 432-session SQLite controls.
 - 2026-08-01: Documented the owner-manual, filename-only workbook policy, the prohibition on adding or changing Notes fields, and the simplified SQLite acceptance criteria.
 - 2026-07-31: Documented Mark parser behavior, the unchanged physical-file-centered SQLite design, and the nonoperational, central-manifest-bound GPT-5.6 safeguard.
 
@@ -60,6 +63,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Validation
 
+- 2026-08-02: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 4`, `extraction_rules_version = 2026-07-31.1`, and SQLite integrity `ok`; the rebuild remained untracked, and no workbook or source transcript was modified.
 - 2026-07-31: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 4`, `extraction_rules_version = 2026-07-31.1`, and SQLite integrity `ok`; no source transcript was modified.
 
 - 2026-07-12: Confirmed the renamed active-builder path rules and regression coverage pass as part of the complete 82-test non-packaging project check.

@@ -86,6 +86,150 @@ def xlsx_bytes(
     return output.getvalue()
 
 
+def reserialized_xlsx(
+    filename: str,
+    *,
+    excel_variant: bool,
+    changed_style: bool = False,
+) -> bytes:
+    main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main"
+    office_rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+    package_rel = "http://schemas.openxmlformats.org/package/2006/relationships"
+    workbook_rel_id = "rId9" if excel_variant else "rId1"
+    style_rel_id = "rId8" if excel_variant else "rId2"
+    style_index = "2" if excel_variant else "1"
+    if excel_variant:
+        shared = (
+            f'<sst xmlns="{main}" count="2" uniqueCount="2">'
+            '<si><t>Unchanged</t></si>'
+            f'<si><t>{escape(filename)}</t></si></sst>'
+        )
+        cells = (
+            '<c r="A1" t="s"><v>0</v></c>'
+            f'<c r="E3" s="{style_index}" t="s"><v>1</v></c>'
+        )
+        shared_override = (
+            '<Override PartName="/xl/sharedStrings.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml"/>'
+        )
+        shared_relationship = (
+            f'<Relationship Id="rId7" Type="{office_rel}/sharedStrings" '
+            'Target="sharedStrings.xml"/>'
+        )
+        metadata_overrides = (
+            '<Override PartName="/docProps/core.xml" '
+            'ContentType="application/vnd.openxmlformats-package.core-properties+xml"/>'
+            '<Override PartName="/docProps/app.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.extended-properties+xml"/>'
+        )
+        metadata_relationships = (
+            f'<Relationship Id="rId2" Type="{package_rel}/metadata/core-properties" '
+            'Target="docProps/core.xml"/>'
+            f'<Relationship Id="rId3" Type="{office_rel}/extended-properties" '
+            'Target="docProps/app.xml"/>'
+        )
+        workbook_prefix = (
+            '<fileVersion appName="xl" lastEdited="7"/>'
+            '<workbookPr defaultThemeVersion="166925"/>'
+            '<mc:AlternateContent xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006">'
+            '<mc:Choice Requires="x15"><x15:absPath xmlns:x15="urn:volatile" url="/volatile/path/"/>'
+            '</mc:Choice></mc:AlternateContent>'
+            '<revisionPtr xmlns="http://schemas.microsoft.com/office/spreadsheetml/2014/revision" uid="volatile"/>'
+            '<bookViews><workbookView xWindow="120" activeTab="0"/></bookViews>'
+        )
+        workbook_suffix = '<calcPr calcId="191029" fullCalcOnLoad="1"/>'
+        worksheet_prefix = (
+            '<dimension ref="A1:E3"/><sheetViews><sheetView showGridLines="0" '
+            'tabSelected="1" workbookViewId="0"><selection activeCell="E3" sqref="E3"/>'
+            '</sheetView></sheetViews>'
+        )
+        row_attributes = ' spans="1:5" xmlns:x14ac="urn:descent" x14ac:dyDescent="0.15"'
+        style_extra = (
+            '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" '
+            'applyFont="1"/>'
+        )
+    else:
+        shared = ""
+        cells = (
+            '<c r="A1" t="inlineStr"><is><t>Unchanged</t></is></c>'
+            f'<c r="E3" s="{style_index}" t="inlineStr"><is><t>{escape(filename)}</t></is></c>'
+        )
+        shared_override = ""
+        shared_relationship = ""
+        metadata_overrides = ""
+        metadata_relationships = ""
+        workbook_prefix = '<workbookPr/>'
+        workbook_suffix = '<calcPr calcId="0"/>'
+        worksheet_prefix = (
+            '<sheetViews><sheetView showGridLines="0" workbookViewId="0">'
+            '<selection activeCell="A1" sqref="A1"/></sheetView></sheetViews>'
+        )
+        row_attributes = ""
+        style_extra = ""
+
+    font_name = "Calibri" if changed_style else "Arial"
+    parts: dict[str, bytes] = {
+        "[Content_Types].xml": (
+            f'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+            '<Default Extension="xml" ContentType="application/xml"/>'
+            '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+            '<Override PartName="/xl/workbook.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+            '<Override PartName="/xl/worksheets/sheet1.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+            '<Override PartName="/xl/styles.xml" '
+            'ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+            f'{shared_override}{metadata_overrides}</Types>'
+        ).encode(),
+        "_rels/.rels": (
+            f'<Relationships xmlns="{package_rel}">'
+            f'<Relationship Id="rId1" Type="{office_rel}/officeDocument" Target="xl/workbook.xml"/>'
+            f'{metadata_relationships}</Relationships>'
+        ).encode(),
+        "xl/workbook.xml": (
+            f'<workbook xmlns="{main}" xmlns:r="{office_rel}">'
+            f'{workbook_prefix}<sheets><sheet name="Semantic Sheet" sheetId="1" '
+            f'r:id="{workbook_rel_id}"/></sheets>{workbook_suffix}</workbook>'
+        ).encode(),
+        "xl/_rels/workbook.xml.rels": (
+            f'<Relationships xmlns="{package_rel}">'
+            f'<Relationship Id="{style_rel_id}" Type="{office_rel}/styles" Target="styles.xml"/>'
+            f'<Relationship Id="{workbook_rel_id}" Type="{office_rel}/worksheet" '
+            f'Target="worksheets/sheet1.xml"/>{shared_relationship}</Relationships>'
+        ).encode(),
+        "xl/styles.xml": (
+            f'<styleSheet xmlns="{main}"><fonts count="2"><font/><font><name val="{font_name}"/>'
+            '<sz val="11"/></font></fonts><fills count="1"><fill/></fills>'
+            '<borders count="1"><border/></borders><cellStyleXfs count="1">'
+            '<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>'
+            '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" '
+            'xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" '
+            f'xfId="0" applyFont="1"/>{style_extra}</cellXfs></styleSheet>'
+        ).encode(),
+        "xl/worksheets/sheet1.xml": (
+            f'<worksheet xmlns="{main}">{worksheet_prefix}<sheetData>'
+            f'<row r="1"{row_attributes}>{cells[:cells.find("</c>") + 4]}</row>'
+            f'<row r="3"{row_attributes}>{cells[cells.find("</c>") + 4:]}</row>'
+            '</sheetData></worksheet>'
+        ).encode(),
+    }
+    if excel_variant:
+        parts["xl/sharedStrings.xml"] = shared.encode()
+        parts["docProps/core.xml"] = (
+            '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties">'
+            '<cp:lastModifiedBy>Excel</cp:lastModifiedBy></cp:coreProperties>'
+        ).encode()
+        parts["docProps/app.xml"] = b'<Properties xmlns="urn:extended"><Application>Excel</Application></Properties>'
+    output = BytesIO()
+    order = list(reversed(parts)) if excel_variant else list(parts)
+    with zipfile.ZipFile(output, "w", compression=zipfile.ZIP_STORED if excel_variant else zipfile.ZIP_DEFLATED) as archive:
+        for name in order:
+            info = zipfile.ZipInfo(name, (2026, 8, 2, 12, 0, 0) if excel_variant else (2026, 1, 1, 0, 0, 0))
+            info.compress_type = zipfile.ZIP_STORED if excel_variant else zipfile.ZIP_DEFLATED
+            archive.writestr(info, parts[name])
+    return output.getvalue()
+
+
 def run(repo: Path, *args: str) -> str:
     completed = subprocess.run(
         ["git", "-C", str(repo), *args],
@@ -129,7 +273,7 @@ def working_directory(path: Path):
 
 
 class SyntheticTransition:
-    def __init__(self, *, order: tuple[int, ...] = (1, 2, 3, 4), combine_first_two: bool = False):
+    def __init__(self, *, split_commits: bool = False):
         self.temp = tempfile.TemporaryDirectory()
         self.repo = Path(self.temp.name)
         run(self.repo, "init", "-b", "main")
@@ -177,51 +321,42 @@ class SyntheticTransition:
             path: xlsx_bytes(self.sheet_names[path], rows)
             for path, rows in self.before_rows.items()
         }
-        event_rows = copy.deepcopy(self.before_rows)
         self.event_workbooks: dict[int, tuple[bytes, bytes]] = {}
+        self.after_workbooks = {
+            path: xlsx_bytes(self.sheet_names[path], rows)
+            for path, rows in self.after_rows.items()
+        }
         for expected in POPULATION:
             number = expected["order"]
             path = expected["workbook_path"]
-            row = expected["workbook_row"]
-            before = xlsx_bytes(self.sheet_names[path], event_rows[path])
-            event_rows[path][row] = self.after_rows[path][row]
-            after = xlsx_bytes(self.sheet_names[path], event_rows[path])
-            self.event_workbooks[number] = (before, after)
-        self.after_workbooks = {
-            path: xlsx_bytes(self.sheet_names[path], rows)
-            for path, rows in event_rows.items()
-        }
+            self.event_workbooks[number] = (
+                self.before_workbooks[path],
+                self.after_workbooks[path],
+            )
         self.current_rows = copy.deepcopy(self.before_rows)
         for path, data in self.before_workbooks.items():
             write(self.repo, path, data)
         self.base = commit(self.repo, "Synthetic protected base")
         self.manifest = self._manifest()
-        pending: list[int] = []
-        for number in order:
-            pending.append(number)
-            if combine_first_two and pending == [1] and len(order) > 1:
-                continue
-            for event_number in pending:
-                self._apply_event(event_number)
-            pending.clear()
-            if number == 4:
-                write(
-                    self.repo,
-                    MANIFEST_PATH,
-                    (json.dumps(self.manifest, indent=2, sort_keys=True) + "\n").encode(),
-                )
-                message = (
-                    "Synthetic transition 4\n\n"
-                    f"Grand-Chronology-Transition-Manifest: {MANIFEST_PATH}\n"
-                    f"Grand-Chronology-Transition-Authorization: {AUTHORIZATION_ID}"
-                )
-            else:
-                message = f"Synthetic transition {number}"
-            commit(self.repo, message)
-        if pending:
-            for event_number in pending:
-                self._apply_event(event_number)
-            commit(self.repo, "Synthetic combined transition")
+        if split_commits:
+            self._apply_event(1)
+            commit(self.repo, "Synthetic partial transition")
+            remaining = (2, 3, 4)
+        else:
+            remaining = (1, 2, 3, 4)
+        for number in remaining:
+            self._apply_event(number)
+        write(
+            self.repo,
+            MANIFEST_PATH,
+            (json.dumps(self.manifest, indent=2, sort_keys=True) + "\n").encode(),
+        )
+        message = (
+            "Synthetic consolidated transition\n\n"
+            f"Grand-Chronology-Transition-Manifest: {MANIFEST_PATH}\n"
+            f"Grand-Chronology-Transition-Authorization: {AUTHORIZATION_ID}"
+        )
+        commit(self.repo, message)
         self.head = run(self.repo, "rev-parse", "HEAD")
         self._write_database()
 
@@ -377,7 +512,7 @@ class TransitionValidatorTests(unittest.TestCase):
         if phrase:
             self.assertIn(phrase, str(context.exception))
 
-    def test_exact_four_entry_event_passes(self):
+    def test_exact_four_entry_consolidated_transition_passes(self):
         fixture = self.make_transition()
         validate_transition(
             fixture.repo,
@@ -534,14 +669,14 @@ class TransitionValidatorTests(unittest.TestCase):
         fixture = self.make_transition()
         fixture.manifest["entries"][0]["event_id"] = "synthetic-event-1-rewritten"
         fixture.rewrite_manifest()
-        self.assert_rejected(fixture, "exactly four")
+        self.assert_rejected(fixture, "exactly one")
 
         fixture = self.make_transition()
         write(fixture.repo, "SYNTHETIC-NET-ZERO.txt", b"unrelated history\n")
         commit(fixture.repo, "Synthetic unrelated addition")
         (fixture.repo / "SYNTHETIC-NET-ZERO.txt").unlink()
         fixture.head = commit(fixture.repo, "Synthetic unrelated deletion")
-        self.assert_rejected(fixture, "exactly four")
+        self.assert_rejected(fixture, "exactly one")
 
     def test_reserved_manifest_cannot_pass_as_an_ordinary_archive_addition(self):
         fixture = self.make_transition()
@@ -618,9 +753,34 @@ class TransitionValidatorTests(unittest.TestCase):
             fixture.after_rows[path],
             extra="unauthorized cell",
         )
-        with self.assertRaisesRegex(TransitionValidationError, "schema"):
+        with self.assertRaisesRegex(TransitionValidationError, "semantic structure"):
             _validate_controlled_workbook_cells(
                 before, changed, path, [entry["workbook"]]
+            )
+
+    def test_ordinary_excel_reserialization_is_semantically_accepted(self):
+        spec = {
+            "sheet_name": "Semantic Sheet",
+            "row_number": 3,
+            "filename_cell": "E3",
+            "filename_before": "Original Superpower.md",
+            "filename_after": "ChatGPT-Exact Mark Filename.md",
+        }
+        before = reserialized_xlsx(spec["filename_before"], excel_variant=False)
+        after = reserialized_xlsx(spec["filename_after"], excel_variant=True)
+        _validate_controlled_workbook_cells(before, after, "semantic.xlsx", [spec])
+
+        changed_style = reserialized_xlsx(
+            spec["filename_after"],
+            excel_variant=True,
+            changed_style=True,
+        )
+        with self.assertRaisesRegex(TransitionValidationError, "style"):
+            _validate_controlled_workbook_cells(
+                before,
+                changed_style,
+                "semantic.xlsx",
+                [spec],
             )
 
     def test_notes_and_workbook_structure_changes_are_rejected(self):
@@ -635,7 +795,7 @@ class TransitionValidatorTests(unittest.TestCase):
             "Unauthorized replacement note",
         )
         notes_changed = xlsx_bytes(fixture.sheet_names[path], notes_changed_rows)
-        with self.assertRaisesRegex(TransitionValidationError, "unlisted cell"):
+        with self.assertRaisesRegex(TransitionValidationError, "unlisted logical cell"):
             _validate_controlled_workbook_cells(
                 before, notes_changed, path, [entry["workbook"]]
             )
@@ -645,7 +805,7 @@ class TransitionValidatorTests(unittest.TestCase):
             fixture.after_rows[path],
             structure_extra='<sheetViews><sheetView workbookViewId="0"/></sheetViews>',
         )
-        with self.assertRaisesRegex(TransitionValidationError, "schema"):
+        with self.assertRaisesRegex(TransitionValidationError, "semantic structure"):
             _validate_controlled_workbook_cells(
                 before, structure_changed, path, [entry["workbook"]]
             )
@@ -671,12 +831,9 @@ class TransitionValidatorTests(unittest.TestCase):
         database.write_bytes(b"not a SQLite database")
         self.assert_rejected(fixture, "SQLite validation failed")
 
-    def test_multiple_events_in_one_commit_and_wrong_order_are_rejected(self):
-        combined = self.make_transition(combine_first_two=True)
-        self.assert_rejected(combined)
-
-        reversed_events = self.make_transition(order=(2, 1, 3, 4))
-        self.assert_rejected(reversed_events, "out of order")
+    def test_multiple_transition_commits_are_rejected(self):
+        split = self.make_transition(split_commits=True)
+        self.assert_rejected(split, "exactly one")
 
     def test_wrong_base_manifest_path_and_authorization_checksum_are_rejected(self):
         fixture = self.make_transition()

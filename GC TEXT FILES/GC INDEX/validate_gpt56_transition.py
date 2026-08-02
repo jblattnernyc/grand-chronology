@@ -7,11 +7,13 @@ import argparse
 import hashlib
 import io
 import json
+import posixpath
 import re
 import sqlite3
 import subprocess
 import sys
 import zipfile
+from decimal import Decimal, InvalidOperation
 from contextlib import closing
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -34,6 +36,47 @@ UUID_RE = re.compile(
 )
 ISO_Z_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
 CELL_RE = re.compile(r"^[A-Z]{1,3}([1-9][0-9]*)$")
+
+RELATIONSHIP_NAMESPACE = "http://schemas.openxmlformats.org/package/2006/relationships"
+OFFICE_RELATIONSHIP_NAMESPACE = (
+    "http://schemas.openxmlformats.org/officeDocument/2006/relationships"
+)
+MARKUP_COMPATIBILITY_NAMESPACE = (
+    "http://schemas.openxmlformats.org/markup-compatibility/2006"
+)
+VOLATILE_PARTS = {
+    "docProps/app.xml",
+    "docProps/core.xml",
+    "xl/calcChain.xml",
+    "xl/sharedStrings.xml",
+}
+VOLATILE_RELATIONSHIP_SUFFIXES = (
+    "/extended-properties",
+    "/metadata/core-properties",
+    "/calcChain",
+    "/sharedStrings",
+)
+BOOLEAN_ATTRIBUTES = {
+    "applyAlignment",
+    "applyBorder",
+    "applyFill",
+    "applyFont",
+    "applyNumberFormat",
+    "applyProtection",
+    "bestFit",
+    "collapsed",
+    "customFormat",
+    "customHeight",
+    "customWidth",
+    "hidden",
+    "pivotButton",
+    "quotePrefix",
+    "showGridLines",
+    "showRowColHeaders",
+    "showZeros",
+    "thickBot",
+    "thickTop",
+}
 
 POPULATION = (
     {
@@ -247,18 +290,427 @@ def _validate_blob(data: bytes, spec: dict[str, Any], label: str) -> None:
         _fail(f"{label} checksum mismatch")
 
 
-def _xml_projection(node: ET.Element, *, omit_cells: bool = False) -> tuple[Any, ...]:
-    children = []
-    for child in node:
-        if omit_cells and child.tag.endswith("}c"):
+def _local_name(value: str) -> str:
+    return value.rsplit("}", 1)[-1]
+
+
+def _namespace(value: str) -> str:
+    return value[1:].split("}", 1)[0] if value.startswith("{") else ""
+
+
+def _normalized_number(value: str) -> str:
+    try:
+        number = Decimal(value)
+    except InvalidOperation:
+        return value
+    if not number.is_finite():
+        return value
+    normalized = format(number.normalize(), "f")
+    return "0" if normalized in {"-0", ""} else normalized
+
+
+def _normalized_boolean(value: str) -> str:
+    return "1" if value.strip().lower() in {"1", "true", "on", "yes"} else "0"
+
+
+def _semantic_text(node: ET.Element) -> str:
+    text = node.text or ""
+    return "" if not text.strip() else text
+
+
+def _plain_xml_projection(
+    node: ET.Element,
+    *,
+    relationship_map: dict[str, tuple[str, str, str]] | None = None,
+    omit_cells: bool = False,
+) -> tuple[Any, ...]:
+    local = _local_name(node.tag)
+    if local in {"AlternateContent", "revisionPtr"}:
+        return ("volatile",)
+    attributes: list[tuple[str, Any]] = []
+    for key, value in node.attrib.items():
+        namespace = _namespace(key)
+        attr_name = _local_name(key)
+        if namespace == MARKUP_COMPATIBILITY_NAMESPACE or "revision" in namespace:
             continue
-        children.append(_xml_projection(child, omit_cells=omit_cells))
+        if attr_name in {"uid", "dyDescent", "spans"}:
+            continue
+        if attr_name == "count":
+            continue
+        if attr_name in BOOLEAN_ATTRIBUTES:
+            normalized = _normalized_boolean(value)
+            if normalized == "0":
+                continue
+            value = normalized
+        if namespace == OFFICE_RELATIONSHIP_NAMESPACE and attr_name == "id":
+            if relationship_map is None or value not in relationship_map:
+                _fail(f"workbook relationship identifier is unresolved: {value}")
+            attributes.append((key, relationship_map[value]))
+        else:
+            attributes.append((key, value))
+    children: list[tuple[Any, ...]] = []
+    for child in node:
+        child_local = _local_name(child.tag)
+        if omit_cells and child_local == "c":
+            continue
+        if child_local == "selection":
+            continue
+        projected = _plain_xml_projection(
+            child,
+            relationship_map=relationship_map,
+            omit_cells=omit_cells,
+        )
+        if projected == ("volatile",):
+            continue
+        children.append(projected)
     return (
         node.tag,
-        tuple(sorted(node.attrib.items())),
-        (node.text or "").strip(),
+        tuple(sorted(attributes)),
+        _semantic_text(node),
         tuple(children),
     )
+
+
+def _relationship_source(path: str) -> str:
+    if path == "_rels/.rels":
+        return ""
+    pure = PurePosixPath(path)
+    if pure.parent.name != "_rels" or not pure.name.endswith(".rels"):
+        _fail(f"workbook relationship part has an invalid location: {path}")
+    return str(pure.parent.parent / pure.name.removesuffix(".rels"))
+
+
+def _relationship_target(source: str, target: str, mode: str) -> str:
+    if mode.lower() == "external":
+        return target
+    if target.startswith("/"):
+        normalized = posixpath.normpath(target.lstrip("/"))
+    else:
+        normalized = posixpath.normpath(posixpath.join(posixpath.dirname(source), target))
+    if normalized in {"", ".", ".."} or normalized.startswith("../"):
+        _fail("workbook relationship escapes or ambiguously addresses the XLSX package")
+    return normalized
+
+
+def _relationships(
+    archive: zipfile.ZipFile,
+    names: set[str],
+) -> tuple[
+    dict[str, dict[str, tuple[str, str, str]]],
+    tuple[tuple[str, tuple[tuple[str, str, str], ...]], ...],
+]:
+    by_source: dict[str, dict[str, tuple[str, str, str]]] = {}
+    semantic_sets: list[tuple[str, tuple[tuple[str, str, str], ...]]] = []
+    for path in sorted(name for name in names if name.endswith(".rels")):
+        source = _relationship_source(path)
+        try:
+            root = ET.fromstring(archive.read(path))
+        except ET.ParseError as exc:
+            _fail(f"workbook relationship XML is malformed at {path}: {exc}")
+        identifiers: dict[str, tuple[str, str, str]] = {}
+        semantic: list[tuple[str, str, str]] = []
+        for node in root:
+            identifier = node.attrib.get("Id", "")
+            rel_type = node.attrib.get("Type", "")
+            target = node.attrib.get("Target", "")
+            mode = node.attrib.get("TargetMode", "")
+            if not identifier or not rel_type or not target or identifier in identifiers:
+                _fail(f"workbook relationship entry is incomplete or duplicated at {path}")
+            relation = (rel_type, _relationship_target(source, target, mode), mode.lower())
+            identifiers[identifier] = relation
+            if not rel_type.endswith(VOLATILE_RELATIONSHIP_SUFFIXES):
+                semantic.append(relation)
+        by_source[source] = identifiers
+        semantic_sets.append((source, tuple(sorted(semantic))))
+    return by_source, tuple(semantic_sets)
+
+
+def _content_types(archive: zipfile.ZipFile, names: set[str]) -> tuple[Any, ...]:
+    path = "[Content_Types].xml"
+    if path not in names:
+        _fail("workbook lacks [Content_Types].xml")
+    try:
+        root = ET.fromstring(archive.read(path))
+    except ET.ParseError as exc:
+        _fail(f"workbook content-type XML is malformed: {exc}")
+    defaults: list[tuple[str, str]] = []
+    overrides: list[tuple[str, str]] = []
+    volatile = {f"/{part}" for part in VOLATILE_PARTS}
+    for node in root:
+        local = _local_name(node.tag)
+        if local == "Default":
+            defaults.append((node.attrib.get("Extension", ""), node.attrib.get("ContentType", "")))
+        elif local == "Override" and node.attrib.get("PartName") not in volatile:
+            overrides.append((node.attrib.get("PartName", ""), node.attrib.get("ContentType", "")))
+    return tuple(sorted(defaults)), tuple(sorted(overrides))
+
+
+def _style_component(node: ET.Element) -> tuple[Any, ...]:
+    attributes = tuple(
+        sorted(
+            (key, _normalized_boolean(value) if _local_name(key) in BOOLEAN_ATTRIBUTES else value)
+            for key, value in node.attrib.items()
+            if _local_name(key) not in {"count", "knownFonts"}
+            and _namespace(key) != MARKUP_COMPATIBILITY_NAMESPACE
+            and "revision" not in _namespace(key)
+        )
+    )
+    children = tuple(sorted(_style_component(child) for child in node))
+    return node.tag, attributes, _semantic_text(node), children
+
+
+def _style_table(archive: zipfile.ZipFile, names: set[str]) -> tuple[tuple[Any, ...], ...]:
+    if "xl/styles.xml" not in names:
+        return (("default",),)
+    try:
+        root = ET.fromstring(archive.read("xl/styles.xml"))
+    except ET.ParseError as exc:
+        _fail(f"workbook style XML is malformed: {exc}")
+    collections = {_local_name(child.tag): child for child in root}
+    num_formats = {
+        node.attrib.get("numFmtId", ""): node.attrib.get("formatCode", "")
+        for node in collections.get("numFmts", ())
+    }
+
+    def components(name: str) -> list[tuple[Any, ...]]:
+        return [_style_component(node) for node in collections.get(name, ())]
+
+    fonts = components("fonts")
+    fills = components("fills")
+    borders = components("borders")
+    base_nodes = list(collections.get("cellStyleXfs", ()))
+
+    def component_at(items: list[tuple[Any, ...]], raw: str, label: str) -> tuple[Any, ...]:
+        try:
+            return items[int(raw or "0")]
+        except (IndexError, ValueError):
+            _fail(f"workbook style references an invalid {label} identifier")
+
+    def num_format(raw: str) -> tuple[str, str]:
+        return ("custom", num_formats[raw]) if raw in num_formats else ("builtin", raw or "0")
+
+    def xf_semantics(node: ET.Element, *, include_base: bool) -> tuple[Any, ...]:
+        raw = {_local_name(key): value for key, value in node.attrib.items()}
+        base: tuple[Any, ...] | None = None
+        if include_base and "xfId" in raw:
+            try:
+                base = xf_semantics(base_nodes[int(raw["xfId"])], include_base=False)
+            except (IndexError, ValueError):
+                _fail("workbook style references an invalid base-style identifier")
+        meaningful_attributes: list[tuple[str, str]] = []
+        for key, value in raw.items():
+            if key in {"fontId", "fillId", "borderId", "numFmtId", "xfId"}:
+                continue
+            if key in BOOLEAN_ATTRIBUTES:
+                normalized = _normalized_boolean(value)
+                if normalized == "0":
+                    continue
+                value = normalized
+            meaningful_attributes.append((key, value))
+        return (
+            num_format(raw.get("numFmtId", "0")),
+            component_at(fonts, raw.get("fontId", "0"), "font") if fonts else ("default-font",),
+            component_at(fills, raw.get("fillId", "0"), "fill") if fills else ("default-fill",),
+            component_at(borders, raw.get("borderId", "0"), "border") if borders else ("default-border",),
+            base,
+            tuple(sorted(meaningful_attributes)),
+            tuple(sorted(_style_component(child) for child in node)),
+        )
+
+    cell_xfs = list(collections.get("cellXfs", ()))
+    if not cell_xfs:
+        return (("default",),)
+    return tuple(xf_semantics(node, include_base=True) for node in cell_xfs)
+
+
+def _style_at(styles: tuple[tuple[Any, ...], ...], value: str, label: str) -> tuple[Any, ...]:
+    try:
+        return styles[int(value or "0")]
+    except (IndexError, ValueError):
+        _fail(f"workbook cell or dimension has an invalid style at {label}")
+
+
+def _rich_string(node: ET.Element | None) -> tuple[str, tuple[Any, ...]]:
+    if node is None:
+        return "", ()
+    runs = [child for child in node if _local_name(child.tag) == "r"]
+    text = "".join(child.text or "" for child in node.iter() if _local_name(child.tag) == "t")
+    if not runs:
+        return text, ()
+    run_semantics: list[tuple[str, tuple[Any, ...] | None]] = []
+    for run in runs:
+        run_text = "".join(child.text or "" for child in run.iter() if _local_name(child.tag) == "t")
+        properties = next((child for child in run if _local_name(child.tag) == "rPr"), None)
+        run_semantics.append((run_text, _style_component(properties) if properties is not None else None))
+    if len(run_semantics) == 1 and run_semantics[0][1] is None:
+        return text, ()
+    return text, tuple(run_semantics)
+
+
+def _shared_strings(archive: zipfile.ZipFile, names: set[str]) -> list[tuple[str, tuple[Any, ...]]]:
+    if "xl/sharedStrings.xml" not in names:
+        return []
+    try:
+        root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
+    except ET.ParseError as exc:
+        _fail(f"workbook shared-string XML is malformed: {exc}")
+    return [_rich_string(node) for node in root if _local_name(node.tag) == "si"]
+
+
+def _cell_semantics(
+    cell: ET.Element,
+    shared: list[tuple[str, tuple[Any, ...]]],
+    styles: tuple[tuple[Any, ...], ...],
+    label: str,
+) -> tuple[Any, ...]:
+    style = _style_at(styles, cell.attrib.get("s", "0"), label)
+    formula_node = next((node for node in cell if _local_name(node.tag) == "f"), None)
+    other_attributes = tuple(
+        sorted(
+            (key, value)
+            for key, value in cell.attrib.items()
+            if _local_name(key) not in {"r", "s", "t"}
+            and _namespace(key) != MARKUP_COMPATIBILITY_NAMESPACE
+            and "revision" not in _namespace(key)
+        )
+    )
+    if formula_node is not None:
+        formula_attributes = tuple(
+            sorted(
+                (key, value)
+                for key, value in formula_node.attrib.items()
+                if _local_name(key) != "si"
+            )
+        )
+        return style, (formula_node.text or "", formula_attributes), ("formula-cache-ignored",), other_attributes
+    value_node = next((node for node in cell if _local_name(node.tag) == "v"), None)
+    raw = value_node.text or "" if value_node is not None else ""
+    cell_type = cell.attrib.get("t", "")
+    if cell_type == "s":
+        try:
+            value = shared[int(raw)]
+        except (IndexError, ValueError):
+            _fail(f"workbook shared-string reference is invalid at {label}")
+        logical_value: tuple[Any, ...] = ("text", value[0], value[1])
+    elif cell_type == "inlineStr":
+        inline = next((node for node in cell if _local_name(node.tag) == "is"), None)
+        value = _rich_string(inline)
+        logical_value = ("text", value[0], value[1])
+    elif cell_type == "str":
+        logical_value = ("text", raw, ())
+    elif cell_type == "b":
+        logical_value = ("boolean", _normalized_boolean(raw))
+    elif cell_type == "e":
+        logical_value = ("error", raw)
+    elif cell_type == "d":
+        logical_value = ("date", raw)
+    elif raw == "":
+        logical_value = ("blank",)
+    else:
+        logical_value = ("number", _normalized_number(raw))
+    return style, None, logical_value, other_attributes
+
+
+def _workbook_projection(
+    root: ET.Element,
+    relationships: dict[str, tuple[str, str, str]],
+) -> tuple[Any, ...]:
+    sheets: list[tuple[str, str, tuple[str, str, str]]] = []
+    for node in root.iter():
+        if _local_name(node.tag) != "sheet":
+            continue
+        rel_id = next(
+            (
+                value
+                for key, value in node.attrib.items()
+                if _namespace(key) == OFFICE_RELATIONSHIP_NAMESPACE and _local_name(key) == "id"
+            ),
+            None,
+        )
+        if rel_id is None or rel_id not in relationships:
+            _fail("workbook sheet relationship is incomplete")
+        sheets.append((node.attrib.get("name", ""), node.attrib.get("state", "visible"), relationships[rel_id]))
+    if len({name for name, _state, _target in sheets}) != len(sheets):
+        _fail("workbook contains duplicate worksheet names")
+    meaningful: list[tuple[Any, ...]] = []
+    for child in root:
+        local = _local_name(child.tag)
+        if local in {"fileVersion", "bookViews", "sheets", "AlternateContent", "revisionPtr"}:
+            continue
+        if local == "calcPr":
+            attributes = tuple(
+                sorted(
+                    (key, value)
+                    for key, value in child.attrib.items()
+                    if _local_name(key) not in {"calcId", "forceFullCalc", "fullCalcOnLoad"}
+                )
+            )
+            if attributes:
+                meaningful.append((child.tag, attributes, "", ()))
+            continue
+        if local == "workbookPr":
+            attributes = tuple(
+                sorted(
+                    (key, value)
+                    for key, value in child.attrib.items()
+                    if _local_name(key) != "defaultThemeVersion"
+                )
+            )
+            if attributes:
+                meaningful.append((child.tag, attributes, "", ()))
+            continue
+        projection = _plain_xml_projection(child, relationship_map=relationships)
+        if projection != ("volatile",):
+            meaningful.append(projection)
+    return tuple(sheets), tuple(meaningful)
+
+
+def _worksheet_projection(
+    root: ET.Element,
+    styles: tuple[tuple[Any, ...], ...],
+    relationships: dict[str, tuple[str, str, str]],
+    label: str,
+) -> tuple[Any, ...]:
+    def project(node: ET.Element) -> tuple[Any, ...] | None:
+        local = _local_name(node.tag)
+        if local in {"c", "dimension", "selection"}:
+            return None
+        attributes: list[tuple[str, Any]] = []
+        for key, value in node.attrib.items():
+            namespace = _namespace(key)
+            attr_name = _local_name(key)
+            if namespace == MARKUP_COMPATIBILITY_NAMESPACE or "revision" in namespace:
+                continue
+            if attr_name in {"uid", "dyDescent", "spans", "count"}:
+                continue
+            if local == "sheetView" and attr_name in {"workbookViewId", "tabSelected", "topLeftCell"}:
+                continue
+            if local == "pane" and attr_name == "activePane":
+                continue
+            if local == "row" and attr_name == "s":
+                attributes.append((key, _style_at(styles, value, f"{label} row")))
+                continue
+            if local == "col" and attr_name == "style":
+                attributes.append((key, _style_at(styles, value, f"{label} column")))
+                continue
+            if attr_name in BOOLEAN_ATTRIBUTES:
+                normalized = _normalized_boolean(value)
+                if normalized == "0":
+                    continue
+                value = normalized
+            if namespace == OFFICE_RELATIONSHIP_NAMESPACE and attr_name == "id":
+                if value not in relationships:
+                    _fail(f"workbook worksheet relationship is unresolved at {label}")
+                attributes.append((key, relationships[value]))
+            else:
+                attributes.append((key, value))
+        children = tuple(child_projection for child in node if (child_projection := project(child)) is not None)
+        return node.tag, tuple(sorted(attributes)), _semantic_text(node), children
+
+    result = project(root)
+    if result is None:
+        _fail(f"workbook worksheet projection is empty at {label}")
+    return result
 
 
 def _xlsx_snapshot(
@@ -272,139 +724,86 @@ def _xlsx_snapshot(
     except (zipfile.BadZipFile, OSError) as exc:
         _fail(f"workbook is not a readable XLSX ZIP package: {exc}")
     with archive:
-        member_names = archive.namelist()
-        if len(member_names) != len(set(member_names)):
-            _fail("workbook contains duplicate XLSX package members")
+        member_names = [name for name in archive.namelist() if not name.endswith("/")]
+        if len(member_names) != len(set(member_names)) or len({name.casefold() for name in member_names}) != len(member_names):
+            _fail("workbook contains duplicate or case-ambiguous XLSX package members")
         names = set(member_names)
-        required = {"xl/workbook.xml", "xl/_rels/workbook.xml.rels"}
+        required = {"[Content_Types].xml", "xl/workbook.xml", "xl/_rels/workbook.xml.rels"}
         if not required.issubset(names):
-            _fail("workbook lacks required XLSX relationship parts")
-        shared: list[tuple[str, tuple[Any, ...]]] = []
-        if "xl/sharedStrings.xml" in names:
-            try:
-                root = ET.fromstring(archive.read("xl/sharedStrings.xml"))
-            except ET.ParseError as exc:
-                _fail(f"workbook shared-string XML is malformed: {exc}")
-            shared = [
-                (
-                    "".join(
-                        child.text or ""
-                        for child in item.iter()
-                        if child.tag.endswith("}t")
-                    ),
-                    _xml_projection(item),
-                )
-                for item in root
-            ]
+            _fail("workbook lacks required XLSX package parts")
+        relationships, relationship_sets = _relationships(archive, names)
+        workbook_relationships = relationships.get("xl/workbook.xml", {})
         try:
             workbook = ET.fromstring(archive.read("xl/workbook.xml"))
-            rels_root = ET.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
         except ET.ParseError as exc:
-            _fail(f"workbook relationship XML is malformed: {exc}")
-        relationships = {node.attrib["Id"]: node.attrib["Target"] for node in rels_root}
-        sheets: list[tuple[str, str]] = []
-        for node in workbook.iter():
-            if not node.tag.endswith("}sheet"):
-                continue
-            rel_id = next((value for key, value in node.attrib.items() if key.endswith("}id")), None)
-            if not rel_id or rel_id not in relationships:
-                _fail("workbook sheet relationship is incomplete")
-            target = relationships[rel_id].lstrip("/")
-            if not target.startswith("xl/"):
-                target = "xl/" + target
-            normalized_parts: list[str] = []
-            for part in PurePosixPath(target).parts:
-                if part == "..":
-                    if not normalized_parts:
-                        _fail("workbook relationship escapes the XLSX package")
-                    normalized_parts.pop()
-                elif part != ".":
-                    normalized_parts.append(part)
-            target = "/".join(normalized_parts)
-            sheets.append((node.attrib.get("name", ""), target))
-        if len({name for name, _target in sheets}) != len(sheets):
-            _fail("workbook contains duplicate worksheet names")
+            _fail(f"workbook XML is malformed: {exc}")
+        workbook_semantics = _workbook_projection(workbook, workbook_relationships)
+        sheets = workbook_semantics[0]
+        styles = _style_table(archive, names)
+        shared = _shared_strings(archive, names)
         cells: dict[tuple[str, str], tuple[Any, ...]] = {}
-        for sheet_name, target in sheets:
-            if target not in names:
-                _fail(f"workbook sheet part is missing: {target}")
+        sheet_structures: list[tuple[str, str, tuple[Any, ...]]] = []
+        for sheet_name, _state, relationship in sheets:
+            rel_type, target, mode = relationship
+            if mode == "external" or not rel_type.endswith("/worksheet") or target not in names:
+                _fail(f"workbook worksheet target is invalid for {sheet_name}")
             try:
                 sheet = ET.fromstring(archive.read(target))
             except ET.ParseError as exc:
                 _fail(f"workbook worksheet XML is malformed at {target}: {exc}")
-            for cell in (node for node in sheet.iter() if node.tag.endswith("}c")):
+            for cell in (node for node in sheet.iter() if _local_name(node.tag) == "c"):
                 coordinate = cell.attrib.get("r")
                 if not coordinate:
-                    continue
+                    _fail(f"workbook contains an unaddressed cell in {sheet_name}")
                 key = (sheet_name, coordinate)
                 if key in cells:
                     _fail(f"workbook contains duplicate cell coordinates at {sheet_name}!{coordinate}")
-                style = cell.attrib.get("s", "")
-                formula_node = next((node for node in cell if node.tag.endswith("}f")), None)
-                formula = _xml_projection(formula_node) if formula_node is not None else None
-                value_node = next((node for node in cell if node.tag.endswith("}v")), None)
-                value = value_node.text or "" if value_node is not None else ""
-                cell_type = cell.attrib.get("t", "")
-                payload: tuple[Any, ...] | str | None = value
-                if cell_type == "s" and value:
-                    try:
-                        value, payload = shared[int(value)]
-                    except (IndexError, ValueError):
-                        _fail(f"workbook shared-string reference is invalid at {sheet_name}!{coordinate}")
-                elif cell_type == "inlineStr":
-                    inline = next((node for node in cell if node.tag.endswith("}is")), None)
-                    value = "".join(node.text or "" for node in cell.iter() if node.tag.endswith("}t"))
-                    payload = _xml_projection(inline) if inline is not None else None
-                other_attributes = tuple(
-                    sorted(
-                        (key, value)
-                        for key, value in cell.attrib.items()
-                        if key not in {"r", "s", "t"}
-                    )
+                cells[key] = _cell_semantics(cell, shared, styles, f"{sheet_name}!{coordinate}")
+            sheet_structures.append(
+                (
+                    sheet_name,
+                    target,
+                    _worksheet_projection(
+                        sheet,
+                        styles,
+                        relationships.get(target, {}),
+                        f"{sheet_name}:{target}",
+                    ),
                 )
-                cells[key] = (
-                    style,
-                    formula,
-                    value,
-                    cell_type,
-                    other_attributes,
-                    payload,
-                )
+            )
 
+        ignored = {
+            "[Content_Types].xml",
+            "xl/workbook.xml",
+            "xl/styles.xml",
+            *VOLATILE_PARTS,
+        }
+        ignored.update(name for name in names if name.endswith(".rels"))
+        ignored.update(target for _sheet, target, _projection in sheet_structures)
         structural_parts: list[tuple[str, Any]] = []
-        for name in sorted(names):
-            if name == "xl/sharedStrings.xml":
-                continue
+        for name in sorted(names - ignored):
             raw = archive.read(name)
-            if name.endswith((".xml", ".rels")):
+            if name.endswith(".xml"):
                 try:
                     root = ET.fromstring(raw)
                 except ET.ParseError as exc:
                     _fail(f"workbook XML package member is malformed at {name}: {exc}")
-                omit_cells = name.startswith("xl/worksheets/") and name.endswith(".xml")
-                projection = _xml_projection(root, omit_cells=omit_cells)
-                if name == "docProps/core.xml":
-                    volatile = {
-                        "lastModifiedBy",
-                        "modified",
-                        "revision",
-                    }
-                    projection = (
-                        projection[0],
-                        projection[1],
-                        projection[2],
-                        tuple(
-                            child
-                            for child in projection[3]
-                            if child[0].rsplit("}", 1)[-1] not in volatile
+                structural_parts.append(
+                    (
+                        name,
+                        _plain_xml_projection(
+                            root,
+                            relationship_map=relationships.get(name, {}),
                         ),
                     )
-                structural_parts.append((name, projection))
+                )
             else:
                 structural_parts.append((name, _digest(raw)))
         structure = (
-            tuple(sorted(names)),
-            tuple(sheets),
+            _content_types(archive, names),
+            workbook_semantics,
+            relationship_sets,
+            tuple(sheet_structures),
             tuple(structural_parts),
         )
         return cells, structure
@@ -419,7 +818,7 @@ def _validate_controlled_workbook_cells(
     before_cells, before_structure = _xlsx_snapshot(before_data)
     after_cells, after_structure = _xlsx_snapshot(after_data)
     if before_structure != after_structure:
-        _fail(f"workbook schema or unrelated package structure changed: {path}")
+        _fail(f"workbook semantic structure or unrelated content changed: {path}")
     allowed: set[tuple[str, str]] = set()
     for spec in specs:
         coordinate = spec["filename_cell"]
@@ -434,13 +833,18 @@ def _validate_controlled_workbook_cells(
             _fail(f"controlled filename cell does not already exist: {path}:{filename_key}")
         before_filename = before_cells[filename_key]
         after_filename = after_cells[filename_key]
-        if before_filename[2] != spec["filename_before"] or after_filename[2] != spec["filename_after"]:
+        before_value = before_filename[2]
+        after_value = after_filename[2]
+        if (
+            before_value != ("text", spec["filename_before"], ())
+            or after_value != ("text", spec["filename_after"], ())
+        ):
             _fail(f"controlled filename update does not match {path}:{filename_key}")
         if before_filename[0:2] != after_filename[0:2] or before_filename[1] is not None:
-            _fail(f"controlled filename cell changed style or formula at {path}")
+            _fail(f"controlled filename cell changed semantic style or formula at {path}")
     changed = {key for key in set(before_cells) | set(after_cells) if before_cells.get(key) != after_cells.get(key)}
     if changed != allowed:
-        _fail(f"workbook contains unlisted cell changes: {path}")
+        _fail(f"workbook contains unlisted logical cell changes: {path}")
 
 
 def _transcript_manifest(repo: Path, revision: str) -> dict[str, str]:
@@ -666,56 +1070,31 @@ def validate_transition(
         .splitlines()
         if line
     ]
-    if len(commit_lines) != len(entries):
-        _fail("transition history must contain exactly four preservation commits")
-    expected_parent = base
-    for entry, commit_line in zip(entries, commit_lines):
-        if len(commit_line) != 2 or commit_line[1] != expected_parent:
-            _fail("transition history is not one linear four-commit sequence from the approved base")
-        commit = commit_line[0]
-        per_commit = _name_status(repo, expected_parent, commit)
-        touched_sources = [
-            candidate["source"]["path"]
-            for candidate in entries
-            if candidate["source"]["path"] in per_commit
-        ]
-        if touched_sources != [entry["source"]["path"]]:
-            _fail("the four one-conversation preservation commits are missing or out of order")
-        allowed = {
-            entry["source"]["path"],
-            entry["archive"]["path"],
-            entry["mark"]["path"],
-            entry["workbook"]["path"],
-        }
-        if entry["order"] == 4:
-            allowed.add(manifest_path)
-        if set(per_commit) != allowed:
-            _fail(f"transition commit for entry {entry['order']} contains an incomplete or unrelated change")
-        if per_commit[entry["source"]["path"]] != "D":
-            _fail(f"transition commit for entry {entry['order']} does not delete its exact source")
-        if any(per_commit[path] != "A" for path in (entry["archive"]["path"], entry["mark"]["path"])):
-            _fail(f"transition commit for entry {entry['order']} does not add both exact transcript successors")
-        if per_commit[entry["workbook"]["path"]] != "M":
-            _fail(f"transition commit for entry {entry['order']} does not modify its exact workbook")
-        if entry["order"] == 4 and per_commit[manifest_path] != "A":
-            _fail("the final transition commit does not add the central manifest")
-        workbook_path = entry["workbook"]["path"]
-        before_workbook = _blob(repo, expected_parent, workbook_path) or b""
-        after_workbook = _blob(repo, commit, workbook_path) or b""
-        if (
-            _digest(before_workbook) != entry["workbook"]["before_sha256"]
-            or _digest(after_workbook) != entry["workbook"]["after_sha256"]
-        ):
-            _fail(f"workbook checksum evidence does not match entry {entry['order']}")
+    if len(commit_lines) != 1:
+        _fail("transition history must contain exactly one consolidated preservation commit")
+    commit_line = commit_lines[0]
+    if len(commit_line) != 2 or commit_line[0] != head or commit_line[1] != base:
+        _fail("transition history is not one linear consolidated commit from the approved base")
+    if _name_status(repo, base, head) != expected_changes:
+        _fail("consolidated transition commit contains an incomplete or unrelated change")
+
+    workbooks: dict[str, list[dict[str, Any]]] = {}
+    for entry in entries:
+        workbooks.setdefault(entry["workbook"]["path"], []).append(entry["workbook"])
+    for workbook_path, specs in workbooks.items():
+        before_workbook = _blob(repo, base, workbook_path) or b""
+        after_workbook = _blob(repo, head, workbook_path) or b""
+        before_sha256 = _digest(before_workbook)
+        after_sha256 = _digest(after_workbook)
+        for spec in specs:
+            if spec["before_sha256"] != before_sha256 or spec["after_sha256"] != after_sha256:
+                _fail(f"workbook checksum evidence does not match the consolidated transition: {workbook_path}")
         _validate_controlled_workbook_cells(
             before_workbook,
             after_workbook,
             workbook_path,
-            [entry["workbook"]],
+            specs,
         )
-        expected_parent = commit
-    if expected_parent != head:
-        _fail("transition head is not the fourth exact preservation commit")
     if expected_session_count is None:
         expected_session_count = EXPECTED_ACTIVE_SESSION_POPULATION
     _validate_sqlite_catalog(repo, head, expected_session_count)
