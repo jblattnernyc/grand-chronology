@@ -16,7 +16,7 @@ Use of the application is entirely optional. Its results describe how a selected
 
 ## Install (DMG)
 
-1. Open the DMG file (e.g., Grand Chronology Verifier 2.5.0.dmg).
+1. Open the DMG file (e.g., Grand Chronology Verifier 2.6.0.dmg).
 2. Drag **Grand Chronology Verifier.app** to **Applications**.
 3. Eject the DMG and launch the app from Applications.
 
@@ -128,6 +128,9 @@ Optional:
 The verifier parses the #35 block using the following rules:
 - The bracketed line at the top is stored as `custom_title`.
 - `AI-GENERATED TITLE:` is stored as `ai_generated_title`, together with a flag recording whether it was quoted.
+- A present `CONVERSATION ID:` is stored exactly, must appear once immediately after `AI-GENERATED TITLE`, and must be a canonical lowercase, hyphenated UUID. Blank, placeholder, malformed, duplicated, or misplaced values are incomplete or invalid.
+- If a directly parsed Mark Zhao header UUID is also available, the Verifier records `match` or reports a mismatch as an advisory warning. A mismatch does not itself change document-level `PASS` or `FAIL`.
+- Absence of the newer field in an immutable historical transcript does not by itself change classification, metadata quality, or document status; the Verifier does not apply date- or model-based retrospective rules.
 - Prompt #35 metadata is classified as either `chatgpt` or `local_ollama` in `metadata_profile`. Future Local Ollama sessions may explicitly declare `SESSION PROFILE: LOCAL_OLLAMA`; legacy Ollama records remain recognized through their runtime metadata.
 - ChatGPT-profile transcripts require a quoted, non-placeholder `AI-GENERATED TITLE`; only Local Ollama profile transcripts may omit it.
 - Local-Ollama-profile transcripts require `RUNTIME`, `MODEL`, and `LOCAL API ENDPOINT` in the Prompt #35 extras.
@@ -136,7 +139,7 @@ The verifier parses the #35 block using the following rules:
 - `topic_q1_base` remains a descriptive compatibility field and no longer controls stem matching.
 - Settings/Personalization blocks (e.g., `SETTINGS`, `PERSONALIZATION`) are captured under `extras`. Section headers are stored with empty values, and keys with `&` (e.g., `HEADERS & LISTS`) are supported.
 
-The CSV and JSON outputs include `metadata_profile`, `custom_title`, `ai_generated_title`, `topic_q1`, `topic_q1_base`, `topic_prompts_2_34`, and `prompt_1_contextualized`. Per-file CSV repeats these columns on every response row, alongside protocol_* fields.
+The CSV and JSON outputs include `metadata_profile`, `custom_title`, `ai_generated_title`, `conversation_id`, `conversation_id_status`, `conversation_id_header_comparison`, `topic_q1`, `topic_q1_base`, `topic_prompts_2_34`, and `prompt_1_contextualized`. Per-file CSV repeats these columns on every response row, alongside protocol_* fields.
 
 The Verifier records timestamp diagnostics and timestamp convention classifications for Prompt #35.
 
@@ -186,6 +189,7 @@ PASS requires:
 - Exact canonical Prompt #2–34 stems and the exact `What is …?` frame for Prompt #1
 - Prompt #35 is present
 - Required Prompt #35 identity metadata is present, quoted where required, and free of unresolved placeholders
+- Any present Conversation ID is singular, correctly positioned, and a canonical UUID; historical absence alone remains nonfatal
 - Prompt #35 includes parseable, internally valid timestamp metadata or a specifically recognized historical convention
 - The archival marker and closing summary request end the terminal Prompt #35 `TIMESTAMP:` line
 Protocol checks are informational and do not change PASS/FAIL.
@@ -195,6 +199,7 @@ FAIL examples:
 - Missing or malformed #35 identity metadata block
 - Missing Prompt #35 timestamp metadata
 - Unquoted ChatGPT title or unresolved Prompt #35 placeholder values
+- A present blank, placeholder, malformed, duplicated, or misplaced Conversation ID
 - Malformed or nonhistorical inconsistent timestamp fields
 - A summary request outside the terminal `TIMESTAMP:` line
 - Alternation errors

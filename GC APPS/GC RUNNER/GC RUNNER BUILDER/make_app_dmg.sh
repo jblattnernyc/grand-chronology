@@ -1,8 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_PATH="${1:-dist/Grand Chronology Runner.app}"
-DMG_NAME="${2:-Grand Chronology Runner v2.7.0.dmg}"
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+cd "$SCRIPT_DIR"
+
+# shellcheck source=release_metadata.sh
+source "$SCRIPT_DIR/release_metadata.sh"
+"$SCRIPT_DIR/verify_release_metadata.sh"
+
+APP_PATH="${1:-dist/${RELEASE_APP_NAME}.app}"
+DMG_NAME="${2:-$RELEASE_DMG_NAME}"
 BG_IMAGE="${BG_IMAGE:-./dmg_background.png}"
 ICON_SIZE="${ICON_SIZE:-128}"
 APP_POS="${APP_POS:-{140,260}}"

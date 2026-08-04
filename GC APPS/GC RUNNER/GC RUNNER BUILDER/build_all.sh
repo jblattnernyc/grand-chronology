@@ -4,7 +4,13 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$SCRIPT_DIR"
 
-chmod +x clean_old_builds.sh build_mac_app_pyinstaller.sh make_app_dmg.sh
+chmod +x clean_old_builds.sh build_mac_app_pyinstaller.sh make_app_dmg.sh verify_release_metadata.sh
+
+# shellcheck source=release_metadata.sh
+source "$SCRIPT_DIR/release_metadata.sh"
+
+echo "[step] Verifying release metadata..."
+./verify_release_metadata.sh
 
 echo "[step] Cleaning old builds..."
 ./clean_old_builds.sh
@@ -13,9 +19,9 @@ echo "[step] Building and signing application..."
 ./build_mac_app_pyinstaller.sh
 
 echo "[step] Building and verifying DMG..."
-./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.7.0.dmg"
+./make_app_dmg.sh "dist/${RELEASE_APP_NAME}.app" "$RELEASE_DMG_NAME"
 
-DMG_PATH="release/Grand Chronology Runner v2.7.0.dmg"
+DMG_PATH="release/$RELEASE_DMG_NAME"
 if [[ ! -f "$DMG_PATH" ]]; then
   echo "[error] Expected DMG was not created: $DMG_PATH"
   exit 1

@@ -4,12 +4,16 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$SCRIPT_DIR"
 
+# shellcheck source=release_metadata.sh
+source "$SCRIPT_DIR/release_metadata.sh"
+"$SCRIPT_DIR/verify_release_metadata.sh"
+
 # === Settings you can tweak ===
-APP_NAME="Grand Chronology Verifier"
-APP_VERSION="2.5.0"
+APP_NAME="$RELEASE_APP_NAME"
+APP_VERSION="$RELEASE_APP_VERSION"
 ENTRY="../gc_verifier.py"
 REQUIREMENTS="../requirements.txt"
-BUNDLE_ID="com.johnblattner.grandchronology.verifier"
+BUNDLE_ID="$RELEASE_BUNDLE_ID"
 ICON_PATH="Grand_Chronology_Verifier.icns"
 
 # === Create or reuse a local venv ===

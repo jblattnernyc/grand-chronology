@@ -19,8 +19,8 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 DEFAULT_TEXT_ROOT = SCRIPT_DIR.parent
 DEFAULT_DB_PATH = SCRIPT_DIR / "gc_text_files.sqlite"
 DEFAULT_SCHEMA_PATH = SCRIPT_DIR / "gc_schema.sql"
-SCHEMA_VERSION = "4"
-EXTRACTION_RULES_VERSION = "2026-07-31.1"
+SCHEMA_VERSION = "5"
+EXTRACTION_RULES_VERSION = "2026-08-03.1"
 
 MARKDOWN_ROLE_HEADING_RE = re.compile(r"(?im)^\s*#{2,6}\s+(USER|YOU|ASSISTANT|CHATGPT|THOUGHTS)\s*$")
 MARK_ZHAO_ROLE_HEADING_RE = re.compile(r"(?im)^\s*#{2,6}\s*(PROMPT|RESPONSE|THOUGHTS?)\s*:\s*$")
@@ -42,6 +42,9 @@ CHATGPT_STANDALONE_URL_RE = re.compile(
 CHATGPT_UUID_RE = re.compile(
     r"/(?:c|share)/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$",
     re.IGNORECASE,
+)
+CANONICAL_UUID_RE = re.compile(
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 )
 
 
@@ -74,6 +77,7 @@ class SessionRecord:
     developer: str | None
     user_name: str | None
     chat_url: str | None
+    conversation_id: str | None
     file_extension: str
     source_format: str
     filename: str
@@ -111,6 +115,12 @@ class SessionRecord:
 class ChatGPTIdentity:
     url: str | None
     conversation_uuid: str | None
+
+
+@dataclass(frozen=True)
+class ConversationIdEvidence:
+    field_present: bool
+    conversation_id: str | None
 
 
 def utc_now() -> str:
@@ -818,6 +828,59 @@ def _strip_mark_timestamp(block: str, line_number: int) -> str:
     return content
 
 
+def _user_message_blocks(text: str) -> list[str]:
+    """Return recognized active user-message blocks without interpreting their content."""
+    active_text = strip_inactive_alternative_branch_details(text)
+    if MARK_ZHAO_ROLE_HEADING_RE.search(active_text):
+        blocks: list[str] = []
+        matches = list(MARK_ZHAO_ROLE_HEADING_RE.finditer(active_text))
+        for index, match in enumerate(matches):
+            if match.group(1).lower() != "prompt":
+                continue
+            end = matches[index + 1].start() if index + 1 < len(matches) else len(active_text)
+            blocks.append(
+                _strip_mark_timestamp(
+                    active_text[match.end() : end],
+                    active_text.count("\n", 0, match.start()) + 1,
+                )
+            )
+        return blocks
+
+    matches = list(MARKDOWN_ROLE_HEADING_RE.finditer(active_text))
+    blocks = []
+    for index, match in enumerate(matches):
+        if match.group(1).lower() not in {"user", "you"}:
+            continue
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(active_text)
+        blocks.append(active_text[match.end() : end].strip())
+    return blocks
+
+
+def extract_prompt_35_conversation_id(text: str) -> ConversationIdEvidence:
+    """Extract one canonical UUID only from a recognized user Prompt #35 field."""
+    user_blocks = _user_message_blocks(text)
+    if len(user_blocks) >= 35:
+        candidate_blocks = [user_blocks[34]]
+    else:
+        candidate_blocks = [
+            block
+            for block in user_blocks
+            if re.search(r"(?im)^AI-GENERATED TITLE:\s*", block)
+            and re.search(r"(?im)^TIMESTAMP:\s*", block)
+        ]
+    matches: list[str] = []
+    for block in candidate_blocks:
+        for line in block.splitlines():
+            match = re.fullmatch(r"(?i)CONVERSATION ID:\s*(.*?)\s*", line)
+            if match:
+                matches.append(match.group(1).strip())
+    if not matches:
+        return ConversationIdEvidence(False, None)
+    if len(matches) != 1 or not CANONICAL_UUID_RE.fullmatch(matches[0]):
+        return ConversationIdEvidence(True, None)
+    return ConversationIdEvidence(True, matches[0])
+
+
 def count_mark_zhao_turns(text: str) -> tuple[int, int]:
     active_text = strip_inactive_alternative_branch_details(text)
     matches = list(MARK_ZHAO_ROLE_HEADING_RE.finditer(active_text))
@@ -914,6 +977,15 @@ def build_record(path: Path, text_root: Path, indexed_at: str) -> SessionRecord:
     timestamp_parts = extract_timestamp_parts(text)
     filename_timestamp, filename_date = extract_filename_timestamp(path.name)
     session_date = timestamp_parts.iso8601[:10] if timestamp_parts.iso8601 else filename_date
+    prompt_conversation_id = extract_prompt_35_conversation_id(text)
+    mark_identity = (
+        extract_chatgpt_identity(text)
+        if MARK_ZHAO_ROLE_HEADING_RE.search(text)
+        else ChatGPTIdentity(None, None)
+    )
+    conversation_id = prompt_conversation_id.conversation_id
+    if not prompt_conversation_id.field_present:
+        conversation_id = mark_identity.conversation_uuid
 
     fields: dict[str, object] = {
         "topic": extract_topic(text),
@@ -922,7 +994,8 @@ def build_record(path: Path, text_root: Path, indexed_at: str) -> SessionRecord:
         "assistant": extract_assistant(text),
         "developer": extract_developer(text),
         "user_name": extract_user_name(text),
-        "chat_url": extract_chat_url(text),
+        "chat_url": mark_identity.url or extract_chat_url(text),
+        "conversation_id": conversation_id,
         "timestamp_iso8601": timestamp_parts.iso8601,
         **extract_local_ollama_metadata(text),
     }
@@ -941,6 +1014,7 @@ def build_record(path: Path, text_root: Path, indexed_at: str) -> SessionRecord:
         developer=fields["developer"] if isinstance(fields["developer"], str) else None,
         user_name=fields["user_name"] if isinstance(fields["user_name"], str) else None,
         chat_url=fields["chat_url"] if isinstance(fields["chat_url"], str) else None,
+        conversation_id=fields["conversation_id"] if isinstance(fields["conversation_id"], str) else None,
         file_extension=path.suffix.lower().removeprefix("."),
         source_format=source_format,
         filename=path.name,
@@ -1003,6 +1077,7 @@ def insert_records(conn: sqlite3.Connection, records: list[SessionRecord]) -> No
             r.developer,
             r.user_name,
             r.chat_url,
+            r.conversation_id,
             r.file_extension,
             r.source_format,
             r.filename,
@@ -1042,7 +1117,7 @@ def insert_records(conn: sqlite3.Connection, records: list[SessionRecord]) -> No
         INSERT INTO sessions (
             generation_folder, topic_folder, collection_folder, archive_status,
             topic, conversation_title, ai_generated_title, assistant, developer,
-            user_name, chat_url, file_extension, source_format, filename, relative_path, absolute_path,
+            user_name, chat_url, conversation_id, file_extension, source_format, filename, relative_path, absolute_path,
             timestamp_text, timestamp_rfc2822, timestamp_iso8601, unix_timestamp,
             timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_iso_precision,
             timestamp_closing_request_present, timestamp_convention, timestamp_convention_status,
@@ -1051,7 +1126,7 @@ def insert_records(conn: sqlite3.Connection, records: list[SessionRecord]) -> No
             sha256, line_count, word_count, char_count, user_turns,
             assistant_turns, body_text, metadata_quality, notes, indexed_at
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """,
         values,
     )

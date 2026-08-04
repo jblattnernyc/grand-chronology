@@ -8,6 +8,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Added
 
+- 2026-08-03: Added nullable `sessions.conversation_id`, its exact-match index and saved lookup query, conservative Prompt #35 extraction, bounded Mark-header fallback, and synthetic extraction tests.
 - 2026-07-31: Added backward-compatible Mark Zhao / ChatGPTExporter.com `6.8.1` turn parsing, conservative conversation URL/UUID extraction, explicit malformed-structure refusal, and synthetic compatibility tests.
 - 2026-07-31: Added a separate, fail-closed validator for the exact four-entry GPT-5.6 transition, with synthetic coverage for the exact passing event and authorization, base, branch, population, path, collision, case, symlink, mode, checksum, completeness, commit-order, workbook, identity, and review refusals.
 
@@ -21,6 +22,9 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Changed
 
+- 2026-08-03: Added the exact `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` prefix as the sole ordinary in-place archive modification exception while retaining deletion, renaming, movement, transcript, and unrelated archive prohibitions.
+- 2026-08-03: Advanced schema version from `4` to `5` and extraction rules from `2026-07-31.1` to `2026-08-03.1` without adding Conversation ID to metadata-quality requirements.
+- 2026-08-03: Preserved historical classifications and metadata-quality behavior when Conversation ID is absent; present blank, placeholder, malformed, or duplicate fields remain null and suppress header fallback.
 - 2026-08-02: Changed the closed GPT-5.6 transition topology from four sequential event commits to one consolidated four-entry commit and grouped both Cosmology filename cells into one atomic workbook comparison.
 - 2026-08-02: Replaced raw XLSX package equality with fail-closed semantic workbook validation that permits ordinary Excel serialization differences while rejecting any unapproved logical cell, effective-style, formula, Notes, sheet-structure, relationship, or other semantic change.
 - 2026-08-01: Simplified the closed GPT-5.6 transition validator to accept only the owner-authored change to each event's fixed, pre-existing filename cell; Notes fields and all unrelated logical workbook content are immutable, and Codex does not author workbook changes.
@@ -47,6 +51,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-08-03: Documented the owner-designated active private Draft Runner safeguard exception in the index package instructions and user documentation.
 - 2026-08-02: Documented the one-session four-cell Excel workflow, semantic workbook gate, and single consolidated transition commit while retaining the exact four-record, manifest, checksum, identity, path, protected-branch, and 432-session SQLite controls.
 - 2026-08-01: Documented the owner-manual, filename-only workbook policy, the prohibition on adding or changing Notes fields, and the simplified SQLite acceptance criteria.
 - 2026-07-31: Documented Mark parser behavior, the unchanged physical-file-centered SQLite design, and the nonoperational, central-manifest-bound GPT-5.6 safeguard.
@@ -63,6 +68,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Validation
 
+- 2026-08-03: Passed all 51 index-source tests, including the exact-path Draft Runner safeguard regression, and the complete 135-test offline project check.
+- 2026-08-03: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 5`, `extraction_rules_version = 2026-08-03.1`, and SQLite integrity `ok`; all 50 index tests passed, historical metadata-quality distributions remained unchanged, and no workbook or source transcript was modified.
 - 2026-08-02: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 4`, `extraction_rules_version = 2026-07-31.1`, and SQLite integrity `ok`; the rebuild remained untracked, and no workbook or source transcript was modified.
 - 2026-07-31: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 4`, `extraction_rules_version = 2026-07-31.1`, and SQLite integrity `ok`; no source transcript was modified.
 

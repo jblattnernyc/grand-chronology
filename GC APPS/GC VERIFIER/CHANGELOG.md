@@ -4,12 +4,29 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-08-03
+
+### Added
+
+- Added Prompt #35 `CONVERSATION ID` parsing, canonical lowercase UUID validation, placement and duplicate checks, and structured report/export fields.
+- Added advisory comparison with a directly parsed Mark Zhao conversation-header UUID and synthetic match/mismatch regression coverage.
+
+### Compatibility
+
+- Preserved legacy Superpower and other immutable historical transcript behavior: absence of the newer field does not by itself change classification, metadata quality, or document-level status, and no date- or model-based retrospective rule was added.
+
+### Validation
+
+- Added synthetic coverage for valid, blank, placeholder, malformed, misplaced, absent legacy, matching-header, and mismatching-header cases.
+
 ### Packaging
 
 - Renamed the active macOS builder directory from `Grand Chronology Verifier Builder` to `GC VERIFIER BUILDER` and synchronized active build paths, generated-artifact exclusions, repository safeguards, and documentation.
 - Unified the full build workflow so only the completed, verified DMG opens for installation; removed automatic opening of `dist` and the temporary staging-volume reopen.
 - Added isolated local staging that strips File Provider metadata before application signing and DMG creation, strict staged-bundle signature verification, final disk-image verification, cleanup of temporary DMG resources, and an Enter-controlled installation pause after the finished DMG opens.
 - Made ordinary builds reuse the existing managed `.venv` interpreter automatically instead of resolving an unqualified `python3` from `PATH`; first-time creation and forced recreation now require an absolute external `VENV_PYTHON`, and Apple system or developer-tools Python runtimes are rejected.
+- Synchronized the app bundle and DMG release identity with source version `2.6.0` and DMG name `Grand Chronology Verifier 2.6.0.dmg`.
+- Made `APP_VERSION` in `gc_verifier.py` the single release-version authority and added fail-fast checks that reject disagreements among source, builder scripts, the PyInstaller specification, changelog, and user documentation before cleanup or build execution.
 
 ### Documentation
 

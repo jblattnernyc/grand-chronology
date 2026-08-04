@@ -24,7 +24,7 @@ Do not treat this skill as a substitute for the canonical project documents. Use
 - Handle corrections through additive errata, annotations, revised sessions, spreadsheet or SQLite metadata, supplementary documentation, or a separately created replacement session.
 - Preserve user-owned changes in a dirty worktree. Inspect `git status --short --branch` before repository edits and avoid unrelated files.
 - Keep generated reports, caches, build products, temporary exports, and scratch files outside official transcript folders.
-- Treat existing tracked files under `GC ARCHIVE` as append-only historical evidence. Permit new records, but do not modify, rename, move, or delete existing tracked archive files.
+- Treat existing tracked files under `GC ARCHIVE` as append-only historical evidence. Permit new records, but do not modify, rename, move, or delete existing tracked archive files. The sole current exception is the owner-designated active private program at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`: modify only its tracked source, README, and changelog when the owner explicitly authorizes that maintenance; never delete, rename, move, or broaden the exception.
 - Rebuild generated artifacts only in locations explicitly authorized by project policy, such as `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`.
 - Do not infer permission to commit, push, create a pull request, modify GitHub settings, or run the network recovery test.
 
@@ -91,7 +91,7 @@ If the optional Verifier is used, do not equate `PASS` with official status or f
 2. Use the exact canonical 35-prompt protocol from `GC_GUIDELINES.md`.
 3. Preserve the controlled Prompt #1 rule: `What is <nonempty subject>?` may contain a contextual qualifier.
 4. Preserve prompts #2 through #34 exactly and in order, substituting only the primary topic.
-5. Build Prompt #35 with the required identity, settings, timestamp, archival marker, and closing summary request.
+5. Build Prompt #35 with the required identity, settings, timestamp, archival marker, and closing summary request. For a current ChatGPT session, place the exact full canonical `CONVERSATION ID` immediately after `AI-GENERATED TITLE`; never retrieve, infer, generate, normalize, reconstruct, or fabricate it. Record `LIBRARY SEARCH` only as the manually selected default-off Runner setting.
 6. Use `SESSION PROFILE: LOCAL_OLLAMA` only for the approved Local Ollama exception; do not waive other Prompt #35 requirements.
 7. When separate owner authority permits exporter operation, follow the exact adopted Mark Zhao 6.8.1 settings, dedicated-profile, staging, provenance, raw-byte, and direct human-review controls above. Otherwise, stop before browser or exporter operation.
 8. Review the staged export against the canonical protocol and classify it before final placement as official, extra chat, draft, or protocol error. The Grand Chronology Verifier may be used as an optional aid but is never required.
@@ -114,6 +114,7 @@ Never correct a failed export in place. Preserve it in the appropriate supplemen
 - Read `GC TEXT FILES/GC INDEX/AGENTS.md` completely.
 - Treat transcripts as authoritative sources and the SQLite database as a reproducible generated catalog.
 - Extract metadata conservatively; never fabricate missing values.
+- Keep `conversation_id` nullable. Prefer a canonical Prompt #35 value and use a directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent; do not let absence change historical metadata-quality behavior.
 - Preserve `.md` and legacy `.txt` coverage, SHA-256 checksums, FTS search, and timestamp classifications.
 - Update schema or extraction-rule versions and documentation when required by the index change-control contract.
 - Prefer `make index-source-check` for source validation and `make index-rebuild-check` when an approved rebuild is required.
@@ -123,6 +124,7 @@ Never correct a failed export in place. Preserve it in the appropriate supplemen
 Respect component boundaries:
 
 - Runner: canonical prompt generation, Prompt #35 preparation, and session state
+- Private Draft Runner exception: the explicitly owner-authorized six-prompt draft profile, separate personal state, draft-only classification, and no external-service operation
 - Verifier: optional structural and metadata auditing
 - NLP: grounded retrieval and citation-backed answers over selected transcripts
 - MCP server: bounded, read-only archive access

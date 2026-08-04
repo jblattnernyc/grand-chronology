@@ -8,6 +8,38 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 No unreleased changes.
 
+## [0.4.0-personal] - 2026-08-03
+
+### Added
+
+- Added persistent `conversation_id` personal state, a visible Conversation ID field, exact lowercase hyphenated UUID validation, a clear nonfinal placeholder, and the required Prompt #35 line immediately after `AI-GENERATED TITLE`.
+- Added default-off `adv_library_search` personal state and a **Library Search** control between **ChatGPT Voice** and **Connector Search**.
+- Added the personal release version to the application window title.
+
+### Changed
+
+- Advanced current interface and Prompt #35 parity from Grand Chronology Runner v2.7.0 to v2.8.0 while preserving the exact six-prompt profile and fixed draft Notes field.
+- Advanced the personal state schema from version 2 to version 3. Older state without Conversation ID or Library Search now defaults to a blank identifier and `LIBRARY SEARCH: OFF` without inference or backfilling.
+- Preserved supplied Conversation ID text without normalization and blocked Prompt #35 copying or completion only when a nonempty supplied value is syntactically invalid.
+- Recorded Library Search solely as manually selected metadata; the program does not access ChatGPT, a browser, ChatGPT Library, account data, files, or external services.
+
+### Reliability and Safety
+
+- Preserved the separate personal state path and continued to reject the official Runner state path for loading or saving.
+- Retained atomic state saving, debounced ordinary edits, controlled save warnings, hard-reset synchronization, and retained text in disabled custom fields.
+- Documented the owner-designated active private-program exception without extending authorization to any other `GC ARCHIVE` record or permitting deletion, renaming, or movement.
+
+### Validation
+
+- Added synthetic regression coverage for Conversation ID placement, placeholder behavior, exact validation, state persistence, default-off Library Search migration, and exact Advanced-setting output order.
+- Expanded the graphical-interface smoke test to require the Conversation ID field and status, Library Search control, and version-visible window title.
+- Confirmed that all six canonical draft prompts retain their exact identifiers, wording, relative order, and nonofficial classification.
+- Passed the embedded self-tests and graphical-interface construction smoke test with managed Python 3.14.5 and Tk 9.0.4, and passed the complete 135-test offline project check.
+
+### Provenance
+
+- Updated the reviewed derivation source to Grand Chronology Runner v2.8.0 dated 2026-08-03 and recorded its SHA-256 checksum in the source header and README.
+
 ## [0.3.0-personal] - 2026-07-21
 
 ### Changed

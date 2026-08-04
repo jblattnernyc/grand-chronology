@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 import gc_runner
 
+SYNTHETIC_CONVERSATION_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+
 
 class RunnerPromptTests(unittest.TestCase):
     def test_single_topic_drives_all_applicable_prompts(self):
@@ -32,6 +34,7 @@ class RunnerPromptTests(unittest.TestCase):
             topic="the Big Bang",
             conversation_title="THE BIG BANG",
             ai_generated_title="The Big Bang",
+            conversation_id=SYNTHETIC_CONVERSATION_ID,
             assistant_name="ChatGPT",
             developer_name="OpenAI",
             user_name="John Blattner",
@@ -40,6 +43,7 @@ class RunnerPromptTests(unittest.TestCase):
         block = gc_runner.build_q35_block(state)
 
         self.assertIn('AI-GENERATED TITLE: "The Big Bang"', block)
+        self.assertIn(f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}", block)
         self.assertIn("ASSISTANT: ChatGPT (GPT-5.6 Sol)", block)
         self.assertIn("GENERAL", block)
         self.assertIn("APPEARANCE: SYSTEM", block)
@@ -56,6 +60,52 @@ class RunnerPromptTests(unittest.TestCase):
         self.assertNotIn("SESSION PROFILE:", block)
         self.assertNotIn("LOCAL RUNTIME", block)
         self.assertNotIn("Ollama", block)
+
+    def test_conversation_id_placement_placeholder_and_exact_validation(self):
+        state = gc_runner.RunnerState(
+            ai_generated_title="Synthetic Title",
+            conversation_id=SYNTHETIC_CONVERSATION_ID,
+        )
+        lines = gc_runner.build_q35_block(state).splitlines()
+        nonempty = [line for line in lines if line]
+        title_index = nonempty.index('AI-GENERATED TITLE: "Synthetic Title"')
+        self.assertEqual(
+            nonempty[title_index + 1],
+            f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}",
+        )
+        self.assertEqual(nonempty[title_index + 2], "ASSISTANT: ChatGPT (GPT-5.6 Sol)")
+
+        placeholder = gc_runner.build_q35_block(gc_runner.RunnerState())
+        self.assertIn(
+            f"CONVERSATION ID: {gc_runner.CONVERSATION_ID_PLACEHOLDER}",
+            placeholder,
+        )
+        self.assertTrue(gc_runner.is_canonical_conversation_id(SYNTHETIC_CONVERSATION_ID))
+        self.assertFalse(gc_runner.is_canonical_conversation_id(SYNTHETIC_CONVERSATION_ID.upper()))
+        self.assertFalse(gc_runner.is_canonical_conversation_id(f" {SYNTHETIC_CONVERSATION_ID}"))
+
+        supplied = "NOT-A-UUID"
+        invalid_block = gc_runner.build_q35_block(
+            gc_runner.RunnerState(conversation_id=supplied)
+        )
+        self.assertIn(f"CONVERSATION ID: {supplied}", invalid_block)
+        self.assertFalse(gc_runner.is_canonical_conversation_id(supplied))
+
+    def test_invalid_supplied_conversation_id_blocks_prompt_35_copy(self):
+        copied = []
+        state = gc_runner.RunnerState(conversation_id="NOT-A-UUID", current_index=34)
+        fake = SimpleNamespace(
+            state_data=state,
+            questions_cache=gc_runner.build_questions(state),
+            clipboard_clear=lambda: copied.clear(),
+            clipboard_append=copied.append,
+            update=lambda: None,
+            toast=lambda _message: None,
+        )
+        with patch.object(gc_runner.messagebox, "showwarning") as warning:
+            gc_runner.App.copy_current(fake)
+        self.assertEqual(copied, [])
+        warning.assert_called_once()
 
     def test_copy_and_mark_next_are_permissive(self):
         copied = []
@@ -91,6 +141,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
         self.assertEqual(state.pet, "DEFAULT")
         self.assertEqual(state.suggested_prompts, "OFF")
         self.assertEqual(state.enable_memory, "OFF")
+        self.assertEqual(state.adv_library_search, "OFF")
         self.assertEqual(
             [label for _value, label in gc_runner.ASSISTANT_MODEL_OPTIONS],
             ["GPT-5.5", "GPT-5.6 Sol"],
@@ -160,11 +211,12 @@ class RunnerStatePersistenceTests(unittest.TestCase):
         self.assertNotIn("REFERENCE BROWSER MEMORIES: OFF", lines)
         self.assertNotIn("REFERENCE CHAT HISTORY: OFF", lines)
         self.assertEqual(
-            lines[lines.index("ADVANCED") + 1 : lines.index("ADVANCED") + 5],
+            lines[lines.index("ADVANCED") + 1 : lines.index("ADVANCED") + 6],
             [
                 "WEB SEARCH: OFF",
                 "CANVAS: OFF",
                 "CHATGPT VOICE: OFF",
+                "LIBRARY SEARCH: OFF",
                 "CONNECTOR SEARCH: OFF",
             ],
         )
@@ -190,7 +242,12 @@ class RunnerStatePersistenceTests(unittest.TestCase):
                 fsync.assert_not_called()
 
     def test_new_settings_round_trip(self):
-        state = gc_runner.RunnerState(suggested_prompts="ON", enable_memory="ON")
+        state = gc_runner.RunnerState(
+            conversation_id=SYNTHETIC_CONVERSATION_ID,
+            suggested_prompts="ON",
+            enable_memory="ON",
+            adv_library_search="ON",
+        )
         with tempfile.TemporaryDirectory() as tmpdir:
             path = Path(tmpdir) / "state.json"
             state.save(path)
@@ -200,6 +257,8 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             self.assertIsNotNone(loaded)
             self.assertEqual(loaded.suggested_prompts, "ON")
             self.assertEqual(loaded.enable_memory, "ON")
+            self.assertEqual(loaded.conversation_id, SYNTHETIC_CONVERSATION_ID)
+            self.assertEqual(loaded.adv_library_search, "ON")
 
     def test_ordinary_edits_are_debounced(self):
         scheduled = []
@@ -255,11 +314,16 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             self.assertEqual(loaded.pet, "DEFAULT")
             self.assertEqual(loaded.suggested_prompts, "OFF")
             self.assertEqual(loaded.enable_memory, "OFF")
+            self.assertEqual(loaded.adv_library_search, "OFF")
             self.assertEqual(loaded.current_index, 12)
             self.assertFalse(hasattr(loaded, "initial_query_subject"))
             self.assertFalse(hasattr(loaded, "session_profile"))
             self.assertFalse(hasattr(loaded, "timestamp_inserted_confirmed"))
             self.assertFalse(hasattr(loaded, "adv_advanced_voice"))
+
+            loaded.save(path)
+            migrated = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(migrated["adv_library_search"], "OFF")
 
     def test_legacy_memory_state_migrates_to_consolidated_toggle(self):
         payload = {

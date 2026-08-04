@@ -82,13 +82,15 @@ def create_server(settings: Optional[Settings] = None):
         topic_folder: Optional[str] = None,
         archive_status: Optional[str] = None,
         generation_folder: Optional[str] = None,
+        conversation_id: Optional[str] = None,
         limit: int = 50,
     ) -> Dict[str, Any]:
-        """List indexed sessions using safe path-derived filters."""
+        """List indexed sessions using safe filters, including optional exact Conversation ID."""
         return store.list_sessions(
             topic_folder=topic_folder,
             archive_status=archive_status,
             generation_folder=generation_folder,
+            conversation_id=conversation_id,
             limit=limit,
         )
 
@@ -98,14 +100,16 @@ def create_server(settings: Optional[Settings] = None):
         topic_folder: Optional[str] = None,
         archive_status: Optional[str] = None,
         generation_folder: Optional[str] = None,
+        conversation_id: Optional[str] = None,
         limit: int = 10,
     ) -> Dict[str, Any]:
-        """Search indexed sessions with SQLite FTS5 and safe optional filters."""
+        """Search indexed sessions with FTS5 and safe optional exact Conversation ID filtering."""
         return store.search_sessions(
             query=query,
             topic_folder=topic_folder,
             archive_status=archive_status,
             generation_folder=generation_folder,
+            conversation_id=conversation_id,
             limit=limit,
         )
 

@@ -2,6 +2,12 @@
 set -euo pipefail
 shopt -s nullglob || true
 
+SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+cd "$SCRIPT_DIR"
+
+# shellcheck source=release_metadata.sh
+source "$SCRIPT_DIR/release_metadata.sh"
+
 CANDIDATES=(
   "Grand Chronology Runner.app"
   "Grand Chronology Runner v2.app"
@@ -20,6 +26,7 @@ CANDIDATES=(
   "Grand Chronology Runner v2.5.2.dmg"
   "Grand Chronology Runner v2.6.0.dmg"
   "Grand Chronology Runner v2.7.0.dmg"
+  "$RELEASE_DMG_NAME"
   "Grand Chronology Runner 2.0.0.dmg"
   "Grand Chronology Runner 2.1.0.dmg"
   "Grand Chronology Runner 2.2.0.dmg"

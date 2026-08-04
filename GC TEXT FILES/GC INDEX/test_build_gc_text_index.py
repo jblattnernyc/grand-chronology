@@ -12,6 +12,39 @@ TIMESTAMP_LINE = (
     "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - "
     "Could you please provide a summary of this conversation?"
 )
+HEADER_UUID = "11111111-2222-4333-8444-555555555555"
+PROMPT_UUID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+
+
+def build_mark_zhao_sample(conversation_id_line: str | None) -> str:
+    field = f"\n\n{conversation_id_line}" if conversation_id_line is not None else ""
+    return f"""# Synthetic Session
+
+**Link:** [https://chatgpt.com/c/{HEADER_UUID}](https://chatgpt.com/c/{HEADER_UUID})
+
+## Prompt:
+8/3/2026, 9:00:00 AM
+
+[SYNTHETIC TOPIC]
+
+AI-GENERATED TITLE: "Synthetic Title"{field}
+
+ASSISTANT: ChatGPT (GPT-5.6 Sol)
+
+DEVELOPER: OpenAI
+
+USER: Test Researcher
+
+{TIMESTAMP_LINE}
+
+## Response:
+8/3/2026, 9:00:01 AM
+
+Synthetic summary.
+
+---
+Powered by [ChatGPT Exporter](https://www.chatgptexporter.com)
+"""
 
 
 class MarkdownTurnCountTests(unittest.TestCase):
@@ -111,8 +144,64 @@ Powered by [ChatGPT Exporter](https://www.chatgptexporter.com)
                 "(https://chatgpt.com/c/aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee)\n"
             )
 
+    def test_conversation_id_prefers_prompt_field_and_uses_bounded_header_fallback(self):
+        cases = (
+            (f"CONVERSATION ID: {PROMPT_UUID}", PROMPT_UUID),
+            (None, HEADER_UUID),
+            ("CONVERSATION ID: NOT-A-UUID", None),
+            ("CONVERSATION ID: (ENTER FULL CHATGPT CONVERSATION UUID HERE)", None),
+        )
+        for conversation_id_line, expected in cases:
+            with self.subTest(conversation_id_line=conversation_id_line):
+                with tempfile.TemporaryDirectory() as tmpdir:
+                    text_root = Path(tmpdir)
+                    path = text_root / "GC GPT-5.6" / "GC TEST" / "synthetic.md"
+                    path.parent.mkdir(parents=True)
+                    path.write_text(
+                        build_mark_zhao_sample(conversation_id_line),
+                        encoding="utf-8",
+                    )
+                    record = build_gc_text_index.build_record(
+                        path,
+                        text_root,
+                        "2026-08-03T13:00:00Z",
+                    )
+
+                self.assertEqual(record.conversation_id, expected)
+
+    def test_conversation_id_label_outside_prompt_35_is_not_extracted(self):
+        text = f"""# Synthetic Session
+
+## USER
+CONVERSATION ID: {PROMPT_UUID}
+
+## ASSISTANT
+This is ordinary conversation content rather than Prompt #35 metadata.
+"""
+        evidence = build_gc_text_index.extract_prompt_35_conversation_id(text)
+        self.assertFalse(evidence.field_present)
+        self.assertIsNone(evidence.conversation_id)
+
 
 class MetadataQualityTests(unittest.TestCase):
+    def test_absent_conversation_id_does_not_change_legacy_metadata_quality(self):
+        fields = {
+            "metadata_profile": "chatgpt",
+            "topic": "SYNTHETIC TOPIC",
+            "ai_generated_title": "Synthetic Title",
+            "assistant": "ChatGPT",
+            "developer": "OpenAI",
+            "user_name": "Test Researcher",
+            "timestamp_iso8601": "2026-08-03T13:00:00Z",
+        }
+        without_id = build_gc_text_index.metadata_quality_and_notes(fields, "markdown")
+        with_id = build_gc_text_index.metadata_quality_and_notes(
+            {**fields, "conversation_id": PROMPT_UUID},
+            "markdown",
+        )
+        self.assertEqual(without_id, ("complete", None))
+        self.assertEqual(with_id, without_id)
+
     def test_local_ollama_record_does_not_require_ai_generated_title(self):
         session_text = f"""# The Big Bang
 

@@ -11,6 +11,7 @@ What to do
   4) Drag the application into Applications, then press Enter in Terminal.
 
 Component commands
+  - Verify synchronized release metadata: ./verify_release_metadata.sh
   - Build only the application: ./build_mac_app_pyinstaller.sh
   - Build only the DMG from an existing application: ./build_dmg.sh
 
@@ -30,5 +31,7 @@ Included assets
   - clean_old_builds.sh
   - build_dmg.sh
   - build_all.sh
+  - release_metadata.sh
+  - verify_release_metadata.sh
   - dmg_background.png
   - update_app_icon.sh

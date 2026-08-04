@@ -8,6 +8,8 @@ import gc_verifier
 
 
 TOPIC = "the Big Bang"
+SYNTHETIC_CONVERSATION_ID = "11111111-2222-4333-8444-555555555555"
+OTHER_SYNTHETIC_CONVERSATION_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
 TIMESTAMP_LINE = (
     "TIMESTAMP: Monday, June 29th, 2026 at 11:49:03 EDT (-04:00) - "
     "RFC 2822: Mon, 29 Jun 2026 11:49:03 -0400 - "
@@ -71,6 +73,8 @@ def build_chatgpt_prompt_35():
     return f"""[THE BIG BANG]
 
 AI-GENERATED TITLE: "The Big Bang"
+
+CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}
 
 ASSISTANT: ChatGPT (GPT-5.5)
 
@@ -257,7 +261,9 @@ class MarkZhaoParsingTests(unittest.TestCase):
 
         self.assertTrue(report.pass_status)
         self.assertEqual(stats["source_format"], "mark_zhao_6.8.1")
-        self.assertEqual(stats["source_conversation_uuid"], "11111111-2222-4333-8444-555555555555")
+        self.assertEqual(stats["source_conversation_uuid"], SYNTHETIC_CONVERSATION_ID)
+        self.assertEqual(report.meta_35["conversation_id"], SYNTHETIC_CONVERSATION_ID)
+        self.assertEqual(report.meta_35["conversation_id_header_comparison"], "match")
         self.assertEqual(report.user_count, 35)
         self.assertEqual(report.assistant_count, 35)
         self.assertNotIn("Powered by", messages[-1]["content"])
@@ -357,6 +363,78 @@ class PromptStemTests(unittest.TestCase):
 
 
 class StrictPrompt35Tests(unittest.TestCase):
+    def test_conversation_id_is_parsed_validated_and_positioned_after_title(self):
+        report = gc_verifier.analyze_messages(
+            build_messages(build_chatgpt_prompt_35())
+        )
+
+        self.assertTrue(report.pass_status)
+        self.assertTrue(report.meta_35["conversation_id_present"])
+        self.assertEqual(report.meta_35["conversation_id_status"], "valid")
+        self.assertTrue(report.meta_35["conversation_id_position_ok"])
+
+    def test_blank_placeholder_invalid_and_misplaced_conversation_ids_fail(self):
+        cases = {
+            "blank": "CONVERSATION ID:",
+            "placeholder": "CONVERSATION ID: (ENTER FULL CHATGPT CONVERSATION UUID HERE)",
+            "invalid": "CONVERSATION ID: NOT-A-UUID",
+        }
+        for label, replacement in cases.items():
+            with self.subTest(label=label):
+                prompt_35 = build_chatgpt_prompt_35().replace(
+                    f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}",
+                    replacement,
+                )
+                report = gc_verifier.analyze_messages(build_messages(prompt_35))
+                self.assertFalse(report.pass_status)
+                self.assertIn(
+                    report.meta_35["conversation_id_status"],
+                    {"incomplete", "invalid"},
+                )
+
+        misplaced = build_chatgpt_prompt_35().replace(
+            f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}\n\n",
+            "",
+        ).replace(
+            "DEVELOPER: OpenAI",
+            f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}\n\nDEVELOPER: OpenAI",
+        )
+        report = gc_verifier.analyze_messages(build_messages(misplaced))
+        self.assertFalse(report.pass_status)
+        self.assertFalse(report.meta_35["conversation_id_position_ok"])
+        self.assertIn(
+            "Prompt #35 CONVERSATION ID must appear immediately after AI-GENERATED TITLE",
+            report.fail_reasons,
+        )
+
+    def test_legacy_absence_does_not_change_document_status(self):
+        legacy_prompt = build_chatgpt_prompt_35().replace(
+            f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}\n\n",
+            "",
+        )
+        report = gc_verifier.analyze_messages(build_messages(legacy_prompt))
+
+        self.assertTrue(report.pass_status)
+        self.assertFalse(report.meta_35["conversation_id_present"])
+        self.assertEqual(report.meta_35["conversation_id_status"], "absent")
+        self.assertFalse(any("CONVERSATION ID" in reason for reason in report.fail_reasons))
+        self.assertFalse(
+            any("conversation_id" in line for line in gc_verifier.format_file_report(report))
+        )
+
+    def test_mark_header_mismatch_is_advisory(self):
+        prompt_35 = build_chatgpt_prompt_35().replace(
+            SYNTHETIC_CONVERSATION_ID,
+            OTHER_SYNTHETIC_CONVERSATION_ID,
+        )
+        text = build_mark_zhao(build_messages(prompt_35))
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+        report = gc_verifier.analyze_messages(messages, stats)
+
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.meta_35["conversation_id_header_comparison"], "mismatch")
+        self.assertTrue(any("Mark Zhao" in warning for warning in report.warnings))
+
     def test_unquoted_ai_generated_title_fails(self):
         prompt_35 = build_chatgpt_prompt_35().replace(
             'AI-GENERATED TITLE: "The Big Bang"',

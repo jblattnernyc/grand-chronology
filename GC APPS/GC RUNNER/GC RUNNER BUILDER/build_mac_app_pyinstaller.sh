@@ -4,11 +4,15 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$SCRIPT_DIR"
 
+# shellcheck source=release_metadata.sh
+source "$SCRIPT_DIR/release_metadata.sh"
+"$SCRIPT_DIR/verify_release_metadata.sh"
+
 # === Settings you can tweak ===
-APP_NAME="Grand Chronology Runner"
-APP_VERSION="2.7.0"
+APP_NAME="$RELEASE_APP_NAME"
+APP_VERSION="$RELEASE_APP_VERSION"
 ENTRY="../gc_runner.py"
-BUNDLE_ID="com.johnblattner.grandchronology.v2_7"
+BUNDLE_ID="$RELEASE_BUNDLE_ID"
 ICON_PATH="icon-windowed.icns"
 VENV_DIR=".venv"
 VENV_PYTHON="${VENV_PYTHON:-}"

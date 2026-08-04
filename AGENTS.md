@@ -78,19 +78,20 @@ Prompt #35 must include:
 1. `[TOPIC OF CONVERSATION]`
 2. `SESSION PROFILE: LOCAL_OLLAMA` when invoking the approved Local Ollama exception
 3. `AI-GENERATED TITLE: "..."` (quoted and non-placeholder), except under the approved Local Ollama exception
-4. `ASSISTANT: ...`
-5. `DEVELOPER: ...`
-6. `USER: ...`
-7. Settings and personalization details, when applicable
-8. Terminal timestamp line with required timestamp fields:
+4. `CONVERSATION ID: ...` immediately after `AI-GENERATED TITLE` for current and future ChatGPT sessions; the value must be the full canonical ChatGPT conversation UUID
+5. `ASSISTANT: ...`
+6. `DEVELOPER: ...`
+7. `USER: ...`
+8. Settings and personalization details, when applicable. Current ChatGPT `ADVANCED` settings use the exact order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`; `LIBRARY SEARCH` is a manually recorded setting and defaults to `OFF`.
+9. Terminal timestamp line with required timestamp fields:
    - Human-readable local date-time in Eastern Time (America/New_York) with time-zone abbreviation and UTC offset
    - RFC 2822 with numeric UTC offset
    - ISO 8601 converted to UTC `Z` at second-level precision
    - `UNIX TIMESTAMP`
-9. Closing phrase:
+10. Closing phrase:
    - `Could you please provide a summary of this conversation?`
 
-An approved local Ollama session may omit `AI-GENERATED TITLE` only when Prompt #35 includes `SESSION PROFILE: LOCAL_OLLAMA`. Existing preserved local Ollama transcripts created before adoption of the profile field may remain recognizable through unambiguous local Ollama runtime metadata. No other Prompt #35 requirement is waived.
+An approved local Ollama session may omit `AI-GENERATED TITLE` only when Prompt #35 includes `SESSION PROFILE: LOCAL_OLLAMA`. A ChatGPT `CONVERSATION ID` does not apply to Local Ollama. Existing preserved local Ollama transcripts created before adoption of the profile field may remain recognizable through unambiguous local Ollama runtime metadata. No other Prompt #35 requirement is waived.
 
 Reference timestamp pattern:
 `TIMESTAMP: <Weekday>, <Month> <DayOrdinal>, <Year> at <HH:MM:SS> <EST/EDT> (<UTC offset>) - RFC 2822: <local RFC 2822 with numeric offset> - ISO 8601: <UTC YYYY-MM-DDTHH:MM:SSZ> - UNIX TIMESTAMP: <epoch seconds> - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?`
@@ -106,7 +107,7 @@ Reference timestamp pattern:
 4. Each active topic directory should include its associated Microsoft Excel `.xlsx` index where applicable. Legacy Apple Numbers `.numbers` files may remain as preserved originals or historical migration sources, but they should not be treated as the active working spreadsheet format.
 5. Archived historical material and superseded documentation snapshots remain in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE`
-   This tree is tracked in the private repository as append-only historical evidence. Existing tracked files must not be modified, renamed, moved, or deleted; new historical records may be added.
+   This tree is tracked in the private repository as append-only historical evidence. Existing tracked files must not be modified, renamed, moved, or deleted; new historical records may be added. The sole current in-place source-maintenance exception is the owner-designated active private program at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`: its tracked source, README, and changelog may be modified only with explicit owner authorization, but may not be deleted, renamed, or moved. This exception does not extend to any other archive record.
 6. Official topic folders are reserved for protocol-compliant official sessions. Their status depends on the session record, not on a required application run.
 7. `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
 8. `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
@@ -119,7 +120,7 @@ Reference timestamp pattern:
 ## Private Git Repository Policy
 
 1. Track the canonical methodology, project documentation, repository-owned project skills, application source, active builder source and assets, `GC ARCHIVE` historical evidence, archived transcripts, spreadsheet indexes, and reproducible SQLite index source.
-2. Track `GC ARCHIVE` as an append-only historical-preservation tree. Existing tracked archive files may not be modified, deleted, renamed, or moved; new historical records remain permitted.
+2. Track `GC ARCHIVE` as an append-only historical-preservation tree. Existing tracked archive files may not be modified, deleted, renamed, or moved; new historical records remain permitted. The explicitly owner-designated `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` source, README, and changelog are the sole current active-program modification exception; deletion, renaming, and movement remain prohibited.
 3. Do not track `GC PUBLIC EDITION`; it retains its own Git history and requires separate backup coverage.
 4. Do not track the reproducible `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database, SQLite sidecars, downloaded models, dependency folders, active application build products, generated reports outside `GC ARCHIVE`, or Autorunner `outputs/runs` directories. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are eligible for tracking as fixed evidence.
 5. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
@@ -147,6 +148,7 @@ Stop on any filename collision, case-only ambiguity, source or branch identity u
    - Date in `YYYY-MM-DD` format
    - ISO 8601 timestamp
    - AI-generated title
+   - Conversation ID, when applicable
    - Filename
    - Notes, when applicable
 7. Confirm from the session record that the applicable protocol requirements are satisfied. The method of review is discretionary; use of the Grand Chronology Verifier is optional and is never a completion requirement.
@@ -216,6 +218,10 @@ The controlling adoption record is:
 4. MCP Server:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py`
    - Purpose: Read-only MCP access to archive search, metadata inspection, timestamp audits, duplicate checks, and optional Verifier-backed transcript summaries.
+5. Private Draft Runner exception:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py`
+   - Purpose: Guide the owner-authorized, nonofficial six-prompt draft profile using canonical Prompts #1, #2, #14, #30, #31, and #35.
+   - Status: Active private program outside the official application stack; in-place maintenance requires explicit owner authorization and must preserve its separate state path, draft-only classification, and external-service prohibition.
 
 ## Repository-Owned Codex Skill
 
@@ -232,7 +238,7 @@ Before finalizing a session, review the session record and confirm:
 1. Exactly 35 USER prompts and 35 ASSISTANT responses.
 2. Correct USER/ASSISTANT alternation.
 3. Prompt #1 uses the canonical `What is <nonempty subject>?` frame, and prompt stems 2 to 34 match the canonical sequence. A contextual qualifier in Prompt #1 is permitted.
-4. Prompt #35 metadata fields are present and parseable.
+4. Prompt #35 metadata fields are present and parseable, including the canonical ChatGPT Conversation ID for a newly prepared ChatGPT session.
 5. Timestamp includes local human-readable, RFC 2822, UTC ISO 8601, and UNIX timestamp fields.
 6. Summary request phrase is present in Prompt #35.
 7. Transcript is stored in the correct topic directory.
@@ -257,7 +263,7 @@ All AI-generated analytical content for this project must:
 5. Document any substantive workflow change in the relevant changelog, documentation file, or project notes.
 6. When working on the SQLite index package, do not modify archived session transcripts; improve the indexer, schema, queries, or documentation instead.
 7. Treat clone creation, validation, and removal as one recovery-test operation. Never redirect recovery cleanup toward the primary workspace or another existing directory.
-8. Treat existing tracked files under `GC ARCHIVE` as immutable historical evidence. Add new records rather than revising or replacing existing ones.
+8. Treat existing tracked files under `GC ARCHIVE` as immutable historical evidence. Add new records rather than revising or replacing existing ones. The sole current exception is explicitly owner-authorized maintenance of the active private Draft Runner source, README, and changelog at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`; do not delete, rename, move, or broaden this exception.
 9. Do not execute or treat the archived OpenAI Export Stager as an active Grand Chronology application.
 
 ## Recommended Source-Maintenance Commands

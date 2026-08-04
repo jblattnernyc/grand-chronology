@@ -15,10 +15,16 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
+APP_VERSION = "2.8.0"
+APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
 DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
 DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
 TIMESTAMP_PLACEHOLDER = "(ENTER TIMESTAMP HERE)"
+CONVERSATION_ID_PLACEHOLDER = "(ENTER FULL CHATGPT CONVERSATION UUID HERE)"
+CANONICAL_UUID_RE = re.compile(
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+)
 ASSISTANT_MODEL_OPTIONS = [
     ("GPT-5.5", "GPT-5.5"),
     ("GPT-5.6 Sol", "GPT-5.6 Sol"),
@@ -59,6 +65,7 @@ ADVANCED_FIELDS: list[tuple[str, str]] = [
     ("adv_web_search", "WEB SEARCH"),
     ("adv_canvas", "CANVAS"),
     ("adv_chatgpt_voice", "CHATGPT VOICE"),
+    ("adv_library_search", "LIBRARY SEARCH"),
     ("adv_connector_search", "CONNECTOR SEARCH"),
 ]
 
@@ -170,6 +177,7 @@ VALID_PETS = {value for value, _label in PET_OPTIONS}
 class RunnerState:
     conversation_title: str = ""
     ai_generated_title: str = ""
+    conversation_id: str = ""
     topic: str = ""
     assistant_name: str = "ChatGPT"
     assistant_model: str = DEFAULT_ASSISTANT_MODEL
@@ -203,6 +211,7 @@ class RunnerState:
     adv_web_search: str = DEFAULT_TOGGLE
     adv_canvas: str = DEFAULT_TOGGLE
     adv_chatgpt_voice: str = DEFAULT_TOGGLE
+    adv_library_search: str = DEFAULT_TOGGLE
     adv_connector_search: str = DEFAULT_TOGGLE
     include_numbering: bool = False
     asked: list[bool] = field(default_factory=lambda: [False] * 35)
@@ -228,6 +237,11 @@ class RunnerState:
                 conversation_title=data.get("conversation_title", ""),
                 topic=data.get("topic", ""),
                 ai_generated_title=data.get("ai_generated_title", ""),
+                conversation_id=(
+                    data.get("conversation_id", "")
+                    if isinstance(data.get("conversation_id", ""), str)
+                    else ""
+                ),
                 assistant_name=data.get("assistant_name", "ChatGPT"),
                 assistant_model=normalize_assistant_model(data.get("assistant_model", DEFAULT_ASSISTANT_MODEL)),
                 intelligence_level=normalize_intelligence_level(
@@ -286,6 +300,7 @@ class RunnerState:
                 adv_web_search=normalize_option(data.get("adv_web_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
                 adv_canvas=normalize_option(data.get("adv_canvas", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
                 adv_chatgpt_voice=normalize_option(data.get("adv_chatgpt_voice", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
+                adv_library_search=normalize_option(data.get("adv_library_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
                 adv_connector_search=normalize_option(data.get("adv_connector_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
                 include_numbering=bool(data.get("include_numbering", False)),
                 asked=asked,
@@ -389,6 +404,11 @@ def normalize_language(value: str, default: str = "English (US)") -> str:
     return default
 
 
+def is_canonical_conversation_id(value: str) -> bool:
+    """Return True only for the exact lowercase, hyphenated UUID representation."""
+    return bool(CANONICAL_UUID_RE.fullmatch(value or ""))
+
+
 def pick_single_line_value(mode: str, text: str) -> str:
     cleaned = (text or "").strip()
     if mode != "CUSTOM" or not cleaned:
@@ -471,11 +491,16 @@ def build_q35_block(state: RunnerState) -> str:
         DEFAULT_TOGGLE,
     )
     record_history = normalize_option(state.record_history, DEFAULT_TOGGLE)
+    conversation_id = getattr(state, "conversation_id", "")
+    if not isinstance(conversation_id, str) or not conversation_id:
+        conversation_id = CONVERSATION_ID_PLACEHOLDER
 
     lines = [
         f"[{header_text}]",
         "",
         f'AI-GENERATED TITLE: "{(state.ai_generated_title or "").strip() or "(ENTER AI-GENERATED CONVERSATION TITLE HERE)"}"',
+        "",
+        f"CONVERSATION ID: {conversation_id}",
         "",
         f"ASSISTANT: {assistant_text}",
         "",
@@ -565,6 +590,7 @@ def run_self_tests() -> None:
     assert RunnerState().pet == DEFAULT_PET, "Pet should default to Default"
     assert RunnerState().suggested_prompts == DEFAULT_TOGGLE, "Suggested Prompts should default to off"
     assert RunnerState().enable_memory == DEFAULT_TOGGLE, "Enable Memory should default to off"
+    assert RunnerState().adv_library_search == DEFAULT_TOGGLE, "Library Search should default to off"
     assert normalize_assistant_model("GPT-5.4 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
     assert normalize_assistant_model("GPT-5.5 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
     assert normalize_assistant_model("GPT-5.3") == DEFAULT_ASSISTANT_MODEL
@@ -583,12 +609,14 @@ def run_self_tests() -> None:
     st.developer_name = "OpenAI"
     st.user_name = "John Blattner"
     st.ai_generated_title = "Big Bang Explained"
+    st.conversation_id = "11111111-2222-4333-8444-555555555555"
     blk = build_q35_block(st).split("\n")
     assert blk[0] == "[BIG BANG]"
     assert blk[2] == 'AI-GENERATED TITLE: "Big Bang Explained"'
-    assert blk[4] == f"ASSISTANT: ChatGPT ({format_assistant_model_metadata(DEFAULT_ASSISTANT_MODEL)})"
-    assert blk[6] == "DEVELOPER: OpenAI"
-    assert blk[8] == "USER: John Blattner"
+    assert blk[4] == "CONVERSATION ID: 11111111-2222-4333-8444-555555555555"
+    assert blk[6] == f"ASSISTANT: ChatGPT ({format_assistant_model_metadata(DEFAULT_ASSISTANT_MODEL)})"
+    assert blk[8] == "DEVELOPER: OpenAI"
+    assert blk[10] == "USER: John Blattner"
     assert "SETTINGS" in blk
     assert "GENERAL" in blk
     assert "APPEARANCE: SYSTEM" in blk
@@ -616,12 +644,14 @@ def run_self_tests() -> None:
         "WEB SEARCH: OFF",
         "CANVAS: OFF",
         "CHATGPT VOICE: OFF",
+        "LIBRARY SEARCH: OFF",
         "CONNECTOR SEARCH: OFF",
     }]
     assert advanced_lines == [
         "WEB SEARCH: OFF",
         "CANVAS: OFF",
         "CHATGPT VOICE: OFF",
+        "LIBRARY SEARCH: OFF",
         "CONNECTOR SEARCH: OFF",
     ], "Advanced settings order changed unexpectedly"
     assert TIMESTAMP_PLACEHOLDER in blk
@@ -645,7 +675,7 @@ class App(tk.Tk):
         super().__init__()
         self._ui_ready = False
         self._save_after_id: str | None = None
-        self.title(APP_TITLE)
+        self.title(APP_WINDOW_TITLE)
         self.geometry("1100x900")
         self.minsize(950, 620)
 
@@ -797,6 +827,18 @@ class App(tk.Tk):
         self._field(self.left, r, "AI-Generated Title (for #35)", self.ai_title_var)
         ttk.Label(self.left, text="This will go inside the quotes on the AI-GENERATED TITLE line in #35.",
                   foreground="#64748b", wraplength=360, justify="left").grid(row=r+1, column=0, sticky="w", pady=(2, 6))
+        r += 2
+
+        self.conversation_id_var = tk.StringVar(value=getattr(self.state_data, "conversation_id", ""))
+        self._field(self.left, r, "Conversation ID (full ChatGPT UUID)", self.conversation_id_var)
+        self.conversation_id_status_lbl = ttk.Label(
+            self.left,
+            foreground="#64748b",
+            wraplength=360,
+            justify="left",
+        )
+        self.conversation_id_status_lbl.grid(row=r+1, column=0, sticky="w", pady=(2, 6))
+        self._update_conversation_id_status()
         r += 2
 
         self.assistant_var = tk.StringVar(value=self.state_data.assistant_name)
@@ -967,13 +1009,14 @@ class App(tk.Tk):
         r += 1
 
         ttk.Label(self.left,
-                  text="Reminder: complete #35 (AI-generated title + triple-format TIMESTAMP + summary request) inside ChatGPT.",
+                  text="Reminder: complete #35 (AI-generated title + Conversation ID + triple-format TIMESTAMP + summary request) inside ChatGPT.",
                   foreground="#64748b", wraplength=360, justify="left").grid(row=r, column=0, sticky="w", pady=(8, 0))
 
         # Bind changes
         self.topic_var.trace_add("write", lambda *_: self.on_details_changed())
         self.title_var.trace_add("write", lambda *_: self.on_details_changed())
         getattr(self, "ai_title_var", tk.StringVar()).trace_add("write", lambda *_: self.on_details_changed())
+        self.conversation_id_var.trace_add("write", lambda *_: self._on_conversation_id_changed())
         self.assistant_var.trace_add("write", lambda *_: self.on_details_changed())
         self.model_var.trace_add("write", lambda *_: self.on_details_changed())
         self.intelligence_level_var.trace_add("write", lambda *_: self.on_details_changed())
@@ -1020,6 +1063,25 @@ class App(tk.Tk):
         entry = ttk.Entry(frame, textvariable=var)
         entry.grid(row=1, column=0, sticky="ew")
         return entry
+
+    def _update_conversation_id_status(self) -> None:
+        if not hasattr(self, "conversation_id_status_lbl"):
+            return
+        value = self.conversation_id_var.get()
+        if not value:
+            text = "Required before final use; Prompt #35 will show a nonfinal placeholder."
+            color = "#64748b"
+        elif is_canonical_conversation_id(value):
+            text = "Valid canonical ChatGPT conversation UUID."
+            color = "#166534"
+        else:
+            text = "Invalid: enter the exact lowercase, hyphenated 8-4-4-4-12 UUID without surrounding spaces."
+            color = "#b91c1c"
+        self.conversation_id_status_lbl.configure(text=text, foreground=color)
+
+    def _on_conversation_id_changed(self) -> None:
+        self._update_conversation_id_status()
+        self.on_details_changed()
 
     def _section_header(self, parent, row, text) -> None:
         ttk.Label(parent, text=text, font=("TkDefaultFont", 9, "bold")).grid(row=row, column=0, sticky="w", pady=(8, 3))
@@ -1231,6 +1293,7 @@ class App(tk.Tk):
         s.topic = self.topic_var.get()
         s.conversation_title = self.title_var.get()
         s.ai_generated_title = getattr(self, 'ai_title_var', tk.StringVar()).get()
+        s.conversation_id = self.conversation_id_var.get()
         s.assistant_name = self.assistant_var.get()
         s.assistant_model = self.model_var.get()
         s.intelligence_level = self.intelligence_level_var.get()
@@ -1273,6 +1336,13 @@ class App(tk.Tk):
 
     def copy_current(self) -> None:
         idx = self.state_data.current_index
+        conversation_id = getattr(self.state_data, "conversation_id", "")
+        if idx == 34 and conversation_id and not is_canonical_conversation_id(conversation_id):
+            messagebox.showwarning(
+                "Invalid Conversation ID",
+                "Prompt #35 was not copied. Enter the exact lowercase, hyphenated ChatGPT conversation UUID or clear the field to retain the nonfinal placeholder.",
+            )
+            return
         q = self.questions_cache[idx]
         text = f"{idx + 1}. {q}" if (idx < 34 and self.state_data.include_numbering) else q
         try:
@@ -1285,6 +1355,12 @@ class App(tk.Tk):
 
     def mark_asked_next(self) -> None:
         s = self.state_data
+        if s.current_index == 34 and s.conversation_id and not is_canonical_conversation_id(s.conversation_id):
+            messagebox.showwarning(
+                "Invalid Conversation ID",
+                "Prompt #35 cannot be marked complete while the supplied Conversation ID is invalid.",
+            )
+            return
         s.asked[s.current_index] = True
         s.current_index = min(s.current_index + 1, 34)
         self._save_now()
@@ -1316,6 +1392,7 @@ class App(tk.Tk):
             self.topic_var.set(s.topic)
             self.title_var.set(s.conversation_title)
             self.ai_title_var.set(s.ai_generated_title)
+            self.conversation_id_var.set(s.conversation_id)
             self.assistant_var.set(s.assistant_name)
             self.model_var.set(normalize_assistant_model(s.assistant_model))
             self.intelligence_level_var.set(normalize_intelligence_level(s.intelligence_level))
@@ -1359,6 +1436,7 @@ class App(tk.Tk):
             self._on_nickname_mode()
             self._on_occupation_mode()
             self._on_more_about_mode()
+            self._update_conversation_id_status()
         finally:
             self._ui_ready = prior_ready
 
@@ -1421,8 +1499,8 @@ class App(tk.Tk):
 
     # ---- Misc ----------------------------------------------------------------
     def toast(self, msg: str) -> None:
-        self.title(f"{APP_TITLE} — {msg}")
-        self.after(1500, lambda: self.title(APP_TITLE))
+        self.title(f"{APP_WINDOW_TITLE} — {msg}")
+        self.after(1500, lambda: self.title(APP_WINDOW_TITLE))
 
     def on_close(self) -> None:
         try:

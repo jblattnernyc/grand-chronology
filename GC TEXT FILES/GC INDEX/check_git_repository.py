@@ -20,6 +20,13 @@ from validate_gpt56_transition import (
 TEXT_ROOT = "GC TEXT FILES/"
 INDEX_ROOT = "GC TEXT FILES/GC INDEX/"
 ARCHIVE_ROOT = "GC ARCHIVE/"
+ACTIVE_ARCHIVE_APP_PATHS = frozenset(
+    {
+        "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py",
+        "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/README.md",
+        "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/CHANGELOG.md",
+    }
+)
 GENERATED_DATABASE = "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
 DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
 
@@ -96,6 +103,10 @@ def is_historical_archive_path(path: str | None) -> bool:
     return bool(path and path.startswith(ARCHIVE_ROOT))
 
 
+def is_active_archive_app_path(path: str | None) -> bool:
+    return bool(path and path in ACTIVE_ARCHIVE_APP_PATHS)
+
+
 def scope_violation(path: str) -> str | None:
     if path == GENERATED_DATABASE:
         return "generated SQLite catalog"
@@ -169,6 +180,8 @@ def preservation_violations(
             continue
         old_is_archive = is_historical_archive_path(change.old_path)
         new_is_archive = is_historical_archive_path(change.new_path)
+        if code == "M" and is_active_archive_app_path(change.new_path):
+            continue
         if code == "A" and new_is_archive:
             archive_additions += 1
             continue

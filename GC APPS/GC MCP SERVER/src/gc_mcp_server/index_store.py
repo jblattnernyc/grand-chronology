@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,6 +33,7 @@ METADATA_COLUMNS = [
     "developer",
     "user_name",
     "chat_url",
+    "conversation_id",
     "file_extension",
     "source_format",
     "filename",
@@ -72,6 +74,7 @@ SEARCH_COLUMNS = [
     "topic",
     "conversation_title",
     "ai_generated_title",
+    "conversation_id",
     "filename",
     "relative_path",
     "timestamp_iso8601",
@@ -111,6 +114,17 @@ def _prompt_number(value: int) -> int:
     if not 1 <= parsed <= 35:
         raise ValueError("prompt_number must be an integer from 1 through 35.")
     return parsed
+
+
+def _conversation_id_filter(value: Optional[str]) -> Optional[str]:
+    if value is None:
+        return None
+    if not isinstance(value, str) or not re.fullmatch(
+        r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
+        value,
+    ):
+        raise ValueError("conversation_id must be an exact canonical lowercase UUID.")
+    return value
 
 
 def _sha256_file(path: Path) -> str:
@@ -234,9 +248,11 @@ class IndexStore:
         topic_folder: Optional[str] = None,
         archive_status: Optional[str] = None,
         generation_folder: Optional[str] = None,
+        conversation_id: Optional[str] = None,
         limit: int = 50,
     ) -> Dict[str, Any]:
         limit = _bounded_int(limit, 50, 1, 500)
+        conversation_id = _conversation_id_filter(conversation_id)
         clauses: List[str] = []
         params: List[Any] = []
         if topic_folder:
@@ -248,6 +264,9 @@ class IndexStore:
         if generation_folder:
             clauses.append("generation_folder = ?")
             params.append(generation_folder)
+        if conversation_id:
+            clauses.append("conversation_id = ?")
+            params.append(conversation_id)
         where = "WHERE " + " AND ".join(clauses) if clauses else ""
         params.append(limit)
 
@@ -439,11 +458,13 @@ class IndexStore:
         topic_folder: Optional[str] = None,
         archive_status: Optional[str] = None,
         generation_folder: Optional[str] = None,
+        conversation_id: Optional[str] = None,
         limit: Optional[int] = None,
     ) -> Dict[str, Any]:
         query = (query or "").strip()
         if not query:
             raise ValueError("query must not be blank.")
+        conversation_id = _conversation_id_filter(conversation_id)
         limit_value = _bounded_int(
             limit if limit is not None else self.settings.default_search_limit,
             self.settings.default_search_limit,
@@ -462,6 +483,9 @@ class IndexStore:
         if generation_folder:
             clauses.append("s.generation_folder = ?")
             params.append(generation_folder)
+        if conversation_id:
+            clauses.append("s.conversation_id = ?")
+            params.append(conversation_id)
         params.append(limit_value)
 
         sql = f"""
@@ -478,7 +502,14 @@ class IndexStore:
             rows = self._all(sql, params)
             return {"query": query, "search_mode": "fts5", "count": len(rows), "limit": limit_value, "results": rows}
         except IndexDatabaseError:
-            rows = self._search_sessions_like(query, topic_folder, archive_status, generation_folder, limit_value)
+            rows = self._search_sessions_like(
+                query,
+                topic_folder,
+                archive_status,
+                generation_folder,
+                conversation_id,
+                limit_value,
+            )
             return {"query": query, "search_mode": "like_fallback", "count": len(rows), "limit": limit_value, "results": rows}
 
     def _search_sessions_like(
@@ -487,6 +518,7 @@ class IndexStore:
         topic_folder: Optional[str],
         archive_status: Optional[str],
         generation_folder: Optional[str],
+        conversation_id: Optional[str],
         limit: int,
     ) -> List[Dict[str, Any]]:
         clauses = [
@@ -511,6 +543,9 @@ class IndexStore:
         if generation_folder:
             clauses.append("generation_folder = ?")
             params.append(generation_folder)
+        if conversation_id:
+            clauses.append("conversation_id = ?")
+            params.append(conversation_id)
         params.append(limit)
         return self._all(
             f"""

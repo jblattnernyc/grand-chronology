@@ -13,6 +13,7 @@ from gc_mcp_server.index_store import IndexStore
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 SCHEMA_PATH = PROJECT_ROOT / "GC TEXT FILES" / "GC INDEX" / "gc_schema.sql"
+SYNTHETIC_CONVERSATION_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
 
 
 def _insert_session(conn: sqlite3.Connection, root: Path, *, session_id: int = 1) -> None:
@@ -50,6 +51,7 @@ This sample is used for read-only MCP server tests.
         "developer": "OpenAI",
         "user_name": "John Blattner",
         "chat_url": None,
+        "conversation_id": SYNTHETIC_CONVERSATION_ID,
         "file_extension": "md",
         "source_format": "markdown",
         "filename": transcript.name,
@@ -136,6 +138,28 @@ class IndexStoreTests(unittest.TestCase):
         result = self.store.search_sessions("controlled sample", limit=5)
         self.assertEqual(result["count"], 1)
         self.assertEqual(result["results"][0]["topic"], "TEST")
+        self.assertEqual(
+            result["results"][0]["conversation_id"],
+            SYNTHETIC_CONVERSATION_ID,
+        )
+
+    def test_conversation_id_is_exposed_and_supports_exact_filters(self) -> None:
+        metadata = self.store.get_session_metadata(1)
+        listed = self.store.list_sessions(conversation_id=SYNTHETIC_CONVERSATION_ID)
+        searched = self.store.search_sessions(
+            "controlled sample",
+            conversation_id=SYNTHETIC_CONVERSATION_ID,
+        )
+        missing = self.store.list_sessions(
+            conversation_id="11111111-2222-4333-8444-555555555555"
+        )
+
+        self.assertEqual(metadata["conversation_id"], SYNTHETIC_CONVERSATION_ID)
+        self.assertEqual(listed["results"][0]["conversation_id"], SYNTHETIC_CONVERSATION_ID)
+        self.assertEqual(searched["results"][0]["conversation_id"], SYNTHETIC_CONVERSATION_ID)
+        self.assertEqual(missing["count"], 0)
+        with self.assertRaisesRegex(ValueError, "canonical lowercase UUID"):
+            self.store.list_sessions(conversation_id="NOT-A-UUID")
 
     def test_get_session_excerpt(self) -> None:
         excerpt = self.store.get_session_excerpt("1", prompt_number=2, role="assistant")

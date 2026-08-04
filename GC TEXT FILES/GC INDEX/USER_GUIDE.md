@@ -4,7 +4,7 @@
 
 This guide explains how to use the local SQLite index for Grand Chronology session files stored under `GC TEXT FILES`.
 
-The index provides a searchable and auditable catalog of archived Grand Chronology transcripts. It records file locations, source formats, extracted metadata, timestamps, timestamp convention classifications, checksums, transcript statistics, turn counts, and full-text searchable content.
+The index provides a searchable and auditable catalog of archived Grand Chronology transcripts. It records file locations, source formats, extracted metadata, nullable Conversation IDs, timestamps, timestamp convention classifications, checksums, transcript statistics, turn counts, and full-text searchable content.
 
 Use this guide for routine index maintenance, metadata review, archive search, and post-rebuild validation.
 
@@ -173,6 +173,8 @@ Important fields:
 
 Use `schema_version` to track structural changes to the database tables. Use `extraction_rules_version` to track changes in how metadata is parsed from source files.
 
+Schema version `5` adds nullable `sessions.conversation_id`. Extraction rules version `2026-08-03.1` reads one canonical value from a recognized user Prompt #35 block and falls back to the directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent. A present blank, placeholder, malformed, or duplicated field remains null and suppresses fallback. The index does not infer, reconstruct, normalize, or source identifiers from spreadsheets.
+
 ## Validation After Rebuild
 
 Run an integrity check:
@@ -231,6 +233,8 @@ For local GPT-OSS/Ollama Markdown session files, `AI-GENERATED TITLE` is not req
 
 For legacy text session files, the developer field is not required for a `complete` quality classification, because many early text exports did not contain that field.
 
+`conversation_id` is nullable and is not a `metadata_quality` requirement. Its absence therefore does not change historical quality labels or notes.
+
 The `notes` field records which central metadata fields are missing when `metadata_quality` is `partial` or `minimal`.
 
 ## Interpreting Markdown Turn Counts
@@ -250,7 +254,11 @@ Turn-count normalization rules:
 
 The source transcript text is not rewritten. The normalized counts are derived catalog fields used for audit and search.
 
-Visible citations, links, Markdown, Unicode, and exact source bytes remain in the physical-file-centered catalog. Parser acceptance does not prove official status, factual correctness, source fidelity, or archival authorization. The schema remains version `4`; no logical-session, rendition, preferred-rendition, migration-event, or historical-retrieval tables are used.
+Visible citations, links, Markdown, Unicode, and exact source bytes remain in the physical-file-centered catalog. Parser acceptance does not prove official status, factual correctness, source fidelity, or archival authorization. Schema version `5` remains physical-file-centered; no logical-session, rendition, preferred-rendition, migration-event, or historical-retrieval tables are used.
+
+## Active Draft Runner Git Safeguard
+
+The owner-designated active private program at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` is the sole current in-place modification exception within `GC ARCHIVE`. The ordinary Git guard permits modification of exactly `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` so the tracked Draft Runner source and documentation can be maintained with explicit owner authorization. It continues to reject deletion, renaming, movement, modification of any other file in that directory, transcript modification, and every unrelated archive modification. The exception does not affect SQLite extraction, schema, transcript classification, or metadata-quality behavior.
 
 ## Exceptional GPT-5.6 Git Safeguard
 
@@ -319,8 +327,17 @@ List the most recent timestamped sessions:
 
 ```bash
 sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
-  "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
+  "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, conversation_id, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
 ```
+
+Look up an exact canonical Conversation ID:
+
+```bash
+sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+  "SELECT relative_path, topic, conversation_title, conversation_id FROM sessions WHERE conversation_id = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' ORDER BY relative_path;"
+```
+
+Replace the synthetic UUID with the exact identifier required for the lookup.
 
 List files with incomplete extracted metadata:
 
@@ -413,7 +430,7 @@ sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
 
 ## Maintenance Standards
 
-Preserve the distinction between source files and generated index files. The session transcripts under `GC TEXT FILES` are immutable archival source records, and tracked `GC ARCHIVE` files are append-only historical evidence. The SQLite database is a generated catalog that can be rebuilt from the transcript records.
+Preserve the distinction between source files and generated index files. The session transcripts under `GC TEXT FILES` are immutable archival source records, and tracked `GC ARCHIVE` files are append-only historical evidence except for the three exact owner-designated active Draft Runner files documented above. The SQLite database is a generated catalog that can be rebuilt from the transcript records.
 
 When changing the indexer:
 

@@ -52,10 +52,11 @@ make version
 make build
 make build-app
 make build-dmg
+make release-metadata-check
 make clean-preview
 ```
 
-`make test` runs the focused Verifier regression tests. `make check` validates active paths, documentation strings, Python syntax, and regression tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `GC VERIFIER BUILDER`.
+`make test` runs the focused Verifier regression tests. `make release-metadata-check` confirms that the application source, builder, PyInstaller specification, changelog, and user documentation declare one release identity. `make check` includes that fail-fast release check along with active paths, documentation strings, Python syntax, and regression tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `GC VERIFIER BUILDER`.
 
 ## Build the current macOS app bundle
 
@@ -70,9 +71,9 @@ chmod +x build_all.sh
 Outputs:
 
 - `dist/Grand Chronology Verifier.app`
-- `dist/Grand Chronology Verifier 2.5.0.dmg`
+- `dist/Grand Chronology Verifier 2.6.0.dmg`
 
-The full build opens only the completed, verified DMG and waits for you to drag the app into Applications. Press Enter in Terminal after the drag-and-drop step is complete.
+The full build verifies synchronized release metadata before cleanup, then opens only the completed, verified DMG and waits for you to drag the app into Applications. Press Enter in Terminal after the drag-and-drop step is complete.
 
 ## Requirements
 
@@ -97,6 +98,12 @@ The following scripts are located in `GC VERIFIER BUILDER`:
 
 - `clean_old_builds.sh`  
   Removes old build artifacts (moves them to Trash after confirmation).
+
+- `release_metadata.sh`
+  Reads `APP_VERSION` from `gc_verifier.py` and derives the current app, bundle, and DMG identity.
+
+- `verify_release_metadata.sh`
+  Fails before cleanup or build execution when source, builder, specification, changelog, or user documentation release metadata disagree.
 
 - `build_mac_app_pyinstaller.sh`  
   Creates the `.app` bundle with PyInstaller, stamps the version in the app `Info.plist`, signs it, and verifies the resulting bundle without opening `dist`.
@@ -132,7 +139,7 @@ Normalization behavior:
 
 ## Mark Zhao 6.8.1 exports
 
-The Verifier also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` structure: a metadata header with one conservative ChatGPT conversation link, followed by timestamped `## Prompt:` and `## Response:` exchanges. Consecutive response fragments remain attached to the same prompt; `## Thoughts:` material and closed inactive `Alternative branch:` details are excluded, while open active branches remain included. The source URL and UUID are extracted only when the header identity is unambiguous.
+The Verifier also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` structure: a metadata header with one conservative ChatGPT conversation link, followed by timestamped `## Prompt:` and `## Response:` exchanges. Consecutive response fragments remain attached to the same prompt; `## Thoughts:` material and closed inactive `Alternative branch:` details are excluded, while open active branches remain included. The source URL and UUID are extracted only when the header identity is unambiguous. When Prompt #35 and the Mark header both contain an ID, a mismatch is reported as an advisory warning rather than a document-level failure.
 
 Mixed legacy and Mark role structures, orphan responses, missing exchange timestamps, incomplete final prompts, and ambiguous header identities cause an explicit parser failure. Parsing is read-only: visible citations, links, Markdown, Unicode, and transcript bytes are preserved. Parser acceptance and Verifier `PASS` remain advisory structural results; neither proves official status, factual correctness, or fidelity to the visible source conversation.
 
@@ -162,6 +169,8 @@ Optional:
 
 - Bracketed line at the top is stored as `custom_title`.
 - `AI-GENERATED TITLE:` is stored as `ai_generated_title`.
+- A present `CONVERSATION ID:` is stored exactly as `conversation_id`, must occur once immediately after `AI-GENERATED TITLE`, and must use the canonical lowercase, hyphenated UUID form. Blank, placeholder, malformed, duplicated, or misplaced fields fail current validation.
+- Absence of the newer field does not by itself change an immutable historical transcript's classification, metadata-quality label, or document-level status. No date- or model-based retrospective failure rule is applied.
 - Prompt #35 metadata is classified as either `chatgpt` or `local_ollama` in `metadata_profile`. New Local Ollama sessions may declare `SESSION PROFILE: LOCAL_OLLAMA`; legacy Ollama metadata remains recognized by conservative runtime inference.
 - ChatGPT-profile transcripts require a quoted, non-placeholder `AI-GENERATED TITLE`; only Local Ollama profile transcripts may omit it.
 - Local-Ollama-profile transcripts require `RUNTIME`, `MODEL`, and `LOCAL API ENDPOINT` in the Prompt #35 extras.
@@ -186,7 +195,7 @@ Timestamp convention statuses include:
 - `missing_timestamp`
 - `unrecognized_timestamp`
 
-CSV and JSON outputs include `metadata_profile`, `custom_title`, `ai_generated_title`, `topic_q1`, `topic_q1_base`, `topic_prompts_2_34`, and `prompt_1_contextualized`. Per-file CSV repeats these columns on every response row, alongside `protocol_*` fields.
+CSV and JSON outputs include `metadata_profile`, `custom_title`, `ai_generated_title`, `conversation_id`, `conversation_id_status`, `conversation_id_header_comparison`, `topic_q1`, `topic_q1_base`, `topic_prompts_2_34`, and `prompt_1_contextualized`. Per-file CSV repeats these columns on every response row, alongside `protocol_*` fields.
 
 ## Troubleshooting
 
@@ -216,7 +225,7 @@ VENV_PYTHON="/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3" RECREATE_V
 DMG does not open:
 
 ```bash
-open "dist/Grand Chronology Verifier 2.5.0.dmg"
+open "dist/Grand Chronology Verifier 2.6.0.dmg"
 ```
 
 Running from source shows `AttributeError: 'NoneType' object has no attribute 'Tk'`:

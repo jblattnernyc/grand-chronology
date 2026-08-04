@@ -6,9 +6,30 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-08-03
+
+### Added
+
+- Added persistent `conversation_id` session state, an exact canonical UUID validator, visible validation status, the required Prompt #35 field immediately after `AI-GENERATED TITLE`, and a clear nonfinal placeholder when the field is blank.
+- Added the default-off `adv_library_search` state and `LIBRARY SEARCH` Advanced control between ChatGPT Voice and Connector Search.
+
+### Changed
+
+- Preserved supplied Conversation ID text without normalization and blocked copying or marking Prompt #35 complete only when a nonempty supplied value is syntactically invalid.
+- Extended backward-compatible state loading so older state files without Library Search default to `OFF`, while new and hard-reset sessions also default to `OFF`.
+
+### Validation
+
+- Added synthetic regression coverage for Conversation ID placement, placeholder behavior, exact validation, state persistence, Library Search migration, and the exact Advanced-setting output order.
+
 ### Documentation
 
 - Clarified that structural compliance depends on the session record and that Grand Chronology Verifier use is entirely optional.
+
+### Packaging
+
+- Advanced the Runner release to `2.8.0` with bundle identifier `com.johnblattner.grandchronology.v2_8` and DMG name `Grand Chronology Runner v2.8.0.dmg`.
+- Made `APP_VERSION` in `gc_runner.py` the single release-version authority and added fail-fast checks that reject disagreements among source, builder scripts, the PyInstaller specification, changelog, and user documentation before cleanup or build execution.
 
 ## [2.7.0] - 2026-07-20
 

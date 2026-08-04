@@ -47,7 +47,7 @@ The following remain local and are not restored by cloning the private repositor
 
 Maintain independent backups of every excluded tree. Also maintain a metadata-preserving backup of `GC ARCHIVE`, because Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
 
-Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions.
+Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. The sole current archive-source exception is the owner-designated active private Draft Runner at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`: its source, README, and changelog may be modified only with explicit owner authorization, while deletion, renaming, movement, and all unrelated archive changes remain prohibited.
 
 After cloning, activate the tracked local pre-push hook once:
 
@@ -104,6 +104,24 @@ Each application has its own `README.md`, `AGENTS.md`, and `CHANGELOG.md`. Use t
 
 The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces for routine source maintenance. From the repository root, use `make runner-check`, `make verifier-check`, `make nlp-check`, and `make mcp-check` to delegate to those local checks. From inside one of those application folders, use `make help` to view local targets. The local `check` targets are non-destructive and compile the Python entry point without launching the GUI, starting an interactive NLP session, or launching the MCP server.
 
+### Private Six-Prompt Draft Runner
+
+The owner-designated Grand Chronology Draft Runner is an active private, nonofficial tool stored at:
+
+```text
+GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py
+```
+
+Version `0.4.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.8.0 Prompt #35 identity and Advanced-setting behavior, including a manually transcribed Conversation ID and default-off Library Search, but retains a separate personal state file and draft-only classification. It does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+
+Launch it with the managed Python runtime:
+
+```bash
+/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py"
+```
+
+Use it only for intentionally abbreviated sessions destined for `GC SUPPLEMENTARY MATERIALS/GC DRAFTS`. It is not a substitute for the official 35-prompt Runner and cannot produce an official session.
+
 ## 4. Before Starting a Session
 
 Before creating a new official session:
@@ -113,7 +131,7 @@ Before creating a new official session:
 3. Confirm the topic directory where the final transcript should be stored.
 4. Confirm the Microsoft Excel `.xlsx` spreadsheet index associated with that topic directory.
 5. Open Grand Chronology Runner or prepare the canonical prompt sequence from `GC_GUIDELINES.md`.
-6. Confirm the metadata values that will be used in Prompt #35.
+6. Confirm the metadata values that will be used in Prompt #35, including the exact full ChatGPT conversation UUID for a current ChatGPT session.
 7. The Runner uses one topic for all applicable prompts. If an approved contextual Prompt #1 exception is required, prepare that first prompt manually outside the Runner.
 8. If a preserved or separately conducted session uses the approved Local Ollama title exception, record `SESSION PROFILE: LOCAL_OLLAMA` outside the ChatGPT-only Runner workflow.
 
@@ -130,7 +148,7 @@ Use the fixed 35-prompt sequence exactly, subject to one controlled allowance: P
 Recommended procedure:
 
 1. Open Grand Chronology Runner.
-2. Enter the primary topic and metadata values.
+2. Enter the primary topic and metadata values. Transcribe the full canonical ChatGPT Conversation ID exactly; the Runner does not retrieve, infer, generate, normalize, or fabricate it.
 3. Use the Runner's single Topic field for the standard ChatGPT workflow. Prepare any approved contextual Prompt #1 exception manually outside the Runner.
 4. Copy each prompt into ChatGPT in order.
 5. After each response, advance to the next prompt.
@@ -146,15 +164,18 @@ Prompt #35 must include the required metadata block. At minimum, it must preserv
 
 - Topic line in brackets
 - `AI-GENERATED TITLE: "..."` with a quoted, non-placeholder value for standard sessions
+- `CONVERSATION ID: ...` immediately after `AI-GENERATED TITLE`, containing the full canonical lowercase, hyphenated ChatGPT conversation UUID for current and future ChatGPT sessions
 - `ASSISTANT: ...`
 - `DEVELOPER: ...`
 - `USER: ...`
-- Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`) and `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`)
+- Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`), `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`), and exact `ADVANCED` order (`WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`)
 - Personalization details when applicable, including the current `PET` field between Custom Instructions and About You
 - Terminal timestamp line
 - Closing summary request phrase
 
-An approved local Ollama session may omit `AI-GENERATED TITLE` only when the metadata block includes `SESSION PROFILE: LOCAL_OLLAMA`. This exception does not waive any other identity, settings, timestamp, or summary-request requirement. Existing preserved local Ollama sessions created before the explicit profile field may remain recognizable through their unambiguous local runtime metadata.
+`LIBRARY SEARCH` defaults to `OFF` and is only a manual record of the setting observed for the session. The Runner does not access or configure ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
+
+An approved local Ollama session may omit `AI-GENERATED TITLE` only when the metadata block includes `SESSION PROFILE: LOCAL_OLLAMA`. A ChatGPT `CONVERSATION ID` does not apply to Local Ollama. This exception does not waive any other identity, settings, timestamp, or summary-request requirement. Existing preserved local Ollama sessions created before the explicit profile field may remain recognizable through their unambiguous local runtime metadata.
 
 The timestamp line must include:
 
@@ -303,7 +324,7 @@ Existing archived transcript files in all of these folders remain immutable pres
 
 ## 9. Using the SQLite Text Files Index
 
-The official local SQLite index catalogs session files under `GC TEXT FILES`, including current `.md` exports and preserved legacy `.txt` files. It is useful for archive search, metadata review, timestamp convention review, duplicate detection, and post-addition checks after new session files are added.
+The official local SQLite index catalogs session files under `GC TEXT FILES`, including current `.md` exports and preserved legacy `.txt` files. It is useful for archive search, metadata review, timestamp convention review, duplicate detection, and post-addition checks after new session files are added. The session catalog includes a nullable `conversation_id` extracted from Prompt #35, with fallback to a directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent. It never uses spreadsheets or inferred identifiers, and absence does not change historical metadata-quality labels.
 
 The index package is located at:
 
@@ -341,7 +362,7 @@ Review timestamp convention classifications:
 make index-timestamps
 ```
 
-Do not invoke or rebuild the index as part of exporter operation. Export review, transcript placement, spreadsheet entry, and SQLite indexing are separate stages. Adoption does not authorize exporter-provenance columns or an index-schema change.
+Do not invoke or rebuild the index as part of exporter operation. Export review, transcript placement, spreadsheet entry, and SQLite indexing are separate stages. Exporter adoption alone does not authorize provenance columns or further index-schema changes.
 
 Use the local index documentation for details:
 
@@ -376,7 +397,7 @@ Independently of whether the Verifier is used, a valid official session should s
 6. Recognizable Prompt #35 timestamp metadata.
 7. Closing summary request phrase.
 
-If the Verifier is used, its document-level status remains binary: `PASS` or `FAIL`. These are advisory application outputs rather than determinations of official status. A `PASS` indicates that the file is structurally valid under the Verifier's current rules, but it does not necessarily indicate that the file uses the newest timestamp convention. The optional timestamp convention status can help identify whether the timestamp is `current`, transitional, legacy, missing, or unrecognized.
+If the Verifier is used, its document-level status remains binary: `PASS` or `FAIL`. These are advisory application outputs rather than determinations of official status. A present Conversation ID is checked for canonical UUID syntax and placement; if a directly parsed Mark Zhao header UUID differs, the Verifier reports an advisory discrepancy. Absence of this newer field in an immutable historical transcript does not by itself change classification, metadata quality, or document status. A `PASS` indicates that the file is structurally valid under the Verifier's current rules, but it does not necessarily indicate that the file uses the newest timestamp convention. The optional timestamp convention status can help identify whether the timestamp is `current`, transitional, legacy, missing, or unrecognized.
 
 If the optional Verifier reports `FAIL`, review the source record to determine whether the session is a draft, a protocol error, or a file that needs to be redone as a new official session. The application result is diagnostic evidence and is not, by itself, an archival ruling. If the Verifier reports `PASS` with a former timestamp convention, preserve the file as exported and record the convention status rather than modifying the transcript.
 
@@ -429,7 +450,7 @@ GC APPS/GC NLP/README.md
 
 ## 13. Using GC MCP Server
 
-GC MCP Server provides read-only Model Context Protocol access to the local archive index and selected verification summaries. It is intended for AI clients that need controlled access to Grand Chronology metadata, search, timestamp audits, duplicate checks, and bounded transcript excerpts.
+GC MCP Server provides read-only Model Context Protocol access to the local archive index and selected verification summaries. It is intended for AI clients that need controlled access to Grand Chronology metadata, search, timestamp audits, duplicate checks, and bounded transcript excerpts. Relevant metadata, list, and search results expose nullable `conversation_id`; session listing and full-text search accept an optional exact canonical Conversation ID filter.
 
 Install the MCP dependency when needed:
 

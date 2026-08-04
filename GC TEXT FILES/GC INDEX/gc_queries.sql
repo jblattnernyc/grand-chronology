@@ -42,7 +42,7 @@ ORDER BY source_format, generation_folder, topic_folder, archive_status;
 -- 5) Most recent sessions by ISO timestamp
 --------------------------------------------------------------------------------
 SELECT source_format, generation_folder, topic_folder, session_date, topic,
-       ai_generated_title, filename, timestamp_iso8601
+       ai_generated_title, conversation_id, filename, timestamp_iso8601
 FROM sessions
 WHERE timestamp_iso8601 IS NOT NULL
 ORDER BY timestamp_iso8601 DESC
@@ -165,10 +165,20 @@ ORDER BY s.timestamp_iso8601;
 --------------------------------------------------------------------------------
 SELECT source_format, file_extension, generation_folder, topic_folder,
        archive_status, session_date, topic, conversation_title,
-       ai_generated_title, assistant, developer, user_name,
+       ai_generated_title, conversation_id, assistant, developer, user_name,
        filename, relative_path, timestamp_iso8601, timestamp_timezone_abbrev,
        timestamp_utc_offset, timestamp_iso_precision, timestamp_convention,
        timestamp_convention_status, timestamp_consistency_status,
        current_convention_status, sha256
 FROM sessions
 ORDER BY generation_folder, topic_folder, timestamp_iso8601, filename;
+
+--------------------------------------------------------------------------------
+-- 17) Exact Conversation ID lookup
+-- Replace the synthetic UUID with the exact canonical Conversation ID.
+--------------------------------------------------------------------------------
+SELECT relative_path, topic, conversation_title, ai_generated_title,
+       conversation_id, timestamp_iso8601
+FROM sessions
+WHERE conversation_id = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee'
+ORDER BY relative_path;

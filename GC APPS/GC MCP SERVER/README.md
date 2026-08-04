@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The Grand Chronology MCP Server provides a read-only Model Context Protocol interface for the Grand Chronology archive. It exposes structured tools and resources for archive search, metadata inspection, timestamp auditing, duplicate detection, bounded transcript retrieval, source-file integrity checks, and optional Verifier-backed Markdown transcript summaries.
+The Grand Chronology MCP Server provides a read-only Model Context Protocol interface for the Grand Chronology archive. It exposes structured tools and resources for archive search, metadata inspection, nullable Conversation ID retrieval and exact filtering, timestamp auditing, duplicate detection, bounded transcript retrieval, source-file integrity checks, and optional Verifier-backed Markdown transcript summaries.
 
 The server is designed for AI-agent use. It gives agents a controlled project-specific interface instead of relying on unrestricted filesystem traversal, arbitrary SQL, or ad hoc parsing.
 
@@ -219,9 +219,9 @@ The server exposes these read-only tools:
 | `gc_get_corpus_summary` | Return archive-status, source-format, and metadata-quality counts. |
 | `gc_list_topic_folders` | List indexed topic folders and counts. |
 | `gc_list_generation_folders` | List generation folders and counts. |
-| `gc_list_sessions` | List sessions by safe filters. |
-| `gc_search_sessions` | Search indexed sessions with SQLite FTS5 and bounded results. |
-| `gc_get_session_metadata` | Return metadata and index-versus-disk integrity status by numeric session id or relative path. |
+| `gc_list_sessions` | List sessions by safe filters, including an optional exact canonical `conversation_id`. |
+| `gc_search_sessions` | Search indexed sessions with SQLite FTS5, bounded results, and an optional exact canonical `conversation_id` filter. |
+| `gc_get_session_metadata` | Return metadata, including nullable `conversation_id`, and index-versus-disk integrity status by numeric session id or relative path. |
 | `gc_get_session_excerpt` | Return bounded indexed transcript text or a chronologically adjacent prompt-response pair, with integrity status. |
 | `gc_audit_timestamp_conventions` | Summarize timestamp convention classifications. |
 | `gc_list_sessions_requiring_timestamp_review` | List sessions not classified under the current timestamp convention. |
@@ -260,7 +260,7 @@ The integrity object compares the indexed checksum, byte size, and modification 
 
 Excerpt text is returned from the SQLite index's `body_text`, while Verifier analysis reads the source file on disk. A `content_changed` result therefore means the indexed excerpt may be stale. The MCP server reports this condition but never rebuilds or modifies the index.
 
-List and search calls remain bounded, index-only operations; they do not hash every returned file. Use direct session metadata or excerpt retrieval when a disk comparison is required.
+Relevant metadata, list, and search results expose the nullable `conversation_id` catalog field. The list and search filters require the exact lowercase, hyphenated UUID and use parameterized equality rather than inference or partial matching. List and search calls remain bounded, index-only operations; they do not hash every returned file. Use direct session metadata or excerpt retrieval when a disk comparison is required.
 
 ## Prompt Pairing Rules
 

@@ -39,7 +39,7 @@ The private Grand Chronology Git repository tracks the canonical methodology, pr
 
 The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, active build products, generated audit reports outside `GC ARCHIVE`, and Autorunner `outputs/runs` directories remain untracked. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are tracked as fixed evidence.
 
-A clone of the private repository restores the scholarly transcript corpus, historical project archive, and reproducible project source, but it does not replace backups of excluded workspace material or macOS filesystem metadata. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records.
+A clone of the private repository restores the scholarly transcript corpus, historical project archive, and reproducible project source, but it does not replace backups of excluded workspace material or macOS filesystem metadata. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records. The sole current exception is the owner-designated active private Draft Runner at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`: its source, README, and changelog may be modified only with explicit owner authorization, while deletion, renaming, movement, and changes elsewhere in the archive remain prohibited.
 
 Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and `GC ARCHIVE` records, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. The current private repository has no server-side `main` protection under its present GitHub plan, so every clone must activate the hook before it is permitted to push `main`.
 
@@ -65,7 +65,9 @@ Official Grand Chronology sessions must follow the fixed 35-prompt protocol:
 
 The complete prompt sequence and metadata contract are defined in `GC_GUIDELINES.md`.
 
-For standard sessions, Prompt #35 requires a quoted, non-placeholder `AI-GENERATED TITLE`. An approved local Ollama session may omit that field only when it declares `SESSION PROFILE: LOCAL_OLLAMA`; all other required metadata remains mandatory. Preserved local Ollama sessions that predate the explicit profile field remain historically recognizable from their local runtime metadata.
+For current and future ChatGPT sessions, Prompt #35 requires a quoted, non-placeholder `AI-GENERATED TITLE` followed immediately by `CONVERSATION ID`, containing the exact full canonical lowercase, hyphenated ChatGPT conversation UUID. An approved Local Ollama session may omit `AI-GENERATED TITLE` only when it declares `SESSION PROFILE: LOCAL_OLLAMA`; a ChatGPT Conversation ID does not apply to that profile. The title exception and Conversation ID inapplicability do not waive the other required identity, settings, timestamp, or summary-request metadata. Preserved Local Ollama sessions that predate the explicit profile field remain historically recognizable from their local runtime metadata.
+
+Current ChatGPT `ADVANCED` settings are recorded in the exact order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF` and is solely a manually selected metadata record; the Runner does not access or configure ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
 
 ### Optional Verifier Results and Timestamp Conventions
 
@@ -91,7 +93,7 @@ The session-file archive can be searched and audited through the official local 
 GC TEXT FILES/GC INDEX
 ```
 
-The index catalogs current `.md` exports and preserved legacy `.txt` session files. It records paths, source formats, extracted metadata, timestamps, detailed timestamp convention statuses, checksums, transcript statistics, turn counts, and full-text searchable content. It is the official Grand Chronology suite component for archive cataloging and review.
+The index catalogs current `.md` exports and preserved legacy `.txt` session files. It records paths, source formats, extracted metadata, timestamps, detailed timestamp convention statuses, checksums, transcript statistics, turn counts, and full-text searchable content. Its nullable `conversation_id` field is extracted conservatively from Prompt #35, with fallback to a directly parsed Mark Zhao conversation-header UUID only when the Prompt #35 field is absent. Missing identifiers remain null and do not alter historical classifications or metadata-quality behavior. The index is the official Grand Chronology suite component for archive cataloging and review.
 
 Common commands:
 
@@ -117,9 +119,15 @@ The working Grand Chronology applications are:
 | GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Provides retrieval and grounded question answering over archived transcripts. |
 | GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Exposes read-only MCP tools and resources over the SQLite index, archive metadata, and optional Verifier summaries. |
 
+Relevant index metadata, list, and search results exposed by the read-only MCP server include nullable `conversation_id`. Session listing and search support an optional bounded exact-match filter for a canonical Conversation ID; they do not infer, normalize, partially match, or write identifiers.
+
 Each working application has its own local `AGENTS.md`, `README.md`, and `CHANGELOG.md`.
 
 The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces for source-level maintenance. Those Makefiles provide `help`, `run`, `check`, `python-check`, `docs-check`, `clean-preview`, and `clean` targets. The Runner and Verifier Makefiles also delegate to their tracked macOS builder scripts through `build`, `build-app`, and `build-dmg`; both expose version-related maintenance where applicable. The GC NLP Makefile includes `env-check` for validating its environment definition files. The GC MCP Server Makefile includes `test` and `run-http` targets.
+
+### Private Draft Runner
+
+Grand Chronology Draft Runner is an owner-designated active private program stored at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py`. Version `0.4.0-personal` follows Grand Chronology Runner 2.8.0 metadata behavior while retaining only canonical Prompts #1, #2, #14, #30, #31, and #35. It records Conversation ID and Library Search manually, uses a separate personal state file, performs no ChatGPT or external-service operation, and produces intentional drafts rather than official 35-prompt sessions. It remains outside the official application stack and is maintained in place only with explicit owner authorization.
 
 ### Archived OpenAI Export Stager
 

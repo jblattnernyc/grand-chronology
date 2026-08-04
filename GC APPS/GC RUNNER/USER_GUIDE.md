@@ -1,6 +1,6 @@
-# Grand Chronology Runner v2.7.0 User Guide
+# Grand Chronology Runner v2.8.0 User Guide
 
-This guide explains how to use Grand Chronology Runner v2.7.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
+This guide explains how to use Grand Chronology Runner v2.8.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
 
 ## Overview
 Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. It does not generate timestamps; those are inserted manually in the target conversation per your workflow.
@@ -22,6 +22,11 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
 
 - **AI-Generated Title (for #35)**
   - The quoted title shown in the **AI-GENERATED TITLE** line.
+
+- **Conversation ID (full ChatGPT UUID)**
+  - Enter the exact full lowercase, hyphenated ChatGPT conversation UUID.
+  - The Runner preserves the supplied value and never retrieves, infers, generates, normalizes, or fabricates an ID.
+  - A blank field produces a clear nonfinal placeholder; a malformed nonempty value is shown as invalid and blocks copying or completing Prompt #35.
 
 - **Assistant / Developer / User**
   - These populate the metadata block for archival reference.
@@ -66,7 +71,8 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
   - **Reference record history** toggle (Off/On).
 
 - **ADVANCED**
-  - **Web search / Canvas / ChatGPT voice / Connector search** toggles (Off/On).
+  - **Web search / Canvas / ChatGPT voice / Library search / Connector search** toggles (Off/On), emitted in that exact order.
+  - **Library search** defaults to **Off**. It records a manually selected session setting only; the Runner does not access ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
 
 - **Include numbering when copying (1-34)**
   - When enabled, prompts 1-34 are copied with their number.
@@ -89,7 +95,13 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
 - **Completion banner** appears when all 35 prompts are marked asked.
 
 ## #35 Metadata Block
-The metadata block is generated automatically for ChatGPT. It contains the quoted `AI-GENERATED TITLE`, the SETTINGS hierarchy with GENERAL and INTELLIGENCE subsections, the Suggested Prompts and Enable Memory toggles, the Pet selection, and any applicable multi-line values such as Custom Instructions and More About You. The default Intelligence metadata records `GPT-5.6 Sol` and `HIGH`. The block ends with:
+The metadata block is generated automatically for ChatGPT. It contains the quoted `AI-GENERATED TITLE`, followed immediately by `CONVERSATION ID`, then the remaining identity fields and SETTINGS hierarchy. It also includes the GENERAL and INTELLIGENCE subsections, Suggested Prompts, Enable Memory, Pet, the exact Advanced-setting order, and any applicable multi-line values such as Custom Instructions and More About You. The default Intelligence metadata records `GPT-5.6 Sol` and `HIGH`. If no ID has been supplied, the block contains:
+
+```text
+CONVERSATION ID: (ENTER FULL CHATGPT CONVERSATION UUID HERE)
+```
+
+This placeholder is explicitly nonfinal and must be replaced with the exact canonical UUID before final session use. The block ends with:
 
 ```text
 (ENTER TIMESTAMP HERE)
@@ -115,11 +127,11 @@ Ordinary field edits are debounced to avoid unnecessary disk activity. Navigatio
 
 Hard reset replaces the saved state with defaults and synchronizes every visible field, option, text box, and progress indicator.
 
-When v2.7.0 loads an older state file, any enabled legacy saved-memory, browser-memory, or chat-history setting migrates to **Enable memory: On**. If all legacy memory settings were off or absent, the new setting defaults to **Off**. An explicit current `enable_memory` value takes precedence.
+When the Runner loads an older state file, any enabled legacy saved-memory, browser-memory, or chat-history setting migrates to **Enable memory: On**. If all legacy memory settings were off or absent, the new setting defaults to **Off**. An explicit current `enable_memory` value takes precedence. Older states without `adv_library_search` load **Library search: Off**.
 
 ## Suggested Workflow
 1. Enter the topic in the single **Topic (x)** field.
-2. Confirm Assistant/Developer/User values, Intelligence settings, and personalization settings.
+2. Enter the exact Conversation ID and confirm Assistant/Developer/User values, Intelligence settings, and personalization settings.
 3. Copy each question in order.
 4. When finished, paste block #35 and replace the timestamp placeholder with the live Time Stamper line.
 5. Export and archive the conversation per Grand Chronology guidelines.

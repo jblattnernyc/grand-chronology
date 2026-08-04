@@ -38,6 +38,9 @@ paths-check: ## Confirm Verifier source, documentation, and builder scripts exis
 	@test -x "$(BUILDER_DIR)/build_mac_app_pyinstaller.sh"
 	@test -x "$(BUILDER_DIR)/build_dmg.sh"
 	@test -x "$(BUILDER_DIR)/clean_old_builds.sh"
+	@test -x "$(BUILDER_DIR)/release_metadata.sh"
+	@test -x "$(BUILDER_DIR)/verify_release_metadata.sh"
+	@test -f "$(BUILDER_DIR)/Grand Chronology Verifier.spec"
 	@printf "Verifier paths are present.\n"
 
 .PHONY: python-check
@@ -56,8 +59,12 @@ docs-check: ## Check Verifier documentation for known stale strings.
 	@! rg -n 'SUPPLEMANTARY|Documents/AI/GRAND CHRONOLOGY|GC APPS/GC VERIFIER/gc_verify_v2\.py' $(DOCS)
 	@printf "Verifier documentation string check passed.\n"
 
+.PHONY: release-metadata-check
+release-metadata-check: ## Confirm source, builder, package, and documentation release metadata agree.
+	@"$(BUILDER_DIR)/verify_release_metadata.sh"
+
 .PHONY: check
-check: paths-check docs-check python-check test ## Run non-destructive Verifier checks.
+check: paths-check docs-check python-check test release-metadata-check ## Run non-destructive Verifier checks.
 	@printf "Grand Chronology Verifier checks completed.\n"
 
 .PHONY: build
@@ -74,7 +81,7 @@ build-dmg: ## Build only the Verifier DMG through the existing builder script.
 
 .PHONY: version
 version: ## Print the active Verifier application version.
-	@awk -F '"' '/^APP_VERSION =/ {print "Grand Chronology Verifier " $$2; found=1; exit} END {if (!found) exit 1}' "$(ENTRY)"
+	@"$(BUILDER_DIR)/release_metadata.sh"
 
 .PHONY: clean-preview
 clean-preview: ## List disposable local cache files that clean would remove.

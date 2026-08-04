@@ -1,6 +1,6 @@
-# Grand Chronology Runner (v2.7.0)
+# Grand Chronology Runner (v2.8.0)
 
-Build and package the Grand Chronology Runner v2.7.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
+Build and package the Grand Chronology Runner v2.8.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
 
 ## Active Build Location
 `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER`
@@ -11,6 +11,8 @@ Build and package the Grand Chronology Runner v2.7.0 macOS application from `gc_
 - `build_mac_app_pyinstaller.sh` — build script for the `.app` bundle
 - `clean_old_builds.sh` — move old build artifacts to Trash (with confirmation)
 - `make_app_dmg.sh` — DMG packager
+- `release_metadata.sh` — derive release, bundle, and DMG identity from `gc_runner.py`
+- `verify_release_metadata.sh` — fail-fast consistency check for source, builder, specification, changelog, and user documentation
 - `Grand Chronology Runner.spec` — PyInstaller spec for the current app
 - `icon-windowed.icns` — app icon
 - `dmg_background.png` — DMG background image
@@ -33,12 +35,13 @@ Grand Chronology Runner does not maintain or repair archived transcript files. E
 
 - A single Topic (`x`) controls every applicable prompt in the canonical sequence.
 - Prompt #1 uses the exact `What is …?` frame and the same topic as the remaining topic-dependent prompts.
-- Prompt #35 always emits the quoted `AI-GENERATED TITLE` field and the current ChatGPT settings hierarchy, including General appearance settings, GPT-5.5/GPT-5.6 Sol Intelligence choices, Suggested Prompts, Pet, and the consolidated Enable Memory setting.
+- Prompt #35 always emits the quoted `AI-GENERATED TITLE`, followed immediately by `CONVERSATION ID`. A blank ID produces the explicit nonfinal placeholder `(ENTER FULL CHATGPT CONVERSATION UUID HERE)`; a supplied value is preserved exactly and must pass canonical lowercase UUID validation before Prompt #35 can be copied or marked complete.
+- The current ChatGPT settings hierarchy includes General appearance settings, GPT-5.5/GPT-5.6 Sol Intelligence choices, Suggested Prompts, Pet, the consolidated Enable Memory setting, and default-off Library Search.
 - The default Intelligence selection is GPT-5.6 Sol with the High level.
-- Advanced includes Web Search, Canvas, ChatGPT Voice, and Connector Search; the removed Advanced Voice setting is not emitted.
-- Copy and Mark asked & Next remain permissive; structural compliance may be assessed directly from the session record or with an optional tool such as the Grand Chronology Verifier.
+- Advanced emits Web Search, Canvas, ChatGPT Voice, Library Search, and Connector Search in that exact order; Library Search is a manually selected metadata record only and does not access ChatGPT or an external service.
+- Copy and Mark asked & Next remain permissive except that a nonempty malformed Conversation ID blocks final Prompt #35 use; structural compliance may be assessed directly from the session record or with an optional tool such as the Grand Chronology Verifier.
 - Ordinary field edits use debounced atomic persistence to `~/.grand_chronology_state.json`; navigation, progress changes, resets, and application close save immediately.
-- Legacy saved-memory, browser-memory, and chat-history state values migrate conservatively to the consolidated Enable Memory toggle.
+- Legacy saved-memory, browser-memory, and chat-history state values migrate conservatively to the consolidated Enable Memory toggle. Older state files without `adv_library_search` load it as `OFF`.
 - Hard reset synchronizes both saved state and every visible control.
 
 ## Local Makefile Workflow
@@ -53,10 +56,11 @@ make run
 make build
 make build-app
 make build-dmg
+make release-metadata-check
 make clean-preview
 ```
 
-`make test` runs the focused prompt-generation, permissive-workflow, and state-persistence regressions. `make check` validates active paths, documentation strings, Python syntax, and those tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `GC RUNNER BUILDER`.
+`make test` runs the focused prompt-generation, permissive-workflow, and state-persistence regressions. `make release-metadata-check` confirms that the application source, builder, PyInstaller specification, changelog, and user documentation declare one release identity. `make check` includes that fail-fast release check along with active paths, documentation strings, Python syntax, and regression tests without launching the GUI or running a build. Build targets delegate to the existing scripts in `GC RUNNER BUILDER`.
 
 ## Build the .app
 ```bash
@@ -78,8 +82,8 @@ Output:
 - `dist/Grand Chronology Runner.app`
 
 Bundle metadata defaults:
-- Version: `2.7.0`
-- Bundle ID: `com.johnblattner.grandchronology.v2_7`
+- Version: `2.8.0`
+- Bundle ID: `com.johnblattner.grandchronology.v2_8`
 
 ## Recommended: Build Everything
 ```bash
@@ -88,11 +92,12 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 ```
 
 This workflow:
-1. Cleans old build artifacts (with confirmation).
-2. Builds, signs, and verifies the `.app`.
-3. Builds and verifies `release/Grand Chronology Runner v2.7.0.dmg`.
-4. Opens only the completed DMG.
-5. Waits for the user to drag the app into Applications and press Enter before the workflow finishes.
+1. Verifies synchronized release metadata before any cleanup occurs.
+2. Cleans old build artifacts (with confirmation).
+3. Builds, signs, and verifies the `.app`.
+4. Builds and verifies `release/Grand Chronology Runner v2.8.0.dmg`.
+5. Opens only the completed DMG.
+6. Waits for the user to drag the app into Applications and press Enter before the workflow finishes.
 
 ## Optional: Clean Only
 ```bash
@@ -103,23 +108,21 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 ## Optional: DMG Only
 ```bash
 cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER"
-./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.7.0.dmg"
+./make_app_dmg.sh
 ```
 
 Output:
-- `release/Grand Chronology Runner v2.7.0.dmg`
+- `release/Grand Chronology Runner v2.8.0.dmg`
 
-## Customization
-Edit variables at the top of `build_mac_app_pyinstaller.sh`:
-- `APP_NAME`
-- `APP_VERSION`
-- `ENTRY`
-- `BUNDLE_ID`
-- `ICON_PATH`
+## Release Metadata and Customization
+
+`APP_VERSION` in `gc_runner.py` is the single release-version authority. `release_metadata.sh` reads it and derives the versioned DMG name and bundle identifier. All app and DMG build entry points run `verify_release_metadata.sh` before modifying build artifacts. Do not hard-code a second current release version in a builder script.
+
+Non-version build settings such as the entry point and icon remain in `build_mac_app_pyinstaller.sh`.
 
 ## Troubleshooting
 - App version incorrect in Finder:
-  - Rebuild after confirming `APP_VERSION` in `build_mac_app_pyinstaller.sh`.
+  - Run `make release-metadata-check`, confirm `APP_VERSION` in `gc_runner.py`, and rebuild.
 - DMG already exists:
   - Re-run and approve overwrite when prompted.
 - Gatekeeper warning after install:
@@ -128,4 +131,4 @@ Edit variables at the top of `build_mac_app_pyinstaller.sh`:
   ```
 
 ## Archival Note
-Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v2.7.0 build pipeline.
+Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v2.8.0 build pipeline.

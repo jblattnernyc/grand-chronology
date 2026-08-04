@@ -4,7 +4,7 @@
 
 This directory contains the official local SQLite catalog for archived Grand Chronology session text files stored under `GC TEXT FILES`.
 
-The index is designed to make the session-file archive searchable, auditable, and easier to study across folders. It records file location, source format, extracted session metadata, timestamp fields, timestamp convention classifications, checksums, word and line counts, turn counts, and full-text searchable transcript content.
+The index is designed to make the session-file archive searchable, auditable, and easier to study across folders. It records file location, source format, extracted session metadata, nullable Conversation ID, timestamp fields, timestamp convention classifications, checksums, word and line counts, turn counts, and full-text searchable transcript content.
 
 ## Source Transcript Immutability
 
@@ -26,7 +26,7 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_queries.sql` | Saved companion queries for inventory, audit, search, and export-style review. |
 | `build_gc_text_index.py` | Rebuild script that scans `GC TEXT FILES` and recreates the database. |
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
-| `check_git_repository.py` | Enforces the private repository boundary and append-only preservation for archived transcripts and `GC ARCHIVE`. |
+| `check_git_repository.py` | Enforces the private repository boundary and append-only preservation for archived transcripts and `GC ARCHIVE`, with the narrow owner-designated active Draft Runner modification exception. |
 | `validate_gpt56_transition.py` | Fail-closed validator for the single later-authorized, central-manifest-bound four-record GPT-5.6 transition. It is not an operational manifest or migration tool. |
 | `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with exact reviewed false-positive digests. |
 | `test_git_repository.py` | Focused regression tests for Git scope and preservation safeguards. |
@@ -57,6 +57,7 @@ The central table is `sessions`. Important columns include:
 | `topic` | Extracted bracketed topic value when present, with legacy fallbacks from `TITLE OF CONVERSATION`, compact timestamp metadata, or the first canonical user prompt. |
 | `conversation_title` | First Markdown H1 title, legacy `TITLE OF CONVERSATION`, or another extractable title field when present. |
 | `ai_generated_title` | Extracted `AI-GENERATED TITLE`, legacy `AUTO-GENERATED CONVERSATION TITLE`, or inline legacy title value when present. |
+| `conversation_id` | Nullable canonical ChatGPT conversation UUID. The Prompt #35 field is authoritative when present; a directly parsed Mark Zhao header UUID is used only when the Prompt #35 field is absent. |
 | `assistant`, `developer`, `user_name` | Extracted metadata fields, including legacy `AI:` and selected compact legacy metadata forms when present. |
 | `file_extension` | Source file extension, such as `md` or `txt`. |
 | `source_format` | Source format classification, such as `markdown` or `text`. |
@@ -83,6 +84,7 @@ The builder parses both current Markdown metadata and older text-file convention
 - `THOUGHTS` sections and consecutive assistant fragments are normalized for turn-count purposes.
 - Inactive Superpower `<details>` blocks whose summary begins `Alternative branch:` are excluded from primary active-path turn counts; active `<details open>` current-branch material remains countable.
 - Verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata headers and timestamped `## Prompt:` / `## Response:` exchanges. One unambiguous source conversation URL and UUID are required; consecutive response fragments retain prompt adjacency; thoughts and closed inactive alternatives are excluded; open active branches remain included.
+- Canonical `CONVERSATION ID` values in recognized user Prompt #35 blocks. A blank, placeholder, malformed, or duplicated present field remains null and suppresses Mark-header fallback; identifiers are never inferred, reconstructed, normalized, or obtained from spreadsheets.
 - `>> USER:` / `>> ASSISTANT:` turn markers.
 - `TITLE OF CONVERSATION`, `AI-GENERATED TITLE`, and `AUTO-GENERATED CONVERSATION TITLE`.
 - `ASSISTANT:`, `AI:`, `USER:`, and selected assistant-generated bullet summaries of those fields.
@@ -90,7 +92,7 @@ The builder parses both current Markdown metadata and older text-file convention
 - Compact one-line timestamp metadata containing ChatGPT model, RFC 2822 time, ISO 8601 time, Unix time, quoted topic, or quoted generated title.
 - Split legacy timestamp blocks where the final assistant echo places RFC 2822, ISO 8601, and Unix values on separate lines.
 
-The index does not rewrite source transcripts. If a legacy file does not contain a user name or AI-generated title in any parseable form, the database leaves that field blank and records the omission in `notes`.
+The index does not rewrite source transcripts. If a legacy file does not contain a user name or AI-generated title in any parseable form, the database leaves that field blank and records the omission in `notes`. Because `conversation_id` is nullable and was not part of earlier conventions, its absence does not alter existing archive classification, `metadata_quality`, or `notes` behavior.
 
 Mixed legacy/Mark role structures, orphan responses, missing Mark message timestamps, final prompts without responses, and ambiguous Mark conversation identities fail explicitly. Visible citations, links, Markdown, Unicode, and exact source bytes remain in `body_text`. Parser acceptance does not establish official status, factual correctness, or fidelity to the visible source conversation.
 
@@ -153,8 +155,8 @@ Current build metadata:
 
 | Field | Current value |
 |---|---|
-| `schema_version` | `4` |
-| `extraction_rules_version` | `2026-07-31.1` |
+| `schema_version` | `5` |
+| `extraction_rules_version` | `2026-08-03.1` |
 
 ## Makefile Shortcuts
 
@@ -172,7 +174,7 @@ Common targets:
 | `test` | Run focused parser, Git-safeguard, and recovery-safety regression tests. |
 | `source-check` | Validate reproducible source, tests, and documentation without requiring the generated database. |
 | `git-scope-check` | Reject forbidden, embedded, generated, or unexpectedly large tracked files. |
-| `git-archive-check` | Reject staged changes to existing archived transcripts and `GC ARCHIVE` records while allowing additions. |
+| `git-archive-check` | Reject staged changes to existing archived transcripts and `GC ARCHIVE` records while allowing additions and explicitly owner-authorized in-place Draft Runner modifications. |
 | `credential-check` | Scan the committed tree for high-confidence credential patterns. |
 | `validate` | Run standard non-destructive database validation queries. |
 | `check` | Run package path checks, Python compile check, regression tests, and database validation. |
@@ -191,7 +193,7 @@ The root `make recovery-test` target invokes `run_git_recovery_test.py` as an ex
 
 ## Closed GPT-5.6 Transition Safeguard
 
-The ordinary `immutability` command remains the default and is unchanged in effect. The pre-push hook and CI use `immutability-or-gpt56-transition`: nontransition changes pass under the ordinary rules, while a prohibited transcript change, reserved transition-manifest path, or transition trailer is considered exceptional only when the head commit contains exactly one manifest trailer and one later-authorization trailer. The referenced central JSON manifest must use the closed schema and exact four-entry population implemented in `validate_gpt56_transition.py`.
+The ordinary `immutability` command remains the default. It permits new archive additions and in-place modification of only the owner-designated active private Draft Runner source, README, and changelog at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`; deletion, renaming, movement, modification of any other file in that directory, transcript modification, and every unrelated archive modification remain prohibited. The pre-push hook and CI use `immutability-or-gpt56-transition`: nontransition changes pass under these ordinary rules, while a prohibited transcript change, reserved transition-manifest path, or transition trailer is considered exceptional only when the head commit contains exactly one manifest trailer and one later-authorization trailer. The referenced central JSON manifest must use the closed schema and exact four-entry population implemented in `validate_gpt56_transition.py`.
 
 Manifest schema version `2` requires the exact approved base and `main` target, a checksum-bound owner-authorization record present at the base, exact source/archive/active-successor relationships, byte counts and SHA-256 values, byte-identical archived originals, exact Mark Zhao `6.8.1` workflow filenames, source conversation and branch evidence, completed direct fidelity review, the owner-authored changes to the four fixed pre-existing filename cells, and exactly one consolidated four-entry transition commit. John Blattner performs the four edits in one later-authorized Excel session and may use ordinary Excel saves; the validator never authors a workbook change. Workbook acceptance is semantic rather than a comparison of ZIP packaging, XML serialization, shared-string indexes, relationship identifiers, or numeric style identifiers. Only the four approved filename values may change logically. Effective styles, formulas, Notes headers, Notes cells, Notes values, schemas, sheet identities and structure, relationships, and unrelated logical content must remain unchanged; no Notes field may be added. Whole-file before and after workbook SHA-256 values remain required manifest evidence but need not match. The validator also requires SQLite `PRAGMA integrity_check` success, exactly 432 active sessions, and full path/checksum agreement between `sessions` and the source transcripts. The SQLite file's whole-file SHA-256 is deliberately not an acceptance criterion. Additional or net-zero intermediate commits, collisions, unlisted or escaping paths, symlinks, case-only ambiguity, mode-only changes, checksum mismatches, semantic workbook discrepancies, SQLite disagreements, unrelated changes, incomplete events, malformed manifests, and missing or duplicate evidence fail. There is no environment bypass or fallback. Preparatory code creates no operational manifest and authorizes no exporter operation, workbook change, transcript replacement, index cutover, or migration.
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Use the Grand Chronology MCP Server when an AI client needs structured, read-only access to the Grand Chronology archive. The server is intended for search, metadata inspection, timestamp audits, duplicate checks, and optional Verifier-backed summaries.
+Use the Grand Chronology MCP Server when an AI client needs structured, read-only access to the Grand Chronology archive. The server is intended for search, metadata inspection, nullable Conversation ID retrieval and exact filtering, timestamp audits, duplicate checks, and optional Verifier-backed summaries.
 
 It is not a replacement for the canonical methodology, the Runner, the optional Verifier GUI, GC NLP, or the SQLite index builder.
 
@@ -134,6 +134,7 @@ The server is useful for questions such as:
 5. Are there duplicate ISO timestamps or duplicate checksums?
 6. What is the assistant response to a specific prompt number in a specific session?
 7. If optional Verifier-backed analysis is requested, what advisory result does it return for an indexed Markdown transcript?
+8. Which indexed session has an exact canonical Conversation ID?
 
 ## Session Selectors
 
@@ -143,6 +144,8 @@ Tools that accept `session` support either:
 2. Relative path under `GC TEXT FILES`.
 
 Numeric ids may be passed as numbers or strings, depending on the MCP client.
+
+`gc_get_session_metadata`, session lists, and search results include nullable `conversation_id`. Both `gc_list_sessions` and `gc_search_sessions` accept an optional exact `conversation_id` filter. Supply the lowercase, hyphenated canonical UUID; the server rejects malformed values and does not perform partial, normalized, or inferred matching.
 
 Example relative path format:
 

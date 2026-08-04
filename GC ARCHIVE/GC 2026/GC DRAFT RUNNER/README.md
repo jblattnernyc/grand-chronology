@@ -4,15 +4,15 @@
 
 Grand Chronology Draft Runner is a personal, nonofficial Python/Tkinter tool for conducting an intentionally abbreviated Grand Chronology draft sequence. It is not part of the official Grand Chronology application stack and does not alter the canonical 35-prompt protocol.
 
-The tool is stored under `GC ARCHIVE`, which is excluded from the private Grand Chronology Git repository. It therefore requires separate backup coverage.
+The owner designates this directory as an active private-program exception within `GC ARCHIVE`. Its tracked source, README, and changelog may be updated only with explicit owner authorization. The exception does not extend to any other archived record and does not permit deletion, renaming, or movement of the Draft Runner files. Git tracks the source content, while an independent metadata-preserving backup remains required for filesystem metadata that Git does not preserve.
 
 ## Provenance
 
-- Personal tool version: `0.3.0-personal`
-- Current derivation and interface-parity revision date: `2026-07-21`
-- Current parity source: `Grand Chronology Runner v2.7.0`
+- Personal tool version: `0.4.0-personal`
+- Current derivation and interface-parity revision date: `2026-08-03`
+- Current parity source: `Grand Chronology Runner v2.8.0`
 - Official source: `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
-- Official source SHA-256 at derivation: `f126163cdd3e4956b1f6c948f1da0e54a0cb2532f81e0d1c920ddffafbe48e9f`
+- Official source SHA-256 at derivation: `46e82a024bc0c7b8ecbe7b1a8bf0bbbb38eb1be2e8d74578c8db356275a2336f`
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 The personal script is self-contained and does not import the official Runner at runtime.
@@ -24,6 +24,8 @@ Version `0.2.0-personal` restores the official Runner's principal interface conv
 Version `0.2.1-personal` adds the official Runner's final party popper emoji placement to the draft completion title: `Grand Chronology draft sequence complete 🎉`.
 
 Version `0.3.0-personal` brings the settings interface and Prompt #35 metadata into parity with Grand Chronology Runner v2.7.0. It adds **Suggested Prompts** immediately after **Fast Answers** and replaces the three deprecated memory controls with the consolidated **Enable Memory** toggle. The six-prompt personal profile, fixed draft Notes field, conditional custom-field behavior, and retained text in disabled custom fields are unchanged.
+
+Version `0.4.0-personal` brings current Prompt #35 identity and Advanced-setting behavior into parity with Grand Chronology Runner v2.8.0. It adds a persistent **Conversation ID** field with exact canonical UUID validation and a nonfinal blank-state placeholder, adds default-off **Library Search** between **ChatGPT Voice** and **Connector Search**, displays the personal release version in the window title, and preserves the six-prompt profile unchanged.
 
 Because this tool is launched as an unpackaged Python script, the macOS application menu may display `python`, and native colors may differ from the packaged official application. No application packaging or hard-coded replacement theme is used.
 
@@ -42,7 +44,11 @@ The interface displays and optionally copies the original canonical identifiers 
 
 ## Prompt #35
 
-Prompt #35 retains the current GPT-5.6 identity, settings, personalization, and timestamp-placeholder structure. Its settings block includes `SUGGESTED PROMPTS` immediately after `FAST ANSWERS` and a single `ENABLE MEMORY` line in place of the deprecated saved-memory, browser-memory, and chat-history lines. It automatically adds one fixed Notes field:
+Prompt #35 retains the current GPT-5.6 identity, settings, personalization, and timestamp-placeholder structure. `CONVERSATION ID` appears immediately after `AI-GENERATED TITLE`. If the field is blank, the generated block uses the clear nonfinal placeholder `(ENTER FULL CHATGPT CONVERSATION UUID HERE)`. A nonempty supplied value must use the exact lowercase, hyphenated 8-4-4-4-12 UUID representation before Prompt #35 can be copied or marked complete; the program preserves the supplied text and never silently rewrites it.
+
+The settings block includes `SUGGESTED PROMPTS` immediately after `FAST ANSWERS`, a single `ENABLE MEMORY` line in place of the deprecated saved-memory, browser-memory, and chat-history lines, and the exact Advanced order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF` and is only a manually selected metadata record. The tool does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
+
+Prompt #35 automatically adds one fixed Notes field:
 
 ```text
 NOTES: This intentional Grand Chronology draft uses canonical Prompts #1, #2, #14, #30, #31, and #35; it is not an official 35-prompt session.
@@ -76,7 +82,7 @@ Run the Tkinter construction smoke test without saving personal state:
 /Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py" --ui-smoke-test
 ```
 
-The embedded tests verify the schema-1 memory migration, explicit current-value precedence, removal of deprecated keys on the next save, preservation of draft progress and custom values, and Prompt #35 field ordering. The graphical-interface smoke test also confirms that the settings use radio-button groups rather than dropdown menus, that all six canonical navigation buttons are present, that **Suggested Prompts** and **Enable Memory** are displayed, that the deprecated memory controls are absent, and that default conditional fields are disabled.
+The embedded tests verify Conversation ID placement, placeholder behavior, exact validation, state persistence, schema-1 memory migration, explicit current-value precedence, default-off migration for older state without Library Search, removal of deprecated keys on the next save, preservation of draft progress and custom values, and exact Prompt #35 Advanced-setting order. The graphical-interface smoke test also confirms that the settings use radio-button groups rather than dropdown menus, that all six canonical navigation buttons are present, that **Conversation ID**, **Suggested Prompts**, **Enable Memory**, and **Library Search** are displayed, that the deprecated memory controls are absent, and that default conditional fields are disabled.
 
 The program fails closed if its prompt-profile self-tests fail.
 
@@ -98,7 +104,7 @@ The tool refuses to use the official Runner state file:
 
 If the personal state cannot be saved because of a filesystem error, the interface displays a controlled warning and leaves the official Runner state untouched. The personal and official state files are never shared automatically.
 
-Version `0.3.0-personal` uses personal state schema 2. When it reads older personal state, an explicit `enable_memory` value takes precedence. Otherwise, any enabled legacy `memory_saved`, `memory_browser`, or `memory_chat` value migrates to `enable_memory: ON`; if all three values were off or absent, the new setting defaults to `OFF`. The next personal-state save writes only the current schema and omits the deprecated keys. Topic, progress, navigation position, custom-field modes, and saved custom text are preserved.
+Version `0.4.0-personal` uses personal state schema 3. Existing schema-1 and schema-2 state remains readable. `conversation_id` defaults to blank and `adv_library_search` defaults to `OFF` when either field is absent; no identifier is inferred, generated, reconstructed, or backfilled. An explicit `enable_memory` value still takes precedence during legacy memory migration. Otherwise, any enabled legacy `memory_saved`, `memory_browser`, or `memory_chat` value migrates to `enable_memory: ON`; if all three values were off or absent, the current setting defaults to `OFF`. The next personal-state save writes only the current schema and omits deprecated keys. Topic, progress, navigation position, custom-field modes, and saved custom text are preserved.
 
 ## Archival Classification
 
@@ -121,11 +127,14 @@ The tool can:
 - Track personal progress.
 - Copy prompt text to the clipboard.
 - Save personal interface state.
+- Validate a manually supplied Conversation ID syntactically without rewriting it.
 
 It cannot and must not:
 
 - Submit prompts automatically.
 - Control ChatGPT.
+- Retrieve, infer, generate, alter, normalize, reconstruct, or fabricate a Conversation ID.
+- Access ChatGPT Library, a browser, account data, files, or any external service.
 - Export conversations.
 - Modify archived transcripts.
 - Write into `GC TEXT FILES`.
@@ -136,4 +145,4 @@ It cannot and must not:
 
 ## Maintenance
 
-This personal derivative is maintained independently. It does not automatically inherit future changes to the official Runner or Prompt #35 settings schema. If the canonical metadata contract changes, review the official Runner and Grand Chronology guidelines, update this personal copy deliberately, and record the new provenance in this README.
+This personal derivative is maintained independently. It does not automatically inherit future changes to the official Runner or Prompt #35 settings schema. If the canonical metadata contract changes, review the official Runner and Grand Chronology guidelines, obtain explicit owner authorization for this active private-program exception, update this personal copy deliberately, and record the new provenance in this README.

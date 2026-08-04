@@ -37,6 +37,8 @@ paths-check: ## Confirm Runner source, documentation, and builder scripts exist.
 	@test -x "$(BUILDER_DIR)/build_mac_app_pyinstaller.sh"
 	@test -x "$(BUILDER_DIR)/clean_old_builds.sh"
 	@test -x "$(BUILDER_DIR)/make_app_dmg.sh"
+	@test -x "$(BUILDER_DIR)/release_metadata.sh"
+	@test -x "$(BUILDER_DIR)/verify_release_metadata.sh"
 	@test -f "$(BUILDER_DIR)/Grand Chronology Runner.spec"
 	@printf "Runner paths are present.\n"
 
@@ -56,8 +58,12 @@ docs-check: ## Check Runner documentation for known stale strings.
 	@! rg -n 'SUPPLEMANTARY|Documents/AI/GRAND CHRONOLOGY|GC APPS/GC VERIFIER/gc_verify_v2\.py' $(DOCS)
 	@printf "Runner documentation string check passed.\n"
 
+.PHONY: release-metadata-check
+release-metadata-check: ## Confirm source, builder, package, and documentation release metadata agree.
+	@"$(BUILDER_DIR)/verify_release_metadata.sh"
+
 .PHONY: check
-check: paths-check docs-check python-check test ## Run non-destructive Runner checks.
+check: paths-check docs-check python-check test release-metadata-check ## Run non-destructive Runner checks.
 	@printf "Grand Chronology Runner checks completed.\n"
 
 .PHONY: build
@@ -70,11 +76,11 @@ build-app: ## Build only the Runner .app bundle through the existing builder scr
 
 .PHONY: build-dmg
 build-dmg: ## Build only the Runner DMG from an existing .app bundle.
-	@cd "$(BUILDER_DIR)" && ./make_app_dmg.sh "dist/Grand Chronology Runner.app" "Grand Chronology Runner v2.7.0.dmg"
+	@cd "$(BUILDER_DIR)" && ./make_app_dmg.sh
 
 .PHONY: version
 version: ## Print the Runner build version declared by the active builder.
-	@awk -F '"' '/^APP_VERSION=/ {print "Grand Chronology Runner " $$2; found=1; exit} END {if (!found) exit 1}' "$(BUILDER_DIR)/build_mac_app_pyinstaller.sh"
+	@"$(BUILDER_DIR)/release_metadata.sh"
 
 .PHONY: clean-preview
 clean-preview: ## List disposable local cache files that clean would remove.

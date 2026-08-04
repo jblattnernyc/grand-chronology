@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Derived from Grand Chronology Runner v2.7.0 on 2026-07-21.
+Derived from Grand Chronology Runner v2.8.0 on 2026-08-03.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  f126163cdd3e4956b1f6c948f1da0e54a0cb2532f81e0d1c920ddffafbe48e9f
+  46e82a024bc0c7b8ecbe7b1a8bf0bbbb38eb1be2e8d74578c8db356275a2336f
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -26,12 +26,17 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.3.0-personal"
-STATE_SCHEMA_VERSION = 2
+APP_VERSION = "0.4.0-personal"
+APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
+STATE_SCHEMA_VERSION = 3
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
 TIMESTAMP_PLACEHOLDER = "(ENTER TIMESTAMP HERE)"
+CONVERSATION_ID_PLACEHOLDER = "(ENTER FULL CHATGPT CONVERSATION UUID HERE)"
+CANONICAL_UUID_RE = re.compile(
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+)
 DRAFT_NOTES = (
     "This intentional Grand Chronology draft uses canonical Prompts #1, #2, "
     "#14, #30, #31, and #35; it is not an official 35-prompt session."
@@ -121,6 +126,7 @@ ADVANCED_FIELDS: tuple[tuple[str, str], ...] = (
     ("adv_web_search", "WEB SEARCH"),
     ("adv_canvas", "CANVAS"),
     ("adv_chatgpt_voice", "CHATGPT VOICE"),
+    ("adv_library_search", "LIBRARY SEARCH"),
     ("adv_connector_search", "CONNECTOR SEARCH"),
 )
 
@@ -154,6 +160,7 @@ CANONICAL_PROMPT_IDS = tuple(spec.canonical_id for spec in DRAFT_PROMPTS)
 STATE_STRING_FIELDS = (
     "conversation_title",
     "ai_generated_title",
+    "conversation_id",
     "topic",
     "assistant_name",
     "assistant_model",
@@ -187,6 +194,7 @@ STATE_STRING_FIELDS = (
     "adv_web_search",
     "adv_canvas",
     "adv_chatgpt_voice",
+    "adv_library_search",
     "adv_connector_search",
 )
 
@@ -203,6 +211,7 @@ class RunnerState:
     profile_id: str = PROFILE_ID
     conversation_title: str = ""
     ai_generated_title: str = ""
+    conversation_id: str = ""
     topic: str = ""
     assistant_name: str = "ChatGPT"
     assistant_model: str = DEFAULT_ASSISTANT_MODEL
@@ -236,6 +245,7 @@ class RunnerState:
     adv_web_search: str = DEFAULT_TOGGLE
     adv_canvas: str = DEFAULT_TOGGLE
     adv_chatgpt_voice: str = DEFAULT_TOGGLE
+    adv_library_search: str = DEFAULT_TOGGLE
     adv_connector_search: str = DEFAULT_TOGGLE
     include_numbering: bool = False
     asked: list[bool] = field(default_factory=lambda: [False] * PROMPT_COUNT)
@@ -340,6 +350,11 @@ def normalize_model(value: str) -> str:
     return aliases.get(cleaned.upper(), cleaned if cleaned in valid_models else DEFAULT_ASSISTANT_MODEL)
 
 
+def is_canonical_conversation_id(value: str) -> bool:
+    """Return True only for the exact lowercase, hyphenated UUID representation."""
+    return bool(CANONICAL_UUID_RE.fullmatch(value or ""))
+
+
 def normalize_state(state: RunnerState) -> RunnerState:
     state.schema_version = STATE_SCHEMA_VERSION
     state.profile_id = PROFILE_ID
@@ -391,6 +406,7 @@ def normalize_state(state: RunnerState) -> RunnerState:
         "adv_web_search",
         "adv_canvas",
         "adv_chatgpt_voice",
+        "adv_library_search",
         "adv_connector_search",
     ):
         setattr(state, name, normalize_choice(getattr(state, name), TOGGLE_OPTIONS, DEFAULT_TOGGLE))
@@ -430,6 +446,9 @@ def build_q35_block(state: RunnerState) -> str:
     state = normalize_state(state)
     header = (state.conversation_title or "").strip() or to_upper_topic(state.topic) or "TOPIC OF CONVERSATION"
     title = (state.ai_generated_title or "").strip() or "(ENTER AI-GENERATED CONVERSATION TITLE HERE)"
+    conversation_id = state.conversation_id
+    if not isinstance(conversation_id, str) or not conversation_id:
+        conversation_id = CONVERSATION_ID_PLACEHOLDER
     assistant = (
         f"{state.assistant_name} ({state.assistant_model})"
         if state.assistant_name
@@ -448,6 +467,8 @@ def build_q35_block(state: RunnerState) -> str:
         f"[{header}]",
         "",
         f'AI-GENERATED TITLE: "{title}"',
+        "",
+        f"CONVERSATION ID: {conversation_id}",
         "",
         f"ASSISTANT: {assistant}",
         "",
@@ -529,6 +550,7 @@ def format_for_copy(prompt: GeneratedPrompt, include_numbering: bool) -> str:
 
 
 def run_self_tests() -> None:
+    synthetic_conversation_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
     expected_templates = (
         "What is x?",
         "Could you please explain x in depth?",
@@ -543,14 +565,18 @@ def run_self_tests() -> None:
     assert DRAFT_PROMPTS[-1].template is None
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
-    assert STATE_SCHEMA_VERSION == 2
+    assert STATE_SCHEMA_VERSION == 3
+    assert RunnerState().conversation_id == ""
     assert RunnerState().suggested_prompts == DEFAULT_TOGGLE
     assert RunnerState().enable_memory == DEFAULT_TOGGLE
+    assert RunnerState().adv_library_search == DEFAULT_TOGGLE
 
     state = RunnerState(
         topic="the Big Bang",
         conversation_title="BIG BANG",
         ai_generated_title="Big Bang Explained",
+        conversation_id=synthetic_conversation_id,
+        adv_library_search="ON",
     )
     prompts = build_prompts(state)
     assert len(prompts) == PROMPT_COUNT
@@ -564,6 +590,10 @@ def run_self_tests() -> None:
     q35 = prompts[-1].text
     q35_lines = q35.splitlines()
     assert q35.startswith("[BIG BANG]\n\nAI-GENERATED TITLE: \"Big Bang Explained\"")
+    q35_nonempty = [line for line in q35_lines if line]
+    title_index = q35_nonempty.index('AI-GENERATED TITLE: "Big Bang Explained"')
+    assert q35_nonempty[title_index + 1] == f"CONVERSATION ID: {synthetic_conversation_id}"
+    assert q35_nonempty[title_index + 2] == f"ASSISTANT: ChatGPT ({DEFAULT_ASSISTANT_MODEL})"
     assert q35.count(f"NOTES: {DRAFT_NOTES}") == 1
     assert q35_lines[-1] == TIMESTAMP_PLACEHOLDER
     assert "DRAFT STATUS" not in q35
@@ -574,7 +604,42 @@ def run_self_tests() -> None:
     assert "REFERENCE SAVED MEMORIES: OFF" not in q35_lines
     assert "REFERENCE BROWSER MEMORIES: OFF" not in q35_lines
     assert "REFERENCE CHAT HISTORY: OFF" not in q35_lines
+    assert q35_lines[q35_lines.index("ADVANCED") + 1 : q35_lines.index("ADVANCED") + 6] == [
+        "WEB SEARCH: OFF",
+        "CANVAS: OFF",
+        "CHATGPT VOICE: OFF",
+        "LIBRARY SEARCH: ON",
+        "CONNECTOR SEARCH: OFF",
+    ]
     assert q35.index("ADVANCED") < q35.index("NOTES:") < q35.index(TIMESTAMP_PLACEHOLDER)
+
+    placeholder_q35 = build_q35_block(RunnerState())
+    assert f"CONVERSATION ID: {CONVERSATION_ID_PLACEHOLDER}" in placeholder_q35
+    assert is_canonical_conversation_id(synthetic_conversation_id)
+    assert not is_canonical_conversation_id(synthetic_conversation_id.upper())
+    assert not is_canonical_conversation_id(f" {synthetic_conversation_id}")
+    invalid_conversation_id = "NOT-A-UUID"
+    invalid_q35 = build_q35_block(RunnerState(conversation_id=invalid_conversation_id))
+    assert f"CONVERSATION ID: {invalid_conversation_id}" in invalid_q35
+    assert not is_canonical_conversation_id(invalid_conversation_id)
+
+    invalid_state = RunnerState(
+        conversation_id=invalid_conversation_id,
+        current_index=LAST_INDEX,
+    )
+    fake_app = type("FakeDraftApp", (), {})()
+    fake_app.state_data = invalid_state
+    fake_app.prompts_cache = build_prompts(invalid_state)
+    warnings: list[tuple[str, str]] = []
+    original_showwarning = messagebox.showwarning
+    messagebox.showwarning = lambda title, text: warnings.append((title, text))
+    try:
+        App.copy_current(fake_app)
+        App.mark_asked_next(fake_app)
+    finally:
+        messagebox.showwarning = original_showwarning
+    assert len(warnings) == 2
+    assert invalid_state.asked[LAST_INDEX] is False
 
     assert format_for_copy(prompts[2], True).startswith("14. ")
     assert format_for_copy(prompts[-1], True) == q35
@@ -590,6 +655,8 @@ def run_self_tests() -> None:
         assert loaded.schema_version == STATE_SCHEMA_VERSION
         assert loaded.asked == state.asked
         assert loaded.current_index == 2
+        assert loaded.conversation_id == synthetic_conversation_id
+        assert loaded.adv_library_search == "ON"
         assert len(loaded.asked) == PROMPT_COUNT
 
         legacy_base = {
@@ -619,6 +686,8 @@ def run_self_tests() -> None:
             assert migrated.custom_instructions_text == "Preserve this text."
             assert migrated.occupation_text == "Preserve this disabled occupation."
             assert migrated.more_about_text == "Preserve this disabled profile text."
+            assert migrated.conversation_id == ""
+            assert migrated.adv_library_search == "OFF"
             assert migrated.asked == legacy_base["asked"]
             assert migrated.current_index == 2
 
@@ -647,6 +716,8 @@ def run_self_tests() -> None:
         assert saved_payload["schema_version"] == STATE_SCHEMA_VERSION
         assert saved_payload["enable_memory"] == "OFF"
         assert saved_payload["suggested_prompts"] == "ON"
+        assert saved_payload["conversation_id"] == ""
+        assert saved_payload["adv_library_search"] == "OFF"
         assert all(field not in saved_payload for field in LEGACY_MEMORY_FIELDS)
 
         state_path.write_text(
@@ -679,7 +750,7 @@ class App(tk.Tk):
         self._ui_ready = False
         self._save_after_id: str | None = None
         self._save_warning_shown = False
-        self.title(APP_TITLE)
+        self.title(APP_WINDOW_TITLE)
         self.geometry("1100x900")
         self.minsize(950, 620)
 
@@ -805,6 +876,22 @@ class App(tk.Tk):
             wraplength=360,
             justify="left",
         ).grid(row=row + 1, column=0, sticky="w", pady=(2, 6))
+        row += 2
+
+        self._field(
+            self.left,
+            row,
+            "Conversation ID (full ChatGPT UUID)",
+            self.vars["conversation_id"],
+        )
+        self.conversation_id_status_lbl = ttk.Label(
+            self.left,
+            foreground="#64748b",
+            wraplength=360,
+            justify="left",
+        )
+        self.conversation_id_status_lbl.grid(row=row + 1, column=0, sticky="w", pady=(2, 6))
+        self._update_conversation_id_status()
         row += 2
 
         self._field(self.left, row, "Assistant", self.vars["assistant_name"])
@@ -1003,16 +1090,19 @@ class App(tk.Tk):
         ttk.Label(
             self.left,
             text=(
-                "Reminder: replace the Prompt #35 timestamp placeholder with the current "
-                "Grand Chronology Time Stamper line before submission."
+                "Reminder: complete #35 with the AI-generated title, Conversation ID, and "
+                "current Grand Chronology Time Stamper line before submission."
             ),
             foreground="#64748b",
             wraplength=360,
             justify="left",
         ).grid(row=row, column=0, sticky="w", pady=(8, 0))
 
-        for variable in self.vars.values():
-            variable.trace_add("write", lambda *_args: self.on_details_changed())
+        for name, variable in self.vars.items():
+            if name == "conversation_id":
+                variable.trace_add("write", lambda *_args: self._on_conversation_id_changed())
+            else:
+                variable.trace_add("write", lambda *_args: self.on_details_changed())
         self.include_numbering_var.trace_add("write", lambda *_args: self.on_details_changed())
         self._sync_enabled_fields()
 
@@ -1030,6 +1120,25 @@ class App(tk.Tk):
         entry = ttk.Entry(frame, textvariable=variable)
         entry.grid(row=1, column=0, sticky="ew")
         return entry
+
+    def _update_conversation_id_status(self) -> None:
+        if not hasattr(self, "conversation_id_status_lbl"):
+            return
+        value = self.vars["conversation_id"].get()
+        if not value:
+            text = "Required before final use; Prompt #35 will show a nonfinal placeholder."
+            color = "#64748b"
+        elif is_canonical_conversation_id(value):
+            text = "Valid canonical ChatGPT conversation UUID."
+            color = "#166534"
+        else:
+            text = "Invalid: enter the exact lowercase, hyphenated 8-4-4-4-12 UUID without surrounding spaces."
+            color = "#b91c1c"
+        self.conversation_id_status_lbl.configure(text=text, foreground=color)
+
+    def _on_conversation_id_changed(self) -> None:
+        self._update_conversation_id_status()
+        self.on_details_changed()
 
     def _section_header(self, parent, row: int, text: str) -> None:
         ttk.Label(parent, text=text, font=("TkDefaultFont", 9, "bold")).grid(
@@ -1373,6 +1482,13 @@ class App(tk.Tk):
 
     def copy_current(self) -> None:
         prompt = self.prompts_cache[self.state_data.current_index]
+        conversation_id = self.state_data.conversation_id
+        if prompt.is_metadata and conversation_id and not is_canonical_conversation_id(conversation_id):
+            messagebox.showwarning(
+                "Invalid Conversation ID",
+                "Prompt #35 was not copied. Enter the exact lowercase, hyphenated ChatGPT conversation UUID or clear the field to retain the nonfinal placeholder.",
+            )
+            return
         text = format_for_copy(prompt, self.state_data.include_numbering)
         try:
             self.clipboard_clear()
@@ -1383,6 +1499,14 @@ class App(tk.Tk):
             messagebox.showwarning("Copy failed", str(error))
 
     def mark_asked_next(self) -> None:
+        current_prompt = self.prompts_cache[self.state_data.current_index]
+        conversation_id = self.state_data.conversation_id
+        if current_prompt.is_metadata and conversation_id and not is_canonical_conversation_id(conversation_id):
+            messagebox.showwarning(
+                "Invalid Conversation ID",
+                "Prompt #35 cannot be marked complete while the supplied Conversation ID is invalid.",
+            )
+            return
         self.state_data.asked[self.state_data.current_index] = True
         self.state_data.current_index = min(self.state_data.current_index + 1, LAST_INDEX)
         self._save_now()
@@ -1428,6 +1552,7 @@ class App(tk.Tk):
                 if value:
                     widget.insert("1.0", value)
             self._sync_enabled_fields()
+            self._update_conversation_id_status()
         finally:
             self._ui_ready = prior_ready
 
@@ -1471,8 +1596,8 @@ class App(tk.Tk):
             button.configure(text=f"{canonical_id}{marker}")
 
     def toast(self, message: str) -> None:
-        self.title(f"{APP_TITLE} — {message}")
-        self.after(1500, lambda: self.title(APP_TITLE))
+        self.title(f"{APP_WINDOW_TITLE} — {message}")
+        self.after(1500, lambda: self.title(APP_WINDOW_TITLE))
 
     def on_close(self) -> None:
         try:
@@ -1507,10 +1632,16 @@ def run_ui_smoke_checks(app: App) -> None:
     assert app.current_title.cget("text") == "Question 1"
     assert app.progress_text.cget("text") == f"0/{PROMPT_COUNT} asked"
     assert app.complete_title.cget("text") == "Grand Chronology draft sequence complete 🎉"
+    assert app.title() == APP_WINDOW_TITLE
     assert str(app.nickname_entry.cget("state")) == "disabled"
     assert str(app.occupation_entry.cget("state")) == "disabled"
+    assert "Conversation ID (full ChatGPT UUID)" in label_texts
+    assert app.conversation_id_status_lbl.cget("text") == (
+        "Required before final use; Prompt #35 will show a nonfinal placeholder."
+    )
     assert "SUGGESTED PROMPTS" in label_texts
     assert "ENABLE MEMORY" in label_texts
+    assert "LIBRARY SEARCH" in label_texts
     assert "REFERENCE SAVED MEMORIES" not in label_texts
     assert "REFERENCE BROWSER MEMORIES" not in label_texts
     assert "REFERENCE CHAT HISTORY" not in label_texts

@@ -39,8 +39,8 @@ except Exception:
 
 ALLOWED_SUFFIXES = {".md", ".markdown"}
 APP_NAME = "Grand Chronology Verifier"
-APP_VERSION = "2.5.0"
-TRANSCRIPT_PARSER_VERSION = "2026-07-31.1"
+APP_VERSION = "2.6.0"
+TRANSCRIPT_PARSER_VERSION = "2026-08-03.1"
 
 CANON_STEMS = [
     "What is x?",
@@ -80,6 +80,7 @@ CANON_STEMS = [
 ]
 
 META_KEYS = {
+    "CONVERSATION ID": "conversation_id",
     "ASSISTANT": "assistant",
     "DEVELOPER": "developer",
     "USER": "user",
@@ -92,6 +93,48 @@ TIMESTAMP_META_FIELDS = ("ts_text", "ts_rfc", "ts_iso", "ts_unix")
 REQUIRED_META_FIELDS = IDENTITY_META_FIELDS + TIMESTAMP_META_FIELDS
 SUMMARY_REQUEST = "Could you please provide a summary of this conversation?"
 ARCHIVAL_MARKER = "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE]"
+CANONICAL_UUID_RE = re.compile(
+    r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+)
+PROMPT_35_REPORT_META_KEYS = (
+    "metadata_profile",
+    "metadata_profile_source",
+    "custom_title",
+    "ai_generated_title",
+    "ai_generated_title_quoted",
+    "conversation_id",
+    "conversation_id_present",
+    "conversation_id_status",
+    "conversation_id_position_ok",
+    "conversation_id_header_comparison",
+    "assistant",
+    "developer",
+    "user",
+    "timestamp_line_terminal",
+    "summary_request_on_timestamp_line",
+    "archival_marker_on_timestamp_line",
+    "ts_text",
+    "ts_rfc",
+    "ts_iso",
+    "ts_unix",
+)
+CONVERSATION_ID_REPORT_META_KEYS = {
+    "conversation_id",
+    "conversation_id_present",
+    "conversation_id_status",
+    "conversation_id_position_ok",
+    "conversation_id_header_comparison",
+}
+
+
+def _prompt_35_report_meta_keys(meta: Dict[str, Any]) -> Tuple[str, ...]:
+    """Avoid foregrounding an absent newer field in historical human-readable reports."""
+    if meta.get("conversation_id_present"):
+        return PROMPT_35_REPORT_META_KEYS
+    return tuple(
+        key for key in PROMPT_35_REPORT_META_KEYS
+        if key not in CONVERSATION_ID_REPORT_META_KEYS
+    )
 SOURCE_ARCHIVE_ROOT = Path(__file__).resolve().parents[2] / "GC TEXT FILES"
 DEFAULT_ARCHIVE_ROOT = Path.home() / "Documents" / "GRAND CHRONOLOGY" / "GC TEXT FILES"
 
@@ -455,6 +498,12 @@ def parse_prompt_35_meta(block_text: str) -> Tuple[Dict[str, Any], Dict[str, str
         "custom_title": None,
         "ai_generated_title": None,
         "ai_generated_title_quoted": False,
+        "conversation_id": None,
+        "conversation_id_present": False,
+        "conversation_id_field_count": 0,
+        "conversation_id_status": "absent",
+        "conversation_id_position_ok": None,
+        "conversation_id_header_comparison": "not_available",
         "assistant": None,
         "developer": None,
         "user": None,
@@ -492,7 +541,37 @@ def parse_prompt_35_meta(block_text: str) -> Tuple[Dict[str, Any], Dict[str, str
             meta["ai_generated_title"] = _normalize_ws(m.group(1))
             break
 
+    conversation_id_matches: List[Tuple[int, re.Match[str]]] = []
+    for line_index, line in enumerate(lines):
+        match = re.match(r"(?i)^CONVERSATION ID:\s*(.*?)\s*$", line)
+        if match:
+            conversation_id_matches.append((line_index, match))
+    if conversation_id_matches:
+        conversation_line_index, conversation_match = conversation_id_matches[0]
+        supplied_value = conversation_match.group(1).strip()
+        meta["conversation_id_present"] = True
+        meta["conversation_id_field_count"] = len(conversation_id_matches)
+        meta["conversation_id"] = supplied_value or None
+        if len(conversation_id_matches) != 1:
+            meta["conversation_id_status"] = "invalid"
+        elif not supplied_value or _looks_like_metadata_placeholder(supplied_value):
+            meta["conversation_id_status"] = "incomplete"
+        elif CANONICAL_UUID_RE.fullmatch(supplied_value):
+            meta["conversation_id_status"] = "valid"
+        else:
+            meta["conversation_id_status"] = "invalid"
+
+        previous_nonempty = next(
+            (lines[index].strip() for index in range(conversation_line_index - 1, -1, -1) if lines[index].strip()),
+            "",
+        )
+        meta["conversation_id_position_ok"] = bool(
+            re.match(r"(?i)^AI-GENERATED TITLE:\s*", previous_nonempty)
+        )
+
     for k, dk in META_KEYS.items():
+        if k == "CONVERSATION ID":
+            continue
         for line in lines:
             m = re.match(rf"(?i)^{k}:\s*(.+?)\s*$", line)
             if m:
@@ -1437,6 +1516,16 @@ def analyze_messages(messages: List[Dict[str, str]], export_normalization: Optio
 
     warnings: List[str] = []
     fail_reasons: List[str] = []
+    prompt_conversation_id = meta_35.get("conversation_id") if meta_35 else None
+    header_conversation_id = export_normalization.get("source_conversation_uuid")
+    if meta_35.get("conversation_id_present") and prompt_conversation_id and header_conversation_id:
+        if prompt_conversation_id == header_conversation_id:
+            meta_35["conversation_id_header_comparison"] = "match"
+        else:
+            meta_35["conversation_id_header_comparison"] = "mismatch"
+            warnings.append(
+                "Prompt #35 CONVERSATION ID differs from the directly parsed Mark Zhao conversation-header UUID"
+            )
     parse_errors = [str(error) for error in export_normalization.get("parse_errors", []) if str(error)]
     if parse_errors:
         fail_reasons.append("Malformed or ambiguous transcript structure: " + "; ".join(parse_errors))
@@ -1469,6 +1558,16 @@ def analyze_messages(messages: List[Dict[str, str]], export_normalization: Optio
             fail_reasons.append("Prompt #35 missing required identity fields: " + ", ".join(missing_identity_fields))
         if missing_local_ollama_fields:
             fail_reasons.append("Prompt #35 missing required local Ollama metadata fields: " + ", ".join(missing_local_ollama_fields))
+        if meta_35.get("conversation_id_present"):
+            conversation_id_status = meta_35.get("conversation_id_status")
+            if meta_35.get("conversation_id_field_count") != 1:
+                fail_reasons.append("Prompt #35 must contain exactly one CONVERSATION ID field")
+            elif conversation_id_status == "incomplete":
+                fail_reasons.append("Prompt #35 CONVERSATION ID is incomplete")
+            elif conversation_id_status != "valid":
+                fail_reasons.append("Prompt #35 CONVERSATION ID must be a canonical lowercase UUID")
+            if meta_35.get("conversation_id_position_ok") is not True:
+                fail_reasons.append("Prompt #35 CONVERSATION ID must appear immediately after AI-GENERATED TITLE")
         placeholder_fields = [
             key
             for key in required_identity_fields
@@ -1682,7 +1781,7 @@ def format_file_report(fr: FileReport) -> List[str]:
     lines.append(divider)
     lines.append("🧾 #35 METADATA")
     lines.append(divider)
-    for k in ("metadata_profile", "metadata_profile_source", "custom_title", "ai_generated_title", "ai_generated_title_quoted", "assistant", "developer", "user", "timestamp_line_terminal", "summary_request_on_timestamp_line", "archival_marker_on_timestamp_line", "ts_text", "ts_rfc", "ts_iso", "ts_unix"):
+    for k in _prompt_35_report_meta_keys(fr.meta_35 or {}):
         v = fr.meta_35.get(k) if fr.meta_35 else None
         lines.append(f"  - {k}: {v if v else '-'}")
     lines.append(f"  - topic_q1: {fr.topic_q1 if fr.topic_q1 else '-'}")
@@ -2001,7 +2100,8 @@ def write_per_file_csv(reports: List[FileReport], out_dir: str, no_overwrite: bo
                 "current_convention_status", "timestamp_iso_precision",
                 "normalization_applied", "raw_user_count", "raw_assistant_count",
                 "raw_thoughts_count", "assistant_merge_count", "normalized_user_count", "normalized_assistant_count",
-                "metadata_profile", "custom_title", "ai_generated_title", "topic_q1", "topic_q1_base",
+                "metadata_profile", "custom_title", "ai_generated_title", "conversation_id",
+                "conversation_id_status", "conversation_id_header_comparison", "topic_q1", "topic_q1_base",
                 "topic_prompts_2_34", "prompt_1_contextualized",
             ])
             for rp in fr.response_proofs:
@@ -2054,6 +2154,9 @@ def write_per_file_csv(reports: List[FileReport], out_dir: str, no_overwrite: bo
                     fr.meta_35.get("metadata_profile") or "",
                     fr.meta_35.get("custom_title") or "",
                     fr.meta_35.get("ai_generated_title") or "",
+                    fr.meta_35.get("conversation_id") or "",
+                    fr.meta_35.get("conversation_id_status") or "",
+                    fr.meta_35.get("conversation_id_header_comparison") or "",
                     fr.topic_q1 or "",
                     fr.topic_q1_base or "",
                     fr.topic_prompts_2_34 or "",
@@ -2082,7 +2185,8 @@ def write_summary_csv(reports: List[FileReport], out_dir: str, no_overwrite: boo
             "raw_user_count", "raw_assistant_count", "raw_thoughts_count", "assistant_merge_count",
             "normalization_applied", "timestamp_status", "timestamp_convention_status",
             "timestamp_consistency_status", "current_convention_status", "timestamp_iso_precision",
-            "metadata_profile", "custom_title", "ai_generated_title", "topic_q1", "topic_q1_base",
+            "metadata_profile", "custom_title", "ai_generated_title", "conversation_id",
+            "conversation_id_status", "conversation_id_header_comparison", "topic_q1", "topic_q1_base",
             "topic_prompts_2_34", "prompt_1_contextualized",
             "#35_present", "warnings_count", "fail_reasons_count",
         ])
@@ -2110,6 +2214,9 @@ def write_summary_csv(reports: List[FileReport], out_dir: str, no_overwrite: boo
                 r.meta_35.get("metadata_profile") if r.meta_35 else "",
                 r.meta_35.get("custom_title") if r.meta_35 else "",
                 r.meta_35.get("ai_generated_title") if r.meta_35 else "",
+                r.meta_35.get("conversation_id") if r.meta_35 else "",
+                r.meta_35.get("conversation_id_status") if r.meta_35 else "",
+                r.meta_35.get("conversation_id_header_comparison") if r.meta_35 else "",
                 r.topic_q1,
                 r.topic_q1_base,
                 r.topic_prompts_2_34,
@@ -2164,7 +2271,7 @@ def _export_html(reports: List[FileReport], path: str) -> None:
         parts.append(f"<li><b>Normalized ASSISTANT messages</b>: {fr.assistant_count}</li>")
         parts.append("</ul>")
         parts.append("<h3>#35 Metadata</h3><ul>")
-        for k in ("metadata_profile", "metadata_profile_source", "custom_title", "ai_generated_title", "ai_generated_title_quoted", "assistant", "developer", "user", "timestamp_line_terminal", "summary_request_on_timestamp_line", "archival_marker_on_timestamp_line", "ts_text", "ts_rfc", "ts_iso", "ts_unix"):
+        for k in _prompt_35_report_meta_keys(fr.meta_35 or {}):
             v = fr.meta_35.get(k) if fr.meta_35 else None
             parts.append(f"<li><b>{k}</b>: {_esc_html(v) if v else '-'} </li>")
         parts.append(f"<li><b>topic_q1</b>: {_esc_html(fr.topic_q1) if fr.topic_q1 else '-'} </li>")
@@ -2324,7 +2431,7 @@ def _export_pdf(reports: List[FileReport], path: str) -> None:
         flow.append(norm_table)
         flow.append(Spacer(1, 8))
         meta_rows = [["Field", "Value"]]
-        for k in ("metadata_profile", "metadata_profile_source", "custom_title", "ai_generated_title", "ai_generated_title_quoted", "assistant", "developer", "user", "timestamp_line_terminal", "summary_request_on_timestamp_line", "archival_marker_on_timestamp_line", "ts_text", "ts_rfc", "ts_iso", "ts_unix"):
+        for k in _prompt_35_report_meta_keys(fr.meta_35 or {}):
             v = fr.meta_35.get(k) if fr.meta_35 else None
             meta_rows.append([k, v or "-"])
         meta_rows.append(["topic_q1", fr.topic_q1 or "-"])

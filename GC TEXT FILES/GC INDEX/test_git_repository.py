@@ -62,6 +62,34 @@ class GitRepositoryGuardTests(unittest.TestCase):
             ],
         )
 
+    def test_active_private_draft_runner_allows_only_in_place_modification(self):
+        draft_source = "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py"
+        draft_readme = "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/README.md"
+        violations, transcript_additions, archive_additions = preservation_violations(
+            [
+                Change("M", None, draft_source),
+                Change("D", draft_readme, None),
+                Change("R100", draft_source, f"{draft_source}.moved"),
+                Change(
+                    "M",
+                    None,
+                    "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/unapproved-helper.py",
+                ),
+                Change("M", None, "GC ARCHIVE/GC 2026/other-record.md"),
+            ]
+        )
+        self.assertEqual(transcript_additions, 0)
+        self.assertEqual(archive_additions, 0)
+        self.assertEqual(
+            violations,
+            [
+                f"D\t{draft_readme}",
+                f"R100\t{draft_source}.moved",
+                "M\tGC ARCHIVE/GC 2026/GC DRAFT RUNNER/unapproved-helper.py",
+                "M\tGC ARCHIVE/GC 2026/other-record.md",
+            ],
+        )
+
     def test_scope_accepts_historical_archive_and_rejects_disposables(self):
         self.assertIsNone(scope_violation("GC ARCHIVE/GC 2026/audit_summary.json"))
         self.assertIsNone(scope_violation("GC ARCHIVE/GC 2025/prototype.sqlite"))

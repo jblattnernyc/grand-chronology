@@ -4,12 +4,15 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 cd "$SCRIPT_DIR"
 
-APP_NAME="Grand Chronology Verifier"
-APP_VERSION="2.5.0"
+# shellcheck source=release_metadata.sh
+source "$SCRIPT_DIR/release_metadata.sh"
+"$SCRIPT_DIR/verify_release_metadata.sh"
+
+APP_NAME="$RELEASE_APP_NAME"
 APP_PATH="dist/${APP_NAME}.app"
 VOL_NAME="${APP_NAME}"
 BG_IMG="dmg_background.png"
-DMG_NAME="${APP_NAME} ${APP_VERSION}.dmg"
+DMG_NAME="$RELEASE_DMG_NAME"
 
 if [[ ! -d "$APP_PATH" ]]; then
   echo "[error] App not found: $APP_PATH"

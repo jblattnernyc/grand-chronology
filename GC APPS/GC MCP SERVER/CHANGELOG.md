@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-08-03
+
+- Exposed nullable `conversation_id` in direct metadata, list, search, timestamp-review, protocol-error, and duplicate-group session results through the shared result-column definitions.
+- Added bounded optional exact canonical Conversation ID filters to `gc_list_sessions` and `gc_search_sessions` without adding a write path or arbitrary SQL.
+- Added synthetic filter, result, and validation tests and advanced the package version to `0.3.0`.
+
 ## 2026-07-31
 
 - Added backward-compatible Mark Zhao / ChatGPTExporter.com `6.8.1` parsing for the verified metadata header and timestamped Prompt/Response exchange structure.

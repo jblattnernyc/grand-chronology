@@ -1,5 +1,5 @@
 PRAGMA foreign_keys = ON;
-PRAGMA user_version = 4;
+PRAGMA user_version = 5;
 
 CREATE TABLE index_metadata (
     key TEXT PRIMARY KEY,
@@ -19,6 +19,7 @@ CREATE TABLE sessions (
     developer TEXT,
     user_name TEXT,
     chat_url TEXT,
+    conversation_id TEXT,
     file_extension TEXT NOT NULL,
     source_format TEXT NOT NULL,
     filename TEXT NOT NULL,
@@ -60,6 +61,7 @@ CREATE INDEX idx_sessions_file_extension ON sessions(file_extension);
 CREATE INDEX idx_sessions_source_format ON sessions(source_format);
 CREATE INDEX idx_sessions_topic ON sessions(topic);
 CREATE INDEX idx_sessions_ai_generated_title ON sessions(ai_generated_title);
+CREATE INDEX idx_sessions_conversation_id ON sessions(conversation_id);
 CREATE INDEX idx_sessions_timestamp_iso8601 ON sessions(timestamp_iso8601);
 CREATE INDEX idx_sessions_timestamp_convention ON sessions(timestamp_convention);
 CREATE INDEX idx_sessions_timestamp_convention_status ON sessions(timestamp_convention_status);

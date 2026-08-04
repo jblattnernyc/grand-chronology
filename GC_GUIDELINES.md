@@ -24,7 +24,7 @@ The Grand Chronology will follow a framework that outlines the entirety of the p
 
 ## DIRECTORIES
 
-There will be multiple directories, each devoted to a particular topic. These folders will contain the `.md` files that make up the current Grand Chronology archive, as well as a spreadsheet listing each conversation’s title, date, ISO 8601 timestamp (serving as a unique identifier), the auto-generated title of the ChatGPT conversation, and the file name. As of July 4, 2026, active human-facing spreadsheet indexes should use Microsoft Excel `.xlsx`; legacy Apple Numbers `.numbers` files are preservation originals or historical migration sources rather than the active spreadsheet format. Preserved legacy `.txt` session files remain part of the historical archive. Directories will be grouped based on topic, theme, era, or geographic location.
+There will be multiple directories, each devoted to a particular topic. These folders will contain the `.md` files that make up the current Grand Chronology archive, as well as a spreadsheet listing each conversation’s title, date, ISO 8601 timestamp (serving as a unique identifier), the auto-generated title of the ChatGPT conversation, Conversation ID when applicable, and the file name. As of July 4, 2026, active human-facing spreadsheet indexes should use Microsoft Excel `.xlsx`; legacy Apple Numbers `.numbers` files are preservation originals or historical migration sources rather than the active spreadsheet format. Preserved legacy `.txt` session files remain part of the historical archive. Directories will be grouped based on topic, theme, era, or geographic location.
 
 Topic-only placeholder rows may be retained only in spreadsheet indexes for the project's current default ChatGPT model generation. The current default ChatGPT model generation is the current model-generation tree identified in `AGENTS.md`. Every placeholder row must contain a nonempty Topic field. Spreadsheet indexes for previous ChatGPT model generations must contain only completed session records and must not retain unused placeholder rows. Rows without a Topic field must not be retained as placeholders in any model generation.
 
@@ -50,13 +50,15 @@ Within `GC SUPPLEMENTARY MATERIALS`, use these categories consistently:
 - `GC DRAFTS`: Incomplete drafts, partial exports, unfinished experimental runs, or other conversations that were not completed as official 35-prompt sessions.
 - `GC PROTOCOL ERRORS`: Completed authentic sessions that were intended to be official Grand Chronology sessions but were invalidated by a protocol defect, including an omitted canonical prompt, malformed Prompt #35 metadata, or a prompt wording error significant enough to require the session to be redone. These transcripts must be preserved as exported and must not be corrected in place.
 
-`GC TEXT FILES/GC INDEX` contains the official local SQLite index package for searching, auditing, and reviewing archived Grand Chronology session files. The index accounts for current `.md` exports and preserved legacy `.txt` session files, including detailed timestamp convention classifications. Its implementation and maintenance instructions are documented locally in that directory. The canonical transcripts, schema, queries, builder, tests, and documentation are version-controlled; the reproducible `gc_text_files.sqlite` catalog is generated locally and excluded from Git. The index package may rebuild generated index artifacts inside `GC TEXT FILES/GC INDEX`; this exception does not authorize changes to archived transcript files elsewhere under `GC TEXT FILES`.
+`GC TEXT FILES/GC INDEX` contains the official local SQLite index package for searching, auditing, and reviewing archived Grand Chronology session files. The index accounts for current `.md` exports and preserved legacy `.txt` session files, including detailed timestamp convention classifications. Its nullable `conversation_id` field is extracted conservatively from Prompt #35; only when that field is absent may a directly parsed Mark Zhao conversation-header UUID supply the value. Missing, blank, placeholder, or malformed identifiers are never inferred or reconstructed, and absence does not change historical metadata-quality behavior. Its implementation and maintenance instructions are documented locally in that directory. The canonical transcripts, schema, queries, builder, tests, and documentation are version-controlled; the reproducible `gc_text_files.sqlite` catalog is generated locally and excluded from Git. The index package may rebuild generated index artifacts inside `GC TEXT FILES/GC INDEX`; this exception does not authorize changes to archived transcript files elsewhere under `GC TEXT FILES`.
 
 ## HISTORICAL PROJECT ARCHIVE
 
 `GC ARCHIVE` preserves historical project material, superseded documentation snapshots, frozen development evidence, source exports retained for provenance, migration records, and finalized historical reports. It is tracked in the private Grand Chronology Git repository as an append-only preservation tree.
 
 Existing tracked files under `GC ARCHIVE` must not be modified, overwritten, renamed, moved, or deleted. New historical records may be added when their provenance and preservation purpose are clear. Generated output does not become eligible for tracking merely because it exists; it must be deliberately retained under `GC ARCHIVE` as fixed historical evidence.
+
+The owner-designated active private program at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` is the sole current exception to in-place archive-source modification. Its tracked application source, README, and changelog may be modified only under explicit owner authorization to maintain the six-prompt Draft Runner. The exception does not make the program part of the official application stack, does not authorize changes elsewhere under `GC ARCHIVE`, and does not permit deletion, renaming, or movement of its tracked files. Generated bytecode, caches, application bundles, disk images, and other disposable build products remain ineligible for tracking there.
 
 Finder metadata, Python bytecode, dependency caches, and similar disposable filesystem artifacts remain excluded. Git preserves tracked content and paths but does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. The private Git remote is therefore an additional content-recovery layer, not a substitute for an independent metadata-preserving backup.
 
@@ -78,7 +80,7 @@ The initial query retains “What is” despite grammatical conventions around p
 
 The fixed template includes a total of 35 prompts: 33 questions, an outline, and a timestamp.
 
-Chats will conclude with a timestamp in a specific format that preserves metadata about the ChatGPT session for future reference. This metadata includes the auto-generated chat title, an optional custom title or name for the conversation, an optional user name, the AI chatbot and model in use, the developer behind the AI assistant, and multiple live timestamps that serve as both archival reference points and unique identifiers.
+Chats will conclude with a timestamp in a specific format that preserves metadata about the ChatGPT session for future reference. This metadata includes the auto-generated chat title, the full canonical ChatGPT conversation UUID, an optional custom title or name for the conversation, an optional user name, the AI chatbot and model in use, the developer behind the AI assistant, and multiple live timestamps that serve as archival reference points and unique identifiers.
 
 ## UNIVERSAL APPLICATION OF THE GRAND CHRONOLOGY TEMPLATE
 
@@ -143,6 +145,8 @@ Prompt #35 must include this metadata structure:
 
 AI-GENERATED TITLE: "Auto-Generated Chat Title"
 
+CONVERSATION ID: full canonical ChatGPT conversation UUID
+
 ASSISTANT: AI Name (Model Name)
 
 DEVELOPER: Name of organization behind AI model
@@ -170,13 +174,15 @@ LEVEL: Intelligence level
 TIMESTAMP: [Full textual representation of the day of the week, Full textual representation of a month Day of the month with an English ordinal suffix, A four-digit representation of a year at Time in 24-hour format with leading zeros, local time zone abbreviation, and UTC offset] - RFC 2822: [RFC 2822 formatted local date-time with numeric UTC offset] - ISO 8601: [ISO 8601 Extended Format converted to UTC (Zulu) Time at second-level precision] - UNIX TIMESTAMP: [Seconds since the Unix Epoch] - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
 ```
 
-For standard sessions, `AI-GENERATED TITLE` is required, must contain a non-placeholder value, and must enclose that value in quotation marks. An approved local Ollama session replaces the `AI-GENERATED TITLE` line with the following explicit profile line immediately after the bracketed topic:
+For standard ChatGPT sessions, `AI-GENERATED TITLE` is required, must contain a non-placeholder value, and must enclose that value in quotation marks. `CONVERSATION ID` is also required for current and future ChatGPT sessions. It must appear immediately after `AI-GENERATED TITLE` and contain the exact full canonical lowercase, hyphenated ChatGPT conversation UUID. The identifier must be transcribed from the session; it must not be retrieved, inferred, generated, normalized, reconstructed, or fabricated by the Runner or another project application.
+
+An approved local Ollama session replaces the `AI-GENERATED TITLE` line with the following explicit profile line immediately after the bracketed topic:
 
 ```text
 SESSION PROFILE: LOCAL_OLLAMA
 ```
 
-Existing preserved local Ollama transcripts created before the profile field was adopted may remain recognizable through their unambiguous local Ollama runtime metadata. The exception applies only to the AI-generated title; all other required identity and timestamp metadata remains mandatory.
+Existing preserved local Ollama transcripts created before the profile field was adopted may remain recognizable through their unambiguous local Ollama runtime metadata. A ChatGPT `CONVERSATION ID` does not apply to a Local Ollama session. The title exception and Conversation ID inapplicability do not waive the other required identity and timestamp metadata.
 
 ### Example Template: Big Bang
 
@@ -220,6 +226,8 @@ Existing preserved local Ollama transcripts created before the profile field was
 [BIG BANG]
 
 AI-GENERATED TITLE: "Big Bang Explained"
+
+CONVERSATION ID: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee
 
 ASSISTANT: ChatGPT (GPT-5.6 Sol)
 
@@ -271,10 +279,13 @@ ADVANCED
 WEB SEARCH: ON
 CANVAS: OFF
 CHATGPT VOICE: OFF
+LIBRARY SEARCH: OFF
 CONNECTOR SEARCH: OFF
 
 TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
 ```
+
+For current ChatGPT setting records, the `ADVANCED` fields appear in this exact order: `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF`. It is a manually selected metadata record only; the Runner does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
 
 This first session about the Big Bang will serve as the initial entry in the Grand Chronology, acting as the foundation of the entire project by marking the origin of the universe. This will be followed by entries on the Planck Epoch, Grand Unification Epoch, Inflationary Epoch, Electroweak Epoch, Quark Epoch, and so on.
 
@@ -451,7 +462,7 @@ The cessation decision does not invalidate or alter the preserved development, t
 
 ## GRAND CHRONOLOGY APPLICATIONS
 
-Application source code is not embedded in this guidelines file. The canonical source for each active Grand Chronology application is maintained in `GC APPS`, with app-specific documentation, changelogs, and builders kept beside the relevant application. Ceased application snapshots are preserved under `GC ARCHIVE`.
+Application source code is not embedded in this guidelines file. The canonical source for each active official Grand Chronology application is maintained in `GC APPS`, with app-specific documentation, changelogs, and builders kept beside the relevant application. Ceased application snapshots are preserved under `GC ARCHIVE`; the owner-designated active private Draft Runner is the sole separately documented exception and remains outside the official application stack.
 
 This file defines the Grand Chronology methodology and operating contract. If application implementation details change, update the relevant application source and app documentation first, then update this guidelines file only when the methodology, required workflow, or canonical commands change.
 
@@ -493,6 +504,27 @@ Recommended command from repository root:
 python3 "GC APPS/GC RUNNER/gc_runner.py"
 ```
 
+### Grand Chronology Draft Runner
+
+Private purpose: guide an intentionally abbreviated draft sequence containing canonical Prompts #1, #2, #14, #30, #31, and #35. It remains a personal, nonofficial tool, does not amend the canonical 35-prompt protocol, and produces only intentional drafts.
+
+Owner-designated active source exception:
+
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py`
+
+Supporting documentation:
+
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/README.md`
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/CHANGELOG.md`
+
+The Draft Runner may be maintained in place only with explicit owner authorization. It keeps a separate personal state file, cannot use the official Runner state path, performs no ChatGPT or external-service operation, and remains unpackaged unless a later owner authorization establishes a separate packaging workflow.
+
+Recommended launch command:
+
+```bash
+/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py"
+```
+
 ### Archived Grand Chronology OpenAI Export Stager
 
 Historical purpose: locally inspect an explicitly supplied official OpenAI export ZIP, select exactly one conversation by exact conversation ID across all shards, and create a deterministic technical-fidelity evidence package for later human review.
@@ -511,7 +543,7 @@ The archived directory preserves the application source, tests, schemas, release
 
 ### Grand Chronology Verifier
 
-Optional purpose: analyze Grand Chronology Markdown exports for required structure, prompt/response alternation, canonical prompt stems, Prompt #35 identity metadata, timestamp convention status, timestamp consistency, and protocol indicators.
+Optional purpose: analyze Grand Chronology Markdown exports for required structure, prompt/response alternation, canonical prompt stems, Prompt #35 identity metadata, timestamp convention status, timestamp consistency, and protocol indicators. A present `CONVERSATION ID` is validated as a canonical UUID. When a Mark Zhao header UUID and Prompt #35 value are both directly available, a mismatch is reported as an advisory discrepancy. Absence of the newer field in an immutable historical transcript does not by itself alter classification, metadata quality, or document-level status.
 
 Status: entirely optional and advisory. A Verifier result describes how a selected file compares with the application's current rules. It does not determine official status, supersede the canonical methodology, or replace review of the session record. No Grand Chronology workflow requires the application to be run.
 
@@ -594,7 +626,7 @@ python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --help
 ### Source-Code Policy
 
 1. Do not embed full application source code in this guidelines file.
-2. Keep source code in the relevant `GC APPS` application directory.
+2. Keep official application source code in the relevant `GC APPS` application directory. The explicitly owner-designated private Draft Runner remains the narrow exception documented above.
 3. Keep build scripts in the relevant application builder directory.
 4. Preserve historical source snapshots through archive files rather than active methodology documentation.
 5. Update this guidelines file only for workflow, methodology, canonical path, validation-contract, or high-level project-provenance changes.
