@@ -112,7 +112,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Version `0.4.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.8.0 Prompt #35 identity and Advanced-setting behavior, including a manually transcribed Conversation ID and default-off Library Search, but retains a separate personal state file and draft-only classification. It does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+Version `0.5.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.9.0 Prompt #35 behavior, including a manually transcribed Conversation ID, Black-default Icon Color, and default-off Library Search, but retains a separate personal state file and draft-only classification. It does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
 
 Launch it with the managed Python runtime:
 
@@ -168,7 +168,7 @@ Prompt #35 must include the required metadata block. At minimum, it must preserv
 - `ASSISTANT: ...`
 - `DEVELOPER: ...`
 - `USER: ...`
-- Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`), `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`), and exact `ADVANCED` order (`WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`)
+- Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `ICON COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`), `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`), and exact `ADVANCED` order (`WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`)
 - Personalization details when applicable, including the current `PET` field between Custom Instructions and About You
 - Terminal timestamp line
 - Closing summary request phrase

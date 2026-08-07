@@ -49,6 +49,7 @@ class RunnerPromptTests(unittest.TestCase):
         self.assertIn("APPEARANCE: SYSTEM", block)
         self.assertIn("CONTRAST: SYSTEM", block)
         self.assertIn("ACCENT COLOR: DEFAULT", block)
+        self.assertIn("ICON COLOR: BLACK", block)
         self.assertIn("HIGHER INTELLIGENCE: ON", block)
         self.assertIn("ENABLE DICTATION: OFF", block)
         self.assertIn("INTELLIGENCE", block)
@@ -138,6 +139,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
         self.assertEqual(state.appearance, "SYSTEM")
         self.assertEqual(state.contrast, "SYSTEM")
         self.assertEqual(state.accent_color, "DEFAULT")
+        self.assertEqual(state.icon_color, "BLACK")
         self.assertEqual(state.pet, "DEFAULT")
         self.assertEqual(state.suggested_prompts, "OFF")
         self.assertEqual(state.enable_memory, "OFF")
@@ -163,6 +165,10 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             ["Default", "Blue", "Green", "Yellow", "Pink", "Orange", "Purple"],
         )
         self.assertEqual(
+            [label for _value, label in gc_runner.ICON_COLOR_OPTIONS],
+            ["Blue", "Green", "Yellow", "Pink", "Orange", "Purple", "Black"],
+        )
+        self.assertEqual(
             [label for _value, label in gc_runner.PET_OPTIONS],
             [
                 "Default",
@@ -185,12 +191,13 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             "APPEARANCE: SYSTEM",
             "CONTRAST: SYSTEM",
             "ACCENT COLOR: DEFAULT",
+            "ICON COLOR: BLACK",
             "LANGUAGE: ENGLISH (US)",
             "HIGHER INTELLIGENCE: ON",
             "ENABLE DICTATION: OFF",
         ]
         general_index = lines.index("GENERAL")
-        self.assertEqual(lines[general_index + 1 : general_index + 7], expected_general)
+        self.assertEqual(lines[general_index + 1 : general_index + 8], expected_general)
         characteristics_index = lines.index("CHARACTERISTICS")
         self.assertEqual(
             lines[characteristics_index + 1 : characteristics_index + 7],
@@ -244,6 +251,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
     def test_new_settings_round_trip(self):
         state = gc_runner.RunnerState(
             conversation_id=SYNTHETIC_CONVERSATION_ID,
+            icon_color="PURPLE",
             suggested_prompts="ON",
             enable_memory="ON",
             adv_library_search="ON",
@@ -255,6 +263,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             loaded = gc_runner.RunnerState.load(path)
 
             self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.icon_color, "PURPLE")
             self.assertEqual(loaded.suggested_prompts, "ON")
             self.assertEqual(loaded.enable_memory, "ON")
             self.assertEqual(loaded.conversation_id, SYNTHETIC_CONVERSATION_ID)
@@ -311,6 +320,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             self.assertEqual(loaded.appearance, "SYSTEM")
             self.assertEqual(loaded.contrast, "SYSTEM")
             self.assertEqual(loaded.accent_color, "DEFAULT")
+            self.assertEqual(loaded.icon_color, "BLACK")
             self.assertEqual(loaded.pet, "DEFAULT")
             self.assertEqual(loaded.suggested_prompts, "OFF")
             self.assertEqual(loaded.enable_memory, "OFF")
@@ -323,7 +333,19 @@ class RunnerStatePersistenceTests(unittest.TestCase):
 
             loaded.save(path)
             migrated = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(migrated["icon_color"], "BLACK")
             self.assertEqual(migrated["adv_library_search"], "OFF")
+
+    def test_invalid_icon_color_falls_back_to_black(self):
+        payload = {"icon_color": "RED"}
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            path.write_text(json.dumps(payload), encoding="utf-8")
+
+            loaded = gc_runner.RunnerState.load(path)
+
+            self.assertIsNotNone(loaded)
+            self.assertEqual(loaded.icon_color, "BLACK")
 
     def test_legacy_memory_state_migrates_to_consolidated_toggle(self):
         payload = {

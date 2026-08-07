@@ -8,6 +8,32 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 No unreleased changes.
 
+## [0.5.0-personal] - 2026-08-07
+
+### Added
+
+- Added **Icon Color** under General between **Accent Color** and **Language**, with Blue, Green, Yellow, Pink, Orange, Purple, and Black radio-button choices and Black as the default.
+- Added `ICON COLOR` to Prompt #35 metadata between `ACCENT COLOR` and `LANGUAGE`.
+
+### Changed
+
+- Advanced current interface and Prompt #35 parity from Grand Chronology Runner v2.8.0 to v2.9.0 while preserving the exact six-prompt profile and fixed draft Notes field.
+- Advanced the personal state schema from version 3 to version 4. Older state without Icon Color now defaults to `ICON COLOR: BLACK`.
+
+### Reliability and Safety
+
+- Preserved the separate personal state path, draft-only classification, fixed Notes field, and prohibition against ChatGPT, browser, external-service, transcript, spreadsheet, Verifier, SQLite-index, and official Runner operations.
+- Normalized unsupported saved Icon Color values to the Black default without affecting unrelated personal state.
+
+### Validation
+
+- Added regression coverage for the Icon Color default, exact option order, Prompt #35 placement, state persistence, schema migration, invalid-value fallback, and interface visibility.
+- Confirmed that all six canonical draft prompts retain their exact identifiers, wording, relative order, and nonofficial classification.
+
+### Provenance
+
+- Updated the reviewed derivation source to Grand Chronology Runner v2.9.0 dated 2026-08-07 and recorded its SHA-256 checksum in the source header and README.
+
 ## [0.4.0-personal] - 2026-08-03
 
 ### Added

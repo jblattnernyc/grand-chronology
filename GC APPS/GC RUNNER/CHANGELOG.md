@@ -6,6 +6,25 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-08-07
+
+### Added
+
+- Added Icon Color under Settings > General between Accent Color and Language, with Blue, Green, Yellow, Pink, Orange, Purple, and Black choices and Black as the default.
+- Added `ICON COLOR` to Prompt #35 metadata between `ACCENT COLOR` and `LANGUAGE`.
+
+### Compatibility
+
+- Added backward-compatible `icon_color` state loading and validation. Older states without the field and states containing an unsupported value load the Black default.
+
+### Validation
+
+- Added regression coverage for the Icon Color default, option order, Prompt #35 placement, state persistence, older-state migration, and invalid-value fallback.
+
+### Packaging
+
+- Advanced the synchronized Runner release metadata to `2.9.0` with bundle identifier `com.johnblattner.grandchronology.v2_9` and DMG name `Grand Chronology Runner v2.9.0.dmg`.
+
 ## [2.8.0] - 2026-08-03
 
 ### Added
