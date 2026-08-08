@@ -22,6 +22,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Changed
 
+- 2026-08-08: Replaced the former in-place archive modification exception for the Draft Runner with narrow recognition of its exact owner-authorized relocation to `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`; all other archive immutability rules remain unchanged.
 - 2026-08-03: Added the exact `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` prefix as the sole ordinary in-place archive modification exception while retaining deletion, renaming, movement, transcript, and unrelated archive prohibitions.
 - 2026-08-03: Advanced schema version from `4` to `5` and extraction rules from `2026-07-31.1` to `2026-08-03.1` without adding Conversation ID to metadata-quality requirements.
 - 2026-08-03: Preserved historical classifications and metadata-quality behavior when Conversation ID is absent; present blank, placeholder, malformed, or duplicate fields remain null and suppress header fallback.

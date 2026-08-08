@@ -32,7 +32,7 @@ class GitRepositoryGuardTests(unittest.TestCase):
         )
 
     def test_only_new_transcript_additions_are_permitted(self):
-        violations, transcript_additions, archive_additions = preservation_violations(
+        violations, transcript_additions, archive_additions, draft_runner_relocations = preservation_violations(
             [
                 Change("A", None, "GC TEXT FILES/GC GPT-5.6/new.md"),
                 Change("M", None, "GC TEXT FILES/GC GPT-5.5/existing.md"),
@@ -41,11 +41,12 @@ class GitRepositoryGuardTests(unittest.TestCase):
         )
         self.assertEqual(transcript_additions, 1)
         self.assertEqual(archive_additions, 0)
+        self.assertEqual(draft_runner_relocations, 0)
         self.assertEqual(violations, ["M\tGC TEXT FILES/GC GPT-5.5/existing.md"])
 
     def test_historical_archive_is_append_only(self):
         self.assertTrue(is_historical_archive_path("GC ARCHIVE/GC 2026/report.md"))
-        violations, transcript_additions, archive_additions = preservation_violations(
+        violations, transcript_additions, archive_additions, draft_runner_relocations = preservation_violations(
             [
                 Change("A", None, "GC ARCHIVE/GC 2026/new-report.md"),
                 Change("M", None, "GC ARCHIVE/GC 2025/existing-report.md"),
@@ -54,6 +55,7 @@ class GitRepositoryGuardTests(unittest.TestCase):
         )
         self.assertEqual(transcript_additions, 0)
         self.assertEqual(archive_additions, 1)
+        self.assertEqual(draft_runner_relocations, 0)
         self.assertEqual(
             violations,
             [
@@ -62,12 +64,16 @@ class GitRepositoryGuardTests(unittest.TestCase):
             ],
         )
 
-    def test_active_private_draft_runner_allows_only_in_place_modification(self):
+    def test_owner_authorized_draft_runner_relocation_is_exact(self):
         draft_source = "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py"
         draft_readme = "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/README.md"
-        violations, transcript_additions, archive_additions = preservation_violations(
+        draft_changelog = "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/CHANGELOG.md"
+        active_root = "GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/"
+        violations, transcript_additions, archive_additions, draft_runner_relocations = preservation_violations(
             [
-                Change("M", None, draft_source),
+                Change("R100", draft_source, f"{active_root}gc_draft_runner.py"),
+                Change("R100", draft_readme, f"{active_root}README.md"),
+                Change("R100", draft_changelog, f"{active_root}CHANGELOG.md"),
                 Change("D", draft_readme, None),
                 Change("R100", draft_source, f"{draft_source}.moved"),
                 Change(
@@ -80,6 +86,7 @@ class GitRepositoryGuardTests(unittest.TestCase):
         )
         self.assertEqual(transcript_additions, 0)
         self.assertEqual(archive_additions, 0)
+        self.assertEqual(draft_runner_relocations, 3)
         self.assertEqual(
             violations,
             [

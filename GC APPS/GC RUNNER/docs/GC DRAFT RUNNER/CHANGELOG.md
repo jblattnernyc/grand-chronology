@@ -6,7 +6,9 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
-No unreleased changes.
+### Changed
+
+- Relocated the active private Draft Runner source and documentation to `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER` without changing its six-prompt profile, state separation, draft-only classification, or external-service prohibition.
 
 ## [0.5.0-personal] - 2026-08-07
 

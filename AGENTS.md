@@ -107,7 +107,7 @@ Reference timestamp pattern:
 4. Each active topic directory should include its associated Microsoft Excel `.xlsx` index where applicable. Legacy Apple Numbers `.numbers` files may remain as preserved originals or historical migration sources, but they should not be treated as the active working spreadsheet format.
 5. Archived historical material and superseded documentation snapshots remain in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE`
-   This tree is tracked in the private repository as append-only historical evidence. Existing tracked files must not be modified, renamed, moved, or deleted; new historical records may be added. The sole current in-place source-maintenance exception is the owner-designated active private program at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`: its tracked source, README, and changelog may be modified only with explicit owner authorization, but may not be deleted, renamed, or moved. This exception does not extend to any other archive record.
+   This tree is tracked in the private repository as append-only historical evidence. Existing tracked files must not be modified, renamed, moved, or deleted; new historical records may be added. Active application source is maintained outside `GC ARCHIVE`.
 6. Official topic folders are reserved for protocol-compliant official sessions. Their status depends on the session record, not on a required application run.
 7. `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
 8. `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
@@ -120,7 +120,7 @@ Reference timestamp pattern:
 ## Private Git Repository Policy
 
 1. Track the canonical methodology, project documentation, repository-owned project skills, application source, active builder source and assets, `GC ARCHIVE` historical evidence, archived transcripts, spreadsheet indexes, and reproducible SQLite index source.
-2. Track `GC ARCHIVE` as an append-only historical-preservation tree. Existing tracked archive files may not be modified, deleted, renamed, or moved; new historical records remain permitted. The explicitly owner-designated `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` source, README, and changelog are the sole current active-program modification exception; deletion, renaming, and movement remain prohibited.
+2. Track `GC ARCHIVE` as an append-only historical-preservation tree. Existing tracked archive files may not be modified, deleted, renamed, or moved; new historical records remain permitted. Active application source is maintained outside the archive.
 3. Do not track `GC PUBLIC EDITION`; it retains its own Git history and requires separate backup coverage.
 4. Do not track the reproducible `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database, SQLite sidecars, downloaded models, dependency folders, active application build products, generated reports outside `GC ARCHIVE`, or Autorunner `outputs/runs` directories. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are eligible for tracking as fixed evidence.
 5. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
@@ -218,10 +218,10 @@ The controlling adoption record is:
 4. MCP Server:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py`
    - Purpose: Read-only MCP access to archive search, metadata inspection, timestamp audits, duplicate checks, and optional Verifier-backed transcript summaries.
-5. Private Draft Runner exception:
-   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py`
+5. Private Draft Runner:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py`
    - Purpose: Guide the owner-authorized, nonofficial six-prompt draft profile using canonical Prompts #1, #2, #14, #30, #31, and #35.
-   - Status: Active private program outside the official application stack; in-place maintenance requires explicit owner authorization and must preserve its separate state path, draft-only classification, and external-service prohibition.
+   - Status: Active private program outside the official application stack; maintenance requires explicit owner authorization and must preserve its separate state path, draft-only classification, and external-service prohibition.
 
 ## Repository-Owned Codex Skill
 
@@ -263,7 +263,7 @@ All AI-generated analytical content for this project must:
 5. Document any substantive workflow change in the relevant changelog, documentation file, or project notes.
 6. When working on the SQLite index package, do not modify archived session transcripts; improve the indexer, schema, queries, or documentation instead.
 7. Treat clone creation, validation, and removal as one recovery-test operation. Never redirect recovery cleanup toward the primary workspace or another existing directory.
-8. Treat existing tracked files under `GC ARCHIVE` as immutable historical evidence. Add new records rather than revising or replacing existing ones. The sole current exception is explicitly owner-authorized maintenance of the active private Draft Runner source, README, and changelog at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`; do not delete, rename, move, or broaden this exception.
+8. Treat existing tracked files under `GC ARCHIVE` as immutable historical evidence. Add new records rather than revising or replacing existing ones. Maintain active private applications only at their designated nonarchive paths.
 9. Do not execute or treat the archived OpenAI Export Stager as an active Grand Chronology application.
 
 ## Recommended Source-Maintenance Commands

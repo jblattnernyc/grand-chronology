@@ -20,12 +20,27 @@ from validate_gpt56_transition import (
 TEXT_ROOT = "GC TEXT FILES/"
 INDEX_ROOT = "GC TEXT FILES/GC INDEX/"
 ARCHIVE_ROOT = "GC ARCHIVE/"
-ACTIVE_ARCHIVE_APP_PATHS = frozenset(
+DRAFT_RUNNER_ACTIVE_ROOT = "GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/"
+AUTHORIZED_DRAFT_RUNNER_RELOCATIONS = frozenset(
     {
-        "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py",
-        "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/README.md",
-        "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/CHANGELOG.md",
+        (
+            "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py",
+            f"{DRAFT_RUNNER_ACTIVE_ROOT}gc_draft_runner.py",
+        ),
+        (
+            "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/README.md",
+            f"{DRAFT_RUNNER_ACTIVE_ROOT}README.md",
+        ),
+        (
+            "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/CHANGELOG.md",
+            f"{DRAFT_RUNNER_ACTIVE_ROOT}CHANGELOG.md",
+        ),
     }
+)
+PRESERVATION_DIFF_PATHS = (
+    "GC TEXT FILES",
+    "GC ARCHIVE",
+    DRAFT_RUNNER_ACTIVE_ROOT.rstrip("/"),
 )
 GENERATED_DATABASE = "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
 DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
@@ -103,8 +118,11 @@ def is_historical_archive_path(path: str | None) -> bool:
     return bool(path and path.startswith(ARCHIVE_ROOT))
 
 
-def is_active_archive_app_path(path: str | None) -> bool:
-    return bool(path and path in ACTIVE_ARCHIVE_APP_PATHS)
+def is_authorized_draft_runner_relocation(change: Change) -> bool:
+    return change.status.startswith("R") and (
+        change.old_path,
+        change.new_path,
+    ) in AUTHORIZED_DRAFT_RUNNER_RELOCATIONS
 
 
 def scope_violation(path: str) -> str | None:
@@ -167,12 +185,16 @@ def parse_name_status(data: bytes) -> list[Change]:
 
 def preservation_violations(
     changes: list[Change],
-) -> tuple[list[str], int, int]:
+) -> tuple[list[str], int, int, int]:
     violations: list[str] = []
     transcript_additions = 0
     archive_additions = 0
+    draft_runner_relocations = 0
     for change in changes:
         code = change.status[:1]
+        if is_authorized_draft_runner_relocation(change):
+            draft_runner_relocations += 1
+            continue
         old_is_transcript = is_transcript_path(change.old_path)
         new_is_transcript = is_transcript_path(change.new_path)
         if code == "A" and new_is_transcript:
@@ -180,8 +202,6 @@ def preservation_violations(
             continue
         old_is_archive = is_historical_archive_path(change.old_path)
         new_is_archive = is_historical_archive_path(change.new_path)
-        if code == "M" and is_active_archive_app_path(change.new_path):
-            continue
         if code == "A" and new_is_archive:
             archive_additions += 1
             continue
@@ -191,7 +211,7 @@ def preservation_violations(
         elif old_is_archive or new_is_archive:
             path_text = change.new_path or change.old_path or "<unknown>"
             violations.append(f"{change.status}\t{path_text}")
-    return violations, transcript_additions, archive_additions
+    return violations, transcript_additions, archive_additions, draft_runner_relocations
 
 
 def staged_changes() -> list[Change]:
@@ -203,8 +223,7 @@ def staged_changes() -> list[Change]:
             "-z",
             "--find-renames",
             "--",
-            "GC TEXT FILES",
-            "GC ARCHIVE",
+            *PRESERVATION_DIFF_PATHS,
         ]
     )
     return parse_name_status(data)
@@ -220,8 +239,7 @@ def ranged_changes(base: str, head: str) -> list[Change]:
             base,
             head,
             "--",
-            "GC TEXT FILES",
-            "GC ARCHIVE",
+            *PRESERVATION_DIFF_PATHS,
         ]
     )
     return parse_name_status(data)
@@ -229,7 +247,7 @@ def ranged_changes(base: str, head: str) -> list[Change]:
 
 def check_immutability(base: str | None, head: str) -> int:
     changes = ranged_changes(base, head) if base else staged_changes()
-    violations, transcript_additions, archive_additions = preservation_violations(
+    violations, transcript_additions, archive_additions, draft_runner_relocations = preservation_violations(
         changes
     )
     if violations:
@@ -240,7 +258,8 @@ def check_immutability(base: str | None, head: str) -> int:
     print(
         "Preservation immutability check passed; "
         f"permitted transcript additions: {transcript_additions}; "
-        f"permitted historical-archive additions: {archive_additions}."
+        f"permitted historical-archive additions: {archive_additions}; "
+        f"permitted Draft Runner relocations: {draft_runner_relocations}."
     )
     return 0
 
@@ -259,7 +278,7 @@ def commit_trailers(head: str) -> dict[str, list[str]]:
 
 def check_immutability_or_transition(base: str, head: str, branch: str) -> int:
     changes = ranged_changes(base, head)
-    violations, transcript_additions, archive_additions = preservation_violations(
+    violations, transcript_additions, archive_additions, draft_runner_relocations = preservation_violations(
         changes
     )
     transition_manifest_changes = [
@@ -278,7 +297,8 @@ def check_immutability_or_transition(base: str, head: str, branch: str) -> int:
         print(
             "Preservation immutability check passed; "
             f"permitted transcript additions: {transcript_additions}; "
-            f"permitted historical-archive additions: {archive_additions}."
+            f"permitted historical-archive additions: {archive_additions}; "
+            f"permitted Draft Runner relocations: {draft_runner_relocations}."
         )
         return 0
 

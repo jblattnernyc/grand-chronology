@@ -4,7 +4,7 @@
 
 Grand Chronology Draft Runner is a personal, nonofficial Python/Tkinter tool for conducting an intentionally abbreviated Grand Chronology draft sequence. It is not part of the official Grand Chronology application stack and does not alter the canonical 35-prompt protocol.
 
-The owner designates this directory as an active private-program exception within `GC ARCHIVE`. Its tracked source, README, and changelog may be updated only with explicit owner authorization. The exception does not extend to any other archived record and does not permit deletion, renaming, or movement of the Draft Runner files. Git tracks the source content, while an independent metadata-preserving backup remains required for filesystem metadata that Git does not preserve.
+The owner designates this directory as an active private application within `GC APPS/GC RUNNER/docs`. Its tracked source, README, and changelog may be updated only with explicit owner authorization. The Draft Runner remains outside the official application stack and does not create an exception to the append-only preservation policy for `GC ARCHIVE`.
 
 ## Provenance
 
@@ -65,7 +65,7 @@ Replace `(ENTER TIMESTAMP HERE)` manually with the current Grand Chronology Time
 Run the unpackaged Tkinter interface directly:
 
 ```bash
-/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py"
+/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py"
 ```
 
 This managed Python runtime provides Python 3.14.5 with Tk 9.0.4. Using the explicit path avoids silently launching the program with an older system Python or Tk runtime. No `.app`, DMG, icon, builder, signing, or installation workflow is provided.
@@ -75,13 +75,13 @@ This managed Python runtime provides Python 3.14.5 with Tk 9.0.4. Using the expl
 Run the embedded non-GUI tests:
 
 ```bash
-/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py" --self-test
+/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py" --self-test
 ```
 
 Run the Tkinter construction smoke test without saving personal state:
 
 ```bash
-/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py" --ui-smoke-test
+/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py" --ui-smoke-test
 ```
 
 The embedded tests verify Conversation ID placement, placeholder behavior, exact validation, state persistence, schema-1 memory migration, explicit current-value precedence, Black migration for older state without Icon Color, default-off migration for older state without Library Search, invalid Icon Color fallback, removal of deprecated keys on the next save, preservation of draft progress and custom values, and exact Prompt #35 General and Advanced-setting order. The graphical-interface smoke test also confirms that the settings use radio-button groups rather than dropdown menus, that all six canonical navigation buttons are present, that **Conversation ID**, **Icon Color**, **Suggested Prompts**, **Enable Memory**, and **Library Search** are displayed, that the deprecated memory controls are absent, and that default conditional fields are disabled.
@@ -147,4 +147,4 @@ It cannot and must not:
 
 ## Maintenance
 
-This personal derivative is maintained independently. It does not automatically inherit future changes to the official Runner or Prompt #35 settings schema. If the canonical metadata contract changes, review the official Runner and Grand Chronology guidelines, obtain explicit owner authorization for this active private-program exception, update this personal copy deliberately, and record the new provenance in this README.
+This personal derivative is maintained independently. It does not automatically inherit future changes to the official Runner or Prompt #35 settings schema. If the canonical metadata contract changes, review the official Runner and Grand Chronology guidelines, obtain explicit owner authorization for this active private application, update this personal copy deliberately, and record the new provenance in this README.

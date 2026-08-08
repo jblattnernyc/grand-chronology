@@ -47,7 +47,7 @@ The following remain local and are not restored by cloning the private repositor
 
 Maintain independent backups of every excluded tree. Also maintain a metadata-preserving backup of `GC ARCHIVE`, because Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
 
-Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. The sole current archive-source exception is the owner-designated active private Draft Runner at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`: its source, README, and changelog may be modified only with explicit owner authorization, while deletion, renaming, movement, and all unrelated archive changes remain prohibited.
+Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. Active application source is maintained outside `GC ARCHIVE`.
 
 After cloning, activate the tracked local pre-push hook once:
 
@@ -109,7 +109,7 @@ The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces
 The owner-designated Grand Chronology Draft Runner is an active private, nonofficial tool stored at:
 
 ```text
-GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py
+GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
 Version `0.5.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.9.0 Prompt #35 behavior, including a manually transcribed Conversation ID, Black-default Icon Color, and default-off Library Search, but retains a separate personal state file and draft-only classification. It does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
@@ -117,7 +117,7 @@ Version `0.5.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #
 Launch it with the managed Python runtime:
 
 ```bash
-/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py"
+/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py"
 ```
 
 Use it only for intentionally abbreviated sessions destined for `GC SUPPLEMENTARY MATERIALS/GC DRAFTS`. It is not a substitute for the official 35-prompt Runner and cannot produce an official session.

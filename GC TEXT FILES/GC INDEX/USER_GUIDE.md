@@ -256,9 +256,9 @@ The source transcript text is not rewritten. The normalized counts are derived c
 
 Visible citations, links, Markdown, Unicode, and exact source bytes remain in the physical-file-centered catalog. Parser acceptance does not prove official status, factual correctness, source fidelity, or archival authorization. Schema version `5` remains physical-file-centered; no logical-session, rendition, preferred-rendition, migration-event, or historical-retrieval tables are used.
 
-## Active Draft Runner Git Safeguard
+## Draft Runner Relocation Git Safeguard
 
-The owner-designated active private program at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` is the sole current in-place modification exception within `GC ARCHIVE`. The ordinary Git guard permits modification of exactly `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` so the tracked Draft Runner source and documentation can be maintained with explicit owner authorization. It continues to reject deletion, renaming, movement, modification of any other file in that directory, transcript modification, and every unrelated archive modification. The exception does not affect SQLite extraction, schema, transcript classification, or metadata-quality behavior.
+The active private Draft Runner is maintained at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`. The ordinary Git guard recognizes only the exact owner-authorized relocation of `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` from the former archive path to that active path. It continues to reject every other archive modification, deletion, renaming, movement, transcript modification, and unrelated archive change. This narrow safeguard does not affect SQLite extraction, schema, transcript classification, or metadata-quality behavior.
 
 ## Exceptional GPT-5.6 Git Safeguard
 
@@ -430,7 +430,7 @@ sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
 
 ## Maintenance Standards
 
-Preserve the distinction between source files and generated index files. The session transcripts under `GC TEXT FILES` are immutable archival source records, and tracked `GC ARCHIVE` files are append-only historical evidence except for the three exact owner-designated active Draft Runner files documented above. The SQLite database is a generated catalog that can be rebuilt from the transcript records.
+Preserve the distinction between source files and generated index files. The session transcripts under `GC TEXT FILES` are immutable archival source records, and tracked `GC ARCHIVE` files are append-only historical evidence. The SQLite database is a generated catalog that can be rebuilt from the transcript records.
 
 When changing the indexer:
 

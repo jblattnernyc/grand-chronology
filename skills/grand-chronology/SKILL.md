@@ -24,7 +24,7 @@ Do not treat this skill as a substitute for the canonical project documents. Use
 - Handle corrections through additive errata, annotations, revised sessions, spreadsheet or SQLite metadata, supplementary documentation, or a separately created replacement session.
 - Preserve user-owned changes in a dirty worktree. Inspect `git status --short --branch` before repository edits and avoid unrelated files.
 - Keep generated reports, caches, build products, temporary exports, and scratch files outside official transcript folders.
-- Treat existing tracked files under `GC ARCHIVE` as append-only historical evidence. Permit new records, but do not modify, rename, move, or delete existing tracked archive files. The sole current exception is the owner-designated active private program at `GC ARCHIVE/GC 2026/GC DRAFT RUNNER`: modify only its tracked source, README, and changelog when the owner explicitly authorizes that maintenance; never delete, rename, move, or broaden the exception.
+- Treat existing tracked files under `GC ARCHIVE` as append-only historical evidence. Permit new records, but do not modify, rename, move, or delete existing tracked archive files. Maintain active private applications only at their designated nonarchive paths.
 - Rebuild generated artifacts only in locations explicitly authorized by project policy, such as `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`.
 - Do not infer permission to commit, push, create a pull request, modify GitHub settings, or run the network recovery test.
 
@@ -124,7 +124,7 @@ Never correct a failed export in place. Preserve it in the appropriate supplemen
 Respect component boundaries:
 
 - Runner: canonical prompt generation, Prompt #35 preparation, and session state
-- Private Draft Runner exception: the explicitly owner-authorized six-prompt draft profile, separate personal state, draft-only classification, and no external-service operation
+- Private Draft Runner: the explicitly owner-authorized six-prompt draft profile at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`, with separate personal state, draft-only classification, and no external-service operation
 - Verifier: optional structural and metadata auditing
 - NLP: grounded retrieval and citation-backed answers over selected transcripts
 - MCP server: bounded, read-only archive access

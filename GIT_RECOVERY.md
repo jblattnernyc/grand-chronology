@@ -14,7 +14,7 @@ The default and protected-by-procedure branch is `main`.
 
 ## Recovery Boundary
 
-A successful clone restores the canonical methodology, project documentation, repository-owned Codex skill source, application and active-builder source, append-only historical evidence under `GC ARCHIVE`, the owner-designated active private Draft Runner exception, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the private repository.
+A successful clone restores the canonical methodology, project documentation, repository-owned Codex skill source, application and active-builder source, append-only historical evidence under `GC ARCHIVE`, the owner-designated active private Draft Runner source, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the private repository.
 
 The following paths are deliberately absent from a recovery clone:
 
@@ -83,7 +83,7 @@ The normal recovery test requires a clean source checkout. During an explicitly 
 make recovery-test RECOVERY_ALLOW_SOURCE_CHANGES=1
 ```
 
-This exception does not permit transcript or historical-archive working-tree changes, including uncommitted Draft Runner maintenance. The utility requires all working archived transcripts and tracked `GC ARCHIVE` files to match the remote baseline, and it reports that authorized non-preservation source changes were present. Commit and synchronize an explicitly owner-authorized Draft Runner update before running the network recovery test from a clean checkout. This mode must not be used to conceal unreviewed preservation additions or modifications.
+This mode does not permit transcript or historical-archive working-tree changes. The utility requires all working archived transcripts and tracked `GC ARCHIVE` files to match the remote baseline, and it reports that authorized non-preservation source changes were present. Commit and synchronize an explicitly owner-authorized Draft Runner update before running the network recovery test from a clean checkout. This mode must not be used to conceal unreviewed preservation additions or modifications.
 
 ## Manual Clean-Clone Procedure
 
