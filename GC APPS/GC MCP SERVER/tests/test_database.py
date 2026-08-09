@@ -33,13 +33,24 @@ class _FakeCursor:
 
 
 class _FakeConnection:
-    def __init__(self, *, fail_query: bool = False, fail_pragma: bool = False):
+    def __init__(
+        self,
+        *,
+        fail_query: bool = False,
+        fail_pragma: bool = False,
+        fail_schema_validation: bool = False,
+    ):
         self.fail_query = fail_query
         self.fail_pragma = fail_pragma
+        self.fail_schema_validation = fail_schema_validation
         self.closed = False
         self.row_factory: object = None
+        self.executed_sql: list[str] = []
 
     def execute(self, sql: str, params: tuple[object, ...] = ()) -> _FakeCursor:
+        self.executed_sql.append(sql)
+        if sql == "PRAGMA schema_version;" and self.fail_schema_validation:
+            raise sqlite3.DatabaseError("synthetic schema validation failure")
         if sql.startswith("PRAGMA"):
             if self.fail_pragma:
                 raise sqlite3.OperationalError("synthetic pragma failure")
@@ -66,6 +77,19 @@ class ReadOnlyIndexDatabaseTests(unittest.TestCase):
 
     def tearDown(self) -> None:
         self.temp.cleanup()
+
+    def assert_sqlite_diagnostics_translated(self, error: IndexDatabaseError) -> None:
+        cause = error.__cause__
+        self.assertIsInstance(cause, sqlite3.Error)
+        assert isinstance(cause, sqlite3.Error)
+        self.assertEqual(
+            error.sqlite_error_name,
+            getattr(cause, "sqlite_errorname", None),
+        )
+        self.assertEqual(
+            error.sqlite_error_code,
+            getattr(cause, "sqlite_errorcode", None),
+        )
 
     def test_file_uri_and_connection_are_read_only_and_query_only(self) -> None:
         self.assertTrue(self.database.file_uri.startswith("file:"))
@@ -115,12 +139,26 @@ class ReadOnlyIndexDatabaseTests(unittest.TestCase):
                 self.database.connect()
         self.assertTrue(failing.closed)
 
+    def test_connection_validates_schema_readability_and_closes_on_failure(self) -> None:
+        failing = _FakeConnection(fail_schema_validation=True)
+        with mock.patch("gc_mcp_server.database.sqlite3.connect", return_value=failing):
+            with self.assertRaisesRegex(IndexDatabaseError, "synthetic schema validation failure"):
+                self.database.connect()
+
+        self.assertEqual(
+            failing.executed_sql,
+            ["PRAGMA query_only = ON;", "PRAGMA schema_version;"],
+        )
+        self.assertTrue(failing.closed)
+
     def test_sqlite_diagnostics_survive_error_translation(self) -> None:
         with self.assertRaises(IndexDatabaseError) as context:
             self.database.all("SELECT value FROM missing_table")
 
-        self.assertEqual(context.exception.sqlite_error_name, "SQLITE_ERROR")
-        self.assertEqual(context.exception.sqlite_error_code, 1)
+        self.assert_sqlite_diagnostics_translated(context.exception)
+        if context.exception.sqlite_error_name is not None:
+            self.assertEqual(context.exception.sqlite_error_name, "SQLITE_ERROR")
+            self.assertEqual(context.exception.sqlite_error_code, 1)
 
     def test_missing_and_invalid_databases_use_established_error_type(self) -> None:
         with self.assertRaisesRegex(IndexDatabaseError, "SQLite index database not found"):
@@ -130,7 +168,10 @@ class ReadOnlyIndexDatabaseTests(unittest.TestCase):
         invalid_path.write_text("not a SQLite database", encoding="utf-8")
         with self.assertRaises(IndexDatabaseError) as context:
             ReadOnlyIndexDatabase(invalid_path).all("SELECT 1")
-        self.assertIsNotNone(context.exception.sqlite_error_name)
+        self.assert_sqlite_diagnostics_translated(context.exception)
+        if context.exception.sqlite_error_name is not None:
+            self.assertEqual(context.exception.sqlite_error_name, "SQLITE_NOTADB")
+            self.assertEqual(context.exception.sqlite_error_code, 26)
 
 
 if __name__ == "__main__":

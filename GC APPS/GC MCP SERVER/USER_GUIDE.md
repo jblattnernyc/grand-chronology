@@ -1,6 +1,6 @@
 # Grand Chronology MCP Server User Guide
 
-This guide applies to version `0.4.0`.
+This guide applies to version `0.4.1`.
 
 ## Purpose
 
@@ -157,9 +157,9 @@ The server is useful for questions such as:
 
 Read `gc://server/info` to inspect the server without querying transcript content. It reports the server name, Grand Chronology component version, installed MCP SDK version, configured transport, default transport, loopback host, access mode, and the limits taken from `Settings`.
 
-The `component_version` and `mcp_sdk_version` fields describe different software layers. Version `0.4.0` is the Grand Chronology component version; the independently reported SDK version remains the pinned `mcp==1.28.1` runtime distribution. The resource also confirms `stdio` as the default transport, `127.0.0.1` as the network host, and `read_only` as the access mode.
+The `component_version` and `mcp_sdk_version` fields describe different software layers. Version `0.4.1` is the Grand Chronology component version; the independently reported SDK version remains the pinned `mcp==1.28.1` runtime distribution. The resource also confirms `stdio` as the default transport, `127.0.0.1` as the network host, and `read_only` as the access mode.
 
-The exact registration contract is 14 tools, six static resources, and one resource template. The only additive MCP interface change in version `0.4.0` is `gc://server/info`.
+The exact registration contract is 14 tools, six static resources, and one resource template. Version `0.4.1` makes no MCP interface change; the only additive interface change in version `0.4.0` was `gc://server/info`.
 
 ## Session Selectors
 
@@ -282,7 +282,7 @@ entry points, exact tool schemas and resource registration, server-metadata chec
 and a synthetic stdio initialize/list/read-resource/call integration test. MCP-specific tests skip when
 `mcp` is unavailable. No check rebuilds or modifies the official SQLite index.
 
-The internal `ReadOnlyIndexDatabase` and `SourceIntegrityChecker` classes separate connection handling and source-state checks from `IndexStore`. `IndexStore` remains the compatible façade used by the MCP server, so tool parameters, defaults, responses, bounds, fallback behavior, prompt parsing, and Verifier semantics remain unchanged.
+The internal `ReadOnlyIndexDatabase` and `SourceIntegrityChecker` classes separate connection handling and source-state checks from `IndexStore`. Each database connection uses a read-only URI, enables query-only mode, and reads `PRAGMA schema_version` so malformed files fail before any application-owned query, including a constant query that may not otherwise read the database on some SQLite runtime versions. `IndexStore` remains the compatible façade used by the MCP server, so tool parameters, defaults, responses, bounds, fallback behavior, prompt parsing, and Verifier semantics remain unchanged.
 
 Direct entry-point validation:
 

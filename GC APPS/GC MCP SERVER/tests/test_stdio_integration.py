@@ -62,7 +62,7 @@ class StdioIntegrationTests(unittest.TestCase):
                     server_info = json.loads(server_info_content.text)
                     result = await session.call_tool("gc_get_index_metadata", {})
 
-            self.assertEqual(server_info["component_version"], "0.4.0")
+            self.assertEqual(server_info["component_version"], "0.4.1")
             self.assertEqual(server_info["transport"], "stdio")
             self.assertEqual(server_info["access_mode"], "read_only")
             self.assertFalse(result.isError)

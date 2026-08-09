@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-08-09 — 0.4.1
+
+- Required every read-only SQLite connection to read `PRAGMA schema_version` after enabling query-only mode, forcing SQLite to validate database readability before executing an application-owned query.
+- Normalized malformed-database handling across SQLite runtime versions so constant queries cannot bypass validation and malformed files reliably raise the established `IndexDatabaseError` with available SQLite diagnostics.
+- Added regression coverage for schema-validation failure, error translation, and connection cleanup while preserving the read-only URI, query-only enforcement, public MCP contract, and application-owned parameterized queries.
+- Synchronized component version metadata and documentation without changing the SQLite schema, extraction rules, official database, transcripts, workbooks, archived records, public edition, Git hooks, workflows, or unrelated components.
+
 ## 2026-08-09 — 0.4.0
 
 - Advanced the Grand Chronology MCP Server component to version `0.4.0` while retaining Python 3.10 compatibility and the pinned `mcp==1.28.1` runtime dependency.

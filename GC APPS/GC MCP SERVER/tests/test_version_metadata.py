@@ -19,7 +19,7 @@ class VersionMetadataTests(unittest.TestCase):
         self.assertIsNotNone(project_version)
         assert project_version is not None
         self.assertEqual(project_version.group(1), __version__)
-        self.assertEqual(__version__, "0.4.0")
+        self.assertEqual(__version__, "0.4.1")
         self.assertIn('dependencies = ["mcp==1.28.1"]', pyproject)
         self.assertEqual(requirements.strip(), "mcp==1.28.1")
 

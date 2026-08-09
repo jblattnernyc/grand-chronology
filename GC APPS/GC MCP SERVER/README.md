@@ -1,6 +1,6 @@
 # Grand Chronology MCP Server
 
-Current version: `0.4.0`
+Current version: `0.4.1`
 
 ## Purpose
 
@@ -44,15 +44,17 @@ src/gc_mcp_server
 
 ## Internal Architecture
 
-Version `0.4.0` separates two internal concerns without changing the existing tool contract:
+Version `0.4.1` retains the internal separation introduced in version `0.4.0` without changing the existing tool contract:
 
 | Module | Responsibility |
 | --- | --- |
-| `database.py` | Opens one SQLite connection per operation through a `mode=ro` file URI, enables `PRAGMA query_only`, executes application-owned parameterized queries, translates SQLite diagnostics, and closes the connection. |
+| `database.py` | Opens one SQLite connection per operation through a `mode=ro` file URI, enables `PRAGMA query_only`, validates schema readability, executes application-owned parameterized queries, translates SQLite diagnostics, and closes the connection. |
 | `source_integrity.py` | Resolves transcript paths under `GC TEXT FILES`, computes SHA-256 and source metadata, compares source state with indexed metadata, and supplies safe paths for optional Verifier access. |
 | `index_store.py` | Remains the compatible service façade for validation, session selection, catalog operations, FTS5 search and classified fallback, excerpts, audits, and duplicate detection. Its `_all()` and `_one()` methods delegate to the database layer. |
 
 This release does not add connection pooling, persistent connections, write support, arbitrary SQL, query optimization, pagination, new filters, search-ranking changes, or response normalization.
+
+Before returning a connection, the database layer reads `PRAGMA schema_version`. This forces SQLite to inspect the database header and schema before an application-owned query runs, including constant queries that some SQLite runtime versions can otherwise evaluate without reading a malformed database file. Validation failures use the same `IndexDatabaseError` type and SQLite diagnostic fields as query failures.
 
 ## Data Sources
 
@@ -274,7 +276,7 @@ The server exposes these resources:
 | `gc://server/info` | Component, MCP SDK, transport, loopback host, read-only access mode, and configured limit metadata as JSON. |
 | `gc://session/{session}/metadata` | Metadata for an indexed session as JSON. |
 
-The registration contract is exactly 14 tools, six static resources, and one resource template. Version `0.4.0` adds only `gc://server/info`; the original 14 tools, five static resources, and session metadata resource template retain their prior names and schemas.
+The registration contract is exactly 14 tools, six static resources, and one resource template. Version `0.4.1` makes no registration change; version `0.4.0` added only `gc://server/info`. The original 14 tools, five static resources, and session metadata resource template retain their prior names and schemas.
 
 ## Server Metadata
 

@@ -35,7 +35,7 @@ class ReadOnlyIndexDatabase:
         return f"file:{quote(self.path.as_posix(), safe='/:')}?mode=ro"
 
     def connect(self) -> sqlite3.Connection:
-        """Open one query-only connection with dictionary-compatible rows."""
+        """Open and validate one query-only connection with dictionary-compatible rows."""
         if not self.path.is_file():
             raise IndexDatabaseError(f"SQLite index database not found: {self.path}")
 
@@ -44,6 +44,7 @@ class ReadOnlyIndexDatabase:
             connection = sqlite3.connect(self.file_uri, uri=True)
             connection.row_factory = sqlite3.Row
             connection.execute("PRAGMA query_only = ON;")
+            connection.execute("PRAGMA schema_version;").fetchone()
             return connection
         except sqlite3.Error as exc:
             if connection is not None:
