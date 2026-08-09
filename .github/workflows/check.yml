@@ -27,6 +27,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install --yes ripgrep sqlite3 zsh
+          python -m pip install "./GC APPS/GC MCP SERVER[development]"
 
       - name: Run repository and application checks
         run: make check
