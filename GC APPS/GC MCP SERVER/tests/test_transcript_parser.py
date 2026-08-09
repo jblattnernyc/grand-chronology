@@ -48,6 +48,10 @@ Prompt two.
 Answer two.
 """
         pair = get_prompt_pair(parse_transcript_messages(text), 2)
+        self.assertIsNotNone(pair.user_prompt)
+        self.assertIsNotNone(pair.assistant_response)
+        assert pair.user_prompt is not None
+        assert pair.assistant_response is not None
         self.assertEqual(pair.user_prompt.content, "Prompt two.")
         self.assertEqual(pair.assistant_response.content, "Answer two.")
         self.assertEqual(pair.pairing_status, "paired")
@@ -72,6 +76,8 @@ Answer three.
         self.assertEqual([message.role for message in messages], ["user", "assistant", "user", "user", "assistant"])
         self.assertEqual(second.pairing_status, "missing_adjacent_assistant")
         self.assertIsNone(second.assistant_response)
+        self.assertIsNotNone(third.assistant_response)
+        assert third.assistant_response is not None
         self.assertEqual(third.assistant_response.content, "Answer three.")
 
         diagnostics = get_pairing_diagnostics(messages)

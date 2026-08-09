@@ -32,6 +32,12 @@ class Settings:
     verifier_path: Path
     max_search_limit: int = 50
     default_search_limit: int = 10
+    max_search_query_chars: int = 500
+    max_list_limit: int = 500
+    default_duplicate_group_limit: int = 50
+    max_duplicate_group_limit: int = 500
+    default_duplicate_member_limit: int = 50
+    max_duplicate_member_limit: int = 100
     max_excerpt_chars: int = 20000
     default_excerpt_chars: int = 6000
 

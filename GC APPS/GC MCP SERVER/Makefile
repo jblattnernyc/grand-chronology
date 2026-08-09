@@ -7,6 +7,8 @@ SHELL := /bin/zsh
 .DEFAULT_GOAL := help
 
 PYTHON ?= python3
+RUFF ?= ruff
+MYPY ?= mypy
 
 APP_DIR := $(CURDIR)
 ENTRY := $(APP_DIR)/run_gc_mcp_server.py
@@ -45,6 +47,7 @@ paths-check: ## Confirm MCP server source and documentation files exist.
 python-check: ## Compile-check MCP server Python source without starting the server.
 	@"$(PYTHON)" -m py_compile "$(ENTRY)"
 	@find "$(SRC_DIR)" -name "*.py" -print0 | xargs -0 "$(PYTHON)" -m py_compile
+	@find "$(APP_DIR)/tests" -name "*.py" -print0 | xargs -0 "$(PYTHON)" -m py_compile
 	@printf "GC MCP Server Python compile check passed.\n"
 
 .PHONY: docs-check
@@ -52,15 +55,23 @@ docs-check: ## Check MCP server documentation for known stale strings.
 	@command -v rg >/dev/null
 	@printf "Checking GC MCP Server documentation for stale strings...\n"
 	@! rg -n 'SUPPLEMANTARY|Documents/AI/GRAND CHRONOLOGY|GC APPS/GC VERIFIER/gc_verify_v2\.py|edit_transcript|delete_transcript|rename_transcript' $(DOCS)
-	@! rg -n 'session_file_count: 416' README.md USER_GUIDE.md
+	@! rg -n 'mcp==1\.28\.0|session_file_count: [0-9]+' README.md USER_GUIDE.md
 	@printf "GC MCP Server documentation string check passed.\n"
 
+.PHONY: lint
+lint: ## Run Ruff without creating a repository cache.
+	@PYTHONPATH="$(SRC_DIR)" "$(RUFF)" check --no-cache "$(ENTRY)" "$(SRC_DIR)" tests
+
+.PHONY: type-check
+type-check: ## Run mypy without creating an incremental cache.
+	@MYPYPATH="$(SRC_DIR)" "$(MYPY)" --no-incremental "$(ENTRY)" "$(SRC_DIR)" tests
+
 .PHONY: test
-test: ## Run unit tests without requiring the MCP Python package.
+test: ## Run unit, registration, and stdio integration tests; MCP tests skip if unavailable.
 	@PYTHONPATH="$(SRC_DIR)" "$(PYTHON)" -m unittest discover -s tests
 
 .PHONY: check
-check: paths-check docs-check python-check test ## Run non-destructive MCP server checks.
+check: paths-check docs-check python-check lint type-check test ## Run non-destructive MCP server checks.
 	@printf "Grand Chronology MCP Server checks completed.\n"
 
 .PHONY: clean-preview

@@ -10,6 +10,17 @@ class GCMCPError(RuntimeError):
 class IndexDatabaseError(GCMCPError):
     """Raised when the SQLite index cannot be read safely."""
 
+    def __init__(
+        self,
+        message: str,
+        *,
+        sqlite_error_name: str | None = None,
+        sqlite_error_code: int | None = None,
+    ) -> None:
+        super().__init__(message)
+        self.sqlite_error_name = sqlite_error_name
+        self.sqlite_error_code = sqlite_error_code
+
 
 class SessionNotFoundError(GCMCPError):
     """Raised when a session selector does not identify an indexed session."""

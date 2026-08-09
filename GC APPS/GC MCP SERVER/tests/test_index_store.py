@@ -6,8 +6,11 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from typing import Any, cast
+from unittest import mock
 
 from gc_mcp_server.config import Settings
+from gc_mcp_server.errors import IndexDatabaseError
 from gc_mcp_server.index_store import IndexStore
 
 
@@ -18,7 +21,12 @@ SYNTHETIC_CONVERSATION_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
 
 def _insert_session(conn: sqlite3.Connection, root: Path, *, session_id: int = 1) -> None:
     text_root = root / "GC TEXT FILES"
-    transcript = text_root / "GC GPT-5.5" / "GC TEST" / "2026-1-1 0-0-0-Test.md"
+    transcript = (
+        text_root
+        / "GC GPT-5.5"
+        / "GC TEST"
+        / f"2026-1-1 0-0-{session_id}-Test-{session_id}.md"
+    )
     transcript.parent.mkdir(parents=True, exist_ok=True)
     body = """
 ## USER
@@ -55,7 +63,7 @@ This sample is used for read-only MCP server tests.
         "file_extension": "md",
         "source_format": "markdown",
         "filename": transcript.name,
-        "relative_path": "GC GPT-5.5/GC TEST/2026-1-1 0-0-0-Test.md",
+        "relative_path": f"GC GPT-5.5/GC TEST/{transcript.name}",
         "absolute_path": str(transcript),
         "timestamp_text": None,
         "timestamp_rfc2822": None,
@@ -137,6 +145,7 @@ class IndexStoreTests(unittest.TestCase):
     def test_search_sessions(self) -> None:
         result = self.store.search_sessions("controlled sample", limit=5)
         self.assertEqual(result["count"], 1)
+        self.assertEqual(result["search_mode"], "fts5")
         self.assertEqual(result["results"][0]["topic"], "TEST")
         self.assertEqual(
             result["results"][0]["conversation_id"],
@@ -160,6 +169,39 @@ class IndexStoreTests(unittest.TestCase):
         self.assertEqual(missing["count"], 0)
         with self.assertRaisesRegex(ValueError, "canonical lowercase UUID"):
             self.store.list_sessions(conversation_id="NOT-A-UUID")
+
+    def test_search_query_length_is_bounded(self) -> None:
+        with self.assertRaisesRegex(ValueError, "must not exceed 500 characters"):
+            self.store.search_sessions("x" * 501)
+
+    def test_invalid_fts_query_uses_controlled_like_fallback(self) -> None:
+        result = self.store.search_sessions("(")
+        self.assertEqual(result["search_mode"], "like_fallback")
+        self.assertEqual(result["fallback_reason"], "invalid_fts_query")
+
+    def test_missing_fts_table_uses_controlled_like_fallback(self) -> None:
+        conn = sqlite3.connect(self.db)
+        conn.execute("DROP TABLE sessions_fts")
+        conn.commit()
+        conn.close()
+
+        result = self.store.search_sessions("controlled sample")
+        self.assertEqual(result["count"], 1)
+        self.assertEqual(result["search_mode"], "like_fallback")
+        self.assertEqual(result["fallback_reason"], "fts_unavailable")
+
+        wildcard = self.store.search_sessions("%")
+        self.assertEqual(wildcard["count"], 0)
+        self.assertEqual(wildcard["fallback_reason"], "fts_unavailable")
+
+    def test_unclassified_index_error_does_not_trigger_like_fallback(self) -> None:
+        with mock.patch.object(
+            self.store,
+            "_all",
+            side_effect=IndexDatabaseError("database disk image is malformed"),
+        ):
+            with self.assertRaisesRegex(IndexDatabaseError, "disk image is malformed"):
+                self.store.search_sessions("controlled sample")
 
     def test_get_session_excerpt(self) -> None:
         excerpt = self.store.get_session_excerpt("1", prompt_number=2, role="assistant")
@@ -193,7 +235,11 @@ class IndexStoreTests(unittest.TestCase):
         for invalid in (0, 36, -1, True, 1.5, "not-a-number"):
             with self.subTest(invalid=invalid):
                 with self.assertRaisesRegex(ValueError, "1 through 35"):
-                    self.store.get_session_excerpt(1, prompt_number=invalid, role="pair")
+                    self.store.get_session_excerpt(
+                        1,
+                        prompt_number=cast(Any, invalid),
+                        role="pair",
+                    )
 
         with self.assertRaisesRegex(ValueError, "1 through 35"):
             self.store.get_session_excerpt(1, prompt_number=36, role="body")
@@ -229,6 +275,33 @@ Answer three.
         audit = self.store.audit_timestamp_conventions()
         self.assertEqual(audit["not_current_count"], 0)
         self.assertEqual(audit["summary"][0]["timestamp_convention_status"], "current")
+
+    def test_duplicate_group_members_are_bounded_and_report_truncation(self) -> None:
+        conn = sqlite3.connect(self.db)
+        for session_id in range(2, 6):
+            _insert_session(conn, self.root, session_id=session_id)
+        conn.commit()
+        conn.close()
+
+        bounded_store = IndexStore(
+            Settings(
+                project_root=self.root,
+                index_db=self.db,
+                text_root=self.root / "GC TEXT FILES",
+                verifier_path=self.root / "GC APPS" / "GC VERIFIER" / "gc_verifier.py",
+                default_duplicate_member_limit=2,
+                max_duplicate_member_limit=2,
+            )
+        )
+        result = bounded_store.find_duplicate_checksums(limit=50, members_per_group=99)
+
+        self.assertEqual(result["members_per_group"], 2)
+        self.assertEqual(result["count"], 1)
+        group = result["groups"][0]
+        self.assertEqual(group["count"], 5)
+        self.assertEqual(group["returned_session_count"], 2)
+        self.assertTrue(group["sessions_truncated"])
+        self.assertEqual(len(group["sessions"]), 2)
 
 
 if __name__ == "__main__":

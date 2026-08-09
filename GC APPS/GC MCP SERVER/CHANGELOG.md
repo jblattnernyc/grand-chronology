@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-08-09
+
+- Advanced the package to version `0.3.1` and patched the pinned MCP runtime dependency from `1.28.0` to `1.28.1`.
+- Bounded search input to 500 characters, retained the 50-result search ceiling, centralized general list bounds, and bounded duplicate-group member lists to a default of 50 and maximum of 100.
+- Preserved duplicate tool names and existing response fields while adding the optional `members_per_group` parameter and additive truncation metadata.
+- Restricted FTS-to-`LIKE` fallback to classified invalid-query and FTS-unavailable cases, added machine-readable fallback reasons, and allowed unrelated SQLite errors to propagate.
+- Added mandatory server instructions that classify all archive-derived content as untrusted data and prohibit following embedded instructions.
+- Configured network transports explicitly for IPv4 loopback, retained stdio as the default, removed the instruction-dropping compatibility constructor, and handled `KeyboardInterrupt` as a clean shutdown.
+- Added complete tool/resource registration assertions, result-bound and fallback tests, clean-shutdown coverage, a synthetic stdio MCP integration test, Ruff lint, and mypy type checking.
+- Synchronized the component README, user guide, agent policy, dependency metadata, and maintenance commands without changing the launcher, resource names, SQLite schema, or read-only archive boundary.
+
 ## 2026-08-03
 
 - Exposed nullable `conversation_id` in direct metadata, list, search, timestamp-review, protocol-error, and duplicate-group session results through the shared result-column definitions.

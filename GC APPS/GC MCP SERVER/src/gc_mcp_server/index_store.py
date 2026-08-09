@@ -102,7 +102,7 @@ def _truncate(text: str, max_chars: int) -> Dict[str, Any]:
     return {"text": text[:max_chars].rstrip(), "truncated": True, "char_count": len(text)}
 
 
-def _prompt_number(value: int) -> int:
+def _prompt_number(value: Any) -> int:
     if isinstance(value, bool):
         raise ValueError("prompt_number must be an integer from 1 through 35.")
     try:
@@ -125,6 +125,45 @@ def _conversation_id_filter(value: Optional[str]) -> Optional[str]:
     ):
         raise ValueError("conversation_id must be an exact canonical lowercase UUID.")
     return value
+
+
+def _index_database_error(exc: sqlite3.Error) -> IndexDatabaseError:
+    """Preserve machine-readable SQLite diagnostics without exposing SQL."""
+    return IndexDatabaseError(
+        str(exc),
+        sqlite_error_name=getattr(exc, "sqlite_errorname", None),
+        sqlite_error_code=getattr(exc, "sqlite_errorcode", None),
+    )
+
+
+def _fts_fallback_reason(exc: IndexDatabaseError) -> Optional[str]:
+    """Classify only expected FTS query or availability failures for fallback."""
+    message = str(exc).casefold()
+    invalid_query_markers = (
+        "fts5: syntax error",
+        "unterminated string",
+        "malformed match expression",
+        "unknown special query",
+    )
+    unavailable_markers = (
+        "no such table: sessions_fts",
+        "no such module: fts5",
+        "no such function: bm25",
+        "no such function: snippet",
+        "unable to use function bm25",
+        "unable to use function snippet",
+    )
+    if any(marker in message for marker in invalid_query_markers):
+        return "invalid_fts_query"
+    if any(marker in message for marker in unavailable_markers):
+        return "fts_unavailable"
+    return None
+
+
+def _like_pattern(value: str) -> str:
+    """Escape LIKE metacharacters so FTS fallback treats the query literally."""
+    escaped = value.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+    return f"%{escaped}%"
 
 
 def _sha256_file(path: Path) -> str:
@@ -163,7 +202,7 @@ class IndexStore:
             conn = self._connect()
             return [_row_to_dict(row) for row in conn.execute(sql, tuple(params)).fetchall()]
         except sqlite3.Error as exc:
-            raise IndexDatabaseError(str(exc)) from exc
+            raise _index_database_error(exc) from exc
         finally:
             if conn is not None:
                 conn.close()
@@ -174,7 +213,7 @@ class IndexStore:
             conn = self._connect()
             row = conn.execute(sql, tuple(params)).fetchone()
         except sqlite3.Error as exc:
-            raise IndexDatabaseError(str(exc)) from exc
+            raise _index_database_error(exc) from exc
         finally:
             if conn is not None:
                 conn.close()
@@ -251,7 +290,7 @@ class IndexStore:
         conversation_id: Optional[str] = None,
         limit: int = 50,
     ) -> Dict[str, Any]:
-        limit = _bounded_int(limit, 50, 1, 500)
+        limit = _bounded_int(limit, 50, 1, self.settings.max_list_limit)
         conversation_id = _conversation_id_filter(conversation_id)
         clauses: List[str] = []
         params: List[Any] = []
@@ -414,6 +453,8 @@ class IndexStore:
         number = _prompt_number(prompt_number) if prompt_number is not None else None
         if role == "body" or prompt_number is None:
             return self.get_session_text(session, max_chars=max_chars)
+        if number is None:  # Defensive narrowing for static type checkers.
+            raise ValueError("prompt_number must be an integer from 1 through 35.")
 
         row = self._get_body_text(session)
         try:
@@ -464,6 +505,10 @@ class IndexStore:
         query = (query or "").strip()
         if not query:
             raise ValueError("query must not be blank.")
+        if len(query) > self.settings.max_search_query_chars:
+            raise ValueError(
+                f"query must not exceed {self.settings.max_search_query_chars} characters."
+            )
         conversation_id = _conversation_id_filter(conversation_id)
         limit_value = _bounded_int(
             limit if limit is not None else self.settings.default_search_limit,
@@ -501,7 +546,10 @@ class IndexStore:
         try:
             rows = self._all(sql, params)
             return {"query": query, "search_mode": "fts5", "count": len(rows), "limit": limit_value, "results": rows}
-        except IndexDatabaseError:
+        except IndexDatabaseError as exc:
+            fallback_reason = _fts_fallback_reason(exc)
+            if fallback_reason is None:
+                raise
             rows = self._search_sessions_like(
                 query,
                 topic_folder,
@@ -510,7 +558,14 @@ class IndexStore:
                 conversation_id,
                 limit_value,
             )
-            return {"query": query, "search_mode": "like_fallback", "count": len(rows), "limit": limit_value, "results": rows}
+            return {
+                "query": query,
+                "search_mode": "like_fallback",
+                "fallback_reason": fallback_reason,
+                "count": len(rows),
+                "limit": limit_value,
+                "results": rows,
+            }
 
     def _search_sessions_like(
         self,
@@ -524,15 +579,15 @@ class IndexStore:
         clauses = [
             """
             (
-                body_text LIKE ?
-                OR topic LIKE ?
-                OR conversation_title LIKE ?
-                OR ai_generated_title LIKE ?
-                OR filename LIKE ?
+                body_text LIKE ? ESCAPE '\\'
+                OR topic LIKE ? ESCAPE '\\'
+                OR conversation_title LIKE ? ESCAPE '\\'
+                OR ai_generated_title LIKE ? ESCAPE '\\'
+                OR filename LIKE ? ESCAPE '\\'
             )
             """
         ]
-        pattern = f"%{query}%"
+        pattern = _like_pattern(query)
         params: List[Any] = [pattern, pattern, pattern, pattern, pattern]
         if topic_folder:
             clauses.append("topic_folder = ?")
@@ -559,6 +614,11 @@ class IndexStore:
         )
 
     def audit_timestamp_conventions(self) -> Dict[str, Any]:
+        count_row = self._one(
+            "SELECT COUNT(*) AS count FROM sessions WHERE current_convention_status <> 'current';"
+        )
+        if count_row is None:
+            raise IndexDatabaseError("Timestamp audit count query returned no row.")
         return {
             "summary": self._all(
                 """
@@ -578,13 +638,11 @@ class IndexStore:
                          timestamp_utc_offset, timestamp_closing_request_present;
                 """
             ),
-            "not_current_count": self._one(
-                "SELECT COUNT(*) AS count FROM sessions WHERE current_convention_status <> 'current';"
-            )["count"],
+            "not_current_count": count_row["count"],
         }
 
     def list_sessions_requiring_timestamp_review(self, limit: int = 50) -> Dict[str, Any]:
-        limit = _bounded_int(limit, 50, 1, 500)
+        limit = _bounded_int(limit, 50, 1, self.settings.max_list_limit)
         rows = self._all(
             f"""
             SELECT {", ".join(SEARCH_COLUMNS)}, timestamp_iso_precision,
@@ -599,7 +657,7 @@ class IndexStore:
         return {"count": len(rows), "limit": limit, "results": rows}
 
     def list_protocol_errors(self, limit: int = 50) -> Dict[str, Any]:
-        limit = _bounded_int(limit, 50, 1, 500)
+        limit = _bounded_int(limit, 50, 1, self.settings.max_list_limit)
         rows = self._all(
             f"""
             SELECT {", ".join(SEARCH_COLUMNS)}
@@ -612,16 +670,40 @@ class IndexStore:
         )
         return {"count": len(rows), "limit": limit, "results": rows}
 
-    def find_duplicate_timestamps(self, limit: int = 50) -> Dict[str, Any]:
-        return self._find_duplicate_groups("timestamp_iso8601", limit)
+    def find_duplicate_timestamps(
+        self,
+        limit: int = 50,
+        members_per_group: int = 50,
+    ) -> Dict[str, Any]:
+        return self._find_duplicate_groups("timestamp_iso8601", limit, members_per_group)
 
-    def find_duplicate_checksums(self, limit: int = 50) -> Dict[str, Any]:
-        return self._find_duplicate_groups("sha256", limit)
+    def find_duplicate_checksums(
+        self,
+        limit: int = 50,
+        members_per_group: int = 50,
+    ) -> Dict[str, Any]:
+        return self._find_duplicate_groups("sha256", limit, members_per_group)
 
-    def _find_duplicate_groups(self, column: str, limit: int) -> Dict[str, Any]:
+    def _find_duplicate_groups(
+        self,
+        column: str,
+        limit: int,
+        members_per_group: int,
+    ) -> Dict[str, Any]:
         if column not in {"timestamp_iso8601", "sha256"}:
             raise ValueError("Unsupported duplicate column.")
-        limit = _bounded_int(limit, 50, 1, 500)
+        limit = _bounded_int(
+            limit,
+            self.settings.default_duplicate_group_limit,
+            1,
+            self.settings.max_duplicate_group_limit,
+        )
+        members_per_group = _bounded_int(
+            members_per_group,
+            self.settings.default_duplicate_member_limit,
+            1,
+            self.settings.max_duplicate_member_limit,
+        )
         groups = self._all(
             f"""
             SELECT {column} AS value, COUNT(*) AS count
@@ -635,16 +717,26 @@ class IndexStore:
             [limit],
         )
         for group in groups:
-            group["sessions"] = self._all(
+            sessions = self._all(
                 f"""
                 SELECT {", ".join(SEARCH_COLUMNS)}
                 FROM sessions
                 WHERE {column} = ?
-                ORDER BY relative_path;
+                ORDER BY relative_path
+                LIMIT ?;
                 """,
-                [group["value"]],
+                [group["value"], members_per_group],
             )
-        return {"column": column, "count": len(groups), "limit": limit, "groups": groups}
+            group["sessions"] = sessions
+            group["returned_session_count"] = len(sessions)
+            group["sessions_truncated"] = group["count"] > len(sessions)
+        return {
+            "column": column,
+            "count": len(groups),
+            "limit": limit,
+            "members_per_group": members_per_group,
+            "groups": groups,
+        }
 
     def resolve_session_path(self, session: str | int) -> Path:
         metadata = self._get_session_metadata_row(session)
