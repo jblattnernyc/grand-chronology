@@ -2,16 +2,14 @@
 
 from __future__ import annotations
 
-import hashlib
 import re
-import sqlite3
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Optional
-from urllib.parse import quote
 
 from .config import Settings
+from .database import ReadOnlyIndexDatabase
 from .errors import IndexDatabaseError, SessionNotFoundError, UnsupportedTranscriptError
+from .source_integrity import SourceIntegrityChecker
 from .transcript_parser import (
     TranscriptParseError,
     get_pairing_diagnostics,
@@ -84,10 +82,6 @@ SEARCH_COLUMNS = [
 ]
 
 
-def _row_to_dict(row: sqlite3.Row) -> Dict[str, Any]:
-    return {key: row[key] for key in row.keys()}
-
-
 def _bounded_int(value: int, default: int, minimum: int, maximum: int) -> int:
     try:
         parsed = int(value)
@@ -127,15 +121,6 @@ def _conversation_id_filter(value: Optional[str]) -> Optional[str]:
     return value
 
 
-def _index_database_error(exc: sqlite3.Error) -> IndexDatabaseError:
-    """Preserve machine-readable SQLite diagnostics without exposing SQL."""
-    return IndexDatabaseError(
-        str(exc),
-        sqlite_error_name=getattr(exc, "sqlite_errorname", None),
-        sqlite_error_code=getattr(exc, "sqlite_errorcode", None),
-    )
-
-
 def _fts_fallback_reason(exc: IndexDatabaseError) -> Optional[str]:
     """Classify only expected FTS query or availability failures for fallback."""
     message = str(exc).casefold()
@@ -166,58 +151,21 @@ def _like_pattern(value: str) -> str:
     return f"%{escaped}%"
 
 
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as source:
-        for chunk in iter(lambda: source.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def _modified_at_utc(path: Path) -> str:
-    modified = datetime.fromtimestamp(path.stat().st_mtime, timezone.utc)
-    return modified.replace(microsecond=0).isoformat().replace("+00:00", "Z")
-
-
 class IndexStore:
     """Safe, read-only interface to `gc_text_files.sqlite`."""
 
     def __init__(self, settings: Settings):
         self.settings = settings
-
-    def _connect(self) -> sqlite3.Connection:
-        db_path = self.settings.index_db
-        if not db_path.is_file():
-            raise IndexDatabaseError(f"SQLite index database not found: {db_path}")
-
-        uri = f"file:{quote(db_path.as_posix(), safe='/:')}?mode=ro"
-        conn = sqlite3.connect(uri, uri=True)
-        conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA query_only = ON;")
-        return conn
+        self._database = ReadOnlyIndexDatabase(settings.index_db)
+        self._source_integrity_checker = SourceIntegrityChecker(settings.text_root)
 
     def _all(self, sql: str, params: Iterable[Any] = ()) -> List[Dict[str, Any]]:
-        conn: Optional[sqlite3.Connection] = None
-        try:
-            conn = self._connect()
-            return [_row_to_dict(row) for row in conn.execute(sql, tuple(params)).fetchall()]
-        except sqlite3.Error as exc:
-            raise _index_database_error(exc) from exc
-        finally:
-            if conn is not None:
-                conn.close()
+        """Delegate application-owned multirow queries to the read-only database layer."""
+        return self._database.all(sql, params)
 
     def _one(self, sql: str, params: Iterable[Any] = ()) -> Optional[Dict[str, Any]]:
-        conn: Optional[sqlite3.Connection] = None
-        try:
-            conn = self._connect()
-            row = conn.execute(sql, tuple(params)).fetchone()
-        except sqlite3.Error as exc:
-            raise _index_database_error(exc) from exc
-        finally:
-            if conn is not None:
-                conn.close()
-        return _row_to_dict(row) if row else None
+        """Delegate application-owned single-row queries to the read-only database layer."""
+        return self._database.one(sql, params)
 
     def get_index_metadata(self) -> Dict[str, Any]:
         rows = self._all("SELECT key, value FROM index_metadata ORDER BY key;")
@@ -334,76 +282,7 @@ class IndexStore:
         return row
 
     def _source_integrity(self, metadata: Dict[str, Any]) -> Dict[str, Any]:
-        indexed_sha256 = metadata.get("sha256")
-        indexed_size = metadata.get("file_size_bytes")
-        indexed_modified_at = metadata.get("file_modified_at")
-        result: Dict[str, Any] = {
-            "status": "not_checked",
-            "relative_path": metadata.get("relative_path"),
-            "indexed_at": metadata.get("indexed_at"),
-            "index_record_current": False,
-            "content_current": False,
-            "checksum_status": "not_checked",
-            "size_status": "not_checked",
-            "modified_time_status": "not_checked",
-            "indexed_sha256": indexed_sha256,
-            "disk_sha256": None,
-            "indexed_file_size_bytes": indexed_size,
-            "disk_file_size_bytes": None,
-            "indexed_file_modified_at": indexed_modified_at,
-            "disk_file_modified_at": None,
-        }
-
-        try:
-            path = Path(str(metadata["absolute_path"])).resolve()
-            path.relative_to(self.settings.text_root.resolve())
-        except (KeyError, OSError, RuntimeError, ValueError):
-            result["status"] = "outside_text_root"
-            return result
-
-        if not path.is_file():
-            result["status"] = "missing"
-            return result
-
-        try:
-            disk_size = path.stat().st_size
-            disk_modified_at = _modified_at_utc(path)
-            disk_sha256 = _sha256_file(path)
-        except OSError:
-            result["status"] = "unreadable"
-            return result
-
-        checksum_status = "match" if indexed_sha256 and disk_sha256 == indexed_sha256 else "mismatch"
-        if not indexed_sha256:
-            checksum_status = "indexed_checksum_missing"
-        size_status = "match" if disk_size == indexed_size else "mismatch"
-        modified_time_status = "match" if disk_modified_at == indexed_modified_at else "mismatch"
-        content_current = checksum_status == "match"
-        index_record_current = content_current and size_status == "match" and modified_time_status == "match"
-
-        if index_record_current:
-            status = "current"
-        elif content_current:
-            status = "metadata_changed"
-        elif checksum_status == "mismatch":
-            status = "content_changed"
-        else:
-            status = "checksum_unavailable"
-
-        result.update(
-            {
-                "status": status,
-                "index_record_current": index_record_current,
-                "content_current": content_current,
-                "checksum_status": checksum_status,
-                "size_status": size_status,
-                "modified_time_status": modified_time_status,
-                "disk_sha256": disk_sha256,
-                "disk_file_size_bytes": disk_size,
-                "disk_file_modified_at": disk_modified_at,
-            }
-        )
-        return result
+        return self._source_integrity_checker.check(metadata)
 
     def get_source_integrity(self, session: str | int) -> Dict[str, Any]:
         """Compare an indexed session record with its immutable source file on disk."""
@@ -740,12 +619,4 @@ class IndexStore:
 
     def resolve_session_path(self, session: str | int) -> Path:
         metadata = self._get_session_metadata_row(session)
-        path = Path(metadata["absolute_path"]).resolve()
-        text_root = self.settings.text_root.resolve()
-        try:
-            path.relative_to(text_root)
-        except ValueError as exc:
-            raise UnsupportedTranscriptError(f"Indexed path is outside GC TEXT FILES: {path}") from exc
-        if not path.is_file():
-            raise SessionNotFoundError(f"Indexed transcript file not found on disk: {path}")
-        return path
+        return self._source_integrity_checker.resolve_session_path(metadata)

@@ -26,6 +26,8 @@ class StdioIntegrationTests(unittest.TestCase):
     async def _exercise_stdio_server(self) -> None:
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
+        from mcp.types import TextResourceContents
+        from pydantic import AnyUrl
 
         with tempfile.TemporaryDirectory() as temp_dir:
             project_root = Path(temp_dir)
@@ -51,8 +53,18 @@ class StdioIntegrationTests(unittest.TestCase):
                     await session.initialize()
                     tools = await session.list_tools()
                     self.assertEqual(len(tools.tools), 14)
+                    resources = await session.list_resources()
+                    self.assertEqual(len(resources.resources), 6)
+                    server_info_result = await session.read_resource(AnyUrl("gc://server/info"))
+                    server_info_content = server_info_result.contents[0]
+                    self.assertIsInstance(server_info_content, TextResourceContents)
+                    assert isinstance(server_info_content, TextResourceContents)
+                    server_info = json.loads(server_info_content.text)
                     result = await session.call_tool("gc_get_index_metadata", {})
 
+            self.assertEqual(server_info["component_version"], "0.4.0")
+            self.assertEqual(server_info["transport"], "stdio")
+            self.assertEqual(server_info["access_mode"], "read_only")
             self.assertFalse(result.isError)
             payload = result.structuredContent
             if payload is None:

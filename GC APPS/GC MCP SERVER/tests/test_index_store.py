@@ -10,8 +10,12 @@ from typing import Any, cast
 from unittest import mock
 
 from gc_mcp_server.config import Settings
-from gc_mcp_server.errors import IndexDatabaseError
-from gc_mcp_server.index_store import IndexStore
+from gc_mcp_server.errors import (
+    IndexDatabaseError,
+    SessionNotFoundError,
+    UnsupportedTranscriptError,
+)
+from gc_mcp_server.index_store import METADATA_COLUMNS, SEARCH_COLUMNS, IndexStore
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
@@ -141,6 +145,87 @@ class IndexStoreTests(unittest.TestCase):
         metadata = self.store.get_index_metadata()
         self.assertEqual(metadata["session_file_count"], "1")
         self.assertEqual(metadata["access_mode"], "read_only")
+
+    def test_representative_response_contract_is_field_for_field_stable(self) -> None:
+        metadata = self.store.get_session_metadata(1)
+        self.assertEqual(list(metadata), [*METADATA_COLUMNS, "source_integrity"])
+        self.assertEqual(metadata["id"], 1)
+        self.assertEqual(metadata["topic"], "TEST")
+        self.assertEqual(metadata["conversation_id"], SYNTHETIC_CONVERSATION_ID)
+        self.assertEqual(
+            list(metadata["source_integrity"]),
+            [
+                "status",
+                "relative_path",
+                "indexed_at",
+                "index_record_current",
+                "content_current",
+                "checksum_status",
+                "size_status",
+                "modified_time_status",
+                "indexed_sha256",
+                "disk_sha256",
+                "indexed_file_size_bytes",
+                "disk_file_size_bytes",
+                "indexed_file_modified_at",
+                "disk_file_modified_at",
+            ],
+        )
+
+        listed = self.store.list_sessions(limit=1)
+        self.assertEqual(list(listed), ["count", "limit", "results"])
+        self.assertEqual(list(listed["results"][0]), SEARCH_COLUMNS)
+        self.assertEqual((listed["count"], listed["limit"]), (1, 1))
+
+        searched = self.store.search_sessions("controlled sample", limit=1)
+        self.assertEqual(
+            list(searched),
+            ["query", "search_mode", "count", "limit", "results"],
+        )
+        self.assertEqual(
+            list(searched["results"][0]),
+            [*SEARCH_COLUMNS, "snippet", "score"],
+        )
+        self.assertEqual(searched["search_mode"], "fts5")
+
+        excerpt = self.store.get_session_excerpt(1, prompt_number=2, role="assistant")
+        self.assertEqual(
+            list(excerpt),
+            [
+                "id",
+                "relative_path",
+                "prompt_number",
+                "role",
+                "pairing_status",
+                "pairing_diagnostics",
+                "normalized_message_count",
+                "max_chars",
+                "source_integrity",
+                "assistant_response",
+            ],
+        )
+        self.assertEqual(
+            list(excerpt["assistant_response"]),
+            ["line_start", "text", "truncated", "char_count"],
+        )
+
+    def test_established_exception_behavior(self) -> None:
+        with self.assertRaisesRegex(SessionNotFoundError, "No indexed session matched selector"):
+            self.store.get_session_metadata("missing.md")
+        with self.assertRaisesRegex(UnsupportedTranscriptError, "role must be one of"):
+            self.store.get_session_excerpt(1, role="invalid")
+
+        missing_db = self.root / "missing.sqlite"
+        missing_store = IndexStore(
+            Settings(
+                project_root=self.root,
+                index_db=missing_db,
+                text_root=self.root / "GC TEXT FILES",
+                verifier_path=self.root / "GC APPS" / "GC VERIFIER" / "gc_verifier.py",
+            )
+        )
+        with self.assertRaisesRegex(IndexDatabaseError, "SQLite index database not found"):
+            missing_store.get_index_metadata()
 
     def test_search_sessions(self) -> None:
         result = self.store.search_sessions("controlled sample", limit=5)

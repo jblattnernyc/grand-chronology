@@ -4,9 +4,11 @@ from __future__ import annotations
 
 import argparse
 import json
+from importlib.metadata import version as distribution_version
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+from . import __version__
 from .config import Settings
 from .index_store import IndexStore
 from .verifier_adapter import verify_transcript
@@ -47,7 +49,11 @@ def _load_fastmcp():
     return FastMCP
 
 
-def create_server(settings: Optional[Settings] = None):
+def create_server(
+    settings: Settings | None = None,
+    *,
+    transport: str = "stdio",
+):
     """Create and configure the Grand Chronology MCP server."""
     FastMCP = _load_fastmcp()
     settings = settings or Settings.from_env()
@@ -225,6 +231,33 @@ def create_server(settings: Optional[Settings] = None):
         """Return timestamp convention audit summary as JSON."""
         return _json(store.audit_timestamp_conventions())
 
+    @mcp.resource("gc://server/info")
+    def gc_server_info_resource() -> str:
+        """Return component, SDK, transport, access-mode, and limit metadata as JSON."""
+        return _json(
+            {
+                "server_name": "Grand Chronology MCP Server",
+                "component_version": __version__,
+                "mcp_sdk_version": distribution_version("mcp"),
+                "transport": transport,
+                "default_transport": "stdio",
+                "network_host": "127.0.0.1",
+                "access_mode": "read_only",
+                "limits": {
+                    "max_search_limit": settings.max_search_limit,
+                    "default_search_limit": settings.default_search_limit,
+                    "max_search_query_chars": settings.max_search_query_chars,
+                    "max_list_limit": settings.max_list_limit,
+                    "default_duplicate_group_limit": settings.default_duplicate_group_limit,
+                    "max_duplicate_group_limit": settings.max_duplicate_group_limit,
+                    "default_duplicate_member_limit": settings.default_duplicate_member_limit,
+                    "max_duplicate_member_limit": settings.max_duplicate_member_limit,
+                    "max_excerpt_chars": settings.max_excerpt_chars,
+                    "default_excerpt_chars": settings.default_excerpt_chars,
+                },
+            }
+        )
+
     @mcp.resource("gc://session/{session}/metadata")
     def gc_session_metadata_resource(session: str) -> str:
         """Return metadata for an indexed session as JSON."""
@@ -256,7 +289,7 @@ def main() -> int:
     args = parser.parse_args()
 
     settings = Settings.from_env(project_root=args.project_root, index_db=args.index_db)
-    mcp = create_server(settings)
+    mcp = create_server(settings, transport=args.transport)
     try:
         mcp.run(transport=args.transport)
     except KeyboardInterrupt:

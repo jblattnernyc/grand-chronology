@@ -1,6 +1,18 @@
 # Changelog
 
-## 2026-08-09
+## 2026-08-09 — 0.4.0
+
+- Advanced the Grand Chronology MCP Server component to version `0.4.0` while retaining Python 3.10 compatibility and the pinned `mcp==1.28.1` runtime dependency.
+- Extracted read-only SQLite connection, query execution, row conversion, connection cleanup, and diagnostic translation into `ReadOnlyIndexDatabase`; `IndexStore._all()` and `IndexStore._one()` remain thin compatibility delegates.
+- Extracted transcript path containment, SHA-256, source metadata, integrity comparison, and safe Verifier path resolution into `SourceIntegrityChecker` while preserving every existing integrity status and payload field.
+- Retained `IndexStore` as the MCP service façade for validation, session selection, catalog listing, FTS5 search and classified `LIKE` fallback, excerpts, timestamp audits, protocol-error listing, and duplicate detection.
+- Added `python -m gc_mcp_server` as a package entry point while preserving `run_gc_mcp_server.py`, the `gc-mcp-server` console declaration, CLI arguments, stdio default, loopback network host, and clean `KeyboardInterrupt` shutdown.
+- Added the read-only static `gc://server/info` resource for the component version, installed MCP SDK version, selected and default transports, loopback host, access mode, and configured limits. The server does not alter FastMCP private attributes.
+- Preserved the exact 14-tool contract, the original five static resources, the session metadata resource template, public schemas, parameters, defaults, responses, result ordering, bounds, error behavior, nullable Conversation IDs, parser behavior, and optional advisory Verifier semantics. Registration now totals 14 tools, six static resources, and one resource template.
+- Expanded regression coverage for the frozen 0.3.1 contract, database read-only enforcement and cleanup, integrity statuses and path containment, entry points, server metadata, and synthetic stdio initialize/list/read-resource/call shutdown behavior.
+- Left the SQLite schema, extraction rules, official database, transcripts, workbooks, archived records, public edition, Codex configuration, Git hooks, workflows, and all unrelated components unchanged.
+
+## 2026-08-09 — 0.3.1
 
 - Advanced the package to version `0.3.1` and patched the pinned MCP runtime dependency from `1.28.0` to `1.28.1`.
 - Bounded search input to 500 characters, retained the 50-result search ceiling, centralized general list bounds, and bounded duplicate-group member lists to a default of 50 and maximum of 100.

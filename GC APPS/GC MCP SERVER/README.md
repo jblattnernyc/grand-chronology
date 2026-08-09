@@ -1,10 +1,10 @@
 # Grand Chronology MCP Server
 
-Current version: `0.3.1`
+Current version: `0.4.0`
 
 ## Purpose
 
-The Grand Chronology MCP Server provides a read-only Model Context Protocol interface for the Grand Chronology archive. It exposes structured tools and resources for archive search, metadata inspection, nullable Conversation ID retrieval and exact filtering, timestamp auditing, duplicate detection, bounded transcript retrieval, source-file integrity checks, and optional Verifier-backed Markdown transcript summaries.
+The Grand Chronology MCP Server provides a read-only Model Context Protocol interface for the Grand Chronology archive. It exposes structured tools and resources for archive search, metadata inspection, nullable Conversation ID retrieval and exact filtering, timestamp auditing, duplicate detection, bounded transcript retrieval, source-file integrity checks, optional Verifier-backed Markdown transcript summaries, and server metadata.
 
 The server is designed for AI-agent use. It gives agents a controlled project-specific interface instead of relying on unrestricted filesystem traversal, arbitrary SQL, or ad hoc parsing.
 
@@ -41,6 +41,18 @@ Package source:
 ```text
 src/gc_mcp_server
 ```
+
+## Internal Architecture
+
+Version `0.4.0` separates two internal concerns without changing the existing tool contract:
+
+| Module | Responsibility |
+| --- | --- |
+| `database.py` | Opens one SQLite connection per operation through a `mode=ro` file URI, enables `PRAGMA query_only`, executes application-owned parameterized queries, translates SQLite diagnostics, and closes the connection. |
+| `source_integrity.py` | Resolves transcript paths under `GC TEXT FILES`, computes SHA-256 and source metadata, compares source state with indexed metadata, and supplies safe paths for optional Verifier access. |
+| `index_store.py` | Remains the compatible service façade for validation, session selection, catalog operations, FTS5 search and classified fallback, excerpts, audits, and duplicate detection. Its `_all()` and `_one()` methods delegate to the database layer. |
+
+This release does not add connection pooling, persistent connections, write support, arbitrary SQL, query optimization, pagination, new filters, search-ranking changes, or response normalization.
 
 ## Data Sources
 
@@ -87,6 +99,12 @@ Run over stdio:
 
 ```bash
 python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py"
+```
+
+Run through the package module entry point from an installed package or with `src` on `PYTHONPATH`:
+
+```bash
+python3 -m gc_mcp_server
 ```
 
 Run from this directory:
@@ -253,7 +271,27 @@ The server exposes these resources:
 | `gc://index/schema` | SQLite index schema. |
 | `gc://index/metadata` | Index metadata as JSON. |
 | `gc://audit/timestamp-summary` | Timestamp convention summary as JSON. |
+| `gc://server/info` | Component, MCP SDK, transport, loopback host, read-only access mode, and configured limit metadata as JSON. |
 | `gc://session/{session}/metadata` | Metadata for an indexed session as JSON. |
+
+The registration contract is exactly 14 tools, six static resources, and one resource template. Version `0.4.0` adds only `gc://server/info`; the original 14 tools, five static resources, and session metadata resource template retain their prior names and schemas.
+
+## Server Metadata
+
+The read-only `gc://server/info` resource reports:
+
+| Field | Meaning |
+| --- | --- |
+| `server_name` | `Grand Chronology MCP Server`. |
+| `component_version` | The package version from `gc_mcp_server.__version__`. |
+| `mcp_sdk_version` | The installed `mcp` distribution version. This is distinct from the component version. |
+| `transport` | The transport supplied to `create_server()` and selected by the CLI. |
+| `default_transport` | `stdio`. |
+| `network_host` | `127.0.0.1`. |
+| `access_mode` | `read_only`. |
+| `limits` | The configured search, list, duplicate-group, duplicate-member, query-text, and excerpt limits from `Settings`. |
+
+The server does not alter FastMCP private attributes to report this information.
 
 ## Direct Retrieval Integrity
 
@@ -317,9 +355,17 @@ make check
 ```
 
 The check target verifies paths, documentation strings, Python compilation, Ruff lint, mypy type checks,
-unit tests, exact MCP tool/resource registration, clean-shutdown behavior, and a synthetic stdio MCP
-initialize/list/call exchange. MCP-specific tests skip when the `mcp` package is unavailable. The checks do
-not launch a persistent server, rebuild the SQLite index, or modify archived transcripts.
+database and source-integrity unit tests, both CLI entry points, exact MCP tool schemas and registrations,
+server metadata, clean-shutdown behavior, and a synthetic stdio MCP initialize/list/read-resource/call
+exchange. MCP-specific tests skip when the `mcp` package is unavailable. The checks do not launch a
+persistent server, rebuild the SQLite index, or modify archived transcripts.
+
+Useful direct entry-point checks are:
+
+```bash
+python3 run_gc_mcp_server.py --help
+PYTHONPATH=src python3 -m gc_mcp_server --help
+```
 
 ## Design Limits
 

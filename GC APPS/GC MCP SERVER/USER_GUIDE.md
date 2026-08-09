@@ -1,10 +1,10 @@
 # Grand Chronology MCP Server User Guide
 
-This guide applies to version `0.3.1`.
+This guide applies to version `0.4.0`.
 
 ## Purpose
 
-Use the Grand Chronology MCP Server when an AI client needs structured, read-only access to the Grand Chronology archive. The server is intended for search, metadata inspection, nullable Conversation ID retrieval and exact filtering, timestamp audits, duplicate checks, and optional Verifier-backed summaries.
+Use the Grand Chronology MCP Server when an AI client needs structured, read-only access to the Grand Chronology archive. The server is intended for search, metadata inspection, nullable Conversation ID retrieval and exact filtering, timestamp audits, duplicate checks, optional Verifier-backed summaries, and server metadata inspection.
 
 It is not a replacement for the canonical methodology, the Runner, the optional Verifier GUI, GC NLP, or the SQLite index builder.
 
@@ -38,6 +38,12 @@ For local MCP clients that use stdio:
 
 ```bash
 python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/run_gc_mcp_server.py"
+```
+
+An installed package, or a source checkout with `src` on `PYTHONPATH`, also supports:
+
+```bash
+python3 -m gc_mcp_server
 ```
 
 For clients that use Streamable HTTP:
@@ -145,6 +151,15 @@ The server is useful for questions such as:
 6. What is the assistant response to a specific prompt number in a specific session?
 7. If optional Verifier-backed analysis is requested, what advisory result does it return for an indexed Markdown transcript?
 8. Which indexed session has an exact canonical Conversation ID?
+9. Which component and MCP SDK versions are running, and which limits and transport are configured?
+
+## Server Information
+
+Read `gc://server/info` to inspect the server without querying transcript content. It reports the server name, Grand Chronology component version, installed MCP SDK version, configured transport, default transport, loopback host, access mode, and the limits taken from `Settings`.
+
+The `component_version` and `mcp_sdk_version` fields describe different software layers. Version `0.4.0` is the Grand Chronology component version; the independently reported SDK version remains the pinned `mcp==1.28.1` runtime distribution. The resource also confirms `stdio` as the default transport, `127.0.0.1` as the network host, and `read_only` as the access mode.
+
+The exact registration contract is 14 tools, six static resources, and one resource template. The only additive MCP interface change in version `0.4.0` is `gc://server/info`.
 
 ## Session Selectors
 
@@ -262,9 +277,19 @@ Run:
 make check
 ```
 
-The complete check runs Python compilation, Ruff, mypy, unit tests, exact tool/resource registration,
-clean-shutdown coverage, and a synthetic stdio initialize/list/call integration test. MCP-specific tests
-skip when `mcp` is unavailable. No check rebuilds or modifies the official SQLite index.
+The complete check runs Python compilation, Ruff, mypy, database and source-integrity unit tests, both CLI
+entry points, exact tool schemas and resource registration, server-metadata checks, clean-shutdown coverage,
+and a synthetic stdio initialize/list/read-resource/call integration test. MCP-specific tests skip when
+`mcp` is unavailable. No check rebuilds or modifies the official SQLite index.
+
+The internal `ReadOnlyIndexDatabase` and `SourceIntegrityChecker` classes separate connection handling and source-state checks from `IndexStore`. `IndexStore` remains the compatible façade used by the MCP server, so tool parameters, defaults, responses, bounds, fallback behavior, prompt parsing, and Verifier semantics remain unchanged.
+
+Direct entry-point validation:
+
+```bash
+python3 run_gc_mcp_server.py --help
+PYTHONPATH=src python3 -m gc_mcp_server --help
+```
 
 Before changing tool behavior, update:
 
