@@ -1,0 +1,40 @@
+{
+  "active_source_preserved": true,
+  "failed_evidence_directory_retained": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2",
+  "new_copies_required": true,
+  "order": 26,
+  "prior_failure": {
+    "evidence": {
+      "pass": false,
+      "reason": "one or both no-op controls exceeded effective-equivalence gates"
+    },
+    "reason": "two-control diagnostic no-op requalification failed",
+    "time_utc": "2026-08-13T23:23:46+00:00"
+  },
+  "prior_no_op_controls": [
+    {
+      "byte_count": 10003,
+      "native_effective_pass": true,
+      "package_effective_pass": false,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-a/no-op-control-a.xlsx",
+      "replicate": "a",
+      "save_count": 1,
+      "semantic_effective_pass": true,
+      "sha256": "a4545141ff1551e5cc3b6b11d8acc25148dec01716d29f672648ed6e2124d382"
+    },
+    {
+      "byte_count": 10003,
+      "native_effective_pass": true,
+      "package_effective_pass": false,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-b/no-op-control-b.xlsx",
+      "replicate": "b",
+      "save_count": 1,
+      "semantic_effective_pass": true,
+      "sha256": "58e97831e55d86d17044a6a0b4662b38df5d82e2aa067875acfb0d74e20ed6ff"
+    }
+  ],
+  "reason": "Both independent no-op controls preserved exact resolved cell text, package features, relationships, native widths, native row heights, wrapping, and native alignment. The source cells A1 and E2 are nonformula direct strings stored as OOXML t=str; Excel deterministically converted them to shared strings. The initial diagnostic classifier recognized only inlineStr-to-shared-string conversion, so its residual error was a bounded classifier omission rather than workbook divergence.",
+  "scope": "classifier correction for nonformula direct-string t=str to shared-string serialization",
+  "time_utc": "2026-08-13T23:25:56+00:00",
+  "treatment_created_or_saved_before_reassessment": false
+}

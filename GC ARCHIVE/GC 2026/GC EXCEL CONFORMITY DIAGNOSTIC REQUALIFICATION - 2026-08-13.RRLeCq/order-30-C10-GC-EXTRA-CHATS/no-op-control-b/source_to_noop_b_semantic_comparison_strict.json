@@ -1,0 +1,709 @@
+{
+  "authorized_differences": {
+    "body_row_heights": {},
+    "body_wrap_cells": [],
+    "column_widths": {
+      "A": 27.5,
+      "B": 11.6640625,
+      "C": 25.0,
+      "D": 30.0,
+      "E": 40.0,
+      "F": 43.33203125,
+      "G": 60.0
+    }
+  },
+  "errors": [
+    {
+      "candidate": {
+        "alignment": {
+          "horizontal": null,
+          "indent": 0.0,
+          "justifyLastLine": null,
+          "readingOrder": 0.0,
+          "relativeIndent": 0.0,
+          "shrink_to_fit": null,
+          "textRotation": 0,
+          "vertical": "top",
+          "wrap_text": true
+        },
+        "border": {
+          "bottom": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF000000",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "diagonal": null,
+          "diagonalDown": false,
+          "diagonalUp": false,
+          "horizontal": null,
+          "left": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "outline": true,
+          "right": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "top": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "vertical": null
+        },
+        "fill": {
+          "bg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "00000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "fg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FFFF0000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "type": "solid"
+        },
+        "font": {
+          "bold": true,
+          "charset": null,
+          "color": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FF000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "family": null,
+          "italic": false,
+          "name": "Helvetica Neue",
+          "outline": null,
+          "scheme": null,
+          "shadow": null,
+          "size": 10.0,
+          "strike": null,
+          "underline": null,
+          "vertAlign": null
+        },
+        "number_format": "@",
+        "protection": {
+          "hidden": false,
+          "locked": true
+        },
+        "quotePrefix": false
+      },
+      "cell": "E2",
+      "field": "nonauthorized_effective_style",
+      "source": {
+        "alignment": {
+          "horizontal": "general",
+          "indent": 0.0,
+          "justifyLastLine": null,
+          "readingOrder": 0.0,
+          "relativeIndent": 0.0,
+          "shrink_to_fit": null,
+          "textRotation": 0,
+          "vertical": "top",
+          "wrap_text": true
+        },
+        "border": {
+          "bottom": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF000000",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "diagonal": null,
+          "diagonalDown": false,
+          "diagonalUp": false,
+          "horizontal": null,
+          "left": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "outline": true,
+          "right": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "top": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "vertical": null
+        },
+        "fill": {
+          "bg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "00000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "fg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FFFF0000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "type": "solid"
+        },
+        "font": {
+          "bold": true,
+          "charset": null,
+          "color": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FF000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "family": null,
+          "italic": false,
+          "name": "Helvetica Neue",
+          "outline": null,
+          "scheme": null,
+          "shadow": null,
+          "size": 10.0,
+          "strike": null,
+          "underline": null,
+          "vertAlign": null
+        },
+        "number_format": "@",
+        "protection": {
+          "hidden": false,
+          "locked": true
+        },
+        "quotePrefix": false
+      }
+    },
+    {
+      "candidate": {
+        "alignment": {
+          "horizontal": null,
+          "indent": 0.0,
+          "justifyLastLine": null,
+          "readingOrder": 0.0,
+          "relativeIndent": 0.0,
+          "shrink_to_fit": null,
+          "textRotation": 0,
+          "vertical": "top",
+          "wrap_text": true
+        },
+        "border": {
+          "bottom": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF000000",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "diagonal": null,
+          "diagonalDown": false,
+          "diagonalUp": false,
+          "horizontal": null,
+          "left": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "outline": true,
+          "right": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "top": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "vertical": null
+        },
+        "fill": {
+          "bg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "00000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "fg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FFFF0000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "type": "solid"
+        },
+        "font": {
+          "bold": true,
+          "charset": null,
+          "color": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FF000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "family": null,
+          "italic": false,
+          "name": "Helvetica Neue",
+          "outline": null,
+          "scheme": null,
+          "shadow": null,
+          "size": 10.0,
+          "strike": null,
+          "underline": null,
+          "vertAlign": null
+        },
+        "number_format": "@",
+        "protection": {
+          "hidden": false,
+          "locked": true
+        },
+        "quotePrefix": false
+      },
+      "cell": "F2",
+      "field": "nonauthorized_effective_style",
+      "source": {
+        "alignment": {
+          "horizontal": "general",
+          "indent": 0.0,
+          "justifyLastLine": null,
+          "readingOrder": 0.0,
+          "relativeIndent": 0.0,
+          "shrink_to_fit": null,
+          "textRotation": 0,
+          "vertical": "top",
+          "wrap_text": true
+        },
+        "border": {
+          "bottom": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF000000",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "diagonal": null,
+          "diagonalDown": false,
+          "diagonalUp": false,
+          "horizontal": null,
+          "left": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "outline": true,
+          "right": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "top": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "vertical": null
+        },
+        "fill": {
+          "bg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "00000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "fg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FFFF0000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "type": "solid"
+        },
+        "font": {
+          "bold": true,
+          "charset": null,
+          "color": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FF000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "family": null,
+          "italic": false,
+          "name": "Helvetica Neue",
+          "outline": null,
+          "scheme": null,
+          "shadow": null,
+          "size": 10.0,
+          "strike": null,
+          "underline": null,
+          "vertAlign": null
+        },
+        "number_format": "@",
+        "protection": {
+          "hidden": false,
+          "locked": true
+        },
+        "quotePrefix": false
+      }
+    },
+    {
+      "candidate": {
+        "alignment": {
+          "horizontal": null,
+          "indent": 0.0,
+          "justifyLastLine": null,
+          "readingOrder": 0.0,
+          "relativeIndent": 0.0,
+          "shrink_to_fit": null,
+          "textRotation": 0,
+          "vertical": "top",
+          "wrap_text": true
+        },
+        "border": {
+          "bottom": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF000000",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "diagonal": null,
+          "diagonalDown": false,
+          "diagonalUp": false,
+          "horizontal": null,
+          "left": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "outline": true,
+          "right": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "top": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "vertical": null
+        },
+        "fill": {
+          "bg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "00000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "fg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FFFF0000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "type": "solid"
+        },
+        "font": {
+          "bold": true,
+          "charset": null,
+          "color": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FF000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "family": null,
+          "italic": false,
+          "name": "Helvetica Neue",
+          "outline": null,
+          "scheme": null,
+          "shadow": null,
+          "size": 10.0,
+          "strike": null,
+          "underline": null,
+          "vertAlign": null
+        },
+        "number_format": "General",
+        "protection": {
+          "hidden": false,
+          "locked": true
+        },
+        "quotePrefix": false
+      },
+      "cell": "G2",
+      "field": "nonauthorized_effective_style",
+      "source": {
+        "alignment": {
+          "horizontal": "general",
+          "indent": 0.0,
+          "justifyLastLine": null,
+          "readingOrder": 0.0,
+          "relativeIndent": 0.0,
+          "shrink_to_fit": null,
+          "textRotation": 0,
+          "vertical": "top",
+          "wrap_text": true
+        },
+        "border": {
+          "bottom": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF000000",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "diagonal": null,
+          "diagonalDown": false,
+          "diagonalUp": false,
+          "horizontal": null,
+          "left": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF0000FF",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "outline": true,
+          "right": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "top": {
+            "color": {
+              "auto": "Values must be of type <class 'bool'>",
+              "indexed": "Values must be of type <class 'int'>",
+              "rgb": "FF00FF00",
+              "theme": "Values must be of type <class 'int'>",
+              "tint": 0.0,
+              "type": "rgb"
+            },
+            "style": "thin"
+          },
+          "vertical": null
+        },
+        "fill": {
+          "bg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "00000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "fg": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FFFF0000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "type": "solid"
+        },
+        "font": {
+          "bold": true,
+          "charset": null,
+          "color": {
+            "auto": "Values must be of type <class 'bool'>",
+            "indexed": "Values must be of type <class 'int'>",
+            "rgb": "FF000000",
+            "theme": "Values must be of type <class 'int'>",
+            "tint": 0.0,
+            "type": "rgb"
+          },
+          "family": null,
+          "italic": false,
+          "name": "Helvetica Neue",
+          "outline": null,
+          "scheme": null,
+          "shadow": null,
+          "size": 10.0,
+          "strike": null,
+          "underline": null,
+          "vertAlign": null
+        },
+        "number_format": "General",
+        "protection": {
+          "hidden": false,
+          "locked": true
+        },
+        "quotePrefix": false
+      }
+    }
+  ],
+  "formula_count": 0,
+  "native_serialization_normalizations": {
+    "empty_border_side_elements": 12,
+    "escaped_date_format_literals": 0,
+    "font_family_default": 8
+  },
+  "pass": false,
+  "stored_formula_error_count": 0
+}

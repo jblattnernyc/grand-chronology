@@ -1,0 +1,26 @@
+{
+  "notes": "Reviewed the complete native Excel A1:G2 used range. The title and all seven headers are visible and unclipped. The worksheet intentionally contains no body rows; no body data, wrapping test, or AutoFit result was fabricated. Black formatting below and outside the two-row used range is preserved background, not missing content.",
+  "reviewer": "Codex direct native Excel screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [],
+    "max_lengths": {
+      "NOTES": 0,
+      "TOPIC": 0
+    },
+    "reasons": [
+      "user-mandated largest-package, conditional-representative, or order-1 visual review"
+    ],
+    "required": true,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 152275,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/treatment-attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "96d0346d2e5db64b1c0eac81f26347251d7dee4b0f147538406db8c595390079"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T23:30:43+00:00"
+}

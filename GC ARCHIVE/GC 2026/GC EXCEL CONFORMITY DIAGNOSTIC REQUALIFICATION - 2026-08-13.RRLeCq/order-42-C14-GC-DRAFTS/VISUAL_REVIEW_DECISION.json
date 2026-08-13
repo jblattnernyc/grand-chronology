@@ -1,0 +1,69 @@
+{
+  "notes": "Reviewed the complete native A1:E7 used range at 60 percent zoom, including all headers, every body row, the full long Notes cells E3 and E5:E7, and the 409.6-, 210-, and 306-point tall rows. Text remains visible within the intended cells; no clipping, hidden or incomplete Notes content, awkward wrapping, unexpected blank worksheet, or unexplained height was observed.",
+  "reviewer": "Codex direct native Excel screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [
+      {
+        "cell": "E3",
+        "length": 535,
+        "reason": "long value",
+        "semantic": "NOTES"
+      },
+      {
+        "cell": "E5",
+        "length": 1999,
+        "reason": "long value",
+        "semantic": "NOTES"
+      },
+      {
+        "cell": "E6",
+        "length": 1041,
+        "reason": "long value",
+        "semantic": "NOTES"
+      },
+      {
+        "cell": "E7",
+        "length": 1497,
+        "reason": "long value",
+        "semantic": "NOTES"
+      }
+    ],
+    "max_lengths": {
+      "NOTES": 1999,
+      "TOPIC": 32
+    },
+    "reasons": [
+      "user-mandated largest-package, conditional-representative, or order-1 visual review",
+      "long TOPIC or NOTES value",
+      "unusually tall body row"
+    ],
+    "required": true,
+    "tall_rows": [
+      {
+        "height": 409.6,
+        "reason": "unusually tall AutoFit result",
+        "row": 5
+      },
+      {
+        "height": 210.0,
+        "reason": "unusually tall AutoFit result",
+        "row": 6
+      },
+      {
+        "height": 306.0,
+        "reason": "unusually tall AutoFit result",
+        "row": 7
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "byte_count": 273704,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/treatment-attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "19e482577407db98272ba2f445fb89215b67dcd225b70a33e36a11fc4f4b2e57"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T23:43:10+00:00"
+}

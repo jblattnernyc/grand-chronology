@@ -1,0 +1,41 @@
+{
+  "notes": "Reviewed all four native Excel captures spanning A1:F42. The title, every header, all TOPIC values, all populated FILE NAME values, the complete long NOTES entries in F33:F35, and all AutoFit-changed rows are visible. No clipping, hidden or incomplete Notes text, unauthorized wrapping, extreme height, unexpected blank used-range area, or content outside A1:F42 was observed.",
+  "reviewer": "Codex direct native Excel screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [],
+    "max_lengths": {
+      "NOTES": 269,
+      "TOPIC": 28
+    },
+    "reasons": [
+      "user-mandated largest-package, conditional-representative, or order-1 visual review"
+    ],
+    "required": true,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 272863,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "03146e7e31a11abc2f76c5ac638525eb5b245d473a55e76629e5f53e4096ccb4"
+    },
+    {
+      "byte_count": 246424,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/native-visual/visual-02-row-13.png",
+      "sha256": "25e4e7591fdbf1496c71fedb0d8706afcf6c923041736cab6e51c9a69b16539e"
+    },
+    {
+      "byte_count": 219093,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/native-visual/visual-03-row-23.png",
+      "sha256": "a79a90a645049c9cbc12fec5d91cba463cf015fac10c0a6b28f389de999957b7"
+    },
+    {
+      "byte_count": 191056,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/native-visual/visual-04-row-33.png",
+      "sha256": "ac15c6092623de6a6bc8b38bff26d83c3b02d294e54f34d70fd694a0b3211a65"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T23:33:40+00:00"
+}

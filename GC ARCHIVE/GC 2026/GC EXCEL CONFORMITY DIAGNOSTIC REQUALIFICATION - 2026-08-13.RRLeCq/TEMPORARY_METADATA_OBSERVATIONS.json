@@ -1,0 +1,884 @@
+{
+  "allowed_capture_only_attributes": [
+    "com.apple.decmpfs",
+    "com.apple.lastuseddate#PS",
+    "com.apple.provenance",
+    "com.apple.quarantine"
+  ],
+  "repair_or_normalization_performed": false,
+  "unexpected_temporary_attributes": [],
+  "workbooks": [
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTE3OTs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTE3OTs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "hFF+agAAAADz4oY4AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTE3OTs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTE5Mzs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "yFF+agAAAACb0Bo2AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTFjYjtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "0lF+agAAAACmKE8rAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTFlMTs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "6lF+agAAAACxwKUBAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-controller-retry-2/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "81F+agAAAABTbj8uAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTI4ZTs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTI4ZTs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "nVJ+agAAAACqLnIgAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTI4ZTs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTJhYzs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "tVJ+agAAAACqG6U1AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "v1J+agAAAACs5OolAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTJjZTs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "11J+agAAAAADjtUnAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "4VJ+agAAAACxgBESAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTJmMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "+FJ+agAAAAAtDoA7AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTJmYztNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "A1N+agAAAAC5jB8LAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-26-C09-GC-MATH-analytical-reassessment-1/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "A1N+agAAAAC5jB8LAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 26,
+      "path": "GC TEXT FILES/GC GPT-5.6/GC MATH/GC MATH.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTMzMjs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTMzMjs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "PFN+agAAAADYXPsIAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTMzMjs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTM0Mjs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "S1N+agAAAAD++y05AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "VVN+agAAAAAzRI8uAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTM1Yzs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "ZVN+agAAAACcJykEAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTM2ODtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "blN+agAAAACh5sU5AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTM3NTs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "fVN+agAAAAAJ7LwpAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "h1N+agAAAAAcSQArAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-30-C10-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "h1N+agAAAAAcSQArAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 30,
+      "path": "GC TEXT FILES/GC GPT-5.6/GC EXTRA CHATS/GC EXTRA CHATS.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlNTNiMDs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlNTNiMDs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "u1N+agAAAAD77WkkAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTNiMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlNTNjYzs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "1VN+agAAAADNYYocAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTNkODtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "31N+agAAAADB3yYUAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlNTNmMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "+1N+agAAAADNGE4SAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTNmZTtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "BlR+agAAAAAJ3sImAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlNTQxNzs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "IVR+agAAAAAob/0lAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTQyNTtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "LFR+agAAAADCgqsEAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-34-C03-EARLY-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "LFR+agAAAADCgqsEAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 34,
+      "path": "GC TEXT FILES/GC GPT-4/EARLY EXTRA CHATS/EARLY EXTRA CHATS.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTQ1Yjs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTQ1Yjs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "ZlR+agAAAAC60YEhAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTQ1Yjs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTQ3Yjs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "k1R+agAAAABzaCIAAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "nFR+agAAAADmEGs5AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTRiMTs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "vVR+agAAAACi44IzAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTRjMDtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "x1R+agAAAADsMYgrAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTRkYzs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "5lR+agAAAADvJUwjAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTRlYTtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "8FR+agAAAAAeVzE1AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-38-C04-EARLY-COSMIC-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "8FR+agAAAAAeVzE1AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 38,
+      "path": "GC TEXT FILES/GC GPT-4/EARLY COSMIC CHATS/EARLY COSMIC CHATS DIRECTORY.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTU2Njs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTU2Njs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "dVV+agAAAADWGu4sAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTU2Njs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTU4Mjs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "l1V+agAAAADYyfc3AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTU5YTtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "oVV+agAAAAB3DektAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTVhZjs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "v1V+agAAAABsuCIVAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "yVV+agAAAAARGa8IAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTVkNjs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "3lV+agAAAABe7CcxAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTVlMjtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "6VV+agAAAADdYIcEAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-39-C06-EXTRA-CHATS-DIRECTORY/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "6VV+agAAAADdYIcEAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 39,
+      "path": "GC TEXT FILES/GC GPT-4/EXTRA CHATS DIRECTORY/EXTRA CHATS DIRECTORY.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTYxYTs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTYxYTs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "JFZ+agAAAACd9xwjAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTYxYTs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTYyYjs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "NFZ+agAAAACEeVIlAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTYzNztNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-a",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/no-op-control-a/no-op-control-a.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "PlZ+agAAAABYZi8aAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTY0NTs7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "UVZ+agAAAAC51IQyAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTY1NDtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "no-op-control-b",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/no-op-control-b/no-op-control-b.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "W1Z+agAAAAB0SBkqAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTY2Mzs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "a1Z+agAAAABK92A0AAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlNTY2ZjtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "dlZ+agAAAAAcaZYIAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY DIAGNOSTIC REQUALIFICATION - 2026-08-13.RRLeCq/order-42-C14-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "dlZ+agAAAAAcaZYIAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 42,
+      "path": "GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/GC DRAFTS.xlsx"
+    }
+  ]
+}
