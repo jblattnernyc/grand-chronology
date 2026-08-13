@@ -1,0 +1,51 @@
+{
+  "notes": "All six overlapping native screenshots were inspected and together cover the complete used range A1:E61, every header, every body row, and the largest C02 package. All TOPIC, date, timestamp, generated-title, and file-name entries are legible; no long value is clipped or hidden. Wrapping and row heights are visually appropriate, with no incomplete text, unauthorized wrapping, unexplained extreme height or blank content, content outside A1:E61, or visible task pane.",
+  "reviewer": "Codex direct native screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [],
+    "max_lengths": {
+      "NOTES": 0,
+      "TOPIC": 26
+    },
+    "reasons": [
+      "user-mandated largest-package, conditional-representative, or order-1 visual review"
+    ],
+    "required": true,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 301753,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-11-C02-EARLY-GPT-4-DIRECTORY/attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "29717a92d7e39e3a21f8cc89baa1ad51bbe687d8289bf69a4172095c1e2a5440"
+    },
+    {
+      "byte_count": 275769,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-11-C02-EARLY-GPT-4-DIRECTORY/attempt-1/native-visual/visual-02-row-13.png",
+      "sha256": "acdc3ae0ac6929c08685eebbba1297884ca7309881cf380f0d8b9a5dc2749c04"
+    },
+    {
+      "byte_count": 250917,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-11-C02-EARLY-GPT-4-DIRECTORY/attempt-1/native-visual/visual-03-row-23.png",
+      "sha256": "3bf371a2db45bd12e2b2cf1d49a60b16cb4539083060dd823439aeee56ee247d"
+    },
+    {
+      "byte_count": 225570,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-11-C02-EARLY-GPT-4-DIRECTORY/attempt-1/native-visual/visual-04-row-33.png",
+      "sha256": "f46da8583cf33de183f80b84c88bab7670b4095d06682e6dfaaa0c13112d98a3"
+    },
+    {
+      "byte_count": 199893,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-11-C02-EARLY-GPT-4-DIRECTORY/attempt-1/native-visual/visual-05-row-43.png",
+      "sha256": "0fee7082611a6da5923805681199374ae16a19bdf44f1f04c73947de7c3e10f4"
+    },
+    {
+      "byte_count": 174731,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-11-C02-EARLY-GPT-4-DIRECTORY/attempt-1/native-visual/visual-06-row-53.png",
+      "sha256": "d8990538f6bd49950c9bcfc82cbc79a73a254287107d9f201fd8f5f3f6e62d4c"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T22:06:03+00:00"
+}

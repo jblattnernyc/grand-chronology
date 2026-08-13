@@ -1,0 +1,230 @@
+{
+  "active_sources_preserved": true,
+  "active_workbook_replacement_performed": false,
+  "attempts_used": 29,
+  "cohort_qualification": {
+    "C01": {
+      "representative": null,
+      "serialization_envelope": {
+        "added_parts": [
+          "docProps/app.xml",
+          "docProps/core.xml"
+        ],
+        "changed_parts": [
+          "[Content_Types].xml",
+          "_rels/.rels",
+          "xl/_rels/workbook.xml.rels",
+          "xl/sharedStrings.xml",
+          "xl/styles.xml",
+          "xl/theme/theme1.xml",
+          "xl/workbook.xml",
+          "xl/worksheets/sheet1.xml"
+        ],
+        "removed_parts": []
+      },
+      "status": "QUALIFIED"
+    },
+    "C02": {
+      "representative": null,
+      "serialization_envelope": {
+        "added_parts": [
+          "docProps/app.xml",
+          "docProps/core.xml"
+        ],
+        "changed_parts": [
+          "[Content_Types].xml",
+          "_rels/.rels",
+          "xl/_rels/workbook.xml.rels",
+          "xl/sharedStrings.xml",
+          "xl/styles.xml",
+          "xl/theme/theme1.xml",
+          "xl/workbook.xml",
+          "xl/worksheets/sheet1.xml"
+        ],
+        "removed_parts": []
+      },
+      "status": "QUALIFIED"
+    },
+    "C03": {
+      "representative": "GC TEXT FILES/GC GPT-4/EARLY EXTRA CHATS/EARLY EXTRA CHATS.xlsx",
+      "serialization_envelope": null,
+      "status": "BLOCKED BY REPRESENTATIVE NO-OP FAILURE"
+    },
+    "C04": {
+      "representative": "GC TEXT FILES/GC GPT-4/EARLY COSMIC CHATS/EARLY COSMIC CHATS DIRECTORY.xlsx",
+      "serialization_envelope": null,
+      "status": "BLOCKED BY REPRESENTATIVE NO-OP FAILURE"
+    },
+    "C05": {
+      "representative": "GC TEXT FILES/GC GPT-4/EARLY TEST DIRECTORY/EARLY TEST DIRECTORY.xlsx",
+      "serialization_envelope": {
+        "added_parts": [
+          "docProps/app.xml",
+          "docProps/core.xml"
+        ],
+        "changed_parts": [
+          "[Content_Types].xml",
+          "_rels/.rels",
+          "xl/_rels/workbook.xml.rels",
+          "xl/sharedStrings.xml",
+          "xl/styles.xml",
+          "xl/theme/theme1.xml",
+          "xl/workbook.xml",
+          "xl/worksheets/sheet1.xml"
+        ],
+        "removed_parts": []
+      },
+      "status": "QUALIFIED"
+    },
+    "C06": {
+      "representative": "GC TEXT FILES/GC GPT-4/EXTRA CHATS DIRECTORY/EXTRA CHATS DIRECTORY.xlsx",
+      "serialization_envelope": null,
+      "status": "BLOCKED BY REPRESENTATIVE NO-OP FAILURE"
+    },
+    "C07": {
+      "representative": "GC TEXT FILES/GC GPT-5.4/GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS/GC PROTOCOL ERRORS.xlsx",
+      "serialization_envelope": {
+        "added_parts": [
+          "docProps/app.xml",
+          "docProps/core.xml"
+        ],
+        "changed_parts": [
+          "[Content_Types].xml",
+          "_rels/.rels",
+          "xl/_rels/workbook.xml.rels",
+          "xl/sharedStrings.xml",
+          "xl/styles.xml",
+          "xl/theme/theme1.xml",
+          "xl/workbook.xml",
+          "xl/worksheets/sheet1.xml"
+        ],
+        "removed_parts": []
+      },
+      "status": "QUALIFIED"
+    },
+    "C08": {
+      "representative": null,
+      "serialization_envelope": {
+        "added_parts": [
+          "docProps/app.xml",
+          "docProps/core.xml"
+        ],
+        "changed_parts": [
+          "[Content_Types].xml",
+          "_rels/.rels",
+          "xl/_rels/workbook.xml.rels",
+          "xl/sharedStrings.xml",
+          "xl/styles.xml",
+          "xl/theme/theme1.xml",
+          "xl/workbook.xml",
+          "xl/worksheets/sheet1.xml"
+        ],
+        "removed_parts": []
+      },
+      "status": "QUALIFIED"
+    },
+    "C09": {
+      "representative": "GC TEXT FILES/GC GPT-5.6/GC MATH/GC MATH.xlsx",
+      "serialization_envelope": null,
+      "status": "BLOCKED BY REPRESENTATIVE NO-OP FAILURE"
+    },
+    "C10": {
+      "representative": "GC TEXT FILES/GC GPT-5.6/GC EXTRA CHATS/GC EXTRA CHATS.xlsx",
+      "serialization_envelope": null,
+      "status": "BLOCKED BY REPRESENTATIVE NO-OP FAILURE"
+    },
+    "C13": {
+      "representative": "GC TEXT FILES/GC GPT-OSS-20B/GC EXTRA CHATS/GC EXTRA CHATS.xlsx",
+      "serialization_envelope": {
+        "added_parts": [
+          "docProps/app.xml",
+          "docProps/core.xml"
+        ],
+        "changed_parts": [
+          "[Content_Types].xml",
+          "_rels/.rels",
+          "xl/_rels/workbook.xml.rels",
+          "xl/sharedStrings.xml",
+          "xl/styles.xml",
+          "xl/theme/theme1.xml",
+          "xl/workbook.xml",
+          "xl/worksheets/sheet1.xml"
+        ],
+        "removed_parts": []
+      },
+      "status": "QUALIFIED"
+    },
+    "C14": {
+      "representative": "GC TEXT FILES/GC GPT-OSS-20B/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/GC DRAFTS.xlsx",
+      "serialization_envelope": null,
+      "status": "BLOCKED BY REPRESENTATIVE NO-OP FAILURE"
+    }
+  },
+  "counts": {
+    "blocked": 6,
+    "failed": 6,
+    "passed": 29,
+    "unprocessed": 0
+  },
+  "excel_closed": true,
+  "git_index_clean": true,
+  "git_status_only_new_untracked_campaign_folder": true,
+  "lock_files": [],
+  "no_op_control_saves": 9,
+  "order_1_repeated_from_fresh_active_source_copies": true,
+  "post_report_repository_confirmation": {
+    "actions": {
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+      "status": "completed",
+      "url": "https://github.com/jblattnernyc/grand-chronology-private/actions/runs/31728610455",
+      "workflowName": "Grand Chronology checks"
+    },
+    "branch": "main",
+    "cached_diff_rc": 0,
+    "diff_rc": 0,
+    "head": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "hook_executable": true,
+    "hook_hash": "e8e5829f580504cd02cf25865fb989d9154e266b",
+    "hook_tree": "100755 blob e8e5829f580504cd02cf25865fb989d9154e266b\t.githooks/pre-push",
+    "hooks_path": ".githooks",
+    "live_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "local_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "status_entries": [
+      "?? GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/"
+    ]
+  },
+  "preexisting_archive_transcripts_public_preserved": true,
+  "prior_evidence_directories_preserved": true,
+  "repository": {
+    "actions": {
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+      "status": "completed",
+      "url": "https://github.com/jblattnernyc/grand-chronology-private/actions/runs/31728610455",
+      "workflowName": "Grand Chronology checks"
+    },
+    "branch": "main",
+    "cached_diff_rc": 0,
+    "diff_rc": 0,
+    "head": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "hook_executable": true,
+    "hook_hash": "e8e5829f580504cd02cf25865fb989d9154e266b",
+    "hook_tree": "100755 blob e8e5829f580504cd02cf25865fb989d9154e266b\t.githooks/pre-push",
+    "hooks_path": ".githooks",
+    "live_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "local_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "status_entries": [
+      "?? GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/"
+    ]
+  },
+  "retries_used": 0,
+  "status": "COMPLETE WITH CONTROLLED FAILURES AND BLOCKED COHORT MEMBERS — STOPPED BEFORE ACTIVE-WORKBOOK REPLACEMENT DECISION",
+  "time_utc": "2026-08-13T22:22:56+00:00",
+  "total_native_excel_saves": 38,
+  "tracked_files_modified": false,
+  "treatment_saves": 29,
+  "workspace_retained": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr"
+}

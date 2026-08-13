@@ -1,0 +1,33 @@
+{
+  "notes": "Complete native used range A1:E5 inspected at 60% zoom. The 101-character TOPIC in A5 is fully visible across four wrapped lines within the 56-point AutoFit row. Every title, header, body value, and file name is visible; other body columns remain unwrapped. No clipping, hidden or incomplete text, unauthorized wrapping, unexpected blank content, content outside A1:E5, or task pane is visible.",
+  "reviewer": "Codex direct native screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [
+      {
+        "cell": "A5",
+        "length": 101,
+        "reason": "long value",
+        "semantic": "TOPIC"
+      }
+    ],
+    "max_lengths": {
+      "NOTES": 0,
+      "TOPIC": 101
+    },
+    "reasons": [
+      "long TOPIC or NOTES value"
+    ],
+    "required": true,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 162575,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-03-C01-GC-AI/attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "35e2468d830b124585b8166d214577acf127db9cb016b293f1e6817719adcfc6"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T22:01:15+00:00"
+}

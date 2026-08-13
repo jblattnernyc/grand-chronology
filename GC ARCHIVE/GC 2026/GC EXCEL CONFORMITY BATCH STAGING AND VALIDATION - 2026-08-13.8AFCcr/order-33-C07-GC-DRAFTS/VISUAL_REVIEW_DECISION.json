@@ -1,0 +1,33 @@
+{
+  "notes": "Complete native used range A1:F3 inspected at 60% zoom. The long NOTES narrative in F3 is fully visible through its final word, workflow; its native AutoFit height exposes all wrapped lines. All other fields are legible and wrapping is appropriate. No clipping, hidden or incomplete Notes, unexplained extreme height or blank content, content outside A1:F3, or visible task pane is present.",
+  "reviewer": "Codex direct native screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [
+      {
+        "cell": "F3",
+        "length": 534,
+        "reason": "long value",
+        "semantic": "NOTES"
+      }
+    ],
+    "max_lengths": {
+      "NOTES": 534,
+      "TOPIC": 8
+    },
+    "reasons": [
+      "long TOPIC or NOTES value"
+    ],
+    "required": true,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 165803,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-33-C07-GC-DRAFTS/attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "9d4b1b08b36a2908225270881dbade180ceecf05937b41453ef5909500bb918c"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T22:17:15+00:00"
+}

@@ -1,0 +1,31 @@
+{
+  "notes": "Both native screenshots were inspected, covering the complete used range A1:E17 and all changed-height rows. The title, five headers, every body value, and every file name are visible. TOPIC wrapping is confined to column A; all rows are legible without clipping, incomplete text, unauthorized wrapping, unexplained extreme height or blank content, content outside A1:E17, or a visible task pane.",
+  "reviewer": "Codex direct native screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [],
+    "max_lengths": {
+      "NOTES": 0,
+      "TOPIC": 13
+    },
+    "reasons": [
+      "user-mandated largest-package, conditional-representative, or order-1 visual review"
+    ],
+    "required": true,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 179096,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-04-C01-GC-EXPERIMENTAL/attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "03ab9e1d67c8a4562640617c45194d5563824e91d1bb5675494ac541e808feef"
+    },
+    {
+      "byte_count": 162263,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-04-C01-GC-EXPERIMENTAL/attempt-1/native-visual/visual-02-row-13.png",
+      "sha256": "61a2ef4d931b87f409b4bce31b4d058c44f221af5660748e66217ef2334269ec"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T22:02:07+00:00"
+}

@@ -1,0 +1,26 @@
+{
+  "notes": "Complete native used range A1:E10 inspected at 60% zoom. Title and all five headers are legible; all body rows and values are visible. The long TOPIC value in row 8 wraps within column A and the 42-point AutoFit height exposes every line. DATE, TIMESTAMP, title, and file-name bodies remain unwrapped as authorized. No clipping, hidden or incomplete text, unauthorized wrapping, unexplained blank content, content outside A1:E10, or task pane is visible.",
+  "reviewer": "Codex direct native screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [],
+    "max_lengths": {
+      "NOTES": 0,
+      "TOPIC": 60
+    },
+    "reasons": [
+      "user-mandated largest-package, conditional-representative, or order-1 visual review"
+    ],
+    "required": true,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 173564,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY BATCH STAGING AND VALIDATION - 2026-08-13.8AFCcr/order-01-C01-GC-GPT-4-1-AI/attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "9538be24381d77046f3d5050d11034ba00513fc693e26328d6f899e8d0f766ba"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-13T21:59:35+00:00"
+}

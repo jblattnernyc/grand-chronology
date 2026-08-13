@@ -1,0 +1,32 @@
+{
+  "package_errors": [],
+  "raw_evidence_retained": true,
+  "reason": "source-to-no-op native serialization exceeded the permitted semantic/package envelope",
+  "retry_permitted": false,
+  "scope": "conditional representative no-op control",
+  "semantic_errors": [
+    {
+      "candidate": {
+        "collapsed": false,
+        "height": 409.6,
+        "hidden": false,
+        "outlineLevel": 0,
+        "thickBottom": false,
+        "thickTop": false
+      },
+      "field": "no_op_row_property",
+      "row": 5,
+      "source": {
+        "collapsed": false,
+        "height": 410.0,
+        "hidden": false,
+        "outlineLevel": 0,
+        "thickBottom": false,
+        "thickTop": false
+      }
+    }
+  ],
+  "status": "FAILED",
+  "time_utc": "2026-08-13T22:21:43+00:00",
+  "treatment_created_or_opened": false
+}
