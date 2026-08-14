@@ -1,0 +1,3 @@
+# Residual Campaign Protocol
+
+This campaign processes exactly orders 27, 28, 29, 35, 36, and 37 in that order. Each workbook receives an unopened source-reference copy, an independent native no-save source-baseline copy, and a fresh treatment copy. No new no-op save is performed. The exact C09 and C03 package envelopes requalified by the retained diagnostic campaign are controlling. A member is accepted only when it exhibits the same applicable raw serialization pattern, preserves resolved text and all nonauthorized semantics, and proves native effective equivalence. Microsoft Excel through external AppleScript is the sole authoring mechanism. No active replacement, Git staging, commit, or push is authorized.

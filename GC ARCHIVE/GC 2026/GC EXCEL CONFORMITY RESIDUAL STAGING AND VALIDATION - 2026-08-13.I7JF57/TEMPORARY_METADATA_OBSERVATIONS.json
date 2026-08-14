@@ -1,0 +1,570 @@
+{
+  "allowed_capture_only_attributes": [
+    "com.apple.decmpfs",
+    "com.apple.lastuseddate#PS",
+    "com.apple.provenance",
+    "com.apple.quarantine"
+  ],
+  "repair_or_normalization_performed": false,
+  "unexpected_temporary_attributes": [],
+  "workbooks": [
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGRkNDs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGRkNDs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "441+agAAAAAfTI4ZAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGRkNDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGRmMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "+Y1+agAAAADTXP8xAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGRmZDtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "BI5+agAAAABaaG4UAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_classifier_reassessment",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "BI5+agAAAABaaG4UAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_visual_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "BI5+agAAAABaaG4UAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_campaign_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "BI5+agAAAABaaG4UAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 27,
+      "path": "GC TEXT FILES/GC GPT-5.6/GC AI/GC AI.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGViNjs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGViNjs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "wo5+agAAAAAMvc4PAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGViNjs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGVkMDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "3Y5+agAAAAAJd+wAAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGVlMDtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "545+agAAAACA98MhAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "545+agAAAACA98MhAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_visual_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "545+agAAAACA98MhAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_campaign_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "545+agAAAACA98MhAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 28,
+      "path": "GC TEXT FILES/GC GPT-5.6/GC QUANTUM/GC QUANTUM.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGYzNTs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGYzNTs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "QY9+agAAAAAkon8QAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGYzNTs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGY0ZTs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "Wo9+agAAAAArGVoGAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGY1ZDtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "ZI9+agAAAADhEPkmAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "ZI9+agAAAADhEPkmAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_visual_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "ZI9+agAAAADhEPkmAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-29-C09-GC-TECHNOLOGY/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_campaign_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "ZI9+agAAAADhEPkmAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 29,
+      "path": "GC TEXT FILES/GC GPT-5.6/GC TECHNOLOGY/GC TECHNOLOGY.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOGY5Mzs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOGY5Mzs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "n49+agAAAADB9GYRAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGY5Mzs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOGZhNjs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "sY9+agAAAADkzG4MAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGZiNDtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "u49+agAAAAA8pXQsAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "u49+agAAAAA8pXQsAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_visual_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "u49+agAAAAA8pXQsAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-35-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_campaign_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "u49+agAAAAA8pXQsAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 35,
+      "path": "GC TEXT FILES/GC GPT-4.1/GC EXTRA CHATS/GC EXTRA CHATS.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOGZlYjs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOGZlYjs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "9Y9+agAAAAChkjwUAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOGZlYjs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOGZmZDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "B5B+agAAAADCrfAuAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOTAwYjtNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "EpB+agAAAABD4bAXAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "EpB+agAAAABD4bAXAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_visual_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "EpB+agAAAABD4bAXAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_campaign_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "EpB+agAAAABD4bAXAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 36,
+      "path": "GC TEXT FILES/GC GPT-5.4/GC EXTRA CHATS/GC EXTRA CHATS.xlsx"
+    },
+    {
+      "observations": [
+        {
+          "artifact": "source-reference-unopened",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/source-reference-UNOPENED.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOTA0Mjs7"
+          }
+        },
+        {
+          "artifact": "native-source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOTA0Mjs7"
+          }
+        },
+        {
+          "artifact": "source-baseline",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/native-source-baseline/native-source-baseline.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "TJB+agAAAADR4x4jAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOTA0Mjs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_fresh_copy",
+          "xattrs_base64": {
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4MTs2YTdlOTA1NDs7"
+          }
+        },
+        {
+          "artifact": "treatment-attempt-1",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_exactly_one_excel_save",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "X5B+agAAAACoYFseAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDI4Mzs2YTdlOTA2MztNaWNyb3NvZnQgRXhjZWw7"
+          }
+        },
+        {
+          "artifact": "treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "after_native_no_save_readback",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "apB+agAAAACHiJoHAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_automated_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "apB+agAAAACHiJoHAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_visual_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "apB+agAAAACHiJoHAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        },
+        {
+          "artifact": "accepted-treatment",
+          "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-37-C03-GC-DRAFTS/treatment-attempt-1/treatment.xlsx",
+          "stage": "final_campaign_validation",
+          "xattrs_base64": {
+            "com.apple.lastuseddate#PS": "apB+agAAAACHiJoHAAAAAA==",
+            "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+            "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+          }
+        }
+      ],
+      "order": 37,
+      "path": "GC TEXT FILES/GC GPT-5.4/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/GC DRAFTS.xlsx"
+    }
+  ]
+}

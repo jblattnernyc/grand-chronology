@@ -1,0 +1,20 @@
+{
+  "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+  "flagged_cells": [
+    {
+      "cell": "F4",
+      "length": 449,
+      "reason": "long value",
+      "semantic": "NOTES"
+    }
+  ],
+  "max_lengths": {
+    "NOTES": 449,
+    "TOPIC": 9
+  },
+  "reasons": [
+    "long TOPIC or NOTES value"
+  ],
+  "required": true,
+  "tall_rows": []
+}

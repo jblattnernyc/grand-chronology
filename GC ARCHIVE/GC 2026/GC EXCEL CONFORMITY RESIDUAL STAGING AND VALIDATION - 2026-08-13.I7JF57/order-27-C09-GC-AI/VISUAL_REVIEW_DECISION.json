@@ -1,0 +1,44 @@
+{
+  "all_changed_or_unusually_tall_rows_reviewed": true,
+  "all_headers_reviewed": true,
+  "all_long_topic_and_notes_values_reviewed": true,
+  "complete_used_range_reviewed": true,
+  "final_xattrs_base64": {
+    "com.apple.lastuseddate#PS": "BI5+agAAAABaaG4UAAAAAA==",
+    "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+    "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+  },
+  "first_and_final_used_rows_reviewed": true,
+  "notes": "Reviewed all three native Excel screenshots at 60% zoom, covering the complete A1:F25 used range. The merged title and every header are fully visible; all long TOPIC values, including the Dartmouth project and expert-systems generation labels, wrap within column A without clipping. Rows 1 and 2 retain their intended presentation, all body rows through the final row 25 are visible across the screenshot sequence, blank data cells remain within the intended used range, and there is no hidden text, incomplete content, unexpected blank worksheet, unexplained extreme height, content outside A1:F25, or unauthorized wrapping anomaly.",
+  "reviewer": "Codex direct native Microsoft Excel screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [],
+    "max_lengths": {
+      "NOTES": 0,
+      "TOPIC": 60
+    },
+    "reasons": [],
+    "required": false,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 161705,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "b46dac6cdde5936a0cb673ac6e8d4aba34dc0c6ee65f49815c414365c2393136"
+    },
+    {
+      "byte_count": 149572,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/native-visual/visual-02-row-13.png",
+      "sha256": "c5169a7e097fafe3a96e0655d2b0ceacd12a0d0c5466e0af03cdb0c744d1a3ad"
+    },
+    {
+      "byte_count": 137123,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-27-C09-GC-AI/treatment-attempt-1/native-visual/visual-03-row-23.png",
+      "sha256": "30da2d4a7b21a663f5e929232cd1ab8171f5c1f33650eaa2972f9aa329eaed98"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-14T03:42:35+00:00"
+}

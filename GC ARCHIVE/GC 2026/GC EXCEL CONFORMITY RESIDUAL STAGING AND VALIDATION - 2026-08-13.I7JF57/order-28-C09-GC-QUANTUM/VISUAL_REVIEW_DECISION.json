@@ -1,0 +1,49 @@
+{
+  "all_changed_or_unusually_tall_rows_reviewed": true,
+  "all_headers_reviewed": true,
+  "all_long_topic_and_notes_values_reviewed": true,
+  "complete_used_range_reviewed": true,
+  "final_xattrs_base64": {
+    "com.apple.lastuseddate#PS": "545+agAAAACA98MhAAAAAA==",
+    "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+    "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+  },
+  "first_and_final_used_rows_reviewed": true,
+  "notes": "Reviewed all four native Excel screenshots at 60% zoom, covering the complete A1:F33 used range. The merged title and all six headers are fully visible. Every TOPIC value, including FIRST and SECOND QUANTUM REVOLUTION, NOISY INTERMEDIATE-SCALE QUANTUM ERA, FAULT-TOLERANT APPLICATION-SCALE QUANTUM ERA, and QUANTUM ERROR CORRECTION, is complete and wraps only where needed. All changed-height rows 3-33, the first row, and final used row 33 are visible across the sequence. There is no clipping, hidden text, incomplete content, unauthorized wrapping, unexplained extreme height, unexpected worksheet, or content outside A1:F33. The visible blank display below the used range contains no cells or content and package comparison proves its column-level presentation is preserved from the source rather than a treatment anomaly.",
+  "reviewer": "Codex direct native Microsoft Excel screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [],
+    "max_lengths": {
+      "NOTES": 0,
+      "TOPIC": 44
+    },
+    "reasons": [],
+    "required": false,
+    "tall_rows": []
+  },
+  "screenshots": [
+    {
+      "byte_count": 173590,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "94e120d63874058b027d02003236a2f3b9339e4cbea4549c504dd8537fb13a29"
+    },
+    {
+      "byte_count": 156256,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/native-visual/visual-02-row-13.png",
+      "sha256": "434f5e957da79f19b7a7b6ab338c919b889c0f183c4e72ac2f571c5661fc8b6e"
+    },
+    {
+      "byte_count": 145765,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/native-visual/visual-03-row-23.png",
+      "sha256": "89a33be7cc4215bce97f7c46fdfd00e12f9a905a581d4e1cc5b0d707cd33b7c0"
+    },
+    {
+      "byte_count": 135629,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-28-C09-GC-QUANTUM/treatment-attempt-1/native-visual/visual-04-row-33.png",
+      "sha256": "56e46bef3fcd1247d3b14b44910689af69e228af93160ee6b9ddd85451b3a359"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-14T03:44:43+00:00"
+}

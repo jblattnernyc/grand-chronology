@@ -1,0 +1,67 @@
+{
+  "all_changed_or_unusually_tall_rows_reviewed": true,
+  "all_headers_reviewed": true,
+  "all_long_topic_and_notes_values_reviewed": true,
+  "complete_used_range_reviewed": true,
+  "final_xattrs_base64": {
+    "com.apple.lastuseddate#PS": "EpB+agAAAABD4bAXAAAAAA==",
+    "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+    "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+  },
+  "first_and_final_used_rows_reviewed": true,
+  "notes": "Reviewed the complete native Excel A1:F9 screenshot at 60% zoom. The title, all headers, first row, and final used row 9 are visible in one view. All Notes content is displayed, including F6 (907 characters, 182 points), F7 (404 characters, 84 points), F8 (204 characters, 42 points), and F9 (1,516 characters, 306 points); their final lines are visible, and native read-back records all-body wrapping with the treatment hash unchanged. The tall rows are proportionate to their content. There is no clipping, hidden text, incomplete Notes content, unauthorized wrapping, unexpected blank worksheet, unexplained extreme height, content outside A1:F9, or blank-area anomaly.",
+  "reviewer": "Codex direct native Microsoft Excel screenshot inspection",
+  "scope": {
+    "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+    "flagged_cells": [
+      {
+        "cell": "F6",
+        "length": 907,
+        "reason": "long value",
+        "semantic": "NOTES"
+      },
+      {
+        "cell": "F7",
+        "length": 404,
+        "reason": "long value",
+        "semantic": "NOTES"
+      },
+      {
+        "cell": "F9",
+        "length": 1516,
+        "reason": "long value",
+        "semantic": "NOTES"
+      }
+    ],
+    "max_lengths": {
+      "NOTES": 1516,
+      "TOPIC": 26
+    },
+    "reasons": [
+      "long TOPIC or NOTES value",
+      "unusually tall body row"
+    ],
+    "required": true,
+    "tall_rows": [
+      {
+        "height": 182.0,
+        "reason": "unusually tall AutoFit result",
+        "row": 6
+      },
+      {
+        "height": 306.0,
+        "reason": "unusually tall AutoFit result",
+        "row": 9
+      }
+    ]
+  },
+  "screenshots": [
+    {
+      "byte_count": 218053,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL STAGING AND VALIDATION - 2026-08-13.I7JF57/order-36-C03-GC-EXTRA-CHATS/treatment-attempt-1/native-visual/visual-01-row-1.png",
+      "sha256": "cba429d188d7bd7cb50d4ecb70659d72f3e7221333d6a807fdec4c336d0e11bd"
+    }
+  ],
+  "status": "PASS",
+  "time_utc": "2026-08-14T03:49:12+00:00"
+}

@@ -1,0 +1,44 @@
+{
+  "clipping_risk_screen": "native AutoFit and wrapping readback required; direct review required when flagged",
+  "flagged_cells": [
+    {
+      "cell": "F6",
+      "length": 907,
+      "reason": "long value",
+      "semantic": "NOTES"
+    },
+    {
+      "cell": "F7",
+      "length": 404,
+      "reason": "long value",
+      "semantic": "NOTES"
+    },
+    {
+      "cell": "F9",
+      "length": 1516,
+      "reason": "long value",
+      "semantic": "NOTES"
+    }
+  ],
+  "max_lengths": {
+    "NOTES": 1516,
+    "TOPIC": 26
+  },
+  "reasons": [
+    "long TOPIC or NOTES value",
+    "unusually tall body row"
+  ],
+  "required": true,
+  "tall_rows": [
+    {
+      "height": 182.0,
+      "reason": "unusually tall AutoFit result",
+      "row": 6
+    },
+    {
+      "height": 306.0,
+      "reason": "unusually tall AutoFit result",
+      "row": 9
+    }
+  ]
+}
