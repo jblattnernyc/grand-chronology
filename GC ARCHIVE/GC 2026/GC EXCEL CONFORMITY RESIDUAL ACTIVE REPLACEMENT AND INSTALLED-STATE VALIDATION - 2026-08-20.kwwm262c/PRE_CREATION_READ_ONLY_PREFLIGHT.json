@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "fresh_preflight": true,
+  "gate_count": 52,
+  "passed": 52,
+  "failed": 0,
+  "authorized_private_commit": "9252fb30bf7cee93998fc5b2d91f520be67e2412",
+  "private_branch": "main",
+  "private_head_main_local_origin_and_live_origin_exact": true,
+  "github_actions_run": {
+    "databaseId": 31768636246,
+    "headSha": "9252fb30bf7cee93998fc5b2d91f520be67e2412",
+    "status": "completed",
+    "conclusion": "success",
+    "workflowName": "Grand Chronology checks"
+  },
+  "git_index_empty": true,
+  "tracked_modifications": [
+    "GC TEXT FILES/GC GPT-4.1/GC EXTRA CHATS/GC EXTRA CHATS.xlsx",
+    "GC TEXT FILES/GC GPT-5.6/GC AI/GC AI.xlsx",
+    "GC TEXT FILES/GC GPT-5.6/GC QUANTUM/GC QUANTUM.xlsx",
+    "GC TEXT FILES/GC GPT-5.6/GC TECHNOLOGY/GC TECHNOLOGY.xlsx"
+  ],
+  "authorized_untracked_roots_before_creation": 6,
+  "failed_campaign_fingerprints_exact": true,
+  "all_six_active_workbook_identities_exact": true,
+  "all_six_treatments_exact": true,
+  "all_four_carried_source_references_exact": true,
+  "active_xlsx_packages_crc_and_xml_checked": 45,
+  "archived_transcripts_checked": 446,
+  "preservation_baseline_records_checked": 4967,
+  "public_edition": {
+    "clean": true,
+    "head": "dc090d84a4ac6ddfff03df8a7bf72b0113fb89c1",
+    "tracked_entries": 137,
+    "mapping_sha256": "09cf9231ddbab29155f13da75592523b00411771b5754e35233a081efa71c606",
+    "index_sha256": "51335b0d789f2773b288311af8203b0412b736a1d90db340860f5e125cb412c7",
+    "exclude_bsd_flags": 32832,
+    "git_optional_locks_disabled": true
+  },
+  "excel_closed": true,
+  "workbook_lock_files": [],
+  "external_active_pages_accessed": false,
+  "make_git_check": "PASS",
+  "campaign_directory_created_only_after_this_preflight_passed": true
+}

@@ -1,0 +1,314 @@
+{
+  "authoring_library_used": false,
+  "controller_sha256": "122a495dacffe9ca6d04a21ee5aeaacb7269e695536b2eef295e9cc9cf696a04",
+  "effective_envelope_exact": true,
+  "filesystem_flags_manipulated": false,
+  "invocation": "campaign.py qualify 35",
+  "mock_candidate": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.kwwm262c/order-35-C03-GC-EXTRA-CHATS/controller-qualification/mock-candidate.xlsx",
+  "mock_destination": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.kwwm262c/order-35-C03-GC-EXTRA-CHATS/controller-qualification/mock-destination.xlsx",
+  "order": 35,
+  "order_35_raw_directory_marker_disposition_exact": true,
+  "qualification_install_byte_and_inventory_identical_to_treatment": true,
+  "qualification_source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.lYUGFc/order-35-C03-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+  "retained_effective_envelope": {
+    "added_parts": [
+      "docProps/app.xml",
+      "docProps/core.xml"
+    ],
+    "changed_parts": [
+      "[Content_Types].xml",
+      "_rels/.rels",
+      "xl/_rels/workbook.xml.rels",
+      "xl/sharedStrings.xml",
+      "xl/styles.xml",
+      "xl/theme/theme1.xml",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+    ],
+    "removed_parts": []
+  },
+  "same_controller_function": "descriptor_replace",
+  "simulated_mid_transaction_failure": {
+    "after_rollback": {
+      "atime_ns": 1787266440569403818,
+      "birthtime_ns": 1787266440568848128,
+      "byte_count": 5741,
+      "ctime_ns": 1787266440570438495,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67925584,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787266440568953106,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.kwwm262c/order-35-C03-GC-EXTRA-CHATS/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "0bb60af9ff81d164243277f1b0b114eea79457c0847750ec1cb054e088fc6d04",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4MTs2YTg3ODU4ODs7"
+      }
+    },
+    "candidate_bytes_read": 9705,
+    "candidate_bytes_written_before_failure": 8192,
+    "failed_utc": "2026-08-20T22:54:00.570580+00:00",
+    "failure": "injected mid-transaction qualification failure",
+    "failure_injected": true,
+    "pre": {
+      "atime_ns": 1787266440569403818,
+      "birthtime_ns": 1787266440568848128,
+      "byte_count": 5741,
+      "ctime_ns": 1787266440568960147,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67925584,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787266440568953106,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.kwwm262c/order-35-C03-GC-EXTRA-CHATS/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "0bb60af9ff81d164243277f1b0b114eea79457c0847750ec1cb054e088fc6d04",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4MTs2YTg3ODU4ODs7"
+      }
+    },
+    "rollback_bytes_written": 5741,
+    "rollback_exact": true,
+    "rollback_performed": true,
+    "rollback_post": {
+      "atime_ns": 1787266440569403818,
+      "birthtime_ns": 1787266440568848128,
+      "byte_count": 5741,
+      "ctime_ns": 1787266440570438495,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67925584,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787266440568953106,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.kwwm262c/order-35-C03-GC-EXTRA-CHATS/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "0bb60af9ff81d164243277f1b0b114eea79457c0847750ec1cb054e088fc6d04",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4MTs2YTg3ODU4ODs7"
+      }
+    },
+    "source_bytes_read": 5741,
+    "started_utc": "2026-08-20T22:54:00.570333+00:00"
+  },
+  "source_to_qualification_install_package_comparison": {
+    "classification_rule": "ZipInfo.is_dir() is true, member name ends in '/', and uncompressed size is zero",
+    "directory_marker_difference": {
+      "added": [],
+      "changed": [],
+      "removed": [
+        "xl/",
+        "xl/worksheets/"
+      ]
+    },
+    "effective": {
+      "added_parts": [
+        "docProps/app.xml",
+        "docProps/core.xml"
+      ],
+      "changed_parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "xl/_rels/workbook.xml.rels",
+        "xl/sharedStrings.xml",
+        "xl/styles.xml",
+        "xl/theme/theme1.xml",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ],
+      "removed_parts": []
+    },
+    "installed_directory_markers": [],
+    "non_directory_members_excluded": false,
+    "raw": {
+      "added_parts": [
+        "docProps/app.xml",
+        "docProps/core.xml"
+      ],
+      "changed_parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "xl/_rels/workbook.xml.rels",
+        "xl/sharedStrings.xml",
+        "xl/styles.xml",
+        "xl/theme/theme1.xml",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ],
+      "removed_parts": [
+        "xl/",
+        "xl/worksheets/"
+      ]
+    },
+    "source_directory_markers": [
+      {
+        "compress_type": 0,
+        "compressed_size": 0,
+        "crc": 0,
+        "name": "xl/",
+        "source_location": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.lYUGFc/order-35-C03-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+        "uncompressed_size": 0
+      },
+      {
+        "compress_type": 0,
+        "compressed_size": 0,
+        "crc": 0,
+        "name": "xl/worksheets/",
+        "source_location": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.lYUGFc/order-35-C03-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+        "uncompressed_size": 0
+      }
+    ]
+  },
+  "source_to_treatment_package_comparison": {
+    "classification_rule": "ZipInfo.is_dir() is true, member name ends in '/', and uncompressed size is zero",
+    "directory_marker_difference": {
+      "added": [],
+      "changed": [],
+      "removed": [
+        "xl/",
+        "xl/worksheets/"
+      ]
+    },
+    "effective": {
+      "added_parts": [
+        "docProps/app.xml",
+        "docProps/core.xml"
+      ],
+      "changed_parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "xl/_rels/workbook.xml.rels",
+        "xl/sharedStrings.xml",
+        "xl/styles.xml",
+        "xl/theme/theme1.xml",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ],
+      "removed_parts": []
+    },
+    "installed_directory_markers": [],
+    "non_directory_members_excluded": false,
+    "raw": {
+      "added_parts": [
+        "docProps/app.xml",
+        "docProps/core.xml"
+      ],
+      "changed_parts": [
+        "[Content_Types].xml",
+        "_rels/.rels",
+        "xl/_rels/workbook.xml.rels",
+        "xl/sharedStrings.xml",
+        "xl/styles.xml",
+        "xl/theme/theme1.xml",
+        "xl/workbook.xml",
+        "xl/worksheets/sheet1.xml"
+      ],
+      "removed_parts": [
+        "xl/",
+        "xl/worksheets/"
+      ]
+    },
+    "source_directory_markers": [
+      {
+        "compress_type": 0,
+        "compressed_size": 0,
+        "crc": 0,
+        "name": "xl/",
+        "source_location": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.lYUGFc/order-35-C03-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+        "uncompressed_size": 0
+      },
+      {
+        "compress_type": 0,
+        "compressed_size": 0,
+        "crc": 0,
+        "name": "xl/worksheets/",
+        "source_location": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.lYUGFc/order-35-C03-GC-EXTRA-CHATS/source-reference-UNOPENED.xlsx",
+        "uncompressed_size": 0
+      }
+    ]
+  },
+  "status": "PASS",
+  "successful_mock_installation": {
+    "candidate_bytes_read": 9705,
+    "candidate_bytes_written": 9705,
+    "completed_utc": "2026-08-20T22:54:00.571224+00:00",
+    "exact_candidate_installed": true,
+    "failure_injected": false,
+    "metadata_diff": {
+      "authorized_decmpfs_observation": {
+        "after_base64": null,
+        "after_present": false,
+        "before_base64": null,
+        "before_present": false,
+        "changed": false
+      }
+    },
+    "metadata_preserved": true,
+    "post": {
+      "atime_ns": 1787266440569403818,
+      "birthtime_ns": 1787266440568848128,
+      "byte_count": 9705,
+      "ctime_ns": 1787266440571058792,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67925584,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787266440568953106,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.kwwm262c/order-35-C03-GC-EXTRA-CHATS/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "c4b5d67f72290c0966e23fd26b90cf89686f61ecc581088a5d53493864e628f7",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4MTs2YTg3ODU4ODs7"
+      }
+    },
+    "pre": {
+      "atime_ns": 1787266440569403818,
+      "birthtime_ns": 1787266440568848128,
+      "byte_count": 5741,
+      "ctime_ns": 1787266440570438495,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67925584,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787266440568953106,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.kwwm262c/order-35-C03-GC-EXTRA-CHATS/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "0bb60af9ff81d164243277f1b0b114eea79457c0847750ec1cb054e088fc6d04",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4MTs2YTg3ODU4ODs7"
+      }
+    },
+    "rollback_performed": false,
+    "source_bytes_read": 5741,
+    "started_utc": "2026-08-20T22:54:00.570939+00:00",
+    "successful_installations": 1
+  },
+  "time_utc": "2026-08-20T22:54:00.578526+00:00",
+  "xattrs_manipulated": false,
+  "zip_directory_marker_rule_applied_symmetrically": true
+}

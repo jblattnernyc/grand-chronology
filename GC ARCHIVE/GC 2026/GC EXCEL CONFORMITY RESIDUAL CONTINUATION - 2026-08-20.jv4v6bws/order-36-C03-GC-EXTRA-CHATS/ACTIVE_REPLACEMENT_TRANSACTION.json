@@ -1,0 +1,68 @@
+{
+  "candidate_bytes_read": 10832,
+  "candidate_bytes_written": 10832,
+  "completed_utc": "2026-08-20T23:33:39.604071+00:00",
+  "exact_candidate_installed": true,
+  "failure_injected": false,
+  "metadata_diff": {
+    "authorized_decmpfs_observation": {
+      "after_base64": "ZnBtYwEAAIByGgAAAAAAAAYAAAC6S3jjbShM07Vhxtmfo1un",
+      "after_present": true,
+      "before_base64": null,
+      "before_present": false,
+      "changed": true
+    }
+  },
+  "metadata_preserved": true,
+  "post": {
+    "atime_ns": 1787258231296846989,
+    "birthtime_ns": 1783571741327026944,
+    "byte_count": 10832,
+    "ctime_ns": 1787268819603868564,
+    "device": 16777229,
+    "directory": false,
+    "flags": 64,
+    "gid": 20,
+    "inode": 60071517,
+    "mode_octal": "0o644",
+    "mtime_ns": 1786322271353442991,
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.4/GC EXTRA CHATS/GC EXTRA CHATS.xlsx",
+    "regular": true,
+    "sha256": "97870c5d933a1d870463db0e8a929cb328ad222580994528822b24839d23fc3d",
+    "symlink": false,
+    "uid": 501,
+    "xattrs_base64": {
+      "com.apple.decmpfs": "ZnBtYwEAAIByGgAAAAAAAAYAAAC6S3jjbShM07Vhxtmfo1un",
+      "com.apple.lastuseddate#PS": "hgx5agAAAADijEcSAAAAAA==",
+      "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+      "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+    }
+  },
+  "pre": {
+    "atime_ns": 1787258231296846989,
+    "birthtime_ns": 1783571741327026944,
+    "byte_count": 6770,
+    "ctime_ns": 1786322280978589152,
+    "device": 16777229,
+    "directory": false,
+    "flags": 64,
+    "gid": 20,
+    "inode": 60071517,
+    "mode_octal": "0o644",
+    "mtime_ns": 1786322271353442991,
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.4/GC EXTRA CHATS/GC EXTRA CHATS.xlsx",
+    "regular": true,
+    "sha256": "60385bdc266c69c9b58c595153d107c2a4b25144100a61384570323273358d9f",
+    "symlink": false,
+    "uid": 501,
+    "xattrs_base64": {
+      "com.apple.lastuseddate#PS": "hgx5agAAAADijEcSAAAAAA==",
+      "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+      "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+    }
+  },
+  "rollback_performed": false,
+  "source_bytes_read": 6770,
+  "started_utc": "2026-08-20T23:33:39.603386+00:00",
+  "successful_installations": 1
+}

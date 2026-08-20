@@ -1,0 +1,52 @@
+{
+  "after_creation_and_baseline": {
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE": {
+      "atime_ns": 1787260281403922533,
+      "birthtime_ns": 1741153150000000000,
+      "byte_count": 224,
+      "ctime_ns": 1787260281242540873,
+      "device": 16777229,
+      "directory": true,
+      "flags": 0,
+      "gid": 20,
+      "inode": 88707,
+      "mode_octal": "0o700",
+      "mtime_ns": 1787260280000000000,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE",
+      "regular": false,
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {}
+    },
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026": {
+      "atime_ns": 1787260281411728874,
+      "birthtime_ns": 1767258938849707264,
+      "byte_count": 5088,
+      "ctime_ns": 1787260281244818292,
+      "device": 16777229,
+      "directory": true,
+      "flags": 0,
+      "gid": 20,
+      "inode": 23737862,
+      "mode_octal": "0o755",
+      "mtime_ns": 1787260280000000000,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026",
+      "regular": false,
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {}
+    }
+  },
+  "authorized_scope": "mtime propagation caused solely by campaign-directory creation and authorized evidence writes; GC 2026 size change caused solely by the one new directory entry",
+  "before_creation_from_fresh_preflight": {
+    "GC ARCHIVE": {
+      "byte_count": 224,
+      "mtime_ns": 1787254291000000000
+    },
+    "GC ARCHIVE/GC 2026": {
+      "byte_count": 5056,
+      "mtime_ns": 1787254291000000000
+    }
+  },
+  "campaign_creation_authorized": true
+}

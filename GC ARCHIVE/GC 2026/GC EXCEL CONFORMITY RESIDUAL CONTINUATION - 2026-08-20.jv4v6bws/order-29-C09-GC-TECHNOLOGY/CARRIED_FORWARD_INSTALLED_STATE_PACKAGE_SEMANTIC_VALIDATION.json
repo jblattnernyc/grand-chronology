@@ -1,0 +1,111 @@
+{
+  "active_settled_state": {
+    "atime_ns": 1787247693801323137,
+    "birthtime_ns": 1783571741884414720,
+    "byte_count": 9801,
+    "ctime_ns": 1787262977939455364,
+    "device": 16777229,
+    "directory": false,
+    "flags": 64,
+    "gid": 20,
+    "inode": 60215633,
+    "mode_octal": "0o644",
+    "mtime_ns": 1786322272338609509,
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC TECHNOLOGY/GC TECHNOLOGY.xlsx",
+    "regular": true,
+    "sha256": "e5d53485ce33dff49b2ffc2065764e9388083658750fa047735639a2ea994344",
+    "symlink": false,
+    "uid": 501,
+    "xattrs_base64": {
+      "com.apple.lastuseddate#PS": "GgZ5agAAAAAnoQoLAAAAAA==",
+      "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+      "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+    }
+  },
+  "authoring_library_used": false,
+  "carried_forward_active_replacements": 1,
+  "decmpfs_observation": {
+    "attribution": "Preserved .lYUGFc transaction and FileProvider settled-state evidence",
+    "historical_immediate_post_installation_base64": "ZnBtYwEAAIBIFgAAAAAAAAYAAAC6S3jjbShM07Vhxtmfo1un",
+    "historical_immediate_post_installation_present": true,
+    "settled_base64": null,
+    "settled_present": false
+  },
+  "formula_and_risk_validation": {
+    "defined_names": [],
+    "external_relationships": [],
+    "feature_parts": [],
+    "formulas": []
+  },
+  "installed_copy_byte_identical_to_active_and_treatment": true,
+  "installed_risk_inventory_equals_accepted_treatment": true,
+  "new_campaign_active_write_count": 0,
+  "new_campaign_rollback_count": 0,
+  "new_campaign_successful_installations": 0,
+  "order": 29,
+  "order_35_raw_directory_marker_disposition_exact": true,
+  "retained_accepted_envelope": {
+    "added_parts": [
+      "docProps/app.xml",
+      "docProps/core.xml"
+    ],
+    "changed_parts": [
+      "[Content_Types].xml",
+      "_rels/.rels",
+      "xl/_rels/workbook.xml.rels",
+      "xl/sharedStrings.xml",
+      "xl/styles.xml",
+      "xl/theme/theme1.xml",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+    ],
+    "removed_parts": []
+  },
+  "retained_envelope_exact": true,
+  "source_to_installed_effective_package_envelope": {
+    "added_parts": [
+      "docProps/app.xml",
+      "docProps/core.xml"
+    ],
+    "changed_parts": [
+      "[Content_Types].xml",
+      "_rels/.rels",
+      "xl/_rels/workbook.xml.rels",
+      "xl/sharedStrings.xml",
+      "xl/styles.xml",
+      "xl/theme/theme1.xml",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+    ],
+    "removed_parts": []
+  },
+  "source_to_installed_raw_package_envelope": {
+    "added_parts": [
+      "docProps/app.xml",
+      "docProps/core.xml"
+    ],
+    "changed_parts": [
+      "[Content_Types].xml",
+      "_rels/.rels",
+      "xl/_rels/workbook.xml.rels",
+      "xl/sharedStrings.xml",
+      "xl/styles.xml",
+      "xl/theme/theme1.xml",
+      "xl/workbook.xml",
+      "xl/worksheets/sheet1.xml"
+    ],
+    "removed_parts": []
+  },
+  "status": "PASS",
+  "time_utc": "2026-08-20T23:31:14.377166+00:00",
+  "zip_directory_marker_observation": {
+    "classification_rule": "ZipInfo.is_dir() is true, member name ends in '/', and uncompressed size is zero",
+    "difference": {
+      "added": [],
+      "changed": [],
+      "removed": []
+    },
+    "installed": [],
+    "source": []
+  }
+}

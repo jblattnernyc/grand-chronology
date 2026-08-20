@@ -1,0 +1,157 @@
+{
+  "authoring_library_used": false,
+  "controller_sha256": "8c648988433639c6dda0603d6a8cdbea75bd1ba0e83af1ef073e738a422a718a",
+  "filesystem_flags_manipulated": false,
+  "invocation": "campaign.py qualify 28",
+  "mock_candidate": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.9SusAj/order-28-C09-GC-QUANTUM/controller-qualification/mock-candidate.xlsx",
+  "mock_destination": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.9SusAj/order-28-C09-GC-QUANTUM/controller-qualification/mock-destination.xlsx",
+  "order": 28,
+  "qualification_source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6/GC QUANTUM/GC QUANTUM.xlsx",
+  "same_controller_function": "descriptor_replace",
+  "simulated_mid_transaction_failure": {
+    "after_rollback": {
+      "atime_ns": 1787260309143872211,
+      "birthtime_ns": 1787260309143280640,
+      "byte_count": 6029,
+      "ctime_ns": 1787260309144886920,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67898440,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787260309143401793,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.9SusAj/order-28-C09-GC-QUANTUM/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "79b7496ee4e675785298fd7fceaf4658404bac86787dca125cc4e0e30e7d1d54",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTg3NmQ5NTs7"
+      }
+    },
+    "candidate_bytes_read": 9957,
+    "candidate_bytes_written_before_failure": 8192,
+    "failed_utc": "2026-08-20T21:11:49.145027+00:00",
+    "failure": "injected mid-transaction qualification failure",
+    "failure_injected": true,
+    "pre": {
+      "atime_ns": 1787260309143872211,
+      "birthtime_ns": 1787260309143280640,
+      "byte_count": 6029,
+      "ctime_ns": 1787260309143408918,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67898440,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787260309143401793,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.9SusAj/order-28-C09-GC-QUANTUM/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "79b7496ee4e675785298fd7fceaf4658404bac86787dca125cc4e0e30e7d1d54",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTg3NmQ5NTs7"
+      }
+    },
+    "rollback_bytes_written": 6029,
+    "rollback_exact": true,
+    "rollback_performed": true,
+    "rollback_post": {
+      "atime_ns": 1787260309143872211,
+      "birthtime_ns": 1787260309143280640,
+      "byte_count": 6029,
+      "ctime_ns": 1787260309144886920,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67898440,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787260309143401793,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.9SusAj/order-28-C09-GC-QUANTUM/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "79b7496ee4e675785298fd7fceaf4658404bac86787dca125cc4e0e30e7d1d54",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTg3NmQ5NTs7"
+      }
+    },
+    "source_bytes_read": 6029,
+    "started_utc": "2026-08-20T21:11:49.144746+00:00"
+  },
+  "status": "PASS",
+  "successful_mock_installation": {
+    "candidate_bytes_read": 9957,
+    "candidate_bytes_written": 9957,
+    "completed_utc": "2026-08-20T21:11:49.145843+00:00",
+    "exact_candidate_installed": true,
+    "failure_injected": false,
+    "metadata_diff": {
+      "authorized_decmpfs_observation": {
+        "after_base64": null,
+        "after_present": false,
+        "before_base64": null,
+        "before_present": false,
+        "changed": false
+      }
+    },
+    "metadata_preserved": true,
+    "post": {
+      "atime_ns": 1787260309143872211,
+      "birthtime_ns": 1787260309143280640,
+      "byte_count": 9957,
+      "ctime_ns": 1787260309145654879,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67898440,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787260309143401793,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.9SusAj/order-28-C09-GC-QUANTUM/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "93346137886893a0537b219d175e3771bb3167876d8caa5ba9ca165770a21729",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTg3NmQ5NTs7"
+      }
+    },
+    "pre": {
+      "atime_ns": 1787260309143872211,
+      "birthtime_ns": 1787260309143280640,
+      "byte_count": 6029,
+      "ctime_ns": 1787260309144886920,
+      "device": 16777229,
+      "directory": false,
+      "flags": 0,
+      "gid": 20,
+      "inode": 67898440,
+      "mode_octal": "0o644",
+      "mtime_ns": 1787260309143401793,
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY RESIDUAL ACTIVE REPLACEMENT AND INSTALLED-STATE VALIDATION - 2026-08-20.9SusAj/order-28-C09-GC-QUANTUM/controller-qualification/mock-destination.xlsx",
+      "regular": true,
+      "sha256": "79b7496ee4e675785298fd7fceaf4658404bac86787dca125cc4e0e30e7d1d54",
+      "symlink": false,
+      "uid": 501,
+      "xattrs_base64": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTg3NmQ5NTs7"
+      }
+    },
+    "rollback_performed": false,
+    "source_bytes_read": 6029,
+    "started_utc": "2026-08-20T21:11:49.145515+00:00",
+    "successful_installations": 1
+  },
+  "time_utc": "2026-08-20T21:11:49.145849+00:00",
+  "xattrs_manipulated": false
+}
