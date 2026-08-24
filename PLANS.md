@@ -6,7 +6,7 @@ Immediate subject: Mark Zhao / ChatGPTExporter.com version 6.10.0 regression pla
 
 ## 1. Purpose
 
-This roadmap records the Grand Chronology project's current exporter baseline, the corrected version 6.10.0 regression-program design, its decision gates, and the owner decisions still required before any operational step.
+This roadmap records the Grand Chronology project's current exporter baseline, the corrected version 6.10.0 regression-program design, the owner's August 24, 2026 operational-readiness decision, its decision gates, and the matters still required before any operational step.
 
 It authorizes nothing. It does not authorize fixture creation, browser or extension operation, ChatGPT access, a test export, a staging action, adoption, production use, transcript placement, spreadsheet work, SQLite work, application work, Git staging, commit, or push.
 
@@ -36,7 +36,9 @@ An owner authorization may select among actions permitted by controlling policy;
   - Markdown only.
 - This profile is a test proposal, not an adopted production setting.
 - Existing tracked files under `GC ARCHIVE` and existing transcripts under `GC TEXT FILES` are immutable.
-- Every regression fixture and export is nonofficial test evidence and is permanently excluded from `GC TEXT FILES`.
+- Under Owner-Decision Record `GC-MZ610-OPERATIONAL-READINESS-OWNER-DECISION-2026-08-24`, as amended by Source-Set Amendment `GC-MZ610-SOURCE-SET-AMENDMENT-2026-08-24`, the six selected source conversations are dual-use sources: four completed six-prompt GPT-5.6 draft conversations, one owner-identified official 35-prompt GPT-5.6 conversation about Musilanguage, and one completed 35-prompt GPT-5.6 conversation about Proto-Music.
+- The two 35-prompt sources are ordered Musilanguage before Proto-Music. For any later separately authorized archival preservation workflow, their intended topic sequence is the existing Musical Protolanguage entry, then Musilanguage, then Proto-Music.
+- A dual-use source conversation may later support a separately authorized Grand Chronology preservation export, but every version 6.10.0 regression export and every derivative test artifact remains nonofficial evidence and is permanently excluded from `GC TEXT FILES`.
 
 ## 4. Separate Authorization and Decision Gates
 
@@ -45,6 +47,7 @@ The following gates must remain distinct:
 | Gate | Required determination |
 |---|---|
 | Documentation planning | Define a future program without operating it |
+| Source qualification | Separately authorize read-only identity, condition, sensitivity, and coverage review of an exact existing source set |
 | Fixture preparation | Separately authorize any creation, editing, naming, branching, Web Search, or Deep Research activity |
 | Atomic regression event | Authorize one exact fixture, one event directory, one network window, and one initial export |
 | Atomic technical result | Record `PASS`, `FAIL`, or `INCONCLUSIVE` for one event |
@@ -75,13 +78,26 @@ The six regression deliverables are held in:
 
 The documentation package is designed for later owner review and authorization. No operational identity or path is supplied by the templates.
 
+The subsequent owner-readiness decision is recorded in:
+
+`GC ARCHIVE/GC 2026/GC MARK ZHAO CHATGPT EXPORTER 6.10.0 OPERATIONAL READINESS OWNER DECISION WORKSHEET - 2026-08-24.md`
+
+- Owner-decision record ID: `GC-MZ610-OPERATIONAL-READINESS-OWNER-DECISION-2026-08-24`
+- Regression-program ID: `GC-MZ610-REGRESSION-PROGRAM-2026-08-24`
+- Source-set amendment ID: `GC-MZ610-SOURCE-SET-AMENDMENT-2026-08-24`
+- Review-and-sequence amendment ID: `GC-MZ610-REVIEW-SEQUENCE-AMENDMENT-2026-08-24`
+- Decision date: August 24, 2026
+- Readiness determination: `READY TO DRAFT SOURCE-QUALIFICATION AUTHORIZATION`
+
+This additive readiness decision, as amended by the source-set and review-and-sequence corrections dated August 24, 2026, prospectively clarifies the source-conversation classification, ordering, direct-review model, and event cadence used by the program. It does not modify the six frozen archived deliverables, and it preserves their permanent exclusion of every regression output from `GC TEXT FILES`.
+
 ## 6. Adopted Regression-Program Design
 
 ### 6.1 Atomic-event model
 
 One atomic event comprises:
 
-- one frozen owner-approved nonofficial fixture;
+- one frozen owner-approved regression fixture use of a separately qualified source conversation;
 - one source title, canonical UUID, and active branch;
 - one approved empty event directory;
 - one bounded sanitized network observation;
@@ -93,18 +109,49 @@ One atomic event comprises:
 
 A repeat is a new atomic event and requires separate authority. An aggregate result is issued only after all required atomic events are complete.
 
+John Blattner is the sole mandatory direct human reviewer. No independent second human reviewer is required or assigned. The atomic-event operator remains undecided. Parallel atomic events are prohibited: each event must be completed, reviewed by John Blattner, and dispositioned before the next atomic event begins.
+
 ### 6.2 Mandatory fixture coverage
 
 The future program requires:
 
-1. one explicitly nonofficial canonical 35-prompt fixture with complete current Prompt #35 and final summary; and
-2. one explicitly nonofficial six-prompt draft fixture using canonical Prompts #1, #2, #14, #30, #31, and #35, with complete current Prompt #35 and final summary.
+1. one canonical 35-prompt regression-fixture use of the Musilanguage source with complete current Prompt #35 and final summary;
+2. one later canonical 35-prompt regression-fixture use of the Proto-Music source with complete current Prompt #35 and final summary; and
+3. one six-prompt draft regression-fixture use using canonical Prompts #1, #2, #14, #30, #31, and #35, with complete current Prompt #35 and final summary.
+
+The Musilanguage atomic event must precede the Proto-Music atomic event. Each remains a separate atomic event requiring its own exact authorization.
 
 Across the authorized fixture set, the source inventory must cover visible roles, message boundaries, title, link, timestamps, headings, lists, tables, code or preformatted text, Unicode, punctuation, citations, Web Search sources, Deep Research references when applicable, long responses, paragraph boundaries, final-message completeness, fragments when present, and branch behavior when applicable.
 
-Neither fixture becomes official because it follows a project prompt profile. Both remain regression evidence only and permanently outside `GC TEXT FILES`.
+Regression use does not make a source conversation official, and a technical result cannot determine archival classification. Every version 6.10.0 regression export and derivative test artifact remains nonofficial regression evidence permanently outside `GC TEXT FILES`.
 
-### 6.3 Proposed test profile
+### 6.3 Adopted dual-use source set
+
+The owner selected exactly six existing ChatGPT conversations for later separately authorized read-only source qualification:
+
+1. four completed six-prompt GPT-5.6 draft conversations;
+2. one owner-identified official 35-prompt GPT-5.6 conversation about Musilanguage; and
+3. one completed 35-prompt GPT-5.6 conversation about Proto-Music.
+
+The Musilanguage and Proto-Music conversations are the two planned canonical 35-prompt sources, in that order. The owner identifies the Musilanguage source as an official Grand Chronology session already conducted, but this planning record does not independently verify its exact identity, active branch, protocol compliance, or archival status. Those facts remain subject to later separately authorized read-only source qualification. One of the four drafts will become the primary six-prompt source after qualification; the other three may support additional fidelity, formatting, reference, filename, or conditional-case coverage when their unchanged existing content demonstrably supports it.
+
+The source conversation and the resulting files have separate classifications:
+
+- `DUAL_USE_SOURCE` describes the approved prospective use of an existing source conversation.
+- The regression-fixture use and every version 6.10.0 output remain nonofficial test evidence.
+- A later archival preservation export is a separate operation requiring applicable adopted-exporter authority, direct human review, classification, checksum verification, placement authority, and downstream authority.
+- The four six-prompt preservation exports are eligible only for `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS`.
+- Musilanguage and Proto-Music preservation exports are each eligible for `GC TEXT FILES/GC GPT-5.6/GC MUSIC` only after complete official-session compliance is confirmed for the applicable source and every later preservation stage receives separate authority.
+- The intended archival topic order is Musical Protolanguage, Musilanguage, then Proto-Music. This sequence does not authorize an export, placement, spreadsheet update, SQLite operation, or change to any existing transcript.
+- No regression export may be promoted, copied, moved, renamed, or otherwise converted into an archival transcript.
+
+### 6.4 Adopted source-qualification boundary
+
+A later source-qualification authorization may cover only read-only identity, condition, sensitivity, and coverage review of the exact six-source set. Qualification may record titles, canonical conversation UUIDs, private source references, active branches, counts, sequence conformance, Prompt #35 and final-summary completeness, visible-content coverage, filename characteristics, and conditional-case triggers.
+
+Qualification may not edit, rename, regenerate, branch, share, archive, delete, export, or otherwise change a source conversation. It may not operate the exporter, inspect or use the staging root, create an event directory, or run an atomic event unless separately authorized. If fidelity or filename coverage is absent, ambiguous, or would require a source change, qualification must stop that determination and return it for owner decision; missing coverage may not be manufactured by altering a dual-use source.
+
+### 6.5 Proposed test profile
 
 The future event must test:
 
@@ -120,13 +167,13 @@ The future event must test:
 
 Selected-message subset, assistant-only, folder, project, date-range, bulk, export-all, PDF, cloud, upload, synchronization, Drive, remote conversion, public sharing, and external-link opening remain prohibited.
 
-### 6.4 Sanitized network evidence
+### 6.6 Sanitized network evidence
 
 Each event uses a bounded baseline and export window. Preserve only sanitized request summaries and Boolean content-presence findings.
 
 Do not preserve raw HAR files, request or response bodies, cookies, headers, tokens, credentials, full private URLs, UUID values, or conversation content. If adequate evidence cannot be produced without preserving prohibited data, stop and record `INCONCLUSIVE`.
 
-### 6.5 Predeclared filename acceptance
+### 6.7 Predeclared filename acceptance
 
 Before every edge-case event, the owner-approved record must define the exact title, allowed transformation classes, any permitted truncation rule, extension requirement, identity rationale, collision-risk rule, and evidence method.
 
@@ -135,6 +182,12 @@ Before every edge-case event, the owner-approved record must define the exact ti
 - Unsafe path behavior, extension loss, overwrite, automatic suffixing, nondeterminism, or ambiguous identity is `FAIL`.
 - Source-interface rejection or behavior that prevents exporter observation is `INCONCLUSIVE`.
 - A later owner decision cannot retroactively convert a failed or inconclusive observation into `PASS`.
+
+### 6.8 Adopted staging and evidence-root proposal
+
+The owner approved `/Users/john-blattner/GC MARK ZHAO PRODUCTION STAGING` as both the proposed regression staging root and the proposed permanent regression evidence-retention root. The historical folder name does not classify a regression artifact as a production export.
+
+The root remains uninspected and unqualified under this documentation pass. Before any use, a separately authorized read-only qualification must confirm that it is ordinary, local, nonsymbolic, nonsynchronized, outside the repository and `GC TEXT FILES`, owner-controlled, and free of exact or case-insensitive path ambiguity. Each atomic event must use a separate regression-specific directory. No custody transition is authorized without separate owner authority.
 
 ## 7. Result and Conditional-Case Rules
 
@@ -182,19 +235,32 @@ If the aggregate result is `FAIL` or `INCONCLUSIVE`:
 5. Require owner disposition of anomalies and any proposed additional research.
 6. Require separate authority for every repeat or new event.
 
-## 10. Unresolved Owner Decisions
+## 10. Current Readiness and Remaining Decisions
 
-The correction pass resolves the program architecture. These operational matters remain undecided and unauthorized:
+Owner-Decision Record `GC-MZ610-OPERATIONAL-READINESS-OWNER-DECISION-2026-08-24` establishes:
+
+- the dual-use six-source strategy and the Musilanguage-before-Proto-Music sequence;
+- the permanent nonofficial classification and external retention of every version 6.10.0 regression artifact;
+- the proposed common staging and evidence-retention root;
+- the read-only source-qualification boundary;
+- John Blattner as the sole mandatory direct human reviewer, with no independent second reviewer;
+- review and disposition after every atomic event, with parallel atomic events prohibited; and
+- the readiness determination `READY TO DRAFT SOURCE-QUALIFICATION AUTHORIZATION`.
+
+This determination authorizes nothing. These operational matters remain undecided, unqualified, or unauthorized:
 
 - event authorization identity, date, and time window;
-- operator and reviewer;
-- exact fixture identities, titles, UUIDs, URLs, branches, and frozen content;
-- fixture-preparation scope;
+- atomic-event operator;
+- exact source titles, UUIDs, private references, branches, sensitivity, and frozen content;
+- the primary six-prompt source and allocation of the remaining three drafts;
+- exact qualification of the owner-identified official status and protocol compliance of Musilanguage and the compliance status of Proto-Music;
+- source-qualification authorization identity, operator, date, and time window;
+- whether any separately authorized fixture preparation will be required after qualification;
 - dedicated browser-profile identity;
 - browser and operating-system acceptance baseline;
 - network-observation method;
-- ordinary local, nonsymbolic, nonsynchronized staging root;
-- event-directory naming and external evidence-retention paths;
+- read-only qualification of the proposed staging and evidence-retention root;
+- exact regression event-directory naming;
 - exact filename edge fixtures and their predeclared acceptance records;
 - Deep Research applicability;
 - conditional-case triggers for each authorized event;
@@ -207,18 +273,18 @@ No operational action should occur until the applicable field is decided in writ
 
 ## 11. Near-Term Action Sequence
 
-1. Complete the documentation-only correction pass.
-2. Validate the Markdown package for internal authority and requirement consistency.
-3. Validate JSON and CSV structure.
-4. Recalculate and verify the five deliverable checksums.
-5. Review Git status and confirm only the seven authorized untracked files are present.
-6. Obtain owner review of the corrected documentation.
-7. If the owner wishes to proceed, decide the unresolved operational fields.
-8. Draft an exact atomic-event authorization for only the first fixture event.
-9. Conduct no event until that authorization is expressly granted.
+1. Complete and validate the authorized documentation-only implementation pass.
+2. Obtain owner review of `PLANS.md` and the completed owner-decision worksheet.
+3. Preserve the documentation through separately authorized Git staging, commit, and push operations, if desired.
+4. Draft a narrowly bounded source-qualification authorization for exactly the six dual-use source conversations; do not conduct qualification until it is expressly authorized.
+5. Under that later authority, record exact source identities and coverage without changing a conversation.
+6. Return every missing, ambiguous, or change-dependent fidelity or filename case for owner decision.
+7. Complete all remaining environment, network, path, operator, identifier, conditional-case, and filename-acceptance decisions.
+8. Draft an exact atomic-event authorization only after its source and every applicable field are qualified and frozen.
+9. Conduct no atomic event until that event-specific authorization is expressly granted.
 10. After all separately authorized events, issue an aggregate technical result.
 11. Consider adoption only through a new additive owner decision.
-12. Defer implementation and production operations to later authorizations.
+12. Defer every production export and downstream archival stage to later, separate authorizations.
 
 ## 12. Continuing Project Workstreams
 
@@ -241,8 +307,8 @@ This roadmap does not authorize:
 - Chrome or other browser operation;
 - extension installation, activation, disabling, configuration, or inspection;
 - live browser-state inspection;
-- ChatGPT access, conversation creation, editing, branching, or export;
-- staging-directory creation or test download;
+- ChatGPT access, source qualification, conversation creation, editing, branching, or export;
+- staging-root inspection or use, event-directory creation, or test download;
 - regression execution;
 - production export;
 - transcript placement;
@@ -259,7 +325,7 @@ Future changes to this roadmap must:
 
 1. remain compatible with `GC_GUIDELINES.md` and `AGENTS.md`;
 2. distinguish verified facts, proposed procedures, and unresolved owner decisions;
-3. preserve the atomic-event model and the permanent exclusion of every regression export from `GC TEXT FILES`;
+3. preserve the atomic-event model, the dual-use-source/nonofficial-regression-artifact distinction, and the permanent exclusion of every regression export from `GC TEXT FILES`;
 4. maintain exact exporter, source, filename, event, and checksum traceability;
 5. use additive archive preservation;
 6. avoid changing existing transcripts or tracked historical evidence; and
