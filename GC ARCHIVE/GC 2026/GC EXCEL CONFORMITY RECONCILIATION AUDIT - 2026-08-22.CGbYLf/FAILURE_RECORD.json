@@ -1,0 +1,25 @@
+{
+  "audit_boundary_effect": "Microsoft Excel was not opened; no active workbook, accepted treatment, prior evidence, archived transcript, public-edition path, prompt file, Git index entry, or tracked worktree file was modified.",
+  "detected_after_sequential_structural_inspection_count": 45,
+  "failure_classification": "AUDIT_IMPLEMENTATION_FAILURE_MANDATORY_STOP",
+  "failure_stage": "STRUCTURAL_PRECHECK_VALIDATION",
+  "native_excel_started": false,
+  "observed_result": {
+    "reported_structural_precheck_failures": 44,
+    "reported_structural_precheck_passes": 1,
+    "workbook_hash_mismatches": 0,
+    "source_to_treatment_semantic_mismatches": 0,
+    "unexpected_active_identities": 0
+  },
+  "root_cause": "The newly written read-only audit utility resolved root-package relationships in _rels/.rels relative to the _rels directory instead of the package root. Relative targets such as docProps/app.xml, docProps/core.xml, and xl/workbook.xml were therefore falsely classified as missing. The affected OOXML packages were not shown to be malformed; the generated package-validity classifications are invalid because of this audit-utility defect.",
+  "secondary_checker_record": "The post-stop preservation checker also returned a nonpassing result solely because its Python runtime did not expose os.listxattr; all 618 xattr comparisons were consequently unperformed and recorded as read errors. That checker result is not evidence of an xattr change. Its same-run checks found exactly 618 paths, current st_dev 16777228 for all 618, no missing or added paths, and no active-workbook hash or fixed-metadata difference. The previously completed immediate-post-creation checkpoint remains the last valid full 618-path comparison.",
+  "stop_action": "Stopped without retry before native Microsoft Excel, screenshot capture, disposition generation, specification conclusions, or any treatment/replacement action, as required by the controlling execution prompt.",
+  "supporting_evidence": [
+    "STRUCTURAL_AUDIT_SUMMARY.json",
+    "STRUCTURAL_EVIDENCE/WB-001.json",
+    "PRESERVATION_CHECKPOINT_001_IMMEDIATE_POST_CREATION.json",
+    "PRESERVATION_CHECKPOINT_002_FAILURE_STOP.json",
+    "structural_audit.py"
+  ],
+  "timestamp_local": "2026-08-22 America/New_York"
+}
