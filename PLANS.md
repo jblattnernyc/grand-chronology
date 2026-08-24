@@ -6,9 +6,9 @@ Immediate subject: Mark Zhao / ChatGPTExporter.com version 6.10.0 regression pla
 
 ## 1. Purpose
 
-This roadmap records the Grand Chronology project's current exporter baseline, the corrected version 6.10.0 regression-program design, the owner's August 24, 2026 operational-readiness decision, its decision gates, and the matters still required before any operational step.
+This roadmap records the Grand Chronology project's current exporter baseline, the corrected version 6.10.0 regression-program design, the owner's August 24, 2026 operational-readiness decision, the subsequent source-qualification operational-parameters decision, the applicable decision gates, and the matters still required before any operational step.
 
-It authorizes nothing. It does not authorize fixture creation, browser or extension operation, ChatGPT access, a test export, a staging action, adoption, production use, transcript placement, spreadsheet work, SQLite work, application work, Git staging, commit, or push.
+It authorizes nothing. It does not authorize browser or ChatGPT access, staging-root inspection or use, evidence-directory creation, source qualification, extension inspection or operation, fixture preparation, export, regression execution, production use, transcript placement, spreadsheet or SQLite work, Git staging, commit, or push.
 
 ## 2. Controlling Authority
 
@@ -39,6 +39,9 @@ An owner authorization may select among actions permitted by controlling policy;
 - Under Owner-Decision Record `GC-MZ610-OPERATIONAL-READINESS-OWNER-DECISION-2026-08-24`, as amended by Source-Set Amendment `GC-MZ610-SOURCE-SET-AMENDMENT-2026-08-24`, the six selected source conversations are dual-use sources: four completed six-prompt GPT-5.6 draft conversations, one owner-identified official 35-prompt GPT-5.6 conversation about Musilanguage, and one completed 35-prompt GPT-5.6 conversation about Proto-Music.
 - The two 35-prompt sources are ordered Musilanguage before Proto-Music. For any later separately authorized archival preservation workflow, their intended topic sequence is the existing Musical Protolanguage entry, then Musilanguage, then Proto-Music.
 - A dual-use source conversation may later support a separately authorized Grand Chronology preservation export, but every version 6.10.0 regression export and every derivative test artifact remains nonofficial evidence and is permanently excluded from `GC TEXT FILES`.
+- Under Owner-Decision Record `GC-MZ610-SOURCE-QUALIFICATION-OPERATIONAL-PARAMETERS-OWNER-DECISION-2026-08-24`, `/Users/john-blattner/GC MARK ZHAO PRODUCTION STAGING` is the approved qualified ordinary local, nonsymbolic, nonsynchronized staging and permanent regression evidence-retention root outside the repository and `GC TEXT FILES`; the owner confirms that it currently remains available, and no separate staging-root qualification pass is required.
+- The same owner-decision record establishes the operator, reviewer, browser, source-tab, evidence-package, minimization, stop, review, and retention parameters for a future separately authorized source-qualification operation and advances readiness to `READY TO ISSUE SOURCE-QUALIFICATION OPERATION AUTHORIZATION`.
+- This documentation-only pass did not inspect or use the approved external root and did not create its approved source-qualification evidence directory.
 
 ## 4. Separate Authorization and Decision Gates
 
@@ -91,6 +94,17 @@ The subsequent owner-readiness decision is recorded in:
 
 This additive readiness decision, as amended by the source-set and review-and-sequence corrections dated August 24, 2026, prospectively clarifies the source-conversation classification, ordering, direct-review model, and event cadence used by the program. It does not modify the six frozen archived deliverables, and it preserves their permanent exclusion of every regression output from `GC TEXT FILES`.
 
+The subsequent source-qualification operational-parameters decision is recorded in:
+
+`GC ARCHIVE/GC 2026/GC MARK ZHAO CHATGPT EXPORTER 6.10.0 SOURCE QUALIFICATION OPERATIONAL PARAMETERS OWNER DECISION - 2026-08-24.md`
+
+- Owner-decision record ID: `GC-MZ610-SOURCE-QUALIFICATION-OPERATIONAL-PARAMETERS-OWNER-DECISION-2026-08-24`
+- Regression-program ID: `GC-MZ610-REGRESSION-PROGRAM-2026-08-24`
+- Decision date: August 24, 2026
+- Readiness determination: `READY TO ISSUE SOURCE-QUALIFICATION OPERATION AUTHORIZATION`
+
+This additive decision prospectively resolves the source-qualification staging-root, authority-duration, operator, reviewer, browser, access, source-tab, evidence-location, evidence-format, minimization, stop, review, and retention parameters. It supersedes the conflicting proposed staging-root-qualification and bounded-time-window provisions in the preserved source-qualification authorization draft without modifying that draft. It does not itself authorize any operational action.
+
 ## 6. Adopted Regression-Program Design
 
 ### 6.1 Atomic-event model
@@ -109,7 +123,7 @@ One atomic event comprises:
 
 A repeat is a new atomic event and requires separate authority. An aggregate result is issued only after all required atomic events are complete.
 
-John Blattner is the sole mandatory direct human reviewer. No independent second human reviewer is required or assigned. The atomic-event operator remains undecided. Parallel atomic events are prohibited: each event must be completed, reviewed by John Blattner, and dispositioned before the next atomic event begins.
+John Blattner is the sole mandatory direct human reviewer. No independent second human reviewer is required or assigned. The source-qualification operator will be Codex in the specifically authorized future task. The atomic-event operator remains undecided. Parallel atomic events are prohibited: each event must be completed, reviewed by John Blattner, and dispositioned before the next atomic event begins.
 
 ### 6.2 Mandatory fixture coverage
 
@@ -151,6 +165,8 @@ A later source-qualification authorization may cover only read-only identity, co
 
 Qualification may not edit, rename, regenerate, branch, share, archive, delete, export, or otherwise change a source conversation. It may not operate the exporter, inspect or use the staging root, create an event directory, or run an atomic event unless separately authorized. If fidelity or filename coverage is absent, ambiguous, or would require a source change, qualification must stop that determination and return it for owner decision; missing coverage may not be manufactured by altering a dual-use source.
 
+The approved source-qualification evidence directory and its two-record package may be created and used only under the separate future source-qualification operational authorization. The present decision-implementation pass does not create, inspect, or use that directory or the approved external root.
+
 ### 6.5 Proposed test profile
 
 The future event must test:
@@ -183,11 +199,27 @@ Before every edge-case event, the owner-approved record must define the exact ti
 - Source-interface rejection or behavior that prevents exporter observation is `INCONCLUSIVE`.
 - A later owner decision cannot retroactively convert a failed or inconclusive observation into `PASS`.
 
-### 6.8 Adopted staging and evidence-root proposal
+### 6.8 Adopted staging and evidence root
 
-The owner approved `/Users/john-blattner/GC MARK ZHAO PRODUCTION STAGING` as both the proposed regression staging root and the proposed permanent regression evidence-retention root. The historical folder name does not classify a regression artifact as a production export.
+The owner confirms that `/Users/john-blattner/GC MARK ZHAO PRODUCTION STAGING` qualifies as the approved ordinary local, nonsymbolic, nonsynchronized staging and permanent regression evidence-retention root outside the repository and `GC TEXT FILES`, and that it currently remains available. No separate staging-root qualification pass is required. The historical folder name does not classify a regression artifact as a production export.
 
-The root remains uninspected and unqualified under this documentation pass. Before any use, a separately authorized read-only qualification must confirm that it is ordinary, local, nonsymbolic, nonsynchronized, outside the repository and `GC TEXT FILES`, owner-controlled, and free of exact or case-insensitive path ambiguity. Each atomic event must use a separate regression-specific directory. No custody transition is authorized without separate owner authority.
+This documentation-only pass did not inspect or use the root. Any later creation or use of a source-qualification evidence directory, regression event directory, or other artifact under the root requires the applicable separate operational authorization. Each atomic event must use a separate regression-specific directory. No custody transition is authorized.
+
+### 6.9 Adopted source-qualification operational parameters
+
+The owner adopted the following parameters for a future separately authorized source-qualification operation:
+
+1. The authorization will have no fixed or dynamic clock window. It will cover one operation in one Codex task and terminate upon completion, a mandatory stop, task interruption or termination, or owner revocation. Actual start and completion timestamps must be recorded.
+2. Codex will be the qualification operator in the specifically authorized future task. John Blattner will be the sole human reviewer and disposition authority.
+3. The approved browser is Google Chrome in the dedicated Grand Chronology Export profile, using only its existing signed-in state. Any required login, credential entry, account change, or authentication intervention is a mandatory stop.
+4. John Blattner will open exactly six approved conversation tabs. Their left-to-right order will be the four completed six-prompt GPT-5.6 drafts, the 35-prompt Musilanguage conversation, and the 35-prompt Proto-Music conversation. Musilanguage must be qualified before Proto-Music. ChatGPT-history search, unrelated-conversation access, external-link opening, and inactive-branch navigation are prohibited.
+5. The approved external evidence directory is `/Users/john-blattner/GC MARK ZHAO PRODUCTION STAGING/GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-01`. Its creation and use require the separate source-qualification operational authorization.
+6. The evidence package will contain `GC-MZ610-SOURCE-QUALIFICATION-RECORD-2026-08-24-01.json` and `GC-MZ610-SOURCE-QUALIFICATION-INTEGRITY-2026-08-24-01.json`. The integrity record will contain the completed qualification record's byte count and SHA-256 checksum.
+7. Evidence will use content-free response ordinals and structural descriptions. Screenshots are prohibited. Exact private titles, UUIDs, and URLs may appear only in the external private qualification record. No substantial conversation text, credentials, cookies, raw page source, HAR data, hidden content, or inactive-branch content may be retained.
+8. A mandatory stop ends the entire qualification pending John Blattner's disposition. Review occurs after all six sources, or immediately following a stop.
+9. The private evidence package will remain permanently external under the approved root. No custody transition or sanitized repository summary is authorized.
+
+These adopted parameters resolve the corresponding proposed fields in the preserved source-qualification authorization draft. The root-qualification and bounded-time-window proposals that conflict with this decision are superseded prospectively; the preserved draft remains unchanged historical evidence.
 
 ## 7. Result and Conditional-Case Rules
 
@@ -237,29 +269,33 @@ If the aggregate result is `FAIL` or `INCONCLUSIVE`:
 
 ## 10. Current Readiness and Remaining Decisions
 
-Owner-Decision Record `GC-MZ610-OPERATIONAL-READINESS-OWNER-DECISION-2026-08-24` establishes:
+Owner-Decision Record `GC-MZ610-OPERATIONAL-READINESS-OWNER-DECISION-2026-08-24`, as subsequently resolved for source-qualification operations by `GC-MZ610-SOURCE-QUALIFICATION-OPERATIONAL-PARAMETERS-OWNER-DECISION-2026-08-24`, establishes:
 
 - the dual-use six-source strategy and the Musilanguage-before-Proto-Music sequence;
 - the permanent nonofficial classification and external retention of every version 6.10.0 regression artifact;
-- the proposed common staging and evidence-retention root;
+- the approved and qualified common staging and permanent evidence-retention root, with no separate staging-root qualification pass required;
 - the read-only source-qualification boundary;
+- Codex as the operator for one future specifically authorized source-qualification operation in one Codex task, with no fixed or dynamic clock window;
+- Google Chrome in the dedicated Grand Chronology Export profile using only its existing signed-in state;
+- owner-opened access through exactly six approved conversation tabs in the required left-to-right order;
+- the exact external source-qualification evidence directory and two-record JSON package;
+- content-free evidence, screenshot prohibition, private-identity handling, mandatory-stop, review-timing, and permanent external-retention rules;
 - John Blattner as the sole mandatory direct human reviewer, with no independent second reviewer;
 - review and disposition after every atomic event, with parallel atomic events prohibited; and
-- the readiness determination `READY TO DRAFT SOURCE-QUALIFICATION AUTHORIZATION`.
+- the current readiness determination `READY TO ISSUE SOURCE-QUALIFICATION OPERATION AUTHORIZATION`.
 
 This determination authorizes nothing. These operational matters remain undecided, unqualified, or unauthorized:
 
-- event authorization identity, date, and time window;
+- issuance of the separate source-qualification operational authorization and the operation that it would govern;
+- source-qualification start and completion timestamps, which must be recorded during the future authorized operation;
+- atomic-event authorization identity, date, and time window;
 - atomic-event operator;
 - exact source titles, UUIDs, private references, branches, sensitivity, and frozen content;
 - the primary six-prompt source and allocation of the remaining three drafts;
 - exact qualification of the owner-identified official status and protocol compliance of Musilanguage and the compliance status of Proto-Music;
-- source-qualification authorization identity, operator, date, and time window;
 - whether any separately authorized fixture preparation will be required after qualification;
-- dedicated browser-profile identity;
-- browser and operating-system acceptance baseline;
+- browser and operating-system acceptance baseline for later atomic regression events;
 - network-observation method;
-- read-only qualification of the proposed staging and evidence-retention root;
 - exact regression event-directory naming;
 - exact filename edge fixtures and their predeclared acceptance records;
 - Deep Research applicability;
@@ -273,10 +309,10 @@ No operational action should occur until the applicable field is decided in writ
 
 ## 11. Near-Term Action Sequence
 
-1. Complete and validate the authorized documentation-only implementation pass.
-2. Obtain owner review of `PLANS.md` and the completed owner-decision worksheet.
+1. Complete and validate the authorized documentation-only decision-implementation pass.
+2. Obtain owner review of `PLANS.md` and the new source-qualification operational-parameters owner-decision record.
 3. Preserve the documentation through separately authorized Git staging, commit, and push operations, if desired.
-4. Draft a narrowly bounded source-qualification authorization for exactly the six dual-use source conversations; do not conduct qualification until it is expressly authorized.
+4. Issue a narrowly bounded source-qualification operation authorization for exactly the six dual-use source conversations using the adopted operational parameters; do not conduct qualification until it is expressly authorized in a future Codex task.
 5. Under that later authority, record exact source identities and coverage without changing a conversation.
 6. Return every missing, ambiguous, or change-dependent fidelity or filename case for owner decision.
 7. Complete all remaining environment, network, path, operator, identifier, conditional-case, and filename-acceptance decisions.
@@ -308,7 +344,7 @@ This roadmap does not authorize:
 - extension installation, activation, disabling, configuration, or inspection;
 - live browser-state inspection;
 - ChatGPT access, source qualification, conversation creation, editing, branching, or export;
-- staging-root inspection or use, event-directory creation, or test download;
+- staging-root inspection or use, source-qualification evidence-directory creation, event-directory creation, or test download;
 - regression execution;
 - production export;
 - transcript placement;
