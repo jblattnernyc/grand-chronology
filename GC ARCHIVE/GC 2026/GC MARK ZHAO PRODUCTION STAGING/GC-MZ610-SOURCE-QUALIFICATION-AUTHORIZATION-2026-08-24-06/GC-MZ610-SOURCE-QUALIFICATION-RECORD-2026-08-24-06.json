@@ -1,0 +1,311 @@
+{
+  "schema": "grand-chronology-source-qualification-record-v1",
+  "authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-06",
+  "regression_program_id": "GC-MZ610-REGRESSION-PROGRAM-2026-08-24",
+  "operation": {
+    "type": "READ_ONLY_SOURCE_QUALIFICATION_WITH_PRIOR_EVIDENCE_REFERENCE_AND_COMPUTER_USE_RETRY",
+    "start_time": {
+      "eastern": "2026-08-24T21:44:23-04:00",
+      "utc": "2026-08-25T01:44:23Z"
+    },
+    "completion_time": {
+      "eastern": "2026-08-24T21:50:14-04:00",
+      "utc": "2026-08-25T01:50:14Z"
+    },
+    "overall_status": "STOPPED",
+    "termination_basis": "MANDATORY_STOP_TASK_INTERRUPTION",
+    "operator": "Codex",
+    "reviewer_and_disposition_authority": "John Blattner",
+    "review_status": "PENDING_OWNER_REVIEW",
+    "review_completion_time": null,
+    "owner_disposition": null
+  },
+  "prior_stop_dispositions": [
+    {
+      "stop_id": "STOP-001",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-01",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-002",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-02",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-003",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-03",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-004",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-04",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-005",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-05",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_package_required_unchanged": true
+    }
+  ],
+  "prior_evidence_reference": {
+    "authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-05",
+    "package_path": "/Users/john-blattner/GC MARK ZHAO PRODUCTION STAGING/GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-05",
+    "expected_regular_file_count": 12,
+    "qualification_record_filename": "GC-MZ610-SOURCE-QUALIFICATION-RECORD-2026-08-24-05.json",
+    "qualification_record_byte_count": 20147,
+    "qualification_record_sha256": "62b3ae66c5d658b197df84214610e106a34b1ee942499e262375cd6bc6e62305",
+    "integrity_match_confirmed_at_operation_start": true,
+    "reference_mode": "READ_ONLY",
+    "screenshot_evidence_copied_or_moved": false
+  },
+  "authorized_environment": {
+    "browser_product": "Google Chrome",
+    "profile_identity": "Grand Chronology Export",
+    "access_method": "COMPUTER_USE_USING_EXISTING_SIGNED_IN_STATE",
+    "authentication_intervention_required": false,
+    "initial_state_read_succeeded": true,
+    "computer_use_navigation_status": "UNRELIABLE_AFTER_TWO_DIRECT_ACTION_FAILURES",
+    "extension_interface_inspected_or_operated": false
+  },
+  "authorized_tab_set_observation": {
+    "visible_tab_count": 6,
+    "left_to_right_source_slots": [
+      "SQ-SRC-001",
+      "SQ-SRC-002",
+      "SQ-SRC-003",
+      "SQ-SRC-004",
+      "SQ-SRC-005_MUSILANGUAGE",
+      "SQ-SRC-006_PROTO_MUSIC"
+    ],
+    "order_matches_authorized_sequence": true,
+    "selected_source_at_initial_state": "SQ-SRC-001",
+    "selected_source_url_matches_prior_private_record": true,
+    "musilanguage_position": 5,
+    "proto_music_position": 6,
+    "unrelated_tabs_observed": false,
+    "unrelated_conversation_information_observed": false,
+    "chatgpt_history_search_used": false
+  },
+  "computer_use_observations": [
+    {
+      "ordinal": 1,
+      "result": "SUCCESS",
+      "description": "A fresh Chrome application-state read confirmed the dedicated browser profile, six authorized tabs in the required order, the first source selected, and the first source canonical path matching the prior private qualification record."
+    },
+    {
+      "ordinal": 2,
+      "result": "SUCCESS",
+      "description": "Transient screen observation of the first source confirmed the displayed first prompt boundary, the first assistant-response boundary, heading structure, numbered-list structure, and the prompt navigator in a collapsed state. No screenshot was separately saved, exported, or retained in the external evidence package."
+    },
+    {
+      "ordinal": 3,
+      "result": "FAILED",
+      "description": "The first bounded attempt to open the collapsed prompt navigator returned Computer Use error noWindowsAvailable."
+    },
+    {
+      "ordinal": 4,
+      "result": "SUCCESS",
+      "description": "A fresh recovery state read again confirmed the first selected source, its canonical path, the six authorized tab titles, and their required order."
+    },
+    {
+      "ordinal": 5,
+      "result": "FAILED",
+      "description": "The second bounded attempt to open the collapsed prompt navigator returned Computer Use error noWindowsAvailable. Reliable navigation could not be established."
+    }
+  ],
+  "source_records": [
+    {
+      "slot": "SQ-SRC-001",
+      "owner_selected_description": "FIRST_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 1,
+      "exact_displayed_title": "Battle of Cowpens Overview",
+      "canonical_uuid": "6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "private_url": "chatgpt.com/c/6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "identity_status": "CONFIRMED_FROM_PRIOR_EVIDENCE_AND_CURRENT_COMPUTER_USE_STATE",
+      "active_path_identity": "SELECTED_TAB_AND_CANONICAL_PATH_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_FROM_PRIOR_OWNER_SCREENSHOT_EVIDENCE",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "PRIOR_TAIL_AND_SUMMARY_REQUEST EVIDENCE_AVAILABLE_COMPLETE_METADATA_BLOCK_NOT_FULLY_QUALIFIED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_NUMBERED_LISTS_LONG_RESPONSE_AND_FIRST_BOUNDARY_PRESENT",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-002",
+      "owner_selected_description": "SECOND_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 2,
+      "exact_displayed_title": "Battle of Guilford Court House",
+      "canonical_uuid": "6a80bd28-9cac-83ea-898d-4aaa9ff42b15",
+      "private_url": "chatgpt.com/c/6a80bd28-9cac-83ea-898d-4aaa9ff42b15",
+      "identity_status": "CONFIRMED_FROM_PRIOR EVIDENCE_AND_CURRENT_TAB_SET",
+      "active_path_identity": "TAB_PRESENT_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_FROM_PRIOR_OWNER_SCREENSHOT_EVIDENCE",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_IN_PRIOR_EVIDENCE_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_AND_LONG_RESPONSE_PRESENT_IN_PRIOR_EVIDENCE",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-003",
+      "owner_selected_description": "THIRD_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 3,
+      "exact_displayed_title": "Battle of the Chesapeake",
+      "canonical_uuid": "6a80c107-7f44-83ea-889e-19c8ab05f1f1",
+      "private_url": "chatgpt.com/c/6a80c107-7f44-83ea-889e-19c8ab05f1f1",
+      "identity_status": "CONFIRMED_FROM_PRIOR_EVIDENCE_AND_CURRENT_TAB_SET",
+      "active_path_identity": "TAB_PRESENT_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_FROM_PRIOR_OWNER_SCREENSHOT_EVIDENCE",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_IN_PRIOR_EVIDENCE_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_AND_LONG_RESPONSE_PRESENT_IN_PRIOR_EVIDENCE",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-004",
+      "owner_selected_description": "FOURTH_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 4,
+      "exact_displayed_title": "Siege of Yorktown",
+      "canonical_uuid": "6a80c4c6-f560-83ea-acb4-3f9987bf5493",
+      "private_url": "chatgpt.com/c/6a80c4c6-f560-83ea-acb4-3f9987bf5493",
+      "identity_status": "CONFIRMED_FROM_PRIOR_EVIDENCE_AND_CURRENT_TAB_SET",
+      "active_path_identity": "TAB_PRESENT_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_FROM_PRIOR_OWNER_SCREENSHOT_EVIDENCE",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_IN_PRIOR_EVIDENCE_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_AND_LONG_RESPONSE PRESENT_IN_PRIOR_EVIDENCE",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-005",
+      "owner_selected_description": "THIRTY_FIVE_PROMPT_GPT_5_6_MUSILANGUAGE",
+      "sequence_position": 5,
+      "exact_displayed_title": "Musilanguage Explanation",
+      "canonical_uuid": "6a808e29-ea7c-83ea-9ef6-c5e925634792",
+      "private_url": "chatgpt.com/c/6a808e29-ea7c-83ea-9ef6-c5e925634792",
+      "identity_status": "CONFIRMED_FROM_PRIOR_EVIDENCE_AND_CURRENT_TAB_SET",
+      "active_path_identity": "TAB_PRESENT_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 35,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_FROM_THREE_PRIOR_OVERLAPPING_OWNER_SCREENSHOTS",
+      "protocol_or_draft_sequence_status": "THIRTY_FIVE_PROMPT_COUNT_AND_VISIBLE_NAVIGATION_ORDER_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_IN_PRIOR_EVIDENCE_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_TIMELINE_QUOTATION_UNICODE_CITATION_AND_SOURCE_LABELS_PRESENT_IN_PRIOR_EVIDENCE",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_BEFORE_CURRENT_COMPUTER_USE_REVIEW"
+    },
+    {
+      "slot": "SQ-SRC-006",
+      "owner_selected_description": "THIRTY_FIVE_PROMPT_GPT_5_6_PROTO_MUSIC",
+      "sequence_position": 6,
+      "exact_displayed_title": "Proto-music Explanation",
+      "canonical_uuid": "6a830f9d-d004-83ea-826b-381a92cd02dd",
+      "private_url": "chatgpt.com/c/6a830f9d-d004-83ea-826b-381a92cd02dd",
+      "identity_status": "CONFIRMED_FROM_PRIOR_EVIDENCE_AND_CURRENT_TAB_SET",
+      "active_path_identity": "TAB_PRESENT_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 35,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_FROM_THREE_PRIOR_OVERLAPPING_OWNER_SCREENSHOTS",
+      "protocol_or_draft_sequence_status": "THIRTY_FIVE_PROMPT_COUNT_AND_VISIBLE_NAVIGATION_ORDER_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_IN_PRIOR_EVIDENCE_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_TABLE_UNICODE_CITATION_AND_SOURCE_LABELS_PRESENT_IN_PRIOR_EVIDENCE",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "NOT_REVIEWED_UNDER_CURRENT_COMPUTER_USE_OPERATION_BECAUSE_MUSILANGUAGE_PRECEDENCE_AND_STOP_APPLIED"
+    }
+  ],
+  "mandatory_stop": {
+    "stop_id": "STOP-006",
+    "time": {
+      "eastern": "2026-08-24T21:50:14-04:00",
+      "utc": "2026-08-25T01:50:14Z"
+    },
+    "source_slot": "SQ-SRC-001",
+    "phase": "FIRST_SOURCE_PROMPT_NAVIGATOR_OPENING",
+    "last_completed_permitted_observation": "Confirmed the existing signed-in dedicated Chrome profile, all six authorized tabs in the required order, the first authorized source selected at its expected canonical path, and limited first-response structural characteristics. Confirmed that the prior -05 qualification record matched its recorded byte count and SHA-256 at operation start.",
+    "reason_code": "COMPUTER_USE_REPEATED_DIRECT_ACTION_NO_WINDOWS_AVAILABLE",
+    "reason": "Two bounded Computer Use attempts to open the first source prompt navigator returned noWindowsAvailable, with one successful state read between them. Reliable source navigation could not be established, constituting task interruption. Continuing would not provide a controlled read-only qualification path.",
+    "evidence_reference": "Current Computer Use state reads and action results; prior -05 evidence package referenced read-only.",
+    "owner_disposition_requirement": "John Blattner must review and disposition STOP-006. No source qualification may continue under this terminated authorization."
+  },
+  "evidence_minimization": {
+    "prior_owner_screenshots_referenced_read_only": true,
+    "prior_owner_screenshots_copied_or_moved": false,
+    "new_computer_use_screenshots_saved_exported_or_added": false,
+    "transient_computer_use_screen_observation_occurred": true,
+    "substantial_conversation_text_retained_in_json": false,
+    "json_conversation_content_limited_to_ordinals_and_structural_descriptions": true,
+    "browser_secrets_or_credentials_retained": false,
+    "raw_page_source_or_har_retained": false,
+    "hidden_process_content_retained": false,
+    "inactive_branch_content_retained": false,
+    "unrelated_conversation_information_observed": false
+  },
+  "change_and_scope_confirmations": {
+    "prior_05_package_changed": false,
+    "repository_modification_performed": false,
+    "custody_transition_performed": false,
+    "source_conversations_changed": false,
+    "conversation_titles_changed": false,
+    "conversation_content_changed": false,
+    "branches_created_selected_or_navigated": false,
+    "sharing_or_archive_state_changed": false,
+    "exporter_or_extension_interface_inspected": false,
+    "exporter_or_extension_operated_or_configured": false,
+    "browser_settings_changed": false,
+    "login_or_credential_action_performed": false,
+    "external_link_opened": false,
+    "file_downloaded_or_exported": false,
+    "fixture_prepared": false,
+    "regression_event_executed": false,
+    "production_use_occurred": false,
+    "transcript_placed": false,
+    "spreadsheet_work_performed": false,
+    "sqlite_work_performed": false,
+    "git_operation_performed": false,
+    "sanitized_repository_summary_created": false,
+    "authorized_06_evidence_directory_created": true,
+    "files_authorized_for_06": 2,
+    "other_staging_or_event_directory_created_or_used": false
+  },
+  "matters_returned_for_owner_decision": [
+    {
+      "matter_id": "OWNER-DECISION-001",
+      "description": "Disposition STOP-006 arising from repeated Computer Use direct-action failure after successful read-only state acquisition."
+    },
+    {
+      "matter_id": "OWNER-DECISION-002",
+      "description": "Determine whether the prior screenshot-confirmed source identities and prompt counts, plus the current six-tab and first-source path confirmation, are sufficient bounded qualification evidence while metadata, branch, and remaining structural conditions stay inconclusive."
+    },
+    {
+      "matter_id": "OWNER-DECISION-003",
+      "description": "Determine whether any later authorization should rely exclusively on additional owner-provided screenshot evidence for the remaining metadata, active-path, and structural qualifications."
+    }
+  ],
+  "final_statement": "The read-only -06 operation confirmed that the -05 qualification record matched its integrity record at start, confirmed the dedicated Chrome profile and all six authorized tabs in the required order, and confirmed the first source selected at its expected canonical path. The retained -05 evidence continues to establish six visible prompt-navigation entries for each draft and thirty-five for each full session. The operation stopped during the first source because two bounded attempts to open its prompt navigator returned noWindowsAvailable. No source was fully qualified. Musilanguage and Proto-Music were not navigated under -06, so the Musilanguage-before-Proto-Music requirement was not violated. No export, fixture preparation, regression execution, production use, repository modification, transcript placement, spreadsheet work, SQLite work, Git operation, custody transition, or sanitized repository summary occurred.",
+  "record_integrity": {
+    "integrity_record_filename": "GC-MZ610-SOURCE-QUALIFICATION-INTEGRITY-2026-08-24-06.json",
+    "qualification_record_byte_count": "RECORDED_IN_SEPARATE_INTEGRITY_RECORD",
+    "qualification_record_sha256": "RECORDED_IN_SEPARATE_INTEGRITY_RECORD"
+  }
+}

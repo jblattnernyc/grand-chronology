@@ -1,0 +1,379 @@
+{
+  "schema": "grand-chronology-source-qualification-record-v1",
+  "authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-05",
+  "regression_program_id": "GC-MZ610-REGRESSION-PROGRAM-2026-08-24",
+  "operation": {
+    "type": "SOURCE_QUALIFICATION_WITH_OWNER_PROVIDED_SCREENSHOT_EVIDENCE",
+    "start_time": {
+      "eastern": "2026-08-24T20:58:56-04:00",
+      "utc": "2026-08-25T00:58:56Z"
+    },
+    "completion_time": {
+      "eastern": "2026-08-24T21:05:47-04:00",
+      "utc": "2026-08-25T01:05:47Z"
+    },
+    "overall_status": "STOPPED",
+    "termination_basis": "MANDATORY_STOP_TASK_INTERRUPTION",
+    "operator": "Codex",
+    "reviewer_and_disposition_authority": "John Blattner",
+    "review_status": "PENDING_OWNER_REVIEW",
+    "review_completion_time": null,
+    "owner_disposition": null
+  },
+  "prior_stop_dispositions": [
+    {
+      "stop_id": "STOP-001",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-01",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-002",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-02",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-003",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-03",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-004",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-04",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    }
+  ],
+  "screenshot_intake_gate": {
+    "authorized_root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY",
+    "root_level_image_count": 10,
+    "expected_image_count": 10,
+    "count_gate_passed": true,
+    "all_regular_files": true,
+    "all_valid_png_images": true,
+    "all_dimensions": "1920x1080",
+    "destination_preexisted": false,
+    "movement_completed": true,
+    "post_move_byte_and_sha256_identity_confirmed": true
+  },
+  "screenshot_evidence": [
+    {
+      "ordinal": 1,
+      "filename": "Screenshot 2026-08-24 at 8.45.01 PM.png",
+      "byte_count": 256940,
+      "sha256": "02a6c31bf7191f14ec79400a8347f462d1d955f82e2e7234e885dc513f41772a",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-001_VISIBLE_SOURCE_IDENTITY_TAB_ORDER_SIX_PROMPT_NAVIGATION_PROMPT_35_TAIL_AND_FINAL_RESPONSE_BOUNDARY"
+    },
+    {
+      "ordinal": 2,
+      "filename": "Screenshot 2026-08-24 at 8.45.09 PM.png",
+      "byte_count": 232369,
+      "sha256": "dcc20bfea5303baca8dad72993a73d582f2b475aefa41a3d3125a5df5d2cf293",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-002_VISIBLE_SOURCE_IDENTITY_TAB_ORDER_SIX_PROMPT_NAVIGATION_AND_LIST_STRUCTURE"
+    },
+    {
+      "ordinal": 3,
+      "filename": "Screenshot 2026-08-24 at 8.45.16 PM.png",
+      "byte_count": 264295,
+      "sha256": "1019bf9e6e8bc2a981a31aae360c4aa9fec13ac6272444cdb80bb179021a2085",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-003_VISIBLE_SOURCE_IDENTITY_TAB_ORDER_SIX_PROMPT_NAVIGATION_AND_SECTIONED_LIST_STRUCTURE"
+    },
+    {
+      "ordinal": 4,
+      "filename": "Screenshot 2026-08-24 at 8.45.25 PM.png",
+      "byte_count": 278692,
+      "sha256": "0443541246f88c5d9ec6581d6d9c5b55aefe203a9ef8107e2a5d65e76aade2f4",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-004_VISIBLE_SOURCE_IDENTITY_TAB_ORDER_SIX_PROMPT_NAVIGATION_AND_SECTIONED_LONG_RESPONSE_STRUCTURE"
+    },
+    {
+      "ordinal": 5,
+      "filename": "Screenshot 2026-08-24 at 8.45.39 PM.png",
+      "byte_count": 313227,
+      "sha256": "d59e4779c8a8e84f3c4a0a67460667b23f3b88e2edafe4acb3513a27b40c8914",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-005_VISIBLE_SOURCE_IDENTITY_TAB_ORDER_PROMPT_NAVIGATION_ORDINALS_1_THROUGH_13_AND_CITATION_LIST_STRUCTURE"
+    },
+    {
+      "ordinal": 6,
+      "filename": "Screenshot 2026-08-24 at 8.46.00 PM.png",
+      "byte_count": 324925,
+      "sha256": "8ea0cdf2774481c2ff5f92ace9d93e2b71ee3892afc5aedc6d6f48c9b06575bd",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-005_PROMPT_NAVIGATION_ORDINALS_13_THROUGH_26_AND_CITATION_TIMELINE_STRUCTURE"
+    },
+    {
+      "ordinal": 7,
+      "filename": "Screenshot 2026-08-24 at 8.46.21 PM.png",
+      "byte_count": 283268,
+      "sha256": "3877c06786a1118a3ee3402c36f131b32c50e3444cbbd694b883a0d201d17558",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-005_PROMPT_NAVIGATION_ORDINALS_23_THROUGH_35_AND_CITATION_QUOTATION_STRUCTURE"
+    },
+    {
+      "ordinal": 8,
+      "filename": "Screenshot 2026-08-24 at 8.47.01 PM.png",
+      "byte_count": 297905,
+      "sha256": "d61f0e66bc887fc32318b8730e25242669464fd33490cb73f6760570872cadde",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-006_VISIBLE_SOURCE_IDENTITY_TAB_ORDER_PROMPT_NAVIGATION_ORDINALS_1_THROUGH_13_AND_LIST_STRUCTURE"
+    },
+    {
+      "ordinal": 9,
+      "filename": "Screenshot 2026-08-24 at 8.47.16 PM.png",
+      "byte_count": 318381,
+      "sha256": "64c376af129497a1c6816b30a46866541eaf4b3b1492b454db10bc2875eb9573",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-006_PROMPT_NAVIGATION_ORDINALS_13_THROUGH_25_AND_CITATION_LIST_STRUCTURE"
+    },
+    {
+      "ordinal": 10,
+      "filename": "Screenshot 2026-08-24 at 8.47.31 PM.png",
+      "byte_count": 300561,
+      "sha256": "be0605e708ed31bb7e9950eda0270b061d1097b0060b882e6a7cfaf78fdd3591",
+      "mime_type": "image/png",
+      "pixel_dimensions": "1920x1080",
+      "content_free_evidentiary_purpose": "SQ-SRC-006_PROMPT_NAVIGATION_ORDINALS_23_THROUGH_35_AND_CITATION_TABLE_STRUCTURE"
+    }
+  ],
+  "authorized_environment": {
+    "browser_product": "Google Chrome",
+    "profile_identity": "Grand Chronology Export",
+    "profile_identity_observation": "VISIBLE_IN_OWNER_PROVIDED_SCREENSHOT_SET",
+    "access_method": "OWNER_PROVIDED_SCREENSHOT_REVIEW_WITH_ATTEMPTED_COMPUTER_USE",
+    "authentication_boundary": "EXISTING_SIGNED_IN_STATE_ONLY",
+    "authentication_intervention_required": false,
+    "computer_use_status": "UNAVAILABLE_AFTER_INITIAL_STATE_TIMEOUT_AND_KERNEL_RESET"
+  },
+  "authorized_tab_set_observation": {
+    "visible_tab_count": 6,
+    "left_to_right_category_order": [
+      "SQ-SRC-001",
+      "SQ-SRC-002",
+      "SQ-SRC-003",
+      "SQ-SRC-004",
+      "SQ-SRC-005_MUSILANGUAGE",
+      "SQ-SRC-006_PROTO_MUSIC"
+    ],
+    "order_matches_owner_supplied_category_sequence": true,
+    "sidebars_closed": true,
+    "musilanguage_position": 5,
+    "proto_music_position": 6,
+    "musilanguage_evidence_reviewed_before_proto_music": true,
+    "distinct_displayed_titles": true,
+    "unrelated_tabs_observed": false,
+    "unrelated_conversation_information_observed": false,
+    "chatgpt_history_search_used": false
+  },
+  "mandatory_stop": {
+    "stop_id": "STOP-005",
+    "time": {
+      "eastern": "2026-08-24T21:05:47-04:00",
+      "utc": "2026-08-25T01:05:47Z"
+    },
+    "source_slot": "SQ-SRC-001",
+    "phase": "INITIAL_POST_SCREENSHOT_COMPUTER_USE_STATE_ESTABLISHMENT",
+    "last_completed_permitted_observation": "Validated, inspected, moved, and hash-verified the ten owner-provided screenshots; confirmed the six-source tab order and visible source identities; confirmed six prompt-navigation entries for each draft and combined thirty-five prompt-navigation entries for Musilanguage and Proto-Music; reviewed Musilanguage screenshot evidence before Proto-Music screenshot evidence.",
+    "reason_code": "COMPUTER_USE_INITIAL_STATE_TIMEOUT_KERNEL_RESET_AND_RECOVERY_PRECONDITION_FAILURE",
+    "reason": "The initial post-restart Computer Use request for the authorized Chrome window timed out and reset the JavaScript control kernel before returning state. A bounded recovery attempted to select the first authorized short draft, but Computer Use rejected the action because a successful state capture is a required precondition. Reliable Chrome control could not be established, constituting task interruption under the authorization.",
+    "evidence_reference": "Computer Use initialization timeout after screenshot intake. No Chrome UI action completed under authorization -05.",
+    "owner_disposition_requirement": "John Blattner must review and disposition STOP-005. No source qualification may continue under this terminated authorization."
+  },
+  "source_records": [
+    {
+      "slot": "SQ-SRC-001",
+      "owner_selected_description": "FIRST_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 1,
+      "exact_displayed_title": "Battle of Cowpens Overview",
+      "canonical_uuid": "6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "private_source_reference": "chatgpt.com/c/6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "private_url": "chatgpt.com/c/6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "identity_status": "CONFIRMED_FROM_OWNER_PROVIDED_SCREENSHOT",
+      "active_path_identity": "SELECTED_TAB_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "TAIL_AND_SUMMARY_REQUEST_VISIBLE_COMPLETE_METADATA_BLOCK_NOT_FULLY_QUALIFIED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_LONG_RESPONSE_AND_FINAL_BOUNDARY_PRESENT",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-002",
+      "owner_selected_description": "SECOND_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 2,
+      "exact_displayed_title": "Battle of Guilford Court House",
+      "canonical_uuid": "6a80bd28-9cac-83ea-898d-4aaa9ff42b15",
+      "private_source_reference": "chatgpt.com/c/6a80bd28-9cac-83ea-898d-4aaa9ff42b15",
+      "private_url": "chatgpt.com/c/6a80bd28-9cac-83ea-898d-4aaa9ff42b15",
+      "identity_status": "CONFIRMED_FROM_OWNER_PROVIDED_SCREENSHOT",
+      "active_path_identity": "SELECTED_TAB_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_AND_LONG_RESPONSE_PRESENT",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-003",
+      "owner_selected_description": "THIRD_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 3,
+      "exact_displayed_title": "Battle of the Chesapeake",
+      "canonical_uuid": "6a80c107-7f44-83ea-889e-19c8ab05f1f1",
+      "private_source_reference": "chatgpt.com/c/6a80c107-7f44-83ea-889e-19c8ab05f1f1",
+      "private_url": "chatgpt.com/c/6a80c107-7f44-83ea-889e-19c8ab05f1f1",
+      "identity_status": "CONFIRMED_FROM_OWNER_PROVIDED_SCREENSHOT",
+      "active_path_identity": "SELECTED_TAB_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_AND_LONG_RESPONSE_PRESENT",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-004",
+      "owner_selected_description": "FOURTH_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 4,
+      "exact_displayed_title": "Siege of Yorktown",
+      "canonical_uuid": "6a80c4c6-f560-83ea-acb4-3f9987bf5493",
+      "private_source_reference": "chatgpt.com/c/6a80c4c6-f560-83ea-acb4-3f9987bf5493",
+      "private_url": "chatgpt.com/c/6a80c4c6-f560-83ea-acb4-3f9987bf5493",
+      "identity_status": "CONFIRMED_FROM_OWNER_PROVIDED_SCREENSHOT",
+      "active_path_identity": "SELECTED_TAB_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 6,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED",
+      "protocol_or_draft_sequence_status": "SIX_PROMPT_DRAFT_COUNT_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_AND_LONG_RESPONSE_PRESENT",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-005",
+      "owner_selected_description": "THIRTY_FIVE_PROMPT_GPT_5_6_MUSILANGUAGE",
+      "sequence_position": 5,
+      "exact_displayed_title": "Musilanguage Explanation",
+      "canonical_uuid": "6a808e29-ea7c-83ea-9ef6-c5e925634792",
+      "private_source_reference": "chatgpt.com/c/6a808e29-ea7c-83ea-9ef6-c5e925634792",
+      "private_url": "chatgpt.com/c/6a808e29-ea7c-83ea-9ef6-c5e925634792",
+      "identity_status": "CONFIRMED_FROM_OWNER_PROVIDED_SCREENSHOTS",
+      "active_path_identity": "SELECTED_TAB_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 35,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_BY_THREE_OVERLAPPING_SCREENSHOTS",
+      "protocol_or_draft_sequence_status": "THIRTY_FIVE_PROMPT_COUNT_AND_VISIBLE_NAVIGATION_ORDER_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_TIMELINE_QUOTATION_UNICODE_CITATION_AND_SOURCE_LABELS_PRESENT",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-006",
+      "owner_selected_description": "THIRTY_FIVE_PROMPT_GPT_5_6_PROTO_MUSIC",
+      "sequence_position": 6,
+      "exact_displayed_title": "Proto-music Explanation",
+      "canonical_uuid": "6a830f9d-d004-83ea-826b-381a92cd02dd",
+      "private_source_reference": "chatgpt.com/c/6a830f9d-d004-83ea-826b-381a92cd02dd",
+      "private_url": "chatgpt.com/c/6a830f9d-d004-83ea-826b-381a92cd02dd",
+      "identity_status": "CONFIRMED_FROM_OWNER_PROVIDED_SCREENSHOTS",
+      "active_path_identity": "SELECTED_TAB_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "visible_prompt_count": 35,
+      "visible_response_count": "NOT_FULLY_ESTABLISHED",
+      "prompt_count_status": "CONFIRMED_BY_THREE_OVERLAPPING_SCREENSHOTS",
+      "protocol_or_draft_sequence_status": "THIRTY_FIVE_PROMPT_COUNT_AND_VISIBLE_NAVIGATION_ORDER_CONFIRMED_CANONICAL_LITERAL_SEQUENCE_NOT_FULLY_QUALIFIED",
+      "prompt_35_status": "NAVIGATION_ENTRY_PRESENT_METADATA_NOT_OBSERVED",
+      "coverage_inventory_status": "PARTIAL_HEADINGS_LISTS_TABLE_UNICODE_CITATION_AND_SOURCE_LABELS_PRESENT",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "source_condition": "INCONCLUSIVE",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    }
+  ],
+  "evidence_minimization": {
+    "owner_provided_screenshots_retained": true,
+    "new_computer_use_screenshots_saved_exported_or_added": false,
+    "conversation_body_content_observed": true,
+    "substantial_conversation_text_retained_in_json": false,
+    "json_conversation_content_limited_to_ordinals_and_structural_descriptions": true,
+    "browser_secrets_or_credentials_retained": false,
+    "raw_page_source_or_har_retained": false,
+    "hidden_process_content_retained": false,
+    "inactive_branch_content_retained": false,
+    "unrelated_conversation_information_observed": false
+  },
+  "change_and_scope_confirmations": {
+    "owner_screenshot_files_moved_from_repository_root": true,
+    "moved_screenshot_count": 10,
+    "screenshot_content_changed": false,
+    "other_repository_modification_performed": false,
+    "authorized_screenshot_custody_transition_performed": true,
+    "other_custody_transition_performed": false,
+    "source_conversations_changed": false,
+    "conversation_titles_changed": false,
+    "conversation_content_changed": false,
+    "branches_created_selected_or_navigated": false,
+    "sharing_or_archive_state_changed": false,
+    "exporter_or_extension_interface_inspected": false,
+    "exporter_or_extension_operated_or_configured": false,
+    "browser_settings_changed": false,
+    "login_or_credential_action_performed": false,
+    "external_link_opened": false,
+    "file_downloaded_or_exported": false,
+    "fixture_prepared": false,
+    "regression_event_executed": false,
+    "production_use_occurred": false,
+    "transcript_placed": false,
+    "spreadsheet_work_performed": false,
+    "sqlite_work_performed": false,
+    "git_operation_performed": false,
+    "sanitized_repository_summary_created": false,
+    "authorized_external_evidence_directory_created": true,
+    "other_staging_or_event_directory_created_or_used": false
+  },
+  "matters_returned_for_owner_decision": [
+    {
+      "matter_id": "OWNER-DECISION-001",
+      "description": "Disposition STOP-005 arising from failure to establish initial Computer Use state after the owner-performed Chrome restart."
+    },
+    {
+      "matter_id": "OWNER-DECISION-002",
+      "description": "Determine whether the screenshot-confirmed source identities and prompt counts should be accepted as bounded qualification evidence while all remaining source conditions stay inconclusive."
+    },
+    {
+      "matter_id": "OWNER-DECISION-003",
+      "description": "Determine whether any later operation should omit Computer Use entirely and rely only on an expanded owner-provided screenshot set for remaining metadata and structural evidence."
+    }
+  ],
+  "final_statement": "The screenshot intake gate passed, all ten owner-provided screenshots were inspected and moved unchanged into the authorized evidence directory, and their original byte counts and SHA-256 values were preserved. The screenshots confirm the six authorized source identities and tab order, six prompt-navigation entries for each draft, and combined thirty-five prompt-navigation entries for Musilanguage and Proto-Music. The operation stopped before Chrome-based qualification because Computer Use could not establish initial state after the owner-performed restart. No source was fully qualified, and no export, fixture preparation, regression execution, production use, transcript placement, spreadsheet work, SQLite work, Git operation, other repository modification, other custody transition, or sanitized repository summary occurred.",
+  "record_integrity": {
+    "integrity_record_filename": "GC-MZ610-SOURCE-QUALIFICATION-INTEGRITY-2026-08-24-05.json",
+    "qualification_record_byte_count": "RECORDED_IN_SEPARATE_INTEGRITY_RECORD",
+    "qualification_record_sha256": "RECORDED_IN_SEPARATE_INTEGRITY_RECORD"
+  }
+}

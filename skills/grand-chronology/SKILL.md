@@ -32,9 +32,9 @@ If a request would require changing an existing transcript, stop and propose a p
 
 ## Route authorized ChatGPT exporter work
 
-Effective July 29, 2026, Mark Zhao / ChatGPTExporter.com version `6.8.1` is the adopted primary Grand Chronology individual-conversation Markdown exporter.
+Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary Grand Chronology individual-conversation Markdown exporter under a rolling-current-version policy. Version `6.10.0` is current.
 
-GPT-5.6 is the transition boundary. Use Mark Zhao `6.8.1` as the default only for a separately authorized GPT-5.6 preservation export. Preserve earlier model generations under their historical exporter and filename conventions. Existing Mark tests and pilots are inactive historical evidence, not official preservation exports.
+GPT-5.6 is the transition boundary. Use the exact current official release as the default only for a separately authorized GPT-5.6 preservation export. Preserve earlier model generations under their historical exporter and filename conventions. Existing Mark tests, pilots, and regression outputs are inactive historical evidence, not official preservation exports. The July 29 adoption and August 2 transition use of version `6.8.1` remain immutable historical facts.
 
 **Status: ADOPTED — EACH OPERATION REQUIRES SEPARATE OWNER AUTHORIZATION**
 
@@ -42,32 +42,73 @@ Adoption and documentation implementation do not authorize installation, activat
 
 When later authority expressly covers an exporter operation:
 
-1. Read the adopted workflow in `GC_GUIDELINES.md` and the additive adoption record completely before acting.
-2. Use only Mark Zhao version `6.8.1` from the official authorized Chrome Web Store distribution with extension ID `ilmdofdhpnhffldihboadndccenlnfll`; never sideload.
+1. Read the adopted workflow in `GC_GUIDELINES.md`, the rolling-current owner decision, the Export Settings decision, the applicable owner-operated workflow decision, and the authorization completely before acting.
+2. Use only the current Mark Zhao release from the official Chrome Web Store distribution with extension ID `ilmdofdhpnhffldihboadndccenlnfll`; never sideload. Confirm the exact installed version for every export.
 3. Use a dedicated local, nonsynchronized Grand Chronology browser profile containing no unrelated extensions.
-4. Verify the exact version, identity, permissions, disclosures, account requirements, and export behavior before every event. Stop if any material condition differs from the approved evidence.
-5. Enable the exporter only for one authorized event, export exactly one current conversation as Markdown, and disable it immediately after download.
-6. Include all visible user and assistant content, explicit roles when configurable, title, timestamps, conversation link, web sources, and Deep Research references.
-7. Disable or avoid selected-message, assistant-only, bulk, folder, project, date-range, export-all, thought, reasoning, analysis, hidden-process, PDF, cloud, synchronization, upload, Drive, remote-conversion, and public-sharing functions.
-8. Do not create a public share link or open external citation links.
-9. Stage the raw `.md` file in a separately approved ordinary local, nonsymbolic, nonsynchronized location outside the repository and `GC TEXT FILES`.
-10. Record the original exporter filename, source title and conversation ID, exact version, export time, settings, byte count, and SHA-256 in a separate event record.
-11. Preserve the raw Markdown byte-for-byte and retain the exact workflow-emitted filename. Never reconstruct, normalize, retimestamp, slugify, or rename it.
-12. Require direct human source comparison before placement, including every response boundary, an interior anchor in every response, the five longest responses paragraph by paragraph, Prompt #35 and final summary or the applicable draft-final exchange, visible citations and links, complex content, fragments, branches, hidden-process leakage, and unresolved internal tokens.
-13. Keep failed, questionable, incomplete, or exporter-damaged outputs outside `GC TEXT FILES`. Never edit raw output, repeat a passing export, replace a transcript, or update a spreadsheet or index for a failed file.
-14. Treat placement, `.xlsx` entry, and SQLite indexing as later, separately authorized stages.
+4. Confirm the exact version, identity, official distribution, permissions, disclosures, account and payment requirements, relevant interface and network behavior, settings, output format, filename behavior, and visible-content fidelity before every export. A version-number change alone is not a suspension trigger; stop on a material difference.
+5. Enable the exporter only for one authorized export, export exactly one current conversation as Markdown, and disable it immediately after download.
+6. Use filename option `{Timestamp}-{Custom Part}-{Conversation Title}` with Custom Part `ChatGPT`.
+7. Keep `Show / Hide Export Buttons` and `Auto-close Selector After Export` on. Keep `Content Title` on; enable User Info Name as `John Blattner`; keep User Info Email off; use Date & Time `All`, date order `Year/Month/Day`, and time format `24h`; and keep Copy to Clipboard off.
+8. Require Chrome to ask where each file should be saved. Include all visible user and assistant content, explicit roles when configurable, Message Timestamps, the conversation link, Web Search Sources, and Deep Research References when applicable and available.
+9. Disable or avoid selected-message, assistant-only, bulk, folder, project, date-range, export-all, thought, reasoning, analysis, hidden-process, PDF, cloud, synchronization, upload, Drive, remote-conversion, and public-sharing functions.
+10. Do not create a public share link or open external citation links.
+11. Stage the raw `.md` file in a separately approved ordinary local, nonsymbolic, nonsynchronized location outside the repository and `GC TEXT FILES`.
+12. Confirm the original exporter filename, source title and conversation ID, exact version, source state, settings, and exporter disablement in the private Codex task. Routine owner-operated exports do not require a separate JSON package, checksum manifest, network summary, regression matrix, technical checklist, or per-export event directory unless later authority expressly requires one.
+13. Preserve the raw Markdown byte-for-byte and retain the exact workflow-emitted filename. Never reconstruct, normalize, retimestamp, slugify, or rename it. Treat `Year/Month/Day` as the exporter's presentation order rather than as a replacement for Prompt #35 or workbook timestamps, and do not infer the `{Timestamp}` component's semantics from its label.
+14. Require direct human source comparison before placement, including every response boundary, an interior anchor in every response, the five longest responses paragraph by paragraph, Prompt #35 and final summary or the applicable draft-final exchange, visible citations and links, complex content, fragments, branches, hidden-process leakage, and unresolved internal tokens.
+15. Keep failed, questionable, incomplete, or exporter-damaged outputs outside `GC TEXT FILES`. Never edit raw output, repeat a passing export, replace a transcript, or update a spreadsheet or index for a failed file. Require owner disposition before any repeat.
+16. John Blattner performs transcript placement and workbook editing. Codex confirms destinations, placed transcripts, and workbook rows read-only. Treat SQLite and Git as later, separate stages.
+
+John Blattner is the ordinary Chrome, ChatGPT, exporter, transcript-placement, and workbook-editing operator. Do not control browser or extension interfaces unless a later authorization expressly creates a Codex exception. Codex performs separately authorized local-file, classification, destination, and read-only workbook validation. Under a browser-control exception, keep source and utility windows separate; do not use keyboard-only address navigation on a ChatGPT page; perform one critical action between fresh observations; prove explicit address-field focus and exact value before Return; never type, paste, or press Return while a composer, text-entry area, HTML content area, or unidentified control has focus; and verify exact source title, UUID and URL, counts, active path, and terminal exchange before and after every navigation or utility action. Stop immediately on uncertainty or source mutation.
+
+### August 25, 2026, owner-operated six-source workflow — completed
+
+Status: `COMPLETE — CLOSED AUGUST 27, 2026; NO CONTINUING OPERATIONAL AUTHORITY`.
+
+Authorization ID `GC-MZ610-OWNER-OPERATED-PRESERVATION-WORKFLOW-AUTHORIZATION-2026-08-25-01`, governed by `GC ARCHIVE/GC 2026/GC MARK ZHAO OWNER-OPERATED STAGING PRESERVATION WORKFLOW DECISION - 2026-08-25.md`, completed its six-source preservation sequence in this order:
+
+1. `Battle of Cowpens Overview` (`6a80b9de-d564-83ea-9c2a-c638c52aeea4`), confirmed 7/7 draft with STOP-009.
+2. `Battle of Guilford Court House` (`6a80bd28-9cac-83ea-898d-4aaa9ff42b15`), confirmed 6/6 draft.
+3. `Battle of the Chesapeake` (`6a80c107-7f44-83ea-889e-19c8ab05f1f1`), confirmed 6/6 draft.
+4. `Siege of Yorktown` (`6a80c4c6-f560-83ea-acb4-3f9987bf5493`), confirmed 6/6 draft.
+5. `Musilanguage Explanation` (`6a808e29-ea7c-83ea-9ef6-c5e925634792`), confirmed 35/35 protocol-conforming official music session.
+6. `Proto-music Explanation` (`6a830f9d-d004-83ea-826b-381a92cd02dd`), confirmed 35/35 protocol-conforming official music session.
+
+All six exports passed local-file validation and John Blattner's direct visible-source comparison. John placed each accepted transcript without editing or renaming it; Codex confirmed the placed files and saved workbook entries read-only. The exact exporter-emitted filenames and raw Markdown remain unchanged, and the placed transcripts are immutable.
+
+The four drafts are preserved in `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS`; Musilanguage and Proto-Music are preserved in `GC TEXT FILES/GC GPT-5.6/GC MUSIC` after complete protocol validation.
+
+The confirmed draft workbook is `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/GC DRAFTS.xlsx`, sheet `Sheet 1 - GRAND CHRONOLOGY - DR`, rows 14–17. The confirmed music workbook is `GC TEXT FILES/GC GPT-5.6/GC MUSIC/GC MUSIC.xlsx`, sheet `Sheet 1 - GRAND CHRONOLOGY - MU`, rows 4–5. These six rows are completed records, not placeholders.
+
+The additive Cowpens note supplement is preserved at `GC ARCHIVE/GC 2026/GC COWPENS DRAFT WORKBOOK NOTE SUPPLEMENT TO STOP-009 - 2026-08-25.md`; the complete approved note and its paragraph spacing were confirmed in the draft workbook. The original `STOP-009` record remains unchanged.
+
+The complete staging root was moved to `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO PRODUCTION STAGING` after all current exports and retained historical outputs were resolved and the destination and dependency checks passed. The 46 regular files and 16 directories, including the root, retain unchanged file contents, filenames, and relative structure. Directory modification times changed after relocation; they were not restored. The archived tree is immutable historical evidence, not an active staging directory.
+
+The retired root `PLANS.md` remains preserved at `GC ARCHIVE/GC 2026/GC MARK ZHAO 6.10.0 REGRESSION AND SOURCE-QUALIFICATION ROADMAP - 2026-08-25.md`. No replacement root `PLANS.md` was created.
+
+The former external staging location is inactive. Historical references to it in frozen records remain unchanged and identify material now preserved under the archived root. Do not recreate that location, reuse the archived tree, repeat an accepted export, or resume this completed authorization. A future operation requires separate owner authorization and a separately approved ordinary local staging directory outside the repository and `GC TEXT FILES`. SQLite and Git were not operated under this workflow and remain deferred.
 
 Pionxzh version `2.32.3` is the approved fallback candidate but must not be installed, activated, or used with Tampermonkey without a separate owner decision. Mark Zhao failure does not activate the fallback automatically.
 
 Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preservation exports. Preserve existing Superpower evidence and Verifier compatibility as historical records. Do not substitute any Superpower version without new controlled evidence and a new owner decision.
 
-A later Mark Zhao version must not be used until it passes a separately owner-authorized regression test and receives a new owner decision. Suspend operation after a version change, material ChatGPT-interface change, permission or disclosure change, identity mismatch, unexpected format or remote behavior, or mandatory review failure.
+Suspend operation after a material ChatGPT-interface change, permission or disclosure change, identity or official-distribution mismatch, new account or payment requirement, unexpected cloud, network, format, filename, or remote behavior, source uncertainty, or mandatory review failure. Do not suspend solely because the current official version number changed.
 
 The exact four-record GPT-5.6 transcript-replacement exception in `GC_GUIDELINES.md` completed on August 2, 2026, under Authorization ID `GC-GPT56-MZ681-CONSOLIDATED-COMPLETION-2026-08-02-PHASE4D`, central manifest `GC ARCHIVE/GC 2026/GC GPT-5.6 MARK ZHAO TRANSITION EVENT MANIFEST - 2026-08-02.json`, and consolidated transition commit `bf24be85734c7bfa437348d6609c83e95f35ef6b`. Big Bang, Musical Protolanguage Theory, and Planck Epoch remain official; Battles of Lexington and Concord remains a draft. The exception is closed, must not be reused or expanded, and does not authorize replacement of any other transcript or any future exporter, workbook, placement, or SQLite operation. Treat the manifest, archived Superpower originals, active Mark successors, and owner-updated workbooks as completed preservation evidence. Ordinary transcript immutability remains controlling for every current and future operation.
 
 The archived OpenAI Export Stager remains ceased and inactive and must not be used. The Grand Chronology Verifier remains entirely optional and advisory.
 
-Controlling adoption record:
+Controlling rolling-current decision, Export Settings decision, owner-operated workflow decision, and corrective-action record:
+
+`/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO CHATGPT EXPORTER ROLLING-CURRENT-VERSION OWNER DECISION - 2026-08-24.md`
+
+`/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO EXPORT SETTINGS OWNER DECISION - 2026-08-25.md`
+
+`/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO OWNER-OPERATED STAGING PRESERVATION WORKFLOW DECISION - 2026-08-25.md`
+
+`/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC COMPUTER USE SOURCE-MUTATION INCIDENT AND CORRECTIVE ACTION - STOP-009 - 2026-08-24.md`
+
+Historical fixed-version adoption record:
 
 `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO CHATGPT EXPORTER ADOPTION DECISION - 2026-07-29.md`
 
@@ -93,13 +134,15 @@ If the optional Verifier is used, do not equate `PASS` with official status or f
 4. Preserve prompts #2 through #34 exactly and in order, substituting only the primary topic.
 5. Build Prompt #35 with the required identity, settings, timestamp, archival marker, and closing summary request. For a current ChatGPT session, place the exact full canonical `CONVERSATION ID` immediately after `AI-GENERATED TITLE`; never retrieve, infer, generate, normalize, reconstruct, or fabricate it. Record `LIBRARY SEARCH` only as the manually selected default-off Runner setting.
 6. Use `SESSION PROFILE: LOCAL_OLLAMA` only for the approved Local Ollama exception; do not waive other Prompt #35 requirements.
-7. When separate owner authority permits exporter operation, follow the exact adopted Mark Zhao 6.8.1 settings, dedicated-profile, staging, provenance, raw-byte, and direct human-review controls above. Otherwise, stop before browser or exporter operation.
+7. When separate owner authority permits exporter operation, follow the exact rolling-current Mark Zhao settings, operator boundary, dedicated-profile, staging, raw-byte, and direct human-review controls above. Otherwise, stop before browser or exporter operation.
 8. Review the staged export against the canonical protocol and classify it before final placement as official, extra chat, draft, or protocol error. The Grand Chronology Verifier may be used as an optional aid but is never required.
-9. Place the new export directly into its final authorized folder, then treat it as immutable.
-10. Update the corresponding `.xlsx` index and rebuild or audit the SQLite index as required.
+9. Under an owner-operated workflow, confirm the exact destination and collision absence, have John Blattner place the accepted file without editing or renaming it, confirm it read-only, and then treat it as immutable.
+10. Identify the corresponding `.xlsx` row and values, have John Blattner edit the workbook, and validate the saved workbook read-only. Rebuild or audit SQLite only under separate authority.
 11. Complete the final documented review of protocol conformance and the timestamp convention without requiring any particular application.
 
 Never correct a failed export in place. Preserve it in the appropriate supplementary classification and create a new session if correction is required.
+
+Treat the Cowpens source as a dispositioned exception: its earlier 6/6 qualification remains historical evidence, but its current 7/7 state resulted from the documented `STOP-009` Codex operator error while the exporter was disabled. It remains an authentic GPT-5.6 draft, must receive no further conversation modification, and is now preserved in its intended `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` slot with its workbook entry and incident note confirmed. Never classify it as a canonical six-prompt exemplar, an official 35-prompt session, or an exporter failure.
 
 ### Verify or classify transcripts
 
@@ -192,6 +235,6 @@ Before reporting completion:
 1. Confirm that no existing archived transcript changed.
 2. Confirm that generated artifacts remained within authorized boundaries.
 3. Run applicable checks and report exact results.
-4. Review `git status` and identify only files created or changed for the request.
+4. Review `git status` and identify only files created or changed for the request when Git inspection is authorized. When Git is prohibited, use direct filesystem inspection and state that Git was not operated.
 5. Link to created or modified files using absolute paths.
 6. State material limitations, including unavailable dependencies, skipped GUI checks, unrun network recovery, or unresolved historical classifications.

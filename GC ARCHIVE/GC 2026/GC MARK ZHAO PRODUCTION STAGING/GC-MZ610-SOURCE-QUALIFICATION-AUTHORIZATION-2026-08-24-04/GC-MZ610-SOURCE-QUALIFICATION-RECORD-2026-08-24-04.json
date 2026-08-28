@@ -1,0 +1,374 @@
+{
+  "schema": "grand-chronology-source-qualification-record-v1",
+  "authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-04",
+  "regression_program_id": "GC-MZ610-REGRESSION-PROGRAM-2026-08-24",
+  "operation": {
+    "type": "READ_ONLY_SOURCE_QUALIFICATION",
+    "start_time": {
+      "eastern": "2026-08-24T20:32:49-04:00",
+      "utc": "2026-08-25T00:32:49Z"
+    },
+    "completion_time": {
+      "eastern": "2026-08-24T20:41:44-04:00",
+      "utc": "2026-08-25T00:41:44Z"
+    },
+    "overall_status": "STOPPED",
+    "termination_basis": "MANDATORY_STOP_TASK_INTERRUPTION",
+    "operator": "Codex",
+    "reviewer_and_disposition_authority": "John Blattner",
+    "review_status": "PENDING_OWNER_REVIEW",
+    "review_completion_time": null,
+    "owner_disposition": null
+  },
+  "prior_stop_dispositions": [
+    {
+      "stop_id": "STOP-001",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-01",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-002",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-02",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    },
+    {
+      "stop_id": "STOP-003",
+      "prior_authorization_id": "GC-MZ610-SOURCE-QUALIFICATION-AUTHORIZATION-2026-08-24-03",
+      "owner_disposition": "ACCEPTED_AND_CLOSED",
+      "prior_records_unchanged": true
+    }
+  ],
+  "authorized_environment": {
+    "browser_product": "Google Chrome",
+    "browser_version": "151.0.7922.174",
+    "operating_system": {
+      "product": "macOS",
+      "version": "26.6.2",
+      "build": "25G83"
+    },
+    "profile_identity": "Grand Chronology Export",
+    "profile_identity_observation": "CONFIRMED_FROM_VISIBLE_CHROME_WINDOW_IDENTITY",
+    "access_method": "COMPUTER_USE_READ_ONLY_ACCESSIBILITY_OBSERVATION",
+    "authentication_boundary": "EXISTING_SIGNED_IN_STATE_ONLY",
+    "authentication_intervention_required": false,
+    "browser_connection_status_at_start": "AVAILABLE",
+    "browser_connection_status_at_stop": "UNAVAILABLE_AFTER_REPEATED_TIMEOUTS"
+  },
+  "authorized_tab_set_observation": {
+    "visible_tab_count": 6,
+    "left_to_right_category_order": [
+      "SQ-SRC-001",
+      "SQ-SRC-002",
+      "SQ-SRC-003",
+      "SQ-SRC-004",
+      "SQ-SRC-005_MUSILANGUAGE",
+      "SQ-SRC-006_PROTO_MUSIC"
+    ],
+    "order_matches_owner_supplied_category_sequence": true,
+    "sidebars_closed": true,
+    "sidebar_state_evidence": "OPEN_SIDEBAR_CONTROL_OBSERVED_AND_NO_RECENT_CONVERSATION_ENTRIES_OBSERVED",
+    "musilanguage_position": 5,
+    "proto_music_position": 6,
+    "musilanguage_qualified_before_proto_music": "NOT_REACHED",
+    "distinct_displayed_titles": true,
+    "unrelated_tabs_observed": false,
+    "unrelated_conversation_information_observed": false,
+    "chatgpt_history_search_used": false
+  },
+  "mandatory_stop": {
+    "stop_id": "STOP-004",
+    "time": {
+      "eastern": "2026-08-24T20:41:44-04:00",
+      "utc": "2026-08-25T00:41:44Z"
+    },
+    "source_slot": "SQ-SRC-001",
+    "phase": "FIRST_SOURCE_PROMPT_35_METADATA_REVIEW",
+    "last_completed_permitted_observation": "Confirmed the first authorized source identity, six-prompt draft structure, all six canonical user-prompt positions, six corresponding assistant-response positions, partial response-complexity coverage, and the opening identity fields of expanded Prompt #35.",
+    "reason_code": "COMPUTER_USE_STATE_RECOVERY_FAILED_TASK_INTERRUPTION",
+    "reason": "After Prompt #35 was expanded, a read-only scroll-and-state request timed out. A subsequent state request timed out and reset the Computer Use JavaScript kernel. A fresh kernel was initialized, but a new read-only Chrome state request also timed out. Reliable current UI state could no longer be established, constituting task interruption under the authorization.",
+    "transient_recoverable_precursor": "An earlier noWindowsAvailable error occurred during a read-only scroll and was successfully recovered without a state change or stop signal.",
+    "evidence_reference": "Computer Use timeout sequence during the first authorized source. No later source tab was selected.",
+    "owner_disposition_requirement": "John Blattner must review and disposition STOP-004. No source qualification may continue under this terminated authorization."
+  },
+  "source_records": [
+    {
+      "slot": "SQ-SRC-001",
+      "owner_selected_description": "FIRST_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 1,
+      "tab_presence": "OBSERVED_SELECTED",
+      "exact_displayed_title": "Battle of Cowpens Overview",
+      "canonical_uuid": "6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "private_source_reference": "chatgpt.com/c/6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "private_url": "chatgpt.com/c/6a80b9de-d564-83ea-9c2a-c638c52aeea4",
+      "active_path_identity": "SELECTED_TAB_CONFIRMED_BRANCH_STATUS_NOT_ESTABLISHED",
+      "identity_status": "CONFIRMED",
+      "source_condition": "INCONCLUSIVE",
+      "sensitivity_status": "SENSITIVE_PRIVATE_CHAT_METADATA",
+      "protocol_or_draft_sequence_status": "INCONCLUSIVE_PROMPT_SEQUENCE_CONFIRMED_PROMPT_35_INCOMPLETE_REVIEW",
+      "visible_prompt_count": 6,
+      "visible_response_count": 6,
+      "visible_fragment_count": 0,
+      "draft_prompt_sequence": [
+        {
+          "response_ordinal": 1,
+          "canonical_prompt_position": 1,
+          "status": "EXACT_VISIBLE_PROMPT_CONFIRMED"
+        },
+        {
+          "response_ordinal": 2,
+          "canonical_prompt_position": 2,
+          "status": "EXACT_VISIBLE_PROMPT_CONFIRMED"
+        },
+        {
+          "response_ordinal": 3,
+          "canonical_prompt_position": 14,
+          "status": "EXACT_VISIBLE_PROMPT_CONFIRMED"
+        },
+        {
+          "response_ordinal": 4,
+          "canonical_prompt_position": 30,
+          "status": "EXACT_VISIBLE_PROMPT_CONFIRMED"
+        },
+        {
+          "response_ordinal": 5,
+          "canonical_prompt_position": 31,
+          "status": "EXACT_VISIBLE_PROMPT_CONFIRMED"
+        },
+        {
+          "response_ordinal": 6,
+          "canonical_prompt_position": 35,
+          "status": "METADATA_PROMPT_VISIBLE_AND_EXPANDED_COMPLETE_LITERAL_REVIEW_INTERRUPTED"
+        }
+      ],
+      "prompt_35_review": {
+        "topic_field": "PRESENT",
+        "ai_generated_title_field": "PRESENT_QUOTED_NONPLACEHOLDER_AND_MATCHES_DISPLAYED_TITLE",
+        "conversation_id_field": "PRESENT_CANONICAL_AND_MATCHES_VISIBLE_URL",
+        "assistant_field": "PRESENT",
+        "developer_field": "PRESENT",
+        "user_field": "PRESENT",
+        "settings_block": "PARTIALLY_OBSERVED",
+        "timestamp_field": "NOT_REACHED_BEFORE_STOP",
+        "rfc_2822_field": "NOT_REACHED_BEFORE_STOP",
+        "iso_8601_field": "NOT_REACHED_BEFORE_STOP",
+        "unix_timestamp_field": "NOT_REACHED_BEFORE_STOP",
+        "closing_summary_request": "NOT_REACHED_BEFORE_STOP",
+        "overall_status": "INCONCLUSIVE"
+      },
+      "response_structure": {
+        "response_1": "SECTIONED_PROSE_WITH_NUMBERED_LIST",
+        "response_2": "VERY_LONG_SECTIONED_RESPONSE_WITH_464_ACCESSIBILITY_ITEMS",
+        "response_3": "TIMELINE_STRUCTURE_OBSERVED",
+        "response_4": "LONG_HISTORIOGRAPHY_RESPONSE_WITH_245_ACCESSIBILITY_ITEMS",
+        "response_5": "TIMELINE_WITH_TABLE_STRUCTURE_OBSERVED",
+        "response_6": "SECTIONED_FINAL_SUMMARY_ENDING_OBSERVED_COMPLETE_LITERAL_REVIEW_NOT_FINISHED"
+      },
+      "five_densest_response_ordinals": [
+        2,
+        4,
+        5,
+        6,
+        3
+      ],
+      "five_densest_response_review_status": "STRUCTURAL_IDENTIFICATION_ONLY_PARAGRAPH_LEVEL_REVIEW_NOT_COMPLETED",
+      "coverage_inventory": {
+        "headings": "PRESENT",
+        "nested_or_numbered_lists": "PRESENT",
+        "tables": "PRESENT",
+        "code": "NOT_OBSERVED",
+        "mathematics": "NOT_OBSERVED",
+        "unicode_or_non_ascii_punctuation": "PRESENT",
+        "citations_or_source_labels": "NOT_QUALIFIED",
+        "visible_link_targets": "NOT_QUALIFIED",
+        "web_search_content": "NOT_QUALIFIED",
+        "deep_research_content": "NOT_QUALIFIED",
+        "unresolved_internal_tokens": "NOT_OBSERVED_IN_REVIEWED_PORTIONS",
+        "hidden_process_content": "NOT_OBSERVED",
+        "branch_indicators": "NOT_OBSERVED_BRANCH_STATUS_NOT_ESTABLISHED"
+      },
+      "final_exchange_condition": "STRUCTURALLY_PRESENT_LITERAL_COMPLETENESS_REVIEW_INTERRUPTED",
+      "coverage_inventory_status": "PARTIALLY_OBSERVED_NOT_QUALIFIED",
+      "filename_characteristics": {
+        "base_title_case": "PRESENT",
+        "unicode": "ABSENT_IN_DISPLAYED_TITLE",
+        "illegal_filename_characters": "ABSENT_IN_DISPLAYED_TITLE",
+        "long_filename_pressure": "ABSENT_IN_DISPLAYED_TITLE",
+        "sort_behavior_candidate": "PRESENT",
+        "collision_or_case_only_pair": "NOT_APPLICABLE_TO_SINGLE_SOURCE_OBSERVATION"
+      },
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-002",
+      "owner_selected_description": "SECOND_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 2,
+      "tab_presence": "OBSERVED_NOT_SELECTED",
+      "exact_displayed_title": "Battle of Guilford Court House",
+      "canonical_uuid": null,
+      "private_source_reference": null,
+      "private_url": null,
+      "active_path_identity": "NOT_OBSERVED",
+      "identity_status": "INCONCLUSIVE",
+      "source_condition": "INCONCLUSIVE",
+      "sensitivity_status": "AMBIGUOUS",
+      "protocol_or_draft_sequence_status": "INCONCLUSIVE",
+      "visible_prompt_count": null,
+      "visible_response_count": null,
+      "visible_fragment_count": null,
+      "final_exchange_condition": "NOT_OBSERVED",
+      "coverage_inventory_status": "NOT_OBSERVED",
+      "filename_characteristics_status": "TITLE_OBSERVED_OTHER_CHARACTERISTICS_NOT_QUALIFIED",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-003",
+      "owner_selected_description": "THIRD_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 3,
+      "tab_presence": "OBSERVED_NOT_SELECTED",
+      "exact_displayed_title": "Battle of the Chesapeake",
+      "canonical_uuid": null,
+      "private_source_reference": null,
+      "private_url": null,
+      "active_path_identity": "NOT_OBSERVED",
+      "identity_status": "INCONCLUSIVE",
+      "source_condition": "INCONCLUSIVE",
+      "sensitivity_status": "AMBIGUOUS",
+      "protocol_or_draft_sequence_status": "INCONCLUSIVE",
+      "visible_prompt_count": null,
+      "visible_response_count": null,
+      "visible_fragment_count": null,
+      "final_exchange_condition": "NOT_OBSERVED",
+      "coverage_inventory_status": "NOT_OBSERVED",
+      "filename_characteristics_status": "TITLE_OBSERVED_OTHER_CHARACTERISTICS_NOT_QUALIFIED",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-004",
+      "owner_selected_description": "FOURTH_COMPLETED_SIX_PROMPT_GPT_5_6_DRAFT",
+      "sequence_position": 4,
+      "tab_presence": "OBSERVED_NOT_SELECTED",
+      "exact_displayed_title": "Siege of Yorktown",
+      "canonical_uuid": null,
+      "private_source_reference": null,
+      "private_url": null,
+      "active_path_identity": "NOT_OBSERVED",
+      "identity_status": "INCONCLUSIVE",
+      "source_condition": "INCONCLUSIVE",
+      "sensitivity_status": "AMBIGUOUS",
+      "protocol_or_draft_sequence_status": "INCONCLUSIVE",
+      "visible_prompt_count": null,
+      "visible_response_count": null,
+      "visible_fragment_count": null,
+      "final_exchange_condition": "NOT_OBSERVED",
+      "coverage_inventory_status": "NOT_OBSERVED",
+      "filename_characteristics_status": "TITLE_OBSERVED_OTHER_CHARACTERISTICS_NOT_QUALIFIED",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-005",
+      "owner_selected_description": "THIRTY_FIVE_PROMPT_GPT_5_6_MUSILANGUAGE",
+      "sequence_position": 5,
+      "tab_presence": "OBSERVED_NOT_SELECTED",
+      "exact_displayed_title": "Musilanguage Explanation",
+      "canonical_uuid": null,
+      "private_source_reference": null,
+      "private_url": null,
+      "active_path_identity": "NOT_OBSERVED",
+      "identity_status": "INCONCLUSIVE",
+      "source_condition": "INCONCLUSIVE",
+      "sensitivity_status": "AMBIGUOUS",
+      "protocol_or_draft_sequence_status": "INCONCLUSIVE",
+      "visible_prompt_count": null,
+      "visible_response_count": null,
+      "visible_fragment_count": null,
+      "final_exchange_condition": "NOT_OBSERVED",
+      "coverage_inventory_status": "NOT_OBSERVED",
+      "filename_characteristics_status": "TITLE_OBSERVED_OTHER_CHARACTERISTICS_NOT_QUALIFIED",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    },
+    {
+      "slot": "SQ-SRC-006",
+      "owner_selected_description": "THIRTY_FIVE_PROMPT_GPT_5_6_PROTO_MUSIC",
+      "sequence_position": 6,
+      "tab_presence": "OBSERVED_NOT_SELECTED",
+      "exact_displayed_title": "Proto-music Explanation",
+      "canonical_uuid": null,
+      "private_source_reference": null,
+      "private_url": null,
+      "active_path_identity": "NOT_OBSERVED",
+      "identity_status": "INCONCLUSIVE",
+      "source_condition": "INCONCLUSIVE",
+      "sensitivity_status": "AMBIGUOUS",
+      "protocol_or_draft_sequence_status": "INCONCLUSIVE",
+      "visible_prompt_count": null,
+      "visible_response_count": null,
+      "visible_fragment_count": null,
+      "final_exchange_condition": "NOT_OBSERVED",
+      "coverage_inventory_status": "NOT_OBSERVED",
+      "filename_characteristics_status": "TITLE_OBSERVED_OTHER_CHARACTERISTICS_NOT_QUALIFIED",
+      "source_disposition": "STOPPED_PENDING_OWNER"
+    }
+  ],
+  "evidence_minimization": {
+    "transient_computer_use_screen_observation_performed": true,
+    "transient_runtime_screenshot_emitted_or_opened": false,
+    "screenshots_saved_exported_or_included_in_evidence": false,
+    "conversation_body_content_observed": true,
+    "substantial_conversation_text_retained_in_external_record": false,
+    "conversation_content_evidence_limited_to_ordinals_and_structural_descriptions": true,
+    "browser_secrets_or_credentials_retained": false,
+    "raw_page_source_or_har_retained": false,
+    "hidden_process_content_retained": false,
+    "inactive_branch_content_retained": false,
+    "unrelated_conversation_information_observed": false,
+    "private_task_output_allowance_applied": true
+  },
+  "change_and_scope_confirmations": {
+    "source_conversations_changed": false,
+    "conversation_titles_changed": false,
+    "conversation_content_changed": false,
+    "transient_message_expansion_performed": true,
+    "branches_created_selected_or_navigated": false,
+    "sharing_or_archive_state_changed": false,
+    "exporter_or_extension_interface_inspected": false,
+    "exporter_or_extension_operated_or_configured": false,
+    "browser_settings_changed": false,
+    "login_or_credential_action_performed": false,
+    "external_link_opened": false,
+    "file_downloaded_or_exported": false,
+    "fixture_prepared": false,
+    "regression_event_executed": false,
+    "production_use_occurred": false,
+    "repository_modified": false,
+    "transcript_placed": false,
+    "spreadsheet_work_performed": false,
+    "sqlite_work_performed": false,
+    "git_operation_performed": false,
+    "custody_transition_performed": false,
+    "sanitized_repository_summary_created": false,
+    "authorized_external_evidence_directory_created": true,
+    "other_staging_or_event_directory_created_or_used": false
+  },
+  "matters_returned_for_owner_decision": [
+    {
+      "matter_id": "OWNER-DECISION-001",
+      "description": "Disposition STOP-004 arising from repeated Computer Use timeouts and failure to re-establish reliable Chrome state."
+    },
+    {
+      "matter_id": "OWNER-DECISION-002",
+      "description": "Determine whether the partially observed first source may be reviewed again under a later authorization or should remain unqualified."
+    },
+    {
+      "matter_id": "OWNER-DECISION-003",
+      "description": "Determine whether a later authorization should permit a fresh Chrome restart or other owner-performed browser recovery before Computer Use begins."
+    }
+  ],
+  "final_statement": "The operation stopped during Prompt #35 review of the first authorized draft because reliable Computer Use state could not be recovered after repeated timeouts. No source was fully qualified, no later tab was selected, and no export, download, fixture preparation, regression execution, production use, repository change, transcript placement, spreadsheet work, SQLite work, Git operation, custody transition, or sanitized repository summary occurred.",
+  "record_integrity": {
+    "integrity_record_filename": "GC-MZ610-SOURCE-QUALIFICATION-INTEGRITY-2026-08-24-04.json",
+    "qualification_record_byte_count": "RECORDED_IN_SEPARATE_INTEGRITY_RECORD",
+    "qualification_record_sha256": "RECORDED_IN_SEPARATE_INTEGRITY_RECORD"
+  }
+}
