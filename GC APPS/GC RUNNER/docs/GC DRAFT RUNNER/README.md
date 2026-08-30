@@ -8,11 +8,11 @@ The owner designates this directory as an active private application within `GC 
 
 ## Provenance
 
-- Personal tool version: `0.5.0-personal`
-- Current derivation and interface-parity revision date: `2026-08-07`
-- Current parity source: `Grand Chronology Runner v2.9.0`
+- Personal tool version: `0.6.0-personal`
+- Current derivation and interface-parity revision date: `2026-08-30`
+- Current parity source: `Grand Chronology Runner v2.10.0`
 - Official source: `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
-- Official source SHA-256 at derivation: `308e3b86df41563a508fdb2510e8ff6310546e64ca180a0088dde2f91e334b21`
+- Official source SHA-256 at derivation: `b3bebbe29771ef2720479a23329dd7681f7e1b63f37f4098c0bad12a2bb87ebc`
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 The personal script is self-contained and does not import the official Runner at runtime.
@@ -28,6 +28,8 @@ Version `0.3.0-personal` brings the settings interface and Prompt #35 metadata i
 Version `0.4.0-personal` brings current Prompt #35 identity and Advanced-setting behavior into parity with Grand Chronology Runner v2.8.0. It adds a persistent **Conversation ID** field with exact canonical UUID validation and a nonfinal blank-state placeholder, adds default-off **Library Search** between **ChatGPT Voice** and **Connector Search**, displays the personal release version in the window title, and preserves the six-prompt profile unchanged.
 
 Version `0.5.0-personal` brings General-setting and Prompt #35 parity into line with Grand Chronology Runner v2.9.0. It adds **Icon Color** between **Accent Color** and **Language**, provides Blue, Green, Yellow, Pink, Orange, Purple, and Black radio-button choices, defaults to **Black**, and preserves the six-prompt profile unchanged.
+
+Version `0.6.0-personal` brings General-setting and Prompt #35 parity into line with Grand Chronology Runner v2.10.0. It removes **Icon Color** because OpenAI removed that setting from General settings in the ChatGPT web interface. Older personal state containing `icon_color` remains readable; the retired field is ignored and omitted on the next personal-state save. The six-prompt profile and fixed draft Notes field remain unchanged.
 
 Because this tool is launched as an unpackaged Python script, the macOS application menu may display `python`, and native colors may differ from the packaged official application. No application packaging or hard-coded replacement theme is used.
 
@@ -48,7 +50,7 @@ The interface displays and optionally copies the original canonical identifiers 
 
 Prompt #35 retains the current GPT-5.6 identity, settings, personalization, and timestamp-placeholder structure. `CONVERSATION ID` appears immediately after `AI-GENERATED TITLE`. If the field is blank, the generated block uses the clear nonfinal placeholder `(ENTER FULL CHATGPT CONVERSATION UUID HERE)`. A nonempty supplied value must use the exact lowercase, hyphenated 8-4-4-4-12 UUID representation before Prompt #35 can be copied or marked complete; the program preserves the supplied text and never silently rewrites it.
 
-The settings block includes `ICON COLOR` between `ACCENT COLOR` and `LANGUAGE`, `SUGGESTED PROMPTS` immediately after `FAST ANSWERS`, a single `ENABLE MEMORY` line in place of the deprecated saved-memory, browser-memory, and chat-history lines, and the exact Advanced order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `ICON COLOR` defaults to `BLACK`. `LIBRARY SEARCH` defaults to `OFF` and is only a manually selected metadata record. The tool does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
+The General settings appear in the exact order `APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`. The settings block also includes `SUGGESTED PROMPTS` immediately after `FAST ANSWERS`, a single `ENABLE MEMORY` line in place of the deprecated saved-memory, browser-memory, and chat-history lines, and the exact Advanced order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF` and is only a manually selected metadata record. The tool does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
 
 Prompt #35 automatically adds one fixed Notes field:
 
@@ -84,7 +86,7 @@ Run the Tkinter construction smoke test without saving personal state:
 /Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py" --ui-smoke-test
 ```
 
-The embedded tests verify Conversation ID placement, placeholder behavior, exact validation, state persistence, schema-1 memory migration, explicit current-value precedence, Black migration for older state without Icon Color, default-off migration for older state without Library Search, invalid Icon Color fallback, removal of deprecated keys on the next save, preservation of draft progress and custom values, and exact Prompt #35 General and Advanced-setting order. The graphical-interface smoke test also confirms that the settings use radio-button groups rather than dropdown menus, that all six canonical navigation buttons are present, that **Conversation ID**, **Icon Color**, **Suggested Prompts**, **Enable Memory**, and **Library Search** are displayed, that the deprecated memory controls are absent, and that default conditional fields are disabled.
+The embedded tests verify Conversation ID placement, placeholder behavior, exact validation, state persistence, schema-1 memory migration, explicit current-value precedence, nondestructive schema-4 migration with the retired `icon_color` key, default-off migration for older state without Library Search, removal of retired and deprecated keys on the next save, preservation of draft progress and custom values, and exact Prompt #35 General and Advanced-setting order. The graphical-interface smoke test also confirms that the settings use radio-button groups rather than dropdown menus, that all six canonical navigation buttons are present, that **Conversation ID**, **Suggested Prompts**, **Enable Memory**, and **Library Search** are displayed, that **Icon Color** and the deprecated memory controls are absent, and that default conditional fields are disabled.
 
 The program fails closed if its prompt-profile self-tests fail.
 
@@ -106,7 +108,7 @@ The tool refuses to use the official Runner state file:
 
 If the personal state cannot be saved because of a filesystem error, the interface displays a controlled warning and leaves the official Runner state untouched. The personal and official state files are never shared automatically.
 
-Version `0.5.0-personal` uses personal state schema 4. Existing schema-1, schema-2, and schema-3 state remains readable. `conversation_id` defaults to blank, `icon_color` defaults to `BLACK`, and `adv_library_search` defaults to `OFF` when the applicable field is absent; no identifier is inferred, generated, reconstructed, or backfilled. Unsupported Icon Color values also fall back to `BLACK`. An explicit `enable_memory` value still takes precedence during legacy memory migration. Otherwise, any enabled legacy `memory_saved`, `memory_browser`, or `memory_chat` value migrates to `enable_memory: ON`; if all three values were off or absent, the current setting defaults to `OFF`. The next personal-state save writes only the current schema and omits deprecated keys. Topic, progress, navigation position, custom-field modes, and saved custom text are preserved.
+Version `0.6.0-personal` uses personal state schema 5. Existing schema-1, schema-2, schema-3, and schema-4 state remains readable. A legacy schema-4 `icon_color` value is ignored without affecting unrelated state and is omitted on the next personal-state save. `conversation_id` defaults to blank and `adv_library_search` defaults to `OFF` when the applicable field is absent; no identifier is inferred, generated, reconstructed, or backfilled. An explicit `enable_memory` value still takes precedence during legacy memory migration. Otherwise, any enabled legacy `memory_saved`, `memory_browser`, or `memory_chat` value migrates to `enable_memory: ON`; if all three values were off or absent, the current setting defaults to `OFF`. The next personal-state save writes only the current schema and omits retired and deprecated keys. Topic, progress, navigation position, custom-field modes, and saved custom text are preserved.
 
 ## Archival Classification
 

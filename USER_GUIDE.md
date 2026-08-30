@@ -112,7 +112,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Version `0.5.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.9.0 Prompt #35 behavior, including a manually transcribed Conversation ID, Black-default Icon Color, and default-off Library Search, but retains a separate personal state file and draft-only classification. It does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+Version `0.6.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.10.0 Prompt #35 behavior, including a manually transcribed Conversation ID, no Icon Color field, and default-off Library Search, but retains a separate personal state file and draft-only classification. Existing schema-4 state remains readable; a legacy `icon_color` value is ignored and omitted on the next personal-state save. The program does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
 
 Launch it with the managed Python runtime:
 

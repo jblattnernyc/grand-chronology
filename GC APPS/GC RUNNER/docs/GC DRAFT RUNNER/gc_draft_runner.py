@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Derived from Grand Chronology Runner v2.9.0 on 2026-08-07.
+Derived from Grand Chronology Runner v2.10.0 on 2026-08-30.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  308e3b86df41563a508fdb2510e8ff6310546e64ca180a0088dde2f91e334b21
+  b3bebbe29771ef2720479a23329dd7681f7e1b63f37f4098c0bad12a2bb87ebc
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -26,9 +26,9 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.5.0-personal"
+APP_VERSION = "0.6.0-personal"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
-STATE_SCHEMA_VERSION = 4
+STATE_SCHEMA_VERSION = 5
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
@@ -50,7 +50,6 @@ DEFAULT_ENABLE_DICTATION = "OFF"
 DEFAULT_APPEARANCE = "SYSTEM"
 DEFAULT_CONTRAST = "SYSTEM"
 DEFAULT_ACCENT_COLOR = "DEFAULT"
-DEFAULT_ICON_COLOR = "BLACK"
 DEFAULT_PET = "DEFAULT"
 LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
 
@@ -83,15 +82,6 @@ ACCENT_COLOR_OPTIONS: ChoiceOptions = (
     ("PINK", "Pink"),
     ("ORANGE", "Orange"),
     ("PURPLE", "Purple"),
-)
-ICON_COLOR_OPTIONS: ChoiceOptions = (
-    ("BLUE", "Blue"),
-    ("GREEN", "Green"),
-    ("YELLOW", "Yellow"),
-    ("PINK", "Pink"),
-    ("ORANGE", "Orange"),
-    ("PURPLE", "Purple"),
-    ("BLACK", "Black"),
 )
 LANGUAGE_OPTIONS: ChoiceOptions = (
     ("Auto-detect", "Auto-detect"),
@@ -180,7 +170,6 @@ STATE_STRING_FIELDS = (
     "appearance",
     "contrast",
     "accent_color",
-    "icon_color",
     "language",
     "higher_intelligence",
     "enable_dictation",
@@ -232,7 +221,6 @@ class RunnerState:
     appearance: str = DEFAULT_APPEARANCE
     contrast: str = DEFAULT_CONTRAST
     accent_color: str = DEFAULT_ACCENT_COLOR
-    icon_color: str = DEFAULT_ICON_COLOR
     language: str = "English (US)"
     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
     enable_dictation: str = DEFAULT_ENABLE_DICTATION
@@ -383,11 +371,6 @@ def normalize_state(state: RunnerState) -> RunnerState:
         ACCENT_COLOR_OPTIONS,
         DEFAULT_ACCENT_COLOR,
     )
-    state.icon_color = normalize_choice(
-        state.icon_color,
-        ICON_COLOR_OPTIONS,
-        DEFAULT_ICON_COLOR,
-    )
     state.language = normalize_language(state.language)
     state.higher_intelligence = normalize_choice(
         state.higher_intelligence,
@@ -499,7 +482,6 @@ def build_q35_block(state: RunnerState) -> str:
         f"APPEARANCE: {state.appearance}",
         f"CONTRAST: {state.contrast}",
         f"ACCENT COLOR: {state.accent_color}",
-        f"ICON COLOR: {state.icon_color}",
         f"LANGUAGE: {normalize_option(state.language, 'ENGLISH (US)')}",
         f"HIGHER INTELLIGENCE: {state.higher_intelligence}",
         f"ENABLE DICTATION: {state.enable_dictation}",
@@ -583,18 +565,10 @@ def run_self_tests() -> None:
     assert DRAFT_PROMPTS[-1].template is None
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
-    assert STATE_SCHEMA_VERSION == 4
+    assert STATE_SCHEMA_VERSION == 5
     assert RunnerState().conversation_id == ""
-    assert RunnerState().icon_color == DEFAULT_ICON_COLOR
-    assert tuple(label for _value, label in ICON_COLOR_OPTIONS) == (
-        "Blue",
-        "Green",
-        "Yellow",
-        "Pink",
-        "Orange",
-        "Purple",
-        "Black",
-    )
+    assert "icon_color" not in STATE_STRING_FIELDS
+    assert "icon_color" not in asdict(RunnerState())
     assert RunnerState().suggested_prompts == DEFAULT_TOGGLE
     assert RunnerState().enable_memory == DEFAULT_TOGGLE
     assert RunnerState().adv_library_search == DEFAULT_TOGGLE
@@ -604,7 +578,6 @@ def run_self_tests() -> None:
         conversation_title="BIG BANG",
         ai_generated_title="Big Bang Explained",
         conversation_id=synthetic_conversation_id,
-        icon_color="PURPLE",
         adv_library_search="ON",
     )
     prompts = build_prompts(state)
@@ -628,9 +601,16 @@ def run_self_tests() -> None:
     assert "DRAFT STATUS" not in q35
     assert "NONCANONICAL FINAL DRAFT PROMPT" not in q35
     assert "UNSUBMITTED CANONICAL PROMPTS" not in q35
-    assert q35_lines[q35_lines.index("CONTRAST: SYSTEM") + 1] == "ACCENT COLOR: DEFAULT"
-    assert q35_lines[q35_lines.index("ACCENT COLOR: DEFAULT") + 1] == "ICON COLOR: PURPLE"
-    assert q35_lines[q35_lines.index("ICON COLOR: PURPLE") + 1] == "LANGUAGE: ENGLISH (US)"
+    general_index = q35_lines.index("GENERAL")
+    assert q35_lines[general_index + 1 : general_index + 7] == [
+        "APPEARANCE: SYSTEM",
+        "CONTRAST: SYSTEM",
+        "ACCENT COLOR: DEFAULT",
+        "LANGUAGE: ENGLISH (US)",
+        "HIGHER INTELLIGENCE: ON",
+        "ENABLE DICTATION: OFF",
+    ]
+    assert "ICON COLOR" not in q35
     assert q35_lines[q35_lines.index("FAST ANSWERS: OFF") + 1] == "SUGGESTED PROMPTS: OFF"
     assert "ENABLE MEMORY: OFF" in q35_lines
     assert "REFERENCE SAVED MEMORIES: OFF" not in q35_lines
@@ -688,7 +668,6 @@ def run_self_tests() -> None:
         assert loaded.asked == state.asked
         assert loaded.current_index == 2
         assert loaded.conversation_id == synthetic_conversation_id
-        assert loaded.icon_color == "PURPLE"
         assert loaded.adv_library_search == "ON"
         assert len(loaded.asked) == PROMPT_COUNT
 
@@ -720,7 +699,6 @@ def run_self_tests() -> None:
             assert migrated.occupation_text == "Preserve this disabled occupation."
             assert migrated.more_about_text == "Preserve this disabled profile text."
             assert migrated.conversation_id == ""
-            assert migrated.icon_color == "BLACK"
             assert migrated.adv_library_search == "OFF"
             assert migrated.asked == legacy_base["asked"]
             assert migrated.current_index == 2
@@ -729,15 +707,38 @@ def run_self_tests() -> None:
         migrated_off = RunnerState.load(state_path)
         assert migrated_off is not None
         assert migrated_off.enable_memory == "OFF"
-        assert migrated_off.icon_color == "BLACK"
 
         state_path.write_text(
-            json.dumps({**legacy_base, "icon_color": "RED"}),
+            json.dumps(
+                {
+                    **legacy_base,
+                    "schema_version": 4,
+                    "icon_color": "PURPLE",
+                    "conversation_id": synthetic_conversation_id,
+                    "adv_library_search": "ON",
+                }
+            ),
             encoding="utf-8",
         )
-        invalid_icon_color = RunnerState.load(state_path)
-        assert invalid_icon_color is not None
-        assert invalid_icon_color.icon_color == "BLACK"
+        migrated_schema_4 = RunnerState.load(state_path)
+        assert migrated_schema_4 is not None
+        assert migrated_schema_4.schema_version == STATE_SCHEMA_VERSION
+        assert migrated_schema_4.topic == "preserved topic"
+        assert migrated_schema_4.custom_instructions_text == "Preserve this text."
+        assert migrated_schema_4.occupation_text == "Preserve this disabled occupation."
+        assert migrated_schema_4.more_about_text == "Preserve this disabled profile text."
+        assert migrated_schema_4.conversation_id == synthetic_conversation_id
+        assert migrated_schema_4.adv_library_search == "ON"
+        assert migrated_schema_4.asked == legacy_base["asked"]
+        assert migrated_schema_4.current_index == 2
+        assert "icon_color" not in asdict(migrated_schema_4)
+        migrated_schema_4.save(state_path)
+        migrated_schema_4_payload = json.loads(state_path.read_text(encoding="utf-8"))
+        assert migrated_schema_4_payload["schema_version"] == STATE_SCHEMA_VERSION
+        assert migrated_schema_4_payload["topic"] == "preserved topic"
+        assert migrated_schema_4_payload["conversation_id"] == synthetic_conversation_id
+        assert migrated_schema_4_payload["adv_library_search"] == "ON"
+        assert "icon_color" not in migrated_schema_4_payload
 
         state_path.write_text(
             json.dumps(
@@ -760,8 +761,8 @@ def run_self_tests() -> None:
         assert saved_payload["enable_memory"] == "OFF"
         assert saved_payload["suggested_prompts"] == "ON"
         assert saved_payload["conversation_id"] == ""
-        assert saved_payload["icon_color"] == "BLACK"
         assert saved_payload["adv_library_search"] == "OFF"
+        assert "icon_color" not in saved_payload
         assert all(field not in saved_payload for field in LEGACY_MEMORY_FIELDS)
 
         state_path.write_text(
@@ -963,15 +964,6 @@ class App(tk.Tk):
             "ACCENT COLOR",
             self.vars["accent_color"],
             ACCENT_COLOR_OPTIONS,
-            per_row=3,
-        )
-        row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "ICON COLOR",
-            self.vars["icon_color"],
-            ICON_COLOR_OPTIONS,
             per_row=3,
         )
         row += 1
@@ -1694,7 +1686,7 @@ def run_ui_smoke_checks(app: App) -> None:
     )
     assert "SUGGESTED PROMPTS" in label_texts
     assert "ENABLE MEMORY" in label_texts
-    assert "ICON COLOR" in label_texts
+    assert "ICON COLOR" not in label_texts
     assert "LIBRARY SEARCH" in label_texts
     assert "REFERENCE SAVED MEMORIES" not in label_texts
     assert "REFERENCE BROWSER MEMORIES" not in label_texts

@@ -127,7 +127,7 @@ The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces
 
 ### Private Draft Runner
 
-Grand Chronology Draft Runner is an owner-designated active private program stored at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py`. Version `0.5.0-personal` follows Grand Chronology Runner 2.9.0 metadata behavior while retaining only canonical Prompts #1, #2, #14, #30, #31, and #35. It records Conversation ID, Icon Color, and Library Search manually, uses a separate personal state file, performs no ChatGPT or external-service operation, and produces intentional drafts rather than official 35-prompt sessions. It remains outside the official application stack and is maintained only with explicit owner authorization.
+Grand Chronology Draft Runner is an owner-designated active private program stored at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py`. Version `0.6.0-personal` follows Grand Chronology Runner 2.10.0 metadata behavior while retaining only canonical Prompts #1, #2, #14, #30, #31, and #35. It records Conversation ID and Library Search manually, omits the retired Icon Color setting, uses a separate personal state file, performs no ChatGPT or external-service operation, and produces intentional drafts rather than official 35-prompt sessions. It remains outside the official application stack and is maintained only with explicit owner authorization.
 
 ### Archived OpenAI Export Stager
 

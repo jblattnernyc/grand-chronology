@@ -6,9 +6,33 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.6.0-personal] - 2026-08-30
+
+### Removed
+
+- Removed **Icon Color** from the General settings interface because OpenAI removed the setting from General settings in the ChatGPT web interface.
+- Removed `ICON COLOR` from Prompt #35 metadata so that `LANGUAGE` now follows `ACCENT COLOR` directly.
+
 ### Changed
 
+- Advanced current interface and Prompt #35 parity from Grand Chronology Runner v2.9.0 to v2.10.0 while preserving the exact six-prompt profile and fixed draft Notes field.
+- Advanced the personal state schema from version 4 to version 5. Older state containing `icon_color` remains readable; the retired key is ignored and omitted on the next personal-state save.
 - Relocated the active private Draft Runner source and documentation to `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER` without changing its six-prompt profile, state separation, draft-only classification, or external-service prohibition.
+
+### Reliability and Safety
+
+- Preserved topic, progress, navigation position, custom-field modes and text, Conversation ID, Library Search, memory migration, and the separate personal state path when loading older state.
+- Preserved the draft-only classification and prohibition against ChatGPT, browser, external-service, transcript, spreadsheet, Verifier, SQLite-index, official Runner, packaging, installation, and distribution operations.
+
+### Validation
+
+- Replaced Icon Color default, option, persistence, fallback, and interface-presence tests with regression coverage for exact Prompt #35 General-field order, interface absence, and nondestructive schema-4 migration.
+- Confirmed that a schema-4 `icon_color` key is ignored during loading and omitted from a schema-5 save without losing unrelated state.
+- Confirmed that all six canonical draft prompts retain their exact identifiers, wording, relative order, and nonofficial classification.
+
+### Provenance
+
+- Updated the reviewed derivation source to Grand Chronology Runner v2.10.0 dated 2026-08-30 and recorded its SHA-256 checksum in the source header and README.
 
 ## [0.5.0-personal] - 2026-08-07
 
