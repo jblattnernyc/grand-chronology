@@ -6,6 +6,30 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-08-30
+
+### Removed
+
+- Removed the Icon Color control from Settings > General after the setting was removed from the ChatGPT web interface.
+- Removed `ICON COLOR` from generated Prompt #35 metadata. The current General order is now Appearance, Contrast, Accent Color, Language, Higher Intelligence, and Enable Dictation.
+
+### Compatibility
+
+- Preserved backward-compatible loading of older state files containing `icon_color`; the retired key is ignored and omitted on the next save without affecting unrelated session state.
+- Preserved existing archived transcripts and historical Runner records unchanged.
+
+### Validation
+
+- Replaced Icon Color default, option, placement, and persistence assertions with regression coverage for its absence, the exact current General-field order, and safe retirement of the legacy state key.
+
+### Documentation
+
+- Synchronized the Runner documentation, canonical Prompt #35 guidance, and project-level user guide with the current ChatGPT General settings.
+
+### Packaging
+
+- Advanced the synchronized Runner release metadata to `2.10.0` with bundle identifier `com.johnblattner.grandchronology.v2_10` and DMG name `Grand Chronology Runner v2.10.0.dmg`.
+
 ## [2.9.0] - 2026-08-07
 
 ### Added

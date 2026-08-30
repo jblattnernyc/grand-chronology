@@ -15,7 +15,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "2.9.0"
+APP_VERSION = "2.10.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
 DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
@@ -59,7 +59,6 @@ DEFAULT_ENABLE_DICTATION = "OFF"
 DEFAULT_APPEARANCE = "SYSTEM"
 DEFAULT_CONTRAST = "SYSTEM"
 DEFAULT_ACCENT_COLOR = "DEFAULT"
-DEFAULT_ICON_COLOR = "BLACK"
 DEFAULT_PET = "DEFAULT"
 LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
 ADVANCED_FIELDS: list[tuple[str, str]] = [
@@ -154,15 +153,6 @@ ACCENT_COLOR_OPTIONS = [
     ("ORANGE", "Orange"),
     ("PURPLE", "Purple"),
 ]
-ICON_COLOR_OPTIONS = [
-    ("BLUE", "Blue"),
-    ("GREEN", "Green"),
-    ("YELLOW", "Yellow"),
-    ("PINK", "Pink"),
-    ("ORANGE", "Orange"),
-    ("PURPLE", "Purple"),
-    ("BLACK", "Black"),
-]
 PET_OPTIONS = [
     ("DEFAULT", "Default"),
     ("CODEX", "Codex"),
@@ -178,7 +168,6 @@ PET_OPTIONS = [
 VALID_APPEARANCES = {value for value, _label in APPEARANCE_OPTIONS}
 VALID_CONTRASTS = {value for value, _label in CONTRAST_OPTIONS}
 VALID_ACCENT_COLORS = {value for value, _label in ACCENT_COLOR_OPTIONS}
-VALID_ICON_COLORS = {value for value, _label in ICON_COLOR_OPTIONS}
 VALID_PETS = {value for value, _label in PET_OPTIONS}
 
 # ------------------------------------------------------------------------------
@@ -198,7 +187,6 @@ class RunnerState:
     appearance: str = DEFAULT_APPEARANCE
     contrast: str = DEFAULT_CONTRAST
     accent_color: str = DEFAULT_ACCENT_COLOR
-    icon_color: str = DEFAULT_ICON_COLOR
     language: str = "English (US)"
     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
     enable_dictation: str = DEFAULT_ENABLE_DICTATION
@@ -275,11 +263,6 @@ class RunnerState:
                     data.get("accent_color", DEFAULT_ACCENT_COLOR),
                     VALID_ACCENT_COLORS,
                     DEFAULT_ACCENT_COLOR,
-                ),
-                icon_color=normalize_choice(
-                    data.get("icon_color", DEFAULT_ICON_COLOR),
-                    VALID_ICON_COLORS,
-                    DEFAULT_ICON_COLOR,
                 ),
                 language=normalize_language(data.get("language", "English (US)")),
                 higher_intelligence=normalize_option(
@@ -478,11 +461,6 @@ def build_q35_block(state: RunnerState) -> str:
         VALID_ACCENT_COLORS,
         DEFAULT_ACCENT_COLOR,
     )
-    icon_color = normalize_choice(
-        getattr(state, "icon_color", DEFAULT_ICON_COLOR),
-        VALID_ICON_COLORS,
-        DEFAULT_ICON_COLOR,
-    )
     higher_intelligence = normalize_option(
         getattr(state, "higher_intelligence", DEFAULT_HIGHER_INTELLIGENCE),
         DEFAULT_HIGHER_INTELLIGENCE,
@@ -539,7 +517,6 @@ def build_q35_block(state: RunnerState) -> str:
         f"APPEARANCE: {appearance}",
         f"CONTRAST: {contrast}",
         f"ACCENT COLOR: {accent_color}",
-        f"ICON COLOR: {icon_color}",
         f"LANGUAGE: {language}",
         f"HIGHER INTELLIGENCE: {higher_intelligence}",
         f"ENABLE DICTATION: {enable_dictation}",
@@ -610,7 +587,6 @@ def run_self_tests() -> None:
     assert RunnerState().appearance == DEFAULT_APPEARANCE, "Appearance should default to System"
     assert RunnerState().contrast == DEFAULT_CONTRAST, "Contrast should default to System"
     assert RunnerState().accent_color == DEFAULT_ACCENT_COLOR, "Accent Color should default to Default"
-    assert RunnerState().icon_color == DEFAULT_ICON_COLOR, "Icon Color should default to Black"
     assert RunnerState().pet == DEFAULT_PET, "Pet should default to Default"
     assert RunnerState().suggested_prompts == DEFAULT_TOGGLE, "Suggested Prompts should default to off"
     assert RunnerState().enable_memory == DEFAULT_TOGGLE, "Enable Memory should default to off"
@@ -646,8 +622,8 @@ def run_self_tests() -> None:
     assert "APPEARANCE: SYSTEM" in blk
     assert blk[blk.index("APPEARANCE: SYSTEM") + 1] == "CONTRAST: SYSTEM"
     assert blk[blk.index("CONTRAST: SYSTEM") + 1] == "ACCENT COLOR: DEFAULT"
-    assert blk[blk.index("ACCENT COLOR: DEFAULT") + 1] == "ICON COLOR: BLACK"
-    assert blk[blk.index("ICON COLOR: BLACK") + 1] == "LANGUAGE: ENGLISH (US)"
+    assert blk[blk.index("ACCENT COLOR: DEFAULT") + 1] == "LANGUAGE: ENGLISH (US)"
+    assert not any(line.startswith("ICON COLOR:") for line in blk)
     assert "LANGUAGE: ENGLISH (US)" in blk
     assert blk[blk.index("LANGUAGE: ENGLISH (US)") + 1] == "HIGHER INTELLIGENCE: ON"
     assert blk[blk.index("HIGHER INTELLIGENCE: ON") + 1] == "ENABLE DICTATION: OFF"
@@ -893,9 +869,6 @@ class App(tk.Tk):
         self.accent_color_var = tk.StringVar(value=self.state_data.accent_color)
         self._radio_group(self.left, r, "ACCENT COLOR", self.accent_color_var, ACCENT_COLOR_OPTIONS, per_row=3)
         r += 1
-        self.icon_color_var = tk.StringVar(value=self.state_data.icon_color)
-        self._radio_group(self.left, r, "ICON COLOR", self.icon_color_var, ICON_COLOR_OPTIONS, per_row=3)
-        r += 1
         self.language_var = tk.StringVar(value=self.state_data.language)
         self._radio_group(self.left, r, "LANGUAGE", self.language_var, LANGUAGE_OPTIONS, per_row=2)
         r += 1
@@ -1053,7 +1026,6 @@ class App(tk.Tk):
         self.appearance_var.trace_add("write", lambda *_: self.on_details_changed())
         self.contrast_var.trace_add("write", lambda *_: self.on_details_changed())
         self.accent_color_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.icon_color_var.trace_add("write", lambda *_: self.on_details_changed())
         self.language_var.trace_add("write", lambda *_: self.on_details_changed())
         self.higher_intelligence_var.trace_add("write", lambda *_: self.on_details_changed())
         self.enable_dictation_var.trace_add("write", lambda *_: self.on_details_changed())
@@ -1331,7 +1303,6 @@ class App(tk.Tk):
         s.appearance = self.appearance_var.get()
         s.contrast = self.contrast_var.get()
         s.accent_color = self.accent_color_var.get()
-        s.icon_color = self.icon_color_var.get()
         s.language = self.language_var.get()
         s.higher_intelligence = self.higher_intelligence_var.get()
         s.enable_dictation = self.enable_dictation_var.get()
@@ -1431,7 +1402,6 @@ class App(tk.Tk):
             self.appearance_var.set(s.appearance)
             self.contrast_var.set(s.contrast)
             self.accent_color_var.set(s.accent_color)
-            self.icon_color_var.set(s.icon_color)
             self.language_var.set(s.language)
             self.higher_intelligence_var.set(s.higher_intelligence)
             self.enable_dictation_var.set(s.enable_dictation)

@@ -168,10 +168,12 @@ Prompt #35 must include the required metadata block. At minimum, it must preserv
 - `ASSISTANT: ...`
 - `DEVELOPER: ...`
 - `USER: ...`
-- Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `ICON COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`), `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`), and exact `ADVANCED` order (`WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`)
+- Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`), `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`), and exact `ADVANCED` order (`WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`)
 - Personalization details when applicable, including the current `PET` field between Custom Instructions and About You
 - Terminal timestamp line
 - Closing summary request phrase
+
+Beginning with Grand Chronology Runner version `2.10.0`, `ICON COLOR` is no longer a current official Runner field because OpenAI removed the setting from General settings in the ChatGPT web interface. Existing archived transcripts and historical Runner records that contain it remain unchanged.
 
 `LIBRARY SEARCH` defaults to `OFF` and is only a manual record of the setting observed for the session. The Runner does not access or configure ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
 

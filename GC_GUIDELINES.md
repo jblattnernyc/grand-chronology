@@ -159,7 +159,6 @@ GENERAL
 APPEARANCE: Appearance setting
 CONTRAST: Contrast setting
 ACCENT COLOR: Accent color setting
-ICON COLOR: Icon color setting
 LANGUAGE: Language setting
 HIGHER INTELLIGENCE: Higher intelligence setting
 ENABLE DICTATION: Enable dictation setting
@@ -242,7 +241,6 @@ GENERAL
 APPEARANCE: SYSTEM
 CONTRAST: SYSTEM
 ACCENT COLOR: DEFAULT
-ICON COLOR: BLACK
 LANGUAGE: ENGLISH (US)
 HIGHER INTELLIGENCE: ON
 ENABLE DICTATION: OFF
@@ -287,7 +285,9 @@ CONNECTOR SEARCH: OFF
 TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
 ```
 
-For current ChatGPT setting records, the `ADVANCED` fields appear in this exact order: `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF`. It is a manually selected metadata record only; the Runner does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+For current ChatGPT setting records, the `GENERAL` fields appear in this exact order: `APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`. Beginning with Grand Chronology Runner version `2.10.0`, `ICON COLOR` is no longer recorded because OpenAI removed the setting from General settings in the ChatGPT web interface. Existing archived transcripts and historical Runner records that contain `ICON COLOR` remain unchanged and retain their historical metadata value.
+
+The current `ADVANCED` fields appear in this exact order: `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF`. It is a manually selected metadata record only; the Runner does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
 
 This first session about the Big Bang will serve as the initial entry in the Grand Chronology, acting as the foundation of the entire project by marking the origin of the universe. This will be followed by entries on the Planck Epoch, Grand Unification Epoch, Inflationary Epoch, Electroweak Epoch, Quark Epoch, and so on.
 

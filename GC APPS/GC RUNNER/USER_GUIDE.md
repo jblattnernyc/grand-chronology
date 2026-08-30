@@ -1,6 +1,6 @@
-# Grand Chronology Runner v2.9.0 User Guide
+# Grand Chronology Runner v2.10.0 User Guide
 
-This guide explains how to use Grand Chronology Runner v2.9.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
+This guide explains how to use Grand Chronology Runner v2.10.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
 
 ## Overview
 Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. It does not generate timestamps; those are inserted manually in the target conversation per your workflow.
@@ -35,7 +35,6 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
   - **General / Appearance**: System, Dark, or Light. It defaults to **System**.
   - **General / Contrast**: System, Medium, or Increased. It defaults to **System**.
   - **General / Accent color**: Default, Blue, Green, Yellow, Pink, Orange, or Purple. It defaults to **Default**.
-  - **General / Icon color**: Blue, Green, Yellow, Pink, Orange, Purple, or Black. It defaults to **Black**.
   - **General / Language**: Auto-detect or English (US). Output in #35 is uppercase (for example, `AUTO-DETECT`, `ENGLISH (US)`).
   - **General / Higher Intelligence**: Off or On. This records ChatGPT's General Settings toggle that allows Instant to use higher reasoning when required. It defaults to **On**.
   - **General / Enable Dictation**: Off or On. This records ChatGPT's General Settings dictation toggle. It defaults to **Off**.
@@ -96,7 +95,7 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
 - **Completion banner** appears when all 35 prompts are marked asked.
 
 ## #35 Metadata Block
-The metadata block is generated automatically for ChatGPT. It contains the quoted `AI-GENERATED TITLE`, followed immediately by `CONVERSATION ID`, then the remaining identity fields and SETTINGS hierarchy. It also includes the GENERAL and INTELLIGENCE subsections, Icon Color between Accent Color and Language, Suggested Prompts, Enable Memory, Pet, the exact Advanced-setting order, and any applicable multi-line values such as Custom Instructions and More About You. The default Intelligence metadata records `GPT-5.6 Sol` and `HIGH`. If no ID has been supplied, the block contains:
+The metadata block is generated automatically for ChatGPT. It contains the quoted `AI-GENERATED TITLE`, followed immediately by `CONVERSATION ID`, then the remaining identity fields and SETTINGS hierarchy. It also includes the GENERAL and INTELLIGENCE subsections, Suggested Prompts, Enable Memory, Pet, the exact Advanced-setting order, and any applicable multi-line values such as Custom Instructions and More About You. The current GENERAL order is Appearance, Contrast, Accent Color, Language, Higher Intelligence, and Enable Dictation. The removed ChatGPT Icon Color setting is not recorded. The default Intelligence metadata records `GPT-5.6 Sol` and `HIGH`. If no ID has been supplied, the block contains:
 
 ```text
 CONVERSATION ID: (ENTER FULL CHATGPT CONVERSATION UUID HERE)
@@ -128,7 +127,7 @@ Ordinary field edits are debounced to avoid unnecessary disk activity. Navigatio
 
 Hard reset replaces the saved state with defaults and synchronizes every visible field, option, text box, and progress indicator.
 
-When the Runner loads an older state file, any enabled legacy saved-memory, browser-memory, or chat-history setting migrates to **Enable memory: On**. If all legacy memory settings were off or absent, the new setting defaults to **Off**. An explicit current `enable_memory` value takes precedence. Older states without `icon_color` load **Icon color: Black**, and older states without `adv_library_search` load **Library search: Off**.
+When the Runner loads an older state file, any enabled legacy saved-memory, browser-memory, or chat-history setting migrates to **Enable memory: On**. If all legacy memory settings were off or absent, the new setting defaults to **Off**. An explicit current `enable_memory` value takes precedence. Older states containing the retired `icon_color` key load without error and omit that key on the next save. Older states without `adv_library_search` load **Library search: Off**.
 
 ## Suggested Workflow
 1. Enter the topic in the single **Topic (x)** field.
