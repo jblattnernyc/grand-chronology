@@ -42,6 +42,7 @@ source-paths-check: ## Confirm that reproducible index source and documentation 
 	@test -f "test_validate_gpt56_transition.py"
 	@test -f "test_committed_credentials.py"
 	@test -f "test_git_recovery.py"
+	@test -f "test_sqlite_readonly.py"
 	@test -f "AGENTS.md"
 	@test -f "README.md"
 	@test -f "USER_GUIDE.md"
@@ -49,12 +50,18 @@ source-paths-check: ## Confirm that reproducible index source and documentation 
 	@printf "Required reproducible index source files are present.\n"
 
 .PHONY: database-paths-check
-database-paths-check: ## Confirm that the generated local SQLite catalog is present.
-	@test -f "$(DB)"
+database-paths-check: require-database ## Confirm that the generated local SQLite catalog is present.
 	@printf "Generated SQLite catalog is present.\n"
 
 .PHONY: paths-check
 paths-check: source-paths-check database-paths-check ## Confirm source files and the generated local database are present.
+
+.PHONY: require-database
+require-database:
+	@if [ ! -f "$(DB)" ]; then \
+		printf "SQLite catalog does not exist: %s\n" "$(DB)" >&2; \
+		exit 1; \
+	fi
 
 .PHONY: python-check
 python-check: ## Compile-check the index builder.
@@ -66,8 +73,8 @@ python-check: ## Compile-check the index builder.
 	@printf "Python compile check passed.\n"
 
 .PHONY: test
-test: ## Run focused index-builder and Git-safeguard regression tests.
-	@"$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_validate_gpt56_transition.py test_committed_credentials.py test_git_recovery.py
+test: ## Run focused index-package regression tests.
+	@"$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_validate_gpt56_transition.py test_committed_credentials.py test_git_recovery.py test_sqlite_readonly.py
 
 .PHONY: git-scope-check
 git-scope-check: ## Reject forbidden, embedded, generated, or unexpectedly large tracked files.
@@ -90,55 +97,55 @@ rebuild: ## Rebuild the SQLite index from GC TEXT FILES.
 	@"$(PYTHON)" "$(BUILDER)"
 
 .PHONY: integrity
-integrity: ## Run SQLite integrity check.
-	@"$(SQLITE)" "$(DB)" "PRAGMA integrity_check;"
+integrity: require-database ## Run SQLite integrity check.
+	@"$(SQLITE)" -readonly "$(DB)" "PRAGMA integrity_check;"
 
 .PHONY: metadata
-metadata: ## Show build metadata.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT key, value FROM index_metadata ORDER BY key;"
+metadata: require-database ## Show build metadata.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT key, value FROM index_metadata ORDER BY key;"
 
 .PHONY: count
-count: ## Count indexed session files.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT COUNT(*) AS indexed_session_files FROM sessions;"
+count: require-database ## Count indexed session files.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT COUNT(*) AS indexed_session_files FROM sessions;"
 
 .PHONY: formats
-formats: ## Count indexed files by source format.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT source_format, file_extension, COUNT(*) AS n FROM sessions GROUP BY source_format, file_extension ORDER BY source_format, file_extension;"
+formats: require-database ## Count indexed files by source format.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, file_extension, COUNT(*) AS n FROM sessions GROUP BY source_format, file_extension ORDER BY source_format, file_extension;"
 
 .PHONY: quality
-quality: ## Summarize extracted metadata quality.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT source_format, metadata_quality, COUNT(*) AS n FROM sessions GROUP BY source_format, metadata_quality ORDER BY source_format, metadata_quality;"
+quality: require-database ## Summarize extracted metadata quality.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, metadata_quality, COUNT(*) AS n FROM sessions GROUP BY source_format, metadata_quality ORDER BY source_format, metadata_quality;"
 
 .PHONY: gaps
-gaps: ## Summarize incomplete extracted metadata patterns.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT source_format, notes, COUNT(*) AS n FROM sessions WHERE metadata_quality <> 'complete' GROUP BY source_format, notes ORDER BY source_format, n DESC, notes;"
+gaps: require-database ## Summarize incomplete extracted metadata patterns.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, notes, COUNT(*) AS n FROM sessions WHERE metadata_quality <> 'complete' GROUP BY source_format, notes ORDER BY source_format, n DESC, notes;"
 
 .PHONY: timestamps
-timestamps: ## Summarize timestamp convention classifications.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present, COUNT(*) AS n FROM sessions GROUP BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present ORDER BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present;"
+timestamps: require-database ## Summarize timestamp convention classifications.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present, COUNT(*) AS n FROM sessions GROUP BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present ORDER BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present;"
 
 .PHONY: recent
-recent: ## Show the 20 most recent timestamped sessions.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
+recent: require-database ## Show the 20 most recent timestamped sessions.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
 
 .PHONY: duplicates
-duplicates: ## Show duplicate file checksums.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT sha256, COUNT(*) AS n FROM sessions GROUP BY sha256 HAVING n > 1 ORDER BY n DESC, sha256;"
+duplicates: require-database ## Show duplicate file checksums.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT sha256, COUNT(*) AS n FROM sessions GROUP BY sha256 HAVING n > 1 ORDER BY n DESC, sha256;"
 
 .PHONY: duplicate-paths
-duplicate-paths: ## Show paths for files with duplicate checksums.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT sha256, relative_path FROM sessions WHERE sha256 IN (SELECT sha256 FROM sessions GROUP BY sha256 HAVING COUNT(*) > 1) ORDER BY sha256, relative_path;"
+duplicate-paths: require-database ## Show paths for files with duplicate checksums.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT sha256, relative_path FROM sessions WHERE sha256 IN (SELECT sha256 FROM sessions GROUP BY sha256 HAVING COUNT(*) > 1) ORDER BY sha256, relative_path;"
 
 .PHONY: duplicate-timestamps
-duplicate-timestamps: ## Show duplicate ISO 8601 timestamps.
-	@"$(SQLITE)" -header -column "$(DB)" "SELECT timestamp_iso8601, COUNT(*) AS n FROM sessions WHERE timestamp_iso8601 IS NOT NULL GROUP BY timestamp_iso8601 HAVING n > 1 ORDER BY n DESC, timestamp_iso8601;"
+duplicate-timestamps: require-database ## Show duplicate ISO 8601 timestamps.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT timestamp_iso8601, COUNT(*) AS n FROM sessions WHERE timestamp_iso8601 IS NOT NULL GROUP BY timestamp_iso8601 HAVING n > 1 ORDER BY n DESC, timestamp_iso8601;"
 
 .PHONY: queries
-queries: ## Run the saved query companion.
-	@"$(SQLITE)" -header -column "$(DB)" < "$(QUERIES)"
+queries: require-database ## Run the saved query companion.
+	@"$(SQLITE)" -readonly -header -column "$(DB)" < "$(QUERIES)"
 
 .PHONY: validate
-validate: integrity metadata count formats quality gaps timestamps ## Run standard non-destructive validation queries.
+validate: integrity metadata count formats quality gaps timestamps ## Run standard read-only validation queries.
 
 .PHONY: check
 check: paths-check python-check test validate ## Run package, builder, and database checks.

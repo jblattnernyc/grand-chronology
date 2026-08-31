@@ -8,6 +8,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Added
 
+- 2026-08-31: Added focused temporary-fixture regression coverage for all twelve SQLite inspection targets, including missing catalogs, read-only enforcement, write rejection, paths containing spaces, stable successful output, and aggregate validation.
 - 2026-08-03: Added nullable `sessions.conversation_id`, its exact-match index and saved lookup query, conservative Prompt #35 extraction, bounded Mark-header fallback, and synthetic extraction tests.
 - 2026-07-31: Added backward-compatible Mark Zhao / ChatGPTExporter.com `6.8.1` turn parsing, conservative conversation URL/UUID extraction, explicit malformed-structure refusal, and synthetic compatibility tests.
 - 2026-07-31: Added a separate, fail-closed validator for the exact four-entry GPT-5.6 transition, with synthetic coverage for the exact passing event and authorization, base, branch, population, path, collision, case, symlink, mode, checksum, completeness, commit-order, workbook, identity, and review refusals.
@@ -22,6 +23,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Changed
 
+- 2026-08-31: Required an existing catalog and explicit SQLite `-readonly` access for `integrity`, `metadata`, `count`, `formats`, `quality`, `gaps`, `timestamps`, `recent`, `duplicates`, `duplicate-paths`, `duplicate-timestamps`, and `queries`, while preserving successful query output and keeping rebuild behavior separate.
 - 2026-08-08: Replaced the former in-place archive modification exception for the Draft Runner with narrow recognition of its exact owner-authorized relocation to `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`; all other archive immutability rules remain unchanged.
 - 2026-08-03: Added the exact `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` prefix as the sole ordinary in-place archive modification exception while retaining deletion, renaming, movement, transcript, and unrelated archive prohibitions.
 - 2026-08-03: Advanced schema version from `4` to `5` and extraction rules from `2026-07-31.1` to `2026-08-03.1` without adding Conversation ID to metadata-quality requirements.
@@ -52,6 +54,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-08-31: Documented existing-catalog requirements, explicit read-only inspection, missing-catalog behavior, rebuild separation, and the limited filesystem guarantee for SQLite WAL sidecars.
 - 2026-08-03: Documented the owner-designated active private Draft Runner safeguard exception in the index package instructions and user documentation.
 - 2026-08-02: Documented the one-session four-cell Excel workflow, semantic workbook gate, and single consolidated transition commit while retaining the exact four-record, manifest, checksum, identity, path, protected-branch, and 432-session SQLite controls.
 - 2026-08-01: Documented the owner-manual, filename-only workbook policy, the prohibition on adding or changing Notes fields, and the simplified SQLite acceptance criteria.
@@ -69,6 +72,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Validation
 
+- 2026-08-31: Passed four focused temporary-fixture tests covering all twelve inspection targets and the seven-command `validate` aggregate; confirmed missing catalogs remain absent, valid catalogs and output remain stable, writes are rejected, paths containing spaces work, and every SQLite invocation includes `-readonly`.
 - 2026-08-03: Passed all 51 index-source tests, including the exact-path Draft Runner safeguard regression, and the complete 135-test offline project check.
 - 2026-08-03: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 5`, `extraction_rules_version = 2026-08-03.1`, and SQLite integrity `ok`; all 50 index tests passed, historical metadata-quality distributions remained unchanged, and no workbook or source transcript was modified.
 - 2026-08-02: Passed the complete offline project check and rebuilt the ignored local catalog with `session_file_count = 432`, `schema_version = 4`, `extraction_rules_version = 2026-07-31.1`, and SQLite integrity `ok`; the rebuild remained untracked, and no workbook or source transcript was modified.

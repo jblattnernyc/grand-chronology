@@ -97,6 +97,8 @@ Run standard validation without rebuilding:
 make -C "GC TEXT FILES/GC INDEX" validate
 ```
 
+The twelve database-inspection targets require `gc_text_files.sqlite` to exist and open it with SQLite's `-readonly` option. They include `integrity`, `metadata`, `count`, `formats`, `quality`, `gaps`, `timestamps`, `recent`, `duplicates`, `duplicate-paths`, `duplicate-timestamps`, and `queries`. If the configured catalog is missing, the target fails without creating an empty database or rebuilding it. Successful inspection output is unchanged. A read-only connection protects the opened database, although SQLite configurations that use write-ahead logging may still depend on WAL or shared-memory sidecar files.
+
 Run package checks, compile-check the builder, and validate the database:
 
 ```bash
@@ -155,7 +157,7 @@ The `index_metadata` table records the database build state.
 Inspect it with:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT key, value FROM index_metadata ORDER BY key;"
 ```
 
@@ -180,7 +182,7 @@ Schema version `5` adds nullable `sessions.conversation_id`. Extraction rules ve
 Run an integrity check:
 
 ```bash
-sqlite3 "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" "PRAGMA integrity_check;"
+sqlite3 -readonly "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" "PRAGMA integrity_check;"
 ```
 
 Expected result:
@@ -192,28 +194,28 @@ ok
 Confirm the indexed file count:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT COUNT(*) AS indexed_session_files FROM sessions;"
 ```
 
 Review file counts by source format:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, file_extension, COUNT(*) AS n FROM sessions GROUP BY source_format, file_extension ORDER BY source_format, file_extension;"
 ```
 
 Review metadata quality:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, metadata_quality, COUNT(*) AS n FROM sessions GROUP BY source_format, metadata_quality ORDER BY source_format, metadata_quality;"
 ```
 
 Summarize remaining metadata gaps:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, notes, COUNT(*) AS n FROM sessions WHERE metadata_quality <> 'complete' GROUP BY source_format, notes ORDER BY source_format, n DESC, notes;"
 ```
 
@@ -296,14 +298,14 @@ The `timestamp_consistency_status` field records whether structured timestamp fi
 Review timestamp classifications with:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present, COUNT(*) AS n FROM sessions GROUP BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present ORDER BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present;"
 ```
 
 List files outside the current timestamp convention:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, relative_path, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_iso8601 FROM sessions WHERE current_convention_status <> 'current' ORDER BY source_format, relative_path;"
 ```
 
@@ -312,28 +314,28 @@ sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
 Count files by generation folder:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT generation_folder, COUNT(*) AS n FROM sessions GROUP BY generation_folder ORDER BY generation_folder;"
 ```
 
 Count files by topic folder:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT topic_folder, COUNT(*) AS n FROM sessions GROUP BY topic_folder ORDER BY n DESC, topic_folder;"
 ```
 
 List the most recent timestamped sessions:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, conversation_id, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
 ```
 
 Look up an exact canonical Conversation ID:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT relative_path, topic, conversation_title, conversation_id FROM sessions WHERE conversation_id = 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee' ORDER BY relative_path;"
 ```
 
@@ -342,7 +344,7 @@ Replace the synthetic UUID with the exact identifier required for the lookup.
 List files with incomplete extracted metadata:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, metadata_quality, relative_path, notes FROM sessions WHERE metadata_quality <> 'complete' ORDER BY source_format, metadata_quality, relative_path;"
 ```
 
@@ -353,21 +355,21 @@ The `sessions_fts` table supports full-text search over topic, conversation titl
 Phrase search example:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT s.relative_path, s.topic, s.ai_generated_title FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH '\"inflationary epoch\"' ORDER BY s.timestamp_iso8601;"
 ```
 
 Search within a specific topic folder:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT s.relative_path, s.topic, s.ai_generated_title FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH 'artificial intelligence' AND s.topic_folder = 'GC AI' ORDER BY s.timestamp_iso8601;"
 ```
 
 Search for a term and show dates:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT s.session_date, s.topic, s.ai_generated_title, s.relative_path FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH 'historiography' ORDER BY s.timestamp_iso8601;"
 ```
 
@@ -376,21 +378,21 @@ sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
 Check for duplicate ISO timestamps:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT timestamp_iso8601, COUNT(*) AS n FROM sessions WHERE timestamp_iso8601 IS NOT NULL GROUP BY timestamp_iso8601 HAVING n > 1 ORDER BY n DESC, timestamp_iso8601;"
 ```
 
 Check for duplicate file checksums:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT sha256, COUNT(*) AS n FROM sessions GROUP BY sha256 HAVING n > 1 ORDER BY n DESC, sha256;"
 ```
 
 List duplicate-checksum file paths:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT sha256, relative_path FROM sessions WHERE sha256 IN (SELECT sha256 FROM sessions GROUP BY sha256 HAVING COUNT(*) > 1) ORDER BY sha256, relative_path;"
 ```
 
@@ -401,7 +403,7 @@ The `sha256` value is useful for determining whether two files have identical co
 Run the saved query companion from the repository root:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   < "GC TEXT FILES/GC INDEX/gc_queries.sql"
 ```
 
@@ -424,7 +426,7 @@ After adding a new Markdown session file:
 Useful query:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, generation_folder, topic_folder, metadata_quality, timestamp_convention_status, current_convention_status, user_turns, assistant_turns, topic, ai_generated_title, relative_path FROM sessions ORDER BY id DESC LIMIT 10;"
 ```
 
@@ -452,10 +454,12 @@ When changing the schema:
 
 If the rebuild fails, confirm that the command is being run from the repository root and that Python 3 is available.
 
+If an inspection target reports that the SQLite catalog does not exist, confirm the configured `DB` path. The inspection target will not create or rebuild the catalog; use the documented rebuild workflow only when a rebuild is separately intended.
+
 If the database opens but search fails, confirm that `sessions_fts` exists:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT type, name FROM sqlite_master WHERE name = 'sessions_fts';"
 ```
 

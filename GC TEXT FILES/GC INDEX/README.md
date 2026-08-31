@@ -145,7 +145,7 @@ make -C "GC TEXT FILES/GC INDEX" rebuild
 Build details can be inspected from the database:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT key, value FROM index_metadata ORDER BY key;"
 ```
 
@@ -176,7 +176,7 @@ Common targets:
 | `git-scope-check` | Reject forbidden, embedded, generated, or unexpectedly large tracked files. |
 | `git-archive-check` | Reject staged changes to existing archived transcripts and `GC ARCHIVE` records while allowing additions and the exact owner-authorized Draft Runner relocation. |
 | `credential-check` | Scan the committed tree for high-confidence credential patterns. |
-| `validate` | Run standard non-destructive database validation queries. |
+| `validate` | Run standard read-only database validation queries against an existing catalog. |
 | `check` | Run package path checks, Python compile check, regression tests, and database validation. |
 | `rebuild-check` | Rebuild the database and then run the full check sequence. |
 | `metadata` | Show index build metadata. |
@@ -189,6 +189,10 @@ Common targets:
 | `clean-preview` | List disposable local cache and SQLite sidecar files. |
 | `clean` | Remove disposable local cache and SQLite sidecar files. |
 
+The twelve inspection targets—`integrity`, `metadata`, `count`, `formats`, `quality`, `gaps`, `timestamps`, `recent`, `duplicates`, `duplicate-paths`, `duplicate-timestamps`, and `queries`—require the configured catalog to exist and open it with SQLite's `-readonly` option. A missing catalog produces an error without creating an empty database or initiating a rebuild. The existence check is quiet when it succeeds, so ordinary query output remains unchanged. Use `rebuild` or `rebuild-check` only when a database rebuild is separately intended.
+
+Read-only database access prohibits these commands from changing the opened database. It does not promise that every SQLite configuration produces no filesystem activity: a catalog using write-ahead logging may depend on associated WAL or shared-memory files. The inspection targets do not change journal mode or remove sidecar files.
+
 The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. See the root `GIT_RECOVERY.md` for the complete procedure.
 
 ## Closed GPT-5.6 Transition Safeguard
@@ -199,65 +203,67 @@ Manifest schema version `2` requires the exact approved base and `main` target, 
 
 ## Basic Validation
 
+The direct SQLite inspection examples below also use `-readonly` and therefore require the catalog to exist.
+
 Check database integrity:
 
 ```bash
-sqlite3 "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" "PRAGMA integrity_check;"
+sqlite3 -readonly "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" "PRAGMA integrity_check;"
 ```
 
 Count indexed session files:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT COUNT(*) AS indexed_session_files FROM sessions;"
 ```
 
 Count indexed files by source format:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, file_extension, COUNT(*) AS n FROM sessions GROUP BY source_format, file_extension ORDER BY source_format, file_extension;"
 ```
 
 Check extracted metadata quality:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, metadata_quality, COUNT(*) AS n FROM sessions GROUP BY source_format, metadata_quality ORDER BY source_format, metadata_quality;"
 ```
 
 Summarize remaining metadata gaps:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT source_format, notes, COUNT(*) AS n FROM sessions WHERE metadata_quality <> 'complete' GROUP BY source_format, notes ORDER BY source_format, n DESC, notes;"
 ```
 
 Check for duplicate ISO timestamps:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT timestamp_iso8601, COUNT(*) AS n FROM sessions WHERE timestamp_iso8601 IS NOT NULL GROUP BY timestamp_iso8601 HAVING n > 1;"
 ```
 
 Check for duplicate file checksums:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT sha256, COUNT(*) AS n FROM sessions GROUP BY sha256 HAVING n > 1;"
 ```
 
 Review timestamp convention classifications:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, COUNT(*) AS n FROM sessions GROUP BY timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset ORDER BY timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset;"
 ```
 
 List files not classified under the current timestamp convention:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT relative_path, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_iso8601 FROM sessions WHERE current_convention_status <> 'current' ORDER BY relative_path;"
 ```
 
@@ -266,28 +272,28 @@ sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
 Count files by generation folder:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT generation_folder, COUNT(*) AS n FROM sessions GROUP BY generation_folder ORDER BY generation_folder;"
 ```
 
 Count files by topic folder:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT topic_folder, COUNT(*) AS n FROM sessions GROUP BY topic_folder ORDER BY n DESC, topic_folder;"
 ```
 
 List the most recent timestamped sessions:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
 ```
 
 Run the saved query companion:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   < "GC TEXT FILES/GC INDEX/gc_queries.sql"
 ```
 
@@ -298,14 +304,14 @@ The `sessions_fts` table supports SQLite FTS5 search over topic, conversation ti
 Example phrase search:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT s.relative_path, s.topic, s.ai_generated_title FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH '\"inflationary epoch\"' ORDER BY s.timestamp_iso8601;"
 ```
 
 Example search restricted to one topic folder:
 
 ```bash
-sqlite3 -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
+sqlite3 -readonly -header -column "GC TEXT FILES/GC INDEX/gc_text_files.sqlite" \
   "SELECT s.relative_path, s.topic, s.ai_generated_title FROM sessions_fts AS f JOIN sessions AS s ON s.id = f.rowid WHERE sessions_fts MATCH 'artificial intelligence' AND s.topic_folder = 'GC AI' ORDER BY s.timestamp_iso8601;"
 ```
 
