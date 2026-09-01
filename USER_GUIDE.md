@@ -89,6 +89,65 @@ make recovery-test
 
 The command validates the private remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript and historical-archive SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
 
+## 2A. Active GC Project Workspaces and Archival Accession
+
+Use an Active GC Project Workspace for a finite project, assessment, report, experiment, remediation campaign, or similar undertaking that needs ordinary revision before it becomes historical evidence.
+
+The owner must authorize the exact top-level path and scope. Use a distinct root-level name such as:
+
+```text
+GC INDEX QUALITY ASSESSMENT/
+GC VERIFIER REMEDIATION PHASE 1/
+GC GPT-5.6 PROTOCOL REVIEW/
+```
+
+These are temporary project workspaces, not new permanent repository roots. The established roots `GC APPS`, `GC ARCHIVE`, `GC TEXT FILES`, and `GC PUBLIC EDITION` retain their existing roles.
+
+### Development state
+
+While active, the workspace:
+
+- remains outside `GC ARCHIVE`;
+- is mutable within its exact authorized scope;
+- is ordinarily untracked;
+- must not be staged, committed, or pushed at its root-level development path; and
+- does not authorize changes to transcripts, existing archive records, unrelated application source, spreadsheets, the SQLite index, exporter staging, or `GC PUBLIC EDITION`.
+
+Because Git does not protect an untracked workspace, maintain an independent backup appropriate to the project's duration and importance. Consider short phases for long projects so completed phases can be accessioned without leaving a large body of untracked work indefinitely.
+
+### Closeout state
+
+Complete closeout before moving the folder. The final report or status record should identify:
+
+- the project and purpose;
+- the final status and outcome;
+- known limitations;
+- the preservation purpose;
+- applicable test results; and
+- any continuing canonical active-source location.
+
+A terminal status may be successful or unsuccessful. `COMPLETE`, `COMPLETE WITH LIMITATIONS`, `CEASED`, `FAILED`, `SUPERSEDED`, and `ABANDONED` are all legitimate when accurately documented.
+
+Remove credentials, caches, virtual environments, dependency folders, bytecode, application bundles, disk images, disposable build output, temporary files, and symbolic links. Confirm the exact destination, the absence of exact and case-only collisions, and owner acceptance. If continuing application source was accepted, incorporate it into its separately authorized canonical location under `GC APPS` before accessioning the completed development record.
+
+### Accession state
+
+Archival accession requires separate authorization. Move the whole accepted folder once into the year in which closeout and accession occur:
+
+```text
+GC <PROJECT NAME>/
+    ↓
+GC ARCHIVE/GC <ACCESSION YEAR>/GC <PROJECT NAME>/
+```
+
+Do not leave competing active and archival copies. Verify that the source path is absent and that the destination contains the complete accepted inventory. After verified placement, treat the folder as immutable immediately. Apply immutable flags, stage, run `make git-check`, commit, and push only when those operations are expressly authorized.
+
+The Git scope safeguard rejects tracked noncanonical root-level `GC ` folders, so an active workspace cannot be committed accidentally at its development path. It permits a new archive addition at a valid `GC ARCHIVE/GC YYYY` destination while continuing to reject every modification, deletion, rename, or move of an existing archive record. It also rejects case-only tracked-path collisions, archive symbolic links, and ineligible dependencies, caches, bytecode, and application build products.
+
+### Later work
+
+Never reopen an accessioned folder. Create a separately authorized successor workspace, erratum, addendum, or revised assessment, or continue maintenance in the applicable canonical active-source directory. The archived predecessor remains unchanged.
+
 ## 3. Working Applications
 
 The active applications are located in `GC APPS/`.
@@ -558,8 +617,10 @@ Use this checklist after major documentation or application changes:
 8. Remove disposable files such as `.DS_Store` or `__pycache__` when appropriate.
 9. Preserve archived historical material unless removal is explicitly authorized.
 10. Treat tracked `GC ARCHIVE` files as append-only preservation records; add new evidence instead of revising existing files.
-11. Run `make git-check` before committing repository changes.
-12. Run `make recovery-test` after substantive Git recovery or safeguard changes and confirm that the temporary clone was removed.
+11. Confirm that no noncanonical top-level `GC ` project workspace is staged or tracked at its active path.
+12. Confirm that every new project-folder accession is under the correct `GC ARCHIVE/GC YYYY` year, contains no ineligible artifacts or symbolic links, and has no exact or case-only collision.
+13. Run `make git-check` before committing repository changes.
+14. Run `make recovery-test` after substantive Git recovery or safeguard changes and confirm that the temporary clone was removed.
 
 The root Makefile provides a non-destructive documentation and path check:
 

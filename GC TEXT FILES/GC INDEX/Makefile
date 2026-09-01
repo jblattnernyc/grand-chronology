@@ -77,7 +77,7 @@ test: ## Run focused index-package regression tests.
 	@"$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_validate_gpt56_transition.py test_committed_credentials.py test_git_recovery.py test_sqlite_readonly.py
 
 .PHONY: git-scope-check
-git-scope-check: ## Reject forbidden, embedded, generated, or unexpectedly large tracked files.
+git-scope-check: ## Reject active workspaces, invalid accessions, collisions, and forbidden tracked files.
 	@"$(PYTHON)" "$(GIT_GUARD)" scope
 
 .PHONY: git-archive-check

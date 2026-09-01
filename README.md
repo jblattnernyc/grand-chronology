@@ -27,6 +27,7 @@ If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`
 - `GC APPS/` stores working Grand Chronology applications.
 - `skills/grand-chronology/` stores the repository-owned Grand Chronology Codex skill and its interface metadata.
 - `GC ARCHIVE/` preserves historical project material and superseded documentation snapshots.
+- An explicitly owner-authorized root-level `GC <PROJECT NAME>/` may serve as a mutable, untracked workspace for one finite undertaking before separately authorized archival accession.
 - `GC_GUIDELINES.md` defines the canonical project methodology.
 - `USER_GUIDE.md` defines the day-to-day operating workflow.
 - `AGENTS.md` defines repository-level agent and contributor rules.
@@ -37,9 +38,9 @@ The private Grand Chronology Git repository tracks the canonical methodology, pr
 
 - `GC PUBLIC EDITION/`, which retains its own independent public Git history
 
-The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, active build products, generated audit reports outside `GC ARCHIVE`, and Autorunner `outputs/runs` directories remain untracked. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are tracked as fixed evidence.
+The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, active build products, generated audit reports outside `GC ARCHIVE`, Autorunner `outputs/runs` directories, and Active GC Project Workspaces at their root-level development paths remain untracked. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are tracked as fixed evidence.
 
-A clone of the private repository restores the scholarly transcript corpus, historical project archive, and reproducible project source, but it does not replace backups of excluded workspace material or macOS filesystem metadata. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records. Active application source is maintained outside the historical archive.
+A clone of the private repository restores the scholarly transcript corpus, historical project archive, and reproducible project source, but it does not restore untracked Active GC Project Workspaces or replace backups of excluded workspace material or macOS filesystem metadata. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records. The scope guard rejects active project workspaces staged at their development paths, invalid year-based archive accession paths or artifacts, case-only collisions, and archive symbolic links. Active application source is maintained outside the historical archive.
 
 Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and `GC ARCHIVE` records, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. The current private repository has no server-side `main` protection under its present GitHub plan, so every clone must activate the hook before it is permitted to push `main`.
 

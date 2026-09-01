@@ -138,7 +138,7 @@ index-rebuild-check: ## Rebuild the SQLite index and run package validation.
 	@$(MAKE) -C "$(INDEX_DIR)" rebuild-check
 
 .PHONY: git-scope-check
-git-scope-check: ## Reject forbidden, embedded, generated, or unexpectedly large tracked files.
+git-scope-check: ## Reject active workspaces, invalid accessions, collisions, and forbidden tracked files.
 	@$(PYTHON) "$(INDEX_GIT_GUARD)" scope
 
 .PHONY: archive-git-check

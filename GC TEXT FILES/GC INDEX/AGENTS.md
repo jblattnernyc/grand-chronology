@@ -45,6 +45,8 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 8. Use formal, professional American English in documentation and changelog entries.
 9. Treat tracked `GC ARCHIVE` files as append-only historical evidence. Git-safeguard work may checksum and validate them but must not modify, rename, move, or delete them. The safeguard recognizes only the exact owner-authorized relocation of the three former Draft Runner paths to `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`; it must continue to reject every other archive modification, deletion, renaming, or movement.
 10. Keep the ordinary immutability guard controlling by default. Never broaden the GPT-5.6 exceptional validator beyond its exact four-entry population, required central manifest, protected branch, identity, review, checksum, workbook, path, and commit proofs.
+11. Reject tracked content in noncanonical top-level `GC ` project workspaces. Such workspaces remain mutable and untracked at their active paths; a completed workspace becomes eligible only as a new addition under its approved `GC ARCHIVE/GC YYYY` accession destination.
+12. Reject archive content outside a `GC YYYY` year directory, archive symbolic links, case-only tracked-path collisions, and ineligible dependencies, caches, bytecode, application bundles, disk images, or other application build products. Do not weaken ordinary archive immutability while enforcing accession eligibility.
 
 ## File Responsibilities
 
@@ -56,7 +58,7 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_text_files.sqlite` | Generated database catalog. |
 | `Makefile` | Provides local maintenance, validation, and cleanup commands. |
 | `.gitignore` | Excludes the reproducible generated catalog and transient local artifacts while keeping canonical source visible. |
-| `check_git_repository.py` | Enforces private-repository scope and append-only preservation for archived transcripts and `GC ARCHIVE`, including the narrow exact Draft Runner relocation safeguard. |
+| `check_git_repository.py` | Enforces private-repository scope, active-workspace exclusion, archive-accession eligibility, and append-only preservation for archived transcripts and `GC ARCHIVE`, including the narrow exact Draft Runner relocation safeguard. |
 | `validate_gpt56_transition.py` | Enforces the closed, later-authorized central-manifest exception for exactly four GPT-5.6 records; it does not perform migration. |
 | `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with a narrow digest allowlist for reviewed false positives. |
 | `test_git_repository.py` | Tests Git scope and transcript safeguards. |

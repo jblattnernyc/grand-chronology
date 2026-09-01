@@ -26,7 +26,7 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_queries.sql` | Saved companion queries for inventory, audit, search, and export-style review. |
 | `build_gc_text_index.py` | Rebuild script that scans `GC TEXT FILES` and recreates the database. |
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
-| `check_git_repository.py` | Enforces the private repository boundary and append-only preservation for archived transcripts and `GC ARCHIVE`, with the narrow exact owner-authorized Draft Runner relocation safeguard. |
+| `check_git_repository.py` | Enforces the private repository boundary, excludes active root-level GC project workspaces from tracking, validates archive-accession scope, and preserves append-only transcripts and `GC ARCHIVE`, with the narrow exact owner-authorized Draft Runner relocation safeguard. |
 | `validate_gpt56_transition.py` | Fail-closed validator for the single later-authorized, central-manifest-bound four-record GPT-5.6 transition. It is not an operational manifest or migration tool. |
 | `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with exact reviewed false-positive digests. |
 | `test_git_repository.py` | Focused regression tests for Git scope and preservation safeguards. |
@@ -173,7 +173,7 @@ Common targets:
 | `rebuild` | Rebuild `gc_text_files.sqlite` from the source session files. |
 | `test` | Run focused parser, Git-safeguard, and recovery-safety regression tests. |
 | `source-check` | Validate reproducible source, tests, and documentation without requiring the generated database. |
-| `git-scope-check` | Reject forbidden, embedded, generated, or unexpectedly large tracked files. |
+| `git-scope-check` | Reject active project workspaces, invalid archive-accession paths or artifacts, case-only collisions, symbolic links, forbidden or generated paths, embedded repositories, and unexpectedly large tracked files. |
 | `git-archive-check` | Reject staged changes to existing archived transcripts and `GC ARCHIVE` records while allowing additions and the exact owner-authorized Draft Runner relocation. |
 | `credential-check` | Scan the committed tree for high-confidence credential patterns. |
 | `validate` | Run standard read-only database validation queries against an existing catalog. |
@@ -194,6 +194,14 @@ The twelve inspection targets—`integrity`, `metadata`, `count`, `formats`, `qu
 Read-only database access prohibits these commands from changing the opened database. It does not promise that every SQLite configuration produces no filesystem activity: a catalog using write-ahead logging may depend on associated WAL or shared-memory files. The inspection targets do not change journal mode or remove sidecar files.
 
 The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. See the root `GIT_RECOVERY.md` for the complete procedure.
+
+## Active Workspace and Archive-Accession Safeguards
+
+An owner-authorized Active GC Project Workspace is a noncanonical top-level `GC ` directory that remains mutable and untracked at its development path. The scope guard reserves tracked top-level `GC ` trees for `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`; `GC PUBLIC EDITION` remains excluded under its independent-repository policy. If an active workspace is staged or committed at its root path, `scope` fails.
+
+After separately authorized closeout and archival movement, the completed folder is eligible as new content under `GC ARCHIVE/GC YYYY`. The scope guard requires archive content to remain within a four-digit `GC YYYY` year directory and rejects archive symbolic links, dependency and cache directories, bytecode, application bundles, disk images, packages, and case-only tracked-path collisions. The immutability guard independently permits new archive additions while continuing to reject modification, deletion, renaming, or movement of existing tracked archive records.
+
+These checks validate repository structure; they do not determine whether closeout was substantively complete, apply filesystem immutable flags, authorize movement, stage content, commit, or push. Those remain separate owner-authorized operations governed by `GC_GUIDELINES.md`.
 
 ## Closed GPT-5.6 Transition Safeguard
 

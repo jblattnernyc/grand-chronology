@@ -19,6 +19,7 @@ A successful clone restores the canonical methodology, project documentation, re
 The following paths are deliberately absent from a recovery clone:
 
 - `GC PUBLIC EDITION/`
+- Active GC Project Workspaces, which remain untracked at their root-level development paths
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`
 - Downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
@@ -38,7 +39,7 @@ The tracked `.githooks/pre-push` hook therefore provides the local fallback. Git
 make git-hooks-install
 ```
 
-The hook rejects deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and tracked historical-archive records, scans committed content for high-confidence credential patterns, and runs the complete project and SQLite validation before a push. Five exact, reviewed public-source URL fragments are approved by SHA-256 digest so they do not weaken the general credential rule. The hook can protect only clones in which it has been activated.
+The hook rejects deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and tracked historical-archive records, scans committed content for high-confidence credential patterns, and runs the complete project and SQLite validation before a push. The scope check also rejects tracked noncanonical root-level `GC ` project workspaces, archive content outside `GC YYYY` year directories, case-only tracked-path collisions, archive symbolic links, and ineligible dependencies, caches, bytecode, and application build products. New completed project folders remain eligible only as additions under an approved `GC ARCHIVE/GC YYYY` destination. Five exact, reviewed public-source URL fragments are approved by SHA-256 digest so they do not weaken the general credential rule. The hook can protect only clones in which it has been activated.
 
 ## Automated Recovery Test
 

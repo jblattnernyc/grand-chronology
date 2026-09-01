@@ -4,11 +4,14 @@ import unittest
 
 from check_git_repository import (
     Change,
+    case_only_collisions,
+    is_active_project_workspace_path,
     is_historical_archive_path,
     is_transcript_path,
     parse_name_status,
     preservation_violations,
     scope_violation,
+    special_stage_entries,
 )
 
 
@@ -63,6 +66,81 @@ class GitRepositoryGuardTests(unittest.TestCase):
                 "D\tGC ARCHIVE/GC 2024/old-report.md",
             ],
         )
+
+    def test_active_root_level_gc_workspaces_cannot_be_tracked(self):
+        self.assertTrue(
+            is_active_project_workspace_path(
+                "GC INDEX QUALITY ASSESSMENT/FINAL_REPORT.md"
+            )
+        )
+        self.assertIsNotNone(
+            scope_violation("GC INDEX QUALITY ASSESSMENT/FINAL_REPORT.md")
+        )
+        self.assertFalse(
+            is_active_project_workspace_path("GC APPS/GC RUNNER/gc_runner.py")
+        )
+        self.assertFalse(
+            is_active_project_workspace_path("GC ARCHIVE/GC 2026/report.md")
+        )
+        self.assertFalse(
+            is_active_project_workspace_path("GC TEXT FILES/GC GPT-5.6/example.md")
+        )
+
+    def test_archive_accessions_require_year_directory_and_exclude_disposables(self):
+        self.assertIsNone(
+            scope_violation(
+                "GC ARCHIVE/GC 2026/GC INDEX QUALITY ASSESSMENT/FINAL_REPORT.md"
+            )
+        )
+        self.assertIsNotNone(
+            scope_violation("GC ARCHIVE/GC INDEX QUALITY ASSESSMENT/FINAL_REPORT.md")
+        )
+        self.assertIsNotNone(
+            scope_violation(
+                "GC ARCHIVE/GC 2026/GC INDEX QUALITY ASSESSMENT/node_modules/pkg/index.js"
+            )
+        )
+        self.assertIsNotNone(
+            scope_violation(
+                "GC ARCHIVE/GC 2026/GC INDEX QUALITY ASSESSMENT/release/app.dmg"
+            )
+        )
+
+    def test_scope_detects_case_only_collisions(self):
+        self.assertEqual(
+            case_only_collisions(
+                [
+                    "GC ARCHIVE/GC 2026/GC PROJECT/README.md",
+                    "GC ARCHIVE/GC 2026/gc project/readme.md",
+                    "AGENTS.md",
+                ]
+            ),
+            [
+                (
+                    "GC ARCHIVE/GC 2026/GC PROJECT/README.md",
+                    "GC ARCHIVE/GC 2026/gc project/readme.md",
+                )
+            ],
+        )
+
+    def test_scope_rejects_archive_symlinks_and_all_gitlinks(self):
+        gitlink_record = (
+            "160000 aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 0\tvendor/repository"
+        )
+        archive_symlink_record = (
+            "120000 bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb 0\t"
+            "GC ARCHIVE/GC 2026/GC PROJECT/link"
+        )
+        gitlinks, archive_symlinks = special_stage_entries(
+            [
+                gitlink_record,
+                archive_symlink_record,
+                "120000 cccccccccccccccccccccccccccccccccccccccc 0\tGC APPS/local-link",
+                "100644 dddddddddddddddddddddddddddddddddddddddd 0\tGC ARCHIVE/GC 2026/report.md",
+            ]
+        )
+        self.assertEqual(gitlinks, [gitlink_record])
+        self.assertEqual(archive_symlinks, [archive_symlink_record])
 
     def test_owner_authorized_draft_runner_relocation_is_exact(self):
         draft_source = "GC ARCHIVE/GC 2026/GC DRAFT RUNNER/gc_draft_runner.py"

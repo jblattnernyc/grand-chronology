@@ -20,6 +20,14 @@ from validate_gpt56_transition import (
 TEXT_ROOT = "GC TEXT FILES/"
 INDEX_ROOT = "GC TEXT FILES/GC INDEX/"
 ARCHIVE_ROOT = "GC ARCHIVE/"
+CANONICAL_TRACKED_GC_ROOTS = frozenset(
+    {
+        "GC APPS",
+        "GC ARCHIVE",
+        "GC TEXT FILES",
+    }
+)
+ARCHIVE_YEAR_RE = re.compile(r"GC [0-9]{4}")
 DRAFT_RUNNER_ACTIVE_ROOT = "GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/"
 AUTHORIZED_DRAFT_RUNNER_RELOCATIONS = frozenset(
     {
@@ -91,9 +99,23 @@ class Change:
     new_path: str | None
 
 
-def run_git(args: list[str]) -> bytes:
+def repository_root() -> Path:
     completed = subprocess.run(
-        ["git", *args],
+        ["git", "rev-parse", "--show-toplevel"],
+        check=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+    )
+    if completed.returncode != 0:
+        message = completed.stderr.decode("utf-8", errors="replace").strip()
+        raise RuntimeError(message or "git rev-parse --show-toplevel failed")
+    return Path(completed.stdout.decode("utf-8", errors="surrogateescape").strip())
+
+
+def run_git(args: list[str]) -> bytes:
+    root = repository_root()
+    completed = subprocess.run(
+        ["git", "-C", str(root), *args],
         check=False,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
@@ -118,6 +140,15 @@ def is_historical_archive_path(path: str | None) -> bool:
     return bool(path and path.startswith(ARCHIVE_ROOT))
 
 
+def is_active_project_workspace_path(path: str) -> bool:
+    """Return whether a tracked path belongs to a noncanonical root-level GC tree."""
+    parts = PurePosixPath(path).parts
+    if not parts:
+        return False
+    root = parts[0]
+    return root.startswith("GC ") and root not in CANONICAL_TRACKED_GC_ROOTS
+
+
 def is_authorized_draft_runner_relocation(change: Change) -> bool:
     return change.status.startswith("R") and (
         change.old_path,
@@ -130,13 +161,21 @@ def scope_violation(path: str) -> str | None:
         return "generated SQLite catalog"
     if any(path.startswith(prefix) for prefix in FORBIDDEN_PREFIXES):
         return "excluded project tree"
+    if is_active_project_workspace_path(path):
+        return "active root-level GC project workspace"
 
     pure = PurePosixPath(path)
     if path.startswith(ARCHIVE_ROOT):
-        if pure.name == ".DS_Store" or "__pycache__" in pure.parts:
-            return "disposable archive metadata or cache"
-        if pure.suffix.lower() in {".pyc", ".pyo"}:
-            return "disposable archive bytecode"
+        if len(pure.parts) < 3 or not ARCHIVE_YEAR_RE.fullmatch(pure.parts[1]):
+            return "historical archive content outside a GC YYYY accession directory"
+        if pure.name == ".DS_Store" or any(
+            component in FORBIDDEN_COMPONENTS for component in pure.parts
+        ):
+            return "disposable archive metadata, dependency, or cache"
+        if pure.suffix.lower() in FORBIDDEN_SUFFIXES or any(
+            component.endswith(".app") for component in pure.parts
+        ):
+            return "disposable archive bytecode or application build product"
         return None
 
     if any(component in FORBIDDEN_COMPONENTS for component in pure.parts):
@@ -158,6 +197,29 @@ def scope_violation(path: str) -> str | None:
     if pure.name in GENERATED_REPORT_NAMES or any(pure.name.endswith(suffix) for suffix in GENERATED_REPORT_SUFFIXES):
         return "generated verification report"
     return None
+
+
+def case_only_collisions(paths: list[str]) -> list[tuple[str, ...]]:
+    grouped: dict[str, set[str]] = {}
+    for path in paths:
+        grouped.setdefault(path.casefold(), set()).add(path)
+    return sorted(
+        (tuple(sorted(values)) for values in grouped.values() if len(values) > 1),
+        key=lambda values: tuple(value.casefold() for value in values),
+    )
+
+
+def special_stage_entries(stage_records: list[str]) -> tuple[list[str], list[str]]:
+    gitlinks: list[str] = []
+    archive_symlinks: list[str] = []
+    for record in stage_records:
+        header, separator, path = record.partition("\t")
+        mode = header.split(" ", 1)[0]
+        if mode == "160000":
+            gitlinks.append(record)
+        elif mode == "120000" and separator and path.startswith(ARCHIVE_ROOT):
+            archive_symlinks.append(record)
+    return gitlinks, archive_symlinks
 
 
 def parse_name_status(data: bytes) -> list[Change]:
@@ -317,7 +379,7 @@ def check_immutability_or_transition(base: str, head: str, branch: str) -> int:
 
     try:
         validate_transition(
-            Path.cwd(),
+            repository_root(),
             manifest_values[0],
             authorization_values[0],
             base,
@@ -335,6 +397,7 @@ def check_immutability_or_transition(base: str, head: str, branch: str) -> int:
 
 
 def check_scope(max_file_bytes: int) -> int:
+    root = repository_root()
     paths = split_nul(run_git(["ls-files", "-z"]))
     violations: list[str] = []
     oversized: list[str] = []
@@ -343,14 +406,15 @@ def check_scope(max_file_bytes: int) -> int:
         if reason:
             violations.append(f"{path} ({reason})")
             continue
-        file_path = Path(path)
+        file_path = root / path
         if file_path.is_file() and file_path.stat().st_size > max_file_bytes:
             oversized.append(f"{path} ({file_path.stat().st_size} bytes)")
 
+    collisions = case_only_collisions(paths)
     stage_records = split_nul(run_git(["ls-files", "--stage", "-z"]))
-    gitlinks = [record for record in stage_records if record.startswith("160000 ")]
+    gitlinks, archive_symlinks = special_stage_entries(stage_records)
 
-    if violations or oversized or gitlinks:
+    if violations or oversized or collisions or gitlinks or archive_symlinks:
         if violations:
             print("Forbidden tracked paths:", file=sys.stderr)
             for violation in violations:
@@ -363,9 +427,19 @@ def check_scope(max_file_bytes: int) -> int:
             print("Unexpected embedded repositories or gitlinks:", file=sys.stderr)
             for record in gitlinks:
                 print(f"  {record}", file=sys.stderr)
+        if archive_symlinks:
+            print("Symbolic links are not permitted in GC ARCHIVE:", file=sys.stderr)
+            for record in archive_symlinks:
+                print(f"  {record}", file=sys.stderr)
+        if collisions:
+            print("Case-only tracked path collisions:", file=sys.stderr)
+            for collision in collisions:
+                print(f"  {' | '.join(collision)}", file=sys.stderr)
         return 1
 
-    total_bytes = sum(Path(path).stat().st_size for path in paths if Path(path).is_file())
+    total_bytes = sum(
+        (root / path).stat().st_size for path in paths if (root / path).is_file()
+    )
     print(f"Git scope check passed: {len(paths)} tracked files, {total_bytes} working-tree bytes.")
     return 0
 

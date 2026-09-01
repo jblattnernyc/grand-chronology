@@ -116,6 +116,8 @@ Reference timestamp pattern:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/AGENTS.md`
 11. The index package may update index databases and index sidecar artifacts inside `GC TEXT FILES/GC INDEX`; this exception does not authorize changes to archived transcript files elsewhere under `GC TEXT FILES`.
 12. `GC PUBLIC EDITION` is a curated public-release tree with its own publication boundary and may contain customized application behavior; do not assume it is a direct synchronization source for the private working archive.
+13. An explicitly owner-authorized Active GC Project Workspace may be created as a top-level `GC <PROJECT NAME>` directory outside `GC ARCHIVE` for one finite undertaking. It is mutable while active, must remain within its exact authorized scope, and must not be staged, committed, or pushed at its development path.
+14. After closeout, owner acceptance, and separate accession authority, move the complete accepted workspace once into `GC ARCHIVE/GC <accession year>`. After verified placement it is immutable historical evidence. Continuing work requires a new successor workspace or the applicable canonical active-source directory.
 
 ## Private Git Repository Policy
 
@@ -130,6 +132,9 @@ Reference timestamp pattern:
 9. Every new clone must run `make git-hooks-install` before it is permitted to push `main`; the current private repository has no server-side `main` protection under its present GitHub plan.
 10. Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout. An authorized pre-commit implementation test may use `RECOVERY_ALLOW_SOURCE_CHANGES=1`, but transcript or historical-archive changes remain prohibited.
 11. A recovery test must use only its program-created temporary directory, remove that directory afterward, and never infer authorization to commit, push, create tags, or modify GitHub settings.
+12. Do not track a noncanonical top-level `GC ` project workspace. The Git scope safeguard reserves tracked top-level `GC ` trees for the established canonical roots and rejects an active workspace if it is staged or committed at its development path.
+13. A new project-folder accession is eligible for Git only at its approved `GC ARCHIVE/GC YYYY` destination after closeout and verified placement. Stop on exact or case-only collisions, symbolic links, credentials, dependencies, caches, bytecode, application bundles, disk images, or disposable build products.
+14. Workspace authorization, archival accession, filesystem immutable flags, Git staging, committing, and pushing are distinct operations. Do not infer authority for a later operation from an earlier one.
 
 ## Filename Convention
 
@@ -272,6 +277,8 @@ All AI-generated analytical content for this project must:
 7. Treat clone creation, validation, and removal as one recovery-test operation. Never redirect recovery cleanup toward the primary workspace or another existing directory.
 8. Treat existing tracked files under `GC ARCHIVE` as immutable historical evidence. Add new records rather than revising or replacing existing ones. Maintain active private applications only at their designated nonarchive paths.
 9. Do not execute or treat the archived OpenAI Export Stager as an active Grand Chronology application.
+10. Work in an Active GC Project Workspace only when the owner has identified the exact top-level path and scope. Preserve unrelated user work and all canonical repository boundaries; do not use a workspace as a general exception to transcript, archive, application, spreadsheet, index, exporter, or public-edition policy.
+11. Complete and validate the closeout record before archival movement. After verified accession, never unlock or reopen the archived directory for development; use an additive successor workspace or canonical active-source location.
 
 ## Recommended Source-Maintenance Commands
 From repository root:
@@ -298,6 +305,19 @@ A session is complete only when all conditions are met:
 4. Corresponding `.xlsx` spreadsheet record updated.
 5. The session record satisfies the required structural protocol.
 6. The timestamp uses the current convention for newly created official sessions.
+
+## Definition of Done (Project-Workspace Accession)
+
+A project-workspace accession is complete only when all applicable conditions are met:
+
+1. The exact workspace and scope were owner-authorized.
+2. The workspace reached an explicit terminal disposition and its closeout record identifies the outcome, limitations, preservation purpose, and any continuing active-source location.
+3. Applicable tests passed and ineligible artifacts, credentials, caches, dependencies, build products, temporary files, and symbolic links were removed.
+4. The exact `GC ARCHIVE/GC YYYY` destination used the accession year and had no exact or case-only collision.
+5. The complete accepted folder was moved once, the source path no longer existed, and the destination contents were verified against the accepted inventory.
+6. The accessioned folder was treated as immutable immediately after verified placement.
+7. Filesystem flags, Git staging, `make git-check`, commit, and push were performed only when separately authorized, and their exact results were verified.
+8. No existing transcript or tracked historical-archive record was changed.
 
 ## Change Control
 When updating this document:
