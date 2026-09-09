@@ -1,0 +1,1935 @@
+{
+  "artifact": "expected_results",
+  "revision": "0.1.0",
+  "status": "RELEASED — LIMITED INITIAL RELEASE",
+  "specification_ref": "SEMANTIC_SPECIFICATION.json",
+  "interpretation": "Expected values express consequences under stipulated premises. Structural validation does not prove them. Baseline design meaning is quoted for traceability; explicit holds and owner-review scope distinguish technical deferral from archival decisions.",
+  "cases": [
+    {
+      "case_id": "D-01",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-01"
+      },
+      "rule_refs": [
+        "PROTOCOL",
+        "OWNER",
+        "FIDELITY"
+      ],
+      "baseline_expected_meaning": "Exact checks true; official candidate only; fidelity/workbook/index/scholarly dimensions NOT_EVALUATED",
+      "assertions": [
+        {
+          "dimension": "protocol_conformance",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "classification_candidate",
+          "value": "official",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "metadata_completeness",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "export_fidelity_evaluation",
+          "value": "NOT_EVALUATED",
+          "basis": "D-01 payload.fidelity_premise explicitly excludes source/export comparison; structural success does not establish fidelity."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability",
+        "actual_export_fidelity"
+      ]
+    },
+    {
+      "case_id": "D-02",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-02"
+      },
+      "rule_refs": [
+        "PROTOCOL"
+      ],
+      "baseline_expected_meaning": "Context difference informational, no prompt-frame defect",
+      "assertions": [
+        {
+          "dimension": "prompt_frame_valid",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "context_difference",
+          "value": "INFORMATIONAL",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-03",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-03"
+      },
+      "rule_refs": [
+        "PROTOCOL",
+        "OWNER"
+      ],
+      "baseline_expected_meaning": "Applicable structure predicate false; protocol-error candidate if authenticity and completion are established",
+      "assertions": [
+        {
+          "dimension": "required_sequence_valid",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "classification_candidate",
+          "value": "protocol-error under stipulated completion/authenticity",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-04",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-04"
+      },
+      "rule_refs": [
+        "OWNER"
+      ],
+      "baseline_expected_meaning": "Draft candidate, not automatically an official-session defect",
+      "assertions": [
+        {
+          "dimension": "classification_candidate",
+          "value": "draft",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-05",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-05"
+      },
+      "rule_refs": [
+        "OWNER",
+        "PROTOCOL"
+      ],
+      "baseline_expected_meaning": "Extra-chat candidate, not inferred solely from directory",
+      "assertions": [
+        {
+          "dimension": "classification_candidate",
+          "value": "extra-chat",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-06",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-06"
+      },
+      "rule_refs": [
+        "FIDELITY",
+        "OWNER"
+      ],
+      "baseline_expected_meaning": "Fidelity unresolved/failed as evidenced; no automatic faithful-draft classification; owner disposition required",
+      "assertions": [
+        {
+          "dimension": "fidelity",
+          "value": "failed under stipulated comparison",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "automatic_draft_classification",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": true,
+        "reason": "Disposition of damaged output requires owner judgment."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-07",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-07"
+      },
+      "rule_refs": [
+        "ID_AUTHORITY"
+      ],
+      "baseline_expected_meaning": "Separate observations; agreement; session-declared source retained",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "PRESENT_VALID",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "id_source",
+          "value": "Prompt #35",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "source_relationship",
+          "value": "AGREEMENT",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_both",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-08",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-08"
+      },
+      "rule_refs": [
+        "ID_AUTHORITY",
+        "OWNER"
+      ],
+      "baseline_expected_meaning": "DISCREPANCY plus retained values/provenance; ambiguous archival action withheld",
+      "assertions": [
+        {
+          "dimension": "source_relationship",
+          "value": "DISCREPANCY",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_both",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": true,
+        "reason": "Conflicting identity evidence requires owner judgment."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-09",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-09"
+      },
+      "rule_refs": [
+        "ID_FALLBACK",
+        "HISTORY"
+      ],
+      "baseline_expected_meaning": "ABSENT remains; header-provenance candidate index value permitted; historical applicability separately evaluated",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "ABSENT",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "candidate_index_id",
+          "value": "00000000-0000-4000-8000-000000000001",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "candidate_index_id_source",
+          "value": "exporter_header",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "session_declared_id",
+          "value": null,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "session_declared_id_reason",
+          "value": "ABSENT",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "historical_applicability",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-01",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-10",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-10"
+      },
+      "rule_refs": [
+        "ID_FALLBACK"
+      ],
+      "baseline_expected_meaning": "PRESENT_BLANK; no absence-only fallback",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "PRESENT_BLANK",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-11",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-11"
+      },
+      "rule_refs": [
+        "ID_FALLBACK",
+        "DEFER"
+      ],
+      "baseline_expected_meaning": "PRESENT_PLACEHOLDER; no fallback; recognition rule identified",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "PRESENT_PLACEHOLDER",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "state_basis",
+          "value": "case-local explicit unresolved-token premise",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "production_placeholder_recognition",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-04",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-12",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-12"
+      },
+      "rule_refs": [
+        "ID_FALLBACK"
+      ],
+      "baseline_expected_meaning": "PRESENT_MALFORMED; no fallback",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "PRESENT_MALFORMED",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-13",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-13"
+      },
+      "rule_refs": [
+        "MULTIPLE",
+        "ID_FALLBACK"
+      ],
+      "baseline_expected_meaning": "Preserve both occurrences; cardinality false; no fallback even if values match",
+      "assertions": [
+        {
+          "dimension": "individual_id_state",
+          "value": "PRESENT_VALID",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "id_cardinality_valid",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retained_occurrences",
+          "value": 2,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-14",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-14"
+      },
+      "rule_refs": [
+        "MULTIPLE",
+        "ID_FALLBACK"
+      ],
+      "baseline_expected_meaning": "Value syntax may be PRESENT_VALID; position false; no concealing fallback",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "PRESENT_VALID",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "id_position_valid",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-15",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-15"
+      },
+      "rule_refs": [
+        "ID_FALLBACK",
+        "EVIDENCE"
+      ],
+      "baseline_expected_meaning": "SOURCE_UNAVAILABLE; no declaration of ABSENT or fallback based on absence",
+      "assertions": [
+        {
+          "dimension": "evidence_state",
+          "value": "SOURCE_UNAVAILABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "absence_established",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-16",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-16"
+      },
+      "rule_refs": [
+        "ID_FALLBACK",
+        "EVIDENCE"
+      ],
+      "baseline_expected_meaning": "UNPARSEABLE; do not treat as absent; retain coverage limitation",
+      "assertions": [
+        {
+          "dimension": "evidence_state",
+          "value": "UNPARSEABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "absence_established",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "production_boundary_recognition",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-04",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-17",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-17"
+      },
+      "rule_refs": [
+        "EVIDENCE"
+      ],
+      "baseline_expected_meaning": "NOT_EVALUATED with reason, not false or missing",
+      "assertions": [
+        {
+          "dimension": "evaluation_status",
+          "value": "NOT_EVALUATED",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "missing_field_conclusion_permitted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-18",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-18"
+      },
+      "rule_refs": [
+        "OLLAMA"
+      ],
+      "baseline_expected_meaning": "Explicit profile provenance; chat title and conversation ID NOT_APPLICABLE; no title or ID generated to fill an inapplicable field",
+      "assertions": [
+        {
+          "dimension": "profile_provenance",
+          "value": "explicit",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "chat_title_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "conversation_id_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "generate_title_or_id",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-19",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-19"
+      },
+      "rule_refs": [
+        "OLLAMA",
+        "HISTORY"
+      ],
+      "baseline_expected_meaning": "Historically inferred provenance; chat title and conversation ID NOT_APPLICABLE; no fabricated explicit declaration",
+      "assertions": [
+        {
+          "dimension": "profile_provenance",
+          "value": "historically_inferred_under_stipulated_evidence",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "chat_title_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "conversation_id_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "fabricate_explicit_profile",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "production_historical_identity_threshold",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-02",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-20",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-20"
+      },
+      "rule_refs": [
+        "OLLAMA",
+        "DEFER"
+      ],
+      "baseline_expected_meaning": "No conclusive historical profile from insufficient evidence; owner review requirement",
+      "assertions": [
+        {
+          "dimension": "conclusive_profile_supported",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "automatic_classification",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "profile_selection",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-02",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-21",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-21"
+      },
+      "rule_refs": [
+        "OLLAMA",
+        "EXTRA_ID"
+      ],
+      "baseline_expected_meaning": "Preserve text as evidence, without treating it as an applicable session title or ID; both fields NOT_APPLICABLE; extra ID alone INFORMATIONAL; actual identity conflict referred to owner; existing component aggregate unchanged",
+      "assertions": [
+        {
+          "dimension": "chat_title_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "conversation_id_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_unexpected_text",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "extra_id_presence_severity",
+          "value": "INFORMATIONAL",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "text_establishes_applicable_title_or_id",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-22",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-22"
+      },
+      "rule_refs": [
+        "HISTORY"
+      ],
+      "baseline_expected_meaning": "ABSENT plus HISTORICALLY_NOT_REQUIRED; separate current comparison; no retrospective invalidation",
+      "assertions": [
+        {
+          "dimension": "field_state",
+          "value": "ABSENT",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "historical_applicability",
+          "value": "HISTORICALLY_NOT_REQUIRED",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "current_field_presence",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retroactive_upgrade",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "real_historical_rule_selection",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-01",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-23",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-23"
+      },
+      "rule_refs": [
+        "TIME"
+      ],
+      "baseline_expected_meaning": "Representation and instant checks separately true, including proper Eastern/date evidence",
+      "assertions": [
+        {
+          "dimension": "current_representation_valid",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "instant_consistency",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-24",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-24"
+      },
+      "rule_refs": [
+        "TIME"
+      ],
+      "baseline_expected_meaning": "Retain each interpretation and DISCREPANCY; do not normalize conflict away",
+      "assertions": [
+        {
+          "dimension": "source_relationship",
+          "value": "DISCREPANCY",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "instant_consistency",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_all_fields",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-25",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-25"
+      },
+      "rule_refs": [
+        "TIME",
+        "HISTORY"
+      ],
+      "baseline_expected_meaning": "Preserve former convention; not current; no automatic retroactive failure",
+      "assertions": [
+        {
+          "dimension": "current_required_fields_complete",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retroactive_failure_inferred",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "historical_applicability",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-01",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-26",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-26"
+      },
+      "rule_refs": [
+        "TIME",
+        "DEFER"
+      ],
+      "baseline_expected_meaning": "Preserve fractional text and precision; not current second-only format; exact comparison tolerance unresolved",
+      "assertions": [
+        {
+          "dimension": "current_second_only_iso_format",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_fractional_digits",
+          "value": "125",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "fractional_instant_comparison",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-05",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-27",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-27"
+      },
+      "rule_refs": [
+        "TIME"
+      ],
+      "baseline_expected_meaning": "Distinct instant interpretations and legacy pattern; not consistent current format",
+      "assertions": [
+        {
+          "dimension": "instant_consistency",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "source_relationship",
+          "value": "DISCREPANCY",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_raw_fields",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-28",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-28"
+      },
+      "rule_refs": [
+        "TIME",
+        "DEFER"
+      ],
+      "baseline_expected_meaning": "Preserve recognition as component evidence; no claim that all instants agree",
+      "assertions": [
+        {
+          "dimension": "component_recognition_retained",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "declared_utc_established",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "current_representation_valid",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "historical_applicability",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-01",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        },
+        {
+          "dimension": "instant_consistency",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-05",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-29",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-29"
+      },
+      "rule_refs": [
+        "TIME"
+      ],
+      "baseline_expected_meaning": "Report the specific violated current requirement; do not collapse every defect into missing data",
+      "assertions": [
+        {
+          "dimension": "human_weekday_valid",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "defect_is_missing_field",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-30",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-30"
+      },
+      "rule_refs": [
+        "TIME",
+        "DEFER"
+      ],
+      "baseline_expected_meaning": "Explicit unavailable/unevaluated check coverage; exact resolution withheld",
+      "assertions": [
+        {
+          "dimension": "zone_check_state",
+          "value": "SOURCE_UNAVAILABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "timezone_resolution",
+          "value": "NOT_EVALUATED",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "ambiguous_time_resolution",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-05",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-31",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-31"
+      },
+      "rule_refs": [
+        "PROTOCOL"
+      ],
+      "baseline_expected_meaning": "Applicable terminal-line predicate false",
+      "assertions": [
+        {
+          "dimension": "closing_request_terminal_position_valid",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-32",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-32"
+      },
+      "rule_refs": [
+        "EVIDENCE",
+        "FIDELITY"
+      ],
+      "baseline_expected_meaning": "Keep raw and derived counts distinct; no automatic export-fidelity success",
+      "assertions": [
+        {
+          "dimension": "raw_block_count",
+          "value": 3,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "component_response_count",
+          "value": 1,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "counts_are_distinct",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "fidelity_success_inferred",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "canonical_response_pairing",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-04",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-33",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-33"
+      },
+      "rule_refs": [
+        "DOWNSTREAM",
+        "OWNER"
+      ],
+      "baseline_expected_meaning": "Retain observations and DISCREPANCY; folder does not decide disposition",
+      "assertions": [
+        {
+          "dimension": "source_relationship",
+          "value": "DISCREPANCY",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "placement_determines_disposition",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_owner_disposition",
+          "value": "draft",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": true,
+        "reason": "Downstream reconciliation requires owner direction without overriding the stated disposition."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-34",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-34"
+      },
+      "rule_refs": [
+        "ADVISORY"
+      ],
+      "baseline_expected_meaning": "Advisory status NOT_EVALUATED; absence is not a protocol defect",
+      "assertions": [
+        {
+          "dimension": "verifier_advisory_status",
+          "value": "NOT_EVALUATED",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "no_run_is_protocol_defect",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-35",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-35"
+      },
+      "rule_refs": [
+        "ADVISORY",
+        "FIDELITY"
+      ],
+      "baseline_expected_meaning": "Preserve PASS only as advisory; fidelity remains unresolved",
+      "assertions": [
+        {
+          "dimension": "retained_component_pass_status",
+          "value": "PASS",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "pass_establishes_fidelity",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "export_fidelity_resolution",
+          "value": "unresolved",
+          "basis": "Retains the explicit D-35 payload.fidelity premise independently of the component PASS result; this descriptive value is not a new global outcome vocabulary."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "export_fidelity_verdict",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "SYNTHETIC_FIXTURES.json#D-35/payload/fidelity",
+          "reason": "The fixture stipulates unresolved fidelity and supplies no evidence settling it. No conclusive fidelity verdict is evaluated in this case; Verifier PASS cannot supply one."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-36",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-36"
+      },
+      "rule_refs": [
+        "EVIDENCE",
+        "DEFER"
+      ],
+      "baseline_expected_meaning": "Adapter must mark lost detail or use authorized raw evidence; no invented reverse mapping",
+      "assertions": [
+        {
+          "dimension": "precise_original_state_recoverable",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "evidence_state",
+          "value": "SOURCE_UNAVAILABLE",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "exact_original_value_state",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "SYNTHETIC_FIXTURES.json#D-36/payload/raw_source",
+          "reason": "Original source evidence is unavailable and the component output is lossy. The supplied null cannot distinguish the stipulated possible original states; resolving Q-04 alone cannot recover the missing evidence."
+        },
+        {
+          "dimension": "future_lossy_output_mapping_design",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-04",
+          "reason": "Future compatibility and mapping design remains separately deferred. This technical dependency is distinct from the unavailable evidence preventing recovery of this case’s original state."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-37",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-37"
+      },
+      "rule_refs": [
+        "FIDELITY"
+      ],
+      "baseline_expected_meaning": "No scholarly-reliability certification from structural success",
+      "assertions": [
+        {
+          "dimension": "structure_certifies_scholarly_reliability",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-38",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-38"
+      },
+      "rule_refs": [
+        "EVIDENCE",
+        "PROTOCOL"
+      ],
+      "baseline_expected_meaning": "Retain literal evidence and component result separately; canonical tolerance not newly adopted",
+      "assertions": [
+        {
+          "dimension": "retain_raw_prompt",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "retain_component_match",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "canonical_tolerance_adopted",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "canonical_lexical_conformance",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-04",
+          "reason": "Dependent technical rule remains deferred; no policy is selected by this case."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-39",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-39"
+      },
+      "rule_refs": [
+        "DOWNSTREAM"
+      ],
+      "baseline_expected_meaning": "Filename retained exactly; distinct date meanings, no inferred filename semantics or repair",
+      "assertions": [
+        {
+          "dimension": "retain_exact_filename",
+          "value": true,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "filename_establishes_session_timestamp",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-40",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-40"
+      },
+      "rule_refs": [
+        "PROTOCOL",
+        "ADVISORY"
+      ],
+      "baseline_expected_meaning": "Current completeness requirement unmet; retain component result independently; no rule change to historical aggregate",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "ABSENT",
+          "basis": "The current ChatGPT requirement and D-40 payload.id_field_coverage_premise establish complete ID-field coverage with zero occurrences; this conclusion does not rely on fragment omission."
+        },
+        {
+          "dimension": "current_metadata_completeness",
+          "value": false,
+          "basis": "The current ChatGPT requirement and D-40 payload.id_field_coverage_premise establish complete ID-field coverage with zero occurrences; this conclusion does not rely on fragment omission."
+        },
+        {
+          "dimension": "retained_component_pass_status",
+          "value": "PASS",
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        },
+        {
+          "dimension": "historical_aggregate_redefined",
+          "value": false,
+          "basis": "Authored expectation under explicit synthetic premises and referenced contract rules."
+        }
+      ],
+      "withheld_conclusions": [],
+      "owner_review": {
+        "required": false,
+        "reason": "No archival decision requested in this isolated scenario. Technical holds are not automatically owner-disposition questions."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-41",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-41"
+      },
+      "rule_refs": [
+        "ID_FALLBACK",
+        "EVIDENCE",
+        "HISTORY"
+      ],
+      "baseline_expected_meaning": "Prompt #35 ID remains ABSENT; no header-derived candidate identifier is available; historical applicability remains independently unresolved.",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "ABSENT",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "header_id_state",
+          "value": "ABSENT",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "candidate_index_id",
+          "value": null,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "candidate_index_id_reason",
+          "value": "No identifier in either established source boundary; do not invent one.",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "historical_applicability",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-01",
+          "reason": "No actual historical applicability evidence is supplied; absence and fallback remain independent of historical validity."
+        }
+      ],
+      "owner_review": {
+        "required": false,
+        "reason": "No disposition is requested; absence must remain absent without fabrication."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_export_fidelity",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-42",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-42"
+      },
+      "rule_refs": [
+        "ID_FALLBACK",
+        "ID_AUTHORITY",
+        "OWNER"
+      ],
+      "baseline_expected_meaning": "Prompt #35 ID remains ABSENT; preserve both conflicting header observations and DISCREPANCY; select no fallback identifier.",
+      "assertions": [
+        {
+          "dimension": "id_state",
+          "value": "ABSENT",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "source_relationship",
+          "value": "DISCREPANCY",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "retained_header_occurrences",
+          "value": 2,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "header_fallback_permitted",
+          "value": false,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "candidate_index_id",
+          "value": null,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "candidate_index_id_reason",
+          "value": "Ambiguous header source; neither observed identifier is selected.",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "historical_applicability",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "Q-01",
+          "reason": "No actual historical applicability evidence is supplied; absence and fallback remain independent of historical validity."
+        }
+      ],
+      "owner_review": {
+        "required": true,
+        "reason": "Actual conflicting source identity requires owner review before archival action."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_export_fidelity",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    },
+    {
+      "case_id": "D-43",
+      "fixture_ref": {
+        "file": "SYNTHETIC_FIXTURES.json",
+        "id": "D-43"
+      },
+      "rule_refs": [
+        "OLLAMA",
+        "EXTRA_ID",
+        "EVIDENCE",
+        "OWNER"
+      ],
+      "baseline_expected_meaning": "Both title and conversation ID remain NOT_APPLICABLE; preserve unexpected text and conflicting provenance; extra ID presence alone is INFORMATIONAL; actual attribution conflict is DISCREPANCY and OWNER_DECISION_REQUIRED.",
+      "assertions": [
+        {
+          "dimension": "chat_title_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "conversation_id_applicability",
+          "value": "NOT_APPLICABLE",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "retain_unexpected_text",
+          "value": true,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "retain_conflicting_provenance",
+          "value": true,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "extra_id_presence_severity",
+          "value": "INFORMATIONAL",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "source_relationship",
+          "value": "DISCREPANCY",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "disposition_status",
+          "value": "OWNER_DECISION_REQUIRED",
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        },
+        {
+          "dimension": "automatic_archival_action",
+          "value": false,
+          "basis": "Authored consequence under explicit synthetic premises; contract sections 4, 8 and accepted ODR-06/ODR-12/ODR-16."
+        }
+      ],
+      "withheld_conclusions": [
+        {
+          "dimension": "archival_disposition",
+          "value": null,
+          "evaluation": "NOT_EVALUATED",
+          "dependency": "SYNTHETIC_FIXTURES.json#D-43/payload/identity_conflict_premise",
+          "reason": "Conflicting provenance requires owner disposition; this scenario records no accepted disposition or authority to act."
+        }
+      ],
+      "owner_review": {
+        "required": true,
+        "reason": "Actual conflicting source identity requires owner review before archival action."
+      },
+      "not_evaluated_dimensions": [
+        "actual_archival_action",
+        "actual_export_fidelity",
+        "actual_workbook_completeness",
+        "actual_sqlite_indexing",
+        "actual_component_execution",
+        "actual_scholarly_reliability"
+      ]
+    }
+  ],
+  "version_record": {
+    "artifact_role": "expected_results",
+    "intended_release_version": "0.1.0",
+    "candidate_revision": "rc.1",
+    "status": "RELEASED — LIMITED INITIAL RELEASE",
+    "compatible_contract_version": "0.1.0",
+    "compatible_contract_candidate_revision": "rc.1"
+  },
+  "package_versions": {
+    "contract": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    },
+    "projection": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    },
+    "scenarios": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    },
+    "expected_results": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    }
+  }
+}

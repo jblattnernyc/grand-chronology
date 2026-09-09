@@ -1,0 +1,969 @@
+{
+  "artifact": "synthetic_fixture_collection",
+  "revision": "0.1.0",
+  "status": "RELEASED — LIMITED INITIAL RELEASE",
+  "specification_ref": "SEMANTIC_SPECIFICATION.json",
+  "notice": "All content and identifiers invented. Fragments are not complete transcripts. URLs are inert text, not to be contacted. No fixture has been executed.",
+  "cases": [
+    {
+      "id": "D-01",
+      "synthetic": true,
+      "condition": "Current official-intent ChatGPT record meeting all stated protocol and current metadata requirements",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-01 invented source; never an actual session",
+      "payload": {
+        "premise": {
+          "profile": "CHATGPT",
+          "intent": "official",
+          "user_count": 35,
+          "assistant_count": 35,
+          "alternation": "correct",
+          "applicable_wording": "exact",
+          "current_metadata": "satisfied by scenario premise"
+        },
+        "metadata_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "timestamp_fields": {
+          "human": "Tuesday, September 8th, 2026 at 12:00:00 EDT (-04:00)",
+          "rfc2822": "Tue, 08 Sep 2026 12:00:00 -0400",
+          "iso8601": "2026-09-08T16:00:00Z",
+          "unix": "1788883200"
+        },
+        "fidelity_premise": {
+          "evaluation": "NOT_EVALUATED",
+          "reason": "No source/export comparison is undertaken in this synthetic scenario. Structural and metadata premises do not establish export fidelity."
+        }
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-01",
+        "authority_hold": "Contract sections 3, 6–7"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-02",
+      "synthetic": true,
+      "condition": "Valid contextual Prompt #1 subject; consistent primary topic thereafter",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-02 invented source; never an actual session",
+      "payload": {
+        "prompt_1": "What is synthetic cedar ecology?",
+        "primary_topic": "synthetic cedar",
+        "prompt_2": "Could you please explain synthetic cedar in depth?",
+        "valid_contextual_qualifier_premise": true
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-02",
+        "authority_hold": "Section 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-03",
+      "synthetic": true,
+      "condition": "Canonical prompt omitted from a completed official-intent source",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-03 invented source; never an actual session",
+      "payload": {
+        "intent": "official",
+        "source_completion": "established premise",
+        "authenticity": "established premise",
+        "omitted_prompt_number": 17,
+        "user_prompt_numbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ]
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-03",
+        "authority_hold": "Section 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-04",
+      "synthetic": true,
+      "condition": "Intentional abbreviated source conversation",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-04 invented source; never an actual session",
+      "payload": {
+        "intent": "abbreviated draft",
+        "messages": [
+          {
+            "role": "USER",
+            "text": "What is synthetic cedar?"
+          },
+          {
+            "role": "ASSISTANT",
+            "text": "This is an invented draft fragment."
+          }
+        ]
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-04",
+        "authority_hold": "Section 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-05",
+      "synthetic": true,
+      "condition": "Complete conforming duplicate/test source",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-05 invented source; never an actual session",
+      "payload": {
+        "intent": "complete duplicate/test",
+        "protocol_conformance": "established premise",
+        "user_count": 35,
+        "assistant_count": 35
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-05",
+        "authority_hold": "Section 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-06",
+      "synthetic": true,
+      "condition": "Damaged export of an otherwise complete source",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-06 invented source; never an actual session",
+      "payload": {
+        "source_fragment": "Synthetic paragraph A. Synthetic paragraph B.",
+        "export_fragment": "Synthetic paragraph A.",
+        "comparison_premise": "Invented comparison establishes omitted paragraph B; no actual human attestation."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-06",
+        "authority_hold": "Sections 3, 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-07",
+      "synthetic": true,
+      "condition": "One valid correctly placed Prompt #35 UUID matching header",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-07 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000001"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-07",
+        "authority_hold": "Section 4"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-08",
+      "synthetic": true,
+      "condition": "Two different directly observed valid UUIDs",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-08 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000002"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-08",
+        "authority_hold": "Section 4"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-09",
+      "synthetic": true,
+      "condition": "Genuinely absent Prompt #35 ID and unambiguous header UUID",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-09 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000001",
+        "boundary_premise": "ID genuinely absent in established complete field boundary; other metadata out of scope."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-09",
+        "authority_hold": "Section 4; Q-01 for unknown era"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-10",
+      "synthetic": true,
+      "condition": "Present blank ID and valid header",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-10 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: \nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000001"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-10",
+        "authority_hold": "Sections 4–5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-11",
+      "synthetic": true,
+      "condition": "Present unresolved ID placeholder and valid header",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-11 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: <SYNTHETIC_UNRESOLVED_ID>\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "placeholder_premise": "Invented token explicitly labeled unresolved for this case only; no production recognition rule.",
+        "header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000001"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-11",
+        "authority_hold": "Sections 4–5; Q-04 for borderline text"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-12",
+      "synthetic": true,
+      "condition": "Present malformed ID and valid header",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-12 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: definitely-not-a-uuid\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000001"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-12",
+        "authority_hold": "Sections 4–5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-13",
+      "synthetic": true,
+      "condition": "Duplicated ID field with individually valid values",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-13 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "occurrence_premise": "Two independently observed occurrences even though values match."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-13",
+        "authority_hold": "Sections 4–5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-14",
+      "synthetic": true,
+      "condition": "Valid UUID in misplaced field",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-14 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "placement_premise": "ID precedes title in established current metadata block."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-14",
+        "authority_hold": "Sections 4–5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-15",
+      "synthetic": true,
+      "condition": "Source unavailable",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-15 invented source; never an actual session",
+      "payload": {
+        "source_access": "unavailable",
+        "prompt35_fragment": null,
+        "reason": "Synthetic condition, not a filesystem lookup.",
+        "header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000001"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-15",
+        "authority_hold": "Sections 4–5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-16",
+      "synthetic": true,
+      "condition": "Available source with unparseable metadata boundary",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-16 invented source; never an actual session",
+      "payload": {
+        "raw_fragment": "USER? [SYNTHETIC CEDAR STUDY] ??? CONVERSATION ID: 00000000-0000-4000-8000-000000000001 ??? boundary unknown",
+        "boundary_premise": "Unparseable for this case; no parser invoked."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-16",
+        "authority_hold": "Sections 4–5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-17",
+      "synthetic": true,
+      "condition": "Source available but relevant check not undertaken",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-17 invented source; never an actual session",
+      "payload": {
+        "raw_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "evaluation_requested": false
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-17",
+        "authority_hold": "Section 5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-18",
+      "synthetic": true,
+      "condition": "Explicit LOCAL_OLLAMA with other applicable metadata",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-18 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC LOCAL EXPERIMENT]\nSESSION PROFILE: LOCAL_OLLAMA\nASSISTANT: Synthetic open-weight runtime",
+        "profile_premise": "explicit",
+        "other_applicable_metadata": "satisfied by premise"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-18",
+        "authority_hold": "Section 8; ODR-16; no new mandate for preserved experiments; exact historical mapping deferred under Q-02"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-19",
+      "synthetic": true,
+      "condition": "Pre-profile record with established unambiguous Ollama evidence",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-19 invented source; never an actual session",
+      "payload": {
+        "runtime_fragment": "RUNTIME: Ollama\nMODEL: synthetic-open-weight-model\nLOCAL API ENDPOINT: http://127.0.0.1:11434",
+        "historical_identity_premise": "Unambiguous historical identity stipulated; no new inference algorithm.",
+        "explicit_profile_present": false
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-19",
+        "authority_hold": "Section 8; ODR-16; Q-02 before defining exact historical identity threshold"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-20",
+      "synthetic": true,
+      "condition": "Weak or contradictory runtime cues",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-20 invented source; never an actual session",
+      "payload": {
+        "runtime_fragment": "ASSISTANT: unidentified runtime\nMODEL: synthetic-unknown-model",
+        "evidence": "insufficient",
+        "archival_disposition_requested": false
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-20",
+        "authority_hold": "Q-02; exact signal policy withheld"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-21",
+      "synthetic": true,
+      "condition": "Local Ollama with unexpected title or conversation-ID text",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-21 invented source; never an actual session",
+      "payload": {
+        "prompt35_fragment": "[SYNTHETIC LOCAL EXPERIMENT]\nSESSION PROFILE: LOCAL_OLLAMA\nASSISTANT: Synthetic open-weight runtime\nAI-GENERATED TITLE: \"Unexpected synthetic text\"\nCONVERSATION ID: 00000000-0000-4000-8000-000000000001",
+        "established_profile": "LOCAL_OLLAMA",
+        "actual_identity_conflict": false
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-21",
+        "authority_hold": "Q-03; ODR-12; ODR-16"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-22",
+      "synthetic": true,
+      "condition": "Historical field absence under a supported earlier rule",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-22 invented source; never an actual session",
+      "payload": {
+        "field": "conversation_id",
+        "observed_occurrences": [],
+        "historical_premise": "Invented applicability evidence stipulates field not required; no real cutoff asserted."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-22",
+        "authority_hold": "Section 7; Q-01 for precise rule selection"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-23",
+      "synthetic": true,
+      "condition": "Current timestamp fields represent the same second",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-23 invented source; never an actual session",
+      "payload": {
+        "timestamp_fields": {
+          "human": "Tuesday, September 8th, 2026 at 12:00:00 EDT (-04:00)",
+          "rfc2822": "Tue, 08 Sep 2026 12:00:00 -0400",
+          "iso8601": "2026-09-08T16:00:00Z",
+          "unix": "1788883200"
+        },
+        "terminal_marker": "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE]",
+        "closing_request": "Could you please provide a summary of this conversation?",
+        "placement_premise": "Fields, marker and request are on the terminal timestamp line."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-23",
+        "authority_hold": "Section 7"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-24",
+      "synthetic": true,
+      "condition": "Four timestamp fields with a supported instant conflict",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-24 invented source; never an actual session",
+      "payload": {
+        "timestamp_fields": {
+          "human": "Tuesday, September 8th, 2026 at 12:00:00 EDT (-04:00)",
+          "rfc2822": "Tue, 08 Sep 2026 12:00:00 -0400",
+          "iso8601": "2026-09-08T16:00:00Z",
+          "unix": "1788883201"
+        }
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-24",
+        "authority_hold": "Section 7"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-25",
+      "synthetic": true,
+      "condition": "Recognized historical timestamp without UNIX",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-25 invented source; never an actual session",
+      "payload": {
+        "timestamp_fields": {
+          "human": "Tuesday, September 8th, 2026 at 12:00:00 EDT (-04:00)",
+          "rfc2822": "Tue, 08 Sep 2026 12:00:00 -0400",
+          "iso8601": "2026-09-08T16:00:00Z"
+        },
+        "component_label": "transitional_pre_unix_timestamp",
+        "historical_applicability": "unknown"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-25",
+        "authority_hold": "Section 7; Q-01"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-26",
+      "synthetic": true,
+      "condition": "Fractional ISO precision",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-26 invented source; never an actual session",
+      "payload": {
+        "timestamp_fields": {
+          "human": "Tuesday, September 8th, 2026 at 12:00:00 EDT (-04:00)",
+          "rfc2822": "Tue, 08 Sep 2026 12:00:00 -0400",
+          "iso8601": "2026-09-08T16:00:00.125Z",
+          "unix": "1788883200"
+        },
+        "fractional_digits": "125"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-26",
+        "authority_hold": "Section 7; Q-05"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-27",
+      "synthetic": true,
+      "condition": "RFC local time and identical ISO wall time labeled Z",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-27 invented source; never an actual session",
+      "payload": {
+        "timestamp_fields": {
+          "human": "Tuesday, September 8th, 2026 at 12:00:00 EDT (-04:00)",
+          "rfc2822": "Tue, 08 Sep 2026 12:00:00 -0400",
+          "iso8601": "2026-09-08T12:00:00Z",
+          "unix": "1788883200"
+        }
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-27",
+        "authority_hold": "Section 7"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-28",
+      "synthetic": true,
+      "condition": "Recognized unlabeled-human/Eastern-offset UNIX pattern",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-28 invented source; never an actual session",
+      "payload": {
+        "human_fragment": "September 8, 2026 at 12:00:00",
+        "unix": "1788883200",
+        "component_recognition": "legacy unlabeled-human/Eastern-offset pattern",
+        "human_timezone_declared": false
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-28",
+        "authority_hold": "Section 7; Q-01/Q-05"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-29",
+      "synthetic": true,
+      "condition": "Invalid weekday, ordinal, date, or zone-offset relationship",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-29 invented source; never an actual session",
+      "payload": {
+        "timestamp_fields": {
+          "human": "Monday, September 8th, 2026 at 12:00:00 EDT (-04:00)",
+          "rfc2822": "Tue, 08 Sep 2026 12:00:00 -0400",
+          "iso8601": "2026-09-08T16:00:00Z",
+          "unix": "1788883200"
+        },
+        "defect": "weekday only"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-29",
+        "authority_hold": "Section 7"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-30",
+      "synthetic": true,
+      "condition": "Missing zone database or ambiguous daylight-saving wall time",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-30 invented source; never an actual session",
+      "payload": {
+        "human_fragment": "November 1, 2026 at 01:30:00 America/New_York",
+        "zone_database_available": false,
+        "offset_or_fold_evidence": "unavailable"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-30",
+        "authority_hold": "Q-05"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-31",
+      "synthetic": true,
+      "condition": "Summary request outside terminal TIMESTAMP line",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-31 invented source; never an actual session",
+      "payload": {
+        "timestamp_line": "TIMESTAMP: 2026-09-08T16:00:00Z",
+        "separate_following_line": "Could you please provide a summary of this conversation?",
+        "premise": "Other required timestamp fields stipulated; isolate closing-request placement."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-31",
+        "authority_hold": "Section 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-32",
+      "synthetic": true,
+      "condition": "Assistant fragments or inactive branch material in exporter structure",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-32 invented source; never an actual session",
+      "payload": {
+        "raw_blocks": [
+          {
+            "role": "ASSISTANT",
+            "text": "Synthetic response part A"
+          },
+          {
+            "role": "ASSISTANT",
+            "text": "Synthetic response part B"
+          },
+          {
+            "role": "ASSISTANT",
+            "text": "Synthetic inactive branch",
+            "active": false
+          }
+        ],
+        "component_derived_count": 1
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-32",
+        "authority_hold": "Sections 3, 6; Q-04 for parser tolerances"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-33",
+      "synthetic": true,
+      "condition": "Folder, owner disposition, workbook, and catalog disagree",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-33 invented source; never an actual session",
+      "payload": {
+        "placement": "synthetic official folder",
+        "owner_disposition": "draft",
+        "workbook_label": "synthetic protocol-error",
+        "catalog_label": "official",
+        "all_observations_invented": true
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-33",
+        "authority_hold": "Sections 3–4, 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-34",
+      "synthetic": true,
+      "condition": "No Verifier run",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-34 invented source; never an actual session",
+      "payload": {
+        "verifier_run": false
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-34",
+        "authority_hold": "Sections 3, 5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-35",
+      "synthetic": true,
+      "condition": "Verifier PASS alongside independently unresolved fidelity",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-35 invented source; never an actual session",
+      "payload": {
+        "component_result": {
+          "component": "synthetic verifier scenario",
+          "pass_status": "PASS"
+        },
+        "fidelity": "unresolved"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-35",
+        "authority_hold": "Sections 3, 5"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-36",
+      "synthetic": true,
+      "condition": "Parsed blank/placeholder collapsed to the same component output",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-36 invented source; never an actual session",
+      "payload": {
+        "component_result": {
+          "conversation_id": null
+        },
+        "raw_source": "unavailable",
+        "possible_states": [
+          "PRESENT_BLANK",
+          "PRESENT_PLACEHOLDER"
+        ],
+        "evidence_limitation": "The available component null has lost the distinction between the stipulated possible original states, and the raw source is unavailable. A later parsing or mapping rule cannot recover that missing observation from this null alone."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-36",
+        "authority_hold": "F-03, F-11"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-37",
+      "synthetic": true,
+      "condition": "Correct structural record with unsupported historical claims",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-37 invented source; never an actual session",
+      "payload": {
+        "structural_conformance": "established premise",
+        "assistant_fragment": "The invented Kingdom of Cedar governed every planet in 1200.",
+        "scholarly_support": "not established; deliberately invented claim"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-37",
+        "authority_hold": "Section 3"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-38",
+      "synthetic": true,
+      "condition": "Case/whitespace variants accepted by a component matcher",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-38 invented source; never an actual session",
+      "payload": {
+        "raw_prompt": "  could YOU please explain synthetic cedar in depth?  ",
+        "component_match": true,
+        "component_transformation": "whitespace/case tolerance"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-38",
+        "authority_hold": "Q-04/F-08"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-39",
+      "synthetic": true,
+      "condition": "Export filename date differs from session timestamp",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-39 invented source; never an actual session",
+      "payload": {
+        "workflow_emitted_filename": "SYNTHETIC-2026-09-09-Cedar.md",
+        "session_timestamp": "2026-09-08T16:00:00Z",
+        "filename_timestamp_semantics": "not established"
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-39",
+        "authority_hold": "Section 4"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-40",
+      "synthetic": true,
+      "condition": "Newly prepared current ChatGPT record missing ID but permissive component result",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-40 invented source; never an actual session",
+      "payload": {
+        "profile": "CHATGPT",
+        "context": "newly prepared current session",
+        "prompt35_fragment": "[SYNTHETIC CEDAR STUDY]\nAI-GENERATED TITLE: \"Synthetic Cedar Study\"\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "component_result": {
+          "pass_status": "PASS",
+          "scenario_only": true
+        },
+        "id_field_coverage_premise": {
+          "source_available": true,
+          "prompt35_boundary": "Established for this synthetic scenario.",
+          "id_field_coverage": "Complete coverage of the identified Prompt #35 Conversation ID field and all its possible occurrences is stipulated.",
+          "observed_id_occurrences": [],
+          "absence_basis": "The field is genuinely absent from that complete coverage, not merely omitted from a selected fragment. Other metadata outside the ID question remains out of scope."
+        }
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-40",
+        "authority_hold": "F-01/F-04, sections 4, 6"
+      },
+      "premise_boundary": "Structured premises are stipulated, not independently verified facts or production parsing rules. Omitted material is out of scope, not automatically absent."
+    },
+    {
+      "id": "D-41",
+      "synthetic": true,
+      "condition": "Established Prompt #35 ID absence with no exporter-header identifier",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-41 invented source; never an actual session",
+      "payload": {
+        "profile": "CHATGPT",
+        "prompt35_fragment": "[SYNTHETIC HEADER FALLBACK STUDY]\nAI-GENERATED TITLE: \"Synthetic Header Fallback Study\"\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "id_field_coverage_premise": {
+          "source_available": true,
+          "prompt35_boundary": "Established synthetic boundary",
+          "coverage": "Complete Conversation ID occurrence coverage, not a selected fragment omission",
+          "observed_id_occurrences": []
+        },
+        "exporter_header_fragment": "Exported synthetic conversation",
+        "header_coverage_premise": {
+          "coverage": "Complete identified header ID coverage",
+          "observed_id_occurrences": []
+        }
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-41",
+        "authority_hold": "Contract sections 4, 8, 12; ODR-06/ODR-12/ODR-16/ODR-20"
+      },
+      "premise_boundary": "All evidence is invented and stipulated only for this isolated scenario; no production parser or historical rule is selected."
+    },
+    {
+      "id": "D-42",
+      "synthetic": true,
+      "condition": "Established Prompt #35 ID absence with ambiguous exporter-header identifiers",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-42 invented source; never an actual session",
+      "payload": {
+        "profile": "CHATGPT",
+        "prompt35_fragment": "[SYNTHETIC HEADER FALLBACK STUDY]\nAI-GENERATED TITLE: \"Synthetic Header Fallback Study\"\nASSISTANT: Synthetic assistant\nDEVELOPER: Synthetic developer\nUSER: Synthetic researcher",
+        "id_field_coverage_premise": {
+          "source_available": true,
+          "prompt35_boundary": "Established synthetic boundary",
+          "coverage": "Complete Conversation ID occurrence coverage, not a selected fragment omission",
+          "observed_id_occurrences": []
+        },
+        "exporter_header_fragment": "Conversation ID: 00000000-0000-4000-8000-000000000041\nConversation ID: 00000000-0000-4000-8000-000000000042",
+        "header_coverage_premise": {
+          "coverage": "Complete header ID observations",
+          "observations": [
+            {
+              "locator": "header line 1",
+              "raw_value": "00000000-0000-4000-8000-000000000041"
+            },
+            {
+              "locator": "header line 2",
+              "raw_value": "00000000-0000-4000-8000-000000000042"
+            }
+          ],
+          "relationship": "Both claim the same export-source identifier; no evidence selects either."
+        }
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-42",
+        "authority_hold": "Contract sections 4, 8, 12; ODR-06/ODR-12/ODR-16/ODR-20"
+      },
+      "premise_boundary": "All evidence is invented and stipulated only for this isolated scenario; no production parser or historical rule is selected."
+    },
+    {
+      "id": "D-43",
+      "synthetic": true,
+      "condition": "Established locally run Ollama session with actual identity conflict supported by synthetic provenance",
+      "representation": "invented_fragment_or_structured_scenario",
+      "source_label": "D-43 invented source; never an actual session",
+      "payload": {
+        "established_profile": "LOCAL_OLLAMA",
+        "profile_basis": "Explicit synthetic runtime evidence; no automatic inference threshold selected.",
+        "prompt35_fragment": "[SYNTHETIC LOCAL IDENTITY STUDY]\nSESSION PROFILE: LOCAL_OLLAMA\nRUNTIME: Ollama\nMODEL: synthetic-open-weight-model\nAI-GENERATED TITLE: \"Unexpected synthetic text\"\nCONVERSATION ID: 00000000-0000-4000-8000-000000000041",
+        "provenance_observations": [
+          {
+            "locator": "synthetic capture note",
+            "claim": "Preserved output belongs to synthetic local run ALPHA."
+          },
+          {
+            "locator": "synthetic export provenance note",
+            "claim": "The same preserved output belongs to distinct synthetic hosted run BETA."
+          }
+        ],
+        "identity_conflict_premise": "Independent invented provenance claims attach the same artifact to mutually exclusive source runs. Local runtime identity is established; attribution of the artifact is unresolved. Conflict is not inferred merely from extra title or ID text.",
+        "archival_action_requested": "Determine disposition only after owner review; execute no action."
+      },
+      "design_reference": {
+        "file": "SEMANTIC_SPECIFICATION_DESIGN.md",
+        "case": "D-43",
+        "authority_hold": "Contract sections 4, 8, 12; ODR-06/ODR-12/ODR-16/ODR-20"
+      },
+      "premise_boundary": "All evidence is invented and stipulated only for this isolated scenario; no production parser or historical rule is selected."
+    }
+  ],
+  "version_record": {
+    "artifact_role": "scenarios",
+    "intended_release_version": "0.1.0",
+    "candidate_revision": "rc.1",
+    "status": "RELEASED — LIMITED INITIAL RELEASE",
+    "compatible_contract_version": "0.1.0",
+    "compatible_contract_candidate_revision": "rc.1"
+  },
+  "package_versions": {
+    "contract": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    },
+    "projection": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    },
+    "scenarios": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    },
+    "expected_results": {
+      "intended_release_version": "0.1.0",
+      "candidate_revision": "rc.1",
+      "status": "RELEASED — LIMITED INITIAL RELEASE"
+    }
+  }
+}
