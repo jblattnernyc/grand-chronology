@@ -15,7 +15,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "2.10.0"
+APP_VERSION = "2.11.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
 DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
@@ -207,6 +207,7 @@ class RunnerState:
     more_about_mode: str = "NONE"
     more_about_text: str = ""
     enable_memory: str = DEFAULT_TOGGLE
+    reference_my_writing_style: str = DEFAULT_TOGGLE
     record_history: str = "OFF"
     adv_web_search: str = DEFAULT_TOGGLE
     adv_canvas: str = DEFAULT_TOGGLE
@@ -295,6 +296,11 @@ class RunnerState:
                 enable_memory=normalize_option(
                     data.get("enable_memory", migrated_memory_default),
                     migrated_memory_default,
+                ),
+                reference_my_writing_style=normalize_choice(
+                    data.get("reference_my_writing_style", DEFAULT_TOGGLE),
+                    {"OFF", "ON"},
+                    DEFAULT_TOGGLE,
                 ),
                 record_history=normalize_option(data.get("record_history", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
                 adv_web_search=normalize_option(data.get("adv_web_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
@@ -490,6 +496,11 @@ def build_q35_block(state: RunnerState) -> str:
         getattr(state, "enable_memory", DEFAULT_TOGGLE),
         DEFAULT_TOGGLE,
     )
+    reference_my_writing_style = normalize_choice(
+        getattr(state, "reference_my_writing_style", DEFAULT_TOGGLE),
+        {"OFF", "ON"},
+        DEFAULT_TOGGLE,
+    )
     record_history = normalize_option(state.record_history, DEFAULT_TOGGLE)
     conversation_id = getattr(state, "conversation_id", "")
     if not isinstance(conversation_id, str) or not conversation_id:
@@ -553,6 +564,9 @@ def build_q35_block(state: RunnerState) -> str:
         "MEMORY",
         f"ENABLE MEMORY: {enable_memory}",
         "",
+        "WRITING",
+        f"REFERENCE MY WRITING STYLE: {reference_my_writing_style}",
+        "",
         "RECORD MODE",
         f"REFERENCE RECORD HISTORY: {record_history}",
         "",
@@ -590,6 +604,7 @@ def run_self_tests() -> None:
     assert RunnerState().pet == DEFAULT_PET, "Pet should default to Default"
     assert RunnerState().suggested_prompts == DEFAULT_TOGGLE, "Suggested Prompts should default to off"
     assert RunnerState().enable_memory == DEFAULT_TOGGLE, "Enable Memory should default to off"
+    assert RunnerState().reference_my_writing_style == DEFAULT_TOGGLE, "Writing should default to off"
     assert RunnerState().adv_library_search == DEFAULT_TOGGLE, "Library Search should default to off"
     assert normalize_assistant_model("GPT-5.4 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
     assert normalize_assistant_model("GPT-5.5 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
@@ -638,6 +653,10 @@ def run_self_tests() -> None:
     assert blk[blk.index("CUSTOM INSTRUCTIONS: NONE") + 2] == "PET: DEFAULT"
     assert blk[blk.index("PET: DEFAULT") + 2] == "ABOUT YOU"
     assert "ENABLE MEMORY: OFF" in blk
+    assert blk[blk.index("MEMORY") : blk.index("RECORD MODE") + 1] == [
+        "MEMORY", "ENABLE MEMORY: OFF", "",
+        "WRITING", "REFERENCE MY WRITING STYLE: OFF", "", "RECORD MODE",
+    ]
     assert "REFERENCE SAVED MEMORIES: OFF" not in blk
     assert "REFERENCE BROWSER MEMORIES: OFF" not in blk
     assert "REFERENCE CHAT HISTORY: OFF" not in blk
@@ -981,6 +1000,15 @@ class App(tk.Tk):
         self._radio_group(self.left, r, "ENABLE MEMORY", self.enable_memory_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
+        self._section_header(self.left, r, "WRITING")
+        r += 1
+        self.reference_my_writing_style_var = tk.StringVar(value=self.state_data.reference_my_writing_style)
+        self._radio_group(
+            self.left, r, "REFERENCE MY WRITING STYLE",
+            self.reference_my_writing_style_var, TOGGLE_OPTIONS, per_row=2,
+        )
+        r += 1
+
         self._section_header(self.left, r, "RECORD MODE")
         r += 1
         self.record_history_var = tk.StringVar(value=self.state_data.record_history)
@@ -1044,6 +1072,7 @@ class App(tk.Tk):
         self.nickname_text_var.trace_add("write", lambda *_: self.on_details_changed())
         self.occupation_text_var.trace_add("write", lambda *_: self.on_details_changed())
         self.enable_memory_var.trace_add("write", lambda *_: self.on_details_changed())
+        self.reference_my_writing_style_var.trace_add("write", lambda *_: self.on_details_changed())
         self.record_history_var.trace_add("write", lambda *_: self.on_details_changed())
         for var in self.advanced_vars.values():
             var.trace_add("write", lambda *_: self.on_details_changed())
@@ -1323,6 +1352,7 @@ class App(tk.Tk):
         s.more_about_mode = self.more_about_mode_var.get()
         s.more_about_text = self.more_about_text.get("1.0", "end-1c")
         s.enable_memory = self.enable_memory_var.get()
+        s.reference_my_writing_style = self.reference_my_writing_style_var.get()
         s.record_history = self.record_history_var.get()
         for field, var in self.advanced_vars.items():
             setattr(s, field, var.get())
@@ -1420,6 +1450,7 @@ class App(tk.Tk):
             self.occupation_text_var.set(s.occupation_text)
             self.more_about_mode_var.set(s.more_about_mode)
             self.enable_memory_var.set(s.enable_memory)
+            self.reference_my_writing_style_var.set(s.reference_my_writing_style)
             self.record_history_var.set(s.record_history)
             for field, var in self.advanced_vars.items():
                 var.set(getattr(s, field, DEFAULT_TOGGLE))

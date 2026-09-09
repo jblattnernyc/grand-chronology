@@ -6,6 +6,23 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.7.0-personal] - 2026-09-09
+
+### Added
+
+- Added Writing between Memory and Record mode with default-off Reference my writing style, matching Runner v2.11.0 in the interface and Prompt #35.
+- Included the setting in state persistence, normalization, prompt refresh, and reset synchronization.
+
+### Compatibility and Validation
+
+- Advanced personal state to schema 6; earlier states default the missing Writing field to Off and preserve unrelated settings and draft progress.
+- Added self-tests for exact metadata placement, OFF/ON values, schema-5 migration, and persistence, plus interface smoke-test assertions.
+- Preserved all six canonical identifiers and prompts, the fixed draft Notes field, separate personal state, and external-service and packaging restrictions.
+
+### Provenance
+
+- Updated source-header and README provenance to Runner v2.11.0, reviewed September 9, 2026, with its current SHA-256 checksum.
+
 ## [0.6.0-personal] - 2026-08-30
 
 ### Removed

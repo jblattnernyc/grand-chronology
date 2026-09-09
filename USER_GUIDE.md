@@ -171,7 +171,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Version `0.6.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.10.0 Prompt #35 behavior, including a manually transcribed Conversation ID, no Icon Color field, and default-off Library Search, but retains a separate personal state file and draft-only classification. Existing schema-4 state remains readable; a legacy `icon_color` value is ignored and omitted on the next personal-state save. The program does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+Version `0.7.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.11.0 Prompt #35 behavior, including a manually transcribed Conversation ID, no Icon Color field, default-off Library Search, and Writing between Memory and Record mode with default-off Reference my writing style, but retains a separate personal state file and draft-only classification. Existing schema-1 through schema-5 state remains readable and saves as schema 6; a missing Writing setting defaults to Off, and a legacy `icon_color` value is ignored and omitted on the next personal-state save. The program does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
 
 Launch it with the managed Python runtime:
 
@@ -228,11 +228,13 @@ Prompt #35 must include the required metadata block. At minimum, it must preserv
 - `DEVELOPER: ...`
 - `USER: ...`
 - Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`), `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`), and exact `ADVANCED` order (`WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`)
-- Personalization details when applicable, including the current `PET` field between Custom Instructions and About You
+- Personalization details when applicable, including the current `PET` field between Custom Instructions and About You, and `WRITING` between Memory and Record mode
 - Terminal timestamp line
 - Closing summary request phrase
 
 Beginning with Grand Chronology Runner version `2.10.0`, `ICON COLOR` is no longer a current official Runner field because OpenAI removed the setting from General settings in the ChatGPT web interface. Existing archived transcripts and historical Runner records that contain it remain unchanged.
+
+Beginning with Grand Chronology Runner version `2.11.0`, Writing contains `REFERENCE MY WRITING STYLE`, defaulting to `OFF`. The Runner records the selected `OFF` or `ON` value in Prompt #35. Older saved states default the missing field to Off; subsequent saves retain the selection and Hard reset restores Off. This is a manual metadata record and does not read or change ChatGPT settings.
 
 `LIBRARY SEARCH` defaults to `OFF` and is only a manual record of the setting observed for the session. The Runner does not access or configure ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
 

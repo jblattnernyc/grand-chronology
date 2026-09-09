@@ -11,6 +11,48 @@ SYNTHETIC_CONVERSATION_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
 
 
 class RunnerPromptTests(unittest.TestCase):
+    def test_writing_metadata_order_and_values(self):
+        self.assertEqual(gc_runner.RunnerState().reference_my_writing_style, "OFF")
+        for value in ("OFF", "ON"):
+            with self.subTest(value=value):
+                state = gc_runner.RunnerState(reference_my_writing_style=value)
+                lines = gc_runner.build_q35_block(state).splitlines()
+                start = lines.index("MEMORY")
+                self.assertEqual(lines[start : start + 9], [
+                    "MEMORY", "ENABLE MEMORY: OFF", "",
+                    "WRITING", f"REFERENCE MY WRITING STYLE: {value}", "",
+                    "RECORD MODE", "REFERENCE RECORD HISTORY: OFF", "",
+                ])
+                self.assertEqual(lines.count("WRITING"), 1)
+                self.assertEqual(
+                    gc_runner.build_questions(state)[:34],
+                    gc_runner.build_questions(gc_runner.RunnerState())[:34],
+                )
+
+    def test_writing_legacy_state_and_round_trip(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            path = Path(tmpdir) / "state.json"
+            original = {"topic": "the Big Bang", "current_index": 12,
+                        "enable_memory": "ON", "record_history": "ON"}
+            path.write_text(json.dumps(original), encoding="utf-8")
+            state = gc_runner.RunnerState.load(path)
+            self.assertIsNotNone(state)
+            self.assertEqual(state.reference_my_writing_style, "OFF")
+            self.assertEqual(json.loads(path.read_text()), original)
+            for value in ("ON", "OFF"):
+                with self.subTest(value=value):
+                    state.reference_my_writing_style = value
+                    state.save(path)
+                    state = gc_runner.RunnerState.load(path)
+                    self.assertIsNotNone(state)
+                    self.assertEqual(state.reference_my_writing_style, value)
+                    self.assertEqual(state.topic, "the Big Bang")
+                    self.assertEqual(state.current_index, 12)
+                    self.assertEqual(state.enable_memory, "ON")
+                    self.assertEqual(state.record_history, "ON")
+                    self.assertIn(f"REFERENCE MY WRITING STYLE: {value}",
+                                  gc_runner.build_q35_block(state))
+
     def test_single_topic_drives_all_applicable_prompts(self):
         state = gc_runner.RunnerState(topic="the November Revolution")
 

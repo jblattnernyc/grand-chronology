@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Derived from Grand Chronology Runner v2.10.0 on 2026-08-30.
+Derived from Grand Chronology Runner v2.11.0 on 2026-09-09.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  b3bebbe29771ef2720479a23329dd7681f7e1b63f37f4098c0bad12a2bb87ebc
+  801f762900330c72d08f891b3083075daafc7064b8b0d814d955081340e32f33
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -26,9 +26,9 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.6.0-personal"
+APP_VERSION = "0.7.0-personal"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
-STATE_SCHEMA_VERSION = 5
+STATE_SCHEMA_VERSION = 6
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
@@ -190,6 +190,7 @@ STATE_STRING_FIELDS = (
     "more_about_mode",
     "more_about_text",
     "enable_memory",
+    "reference_my_writing_style",
     "record_history",
     "adv_web_search",
     "adv_canvas",
@@ -241,6 +242,7 @@ class RunnerState:
     more_about_mode: str = "NONE"
     more_about_text: str = ""
     enable_memory: str = DEFAULT_TOGGLE
+    reference_my_writing_style: str = DEFAULT_TOGGLE
     record_history: str = "OFF"
     adv_web_search: str = DEFAULT_TOGGLE
     adv_canvas: str = DEFAULT_TOGGLE
@@ -402,6 +404,7 @@ def normalize_state(state: RunnerState) -> RunnerState:
     state.more_about_mode = normalize_choice(state.more_about_mode, CUSTOM_OPTIONS, "NONE")
     for name in (
         "enable_memory",
+        "reference_my_writing_style",
         "record_history",
         "adv_web_search",
         "adv_canvas",
@@ -520,6 +523,9 @@ def build_q35_block(state: RunnerState) -> str:
             "MEMORY",
             f"ENABLE MEMORY: {state.enable_memory}",
             "",
+            "WRITING",
+            f"REFERENCE MY WRITING STYLE: {state.reference_my_writing_style}",
+            "",
             "RECORD MODE",
             f"REFERENCE RECORD HISTORY: {state.record_history}",
             "",
@@ -565,11 +571,21 @@ def run_self_tests() -> None:
     assert DRAFT_PROMPTS[-1].template is None
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
-    assert STATE_SCHEMA_VERSION == 5
+    assert STATE_SCHEMA_VERSION == 6
     assert RunnerState().conversation_id == ""
     assert "icon_color" not in STATE_STRING_FIELDS
     assert "icon_color" not in asdict(RunnerState())
     assert RunnerState().suggested_prompts == DEFAULT_TOGGLE
+    assert RunnerState().reference_my_writing_style == DEFAULT_TOGGLE
+    for value in ("OFF", "ON"):
+        writing_state = RunnerState(reference_my_writing_style=value)
+        writing_lines = build_q35_block(writing_state).splitlines()
+        start = writing_lines.index("MEMORY")
+        assert writing_lines[start:start + 9] == [
+            "MEMORY", "ENABLE MEMORY: OFF", "",
+            "WRITING", f"REFERENCE MY WRITING STYLE: {value}", "",
+            "RECORD MODE", "REFERENCE RECORD HISTORY: OFF", "",
+        ]
     assert RunnerState().enable_memory == DEFAULT_TOGGLE
     assert RunnerState().adv_library_search == DEFAULT_TOGGLE
 
@@ -670,6 +686,24 @@ def run_self_tests() -> None:
         assert loaded.conversation_id == synthetic_conversation_id
         assert loaded.adv_library_search == "ON"
         assert len(loaded.asked) == PROMPT_COUNT
+
+        legacy_writing = asdict(state)
+        legacy_writing["schema_version"] = 5
+        legacy_writing.pop("reference_my_writing_style")
+        state_path.write_text(json.dumps(legacy_writing), encoding="utf-8")
+        writing_loaded = RunnerState.load(state_path)
+        assert writing_loaded is not None
+        assert writing_loaded.reference_my_writing_style == "OFF"
+        assert writing_loaded.schema_version == STATE_SCHEMA_VERSION
+        assert json.loads(state_path.read_text()) == legacy_writing
+        expected_state = asdict(writing_loaded)
+        for value in ("ON", "OFF"):
+            writing_loaded.reference_my_writing_style = value
+            writing_loaded.save(state_path)
+            writing_loaded = RunnerState.load(state_path)
+            assert writing_loaded is not None
+            expected_state["reference_my_writing_style"] = value
+            assert asdict(writing_loaded) == expected_state
 
         legacy_base = {
             "schema_version": 1,
@@ -1098,6 +1132,14 @@ class App(tk.Tk):
             self.vars["enable_memory"],
             TOGGLE_OPTIONS,
             per_row=2,
+        )
+        row += 1
+
+        self._section_header(self.left, row, "WRITING")
+        row += 1
+        self._radio_group(
+            self.left, row, "REFERENCE MY WRITING STYLE",
+            self.vars["reference_my_writing_style"], TOGGLE_OPTIONS, per_row=2,
         )
         row += 1
 
@@ -1686,6 +1728,9 @@ def run_ui_smoke_checks(app: App) -> None:
     )
     assert "SUGGESTED PROMPTS" in label_texts
     assert "ENABLE MEMORY" in label_texts
+    assert "WRITING" in label_texts
+    assert "REFERENCE MY WRITING STYLE" in label_texts
+    assert app.vars["reference_my_writing_style"].get() == "OFF"
     assert "ICON COLOR" not in label_texts
     assert "LIBRARY SEARCH" in label_texts
     assert "REFERENCE SAVED MEMORIES" not in label_texts

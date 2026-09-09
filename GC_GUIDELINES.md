@@ -290,6 +290,9 @@ MORE ABOUT YOU: NONE
 MEMORY
 ENABLE MEMORY: OFF
 
+WRITING
+REFERENCE MY WRITING STYLE: OFF
+
 RECORD MODE
 REFERENCE RECORD HISTORY: OFF
 
@@ -304,6 +307,8 @@ TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu,
 ```
 
 For current ChatGPT setting records, the `GENERAL` fields appear in this exact order: `APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`. Beginning with Grand Chronology Runner version `2.10.0`, `ICON COLOR` is no longer recorded because OpenAI removed the setting from General settings in the ChatGPT web interface. Existing archived transcripts and historical Runner records that contain `ICON COLOR` remain unchanged and retain their historical metadata value.
+
+Beginning with Grand Chronology Runner version `2.11.0`, `WRITING` appears between `MEMORY` and `RECORD MODE` in current ChatGPT personalization metadata. Its single field, `REFERENCE MY WRITING STYLE`, defaults to `OFF` and records the manually selected `OFF` or `ON` value. The Runner does not read or change ChatGPT settings. Existing archived transcripts and historical records remain unchanged.
 
 The current `ADVANCED` fields appear in this exact order: `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF`. It is a manually selected metadata record only; the Runner does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
 

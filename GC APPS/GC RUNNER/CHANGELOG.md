@@ -6,6 +6,27 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-09-08
+
+### Added
+
+- Added Writing between Memory and Record mode, with Reference my writing style defaulting to Off. Prompt #35 records `REFERENCE MY WRITING STYLE: OFF` or `ON` under `WRITING` in the same position.
+- Connected the setting to prompt refresh, existing state persistence, and Hard reset. Older state files default the missing setting to Off without changing unrelated state.
+
+### Validation
+
+- Added regression coverage for the default, both metadata values, exact section order, saved-state compatibility, and ON/OFF round trips.
+
+### Documentation
+
+- Updated the Runner guides, canonical metadata example, and project user guide. Writing records a manually selected setting and does not access or configure ChatGPT.
+
+### Packaging
+
+- Advanced source release metadata to `2.11.0`, with bundle identifier `com.johnblattner.grandchronology.v2_11` and derived DMG name `Grand Chronology Runner v2.11.0.dmg`.
+- Subsequently built the application and DMG on September 9, 2026, using the existing Python 3.14.5 arm64 builder environment. Validated DMG integrity, the enclosed application's strict code signature, release metadata, and embedded Writing implementation; confirmed that the packaged executable and metadata matched the build.
+- John Blattner confirmed replacement of the installed application and successful GUI testing, reporting that the updates were present and the application ran correctly. Installation and GUI acceptance are owner confirmations.
+
 ## [2.10.0] - 2026-08-30
 
 ### Removed
