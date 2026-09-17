@@ -6,7 +6,7 @@
 
 **Initial planning date:** September 1, 2026
 
-**Program status:** PLANNED — NO PROJECT WORKSPACE OR IMPLEMENTATION AUTHORIZED
+**Program status:** P-01 AND P-02 CLOSED; P-03 CEASED AND ACCESSIONED; P-04 COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED; NO FURTHER ASSESSMENT OR FUNCTIONAL CHANGES AUTHORIZED
 
 ## 1. Purpose
 
@@ -195,16 +195,18 @@ Run the complete network recovery test only under explicit authority, from a cle
 
 | ID | Project and provisional active workspace | Status | Principal dependency | Likely canonical destination |
 |---|---|---|---|---|
-| P-01 | `GC TIME MACHINE BACKUP VALIDATION` | `PLANNED — SIMPLIFIED SCOPE ACCEPTED; CHARTER PENDING` | None | Existing SanDisk Time Machine procedure and durable project evidence |
-| P-02 | `GC PROTOCOL AND METADATA SEMANTIC CONTRACT` | `PLANNED` | P-01 | Canonical methodology, application/index specifications, and shared fixtures as separately approved |
-| P-03 | `GC INDEX SCHEMA 6 AND ATOMIC REBUILD` | `PLANNED` | P-02 | `GC TEXT FILES/GC INDEX` |
-| P-04 | `GC APPLICATION SEMANTIC ALIGNMENT` | `PLANNED` | P-02 and P-03 | `GC APPS/GC RUNNER`, `GC APPS/GC VERIFIER`, and `GC APPS/GC MCP SERVER` |
-| P-05 | `GC CLASSIFICATION AND WORKBOOK RECONCILIATION` | `PLANNED` | P-02 through P-04 | Approved `.xlsx` records and additive reconciliation documentation |
-| P-06 | `GC DOCUMENTATION ARCHITECTURE REVIEW` | `PLANNED` | P-01 through P-05 | Root, component, and repository-owned skill documentation as separately approved |
+| P-01 | `GC TIME MACHINE BACKUP VALIDATION` | `CLOSED — existing disposition and limitations preserved` | None | Existing SanDisk Time Machine procedure and durable project evidence |
+| P-02 | `GC PROTOCOL AND METADATA SEMANTIC CONTRACT` | `CLOSED — existing disposition and limitations preserved` | P-01 | Canonical methodology, application/index specifications, and shared fixtures as separately approved |
+| P-03 | `GC INDEX SCHEMA 6 AND ATOMIC REBUILD` and its adaptation successor | `CEASED — ACCESSIONED; no canonical integration` | P-02 | None; existing `GC TEXT FILES/GC INDEX` remains active |
+| P-04 | `GC APPLICATION SEMANTIC ALIGNMENT` (proposed workspace; not created) | `COMPLETE WITH LIMITATIONS — owner-accepted and closed` | Accepted P-02 decisions, P-03 closeout, existing schema-5 index | Six wording-only repairs in MCP Server instructions/documentation and index documentation; Runner and Verifier unchanged |
+| P-05 | `GC CLASSIFICATION AND WORKBOOK RECONCILIATION` | `PLANNED` | Accepted P-02 decisions, P-04 outcomes, existing index capabilities | Approved `.xlsx` records and additive reconciliation documentation |
+| P-06 | `GC DOCUMENTATION ARCHITECTURE REVIEW` | `PLANNED` | Recorded P-01 through P-05 dispositions and implemented behavior | Root, component, and repository-owned skill documentation as separately approved |
 
 Dates and durations remain intentionally unset. Each project will be estimated only after its charter and prerequisite decisions are complete.
 
 ## 8. Project P-01 — Time Machine Backup Validation
+
+**Current status: CLOSED.** This preserves the owner-confirmed closed disposition and documented limitations; no new audit of the archived project was performed for this roadmap update. The original planning text below remains historical context and does not reopen the project or authorize operations.
 
 ### 8.1 Provisional workspace
 
@@ -308,6 +310,8 @@ These details may be confirmed during a separately authorized read-only prefligh
 
 ## 9. Project P-02 — Protocol and Metadata Semantic Contract
 
+**Current status: CLOSED.** This preserves the owner-confirmed closed disposition and documented limitations; no new audit of the archived project was performed for this roadmap update. The original planning text below remains historical context and does not reopen the project or authorize operations.
+
 ### 9.1 Provisional workspace
 
 ```text
@@ -386,6 +390,21 @@ The contract should distinguish at least:
 - Whether any semantic change is methodological and therefore requires synchronized root-document amendments
 
 ## 10. Project P-03 — Index Schema 6 and Atomic Rebuild
+
+### Current disposition and verified archival placement — September 16, 2026
+
+**CEASED — experimental results preserved; no canonical integration.** The owner accepted incomplete successor validation without further tests and approved retention of the inventoried synthetic runtime as fixed historical evidence under the recorded exceptions. No experimental implementation was integrated, and no Schema 6 migration occurred.
+
+Both complete accepted folders were moved once and verified at:
+
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC INDEX SCHEMA 6 AND ATOMIC REBUILD`
+- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION`
+
+Placement verification confirmed 148 and 1,153 retained regular files respectively, including 1,026 synthetic runtime files in total, with matching checksums and both former active paths absent. Both folders are immutable historical evidence. The successor preserves the closeout, reconciliation, and accession inventories. Filesystem metadata differences accepted during reconciliation do not establish their cause. Git publication, backup coverage, and production suitability were not established by accession.
+
+The existing canonical index remains the baseline: schema version 5 and extraction rules `2026-08-03.1`. Operational storage and maintenance questions, automatic recovery, recovery-copy rotation, and automatic cleanup remain unresolved or deferred. They do not reopen P-03 or become implied P-04 work.
+
+Sections 10.1–10.9 below preserve the original planning scope, not a current implementation mandate or a statement that its acceptance criteria were achieved.
 
 ### 10.1 Provisional workspace
 
@@ -474,6 +493,25 @@ The exact replacement and rollback mechanism must be tested rather than assumed.
 
 ## 11. Project P-04 — Application Semantic Alignment
 
+### Accepted closeout — September 16, 2026
+
+**COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED.** John Blattner accepted the six-file wording-only repairs following the bounded read-only assessment. Assessment findings, repair validation, and owner acceptance were recorded in the private Codex task. No project workspace or separate report was created, and no workspace accession was required or performed.
+
+The accepted repairs clarified saved index timestamp classifications versus optional Verifier diagnostics, historical timestamp applicability, path-derived archive status, extraction completeness, and nullable Conversation ID limitations. The six changed files were:
+
+- `GC APPS/GC MCP SERVER/src/gc_mcp_server/server.py` — `SERVER_INSTRUCTIONS` text only.
+- `GC APPS/GC MCP SERVER/README.md`
+- `GC APPS/GC MCP SERVER/USER_GUIDE.md`
+- `GC APPS/GC MCP SERVER/CHANGELOG.md`
+- `GC TEXT FILES/GC INDEX/README.md`
+- `GC TEXT FILES/GC INDEX/CHANGELOG.md`
+
+Validation consisted of source comparison and read-only review; runtime behavior and corpus impact were not tested. Comparison confirmed that `server.py` was unchanged outside its instruction string and that the other inspected files remained unchanged. Executable logic, parsers, SQL, response fields, registration names, schema version `5`, and extraction rules `2026-08-03.1` were preserved. Runner and Verifier were not modified. No project code or tests were executed, and no database or transcript was opened during the repair phase.
+
+No functional changes or further assessment are authorized. P-01 and P-02 remain closed with their recorded limitations; P-03 remains ceased and accessioned with no canonical integration. P-05 remains planned and has not been initiated. Git operations were not performed for the repairs or this closeout update.
+
+Sections 11.1–11.10 preserve the original planning scope and charter proposal as historical context. They are not outstanding work, continuing authority, or evidence that the broader provisional acceptance criteria were achieved.
+
 ### 11.1 Provisional workspace
 
 ```text
@@ -482,13 +520,13 @@ The exact replacement and rollback mechanism must be tested rather than assumed.
 
 ### 11.2 Primary scope
 
-The primary implementation scope is expected to include:
+The proposed first phase is a bounded read-only assessment of:
 
 - Grand Chronology Runner
 - Grand Chronology Verifier
 - Grand Chronology MCP Server
 
-The private Draft Runner may receive a read-only compatibility assessment. Source modification remains excluded unless its exact maintenance scope is separately added to the project authorization. GC NLP is excluded from modification.
+The private Draft Runner is deferred from the minimum first phase; its read-only assessment requires explicit inclusion. GC NLP is excluded from modification. No application implementation is authorized by this roadmap; any later repair requires a separate exact change proposal.
 
 ### 11.3 Problem statement
 
@@ -496,7 +534,7 @@ The applications have intentionally different responsibilities but must use comp
 
 ### 11.4 Objective
 
-Align shared application semantics with the accepted contract and Schema 6 while preserving each component’s mission, public interfaces, read-only boundaries, and backward compatibility where practical.
+Assess shared application semantics against current canonical methodology, accepted P-02 decisions, and the existing schema-5 index with extraction rules `2026-08-03.1`. Recommend only necessary, bounded alignment changes while preserving component responsibilities, public interfaces, and backward compatibility. P-02 declarative policy does not itself authorize new parser behavior. Do not assume Schema 6 or adopt archived P-03 code.
 
 ### 11.5 Component boundaries
 
@@ -509,6 +547,8 @@ Align shared application semantics with the accepted contract and Schema 6 while
 | GC NLP | Remain outside implementation scope; preserve compatibility where practical |
 
 ### 11.6 Candidate work
+
+These are possible later areas, not a mandatory first-phase checklist. The minimum charter in Section 11.10 controls the proposed assessment scope; code, fixtures, and tests require later authorization.
 
 - Cross-component behavior inventory
 - Shared terminology and constants review
@@ -526,6 +566,8 @@ A shared library should be adopted only if it reduces drift without introducing 
 
 ### 11.7 Provisional deliverables
 
+The following is the original possible full-project set. The first phase produces only the concise outputs in Section 11.10.
+
 - `WORKSPACE_CHARTER.md`
 - Application responsibility matrix
 - Current-behavior comparison
@@ -539,6 +581,8 @@ A shared library should be adopted only if it reduces drift without introducing 
 - Expected accession inventory and checksum manifest
 
 ### 11.8 Provisional acceptance criteria
+
+These criteria apply only to separately authorized implementation. An assessment can conclude with no code changes recommended; it does not require running the applications or tests.
 
 1. Canonical prompts and Prompt #35 requirements remain intact.
 2. Runner state compatibility is preserved.
@@ -559,6 +603,26 @@ A shared library should be adopted only if it reduces drift without introducing 
 - Required GUI smoke tests versus source-level tests
 - Packaging and builder scope, if any
 
+### 11.10 Concise P-04 charter proposal — owner review required
+
+**Owner:** John Blattner. **Status:** proposed; no workspace, inspection phase, or implementation authorized by this text.
+
+**Purpose:** determine whether Runner, Verifier, and MCP use compatible meanings for the existing protocol and index fields, and identify the smallest necessary corrections.
+
+**Proposed workspace:** `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPLICATION SEMANTIC ALIGNMENT`. Do not create it until separately authorized.
+
+**Minimum first-phase scope:** one bounded read-only review of the three components’ governing instructions, relevant source, and documentation. Compare Prompt #35 identity fields, historical applicability, missing-value handling, timestamp status, and advisory language against current authority and the existing index interface. Distinguish intended differences in component responsibilities from actual inconsistencies. Do not execute applications, query production databases, access the transcript corpus, or run tests. Identify exact source files before inspection under the later authorization.
+
+**Deliverables:** one concise assessment containing a responsibility/behavior comparison, source-backed discrepancies, and an ordered recommendation of “no change,” “small repair,” or “owner decision required.” Include a short proposed validation plan only for repairs that are justified. A brief terminal note records completion and remaining decisions; combine documents where practical.
+
+**Success criterion:** the owner can decide whether any application change is necessary without another open-ended experiment. No discrepancy is presented as established without a source reference.
+
+**Proposed effort limit:** 60 minutes including reporting for this initial assessment; stop and summarize unresolved questions when the limit is reached. Further work requires an explicit scope decision.
+
+**Decisions before implementation:** approve the exact discrepancy list and source/documentation targets; settle any semantic ambiguity; select narrow synthetic checks and compatibility expectations; authorize canonical changes separately. Retain the existing schema, extraction rules, saved queries, and FTS structure. Schema changes, index relocation/replacement, rebuild/recovery design, shared-library refactoring, packaging, Draft Runner changes, and GC NLP changes are excluded from the minimum scope.
+
+**Authorization boundary:** approval of this proposal alone does not authorize workspace creation or work. A subsequent assessment authorization must identify the exact workspace or permitted reporting location, read-only input scope, effort limit, and bounded backup/loss-risk position. It does not reopen P-01, P-02, or P-03.
+
 ## 12. Project P-05 — Classification and Workbook Reconciliation
 
 ### 12.1 Provisional workspace
@@ -577,7 +641,7 @@ Filesystem location, source intent, protocol conformance, workbook representatio
 
 ### 12.4 Objective
 
-Reconcile the confirmed corpus and workbook discrepancies through source-backed analysis, explicit owner decisions, narrowly controlled workbook edits, additive discrepancy records, and post-save verification.
+Reconcile the confirmed corpus and workbook discrepancies through source-backed analysis, explicit owner decisions, narrowly controlled workbook edits, additive discrepancy records, and post-save verification. Use existing supported index capabilities or separately authorized direct source review; do not depend on Schema 6, experimental P-03 features, or unimplemented P-04 proposals.
 
 ### 12.5 Required distinctions
 
@@ -656,7 +720,7 @@ Grand Chronology documentation serves different authorities, audiences, and hist
 
 ### 13.3 Objective
 
-Assess and improve the documentation architecture after the preceding projects have stabilized the preservation, semantic, database, application, and reconciliation models.
+Assess and improve the documentation architecture after the preceding projects have recorded their outcomes. Document the existing index, accepted implemented behavior, and explicit limitations, including P-03 cessation; do not describe anticipated Schema 6 or experimental rebuild features as operational.
 
 ### 13.4 Authority and audience model to preserve
 
@@ -727,15 +791,15 @@ The project must not rewrite historical records to make current policy appear re
 
 ### 14.1 Semantic dependency
 
-P-02 controls the meanings implemented by P-03 and P-04. Neither later project should invent a new semantic rule through code alone. A required semantic change should return to an explicit decision record and receive owner approval.
+Preserve the accepted P-02 decisions and their limitations without reopening that closed project. P-04 is closed with the wording-only outcome and validation limitations recorded in Section 11; declarative policy does not automatically authorize parser or extraction changes. P-03 is ceased. Any new semantic rule requires an explicit owner decision before implementation.
 
 ### 14.2 Database dependency
 
-P-03 establishes the index interface used by P-04 and audited during P-05. P-04 must not require an index mutation through the read-only MCP server. P-05 must not manually edit SQLite to conceal a source or workbook discrepancy.
+The existing schema-5 index, extraction rules `2026-08-03.1`, saved queries, and FTS structure remain the interface baseline for P-04 and P-05. P-03 introduced no canonical replacement. Defer requirements that depend on absent Schema 6 or experimental recovery features. P-04 must not require an index mutation through MCP. P-05 must not edit SQLite to conceal a source or workbook discrepancy; production database access or rebuild still requires separate authority.
 
 ### 14.3 Application dependency
 
-P-04 should make the accepted contract observable and testable before P-05 relies on application-supported diagnostics. The Verifier remains optional; P-05 must still be supportable through direct source inspection.
+P-04 clarified the interpretation of existing application and catalog outputs without changing functional behavior or executing tests. Its closure does not establish runtime validation or corpus impact for later P-05 work. The Verifier remains optional; P-05 must still be supportable through direct source inspection under separate authorization.
 
 ### 14.4 Documentation dependency
 
@@ -743,7 +807,7 @@ P-06 occurs last so that it can document accepted behavior rather than anticipat
 
 ### 14.5 Backup dependency
 
-P-01 establishes the preservation basis for later active workspaces and high-risk workbook or canonical-source operations. If P-01 concludes with material limitations, each later charter must state how those limitations affect its loss and rollback risk.
+P-01 remains closed. Preserve its documented limitations; its prior outcome does not establish current complete backup coverage. Each later charter must state its bounded loss and rollback risks without reopening P-01 or operating backups by inference.
 
 ## 15. Standard Workspace Evidence Model
 
@@ -831,17 +895,9 @@ Optional details that may be recorded during P-01 preflight include the destinat
 
 ## 18. Immediate Next Planning Step
 
-The owner has accepted this roadmap and selected the simplified P-01 scope. No P-01 workspace or Time Machine operation is yet authorized.
+P-01 and P-02 remain closed. P-03 is ceased and both accepted workspaces have completed verified archival placement; no canonical integration occurred. No further P-03 development or testing is planned.
 
-The next planning steps are:
-
-1. Review the amended P-01 description for final wording.
-2. Under separate authority, publish the accepted `PLANS.md` roadmap through the repository’s normal Git safeguards if desired.
-3. Draft a concise P-01 workspace charter for owner review without creating the workspace.
-4. Identify the exact workspace path, representative sample, isolated restore destination, and permitted read-only Time Machine preflight.
-5. Obtain separate owner authorization before creating the workspace or operating Time Machine.
-
-Review or approval of a proposed charter does not itself authorize workspace creation, backup inspection, restoration, cleanup, accession, or Git operations.
+P-04 is owner-accepted and closed as `COMPLETE WITH LIMITATIONS`, as recorded in Section 11. No further assessment or functional changes are authorized. P-05 remains planned; any initiation requires a separate bounded owner authorization. This roadmap update does not initiate P-05 or reopen a prior project. Git publication and backup operations remain separate decisions and were not performed for this update.
 
 ## 19. Plan Maintenance
 
@@ -861,3 +917,5 @@ Substantive revisions should:
 |---|---|
 | 2026-09-01 | Initial master roadmap created for the six planned bounded projects; GC NLP expressly excluded. |
 | 2026-09-02 | Owner accepted the roadmap and simplified P-01 to a sampled validation of the existing SanDisk Time Machine backup arrangement. |
+| 2026-09-16 | Preserved owner-confirmed P-01/P-02 closure; recorded P-03 cessation and verified accession of both workspaces with no canonical integration; re-scoped later dependencies to the existing index; proposed a bounded assessment-first P-04 charter. |
+| 2026-09-16 | Recorded owner-accepted P-04 closure as `COMPLETE WITH LIMITATIONS`, the six-file wording-only repairs, and source-comparison/read-only validation limitations; preserved the original proposal as historical context and prior project dispositions. No P-05 initiation or Git operations. |

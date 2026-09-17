@@ -53,7 +53,7 @@ The central table is `sessions`. Important columns include:
 |---|---|
 | `generation_folder` | Top-level generation folder, such as `GC GPT-5.5` or `GC GPT-5.2`. |
 | `topic_folder` | Topic or collection folder containing the session file. |
-| `archive_status` | Path-derived classification such as `topic_folder`, `draft`, `extra_chat`, `protocol_error`, or `test`. |
+| `archive_status` | Path-derived classification such as `topic_folder`, `draft`, `extra_chat`, `protocol_error`, or `test`; not an independent protocol verdict or owner disposition. |
 | `topic` | Extracted bracketed topic value when present, with legacy fallbacks from `TITLE OF CONVERSATION`, compact timestamp metadata, or the first canonical user prompt. |
 | `conversation_title` | First Markdown H1 title, legacy `TITLE OF CONVERSATION`, or another extractable title field when present. |
 | `ai_generated_title` | Extracted `AI-GENERATED TITLE`, legacy `AUTO-GENERATED CONVERSATION TITLE`, or inline legacy title value when present. |
@@ -68,13 +68,13 @@ The central table is `sessions`. Important columns include:
 | `timestamp_iso_precision` | ISO timestamp precision classification, such as `seconds` or `fractional_seconds`. |
 | `timestamp_closing_request_present` | Integer flag indicating whether the closing summary request appears in the timestamp line. |
 | `timestamp_convention` | Broad timestamp convention classification: `current`, `legacy_or_partial`, or `missing`. |
-| `timestamp_convention_status` | Detailed Verifier-aligned timestamp convention status, such as `current`, `transitional_pre_unix_timestamp`, or `legacy_mixed_offset_iso8601`. |
+| `timestamp_convention_status` | Detailed index timestamp classification using vocabulary shared with the Verifier, such as `current`, `transitional_pre_unix_timestamp`, or `legacy_mixed_offset_iso8601`; the checks are not identical. |
 | `timestamp_consistency_status` | Classification of whether structured timestamp fields identify the same instant, such as `offset_consistent`, `mixed_offset_iso8601`, or `inconsistent`. |
-| `current_convention_status` | Whether the timestamp satisfies the current convention: `current` or `not_current`. |
+| `current_convention_status` | Whether extracted timestamp values satisfy the index's implemented current-convention criteria: `current` or `not_current`; not a complete Prompt #35 validation. |
 | `user_turns`, `assistant_turns` | Deterministic active-path turn counts. Markdown exports normalize split assistant/thought fragments so `## Thoughts` sections and consecutive assistant fragments do not inflate official assistant-turn counts. Inactive Superpower alternative-branch details blocks are excluded from primary turn counts. |
 | `sha256` | SHA-256 checksum of the source file contents. |
 | `body_text` | Full source text used for full-text search. |
-| `metadata_quality` | Extraction quality label: `complete`, `partial`, or `minimal`. ChatGPT-profile Markdown records require the current core metadata fields. Local GPT-OSS/Ollama Markdown records may be complete without `AI-GENERATED TITLE` when the local runtime metadata is present. Legacy text records are evaluated without requiring a developer field because many early official `.txt` exports did not contain one. |
+| `metadata_quality` | Extraction completeness label: `complete`, `partial`, or `minimal`, based on the implemented field-presence checklist rather than full protocol compliance. Conversation ID is excluded from that checklist. Local GPT-OSS/Ollama Markdown records may be complete without `AI-GENERATED TITLE` when the local runtime metadata is present. Legacy text records are evaluated without requiring a developer field because many early official `.txt` exports did not contain one. |
 
 ## Metadata Extraction Scope
 
@@ -94,17 +94,19 @@ The builder parses both current Markdown metadata and older text-file convention
 
 The index does not rewrite source transcripts. If a legacy file does not contain a user name or AI-generated title in any parseable form, the database leaves that field blank and records the omission in `notes`. Because `conversation_id` is nullable and was not part of earlier conventions, its absence does not alter existing archive classification, `metadata_quality`, or `notes` behavior.
 
+A null `conversation_id` alone does not distinguish an absent field from a rejected field. A non-null value does not identify whether Prompt #35 or the Mark header supplied it, and extraction does not check the field's required position after `AI-GENERATED TITLE`. Catalog metadata therefore does not establish complete current-session identity metadata. Current and future ChatGPT sessions still require the canonical Prompt #35 Conversation ID; historical absence does not itself invalidate a preserved record.
+
 Mixed legacy/Mark role structures, orphan responses, missing Mark message timestamps, final prompts without responses, and ambiguous Mark conversation identities fail explicitly. Visible citations, links, Markdown, Unicode, and exact source bytes remain in `body_text`. Parser acceptance does not establish official status, factual correctness, or fidelity to the visible source conversation.
 
 ## Timestamp Classification Scope
 
-The index now uses detailed timestamp vocabulary aligned with the Grand Chronology Verifier while preserving the older broad `timestamp_convention` field for simple grouping.
+The index uses detailed timestamp vocabulary shared with the Grand Chronology Verifier while preserving the older broad `timestamp_convention` field for simple grouping. These are saved extraction classifications, not Verifier results, and shared labels do not imply identical checks.
 
 Broad `timestamp_convention` values:
 
 | Value | Meaning |
 |---|---|
-| `current` | Timestamp metadata satisfies the current convention. |
+| `current` | Extracted timestamp values satisfy the index's implemented current-convention criteria. |
 | `legacy_or_partial` | Timestamp metadata exists but reflects a former, transitional, partial, or inconsistent convention. |
 | `missing` | No timestamp metadata was found. |
 
@@ -112,7 +114,7 @@ Detailed `timestamp_convention_status` values:
 
 | Value | Meaning |
 |---|---|
-| `current` | Timestamp metadata matches the current convention. |
+| `current` | Extracted timestamp values satisfy the index's implemented current-convention criteria. |
 | `transitional_pre_unix_timestamp` | Timestamp metadata has modern local/RFC/ISO fields but lacks `UNIX TIMESTAMP`. |
 | `transitional_fractional_iso8601` | Timestamp metadata is otherwise structured but uses fractional seconds in the ISO 8601 field. |
 | `legacy_mixed_offset_iso8601` | RFC 2822 uses a local offset while ISO 8601 uses `Z` with the same wall-clock time. |
@@ -121,7 +123,9 @@ Detailed `timestamp_convention_status` values:
 | `missing_timestamp` | No recognizable timestamp metadata was found. |
 | `unrecognized_timestamp` | Timestamp material exists but cannot be reliably parsed or classified. |
 
-The `timestamp_consistency_status` field records whether structured timestamp fields identify the same instant. The `current_convention_status` field is `current` only when the timestamp satisfies the current convention; otherwise it is `not_current`.
+The `timestamp_consistency_status` field compares parsed RFC, ISO, and Unix values. The index's `current_convention_status` criteria also check the presence of human-readable text, Eastern abbreviation and offset indicators, a numeric RFC offset, second-level UTC ISO format, and the closing request. They do not validate the human-readable calendar value or compare it with the structured values. The Verifier additionally checks that value's calendar date, weekday, ordinal suffix, and time-zone details and includes it in the consistency comparison. Index and Verifier classifications can therefore differ even for unchanged source bytes.
+
+An index `current` result is not a complete Prompt #35 or session verdict. A historical `not_current` result is not automatically a protocol defect or authority to alter a preserved transcript. Newly prepared official sessions must still use the current canonical timestamp convention, independently of catalog classifications or an optional advisory Verifier result. MCP catalog tools expose the saved index fields; separately requested Verifier diagnostics do not update them. Schema version `5` and extraction rules `2026-08-03.1` remain unchanged.
 
 ## Rebuilding the Index
 

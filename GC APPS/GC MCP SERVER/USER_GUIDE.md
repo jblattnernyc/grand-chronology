@@ -231,6 +231,21 @@ The server also reports safe failure states for a missing, unreadable, or out-of
 
 Excerpt content comes from the SQLite `body_text` field. When `content_current` is false, treat that indexed excerpt as stale until the index is rebuilt through the separately governed index package. List and search results are index-only and do not hash every result; retrieve an individual session to request a disk comparison.
 
+## Interpreting Metadata and Timestamp Results
+
+Read catalog fields according to their source and scope:
+
+| Result | What it establishes |
+| --- | --- |
+| `archive_status` | A classification derived from the indexed path; it is not a fresh protocol review. |
+| `metadata_quality: "complete"` | The index's extraction checklist is satisfied. This checklist excludes Conversation ID and does not certify complete current-session metadata. |
+| `conversation_id: null` | No accepted catalog UUID is available. The value alone does not distinguish absence from a rejected metadata field. |
+| Non-null `conversation_id` | A UUID was extracted from a recognized Prompt #35 field or, only when that field was absent, a directly parsed Mark header. It does not establish correct Prompt #35 placement or identify the extraction source. |
+
+Timestamp audit and review tools return saved index classifications. Optional Verifier analysis returns separate diagnostics from the source file. The index compares structured timestamps and selected format indicators; the Verifier additionally validates the human-readable date, weekday, ordinal suffix, and time-zone details and compares that value with the structured timestamps. Shared status names do not make these checks interchangeable. Neither a timestamp `current` classification nor a source-integrity `current` result establishes official status.
+
+A historical timestamp returned by the timestamp-review tool is not automatically a protocol error. Historical absence of Conversation ID is also not automatically a defect. Newly prepared official sessions still require the current timestamp convention and, for ChatGPT, the required Prompt #35 Conversation ID. A Verifier `PASS` does not replace that current-session review.
+
 ## Optional Verifier-Backed Analysis
 
 Use `gc_verify_transcript` only when optional Verifier-backed analysis is desired for an indexed Markdown transcript. This tool returns a compact structured result with:

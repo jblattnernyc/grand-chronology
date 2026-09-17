@@ -61,6 +61,7 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ### Documentation
 
+- 2026-09-16: Clarified the existing schema-5 catalog's timestamp checking scope, differences from optional Verifier diagnostics, historical applicability, path-derived archive status, extraction completeness, and nullable Conversation ID limitations. This wording-only update leaves schema version `5`, extraction rules `2026-08-03.1`, parser behavior, saved queries, and FTS structure unchanged. Validation was limited to source comparison and read-only review; project code and tests were not executed, and no database or transcript was opened.
 - 2026-09-01: Documented the Active GC Project Workspace and Archival Accession lifecycle, the untracked development boundary, year-based archive eligibility, closeout requirements, and the continuing separation of workspace, accession, filesystem, and Git authority.
 - 2026-08-31: Documented existing-catalog requirements, explicit read-only inspection, missing-catalog behavior, rebuild separation, and the limited filesystem guarantee for SQLite WAL sidecars.
 - 2026-08-03: Documented the owner-designated active private Draft Runner safeguard exception in the index package instructions and user documentation.

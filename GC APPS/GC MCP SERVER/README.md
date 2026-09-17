@@ -314,6 +314,23 @@ Excerpt text is returned from the SQLite index's `body_text`, while Verifier ana
 
 Relevant metadata, list, and search results expose the nullable `conversation_id` catalog field. The list and search filters require the exact lowercase, hyphenated UUID and use parameterized equality rather than inference or partial matching. List and search calls remain bounded, index-only operations; they do not hash every returned file. Use direct session metadata or excerpt retrieval when a disk comparison is required.
 
+## Interpreting Catalog Fields
+
+Catalog tools return saved index values. Optional `gc_verify_transcript` analysis reads the source file through the Verifier and returns its diagnostics separately; it does not update the catalog.
+
+| Field | Interpretation |
+| --- | --- |
+| `archive_status` | Classification derived from the indexed path, not an independent protocol verdict or owner disposition. |
+| `metadata_quality` | Completeness under the index's extraction checklist. `complete` does not establish full Prompt #35 compliance; Conversation ID is not part of that checklist. |
+| `conversation_id` | Nullable extracted UUID. A null value alone does not distinguish absence from a rejected blank, placeholder, malformed, or duplicate field. A non-null value does not prove correct Prompt #35 field placement. |
+| Catalog timestamp status fields | Saved classifications under the index's extraction rules, not a fresh Verifier result. |
+
+For Conversation ID extraction, a recognized Prompt #35 field takes precedence. A present rejected field suppresses Mark-header fallback; only absence permits a directly parsed Mark header UUID to supply the catalog value. The catalog value alone does not identify which source supplied it. Historical absence does not itself invalidate a preserved record, but current and future ChatGPT sessions still require the Prompt #35 field.
+
+The index and Verifier share timestamp vocabulary but perform different checks. The index compares structured RFC, ISO, and Unix values and checks selected format indicators. The Verifier additionally validates the human-readable calendar value, weekday, ordinal suffix, and time-zone details and compares that value with the structured timestamps. Identical field names therefore do not guarantee identical classifications, even for unchanged source bytes. A timestamp classification of `current` is not a complete Prompt #35 or session verdict; `source_integrity.status: "current"` separately describes agreement between indexed and on-disk file attributes.
+
+The timestamp-review tool selects indexed records whose `current_convention_status` is not `current`. That selection includes historical conventions and does not automatically identify protocol defects or authorize transcript changes. Newly prepared official sessions must meet current timestamp requirements. Verifier `PASS` remains advisory and does not independently establish current-session metadata completeness, including the required ChatGPT Conversation ID.
+
 ## Search and Result Bounds
 
 The server applies fixed upper bounds before executing catalog queries:

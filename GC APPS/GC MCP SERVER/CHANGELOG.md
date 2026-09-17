@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-09-16 — P-04 wording-only clarification
+
+- Clarified server instructions and user documentation to distinguish saved index timestamp classifications from optional Verifier diagnostics and to preserve historical applicability and advisory status.
+- Explained path-derived archive status, extraction completeness, and nullable Conversation ID limits, including header fallback and the absence of field-level provenance in the catalog value.
+- Changed explanatory text only; executable logic, parsers, SQL, response fields, registration names, and component version remain unchanged. Validation was limited to source comparison and read-only review; project code and tests were not executed, and no database or transcript was opened.
+
 ## 2026-08-09 — 0.4.1
 
 - Required every read-only SQLite connection to read `PRAGMA schema_version` after enabling query-only mode, forcing SQLite to validate database readability before executing an application-owned query.
