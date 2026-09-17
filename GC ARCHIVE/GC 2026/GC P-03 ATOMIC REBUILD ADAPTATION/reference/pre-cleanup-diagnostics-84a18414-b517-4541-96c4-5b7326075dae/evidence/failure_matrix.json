@@ -1,0 +1,318 @@
+{
+  "status": "BLOCKED: uninjected entry identity change during cleanup approval",
+  "scope": "Retention repair only; first readiness method errored in teardown; no further test executed",
+  "batch": "29486e9f-5b8c-4460-bc0f-d1e7a3519f80",
+  "prior_results_preserved": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/reference/current-state-reconciliation-bf7d2271-70c3-4c20-9b3a-7891655bbbed",
+  "summary": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 1,
+    "skips": 0,
+    "seconds": 0.44319287500002247
+  },
+  "methods": [
+    {
+      "name": "test_cleanup.Cleanup.test_retention_exact_history",
+      "status": "error",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 352, in tearDown\n    if not f.cleaned and not f.retained:f.cleanup()\n                                        ~~~~~~~~~^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 255, in cleanup\n    try:return self._cleanup(inject)\n               ~~~~~~~~~~~~~^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 297, in _cleanup\n    ar.require(ar.identity(now)==v['identity'],'Entry identity changed before deletion approval')\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 41, in require\n    raise Refusal(reason)\natomic_rebuild.Refusal: Entry identity changed before deletion approval\n"
+    }
+  ],
+  "raw_output": "test_retention_exact_history (test_cleanup.Cleanup.test_retention_exact_history) ... ERROR\n\n======================================================================\nERROR: test_retention_exact_history (test_cleanup.Cleanup.test_retention_exact_history)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 352, in tearDown\n    if not f.cleaned and not f.retained:f.cleanup()\n                                        ~~~~~~~~~^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 255, in cleanup\n    try:return self._cleanup(inject)\n               ~~~~~~~~~~~~~^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 297, in _cleanup\n    ar.require(ar.identity(now)==v['identity'],'Entry identity changed before deletion approval')\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 41, in require\n    raise Refusal(reason)\natomic_rebuild.Refusal: Entry identity changed before deletion approval\n\n----------------------------------------------------------------------\nRan 1 test in 0.211s\n\nFAILED (errors=1)\n",
+  "executed_checks": {
+    "pure_history_assertions_reached_event": true,
+    "raw_intent_archive_verified_bytes": 3534,
+    "cleanup_attempts": 0,
+    "new_runs_removed": 0,
+    "new_runs_retained": 2
+  },
+  "retained": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/d2668cc0-c51b-457b-a12e-a2d095f6bdf6",
+      "root_identity": [
+        16777233,
+        72219677
+      ],
+      "state": "preserved_failure",
+      "owner_verified": true,
+      "children": [],
+      "regular_file_bytes": 6696,
+      "entries": [
+        {
+          "path": "RUN_OWNER.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219685",
+            "284",
+            "1789504759024499205",
+            "1789504767278743124"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 284,
+          "sha256": "571e4ab729fb8ebf7da4c8cef0f386ea2ce118f50c7d37a6cf85c45b9f2e4632"
+        },
+        {
+          "path": "boundary_fixtures",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219683",
+            "64",
+            "1789504761000000000",
+            "1789504763457638927"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "catalog",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219681",
+            "64",
+            "1789504761000000000",
+            "1789504763436764208"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "outputs/failure-2feea6df9add4906985d2464ad7d1b52.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219701",
+            "2204",
+            "1789504759535769032",
+            "1789504767302498695"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 2204,
+          "sha256": "6fc0b920da1b0de6fe65658cc6520030ea799140c16b37cd7e2e5962d58122ad"
+        },
+        {
+          "path": "outputs/ownership-13294.jsonl",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219679",
+            "4208",
+            "1789504759535492447",
+            "1789504767271778662"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 4208,
+          "sha256": "a99f745c695bb84378c67a5855a52d05300dd1ee8cc2cd2a3a46812038d60449"
+        },
+        {
+          "path": "outputs",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219678",
+            "128",
+            "1789504766000000000",
+            "1789504767294970271"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "rebuild-runtime",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219682",
+            "64",
+            "1789504761000000000",
+            "1789504763452087724"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "sources",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219680",
+            "64",
+            "1789504761000000000",
+            "1789504763472670775"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "tmp",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219684",
+            "64",
+            "1789504759023468365",
+            "1789504760005657006"
+          ],
+          "mode": 16877,
+          "flags": 0
+        }
+      ]
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/2a204916-d559-41cf-bdeb-b03dd7a3f746",
+      "root_identity": [
+        16777233,
+        72219686
+      ],
+      "state": "preserved_failure",
+      "owner_verified": true,
+      "children": [],
+      "regular_file_bytes": 9955,
+      "entries": [
+        {
+          "path": "RUN_OWNER.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219694",
+            "284",
+            "1789504759136916770",
+            "1789504765645641164"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 284,
+          "sha256": "8938941f9d3435139e616ff3f091a9d19128b91cf61dda71ec58c0742d15b0bc"
+        },
+        {
+          "path": "boundary_fixtures",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219692",
+            "64",
+            "1789504761000000000",
+            "1789504763484959896"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "catalog",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219690",
+            "64",
+            "1789504761000000000",
+            "1789504763454828200"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "outputs/failure-0c7d196a5ddd4e35b13269c8e4185a9e.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219695",
+            "2236",
+            "1789504759219461432",
+            "1789504767274963849"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 2236,
+          "sha256": "3d07666bca51c3d3cb9c9697cbb5e2f09fc673ad8855c54346958a74eefef5a5"
+        },
+        {
+          "path": "outputs/failure-192736fd474842509cb124ac82ea11f0.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219702",
+            "2547",
+            "1789504759538716301",
+            "1789504767308729986"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 2547,
+          "sha256": "bb6b0e4470502f599508f9edb6308561ea71fb8b2fcf353c5e44b5ba92211129"
+        },
+        {
+          "path": "outputs/ownership-13294.jsonl",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219688",
+            "4888",
+            "1789504759538523092",
+            "1789504767298365043"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 4888,
+          "sha256": "f79fdb01a6fe3401284b1b2911964536a444de965d2e9d49ede82b52b8069a03"
+        },
+        {
+          "path": "outputs",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219687",
+            "160",
+            "1789504766000000000",
+            "1789504767286170339"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "rebuild-runtime",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219691",
+            "64",
+            "1789504761000000000",
+            "1789504763482328337"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "sources",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219689",
+            "64",
+            "1789504761000000000",
+            "1789504763439916562"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "tmp",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219693",
+            "64",
+            "1789504759135705054",
+            "1789504760004094704"
+          ],
+          "mode": 16877,
+          "flags": 0
+        }
+      ]
+    }
+  ],
+  "retained_total_bytes": 16651,
+  "resources": [
+    {
+      "batch": "29486e9f-5b8c-4460-bc0f-d1e7a3519f80",
+      "status": "BLOCKED",
+      "peak_sampled_live_runtime_bytes": 7633,
+      "python_peak_rss_bytes": 49053696,
+      "children_peak_rss_bytes": 0,
+      "new_evidence_bytes": 111139,
+      "measurement_limit": "Sampled disk; failures can precede final samples; RSS is per-process high-water, not simultaneous aggregate"
+    }
+  ],
+  "limitations": [
+    "Failure gate did not persist the failing entry path or expected/observed identity pair. The preapproval inventory was still in memory at the refusal. No responsible entry, field, operation, actor or storage provider is established.",
+    "Five requested readiness methods were not executed. No adoption or broader tests ran.",
+    "Sampled peak runtime bytes exclude some subsequent failure diagnostics; retained bytes are a later measurement, not a peak.",
+    "Existing historical runtime was not inspected. Existing cleanup discrepancies remain unresolved.",
+    "Updated source is provisional and unvalidated. Prior readiness modes have not been rerun against the new latched-retention behavior."
+  ],
+  "next_phase": "Preserve revised sources/results; record the precise failing entry, complete expected/observed metadata and preapproval inventory before refusal; validate that evidence path with injected observations in new UUID runs only. Preserve both retained runs. No adoption or broader validation."
+}

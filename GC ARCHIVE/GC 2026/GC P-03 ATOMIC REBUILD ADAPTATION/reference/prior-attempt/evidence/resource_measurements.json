@@ -1,0 +1,13 @@
+{
+  "status": "INCOMPLETE",
+  "pre_execution_capacity_bytes": {
+    "total": 245107195904,
+    "used": 193832189952,
+    "free": 51275005952
+  },
+  "retained_runtime_regular_file_bytes_after_failed_suite": 49366066,
+  "run_count": 51,
+  "synthetic_peak_disk_bytes": null,
+  "synthetic_peak_memory_bytes": null,
+  "limitation": "Peak measurements were not persisted before harness failure. Retained bytes are a postfailure observation, not a peak or production sizing estimate. Captured source bytes and parsed records consumed unmeasured memory; validation copies were retained."
+}

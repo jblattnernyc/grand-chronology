@@ -1,0 +1,2300 @@
+{
+  "status": "BLOCKED: uninjected entry identity change during cleanup approval",
+  "scope": "Retention repair only; first readiness method errored in teardown; no further test executed",
+  "batch": "29486e9f-5b8c-4460-bc0f-d1e7a3519f80",
+  "prior_results_preserved": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/reference/current-state-reconciliation-bf7d2271-70c3-4c20-9b3a-7891655bbbed",
+  "summary": {
+    "tests": 1,
+    "failures": 0,
+    "errors": 1,
+    "skips": 0,
+    "seconds": 0.44319287500002247
+  },
+  "methods": [
+    {
+      "name": "test_cleanup.Cleanup.test_retention_exact_history",
+      "status": "error",
+      "traceback": "Traceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 352, in tearDown\n    if not f.cleaned and not f.retained:f.cleanup()\n                                        ~~~~~~~~~^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 255, in cleanup\n    try:return self._cleanup(inject)\n               ~~~~~~~~~~~~~^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 297, in _cleanup\n    ar.require(ar.identity(now)==v['identity'],'Entry identity changed before deletion approval')\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 41, in require\n    raise Refusal(reason)\natomic_rebuild.Refusal: Entry identity changed before deletion approval\n"
+    }
+  ],
+  "raw_output": "test_retention_exact_history (test_cleanup.Cleanup.test_retention_exact_history) ... ERROR\n\n======================================================================\nERROR: test_retention_exact_history (test_cleanup.Cleanup.test_retention_exact_history)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 352, in tearDown\n    if not f.cleaned and not f.retained:f.cleanup()\n                                        ~~~~~~~~~^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 255, in cleanup\n    try:return self._cleanup(inject)\n               ~~~~~~~~~~~~~^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 297, in _cleanup\n    ar.require(ar.identity(now)==v['identity'],'Entry identity changed before deletion approval')\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 41, in require\n    raise Refusal(reason)\natomic_rebuild.Refusal: Entry identity changed before deletion approval\n\n----------------------------------------------------------------------\nRan 1 test in 0.211s\n\nFAILED (errors=1)\n",
+  "executed_checks": {
+    "pure_history_assertions_reached_event": true,
+    "raw_intent_archive_verified_bytes": 3534,
+    "cleanup_attempts": 0,
+    "new_runs_removed": 0,
+    "new_runs_retained": 2
+  },
+  "retained": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/d2668cc0-c51b-457b-a12e-a2d095f6bdf6",
+      "root_identity": [
+        16777233,
+        72219677
+      ],
+      "state": "preserved_failure",
+      "owner_verified": true,
+      "children": [],
+      "regular_file_bytes": 6696,
+      "entries": [
+        {
+          "path": "RUN_OWNER.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219685",
+            "284",
+            "1789504759024499205",
+            "1789504767278743124"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 284,
+          "sha256": "571e4ab729fb8ebf7da4c8cef0f386ea2ce118f50c7d37a6cf85c45b9f2e4632"
+        },
+        {
+          "path": "boundary_fixtures",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219683",
+            "64",
+            "1789504761000000000",
+            "1789504763457638927"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "catalog",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219681",
+            "64",
+            "1789504761000000000",
+            "1789504763436764208"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "outputs/failure-2feea6df9add4906985d2464ad7d1b52.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219701",
+            "2204",
+            "1789504759535769032",
+            "1789504767302498695"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 2204,
+          "sha256": "6fc0b920da1b0de6fe65658cc6520030ea799140c16b37cd7e2e5962d58122ad"
+        },
+        {
+          "path": "outputs/ownership-13294.jsonl",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219679",
+            "4208",
+            "1789504759535492447",
+            "1789504767271778662"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 4208,
+          "sha256": "a99f745c695bb84378c67a5855a52d05300dd1ee8cc2cd2a3a46812038d60449"
+        },
+        {
+          "path": "outputs",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219678",
+            "128",
+            "1789504766000000000",
+            "1789504767294970271"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "rebuild-runtime",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219682",
+            "64",
+            "1789504761000000000",
+            "1789504763452087724"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "sources",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219680",
+            "64",
+            "1789504761000000000",
+            "1789504763472670775"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "tmp",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219684",
+            "64",
+            "1789504759023468365",
+            "1789504760005657006"
+          ],
+          "mode": 16877,
+          "flags": 0
+        }
+      ]
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/2a204916-d559-41cf-bdeb-b03dd7a3f746",
+      "root_identity": [
+        16777233,
+        72219686
+      ],
+      "state": "preserved_failure",
+      "owner_verified": true,
+      "children": [],
+      "regular_file_bytes": 9955,
+      "entries": [
+        {
+          "path": "RUN_OWNER.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219694",
+            "284",
+            "1789504759136916770",
+            "1789504765645641164"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 284,
+          "sha256": "8938941f9d3435139e616ff3f091a9d19128b91cf61dda71ec58c0742d15b0bc"
+        },
+        {
+          "path": "boundary_fixtures",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219692",
+            "64",
+            "1789504761000000000",
+            "1789504763484959896"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "catalog",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219690",
+            "64",
+            "1789504761000000000",
+            "1789504763454828200"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "outputs/failure-0c7d196a5ddd4e35b13269c8e4185a9e.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219695",
+            "2236",
+            "1789504759219461432",
+            "1789504767274963849"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 2236,
+          "sha256": "3d07666bca51c3d3cb9c9697cbb5e2f09fc673ad8855c54346958a74eefef5a5"
+        },
+        {
+          "path": "outputs/failure-192736fd474842509cb124ac82ea11f0.json",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219702",
+            "2547",
+            "1789504759538716301",
+            "1789504767308729986"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 2547,
+          "sha256": "bb6b0e4470502f599508f9edb6308561ea71fb8b2fcf353c5e44b5ba92211129"
+        },
+        {
+          "path": "outputs/ownership-13294.jsonl",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219688",
+            "4888",
+            "1789504759538523092",
+            "1789504767298365043"
+          ],
+          "mode": 33152,
+          "flags": 64,
+          "bytes": 4888,
+          "sha256": "f79fdb01a6fe3401284b1b2911964536a444de965d2e9d49ede82b52b8069a03"
+        },
+        {
+          "path": "outputs",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219687",
+            "160",
+            "1789504766000000000",
+            "1789504767286170339"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "rebuild-runtime",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219691",
+            "64",
+            "1789504761000000000",
+            "1789504763482328337"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "sources",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219689",
+            "64",
+            "1789504761000000000",
+            "1789504763439916562"
+          ],
+          "mode": 16877,
+          "flags": 0
+        },
+        {
+          "path": "tmp",
+          "identity_decimal_strings": [
+            "16777233",
+            "72219693",
+            "64",
+            "1789504759135705054",
+            "1789504760004094704"
+          ],
+          "mode": 16877,
+          "flags": 0
+        }
+      ]
+    }
+  ],
+  "retained_total_bytes": 16651,
+  "resources": [
+    {
+      "batch": "29486e9f-5b8c-4460-bc0f-d1e7a3519f80",
+      "status": "BLOCKED",
+      "peak_sampled_live_runtime_bytes": 7633,
+      "python_peak_rss_bytes": 49053696,
+      "children_peak_rss_bytes": 0,
+      "new_evidence_bytes": 111139,
+      "measurement_limit": "Sampled disk; failures can precede final samples; RSS is per-process high-water, not simultaneous aggregate"
+    }
+  ],
+  "limitations": [
+    "Failure gate did not persist the failing entry path or expected/observed identity pair. The preapproval inventory was still in memory at the refusal. No responsible entry, field, operation, actor or storage provider is established.",
+    "Five requested readiness methods were not executed. No adoption or broader tests ran.",
+    "Sampled peak runtime bytes exclude some subsequent failure diagnostics; retained bytes are a later measurement, not a peak.",
+    "Existing historical runtime was not inspected. Existing cleanup discrepancies remain unresolved.",
+    "Updated source is provisional and unvalidated. Prior readiness modes have not been rerun against the new latched-retention behavior."
+  ],
+  "next_phase": "Preserve revised sources/results; record the precise failing entry, complete expected/observed metadata and preapproval inventory before refusal; validate that evidence path with injected observations in new UUID runs only. Preserve both retained runs. No adoption or broader validation.",
+  "cleanup_diagnostics_2026_09_15": {
+    "status": "BLOCKED",
+    "preservation_package": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/reference/pre-cleanup-diagnostics-84a18414-b517-4541-96c4-5b7326075dae",
+    "preservation_files": 28,
+    "preservation_bytes": 78700909,
+    "preservation_inventory_sha256": "f6639f6dc250ffbeadfe50c595636c82033816f2dbfc18fd1787a8cb4a1419ea",
+    "batches": [
+      {
+        "batch": "3d21dfed-28b9-4397-87c2-45daa6ebcaf6",
+        "status": "PASSED_WITH_EXPECTED_RETENTION",
+        "summary": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "seconds": 0.400879166998493
+        },
+        "methods": [
+          {
+            "name": "test_cleanup.Cleanup.test_cleanup_precise_refusal_observation",
+            "status": "passed"
+          }
+        ]
+      },
+      {
+        "batch": "6f7ffcf0-26a4-4d98-9a01-57b9d9d89dad",
+        "status": "BLOCKED",
+        "summary": {
+          "tests": 5,
+          "failures": 0,
+          "errors": 1,
+          "skips": 0,
+          "seconds": 4.238538916000834
+        },
+        "methods": [
+          {
+            "name": "test_cleanup.Cleanup.test_retention_exact_history",
+            "status": "passed"
+          },
+          {
+            "name": "test_cleanup.Cleanup.test_retention_pass_with_injected_transition",
+            "status": "passed"
+          },
+          {
+            "name": "test_cleanup.Cleanup.test_retention_evidence_failure",
+            "status": "passed"
+          },
+          {
+            "name": "test_cleanup.Cleanup.test_retention_child_exit_refusal",
+            "status": "passed"
+          },
+          {
+            "name": "test_cleanup.Cleanup.test_retention_raw_cleanup",
+            "status": "error",
+            "traceback": "Traceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_cleanup.py\", line 276, in test_retention_raw_cleanup\n    f.cleanup();self.assertTrue(f.cleaned);self.assertFalse(f.path.exists())\n    ~~~~~~~~~^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 299, in cleanup\n    try:return self._cleanup(inject)\n               ~~~~~~~~~~~~~^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 341, in _cleanup\n    archive=preserve_raw_diagnostics(self,entries)\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 153, in preserve_raw_diagnostics\n    ar.require(ar.identity(info)==entry['identity'] and ar.digest(raw)==entry['sha256'],'Diagnostic changed before preservation')\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 41, in require\n    raise Refusal(reason)\natomic_rebuild.Refusal: Diagnostic changed before preservation\n"
+          }
+        ]
+      }
+    ],
+    "retained_new_runs": [
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/1820d326-a97a-48ae-9f1d-43392f6abb2b",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3c457ff9-902b-4b90-a7f0-54b250f11f77",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/77b7a972-9c58-444a-91a1-4a60aab856d2",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/4e5bfc9a-83e6-484b-b15a-7c98857bab42",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/477feee5-f789-4893-91ec-647793101987"
+    ],
+    "independently_removed_new_runs": [
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3523491f-dec3-49cc-8560-2cf8d4541f63",
+      "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/42f05508-c7ac-4a72-b254-e00bd7f8fec4"
+    ],
+    "resources": [
+      {
+        "batch": "3d21dfed-28b9-4397-87c2-45daa6ebcaf6",
+        "synthetic_only": true,
+        "peak_sampled_live_runtime_bytes": 16483,
+        "python_peak_rss_bytes": 49332224,
+        "children_peak_rss_bytes": 17039360,
+        "new_evidence_bytes": 112740,
+        "method": "macOS getrusage; disk sampled at coordinator hooks, test boundaries and cleanup; intermediate peaks may be higher",
+        "historical_runtime": "not inspected or included",
+        "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+      },
+      {
+        "batch": "6f7ffcf0-26a4-4d98-9a01-57b9d9d89dad",
+        "status": "BLOCKED",
+        "peak_sampled_live_runtime_bytes": 82220,
+        "python_peak_rss_bytes": 50167808,
+        "children_peak_rss_bytes": 16973824,
+        "new_evidence_bytes": 1300831,
+        "measurement_limit": "Sampled disk; failures can precede final samples; RSS is per-process high-water, not simultaneous aggregate"
+      }
+    ],
+    "historical_runtime": "Uninspected and unchanged by this phase",
+    "stop": "Uninjected Diagnostic changed before preservation refusal in fifth retention test; sixth not executed",
+    "diagnostic_limitation": "Raw-preservation comparator still uses a generic refusal. Exact failure-time observed tuple was not recorded; saved before/later inventories permit bounded comparison but not cause attribution.",
+    "next_phase": "Preserve this attempt; authorize repair of precise diagnostics at raw-preservation and remaining cleanup refusal boundaries, with injected-observation and recording-failure checks only. Preserve all retained runs. Do not authorize another adoption or broader-validation run.",
+    "precision": "Python integers throughout; no binary64 timestamp conversion",
+    "differences": [
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a/RUN_OWNER.json",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags"
+        ],
+        "expected": {
+          "path": "RUN_OWNER.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801419077000,
+          "monotonic_ns": 12689865902333,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221730,
+            284,
+            1789505801346785517,
+            1789505801346785517
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221730,
+              284,
+              1789505801346785517,
+              1789505801346785517
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "2c7dda63a964e227ed76a72d9d486b84a753402dc01e20208a582299c2aeb586",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221730,
+              284,
+              1789505801346785517,
+              1789505801346785517
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221730,
+              284,
+              1789505801346785517,
+              1789505801346785517
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "RUN_OWNER.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805240062000,
+          "monotonic_ns": 12693686864166,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221730,
+            284,
+            1789505801346785517,
+            1789505801499463301
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221730,
+              284,
+              1789505801346785517,
+              1789505801499463301
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "2c7dda63a964e227ed76a72d9d486b84a753402dc01e20208a582299c2aeb586",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221730,
+              284,
+              1789505801346785517,
+              1789505801499463301
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221730,
+              284,
+              1789505801346785517,
+              1789505801499463301
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a/outputs",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "nlink"
+        ],
+        "expected": {
+          "path": "outputs",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801419368000,
+          "monotonic_ns": 12689866193833,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221723,
+            192,
+            1789505801410945375,
+            1789505801410945375
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 6,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221723,
+              192,
+              1789505801410945375,
+              1789505801410945375
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 6,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805240311000,
+          "monotonic_ns": 12693687113125,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221723,
+            256,
+            1789505804912456152,
+            1789505804912456152
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 8,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221723,
+              256,
+              1789505804912456152,
+              1789505804912456152
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 8,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a/outputs/diagnostic-1f04129a26564ad0ba8e0f3b47cac774.json",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags"
+        ],
+        "expected": {
+          "path": "outputs/diagnostic-1f04129a26564ad0ba8e0f3b47cac774.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801419453000,
+          "monotonic_ns": 12689866278833,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221733,
+            929,
+            1789505801401529316,
+            1789505801402243487
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221733,
+              929,
+              1789505801401529316,
+              1789505801402243487
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "5bf353607636b5245549e3674b73bdb7f6ef7a97aeea4ab85408b6cd119891a9",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221733,
+              929,
+              1789505801401529316,
+              1789505801402243487
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221733,
+              929,
+              1789505801401529316,
+              1789505801402243487
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs/diagnostic-1f04129a26564ad0ba8e0f3b47cac774.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805240388000,
+          "monotonic_ns": 12693687190041,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221733,
+            929,
+            1789505801401529316,
+            1789505801503612035
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221733,
+              929,
+              1789505801401529316,
+              1789505801503612035
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "5bf353607636b5245549e3674b73bdb7f6ef7a97aeea4ab85408b6cd119891a9",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221733,
+              929,
+              1789505801401529316,
+              1789505801503612035
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221733,
+              929,
+              1789505801401529316,
+              1789505801503612035
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a/outputs/diagnostic-3427118acc2944eb888b411d30845038.json",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags"
+        ],
+        "expected": {
+          "path": "outputs/diagnostic-3427118acc2944eb888b411d30845038.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801419545000,
+          "monotonic_ns": 12689866370166,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221735,
+            1638,
+            1789505801410225662,
+            1789505801410945375
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221735,
+              1638,
+              1789505801410225662,
+              1789505801410945375
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "7abc4281a46aafd4b5fa0ea9efce904c543acd3cafa6aa5fb1562c02e1d19016",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221735,
+              1638,
+              1789505801410225662,
+              1789505801410945375
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221735,
+              1638,
+              1789505801410225662,
+              1789505801410945375
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs/diagnostic-3427118acc2944eb888b411d30845038.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805240495000,
+          "monotonic_ns": 12693687296708,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221735,
+            1638,
+            1789505801410225662,
+            1789505801516548741
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221735,
+              1638,
+              1789505801410225662,
+              1789505801516548741
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "7abc4281a46aafd4b5fa0ea9efce904c543acd3cafa6aa5fb1562c02e1d19016",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221735,
+              1638,
+              1789505801410225662,
+              1789505801516548741
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221735,
+              1638,
+              1789505801410225662,
+              1789505801516548741
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a/outputs/diagnostic-5dd2e1c67a2f4fa79f2ca0fd67047fbb.json",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags"
+        ],
+        "expected": {
+          "path": "outputs/diagnostic-5dd2e1c67a2f4fa79f2ca0fd67047fbb.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801419633000,
+          "monotonic_ns": 12689866458083,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221734,
+            1161,
+            1789505801406069011,
+            1789505801406838516
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221734,
+              1161,
+              1789505801406069011,
+              1789505801406838516
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "2ccde3b4288baeedb1b9b253e2bf23dc729815da4cf370fd882aaa289e76c236",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221734,
+              1161,
+              1789505801406069011,
+              1789505801406838516
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221734,
+              1161,
+              1789505801406069011,
+              1789505801406838516
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs/diagnostic-5dd2e1c67a2f4fa79f2ca0fd67047fbb.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805240585000,
+          "monotonic_ns": 12693687386791,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221734,
+            1161,
+            1789505801406069011,
+            1789505801510725246
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221734,
+              1161,
+              1789505801406069011,
+              1789505801510725246
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "2ccde3b4288baeedb1b9b253e2bf23dc729815da4cf370fd882aaa289e76c236",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221734,
+              1161,
+              1789505801406069011,
+              1789505801510725246
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221734,
+              1161,
+              1789505801406069011,
+              1789505801510725246
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a/outputs/ownership-14248.jsonl",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags",
+          "sha256"
+        ],
+        "expected": {
+          "path": "outputs/ownership-14248.jsonl",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801419720000,
+          "monotonic_ns": 12689866545416,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221724,
+            10770,
+            1789505801410513539,
+            1789505801410513539
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221724,
+              10770,
+              1789505801410513539,
+              1789505801410513539
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "03082698d99b157881067c2f806e55153fcb2a4a5975678fbf313278e283e3e5",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221724,
+              10770,
+              1789505801410513539,
+              1789505801410513539
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221724,
+              10770,
+              1789505801410513539,
+              1789505801410513539
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs/ownership-14248.jsonl",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805241272000,
+          "monotonic_ns": 12693688073625,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221724,
+            12124,
+            1789505804912366777,
+            1789505804912366777
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221724,
+              12124,
+              1789505804912366777,
+              1789505804912366777
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "7956c3e5ba84e70d668a724aeb1e892d0493e2b8283cfb6640e761e002e54e22",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221724,
+              12124,
+              1789505804912366777,
+              1789505804912366777
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221724,
+              12124,
+              1789505804912366777,
+              1789505804912366777
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "content difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5f553c7f-a91a-4f20-a86c-d344e329569a/tmp",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity"
+        ],
+        "expected": {
+          "path": "tmp",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801420538000,
+          "monotonic_ns": 12689867363875,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221729,
+            64,
+            1789505801410945416,
+            1789505801410945416
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 2,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221729,
+              64,
+              1789505801410945416,
+              1789505801410945416
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 2,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "tmp",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805241881000,
+          "monotonic_ns": 12693688683166,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221729,
+            64,
+            1789505801410945416,
+            1789505802217056231
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 2,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221729,
+              64,
+              1789505801410945416,
+              1789505802217056231
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 2,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/77b7a972-9c58-444a-91a1-4a60aab856d2/RUN_OWNER.json",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags"
+        ],
+        "expected": {
+          "path": "RUN_OWNER.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801677795000,
+          "monotonic_ns": 12690124619708,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221749,
+            284,
+            1789505801615957319,
+            1789505801615957319
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221749,
+              284,
+              1789505801615957319,
+              1789505801615957319
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "2a22f9afe9ffb151b2ed1b0f18c2925ca27a7a3c7bc80b4009f23691b8c85dc4",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221749,
+              284,
+              1789505801615957319,
+              1789505801615957319
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221749,
+              284,
+              1789505801615957319,
+              1789505801615957319
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "RUN_OWNER.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805243330000,
+          "monotonic_ns": 12693690131458,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221749,
+            284,
+            1789505801615957319,
+            1789505801710388157
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221749,
+              284,
+              1789505801615957319,
+              1789505801710388157
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "2a22f9afe9ffb151b2ed1b0f18c2925ca27a7a3c7bc80b4009f23691b8c85dc4",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221749,
+              284,
+              1789505801615957319,
+              1789505801710388157
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221749,
+              284,
+              1789505801615957319,
+              1789505801710388157
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/77b7a972-9c58-444a-91a1-4a60aab856d2/outputs",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "nlink"
+        ],
+        "expected": {
+          "path": "outputs",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801678097000,
+          "monotonic_ns": 12690124920458,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221742,
+            96,
+            1789505801613222802,
+            1789505801613222802
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 3,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221742,
+              96,
+              1789505801613222802,
+              1789505801613222802
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 3,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805243652000,
+          "monotonic_ns": 12693690453708,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221742,
+            160,
+            1789505804915539713,
+            1789505804915539713
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 5,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221742,
+              160,
+              1789505804915539713,
+              1789505804915539713
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 5,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/77b7a972-9c58-444a-91a1-4a60aab856d2/outputs/ownership-14248.jsonl",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags",
+          "sha256"
+        ],
+        "expected": {
+          "path": "outputs/ownership-14248.jsonl",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801678184000,
+          "monotonic_ns": 12690125008166,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221743,
+            3537,
+            1789505801615776651,
+            1789505801615776651
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221743,
+              3537,
+              1789505801615776651,
+              1789505801615776651
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "c6404470a12e1cbb3f7ea2dc7591821ce62ce9d16c850138e8029b3b142489dd",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221743,
+              3537,
+              1789505801615776651,
+              1789505801615776651
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221743,
+              3537,
+              1789505801615776651,
+              1789505801615776651
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs/ownership-14248.jsonl",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805244510000,
+          "monotonic_ns": 12693691311333,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221743,
+            4891,
+            1789505804915421587,
+            1789505804915421587
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221743,
+              4891,
+              1789505804915421587,
+              1789505804915421587
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "9ac8e155ba1906efee67f0d02e400ceeae60e4e1de87cc86713ad9bb2352945c",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221743,
+              4891,
+              1789505804915421587,
+              1789505804915421587
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221743,
+              4891,
+              1789505804915421587,
+              1789505804915421587
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "content difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/77b7a972-9c58-444a-91a1-4a60aab856d2/tmp",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity"
+        ],
+        "expected": {
+          "path": "tmp",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505801678901000,
+          "monotonic_ns": 12690125725250,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221748,
+            64,
+            1789505801614571894,
+            1789505801614607186
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 2,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221748,
+              64,
+              1789505801614571894,
+              1789505801614607186
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 2,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "tmp",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805245087000,
+          "monotonic_ns": 12693691888458,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221748,
+            64,
+            1789505801614571894,
+            1789505802219265453
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 2,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221748,
+              64,
+              1789505801614571894,
+              1789505802219265453
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 2,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/477feee5-f789-4893-91ec-647793101987/outputs",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "nlink"
+        ],
+        "expected": {
+          "path": "outputs",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505804821077000,
+          "monotonic_ns": 12693267881500,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221845,
+            160,
+            1789505804763383973,
+            1789505804763383973
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 5,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221845,
+              160,
+              1789505804763383973,
+              1789505804763383973
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 5,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805249767000,
+          "monotonic_ns": 12693696568666,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221845,
+            224,
+            1789505804921467375,
+            1789505804921467375
+          ],
+          "mode": 16384,
+          "permissions": 493,
+          "flags": 0,
+          "nlink": 7,
+          "uid": 501,
+          "gid": 20,
+          "end": {
+            "identity": [
+              16777233,
+              72221845,
+              224,
+              1789505804921467375,
+              1789505804921467375
+            ],
+            "mode": 16384,
+            "permissions": 493,
+            "flags": 0,
+            "nlink": 7,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/477feee5-f789-4893-91ec-647793101987/outputs/diagnostic-8929edcb1e3645dd9b92e3f6d0c7381c.json",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags"
+        ],
+        "expected": {
+          "path": "outputs/diagnostic-8929edcb1e3645dd9b92e3f6d0c7381c.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505804821253000,
+          "monotonic_ns": 12693268057291,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221856,
+            778,
+            1789505804762764469,
+            1789505804763383973
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221856,
+              778,
+              1789505804762764469,
+              1789505804763383973
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "d9a29fc3369cfb4e109c7364a13f49579b6681cda20c0ea187867a3dcf8738f2",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221856,
+              778,
+              1789505804762764469,
+              1789505804763383973
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221856,
+              778,
+              1789505804762764469,
+              1789505804763383973
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs/diagnostic-8929edcb1e3645dd9b92e3f6d0c7381c.json",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805249930000,
+          "monotonic_ns": 12693696731791,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221856,
+            778,
+            1789505804762764469,
+            1789505804832737739
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221856,
+              778,
+              1789505804762764469,
+              1789505804832737739
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "d9a29fc3369cfb4e109c7364a13f49579b6681cda20c0ea187867a3dcf8738f2",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221856,
+              778,
+              1789505804762764469,
+              1789505804832737739
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221856,
+              778,
+              1789505804762764469,
+              1789505804832737739
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/477feee5-f789-4893-91ec-647793101987/outputs/ownership-14248.jsonl",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags",
+          "sha256"
+        ],
+        "expected": {
+          "path": "outputs/ownership-14248.jsonl",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505804821342000,
+          "monotonic_ns": 12693268146708,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221846,
+            9529,
+            1789505804763028429,
+            1789505804763028429
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221846,
+              9529,
+              1789505804763028429,
+              1789505804763028429
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "950f90c139237cc58a0bf48c12a34f65ce1a00fd37ada06c1a3d013f64eb42e0",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221846,
+              9529,
+              1789505804763028429,
+              1789505804763028429
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221846,
+              9529,
+              1789505804763028429,
+              1789505804763028429
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "outputs/ownership-14248.jsonl",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805250600000,
+          "monotonic_ns": 12693697401541,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221846,
+            10883,
+            1789505804921399041,
+            1789505804921399041
+          ],
+          "mode": 32768,
+          "permissions": 384,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221846,
+              10883,
+              1789505804921399041,
+              1789505804921399041
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "87312904ce306168fb9fe4d784fd64ca465e56884b888af50996f6e8d3c491f4",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221846,
+              10883,
+              1789505804921399041,
+              1789505804921399041
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221846,
+              10883,
+              1789505804921399041,
+              1789505804921399041
+            ],
+            "mode": 32768,
+            "permissions": 384,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "content difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      },
+      {
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/477feee5-f789-4893-91ec-647793101987/tmp/probe.txt",
+        "comparison": "preapproval inventory versus later failure inventory; not the unrecorded failing observation",
+        "changed_fields": [
+          "identity",
+          "flags"
+        ],
+        "expected": {
+          "path": "tmp/probe.txt",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505804822349000,
+          "monotonic_ns": 12693269152916,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221854,
+            27,
+            1789505804761724088,
+            1789505804761724088
+          ],
+          "mode": 32768,
+          "permissions": 420,
+          "flags": 0,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221854,
+              27,
+              1789505804761724088,
+              1789505804761724088
+            ],
+            "mode": 32768,
+            "permissions": 420,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "823ef6c309ef662dda95abc6d441d76d69349bc30b73d3a15ec0ed85d942dbe5",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221854,
+              27,
+              1789505804761724088,
+              1789505804761724088
+            ],
+            "mode": 32768,
+            "permissions": 420,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221854,
+              27,
+              1789505804761724088,
+              1789505804761724088
+            ],
+            "mode": 32768,
+            "permissions": 420,
+            "flags": 0,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "observed": {
+          "path": "tmp/probe.txt",
+          "phase": "inventory_capture",
+          "wall_time_ns": 1789505805251257000,
+          "monotonic_ns": 12693698058333,
+          "pid": 14248,
+          "thread_id": 8286125952,
+          "identity": [
+            16777233,
+            72221854,
+            27,
+            1789505804761724088,
+            1789505804827412789
+          ],
+          "mode": 32768,
+          "permissions": 420,
+          "flags": 64,
+          "nlink": 1,
+          "uid": 501,
+          "gid": 20,
+          "opened": {
+            "identity": [
+              16777233,
+              72221854,
+              27,
+              1789505804761724088,
+              1789505804827412789
+            ],
+            "mode": 32768,
+            "permissions": 420,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "sha256": "823ef6c309ef662dda95abc6d441d76d69349bc30b73d3a15ec0ed85d942dbe5",
+          "read_end": {
+            "identity": [
+              16777233,
+              72221854,
+              27,
+              1789505804761724088,
+              1789505804827412789
+            ],
+            "mode": 32768,
+            "permissions": 420,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "end": {
+            "identity": [
+              16777233,
+              72221854,
+              27,
+              1789505804761724088,
+              1789505804827412789
+            ],
+            "mode": 32768,
+            "permissions": 420,
+            "flags": 64,
+            "nlink": 1,
+            "uid": 501,
+            "gid": 20
+          },
+          "stable": true
+        },
+        "classification": "metadata-only difference",
+        "interpretation": "Output-directory and intent-journal changes are consistent with subsequent failure recording; other metadata-only transitions remain unexplained. No authorship or cause established."
+      }
+    ]
+  }
+}

@@ -1,0 +1,300 @@
+{
+  "status": "BLOCKED: unexplained source ctime/flag transitions detected during postrun evidence review",
+  "scope": "Instrumented readiness and one adoption test only",
+  "raw_history": "Earlier evidence frames and reference/pre-instrumented-diagnosis remain unchanged",
+  "batches": [
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "summary": {
+        "tests": 5,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "seconds": 2.6098375420001503
+      },
+      "methods": [
+        {
+          "name": "test_cleanup.Cleanup.test_instrumented_atomic_records",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_instrumented_source_observations",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_failure_retention",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_persistent_evidence_and_registered_child_readiness",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "batch": "8ba50253-2fb0-41f3-9ad2-4a3bf80dc1e2",
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "seconds": 1.143788792000123
+      },
+      "methods": [
+        {
+          "name": "test_initialization.Initialization.test_legacy_adoption_preserves_bytes",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "source_transitions": [
+    {
+      "batch": "8ba50253-2fb0-41f3-9ad2-4a3bf80dc1e2",
+      "run": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/17d583db-7a2e-4804-9a59-c97f3db16b42",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/17d583db-7a2e-4804-9a59-c97f3db16b42/sources/GC GPT-4/GC TEST/legacy.txt",
+      "sequence": 13,
+      "phase": "initial_verified",
+      "wall_time_ns": 1789486869905657000,
+      "before": {
+        "identity": [
+          16777233,
+          72187133,
+          65,
+          1789486869752740600,
+          1789486869752740600
+        ],
+        "read_identity": [
+          16777233,
+          72187133,
+          65,
+          1789486869752740600,
+          1789486869752740600
+        ],
+        "end_identity": [
+          16777233,
+          72187133,
+          65,
+          1789486869752740600,
+          1789486869752740600
+        ],
+        "sha256": "4af9fe23381ca76c53cb507bca63ea2b7cf77b4514974923b40a0bb2720dbb7d",
+        "mode": 420,
+        "flags": 0,
+        "uid": 501,
+        "gid": 20,
+        "nlink": 1,
+        "xattrs": {
+          "com.apple.provenance": {
+            "bytes": 11,
+            "sha256": "ef741dd3b226f905a0da737e11a1c40104fdbe077e45ed7daeb3b475c6fffa8e",
+            "hex": "010200801ecf2ccb5df298"
+          }
+        },
+        "stable_identity": true
+      },
+      "after": {
+        "identity": [
+          16777233,
+          72187133,
+          65,
+          1789486869752740600,
+          1789486869844117200
+        ],
+        "read_identity": [
+          16777233,
+          72187133,
+          65,
+          1789486869752740600,
+          1789486869844117200
+        ],
+        "end_identity": [
+          16777233,
+          72187133,
+          65,
+          1789486869752740600,
+          1789486869844117200
+        ],
+        "sha256": "4af9fe23381ca76c53cb507bca63ea2b7cf77b4514974923b40a0bb2720dbb7d",
+        "mode": 420,
+        "flags": 64,
+        "uid": 501,
+        "gid": 20,
+        "nlink": 1,
+        "xattrs": {
+          "com.apple.provenance": {
+            "bytes": 11,
+            "sha256": "ef741dd3b226f905a0da737e11a1c40104fdbe077e45ed7daeb3b475c6fffa8e",
+            "hex": "010200801ecf2ccb5df298"
+          }
+        },
+        "stable_identity": true
+      }
+    },
+    {
+      "batch": "8ba50253-2fb0-41f3-9ad2-4a3bf80dc1e2",
+      "run": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/17d583db-7a2e-4804-9a59-c97f3db16b42",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/17d583db-7a2e-4804-9a59-c97f3db16b42/sources/GC GPT-5.6/GC TEST/synthetic.md",
+      "sequence": 14,
+      "phase": "initial_verified",
+      "wall_time_ns": 1789486869914284000,
+      "before": {
+        "identity": [
+          16777233,
+          72187128,
+          115,
+          1789486869739851300,
+          1789486869739851300
+        ],
+        "read_identity": [
+          16777233,
+          72187128,
+          115,
+          1789486869739851300,
+          1789486869739851300
+        ],
+        "end_identity": [
+          16777233,
+          72187128,
+          115,
+          1789486869739851300,
+          1789486869739851300
+        ],
+        "sha256": "005a804db8ae56f1ccae521481d223c5e72a1fb7c8020d80c7ef0c52899b58ea",
+        "mode": 420,
+        "flags": 0,
+        "uid": 501,
+        "gid": 20,
+        "nlink": 1,
+        "xattrs": {
+          "com.apple.provenance": {
+            "bytes": 11,
+            "sha256": "ef741dd3b226f905a0da737e11a1c40104fdbe077e45ed7daeb3b475c6fffa8e",
+            "hex": "010200801ecf2ccb5df298"
+          }
+        },
+        "stable_identity": true
+      },
+      "after": {
+        "identity": [
+          16777233,
+          72187128,
+          115,
+          1789486869739851300,
+          1789486869826174000
+        ],
+        "read_identity": [
+          16777233,
+          72187128,
+          115,
+          1789486869739851300,
+          1789486869826174000
+        ],
+        "end_identity": [
+          16777233,
+          72187128,
+          115,
+          1789486869739851300,
+          1789486869826174000
+        ],
+        "sha256": "005a804db8ae56f1ccae521481d223c5e72a1fb7c8020d80c7ef0c52899b58ea",
+        "mode": 420,
+        "flags": 64,
+        "uid": 501,
+        "gid": 20,
+        "nlink": 1,
+        "xattrs": {
+          "com.apple.provenance": {
+            "bytes": 11,
+            "sha256": "ef741dd3b226f905a0da737e11a1c40104fdbe077e45ed7daeb3b475c6fffa8e",
+            "hex": "010200801ecf2ccb5df298"
+          }
+        },
+        "stable_identity": true
+      }
+    }
+  ],
+  "cause_established": false,
+  "interpretation": "Same source bytes, device/inode/size/mtime/permissions/xattrs; flags changed 0 to 64 with ctime. Association does not establish actor or cause.",
+  "retention_gap": "Test succeeded and automatic cleanup completed before postrun comparison found cross-snapshot transitions. Eight runs are absent. Diagnostic payloads were retained; raw write-intent journal contents were not copied before deletion.",
+  "cleanup": [
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/2974fd98-23ab-4996-83e9-36c68465fbbc",
+      "absent": true,
+      "verifier_pid": 6956
+    },
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/ff6aca8f-1403-4ef3-bb46-515bc295b084",
+      "absent": true,
+      "verifier_pid": 6956
+    },
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a85d8b36-b271-45c0-b6ad-ee042712eaaa",
+      "absent": true,
+      "verifier_pid": 6956
+    },
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/7f72be88-4c41-4d8f-8666-261324b03c0f",
+      "absent": true,
+      "verifier_pid": 6956
+    },
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/c26c3148-4ed1-43ae-ba47-c3d405fba7fe",
+      "absent": true,
+      "verifier_pid": 6956
+    },
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/69f725c5-b5b9-433e-a584-033cf38d9021",
+      "absent": true,
+      "verifier_pid": 6956
+    },
+    {
+      "batch": "8ba50253-2fb0-41f3-9ad2-4a3bf80dc1e2",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/e6bb90c8-fe8a-4296-a005-02dda06eaf19",
+      "absent": true,
+      "verifier_pid": 6956
+    },
+    {
+      "batch": "8ba50253-2fb0-41f3-9ad2-4a3bf80dc1e2",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/17d583db-7a2e-4804-9a59-c97f3db16b42",
+      "absent": true,
+      "verifier_pid": 6956
+    }
+  ],
+  "resources": [
+    {
+      "batch": "b56dbd6c-bf7f-45c2-8aea-e70c893c3a21",
+      "synthetic_only": true,
+      "peak_sampled_live_runtime_bytes": 29451,
+      "python_peak_rss_bytes": 47906816,
+      "children_peak_rss_bytes": 39665664,
+      "new_evidence_bytes": 1325293,
+      "method": "macOS getrusage; disk sampled at coordinator hooks, test boundaries and cleanup; intermediate peaks may be higher",
+      "historical_runtime": "not inspected or included",
+      "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+    },
+    {
+      "batch": "8ba50253-2fb0-41f3-9ad2-4a3bf80dc1e2",
+      "synthetic_only": true,
+      "peak_sampled_live_runtime_bytes": 2038874,
+      "python_peak_rss_bytes": 50708480,
+      "children_peak_rss_bytes": 17072128,
+      "new_evidence_bytes": 231195,
+      "method": "macOS getrusage; disk sampled at coordinator hooks, test boundaries and cleanup; intermediate peaks may be higher",
+      "historical_runtime": "not inspected or included",
+      "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+    }
+  ],
+  "historical_runtime": "Not enumerated, inspected, reused, or modified in this phase",
+  "next_phase": "Repair full-lifetime source-transition detection and precleanup raw intent retention; verify using deliberately injected metadata observations without changing source metadata. No adoption rerun or broader suite until those repairs pass and owner authorizes continuation."
+}

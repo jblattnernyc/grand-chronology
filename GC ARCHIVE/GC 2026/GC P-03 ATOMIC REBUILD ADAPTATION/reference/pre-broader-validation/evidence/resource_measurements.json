@@ -1,0 +1,27 @@
+{
+  "status": "INCOMPLETE FULL-SUITE MEASUREMENTS",
+  "readiness_batch_measurement": {
+    "batch": "52bfc0bf-cf4b-44d1-aba5-27e0288b6907",
+    "synthetic_only": true,
+    "peak_sampled_live_runtime_bytes": 521475,
+    "python_peak_rss_bytes": 40599552,
+    "children_peak_rss_bytes": 17055744,
+    "method": "macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher",
+    "historical_runtime": "not inspected or included",
+    "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+  },
+  "full_suite_peak_disk_bytes": null,
+  "full_suite_peak_memory_bytes": null,
+  "limitations": [
+    "The failed suite returned before saving peak measurements.",
+    "Readiness disk value is sampled, not an exact instantaneous peak.",
+    "Evidence-file disk growth is not included in runtime-only sampling.",
+    "Same-filesystem recovery is not independent backup; production storage and power-loss durability are unresolved."
+  ]
+}
+
+{"format":"P03_DIAGNOSTIC_FRAME_V1","sha256":"004c569db46cdde8a92a94208149d33eb66b5fa7431ddfe58fdaaa0defd99a98","payload":{"batch":"502601c3-6876-4705-a530-4fb1efce9930","synthetic_only":true,"peak_sampled_live_runtime_bytes":6614,"python_peak_rss_bytes":3594190848,"children_peak_rss_bytes":81788928,"method":"macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher","historical_runtime":"not inspected or included","coexistence":"Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."}}
+
+{"format":"P03_DIAGNOSTIC_FRAME_V2","sha256":"1b43a934b9bfe288bd6d3b8322ff223e2350b0ea4ea64e807d76d297fecfff78","payload":{"batch":"f374118d-a701-4c09-aa7a-7b98f325efa1","synthetic_only":true,"peak_sampled_live_runtime_bytes":17309,"python_peak_rss_bytes":46530560,"children_peak_rss_bytes":39747584,"method":"macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher","historical_runtime":"not inspected or included","coexistence":"Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."}}
+
+{"format":"P03_DIAGNOSTIC_FRAME_V2","sha256":"52b2d14536e29f305746370c32c3ab00368aa6ae8b928ea43dfbc17d9eded5e1","payload":{"batch":"16a56595-131a-4229-b1de-61501e04877b","synthetic_only":true,"peak_sampled_live_runtime_bytes":1956914,"python_peak_rss_bytes":50331648,"children_peak_rss_bytes":17072128,"method":"macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher","historical_runtime":"not inspected or included","coexistence":"Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."}}

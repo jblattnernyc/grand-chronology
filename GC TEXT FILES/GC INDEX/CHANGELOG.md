@@ -6,6 +6,11 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### Fixed P-03 Historical File Size Exception
+
+- 2026-09-16: Added the owner-approved seven-file path, byte-count, and SHA-256 exception to the active Git scope safeguard. Each indexed exception requires independently matching working-tree and staged-blob content; missing, changed, symbolic-link, conflicted, or unverifiable inputs fail closed. The ordinary 25 MiB default and all other safeguards remain in force.
+- Added focused synthetic tests with mocked Git responses and documented the exception in the README. This work is separate from the pending P-04 wording-only repairs. No archived evidence, P-03 executable code, database, schema, extraction rules, or publication hooks were changed; no staging, commit, push, or index rebuild is part of this change.
+
 ### Added
 
 - 2026-09-01: Added regression coverage for active root-level GC project-workspace exclusion, valid year-based archive accession paths, archive dependency and build-product rejection, case-only tracked-path collisions, archive symbolic links, and embedded Git repositories.

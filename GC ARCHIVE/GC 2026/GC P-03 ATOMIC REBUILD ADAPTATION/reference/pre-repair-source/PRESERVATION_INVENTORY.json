@@ -1,0 +1,29 @@
+{
+  "scope": "Four pre-repair sources; this inventory excludes itself",
+  "files": [
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py",
+      "preserved_path": "reference/pre-repair-source/implementation/atomic_rebuild.py",
+      "bytes": 39958,
+      "sha256": "ae54b351d2bb83e8ba5ae532afa441f9f3d6a2eaa4ee465b1eea395919b7c48d"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py",
+      "preserved_path": "reference/pre-repair-source/tests/fixture_factory.py",
+      "bytes": 14343,
+      "sha256": "b9e5c8185388e4570d9a86efdee1999cb08775055d4837596c20d3fbaf8aa99a"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_cleanup.py",
+      "preserved_path": "reference/pre-repair-source/tests/test_cleanup.py",
+      "bytes": 5705,
+      "sha256": "4e861e115724d5f63285a49f424abc439e6bd0c953b108575cfdfd60827ce3c2"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_compatibility.py",
+      "preserved_path": "reference/pre-repair-source/tests/test_compatibility.py",
+      "bytes": 3610,
+      "sha256": "f553a1a1fc968c2d240e6df374f847fc80b0ec18c29be181a9cb91e557acbbda"
+    }
+  ]
+}

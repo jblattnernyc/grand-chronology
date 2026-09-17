@@ -1,0 +1,310 @@
+--- reference/pre-repair-source/implementation/atomic_rebuild.py
++++ implementation/atomic_rebuild.py
+@@ -92,43 +92,102 @@
+         os.close(fd)
+ 
+ 
+-EVIDENCE_FORMAT='P03_DIAGNOSTIC_FRAME_V1'
++EVIDENCE_FORMAT='P03_DIAGNOSTIC_FRAME_V2'
++_EVIDENCE_CACHE={}
++MAX_FRAME_BYTES=2*1024*1024
++MAX_NEW_EVIDENCE_BYTES=16*1024*1024
++_NEW_EVIDENCE_BYTES=0
+ 
+ def evidence_frame(value):
+     payload=json.dumps(value,sort_keys=True,separators=(',',':'))
+-    return (json.dumps({'format':EVIDENCE_FORMAT,'sha256':digest(payload.encode()),'payload':value},separators=(',',':'))+'\n').encode()
++    result=(json.dumps({'format':EVIDENCE_FORMAT,'sha256':digest(payload.encode()),'payload':value},separators=(',',':'))+'\n').encode()
++    require(len(result)<=MAX_FRAME_BYTES,'Synthetic evidence frame budget exceeded')
++    return result
++
++def _signature(info):return (info.st_dev,info.st_ino,info.st_size,info.st_mtime_ns,info.st_ctime_ns)
++
++def _frame_value(record):
++    require(isinstance(record,dict) and set(record)=={'format','sha256','payload'} and record['format'] in {'P03_DIAGNOSTIC_FRAME_V1',EVIDENCE_FORMAT},'Unknown evidence record')
++    payload=json.dumps(record['payload'],sort_keys=True,separators=(',',':'))
++    require(digest(payload.encode())==record['sha256'],'Evidence frame checksum mismatch')
++    return record['payload']
++
++def _recognizable_fragment(raw):
++    prefix=b'{"format":"P03_DIAGNOSTIC_FRAME_V'
++    return bool(raw) and (prefix.startswith(raw) or raw.startswith(prefix))
++
++def _parse_evidence(stream):
++    # Streaming parser: legacy baseline plus individually bounded frames.
++    baseline=bytearray();latest=None;pending=None;pending_complete=False
++    for line in stream:
++        require(len(line)<=MAX_FRAME_BYTES,'Oversized evidence line')
++        if latest is None:
++            baseline.extend(line);require(len(baseline)<=MAX_FRAME_BYTES,'Oversized legacy evidence baseline')
++            if baseline.startswith(b'{\n') and not line.startswith(b'}'):continue
++            try: latest=json.loads(baseline)
++            except (json.JSONDecodeError,UnicodeDecodeError):continue
++            baseline.clear();continue
++        if not line.strip():continue
++        if pending is not None:
++            try: marker=json.loads(line)
++            except (json.JSONDecodeError,UnicodeDecodeError) as exc:raise Refusal('Malformed data following interrupted frame') from exc
++            require(marker=={'format':'P03_DIAGNOSTIC_TAIL_DISPOSITION_V2','bytes':len(pending),'sha256':digest(pending)},'Unexplained malformed evidence record')
++            pending=None;pending_complete=False;continue
++        raw=line.rstrip(b'\n')
++        if not line.endswith(b'\n'):
++            require(_recognizable_fragment(raw),'Unrecognized incomplete evidence tail')
++            pending=raw;continue
++        try:record=json.loads(line)
++        except (json.JSONDecodeError,UnicodeDecodeError) as exc:
++            require(_recognizable_fragment(raw),'Malformed complete evidence line')
++            pending=raw;pending_complete=True;continue
++        latest=_frame_value(record)
++    require(latest is not None and not baseline,'No valid legacy evidence baseline')
++    require(not pending_complete,'Malformed complete frame without disposition')
++    return latest,pending
++
++def _read_evidence_state(path):
++    info=inspect(path);key=str(path);sig=_signature(info)
++    cached=_EVIDENCE_CACHE.get(key)
++    if cached and cached[0]==sig:return cached[1],cached[2]
++    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
++    try:
++        fcntl.flock(fd,fcntl.LOCK_SH|fcntl.LOCK_NB)
++        require(_signature(os.fstat(fd))==sig,'Changed evidence before read')
++        with os.fdopen(fd,'rb',closefd=False) as stream:value,pending=_parse_evidence(stream)
++        require(_signature(os.fstat(fd))==sig and _signature(os.stat(path,follow_symlinks=False))==sig,'Changed evidence during read')
++    finally:os.close(fd)
++    _EVIDENCE_CACHE[key]=(sig,value,pending)
++    return value,pending
+ 
+ def read_evidence(path):
+-    raw=read_bytes(path)[0].decode()
+-    # Preserve the initial legacy JSON record. New frames append without
+-    # truncating it. A torn tail cannot supersede the last complete frame.
+-    baseline=None
+-    try:baseline=json.JSONDecoder().raw_decode(raw.lstrip())[0]
+-    except json.JSONDecodeError:pass
+-    latest=baseline
+-    for line in raw.splitlines(keepends=True):
+-        if not line.endswith('\n'):continue
+-        try:record=json.loads(line)
+-        except json.JSONDecodeError:continue
+-        if not isinstance(record,dict) or record.get('format')!=EVIDENCE_FORMAT:continue
+-        payload=json.dumps(record['payload'],sort_keys=True,separators=(',',':'))
+-        require(digest(payload.encode())==record['sha256'],'Evidence frame checksum mismatch')
+-        latest=record['payload']
+-    require(latest is not None,'No complete evidence record')
+-    return latest
++    value,_=_read_evidence_state(path)
++    return json.loads(json.dumps(value))
+ 
+ def append_evidence(path,value):
+-    inspect(path)
+-    fd=os.open(path,os.O_WRONLY|os.O_APPEND|os.O_NOFOLLOW)
++    global _NEW_EVIDENCE_BYTES
++    _,tail=_read_evidence_state(path)
++    before=_signature(inspect(path));fd=os.open(path,os.O_RDWR|os.O_APPEND|os.O_NOFOLLOW)
+     try:
+-        # Leading newline separates a prior interrupted fragment. The newline
+-        # terminating a complete checksummed frame is its commit delimiter.
+-        data=b'\n'+evidence_frame(value)
+-        while data:
+-            written=os.write(fd,data);require(written>0,'Evidence write made no progress');data=data[written:]
++        fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++        require(_signature(os.fstat(fd))==before,'Changed evidence before append')
++        data=b'\n'
++        if tail is not None:
++            data+=(json.dumps({'format':'P03_DIAGNOSTIC_TAIL_DISPOSITION_V2','bytes':len(tail),'sha256':digest(tail)},separators=(',',':'))+'\n').encode()
++        data+=evidence_frame(value)
++        require(_NEW_EVIDENCE_BYTES+len(data)<=MAX_NEW_EVIDENCE_BYTES,'Synthetic diagnostic evidence growth budget exceeded')
++        _NEW_EVIDENCE_BYTES+=len(data);remaining=memoryview(data)
++        while remaining:
++            count=os.write(fd,remaining);require(count>0,'Evidence write made no progress');remaining=remaining[count:]
+         os.fsync(fd)
++        os.lseek(fd,before[2],os.SEEK_SET)
++        observed=bytearray()
++        while len(observed)<len(data):
++            part=os.read(fd,len(data)-len(observed));require(bool(part),'Incomplete evidence readback');observed.extend(part)
++        require(observed==data,'Evidence append readback mismatch')
++        after=_signature(os.fstat(fd));require(after[2]==before[2]+len(data) and _signature(os.stat(path,follow_symlinks=False))==after,'Evidence changed during append')
++        _EVIDENCE_CACHE[str(path)]=(after,json.loads(json.dumps(value)),None)
+     finally:os.close(fd)
+-    require(read_evidence(path)==value,'Evidence readback mismatch')
+ 
+ CAPTURE_HISTORY={}
+ 
+--- reference/pre-repair-source/tests/fixture_factory.py
++++ tests/fixture_factory.py
+@@ -13,10 +13,28 @@
+ 
+ DATA=None
+ BATCH=None
++RECORDING_FAILED=False
+ 
+ def clone(value):return json.loads(json.dumps(value))
+ 
+-def save_json(path,value):ar.append_evidence(path,clone(value))
++def save_json(path,value):
++ global RECORDING_FAILED
++ try:ar.append_evidence(path,clone(value))
++ except BaseException:
++  RECORDING_FAILED=True
++  raise
++
++def preserve_failure(reason):
++ # Select only this process's explicitly created new runs. Never clean on error.
++ for f in FIXTURES:
++  if f.cleaned or not hasattr(f,'root_id'):continue
++  ar.require(ar.identity(f.path.lstat())[:2]==f.root_id,'Failure-preservation root identity changed')
++  rec={'batch':BATCH,'run':str(f.path),'token':f.token,'reason':reason,'inventory':f.inventory()}
++  DATA['runs'][f.path.name].update(state='preserved_failure',diagnostic_inventory=rec['inventory'])
++  # A per-run record is independent of the main evidence journal.
++  ar.create_file(f.path/'outputs'/('failure-'+uuid.uuid4().hex+'.json'),(json.dumps(rec,indent=2)+'\n').encode())
++ if not RECORDING_FAILED:persist()
++
+ 
+ 
+ def persist():
+@@ -34,7 +52,7 @@
+  global PEAK
+  size=0
+  for f in FIXTURES:
+-  if not f.path.exists():continue
++  if not hasattr(f,'root_id') or not f.path.exists():continue
+   for d,dirs,files in os.walk(f.path,followlinks=False):
+    for n in files:
+     s=os.lstat(Path(d)/n)
+@@ -51,6 +69,7 @@
+ class Fixture:
+  def __init__(self,initial=True):
+   self.path=ar.RUNS/str(uuid.uuid4());self.token=str(uuid.uuid4());self.children=[];self.extra=set();self.cleaned=False
++  FIXTURES.append(self)
+   if DATA is None:raise ar.Refusal('Evidence readiness required before run creation')
+   DATA['runs'][self.path.name]={'token':self.token,'batch':BATCH,'path':str(self.path),'state':'creation_intent','children':[]};persist()
+   ar.inspect(ar.RUNS,directory=True)
+@@ -58,12 +77,13 @@
+   ar._AUDITING=True
+   try:
+    self.path.mkdir()
++   self.root_id=ar.identity(self.path.lstat())[:2]
+    (self.path/'outputs').mkdir()
+   finally:ar._AUDITING=False
+   ar.register_run(self.path,self.token)
+   for d in ['sources','catalog','rebuild-runtime','boundary_fixtures','tmp']:(self.path/d).mkdir()
+   ar.create_file(self.path/'RUN_OWNER.json',json.dumps({'profile':'P03_SUCCESSOR_SYNTHETIC','run_id':self.path.name,'run_path':str(self.path),'token':self.token}).encode())
+-  self.root_id=ar.identity(self.path.stat())[:2];FIXTURES.append(self)
++  self.root_id=ar.identity(self.path.stat())[:2]
+   DATA['runs'][self.path.name].update(state='created',root_identity=self.root_id);persist()
+   self.run=ar.Run(self.path)
+   if initial:self.run.initial('initialize',True)
+@@ -180,16 +200,14 @@
+ class Case(unittest.TestCase):
+  def setUp(self):self.owned=[]
+  def fixture(self,**kwargs):
+-  f=Fixture(**kwargs);self.owned.append(f);return f
++  f=Fixture.__new__(Fixture);self.owned.append(f)
++  Fixture.__init__(f,**kwargs);return f
+  def tearDown(self):
+   measure()
+   result=self._outcome.result
+   failed=any(t is self or getattr(t,'test_case',None) is self for t,_ in result.errors+result.failures)
+-  if failed:
+-   for f in self.owned:
+-    if not f.cleaned:
+-     DATA['runs'][f.path.name].update(state='preserved_failure',diagnostic_inventory=f.inventory())
+-   persist();return
++  if failed or RECORDING_FAILED:
++   preserve_failure('Unexpected test or recording failure');return
+   for f in self.owned:
+    if not f.cleaned:f.cleanup()
+ 
+@@ -216,14 +234,14 @@
+  global ANCHOR,DATA,BATCH
+  ar.inspect(W/'evidence',directory=True)
+  # Existing evidence is preserved before each invocation; do not discard batches.
+- previous=clone(ar.read_evidence(W/'evidence/test_results.json'))
++ previous=ar.read_evidence(W/'evidence/test_results.json')
+  BATCH=str(uuid.uuid4());os.environ['P03_BATCH']=BATCH
+- DATA={'batch':BATCH,'status':'READINESS','previous_batches':clone(previous.get('previous_batches',[]))+([ {k:clone(v) for k,v in previous.items() if k!='previous_batches'} ] if 'batch' in previous else []),'runs':{},'methods':[],'raw_output':'','active_events':[],'final_verifiers':[]}
++ DATA={'batch':BATCH,'status':'READINESS','previous_batches':[], 'previous_batch_id':previous.get('batch'), 'prior_evidence_policy':'Prior frames remain in place; no repeated history copies','runs':{},'methods':[],'raw_output':'','active_events':[],'final_verifiers':[]}
+  persist();ar.require(ar.read_evidence(W/'evidence/test_results.json')['batch']==BATCH,'Evidence readiness')
+  ANCHOR=Fixture(initial=False)
+  DATA['status']='RUNNING';persist();start=time.monotonic()
+  names={
+-  'readiness':['test_cleanup.Cleanup.test_diagnostic_journal_interruptions','test_cleanup.Cleanup.test_diagnostic_batch_isolation','test_cleanup.Cleanup.test_diagnostic_failure_retention','test_cleanup.Cleanup.test_diagnostic_capture_records_identity_and_hash'],
++  'readiness':['test_cleanup.Cleanup.test_diagnostic_journal_interruptions','test_cleanup.Cleanup.test_diagnostic_batch_isolation','test_cleanup.Cleanup.test_diagnostic_failure_retention','test_cleanup.Cleanup.test_diagnostic_capture_records_identity_and_hash','test_cleanup.Cleanup.test_diagnostic_malformed_records_refused','test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure','test_cleanup.Cleanup.test_diagnostic_bounded_evidence'],
+   'compatibility':['test_compatibility.Compatibility.test_saved_queries_fts_searches_and_metadata']}
+  ar.require(selection in names,'Only authorized diagnostic selections are permitted')
+  suite=unittest.defaultTestLoader.loadTestsFromNames(names[selection])
+@@ -232,7 +250,7 @@
+  DATA['summary']={'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skips':len(result.skipped),'seconds':time.monotonic()-start};persist()
+  # On failure preserve new runtime; no speculative broad cleanup or rerun.
+  if not result.wasSuccessful():
+-  DATA['status']='BLOCKED';persist();return 1
++  DATA['status']='BLOCKED';persist();preserve_failure('Unexpected suite failure');return 1
+  ANCHOR.cleanup()
+  DATA['status']='PASSED';persist()
+  save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'synthetic_only':True,'peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'method':'macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher','historical_runtime':'not inspected or included','coexistence':'Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS.'})
+@@ -240,4 +258,9 @@
+ 
+ if __name__=='__main__':
+  if sys.argv[1:] not in [['readiness'],['compatibility']]:raise SystemExit('Only readiness or compatibility is authorized')
+- raise SystemExit(run_suite(sys.argv[1]))
++ try:code=run_suite(sys.argv[1])
++ except BaseException as exc:
++  try:preserve_failure(type(exc).__name__+': '+str(exc))
++  except BaseException as diagnostic:print('Failure diagnostics incomplete: '+str(diagnostic),file=sys.stderr)
++  raise
++ raise SystemExit(code)
+--- reference/pre-repair-source/tests/test_cleanup.py
++++ tests/test_cleanup.py
+@@ -22,7 +22,7 @@
+   f=self.fixture(initial=False)
+   result=f.finish(f.child("print('readiness-child', flush=True)"))
+   self.assertEqual(result['returncode'],0)
+-  evidence=json.loads((W/'evidence/test_results.json').read_text())
++  evidence=ar.read_evidence(W/'evidence/test_results.json')
+   self.assertEqual(evidence['runs'][f.path.name]['children'][-1]['state'],'exited')
+   self.assertIn('readiness-child',evidence['runs'][f.path.name]['children'][-1]['stdout'])
+   f.cleanup();self.assertTrue(CLEANUPS[-1]['independently_absent'])
+@@ -96,3 +96,43 @@
+   self.assertEqual(row['previous_capture_sha256'],row['captured_sha256'])
+   self.assertEqual(row['observed_identity']['ctime_ns'],row['expected_identity']['ctime_ns']+1)
+   event('diagnostic_injected_identity_logged',observation=row,deliberately_injected=True)
++
++ def test_diagnostic_malformed_records_refused(self):
++  f=self.fixture(initial=False)
++  for index,extra in enumerate([b'\nnot-json\n',b'\n{"format":"P03_DIAGNOSTIC_FRAME_V2",broken}\n',b'\n{"format":"unknown","payload":{}}\n',b'\n{"format":"P03_DIAGNOSTIC_FRAME_V2","payload":{},"sha256":"bad"}\n']):
++   p=f.write('tmp/malformed-'+str(index)+'.json',b'{"baseline":1}\n'+extra)
++   with self.assertRaises(ar.Refusal):ar.read_evidence(p)
++  event('malformed_records_refused',cases=4)
++
++ def test_diagnostic_constructor_and_recording_failure(self):
++  import fixture_factory as ff
++  # These are deliberate injections; their explicitly owned fixtures are disposable.
++  with mock.patch.object(ar.Run,'initial',side_effect=OSError('injected constructor failure')):
++   with self.assertRaises(OSError):self.fixture()
++  f=self.owned[-1];self.assertIn(f,ff.FIXTURES)
++  ff.preserve_failure('Deliberate constructor-failure readiness probe')
++  self.assertTrue(list((f.path/'outputs').glob('failure-*.json')))
++  original=ff.RECORDING_FAILED
++  try:
++   with mock.patch.object(ar,'append_evidence',side_effect=OSError('injected recording failure')):
++    with self.assertRaises(OSError):ff.persist()
++   self.assertTrue(ff.RECORDING_FAILED)
++   ff.preserve_failure('Deliberate evidence-failure readiness probe')
++   self.assertTrue(f.path.exists())
++  finally:ff.RECORDING_FAILED=original
++  # Restore only deliberately marked probe state for the readiness anchor.
++  for record in ff.DATA['runs'].values():
++   if record['state']=='preserved_failure':record['state']='created'
++  ff.persist();f.cleanup();event('constructor_and_recording_failure_retained')
++
++ def test_diagnostic_bounded_evidence(self):
++  import fixture_factory as ff
++  self.assertEqual(ff.DATA['previous_batches'],[])
++  f=self.fixture(initial=False);p=f.write('tmp/bounded.json','{"baseline":1}\n')
++  before=p.stat().st_size
++  for i in range(10):ar.append_evidence(p,{'small':i})
++  self.assertLess(p.stat().st_size-before,4096)
++  self.assertEqual(ar.read_evidence(p),{'small':9})
++  with mock.patch.object(ar,'MAX_FRAME_BYTES',32):
++   with self.assertRaises(ar.Refusal):ar.append_evidence(p,{'oversize':'x'*100})
++  event('bounded_evidence_verified',bytes_added=p.stat().st_size-before)

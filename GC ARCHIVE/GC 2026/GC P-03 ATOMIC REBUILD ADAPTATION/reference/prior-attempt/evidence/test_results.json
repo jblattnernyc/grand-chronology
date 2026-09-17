@@ -1,0 +1,19 @@
+{
+  "status": "HARNESS_FAILED; ASSERTION TOTALS UNAVAILABLE",
+  "raw_process_result": {
+    "exit_code": 1,
+    "exception": "FileNotFoundError",
+    "errno": 2,
+    "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/test_results.json",
+    "location": "tests/fixture_factory.py:148, run_suite final write_text",
+    "tool_exec_session_id": 16222,
+    "message": "FileNotFoundError: [Errno 2] No such file or directory: '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/test_results.json'"
+  },
+  "raw_output_limit": "The unittest runner wrote to an in-memory StringIO. The process failed before printing it or persisting it. Test assertion totals, event records, and intermediate tracebacks are unavailable and are not reconstructed as executed results.",
+  "independent_observations": {
+    "evidence_directory_absent_after_exit": true,
+    "runtime_roots_retained": 51,
+    "evidence_directory_created_after_failure_for_blocked_report": true
+  },
+  "interpretation_separate": "VALIDATION_REPORT.md"
+}

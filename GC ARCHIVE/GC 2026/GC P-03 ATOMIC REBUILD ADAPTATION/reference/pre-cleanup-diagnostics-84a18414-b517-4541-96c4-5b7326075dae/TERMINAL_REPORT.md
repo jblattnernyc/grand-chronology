@@ -1,0 +1,61 @@
+# P-03 retention repair — terminal report
+
+## Result
+
+Batch 29486e9f-5b8c-4460-bc0f-d1e7a3519f80: **1 executed, 0 passed, 0 assertion failures, 1 error, 0 skips**.
+The method test_retention_exact_history completed its pure evaluator assertions and recorded the event retention_exact_integer_history. Its teardown then errored with atomic_rebuild.Refusal: Entry identity changed before deletion approval. Unittest recorded 0.211 seconds; the harness summary including recording overhead recorded 0.44319287500002247 seconds.
+
+The identity change was not injected. Testing stopped immediately; no retry, remaining readiness method, adoption scenario, or broader validation ran. The changed entry and cause are unresolved. No source-identity requirement was weakened, and no iCloud attribution is made.
+
+## Preflight and baseline
+
+Read-only Git checks used GIT_OPTIONAL_LOCKS=0 and 30-second limits. Exact repository root, main, HEAD 524f165e1569511ed79ffc9e28462ebada738b73, clean status and no workspace tracking/staging passed. All 28 originals matched the verified current-state-reconciliation package. The previously reconciled 15 manifest mismatches and two authorized 29-file package additions were accounted for; no additional differences were found. All 184 nonruntime files were ignored. Initial available capacity was 31,233,105,920 bytes.
+
+Baseline: reference/current-state-reconciliation-bf7d2271-70c3-4c20-9b3a-7891655bbbed/PRESERVATION_INVENTORY.json. All existing reference packages remain unchanged. They are historical records and do not independently authorize execution.
+
+## Provisional implementation
+
+Only tests/fixture_factory.py and tests/test_cleanup.py changed as executable source. The coordinator, extraction builder, schema, saved queries and adoption test remain byte-identical to this baseline. Schema version 5 and extraction rules 2026-08-03.1 remain unchanged.
+
+The harness now evaluates recorded source history and a final source snapshot before cleanup. Expected fixture writes declare their exact bytes and SHA-256; intervening unexplained changes are refused. Creation and rewrite records cannot silently reset earlier observed source history. Exact nanosecond integers stay in Python/JSON integer form without a floating-point conversion.
+
+Cleanup checks run ownership and registered child exits. It retains complete output diagnostics and interrupted diagnostic staging as bounded checksum-framed raw chunks, followed by a verified completion record. Refusals latch the run against subsequent cleanup, even if a test catches the exception. All failures remain subject to owner disposition. The raw preservation budget is 8 MiB per run with 128 KiB chunks, within the existing 16 MiB per-process new evidence budget. Budget or recording failures refuse deletion.
+
+Six focused methods were selected. Only the first ran. The passing-test/injected-transition retention scenario, recording-failure scenario, active-child refusal, successful raw archival/independent cleanup, and expected real fixture rewrite were not reached. These behaviors are implementation proposals pending executed validation. No overall retention-repair success is claimed.
+
+## Executed evidence and retention
+
+One complete archive of the fixture intent journal was persisted and independently reconstructed from checksum-framed evidence before the gate refusal: 3,534 bytes, SHA-256 a119128cdab7a6a2222edd70671777493db2b4ce470e35a0a29626d234ee09f4. It matches the corresponding prefix of the retained journal, whose later entries record failure preservation.
+
+The lifetime evaluation passed for an empty actual source namespace. The pure evaluator test used invented in-memory observations, including a one-nanosecond discrepancy; it did not create source files or change source metadata. No SQLite catalog was created or opened by this selected method.
+
+No deletion was attempted. Both new run roots remain present, their root identities and owner tokens were checked, and neither has registered harness child processes. The explicitly launched suite process exited with code 1. No absence verification is claimed because no new run was removed.
+
+- /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/d2668cc0-c51b-457b-a12e-a2d095f6bdf6 — 6,696 regular-file bytes; root identity [16777233, 72219677].
+- /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/2a204916-d559-41cf-bdeb-b03dd7a3f746 — 9,955 regular-file bytes; root identity [16777233, 72219686].
+
+Total retained new-runtime regular-file bytes: 16,651. Relevant entry identities are preserved as decimal strings in evidence/failure_matrix.json. Historical runtime was not enumerated, inspected, reused or cleaned. Earlier retained runs and earlier cleanup discrepancies remain unchanged in scope and disposition.
+
+## Diagnostic limitation
+
+The refusal message omitted the exact entry path and the expected/observed identity pair. The complete preapproval inventory had not yet been persisted. Later failure inventories preserve the resulting state but cannot reconstruct that missing comparison. The observed refusal establishes that the gate rejected an unequal identity tuple; it does not establish which field changed or why. This is the next diagnostic gap to address, without relaxing the comparison.
+
+## Resources and durability
+
+The harness recorded sampled runtime peak 7,633 bytes, main peak RSS 49,053,696 bytes, no harness-child RSS, and 111,139 new evidence-write bytes before its resource frame. The later retained total (16,651 bytes) exceeds the sampled peak because additional failure diagnostics followed the sample. These measurements are not a complete peak bound or production sizing threshold.
+
+No storage-capacity concern was observed. Synchronization and readback do not prove power-loss durability. Same-filesystem preservation is not independent backup. Operational storage suitability, external maintenance coordination and successor-workspace backup coverage remain unresolved.
+
+## Next bounded phase
+
+Preserve the revised source and results, then add precise before-refusal diagnostics: entry path, complete expected/observed identities and metadata, and the entire preapproval inventory. Verify that path with deliberate observation injections and retention checks in new UUID runs. Preserve existing runs and packages. Do not rerun adoption or broader validation in that phase.
+
+## Boundaries
+
+No canonical integration, production operation, application/service change, network activity, Git mutation, backup operation, storage-provider control or archival accession occurred. The accepted workspace was not operated or newly inventoried. The final nonruntime manifest declares its scope, excludes itself and runtime, and includes existing authorized preservation packages.
+
+## Final verification
+
+All 169 nonruntime files outside the 15 intended update paths match preflight hashes, including every existing reference package. All 184 nonruntime files remain Git-ignored; none are staged or tracked. Final bounded Git status is clean on main at the required HEAD. The regenerated manifest covers 183 files and excludes itself and runtime.
+
+P-03 SUCCESSOR SYNTHETIC PHASE BLOCKED — OWNER DIRECTION REQUIRED

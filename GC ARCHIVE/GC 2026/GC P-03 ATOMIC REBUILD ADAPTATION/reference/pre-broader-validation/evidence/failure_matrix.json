@@ -1,0 +1,152 @@
+{
+  "scope": "Targeted diagnostic continuation only; historical evidence remains in reference packages and earlier journal frames",
+  "status": "TARGETED READINESS AND SINGLE COMPATIBILITY SCENARIO PASSED",
+  "batches": [
+    {
+      "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+      "summary": {
+        "tests": 7,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "seconds": 4.418001750000258
+      },
+      "methods": [
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_journal_interruptions",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_batch_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_failure_retention",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_capture_records_identity_and_hash",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_malformed_records_refused",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_bounded_evidence",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "batch": "16a56595-131a-4229-b1de-61501e04877b",
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "seconds": 0.9759834579999733
+      },
+      "methods": [
+        {
+          "name": "test_compatibility.Compatibility.test_saved_queries_fts_searches_and_metadata",
+          "status": "passed"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+      "synthetic_only": true,
+      "peak_sampled_live_runtime_bytes": 17309,
+      "python_peak_rss_bytes": 46530560,
+      "children_peak_rss_bytes": 39747584,
+      "method": "macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher",
+      "historical_runtime": "not inspected or included",
+      "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+    },
+    {
+      "batch": "16a56595-131a-4229-b1de-61501e04877b",
+      "synthetic_only": true,
+      "peak_sampled_live_runtime_bytes": 1956914,
+      "python_peak_rss_bytes": 50331648,
+      "children_peak_rss_bytes": 17072128,
+      "method": "macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher",
+      "historical_runtime": "not inspected or included",
+      "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+    }
+  ],
+  "independent_cleanup": {
+    "pid": 16842,
+    "method": "lexists at exactly nine registered new-run paths; no historical runtime enumeration",
+    "records": [
+      {
+        "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/4875f393-9cf5-4b12-97b5-66a4819aaf9e",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/5c745384-4fcb-4ad7-a8a4-2c318a45d136",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/40e3a47d-2340-4227-a73d-d6902f527e3e",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/90d21c5e-04b8-4847-a334-72183ee4b788",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3dbc7f0f-409f-4aba-85ad-e47dead1cea6",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/55b04995-83a1-49cb-8def-ce5fad524ffc",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "f374118d-a701-4c09-aa7a-7b98f325efa1",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/d0b1645f-7044-4982-961f-3168f005cfb8",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "16a56595-131a-4229-b1de-61501e04877b",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3dfb3d02-9f61-4a75-87c3-805bb2c58efd",
+        "recorded_state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "16a56595-131a-4229-b1de-61501e04877b",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/bedb7cf4-f7b1-4e41-bdc1-7d9f69c7833e",
+        "recorded_state": "independently_removed",
+        "absent": true
+      }
+    ]
+  },
+  "limits": [
+    "No full suite executed",
+    "Single successful reproduction attempt does not explain the prior uninjected source-identity discrepancy",
+    "Readiness ctime discrepancy was deliberately injected",
+    "Earlier batch authorship and execution provenance remain unresolved",
+    "Sampled disk is not exact instantaneous peak; evidence-file growth is separate",
+    "No power-loss, physical-drive, production-storage or backup claim"
+  ]
+}

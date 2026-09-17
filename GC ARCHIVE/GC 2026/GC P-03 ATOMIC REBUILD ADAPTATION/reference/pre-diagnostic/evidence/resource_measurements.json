@@ -1,0 +1,21 @@
+{
+  "status": "INCOMPLETE FULL-SUITE MEASUREMENTS",
+  "readiness_batch_measurement": {
+    "batch": "52bfc0bf-cf4b-44d1-aba5-27e0288b6907",
+    "synthetic_only": true,
+    "peak_sampled_live_runtime_bytes": 521475,
+    "python_peak_rss_bytes": 40599552,
+    "children_peak_rss_bytes": 17055744,
+    "method": "macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher",
+    "historical_runtime": "not inspected or included",
+    "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+  },
+  "full_suite_peak_disk_bytes": null,
+  "full_suite_peak_memory_bytes": null,
+  "limitations": [
+    "The failed suite returned before saving peak measurements.",
+    "Readiness disk value is sampled, not an exact instantaneous peak.",
+    "Evidence-file disk growth is not included in runtime-only sampling.",
+    "Same-filesystem recovery is not independent backup; production storage and power-loss durability are unresolved."
+  ]
+}

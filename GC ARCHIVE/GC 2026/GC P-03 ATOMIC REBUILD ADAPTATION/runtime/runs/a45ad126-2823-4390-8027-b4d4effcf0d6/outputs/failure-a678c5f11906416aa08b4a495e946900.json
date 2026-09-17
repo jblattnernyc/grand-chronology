@@ -1,0 +1,657 @@
+{
+  "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+  "run": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a45ad126-2823-4390-8027-b4d4effcf0d6",
+  "token": "7dd9fbfe-2d77-4fd1-9827-ef3ea7037875",
+  "reason": "Unexpected test or recording failure",
+  "inventory": [
+    {
+      "path": "RUN_OWNER.json",
+      "identity": [
+        16777233,
+        72179756,
+        284,
+        1789485790295486828,
+        1789485790511234097
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "022a31e2fee2bf5244677fc2a08d37fbbf48bde1c0022cef73446c7656a6cbc2"
+    },
+    {
+      "path": "boundary_fixtures",
+      "identity": [
+        16777233,
+        72179754,
+        64,
+        1789485790294106318,
+        1789485790294134360
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "catalog",
+      "identity": [
+        16777233,
+        72179752,
+        96,
+        1789485790590942814,
+        1789485790590942814
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "catalog/gc_text_files.sqlite",
+      "identity": [
+        16777233,
+        72179813,
+        126976,
+        1789485790498115000,
+        1789485790590942773
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+    },
+    {
+      "path": "outputs",
+      "identity": [
+        16777233,
+        72179749,
+        608,
+        1789485790611871928,
+        1789485790611871928
+      ],
+      "mode": 16384,
+      "nlink": 19
+    },
+    {
+      "path": "outputs/capture-3c75912ee9194e7183e6ec4321c62c3f.json",
+      "identity": [
+        16777233,
+        72179853,
+        967,
+        1789485790610503085,
+        1789485790610503085
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "fc2de5cdbb3514e629ca4b56fb60ff87524e4c9fdcbb5621b9e2f069677802ee"
+    },
+    {
+      "path": "outputs/capture-66b56dd62d8e476eaf28b86cce346d1a.json",
+      "identity": [
+        16777233,
+        72179808,
+        967,
+        1789485790461480728,
+        1789485790617733763
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+    },
+    {
+      "path": "outputs/capture-7317a3dc88e54e4a98f5b7a00f21de00.json",
+      "identity": [
+        16777233,
+        72179849,
+        973,
+        1789485790571491128,
+        1789485790571491128
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+    },
+    {
+      "path": "outputs/capture-78f8125d5a484069a3d149b70ad1a1d9.json",
+      "identity": [
+        16777233,
+        72179854,
+        973,
+        1789485790611915429,
+        1789485790611915429
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "1390a119c887b63cb104ef2ea9a5d3d8052739c4adf418b6d723470ac9f121b1"
+    },
+    {
+      "path": "outputs/capture-81278b28f02b46bd8cfd78b916273d67.json",
+      "identity": [
+        16777233,
+        72179809,
+        973,
+        1789485790463051323,
+        1789485790620955621
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "860ca20c6cb6ed79693a7c3adab243612cf67f8f64250f3af866d00d10359f51"
+    },
+    {
+      "path": "outputs/capture-825f1c621e1844ec8dfd68d64326dceb.json",
+      "identity": [
+        16777233,
+        72179811,
+        967,
+        1789485790473393275,
+        1789485790623608557
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+    },
+    {
+      "path": "outputs/capture-868f1734a29049188e5819d4e34c3671.json",
+      "identity": [
+        16777233,
+        72179838,
+        967,
+        1789485790511670809,
+        1789485790511670809
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+    },
+    {
+      "path": "outputs/capture-9008b8b9624f41ceb04fcca7654c7dca.json",
+      "identity": [
+        16777233,
+        72179764,
+        911,
+        1789485790343711103,
+        1789485790538065797
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "9e6c904094051f64e440615f44f134096738c81084731888b717468ab9b8d85f"
+    },
+    {
+      "path": "outputs/capture-a6dacdde8e12425abd473122dbcb5e4a.json",
+      "identity": [
+        16777233,
+        72179799,
+        973,
+        1789485790418136531,
+        1789485790584558475
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "c64c2c27cc2af3fd798d7a857e7dbdd1f168e8d604ce8b7573441d01b32b2436"
+    },
+    {
+      "path": "outputs/capture-a9ed28c229fe4309b717dae5b43539fb.json",
+      "identity": [
+        16777233,
+        72179812,
+        973,
+        1789485790474495033,
+        1789485790625328070
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+    },
+    {
+      "path": "outputs/capture-aa7ea4be9c7843d7b1ac7ce95833a52a.json",
+      "identity": [
+        16777233,
+        72179839,
+        973,
+        1789485790513097319,
+        1789485790513097319
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+    },
+    {
+      "path": "outputs/capture-aafd443a088942b9b8c163841f948bb6.json",
+      "identity": [
+        16777233,
+        72179798,
+        967,
+        1789485790416764771,
+        1789485790582600086
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "d85d27b53a724503bb043cbea97c44f4bd12ab8d62fc810244820ba88ac7dda6"
+    },
+    {
+      "path": "outputs/capture-cd003daa666e4cf2899fc1d7b514938d.json",
+      "identity": [
+        16777233,
+        72179842,
+        967,
+        1789485790534428103,
+        1789485790534428103
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+    },
+    {
+      "path": "outputs/capture-dde62550eb7243e9bac527b7bafe718d.json",
+      "identity": [
+        16777233,
+        72179763,
+        905,
+        1789485790340895082,
+        1789485790534264643
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "2f904de74543244d08748d866be5541cea4c0b10ab2fbea9cf00331f18b2756b"
+    },
+    {
+      "path": "outputs/capture-f2e49c25a5264c9081b9302b82dda583.json",
+      "identity": [
+        16777233,
+        72179848,
+        967,
+        1789485790570136743,
+        1789485790570136743
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+    },
+    {
+      "path": "outputs/capture-fc904382453a46c3a01ceb552e613712.json",
+      "identity": [
+        16777233,
+        72179843,
+        973,
+        1789485790535781363,
+        1789485790535781363
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+    },
+    {
+      "path": "outputs/ownership-3764.jsonl",
+      "identity": [
+        16777233,
+        72179750,
+        21489,
+        1789485790611824345,
+        1789485790611824345
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "ef15772557b00c7b56888ff4f6050b65f94f1544e1d5e09b49200ba626a4a1c4"
+    },
+    {
+      "path": "rebuild-runtime",
+      "identity": [
+        16777233,
+        72179753,
+        224,
+        1789485790454882637,
+        1789485790454882637
+      ],
+      "mode": 16384,
+      "nlink": 7
+    },
+    {
+      "path": "rebuild-runtime/CATALOG_OWNER.json",
+      "identity": [
+        16777233,
+        72179792,
+        499,
+        1789485790376267553,
+        1789485790570307994
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "515c2e19cb996be9646ef66e97f138eb7acf16acc7d205103f2ddd6e74e3eabe"
+    },
+    {
+      "path": "rebuild-runtime/attempts",
+      "identity": [
+        16777233,
+        72179793,
+        96,
+        1789485790444149349,
+        1789485790444149349
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091",
+      "identity": [
+        16777233,
+        72179802,
+        160,
+        1789485790590942856,
+        1789485790590942856
+      ],
+      "mode": 16384,
+      "nlink": 5
+    },
+    {
+      "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091/ATTEMPT_OWNER.json",
+      "identity": [
+        16777233,
+        72179804,
+        176,
+        1789485790446305448,
+        1789485790607892524
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "f19f821baf7551e19a53fe3bb61560ee4872bfd32f27730f3e8d3436ed3b1150"
+    },
+    {
+      "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091/state.json",
+      "identity": [
+        16777233,
+        72179847,
+        521,
+        1789485790559364371,
+        1789485790561760014
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "0e7a6ec35c38a215944e276f9320f6b5a2de5a20687c23f6c068389c970b5e6e"
+    },
+    {
+      "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091/tmp",
+      "identity": [
+        16777233,
+        72179803,
+        64,
+        1789485790444275267,
+        1789485790444295017
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "rebuild-runtime/control.json",
+      "identity": [
+        16777233,
+        72179806,
+        343,
+        1789485790452390035,
+        1789485790611860387
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "f6bea56c3a01b7483beb6f0568e380c768d857b9308f30a7f307aa219354dd04"
+    },
+    {
+      "path": "rebuild-runtime/rebuild.lock",
+      "identity": [
+        16777233,
+        72179791,
+        37,
+        1789485790374299372,
+        1789485790566526633
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "2d1a664e8d65730400f9730511a8c88aa0965ef2f6f822ee2287315ff0deeeae"
+    },
+    {
+      "path": "rebuild-runtime/recovery",
+      "identity": [
+        16777233,
+        72179794,
+        96,
+        1789485790549255380,
+        1789485790549255380
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "rebuild-runtime/recovery/76e0cb83-9fff-422e-afd0-169b139aa8fa.sqlite",
+      "identity": [
+        16777233,
+        72179845,
+        118784,
+        1789485790549318339,
+        1789485790549318339
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    },
+    {
+      "path": "sources",
+      "identity": [
+        16777233,
+        72179751,
+        128,
+        1789485790325966180,
+        1789485790325966180
+      ],
+      "mode": 16384,
+      "nlink": 4
+    },
+    {
+      "path": "sources/GC GPT-4",
+      "identity": [
+        16777233,
+        72179760,
+        96,
+        1789485790326228015,
+        1789485790326228015
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "sources/GC GPT-4/GC TEST",
+      "identity": [
+        16777233,
+        72179761,
+        96,
+        1789485790327845985,
+        1789485790327845985
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "sources/GC GPT-4/GC TEST/legacy.txt",
+      "identity": [
+        16777233,
+        72179762,
+        65,
+        1789485790428359898,
+        1789485790592206740
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "4af9fe23381ca76c53cb507bca63ea2b7cf77b4514974923b40a0bb2720dbb7d"
+    },
+    {
+      "path": "sources/GC GPT-5.6",
+      "identity": [
+        16777233,
+        72179757,
+        96,
+        1789485790324040832,
+        1789485790324040832
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "sources/GC GPT-5.6/GC TEST",
+      "identity": [
+        16777233,
+        72179758,
+        96,
+        1789485790325520051,
+        1789485790325520051
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "sources/GC GPT-5.6/GC TEST/synthetic.md",
+      "identity": [
+        16777233,
+        72179759,
+        134,
+        1789485790427140139,
+        1789485790587096619
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "f35b5ecf75ff92d2481694265a2433950eae4a98c1a7e2ba0789a4dbf8649cad"
+    },
+    {
+      "path": "tmp",
+      "identity": [
+        16777233,
+        72179755,
+        384,
+        1789485790596549273,
+        1789485790596549273
+      ],
+      "mode": 16384,
+      "nlink": 12
+    },
+    {
+      "path": "tmp/validation-1a9ac0fa433b486dae47b00febbf5cb3.sqlite",
+      "identity": [
+        16777233,
+        72179852,
+        126976,
+        1789485790596610607,
+        1789485790596610607
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+    },
+    {
+      "path": "tmp/validation-40728359527b47db8faff4a890b7820a.sqlite",
+      "identity": [
+        16777233,
+        72179796,
+        118784,
+        1789485790390741952,
+        1789485790578554889
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    },
+    {
+      "path": "tmp/validation-558c3438924b4371839809c980e3ca17.sqlite",
+      "identity": [
+        16777233,
+        72179851,
+        126976,
+        1789485790585580566,
+        1789485790585580566
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+    },
+    {
+      "path": "tmp/validation-659b62f1e9f54271b72116d7aab10296.sqlite",
+      "identity": [
+        16777233,
+        72179840,
+        126976,
+        1789485790519245740,
+        1789485790519245740
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+    },
+    {
+      "path": "tmp/validation-71090d8e7b924ce3873307ca7e9b3b1b.sqlite",
+      "identity": [
+        16777233,
+        72179844,
+        118784,
+        1789485790542074618,
+        1789485790542074618
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    },
+    {
+      "path": "tmp/validation-d9b57cd44f044664af24a2a356c1c834.sqlite",
+      "identity": [
+        16777233,
+        72179797,
+        118784,
+        1789485790406779780,
+        1789485790580522529
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    },
+    {
+      "path": "tmp/validation-ec11f023b9374c1da9bbb551bd1a33db.sqlite",
+      "identity": [
+        16777233,
+        72179790,
+        118784,
+        1789485790367987033,
+        1789485790563022232
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    },
+    {
+      "path": "tmp/validation-edc9208e6e9c414aae57c1b0016e0a2f.sqlite",
+      "identity": [
+        16777233,
+        72179801,
+        118784,
+        1789485790439671024,
+        1789485790596792483
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    },
+    {
+      "path": "tmp/validation-f5412f00e4eb4e25a154028f98e01ee6.sqlite",
+      "identity": [
+        16777233,
+        72179846,
+        118784,
+        1789485790552368153,
+        1789485790552368153
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    },
+    {
+      "path": "tmp/validation-ff6fe875d34a4c8e9227b479b52dce59.sqlite",
+      "identity": [
+        16777233,
+        72179850,
+        118784,
+        1789485790578004843,
+        1789485790578004843
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+    }
+  ]
+}

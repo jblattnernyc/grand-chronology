@@ -1,0 +1,86 @@
+{
+  "interpretive_status": "BLOCKED; authored coverage is not executed acceptance evidence",
+  "requirements": [
+    {
+      "requirement": "initialization",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "legacy adoption",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "persistent catalog ownership",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "stable lock inode",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "three successive publications",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "temporary two-generation rotation",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "recovery retries",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "unknown/newer generation refusal",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "source/parse/construction/validation failures",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "shared consumer/concurrent maintenance",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "path and dataless boundaries",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "WAL/sidecar refusal",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "disk/permission/fsync/replace/cleanup injection",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "serial/parallel/combined Make goals",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "FTS and saved queries",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "independent cleanup detection",
+      "status": "NOT ESTABLISHED; results not persisted"
+    },
+    {
+      "requirement": "peak disk and memory measurement",
+      "status": "NOT ESTABLISHED; results not persisted"
+    }
+  ],
+  "established_checks": [
+    "31 source/reference byte matches",
+    "Python syntax parsing",
+    "unchanged retained extraction AST and SQL bytes",
+    "initial/final Git identity and exclusion",
+    "postfailure retained-runtime inventory"
+  ],
+  "harness_defects": [
+    "evidence directory not created before execution",
+    "unittest raw output buffered only in memory",
+    "suite did not stop immediately on evidence persistence failures",
+    "in-memory registry unavailable after process exit"
+  ]
+}

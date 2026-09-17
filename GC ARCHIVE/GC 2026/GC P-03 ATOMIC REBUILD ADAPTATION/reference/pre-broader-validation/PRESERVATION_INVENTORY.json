@@ -1,0 +1,173 @@
+{
+  "scope": "Root reports/source inventory, evidence, implementation and tests; excludes runtime, previous reference trees and this inventory",
+  "files": [
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/DECISION_REGISTER.md",
+      "preserved_path": "reference/pre-broader-validation/DECISION_REGISTER.md",
+      "bytes": 1474,
+      "sha256": "8ca5670da7e71157449c7afc78a15447965cb8d79fdbb4b63b0eeb1604061776"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/TERMINAL_REPORT.md",
+      "preserved_path": "reference/pre-broader-validation/TERMINAL_REPORT.md",
+      "bytes": 8518,
+      "sha256": "9024654e8f2b311252a7cfd522c4ea904d372a75437ed70e031dfbcae7e720c2"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/WORKSPACE_CHARTER.md",
+      "preserved_path": "reference/pre-broader-validation/WORKSPACE_CHARTER.md",
+      "bytes": 1341,
+      "sha256": "40f6cdf136d2d38d4aad947550b3040910c89fa95b3613ba680abe95e5119014"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/SOURCE_INVENTORY.json",
+      "preserved_path": "reference/pre-broader-validation/SOURCE_INVENTORY.json",
+      "bytes": 15672,
+      "sha256": "ad3e5daadb0a153ef04d3a2584ea999475a0a5e0e0bc8f2f7a5587276881d02b"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/DESIGN.md",
+      "preserved_path": "reference/pre-broader-validation/DESIGN.md",
+      "bytes": 3083,
+      "sha256": "eea178ce29352e02153891b87049e88ecb6367d04232afb3c3e9a50e233f6549"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/VALIDATION_REPORT.md",
+      "preserved_path": "reference/pre-broader-validation/VALIDATION_REPORT.md",
+      "bytes": 3231,
+      "sha256": "e2029cf2881c1ced0e9c218ba22f704b78faae92b96c57b39d285fc185a69318"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/INTEGRATION_PROPOSAL.md",
+      "preserved_path": "reference/pre-broader-validation/INTEGRATION_PROPOSAL.md",
+      "bytes": 1353,
+      "sha256": "733eedaa7499493d2f509243abb61d7204a04489ab67bd433ad7705cbbcc7b7a"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/final_inventory.sha256",
+      "preserved_path": "reference/pre-broader-validation/evidence/final_inventory.sha256",
+      "bytes": 10457,
+      "sha256": "66d4c89420cbd7e55f57b99ec963bd35637d3ce39b9a6ac6c0c3a3ed26876ecc"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/resource_measurements.json",
+      "preserved_path": "reference/pre-broader-validation/evidence/resource_measurements.json",
+      "bytes": 2917,
+      "sha256": "014677937058f9a894eb5c0ba765b7afec885575fc8a6b211fc59a4e6c2b032b"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/failure_matrix.json",
+      "preserved_path": "reference/pre-broader-validation/evidence/failure_matrix.json",
+      "bytes": 6260,
+      "sha256": "5e8908960e348d910ba93675576fd69de7427dec84df6dfb1b8d1782be1f3c1a"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/implementation.patch",
+      "preserved_path": "reference/pre-broader-validation/evidence/implementation.patch",
+      "bytes": 17394,
+      "sha256": "7764b0b204ca77d89a418f302da1cca0658e7b4733d8841b9fe13d751f41d2cb"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/cleanup_verification.json",
+      "preserved_path": "reference/pre-broader-validation/evidence/cleanup_verification.json",
+      "bytes": 2127734,
+      "sha256": "175980736112953e7f20124b40ef3c1993cc1ea8fb6c94c3d216bc457f35bfc4"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/test_results.json",
+      "preserved_path": "reference/pre-broader-validation/evidence/test_results.json",
+      "bytes": 68197098,
+      "sha256": "8767199e3bbd24a80e9659b2befb10820f51afcf3eb82cb92ebdc46fbe0ed14e"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/build_gc_text_index.py",
+      "preserved_path": "reference/pre-broader-validation/implementation/build_gc_text_index.py",
+      "bytes": 42963,
+      "sha256": "cd23d2b79d43967c5bb5917d49f297acf699d6c672b996116b55fa07068462e0"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py",
+      "preserved_path": "reference/pre-broader-validation/implementation/atomic_rebuild.py",
+      "bytes": 43451,
+      "sha256": "ed584eba165e90f8dffac39f5e318303c4148e29279ab77b0b80c6f7e33c94c5"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/Makefile",
+      "preserved_path": "reference/pre-broader-validation/implementation/Makefile",
+      "bytes": 1046,
+      "sha256": "9157a7362d18c8ef2ef233435602c715692f0561bdc697d2e3a925753521fffc"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/gc_schema.sql",
+      "preserved_path": "reference/pre-broader-validation/implementation/gc_schema.sql",
+      "bytes": 3104,
+      "sha256": "9c37c36f232da9e8add34306d92f636631723c82f7d4e66f98afda2fac616dd8"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/gc_queries.sql",
+      "preserved_path": "reference/pre-broader-validation/implementation/gc_queries.sql",
+      "bytes": 8306,
+      "sha256": "c8f2e5263ab37140b27d9628a40f6e6094261adac0e30d307386d473f2131d95"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_compatibility.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_compatibility.py",
+      "bytes": 3610,
+      "sha256": "f553a1a1fc968c2d240e6df374f847fc80b0ec18c29be181a9cb91e557acbbda"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_initialization.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_initialization.py",
+      "bytes": 2248,
+      "sha256": "d95dc8d01ef74675f8aa64c313f42a10f1d5e778791f005db9742c36c3178ef1"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_cleanup.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_cleanup.py",
+      "bytes": 7921,
+      "sha256": "bd4bbd16f63f854afb7b842563966ca017ccf3f865675cbde20a458659deb244"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_recovery.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_recovery.py",
+      "bytes": 4357,
+      "sha256": "9b2061de3168290aa1a8d12d14a9a7adf091f1a2a34a7c58c08571d8550894d5"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_make.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_make.py",
+      "bytes": 1139,
+      "sha256": "521130034f77b31b5c0a5582bebbb068075bdf44a2126a168fe35efc02c37412"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_rotation.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_rotation.py",
+      "bytes": 1581,
+      "sha256": "850d863669455d541605afa93684bbcb9353715064e0b79df004aa5e81edd557"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/root.Makefile",
+      "preserved_path": "reference/pre-broader-validation/tests/root.Makefile",
+      "bytes": 547,
+      "sha256": "ed4699652b2a69b8244755cf5c4681d8aa70d28eb2611925fae0d7fb7231ed85"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py",
+      "preserved_path": "reference/pre-broader-validation/tests/fixture_factory.py",
+      "bytes": 15629,
+      "sha256": "483f50e4965774462f3e268e5744d5a2b791705df088e5843058a627f3902150"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_ownership.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_ownership.py",
+      "bytes": 1995,
+      "sha256": "cc32163a118f255aa4b0455176f139f131ec2285c4c742dff63e29671dddd8e3"
+    },
+    {
+      "original_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_boundaries.py",
+      "preserved_path": "reference/pre-broader-validation/tests/test_boundaries.py",
+      "bytes": 3428,
+      "sha256": "1ced2df588e00db56ab09f2ea17df7c42e9e7cdb2a7e043a94ec337b5408a72a"
+    }
+  ]
+}

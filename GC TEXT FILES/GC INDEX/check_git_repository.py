@@ -4,7 +4,10 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
+import os
 import re
+import stat
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -52,6 +55,31 @@ PRESERVATION_DIFF_PATHS = (
 )
 GENERATED_DATABASE = "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
 DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
+
+# Owner-approved fixed historical evidence; no directory-wide size exemption.
+HISTORICAL_SIZE_EXCEPTIONS = {
+    "GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION/evidence/test_results.json": (
+        77186790, "f0b73623d54a145461687248b0da30203913562ed3095f43bbdf95d89d250f82",
+    ),
+    "GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION/reference/pre-broader-validation/evidence/test_results.json": (
+        68197098, "8767199e3bbd24a80e9659b2befb10820f51afcf3eb82cb92ebdc46fbe0ed14e",
+    ),
+    "GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION/reference/pre-cleanup-diagnostics-84a18414-b517-4541-96c4-5b7326075dae/evidence/test_results.json": (
+        74748029, "ce2804a2fdac8193e5d730ff020cfa932e7709e3f0585bbde10314d21d62c2be",
+    ),
+    "GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION/reference/pre-final-bounded-attempt-453393bc-3333-4773-9a09-f5c643a9c3c3/evidence/test_results.json": (
+        75965820, "20306c03fde8ba0802e79356afbd76593d05ddfba58bb65ac0b8f0ac0fa9ce36",
+    ),
+    "GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION/reference/appended-evidence-review/test_results.json": (
+        64472569, "f190d8fda59bd8be1bf687c0221a951d7c839779eb50f0693ec410c99b6b6d03",
+    ),
+    "GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION/reference/pre-instrumented-diagnosis/evidence/test_results.json": (
+        73468183, "015622a380d140434a7eda185233c179979dfe78e36921b0fc18f889c5b1de1e",
+    ),
+    "GC ARCHIVE/GC 2026/GC P-03 ATOMIC REBUILD ADAPTATION/reference/current-state-reconciliation-bf7d2271-70c3-4c20-9b3a-7891655bbbed/evidence/test_results.json": (
+        74655882, "6b18185e7a66125bd5bedcbb90d05f7478d417def1a573c6a77e9929a2ba8859",
+    ),
+}
 
 FORBIDDEN_PREFIXES = (
     "GC QUEUES/",
@@ -396,9 +424,51 @@ def check_immutability_or_transition(base: str, head: str, branch: str) -> int:
     return 0
 
 
+def historical_size_exception_error(root: Path, path: str, stage_records: list[str]) -> str | None:
+    """Require the approved bytes in both the working tree and the Git index."""
+    expected_size, expected_digest = HISTORICAL_SIZE_EXCEPTIONS[path]
+    records = [record.split("\t", 1)[0].split() for record in stage_records
+               if "\t" in record and record.split("\t", 1)[1] == path]
+    if (len(records) != 1 or len(records[0]) != 3
+            or records[0][0] not in {"100644", "100755"}
+            or records[0][2] != "0"
+            or not re.fullmatch(r"[0-9a-f]{40}|[0-9a-f]{64}", records[0][1])):
+        return "fixed historical exception requires one regular stage-0 Git blob"
+    try:
+        current = root
+        for part in PurePosixPath(path).parts:
+            current = current / part
+            if stat.S_ISLNK(current.lstat().st_mode):
+                return "fixed historical exception rejects symbolic links"
+        before = current.lstat()
+        if not stat.S_ISREG(before.st_mode) or before.st_size != expected_size:
+            return "fixed historical exception working-tree size or type mismatch"
+        digest = hashlib.sha256()
+        with os.fdopen(os.open(current, os.O_RDONLY | os.O_NOFOLLOW), "rb") as source:
+            opened = os.fstat(source.fileno())
+            for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                digest.update(chunk)
+            finished = os.fstat(source.fileno())
+        after = current.lstat()
+        def identity(info):
+            return (info.st_dev, info.st_ino, info.st_mode, info.st_size,
+                    info.st_mtime_ns, info.st_ctime_ns)
+        if any(identity(info) != identity(before) for info in (opened, finished, after)):
+            return "fixed historical exception working-tree input changed during review"
+        if digest.hexdigest() != expected_digest:
+            return "fixed historical exception working-tree SHA-256 mismatch"
+        blob = run_git(["cat-file", "blob", records[0][1]])
+        if len(blob) != expected_size or hashlib.sha256(blob).hexdigest() != expected_digest:
+            return "fixed historical exception staged blob size or SHA-256 mismatch"
+    except (OSError, RuntimeError) as exc:
+        return f"fixed historical exception could not be verified: {exc}"
+    return None
+
+
 def check_scope(max_file_bytes: int) -> int:
     root = repository_root()
     paths = split_nul(run_git(["ls-files", "-z"]))
+    stage_records = split_nul(run_git(["ls-files", "--stage", "-z"]))
     violations: list[str] = []
     oversized: list[str] = []
     for path in paths:
@@ -407,11 +477,15 @@ def check_scope(max_file_bytes: int) -> int:
             violations.append(f"{path} ({reason})")
             continue
         file_path = root / path
+        if path in HISTORICAL_SIZE_EXCEPTIONS:
+            reason = historical_size_exception_error(root, path, stage_records)
+            if reason:
+                violations.append(f"{path} ({reason})")
+            continue
         if file_path.is_file() and file_path.stat().st_size > max_file_bytes:
             oversized.append(f"{path} ({file_path.stat().st_size} bytes)")
 
     collisions = case_only_collisions(paths)
-    stage_records = split_nul(run_git(["ls-files", "--stage", "-z"]))
     gitlinks, archive_symlinks = special_stage_entries(stage_records)
 
     if violations or oversized or collisions or gitlinks or archive_symlinks:

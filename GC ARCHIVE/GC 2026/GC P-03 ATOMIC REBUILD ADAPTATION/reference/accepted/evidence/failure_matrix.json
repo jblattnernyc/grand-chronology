@@ -1,0 +1,255 @@
+{
+  "scope": "Synthetic fault evidence; not production conformance",
+  "final_test_methods": 32,
+  "scenario_events": 119,
+  "groups": [
+    {
+      "requirement": "1",
+      "description": "Successful candidate construction and publication",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "successful_publication"
+      ],
+      "scenario_event_count": 1
+    },
+    {
+      "requirement": "2",
+      "description": "Source read and parsing failure",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "actual_boundary_source_open",
+        "source_read_failure",
+        "source_parse_failure"
+      ],
+      "scenario_event_count": 3
+    },
+    {
+      "requirement": "3",
+      "description": "Invalid/incomplete candidate, FTS, schema, metadata",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "candidate_incomplete",
+        "candidate_fts",
+        "candidate_schema",
+        "candidate_version",
+        "candidate_metadata",
+        "candidate_build_id",
+        "candidate_extra_structure",
+        "candidate_invalid"
+      ],
+      "scenario_event_count": 8
+    },
+    {
+      "requirement": "4",
+      "description": "WAL mode and SQLite sidecars",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "orphan_candidate-wal",
+        "orphan_candidate-shm",
+        "orphan_candidate-journal",
+        "orphan_recovery-wal",
+        "orphan_recovery-shm",
+        "orphan_recovery-journal",
+        "unsupported_wal_mode",
+        "unsupported_-wal",
+        "unsupported_-shm",
+        "unsupported_-journal",
+        "unsupported_live_wal",
+        "unsupported_live_journal"
+      ],
+      "scenario_event_count": 12
+    },
+    {
+      "requirement": "5",
+      "description": "Competing rebuild attempts",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "active_rebuild",
+        "stable_lock_inode"
+      ],
+      "scenario_event_count": 2
+    },
+    {
+      "requirement": "6",
+      "description": "Maintenance assertion and active consumers",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "active_reader",
+        "active_writer",
+        "missing_maintenance"
+      ],
+      "scenario_event_count": 3
+    },
+    {
+      "requirement": "7",
+      "description": "Construction, validation, publication, verification, and recovery interruption",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "process_exit_initial_validated",
+        "process_exit_building",
+        "process_exit_source_read",
+        "process_exit_constructing",
+        "process_exit_before_commit",
+        "process_exit_constructed",
+        "process_exit_validated",
+        "process_exit_candidate_sync",
+        "process_exit_preserving",
+        "process_exit_preserved",
+        "process_exit_before_replace",
+        "process_exit_after_replace",
+        "process_exit_post_verification",
+        "process_exit_verified",
+        "recovery_process_exit_recovery_validated",
+        "recovery_process_exit_recovery_sync",
+        "recovery_process_exit_recovery_replace",
+        "recovery_process_exit_recovery_replaced",
+        "recovery_process_exit_recovered"
+      ],
+      "scenario_event_count": 19
+    },
+    {
+      "requirement": "8",
+      "description": "Postpublication verification failure",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "postpublication_verification_failed"
+      ],
+      "scenario_event_count": 1
+    },
+    {
+      "requirement": "9",
+      "description": "Unidentified/newer catalog or recovery state",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "replacement_recheck_catalog",
+        "recovery_last_boundary_generation",
+        "recovery_refuses_unknown_bytes",
+        "recovery_refuses_newer_valid_database",
+        "recovery_refuses_wrong_recovery",
+        "recovery_refuses_invalid_state",
+        "recovery_refuses_generation_during_recovery"
+      ],
+      "scenario_event_count": 7
+    },
+    {
+      "requirement": "10",
+      "description": "Source additions, disappearance, and changed bytes",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "replacement_recheck_sources",
+        "source_addition_building",
+        "source_addition_validated",
+        "source_addition_preserved",
+        "source_addition_post_verification",
+        "source_disappearance_building",
+        "source_disappearance_validated",
+        "source_disappearance_preserved",
+        "source_disappearance_post_verification",
+        "source_changed_bytes_building",
+        "source_changed_bytes_validated",
+        "source_changed_bytes_preserved",
+        "source_changed_bytes_post_verification",
+        "source_ignored_addition_building",
+        "source_ignored_addition_validated",
+        "source_ignored_addition_preserved",
+        "source_ignored_addition_post_verification"
+      ],
+      "scenario_event_count": 17
+    },
+    {
+      "requirement": "11",
+      "description": "Path, link, alias, and collision safeguards",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "collision_candidate",
+        "collision_recovery",
+        "collision_state",
+        "collision_unknown_lock",
+        "collision_case_only_candidate",
+        "collision_unknown_catalog_entry",
+        "database_helper_location",
+        "external_paths",
+        "file_symlink",
+        "directory_symlink",
+        "hard_link"
+      ],
+      "scenario_event_count": 11
+    },
+    {
+      "requirement": "12",
+      "description": "Cleanup failure and unexpected entries",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "cleanup_injected_permission",
+        "cleanup_unknown_entry",
+        "cleanup_unexpected_directory"
+      ],
+      "scenario_event_count": 3
+    },
+    {
+      "requirement": "13",
+      "description": "Serial and parallel Make",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "make_combined_rebuild_check",
+        "make_combined_rebuild-check_check_rebuild",
+        "make_serial",
+        "make_parallel",
+        "make_missing_check",
+        "make_missing_rebuild",
+        "make_no_authorized_inputs_clean",
+        "make_no_authorized_inputs_rebuild-check"
+      ],
+      "scenario_event_count": 8
+    },
+    {
+      "requirement": "14",
+      "description": "Extraction, schema, queries, and FTS compatibility",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "existing_parser_regressions",
+        "independent_logical_contents",
+        "schema_queries_fts_and_profiles"
+      ],
+      "scenario_event_count": 3
+    },
+    {
+      "requirement": "15",
+      "description": "Missing or invalid initial catalog",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "initial_missing",
+        "initial_invalid",
+        "initial_empty",
+        "initial_wrong_schema"
+      ],
+      "scenario_event_count": 4
+    },
+    {
+      "requirement": "faults",
+      "description": "Disk-full, permission, synchronization, replacement failures",
+      "test_status": "PASS in final suite",
+      "scenario_names": [
+        "operation_fsync",
+        "operation_replace",
+        "operation_recovery_copy_write",
+        "injected_disk_full",
+        "injected_permission",
+        "injected_sync",
+        "injected_replace",
+        "injected_post_sync",
+        "actual_boundary_source_open",
+        "actual_boundary_sqlite_full",
+        "actual_boundary_partial_recovery_copy",
+        "recovery_operation_recovery_sync",
+        "recovery_operation_recovery_replace",
+        "recovery_operation_recovery_replaced"
+      ],
+      "scenario_event_count": 14
+    }
+  ],
+  "independent_closeout_status": "COMPLETE: five exact directory removals independently verified; original discrepancy cause remains unresolved",
+  "historical_independent_closeout_status": "BLOCKED: retained directory shells require owner disposition",
+  "cleanup_resolution_evidence": "test_results.json: owner_authorized_remnant_cleanup",
+  "tests_rerun_during_cleanup": false
+}

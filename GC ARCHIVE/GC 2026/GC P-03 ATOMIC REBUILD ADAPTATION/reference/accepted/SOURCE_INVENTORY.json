@@ -1,0 +1,48 @@
+{
+  "baseline_commit": "524f165e1569511ed79ffc9e28462ebada738b73",
+  "versions": {
+    "python": "3.14.5 (main, May 16 2026, 00:48:18) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "python_sqlite": "3.53.4",
+    "sqlite_cli": "3.53.4 2026-07-24 19:02:57 bf7c7f30031888f4e796e429ab3978879485813aaca6f641c7b33e4e09459bcc (64-bit)",
+    "make": "GNU Make 3.81\nCopyright (C) 2006  Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A\nPARTICULAR PURPOSE.\n\nThis program built for i386-apple-darwin11.3.0",
+    "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t26.6.2\nBuildVersion:\t\t25G83"
+  },
+  "sources": [
+    {
+      "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/build_gc_text_index.py",
+      "reference_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/reference/build_gc_text_index.py",
+      "bytes": 44895,
+      "sha256": "b726cb1afb743a1462591656c71e099e01cb5660c727ed18c21bee24e201aa12"
+    },
+    {
+      "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/gc_schema.sql",
+      "reference_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/reference/gc_schema.sql",
+      "bytes": 3104,
+      "sha256": "9c37c36f232da9e8add34306d92f636631723c82f7d4e66f98afda2fac616dd8"
+    },
+    {
+      "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/gc_queries.sql",
+      "reference_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/reference/gc_queries.sql",
+      "bytes": 8306,
+      "sha256": "c8f2e5263ab37140b27d9628a40f6e6094261adac0e30d307386d473f2131d95"
+    },
+    {
+      "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/test_build_gc_text_index.py",
+      "reference_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/reference/test_build_gc_text_index.py",
+      "bytes": 7409,
+      "sha256": "237eff320d0ad4a573bfb8d4e39149f9772a80de1a07bfbc065baab52dd8cc59"
+    },
+    {
+      "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/test_sqlite_readonly.py",
+      "reference_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/reference/test_sqlite_readonly.py",
+      "bytes": 10148,
+      "sha256": "84f58ab52feff30e59360ab50a10ca0b5e5f597e7841fb0495a6846a6a34683f"
+    },
+    {
+      "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/Makefile",
+      "reference_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/reference/Makefile",
+      "bytes": 8239,
+      "sha256": "86d30fcab1aafa77c6f8cd5ccf04c5532cea895a828e40a0dec9a83c35291a7d"
+    }
+  ]
+}

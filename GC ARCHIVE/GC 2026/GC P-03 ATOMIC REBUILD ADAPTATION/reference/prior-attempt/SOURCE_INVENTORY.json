@@ -1,0 +1,372 @@
+{
+  "scope": "31 permitted byte-identical reference copies; accepted manifest retains its historical scope",
+  "preflight": {
+    "root": "/Users/john-blattner/Documents/GRAND CHRONOLOGY",
+    "branch": "main",
+    "head": "524f165e1569511ed79ffc9e28462ebada738b73",
+    "status": "clean",
+    "git_optional_locks": "0",
+    "per_command_timeout_seconds": 30,
+    "exclusion": "workspace-local asterisk; check-ignore passed; no tracked/staged content"
+  },
+  "files": [
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/WORKSPACE_CHARTER.md",
+      "destination": "reference/accepted/WORKSPACE_CHARTER.md",
+      "provenance": "accepted historical evidence",
+      "bytes": 2035,
+      "sha256": "2576bc1955440aed2f46136269fb5336ba98aff0c399ebe6096344c39539169b",
+      "device": 16777231,
+      "inode": 71115615
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/DECISION_REGISTER.md",
+      "destination": "reference/accepted/DECISION_REGISTER.md",
+      "provenance": "accepted historical evidence",
+      "bytes": 2523,
+      "sha256": "2ff1618a6dd376c56021578d316fa2c3a9e2cc959feab84ebf2354c444db2680",
+      "device": 16777231,
+      "inode": 71144504
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/DESIGN.md",
+      "destination": "reference/accepted/DESIGN.md",
+      "provenance": "accepted historical evidence",
+      "bytes": 11956,
+      "sha256": "1bcaf1c9815b37a83c1f8574f24afc1221e84f157688c7c354d95110072d664e",
+      "device": 16777231,
+      "inode": 71144502
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/VALIDATION_REPORT.md",
+      "destination": "reference/accepted/VALIDATION_REPORT.md",
+      "provenance": "accepted historical evidence",
+      "bytes": 8181,
+      "sha256": "71b09373ff654c308efa6a54b29f3da73ad4eea82470b978ba82647fb171148f",
+      "device": 16777231,
+      "inode": 71145377
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/TERMINAL_REPORT.md",
+      "destination": "reference/accepted/TERMINAL_REPORT.md",
+      "provenance": "accepted historical evidence",
+      "bytes": 7501,
+      "sha256": "b32a24c04fc1f58b132e5bae0a119993ed385755e35f6fa9424197d5239c5ae9",
+      "device": 16777231,
+      "inode": 71145378
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/SOURCE_INVENTORY.json",
+      "destination": "reference/accepted/SOURCE_INVENTORY.json",
+      "provenance": "accepted historical evidence",
+      "bytes": 2957,
+      "sha256": "9a7316d9cf9db3a9df471ade577ab27b029becab642d4c15193686d150d3bf1a",
+      "device": 16777231,
+      "inode": 71115465
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/implementation/build_gc_text_index.py",
+      "destination": "reference/accepted/implementation/build_gc_text_index.py",
+      "provenance": "accepted historical evidence",
+      "bytes": 42963,
+      "sha256": "cd23d2b79d43967c5bb5917d49f297acf699d6c672b996116b55fa07068462e0",
+      "device": 16777231,
+      "inode": 71115612
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/implementation/atomic_rebuild.py",
+      "destination": "reference/accepted/implementation/atomic_rebuild.py",
+      "provenance": "accepted historical evidence",
+      "bytes": 25241,
+      "sha256": "2e9d4ff9a7ffb15f1c51c128a7ff753e6e248147840cf29aa4e815f350b05c56",
+      "device": 16777231,
+      "inode": 71115878
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/implementation/gc_schema.sql",
+      "destination": "reference/accepted/implementation/gc_schema.sql",
+      "provenance": "accepted historical evidence",
+      "bytes": 3104,
+      "sha256": "9c37c36f232da9e8add34306d92f636631723c82f7d4e66f98afda2fac616dd8",
+      "device": 16777231,
+      "inode": 71115613
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/implementation/gc_queries.sql",
+      "destination": "reference/accepted/implementation/gc_queries.sql",
+      "provenance": "accepted historical evidence",
+      "bytes": 8306,
+      "sha256": "c8f2e5263ab37140b27d9628a40f6e6094261adac0e30d307386d473f2131d95",
+      "device": 16777231,
+      "inode": 71115614
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/implementation/Makefile",
+      "destination": "reference/accepted/implementation/Makefile",
+      "provenance": "accepted historical evidence",
+      "bytes": 1326,
+      "sha256": "959519b264ff192c4be75f17955513abdbf8685bf795c818e3bc6f2a9941f03d",
+      "device": 16777231,
+      "inode": 71116488
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/tests/fixture_factory.py",
+      "destination": "reference/accepted/tests/fixture_factory.py",
+      "provenance": "accepted historical evidence",
+      "bytes": 10561,
+      "sha256": "7ac7422f6b7509c961c3e252903febf576d4f4f667ffd1463b4bfcb4a0988cd5",
+      "device": 16777231,
+      "inode": 71116486
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/tests/test_rebuild.py",
+      "destination": "reference/accepted/tests/test_rebuild.py",
+      "provenance": "accepted historical evidence",
+      "bytes": 11245,
+      "sha256": "e78c7a16fa25f19753ac15f888d42499f423a9e0b36c59e77a343bd18ce42183",
+      "device": 16777231,
+      "inode": 71116609
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/tests/test_recovery.py",
+      "destination": "reference/accepted/tests/test_recovery.py",
+      "provenance": "accepted historical evidence",
+      "bytes": 5654,
+      "sha256": "448e6fd802a3e0a8671fd787cb6724e84f15e17f586ae265996bdce9ea1f9ded",
+      "device": 16777231,
+      "inode": 71116611
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/tests/test_boundaries.py",
+      "destination": "reference/accepted/tests/test_boundaries.py",
+      "provenance": "accepted historical evidence",
+      "bytes": 7224,
+      "sha256": "9d38bf3b2fb92687fd100e9a20cf0c67e340bc12c9940093427ec83149d11146",
+      "device": 16777231,
+      "inode": 71116843
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/tests/test_compatibility.py",
+      "destination": "reference/accepted/tests/test_compatibility.py",
+      "provenance": "accepted historical evidence",
+      "bytes": 7824,
+      "sha256": "304a5354cf95144c80f594d867fc921e166ac1dc3b306a5ae0025acd2ad9195c",
+      "device": 16777231,
+      "inode": 71116845
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/evidence/test_results.json",
+      "destination": "reference/accepted/evidence/test_results.json",
+      "provenance": "accepted historical evidence",
+      "bytes": 1473645,
+      "sha256": "d7792260e3984d478b0a1a935d7bf94ba4a49af793a43b3c9e77feca61df9d9d",
+      "device": 16777231,
+      "inode": 71116952
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/evidence/failure_matrix.json",
+      "destination": "reference/accepted/evidence/failure_matrix.json",
+      "provenance": "accepted historical evidence",
+      "bytes": 8246,
+      "sha256": "304e96b352c73ba5b57ab48abb3b5640ddd02cea5bb4f268c84ba3c9f27e2691",
+      "device": 16777231,
+      "inode": 71145375
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/evidence/implementation.patch",
+      "destination": "reference/accepted/evidence/implementation.patch",
+      "provenance": "accepted historical evidence",
+      "bytes": 38204,
+      "sha256": "0fa37ff6a163968892a909198cb45cb3eaab40cb8ccf9cf5cfbf20d723e3fc71",
+      "device": 16777231,
+      "inode": 71145376
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD/evidence/final_inventory.sha256",
+      "destination": "reference/accepted/evidence/final_inventory.sha256",
+      "provenance": "accepted historical evidence",
+      "bytes": 2699,
+      "sha256": "b4228d506d0d7520c80f54101a0d00ed7070904bbc2c333409d4fe4331dcfc17",
+      "device": 16777231,
+      "inode": 71145381
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/Makefile",
+      "destination": "reference/canonical/Makefile",
+      "provenance": "canonical source",
+      "bytes": 8239,
+      "sha256": "86d30fcab1aafa77c6f8cd5ccf04c5532cea895a828e40a0dec9a83c35291a7d",
+      "device": 16777231,
+      "inode": 63546882
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/README.md",
+      "destination": "reference/canonical/README.md",
+      "provenance": "canonical source",
+      "bytes": 26527,
+      "sha256": "98e83cd24e06464e0bdd3ac5cff704796ec0367f86604a6e76dbbec8e18445d8",
+      "device": 16777231,
+      "inode": 63546883
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/USER_GUIDE.md",
+      "destination": "reference/canonical/USER_GUIDE.md",
+      "provenance": "canonical source",
+      "bytes": 26930,
+      "sha256": "9b04b3320a1c25eb38e0b121e8523bad5403d4b90630247e4f38eff3c93a8334",
+      "device": 16777231,
+      "inode": 63546884
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/CHANGELOG.md",
+      "destination": "reference/canonical/CHANGELOG.md",
+      "provenance": "canonical source",
+      "bytes": 22900,
+      "sha256": "2d5c5822072d7f84922132ecd0d99750381641352424c139688d881b73ff751b",
+      "device": 16777231,
+      "inode": 63546881
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/build_gc_text_index.py",
+      "destination": "reference/canonical/build_gc_text_index.py",
+      "provenance": "canonical source",
+      "bytes": 44895,
+      "sha256": "b726cb1afb743a1462591656c71e099e01cb5660c727ed18c21bee24e201aa12",
+      "device": 16777231,
+      "inode": 50610078
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/gc_schema.sql",
+      "destination": "reference/canonical/gc_schema.sql",
+      "provenance": "canonical source",
+      "bytes": 3104,
+      "sha256": "9c37c36f232da9e8add34306d92f636631723c82f7d4e66f98afda2fac616dd8",
+      "device": 16777231,
+      "inode": 50610076
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/gc_queries.sql",
+      "destination": "reference/canonical/gc_queries.sql",
+      "provenance": "canonical source",
+      "bytes": 8306,
+      "sha256": "c8f2e5263ab37140b27d9628a40f6e6094261adac0e30d307386d473f2131d95",
+      "device": 16777231,
+      "inode": 50610077
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/test_build_gc_text_index.py",
+      "destination": "reference/canonical/test_build_gc_text_index.py",
+      "provenance": "canonical source",
+      "bytes": 7409,
+      "sha256": "237eff320d0ad4a573bfb8d4e39149f9772a80de1a07bfbc065baab52dd8cc59",
+      "device": 16777231,
+      "inode": 59344880
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/test_sqlite_readonly.py",
+      "destination": "reference/canonical/test_sqlite_readonly.py",
+      "provenance": "canonical source",
+      "bytes": 10148,
+      "sha256": "84f58ab52feff30e59360ab50a10ca0b5e5f597e7841fb0495a6846a6a34683f",
+      "device": 16777231,
+      "inode": 69227469
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC INDEX/.gitignore",
+      "destination": "reference/canonical/index.gitignore",
+      "provenance": "canonical source",
+      "bytes": 661,
+      "sha256": "2cee81139a8cd96686f7c6ceec9df61e22731b94b33054e673a5aacb9cf26763",
+      "device": 16777231,
+      "inode": 50623078
+    },
+    {
+      "source": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/Makefile",
+      "destination": "reference/canonical/root.Makefile",
+      "provenance": "canonical source",
+      "bytes": 13487,
+      "sha256": "3a052bee6553b99be29a74ce13f73e6f37ef472c434beef956c701904a7a7580",
+      "device": 16777231,
+      "inode": 63546893
+    }
+  ],
+  "final_reference_verification": {
+    "matching_sources_and_copies": 31,
+    "scope": "31 permitted source files and reference copies only; no accepted runtime inspection",
+    "result": "unchanged"
+  },
+  "final_git_observations": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "exit_code": 0,
+      "stdout": "/Users/john-blattner/Documents/GRAND CHRONOLOGY\n",
+      "stderr": "",
+      "seconds": 0.008
+    },
+    {
+      "command": [
+        "git",
+        "branch",
+        "--show-current"
+      ],
+      "exit_code": 0,
+      "stdout": "main\n",
+      "stderr": "",
+      "seconds": 0.006
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "524f165e1569511ed79ffc9e28462ebada738b73\n",
+      "stderr": "",
+      "seconds": 0.006
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 6.312
+    },
+    {
+      "command": [
+        "git",
+        "ls-files",
+        "--stage",
+        "--",
+        "GC P-03 ATOMIC REBUILD ADAPTATION"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "seconds": 0.009
+    },
+    {
+      "command": [
+        "git",
+        "check-ignore",
+        "-v",
+        "--",
+        "GC P-03 ATOMIC REBUILD ADAPTATION/.gitignore",
+        "GC P-03 ATOMIC REBUILD ADAPTATION/evidence/test_results.json"
+      ],
+      "exit_code": 0,
+      "stdout": "GC P-03 ATOMIC REBUILD ADAPTATION/.gitignore:1:*\tGC P-03 ATOMIC REBUILD ADAPTATION/.gitignore\nGC P-03 ATOMIC REBUILD ADAPTATION/.gitignore:1:*\tGC P-03 ATOMIC REBUILD ADAPTATION/evidence/test_results.json\n",
+      "stderr": "",
+      "seconds": 0.008
+    }
+  ]
+}

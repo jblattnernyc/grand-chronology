@@ -1,0 +1,56 @@
+{
+  "phase": "owner_authorized_metadata_reconciliation",
+  "time_ns": "1789593635185757000",
+  "prior_inventory_sha256": "e10a0410ae8d5b19f55c7274b28e8ffd3c613b7e392c2ef15021994375511baf",
+  "comparison": "Exact namespace match after accounting for the explicitly self-excluded inventory. All retained file SHA-256 values and device/inode identities match.",
+  "differences": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/ACCESSION_CLOSEOUT.md",
+      "differences": {
+        "st_ctime_ns": {
+          "expected": "1789593466138904310",
+          "observed": "1789593468688987010"
+        },
+        "st_flags": {
+          "expected": "0",
+          "observed": "64"
+        }
+      },
+      "basis": "Owner-authorized flags/ctime baseline acceptance"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/ACCESSION_RECORD.jsonl",
+      "differences": {
+        "st_ctime_ns": {
+          "expected": "1789593466140530529",
+          "observed": "1789593470236711531"
+        }
+      },
+      "basis": "Owner-authorized flags/ctime baseline acceptance"
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION",
+      "differences": {
+        "st_size": {
+          "expected": "608",
+          "observed": "640"
+        },
+        "st_mtime_ns": {
+          "expected": "1789593466138852852",
+          "observed": "1789593469000000000"
+        },
+        "st_ctime_ns": {
+          "expected": "1789593466138852852",
+          "observed": "1789593470254437391"
+        },
+        "st_nlink": {
+          "expected": "19",
+          "observed": "20"
+        }
+      },
+      "basis": "Inventory explicitly excludes itself and documents successor-root changes from its creation; exact namespace comparison confirms that single added entry"
+    }
+  ],
+  "disposition": "Accept flags/ctime observations as current preservation baseline. Root creation effects accounted for under original inventory scope. No cause inferred or metadata normalized.",
+  "movement": "pending; no cleanup repeated"
+}

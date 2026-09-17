@@ -1,0 +1,371 @@
+--- reconciled-baseline/tests/fixture_factory.py
++++ current/tests/fixture_factory.py
+@@ -28,6 +28,7 @@
+  # Select only this process's explicitly created new runs. Never clean on error.
+  for f in FIXTURES:
+   if f.cleaned or not hasattr(f,'root_id'):continue
++  f.retained=True
+   ar.require(ar.identity(f.path.lstat())[:2]==f.root_id,'Failure-preservation root identity changed')
+   rec={'batch':BATCH,'run':str(f.path),'token':f.token,'reason':reason,'inventory':f.inventory()}
+   DATA['runs'][f.path.name].update(state='preserved_failure',diagnostic_inventory=rec['inventory'])
+@@ -68,9 +69,106 @@
+ raise SystemExit(1 if os.path.lexists(p) else 0)
+ """
+ 
++
++# Cleanup is a fail-closed decision, independent of the unittest outcome.
++RAW_CHUNK_BYTES=128*1024
++RAW_RUN_LIMIT=8*1024*1024
++
++def evaluate_source_history(records,final_paths):
++ """Pure evaluation; JSON integers remain Python integers, including nanoseconds."""
++ history={};pending={};issues=[];expected_writes=0
++ def issue(message,row):issues.append({'reason':message,'path':row.get('path'),'sequence':row.get('sequence'),'pid':row.get('pid')})
++ def checked(state,row):
++  if not isinstance(state,dict):issue('Missing source observation',row);return False
++  ids=[state.get(k) for k in ['identity','read_identity','end_identity']]
++  if not all(isinstance(v,list) and len(v)==5 and all(type(n) is int for n in v) for v in ids):
++   issue('Invalid exact integer source identity',row);return False
++  if not state.get('stable_identity') or not ids[0]==ids[1]==ids[2]:
++   issue('Unstable source observation',row);return False
++  return True
++ def observe(path,state,row,initial=False):
++  if not checked(state,row):return
++  if path not in history and not initial:issue('Unrecorded source creation',row)
++  elif path in history and history[path]!=state:issue('Unexplained source transition',row)
++  history[path]=state
++ # Per-process sequence is authoritative; monotonic clocks order different processes.
++ ordered=sorted(records,key=lambda r:(r['monotonic_ns'],r['pid'],r['sequence']))
++ sequences={}
++ for row in ordered:
++  key=(row['pid'],row['sequence'])
++  if key in sequences:issue('Duplicate diagnostic sequence',row)
++  sequences[key]=True
++  kind=row['kind'];path=row.get('path','')
++  is_source='/sources/' in path
++  if kind=='source_observation_failed':issue('Failed source observation',row)
++  if kind=='source_capture':
++   before=row['source_before'];after=row['source_after']
++   observe(path,before,row)
++   if before!=after:issue('Source changed within capture',row)
++   observe(path,after,row)
++   if row.get('captured_identity')!=after.get('identity') or row.get('captured_sha256')!=after.get('sha256'):
++    issue('Captured bytes or identity disagree',row)
++  elif is_source and kind=='operation_begin':
++   if row['operation']!='fixture_write':issue('Unsupported source mutation',row);continue
++   args=row.get('arguments',{})
++   if args.get('expectation')!='exact_fixture_write_v1' or not isinstance(args.get('expected_sha256'),str):
++    issue('Fixture mutation lacks explicit expected bytes',row)
++   before=row.get('source_before')
++   if before is not None:observe(path,before,row)
++   elif path in history:issue('Unexplained source disappearance',row)
++   if any(x['path']==path for x in pending.values()):issue('Overlapping source operations',row)
++   pending[row['operation_id']]=row
++  elif is_source and kind in ('operation_completed','operation_failed'):
++   begin=pending.pop(row['operation_id'],None)
++   if begin is None:issue('Unpaired source operation',row);continue
++   if kind=='operation_failed':issue('Failed fixture operation',row);continue
++   before=begin.get('source_before');after=row.get('source_after')
++   if not checked(after,row):continue
++   args=begin['arguments']
++   if after['sha256']!=args.get('expected_sha256') or after['identity'][2]!=args.get('bytes'):
++    issue('Fixture result differs from expected bytes',row)
++   if before is not None:
++    if before['identity'][:2]!=after['identity'][:2]:issue('Fixture rewrite changed device or inode',row)
++    if any(before[k]!=after[k] for k in ['mode','flags','uid','gid','nlink','xattrs']):
++     issue('Fixture rewrite changed unapproved metadata',row)
++   elif after.get('nlink')!=1:issue('Fixture creation is aliased',row)
++   history[path]=after;expected_writes+=1
++ for row in pending.values():issue('Incomplete source operation',row)
++ if set(history)!=set(final_paths):
++  issues.append({'reason':'Final source namespace differs from recorded lifetime','recorded_paths':sorted(history),'final_paths':sorted(final_paths)})
++ return {'passed':not issues,'issues':issues,'expected_fixture_writes':expected_writes,'source_paths':sorted(history),'records_evaluated':len(records)}
++
++def preserve_raw_diagnostics(f,entries):
++ """Retain exact bytes in independently framed chunks, then a completion record."""
++ sources=[]
++ for entry in entries:
++  rel=entry['path'];p=f.path/rel
++  if entry['mode']==stat.S_IFREG and (rel.startswith('outputs/') or (rel.startswith('tmp/') and p.name.startswith('diagnostic-'))):
++   sources.append(entry)
++ total=sum(v['identity'][2] for v in sources)
++ ar.require(total<=RAW_RUN_LIMIT,'Raw diagnostic preservation budget exceeded')
++ archive_id=str(uuid.uuid4());saved=[]
++ for entry in sources:
++  p=f.path/entry['path'];raw,info=ar.read_bytes(p)
++  ar.require(ar.identity(info)==entry['identity'] and ar.digest(raw)==entry['sha256'],'Diagnostic changed before preservation')
++  parts=max(1,(len(raw)+RAW_CHUNK_BYTES-1)//RAW_CHUNK_BYTES)
++  for part in range(parts):
++   chunk=raw[part*RAW_CHUNK_BYTES:(part+1)*RAW_CHUNK_BYTES]
++   frame={'batch':BATCH,'kind':'retention_raw_chunk','archive_id':archive_id,'run':str(f.path),'owner':f.token,
++          'path':entry['path'],'part':part,'parts':parts,'file_bytes':len(raw),'file_sha256':ar.digest(raw),
++          'chunk_sha256':ar.digest(chunk),'encoding':'hex','data':chunk.hex()}
++   save_json(W/'evidence/cleanup_verification.json',frame)
++   ar.require(ar.read_evidence(W/'evidence/cleanup_verification.json')==frame,'Raw evidence readback failed')
++  saved.append({'path':entry['path'],'bytes':len(raw),'sha256':ar.digest(raw),'parts':parts})
++ done={'batch':BATCH,'kind':'retention_raw_complete','archive_id':archive_id,'run':str(f.path),'owner':f.token,'files':saved,'total_bytes':total}
++ save_json(W/'evidence/cleanup_verification.json',done)
++ ar.require(ar.read_evidence(W/'evidence/cleanup_verification.json')==done,'Raw completion readback failed')
++ return {k:v for k,v in done.items() if k not in ('files',)}
++
++
+ class Fixture:
+- def __init__(self,initial=True):
+-  self.path=ar.RUNS/str(uuid.uuid4());self.token=str(uuid.uuid4());self.children=[];self.extra=set();self.cleaned=False
++ def __init__(self,initial=True,run_id=None):
++  self.path=ar.RUNS/(run_id or str(uuid.uuid4()));self.token=str(uuid.uuid4());self.children=[];self.extra=set();self.cleaned=False;self.retained=False
+   FIXTURES.append(self)
+   if DATA is None:raise ar.Refusal('Evidence readiness required before run creation')
+   DATA['runs'][self.path.name]={'token':self.token,'batch':BATCH,'path':str(self.path),'state':'creation_intent','children':[]};persist()
+@@ -93,7 +191,8 @@
+  def write(self,rel,data):
+   p=ar.lexical(str(self.path/rel),self.path);p.parent.mkdir(parents=True,exist_ok=True);ar.inspect(p.parent,directory=True)
+   if p.exists():ar.inspect(p)
+-  with ar.diagnostic_operation(p,'fixture_write',bytes=len(data.encode() if isinstance(data,str) else data)):
++  raw=data.encode() if isinstance(data,str) else data
++  with ar.diagnostic_operation(p,'fixture_write',bytes=len(raw),expected_sha256=ar.digest(raw),expectation='exact_fixture_write_v1'):
+    p.write_bytes(data.encode() if isinstance(data,str) else data)
+   self.extra.add(rel);return p
+  def sources(self,marker=''):
+@@ -140,9 +239,29 @@
+     entries.append(v)
+     if stat.S_ISDIR(s.st_mode):visit(q)
+   visit(self.path);return entries
++
++ def retain(self,reason):
++  if self.retained:return
++  self.retained=True
++  ar.require(ar.identity(self.path.lstat())[:2]==self.root_id,'Retention root changed')
++  ar.require(json.loads(ar.read_bytes(self.path/'RUN_OWNER.json')[0])['token']==self.token,'Retention owner changed')
++  record={'batch':BATCH,'run':str(self.path),'owner':self.token,'reason':reason,'inventory':self.inventory()}
++  DATA['runs'][self.path.name].update(state='retained_gate_refusal',retention_reason=reason)
++  ar.create_file(self.path/'outputs'/('failure-'+uuid.uuid4().hex+'.json'),(json.dumps(record,indent=2)+'\n').encode())
++  if not RECORDING_FAILED:persist()
+  def cleanup(self,inject=None):
+   if self.cleaned:return
++  ar.require(not self.retained,'Run has a latched retention refusal')
++  try:return self._cleanup(inject)
++  except BaseException as exc:
++   self.retain(type(exc).__name__+': '+str(exc))
++   raise
++ def _cleanup(self,inject=None):
++
++  if self.cleaned:return
++  ar.require(not RECORDING_FAILED,'Evidence recording failure prevents cleanup')
+   ar.require(all(p.poll() is not None for p in self.children),'Active owned child prevents cleanup')
++  ar.require(all(c['state']=='exited' for c in DATA['runs'][self.path.name]['children']),'Unverified child exit prevents cleanup')
+   ar.require(ar.identity(self.path.stat())[:2]==self.root_id,'Changed run identity')
+   ar.require(json.loads(ar.read_bytes(self.path/'RUN_OWNER.json')[0])['token']==self.token,'Unknown run owner')
+   lock=self.path/'rebuild-runtime/rebuild.lock';fd=None
+@@ -151,6 +270,11 @@
+    try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+    except BaseException:os.close(fd);raise
+   try:
++   final_names,unused=ar.snapshot(self.run.sources)
++   diagnostics=[ar.read_diagnostic(p) for p in sorted((self.path/'outputs').glob('diagnostic-*.json'))]
++   for row in diagnostics:
++    ar.require(row['run']==str(self.path) and row['token']==self.token,'Foreign diagnostic ownership')
++   lifetime=evaluate_source_history(diagnostics,{str(self.run.sources/n) for n in final_names})
+    entries=self.inventory()
+    expected={'RUN_OWNER.json','sources','catalog','rebuild-runtime','boundary_fixtures','tmp','outputs'}
+    for log in (self.path/'outputs').glob('ownership-*.jsonl'):
+@@ -164,13 +288,21 @@
+     if v['mode']==stat.S_IFLNK:
+      ar.require(parts[0]=='boundary_fixtures','Link outside fixtures');ar.lexical(v['target'],self.path)
+     if v['nlink']>1 and v['mode']==stat.S_IFREG:ar.require(parts[0]=='boundary_fixtures','Hard link outside fixtures')
++   archive=preserve_raw_diagnostics(self,entries)
++   save_json(W/'evidence/cleanup_verification.json',{'batch':BATCH,'kind':'retention_lifetime','run':str(self.path),'owner':self.token,'evaluation':lifetime,'archive':archive})
++   ar.require(lifetime['passed'],'Lifetime source evaluation refused: '+json.dumps(lifetime['issues']))
++   ar.require(not any(v['path'].startswith('tmp/diagnostic-') for v in entries),'Interrupted diagnostic staging prevents cleanup')
++   for v in entries:
++    q=self.path/v['path'];now=q.lstat()
++    ar.require(ar.identity(now)==v['identity'],'Entry identity changed before deletion approval')
++    if stat.S_ISREG(now.st_mode):ar.require(ar.digest(ar.read_bytes(q)[0])==v['sha256'],'Entry bytes changed before deletion approval')
+    capture_records=[json.loads(ar.read_bytes(p)[0]) for p in sorted((self.path/'outputs').glob('capture-*.json'))]
+    DATA.setdefault('capture_summary',{'records':0,'mismatches':0})
+    DATA['capture_summary']['records']+=len(capture_records)
+    DATA['capture_summary']['mismatches']+=sum(x.get('identity_equal') is False for x in capture_records)
+    persist()
+    rec={'run':str(self.path),'owner':self.token,'root_identity':self.root_id,'children_exited':True,'entries':entries,'attempted':False,'independently_absent':False}
+-   save_json(W/'evidence/cleanup_verification.json',{'batch':BATCH,'kind':'predeletion_inventory','record':clone(rec),'capture_records':capture_records,'instrumentation_records':[ar.read_diagnostic(p) for p in sorted((self.path/'outputs').glob('diagnostic-*.json'))]})
++   save_json(W/'evidence/cleanup_verification.json',{'batch':BATCH,'kind':'predeletion_inventory','record':clone(rec),'capture_records':capture_records,'instrumentation_records':diagnostics,'lifetime':lifetime,'raw_archive':archive})
+    CLEANUPS.append(rec);measure();persist()
+    if inject=='permission':raise PermissionError('Injected deletion refusal')
+    rec['attempted']=True;persist()
+@@ -187,7 +319,7 @@
+    if inject!='retain_root':self.path.rmdir()
+    # Verification runs in a surviving new run. Final anchor verification uses
+    # the workspace cwd and the anchor's now-absent tmp path: no temporary I/O.
+-   owner=next((f for f in FIXTURES if f is not self and not f.cleaned and (f.path/'tmp').is_dir()),None)
++   owner=next((f for f in FIXTURES if f is not self and not f.cleaned and not f.retained and (f.path/'tmp').is_dir()),None)
+    if owner:
+     proc=owner.spawn([sys.executable,'-B','-c',VERIFY_CODE,str(self.path)])
+     result=owner.finish(proc)
+@@ -217,7 +349,7 @@
+   if failed or RECORDING_FAILED:
+    preserve_failure('Unexpected test or recording failure');return
+   for f in self.owned:
+-   if not f.cleaned:f.cleanup()
++   if not f.cleaned and not f.retained:f.cleanup()
+ 
+ ANCHOR=None
+ 
+@@ -246,10 +378,13 @@
+  BATCH=str(uuid.uuid4());os.environ['P03_BATCH']=BATCH
+  DATA={'batch':BATCH,'status':'READINESS','previous_batches':[], 'previous_batch_id':previous.get('batch'), 'prior_evidence_policy':'Prior frames remain in place; no repeated history copies','runs':{},'methods':[],'raw_output':'','active_events':[],'final_verifiers':[]}
+  persist();ar.require(ar.read_evidence(W/'evidence/test_results.json')['batch']==BATCH,'Evidence readiness')
+- ANCHOR=Fixture(initial=False)
++ anchor_id=os.environ.get('P03_ANCHOR_UUID')
++ ar.require(ar.valid_uuid(anchor_id),'Explicit new anchor UUID required')
++ ANCHOR=Fixture(initial=False,run_id=anchor_id)
+  ar.OBSERVE=measure
+  DATA['status']='RUNNING';persist();start=time.monotonic()
+  names={
++   'retention-readiness':['test_cleanup.Cleanup.test_retention_exact_history','test_cleanup.Cleanup.test_retention_pass_with_injected_transition','test_cleanup.Cleanup.test_retention_evidence_failure','test_cleanup.Cleanup.test_retention_child_exit_refusal','test_cleanup.Cleanup.test_retention_raw_cleanup','test_cleanup.Cleanup.test_retention_expected_fixture_rewrite'],
+   'readiness':['test_cleanup.Cleanup.test_diagnostic_journal_interruptions','test_cleanup.Cleanup.test_diagnostic_batch_isolation','test_cleanup.Cleanup.test_diagnostic_failure_retention','test_cleanup.Cleanup.test_diagnostic_capture_records_identity_and_hash','test_cleanup.Cleanup.test_diagnostic_malformed_records_refused','test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure','test_cleanup.Cleanup.test_diagnostic_bounded_evidence'],
+   'compatibility':['test_compatibility.Compatibility.test_saved_queries_fts_searches_and_metadata'],
+   'instrumentation-readiness':['test_cleanup.Cleanup.test_instrumented_atomic_records','test_cleanup.Cleanup.test_instrumented_source_observations','test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure','test_cleanup.Cleanup.test_diagnostic_failure_retention','test_cleanup.Cleanup.test_persistent_evidence_and_registered_child_readiness'],
+@@ -261,17 +396,18 @@
+  result=unittest.TextTestRunner(stream=PersistentStream(),resultclass=RecordedResult,verbosity=2,failfast=True).run(suite)
+  DATA['summary']={'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skips':len(result.skipped),'seconds':time.monotonic()-start};persist()
+  # On failure preserve new runtime; no speculative broad cleanup or rerun.
+- if not result.wasSuccessful():
++ unexpected_retained=[f for f in FIXTURES if f.retained and not DATA['runs'][f.path.name].get('expected_retention_probe')]
++ if not result.wasSuccessful() or unexpected_retained:
+   DATA['status']='BLOCKED';persist();preserve_failure('Unexpected suite failure')
+   save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'status':'BLOCKED','peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'new_evidence_bytes':ar._NEW_EVIDENCE_BYTES,'measurement_limit':'Sampled disk; failures can precede final samples; RSS is per-process high-water, not simultaneous aggregate'})
+   return 1
+  ANCHOR.cleanup()
+- DATA['status']='PASSED';persist()
++ DATA['status']='PASSED_WITH_EXPECTED_RETENTION' if any(f.retained for f in FIXTURES) else 'PASSED';persist()
+  save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'synthetic_only':True,'peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'new_evidence_bytes':ar._NEW_EVIDENCE_BYTES,'method':'macOS getrusage; disk sampled at coordinator hooks, test boundaries and cleanup; intermediate peaks may be higher','historical_runtime':'not inspected or included','coexistence':'Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS.'})
+  return 0
+ 
+ if __name__=='__main__':
+- if len(sys.argv)!=2 or sys.argv[1] not in ['readiness','compatibility','instrumentation-readiness','adoption-diagnostic']+['group:'+x for x in ['initialization','ownership','rotation','recovery','boundaries','cleanup','compatibility','make']]:raise SystemExit('Explicit authorized selection required')
++ if len(sys.argv)!=2 or sys.argv[1] not in ['readiness','compatibility','instrumentation-readiness','adoption-diagnostic','retention-readiness']+['group:'+x for x in ['initialization','ownership','rotation','recovery','boundaries','cleanup','compatibility','make']]:raise SystemExit('Explicit authorized selection required')
+  try:code=run_suite(sys.argv[1])
+  except BaseException as exc:
+   try:preserve_failure(type(exc).__name__+': '+str(exc))
+--- reconciled-baseline/tests/test_cleanup.py
++++ current/tests/test_cleanup.py
+@@ -186,3 +186,119 @@
+   for x in rows:
+    for key in ['wall_time_ns','monotonic_ns','pid','thread_id','phase']:self.assertIn(key,x)
+   event('instrumented_source_readiness',capture=capture,operation_begin=begin,operation_completed=end)
++
++
++ def retention_probe(self,f,name):
++  import fixture_factory as ff
++  ff.DATA['runs'][f.path.name]['expected_retention_probe']=name
++  ff.persist()
++  return f
++
++ def history_rows(self,f,change=False):
++  p=str(f.run.sources/'injected.md')
++  state={'identity':[16777233,98765,1,1789486869752740706,1789486869752740706],
++         'read_identity':[16777233,98765,1,1789486869752740706,1789486869752740706],
++         'end_identity':[16777233,98765,1,1789486869752740706,1789486869752740706],
++         'sha256':ar.digest(b'x'),'mode':420,'flags':0,'uid':501,'gid':20,'nlink':1,'xattrs':{},'stable_identity':True}
++  after=clone(state)
++  if change:
++   for key in ['identity','read_identity','end_identity']:after[key][4]+=1
++   after['flags']=64
++  op=str(uuid.uuid4())
++  return p,[
++   {'kind':'operation_begin','operation':'fixture_write','operation_id':op,'path':p,'arguments':{'expectation':'exact_fixture_write_v1','bytes':1,'expected_sha256':ar.digest(b'x')},'source_before':None},
++   {'kind':'operation_completed','operation':'fixture_write','operation_id':op,'path':p,'source_after':state},
++   {'kind':'source_capture','path':p,'source_before':after,'source_after':after,'captured_identity':after['identity'],'captured_sha256':after['sha256']}]
++
++ def test_retention_exact_history(self):
++  import fixture_factory as ff
++  f=self.fixture(initial=False)
++  p,rows=self.history_rows(f)
++  for i,r in enumerate(rows,1):r.update(pid=1,sequence=i,monotonic_ns=i)
++  self.assertTrue(ff.evaluate_source_history(rows,{p})['passed'])
++  changed=clone(rows)
++  for side in ['source_before','source_after']:
++   for key in ['identity','read_identity','end_identity']:changed[-1][side][key][4]+=1
++  changed[-1]['captured_identity'][4]+=1
++  result=ff.evaluate_source_history(changed,{p})
++  self.assertFalse(result['passed'])
++  self.assertIn('Unexplained source transition',[x['reason'] for x in result['issues']])
++  # A proposed write must not erase a transition that happened before its begin record.
++  op=str(uuid.uuid4());before=clone(changed[-1]['source_after']);after=clone(before);after['sha256']=ar.digest(b'y')
++  rewrite=[{'kind':'operation_begin','operation':'fixture_write','operation_id':op,'path':p,'source_before':before,
++            'arguments':{'expectation':'exact_fixture_write_v1','bytes':1,'expected_sha256':ar.digest(b'y')},'pid':1,'sequence':4,'monotonic_ns':4},
++           {'kind':'operation_completed','operation':'fixture_write','operation_id':op,'path':p,'source_after':after,'pid':1,'sequence':5,'monotonic_ns':5}]
++  self.assertFalse(ff.evaluate_source_history(rows[:2]+rewrite,{p})['passed'])
++  event('retention_exact_integer_history',one_nanosecond_detected=True,prewrite_laundering_refused=True)
++
++ def test_retention_pass_with_injected_transition(self):
++  import fixture_factory as ff
++  f=self.retention_probe(self.fixture(initial=False),'injected_unexplained_observation')
++  p,rows=self.history_rows(f,True)
++  # Invented diagnostic observations only: no source file or metadata is mutated.
++  event('retention_injection_declared',run=str(f.path),injected_source_path=p,expected='cleanup refusal and retained run')
++  for row in rows:ar.diagnostic_emit(f.path,**row)
++  with self.assertRaisesRegex(ar.Refusal,'Lifetime source evaluation refused'):f.cleanup()
++  self.assertTrue(f.retained);self.assertTrue(f.path.exists())
++  self.assertEqual(ff.DATA['runs'][f.path.name]['state'],'retained_gate_refusal')
++  with self.assertRaisesRegex(ar.Refusal,'latched'):f.cleanup()
++  event('passing_test_retains_injected_transition',run=str(f.path),test_outcome='passing; retained by gate',metadata_not_modified=True)
++
++ def test_retention_evidence_failure(self):
++  import fixture_factory as ff
++  f=self.retention_probe(self.fixture(initial=False),'injected_raw_recording_failure')
++  original=ff.save_json
++  def fail(path,value):
++   if value.get('kind')=='retention_raw_chunk':raise OSError('Deliberate raw evidence write failure')
++   return original(path,value)
++  event('retention_recording_injection_declared',run=str(f.path))
++  with mock.patch.object(ff,'save_json',side_effect=fail):
++   with self.assertRaisesRegex(OSError,'Deliberate raw evidence'):f.cleanup()
++  self.assertTrue(f.retained);self.assertTrue(f.path.exists())
++  with self.assertRaisesRegex(ar.Refusal,'latched'):f.cleanup()
++  self.assertTrue(list((f.path/'outputs').glob('failure-*.json')))
++  event('raw_recording_failure_prevents_deletion',run=str(f.path))
++
++ def test_retention_child_exit_refusal(self):
++  f=self.retention_probe(self.fixture(initial=False),'active_owned_child_refusal')
++  child=f.child("import time; time.sleep(2)")
++  with self.assertRaisesRegex(ar.Refusal,'Active owned child'):f.cleanup()
++  result=f.finish(child);self.assertEqual(result['returncode'],0)
++  self.assertTrue(f.retained)
++  with self.assertRaisesRegex(ar.Refusal,'latched'):f.cleanup()
++  event('child_gate_preserves_run',run=str(f.path),child=result)
++
++ def test_retention_raw_cleanup(self):
++  import fixture_factory as ff
++  f=self.fixture(initial=False);f.write('tmp/probe.txt','disposable diagnostic probe')
++  child=f.finish(f.child("print('retention-readiness')"));self.assertEqual(child['returncode'],0)
++  expected={p.relative_to(f.path).as_posix():ar.read_bytes(p)[0] for p in (f.path/'outputs').iterdir()}
++  f.cleanup();self.assertTrue(f.cleaned);self.assertFalse(f.path.exists())
++  chunks={};complete=None
++  with (W/'evidence/cleanup_verification.json').open('rb') as stream:
++   for line in stream:
++    if not line.startswith(b'{"format":'):continue
++    frame=json.loads(line);payload=ar._frame_value(frame)
++    if payload.get('batch')!=ff.BATCH or payload.get('run')!=str(f.path):continue
++    if payload.get('kind')=='retention_raw_chunk':chunks.setdefault(payload['path'],[]).append(payload)
++    if payload.get('kind')=='retention_raw_complete':complete=payload
++  self.assertIsNotNone(complete)
++  for path,raw in expected.items():
++   parts=sorted(chunks[path],key=lambda p:p['part'])
++   restored=b''.join(bytes.fromhex(p['data']) for p in parts)
++   self.assertEqual(restored,raw)
++   self.assertTrue(all(ar.digest(bytes.fromhex(p['data']))==p['chunk_sha256'] for p in parts))
++  self.assertTrue(ff.CLEANUPS[-1]['independently_absent'])
++  event('raw_bytes_preserved_before_verified_cleanup',run=str(f.path),files=len(expected))
++
++ def test_retention_expected_fixture_rewrite(self):
++  import fixture_factory as ff
++  f=self.fixture(initial=False)
++  f.write('sources/synthetic.md','first synthetic text')
++  ar.snapshot(f.run.sources)
++  f.write('sources/synthetic.md','second synthetic text')
++  ar.snapshot(f.run.sources)
++  f.cleanup()
++  self.assertTrue(f.cleaned)
++  self.assertTrue(ff.CLEANUPS[-1]['independently_absent'])
++  event('explicit_fixture_rewrite_accepted',run=str(f.path))

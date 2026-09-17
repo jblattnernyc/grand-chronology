@@ -1,0 +1,89 @@
+--- reference/pre-broader-validation/implementation/atomic_rebuild.py
++++ implementation/atomic_rebuild.py
+@@ -26,6 +26,7 @@
+ SCHEMA = WORKSPACE / 'implementation/gc_schema.sql'
+ QUERIES = WORKSPACE / 'implementation/gc_queries.sql'
+ SIDECARS = ('-wal', '-shm', '-journal')
++OBSERVE=None
+ PHASES = {'building','validated','preserved','publishing','published','verified','recovering','recovered'}
+ 
+ class Refusal(RuntimeError):
+@@ -419,6 +420,7 @@
+         finally:os.close(fd)
+ 
+     def hook(self,callback,stage):
++        if OBSERVE:OBSERVE()
+         if callback:callback(stage,self)
+ 
+     def standalone(self,path):
+--- reference/pre-broader-validation/tests/fixture_factory.py
++++ tests/fixture_factory.py
+@@ -40,13 +40,14 @@
+ def persist():
+  if DATA is None:raise ar.Refusal('Evidence has not been initialized')
+  DATA['active_events']=clone(EVENTS)
+- DATA['cleanup_records']=clone(CLEANUPS)
++ DATA['cleanup_records']=[{k:clone(v) for k,v in row.items() if k!='entries'} for row in CLEANUPS]
+  save_json(W/'evidence/test_results.json',DATA)
+- save_json(W/'evidence/cleanup_verification.json',{'scope':'Diagnostic batch only; prior evidence remains in preceding frames and preserved references','batch':BATCH,'records':clone(CLEANUPS)})
++ save_json(W/'evidence/cleanup_verification.json',{'scope':'Diagnostic batch only; prior evidence remains in preceding frames and preserved references','batch':BATCH,'records':[{k:clone(v) for k,v in row.items() if k!='entries'} for row in CLEANUPS]})
+ 
+ 
+ def event(name,**data):
+- EVENTS.append({'scenario':name,**data});persist()
++ save_json(W/'evidence/test_results.json',{'batch':BATCH,'kind':'scenario_event','event':{'scenario':name,**data}})
++ EVENTS.append({'scenario':name});persist()
+ 
+ def measure():
+  global PEAK
+@@ -55,7 +56,8 @@
+   if not hasattr(f,'root_id') or not f.path.exists():continue
+   for d,dirs,files in os.walk(f.path,followlinks=False):
+    for n in files:
+-    s=os.lstat(Path(d)/n)
++    try:s=os.lstat(Path(d)/n)
++    except FileNotFoundError:continue
+     if stat.S_ISREG(s.st_mode):size+=s.st_size
+  PEAK=max(PEAK,size)
+  return size
+@@ -161,8 +163,12 @@
+      ar.require(parts[0]=='boundary_fixtures','Link outside fixtures');ar.lexical(v['target'],self.path)
+     if v['nlink']>1 and v['mode']==stat.S_IFREG:ar.require(parts[0]=='boundary_fixtures','Hard link outside fixtures')
+    capture_records=[json.loads(ar.read_bytes(p)[0]) for p in sorted((self.path/'outputs').glob('capture-*.json'))]
+-   DATA.setdefault('capture_records',[]).extend(capture_records);persist()
++   DATA.setdefault('capture_summary',{'records':0,'mismatches':0})
++   DATA['capture_summary']['records']+=len(capture_records)
++   DATA['capture_summary']['mismatches']+=sum(x.get('identity_equal') is False for x in capture_records)
++   persist()
+    rec={'run':str(self.path),'owner':self.token,'root_identity':self.root_id,'children_exited':True,'entries':entries,'attempted':False,'independently_absent':False}
++   save_json(W/'evidence/cleanup_verification.json',{'batch':BATCH,'kind':'predeletion_inventory','record':clone(rec),'capture_records':capture_records})
+    CLEANUPS.append(rec);measure();persist()
+    if inject=='permission':raise PermissionError('Injected deletion refusal')
+    rec['attempted']=True;persist()
+@@ -239,10 +245,12 @@
+  DATA={'batch':BATCH,'status':'READINESS','previous_batches':[], 'previous_batch_id':previous.get('batch'), 'prior_evidence_policy':'Prior frames remain in place; no repeated history copies','runs':{},'methods':[],'raw_output':'','active_events':[],'final_verifiers':[]}
+  persist();ar.require(ar.read_evidence(W/'evidence/test_results.json')['batch']==BATCH,'Evidence readiness')
+  ANCHOR=Fixture(initial=False)
++ ar.OBSERVE=measure
+  DATA['status']='RUNNING';persist();start=time.monotonic()
+  names={
+   'readiness':['test_cleanup.Cleanup.test_diagnostic_journal_interruptions','test_cleanup.Cleanup.test_diagnostic_batch_isolation','test_cleanup.Cleanup.test_diagnostic_failure_retention','test_cleanup.Cleanup.test_diagnostic_capture_records_identity_and_hash','test_cleanup.Cleanup.test_diagnostic_malformed_records_refused','test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure','test_cleanup.Cleanup.test_diagnostic_bounded_evidence'],
+   'compatibility':['test_compatibility.Compatibility.test_saved_queries_fts_searches_and_metadata']}
++ names.update({'group:'+name:['test_'+name] for name in ['initialization','ownership','rotation','recovery','boundaries','cleanup','compatibility','make']})
+  ar.require(selection in names,'Only authorized diagnostic selections are permitted')
+  suite=unittest.defaultTestLoader.loadTestsFromNames(names[selection])
+  ar.require(suite.countTestCases()>0,'No tests selected')
+@@ -253,11 +261,11 @@
+   DATA['status']='BLOCKED';persist();preserve_failure('Unexpected suite failure');return 1
+  ANCHOR.cleanup()
+  DATA['status']='PASSED';persist()
+- save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'synthetic_only':True,'peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'method':'macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher','historical_runtime':'not inspected or included','coexistence':'Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS.'})
++ save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'synthetic_only':True,'peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'new_evidence_bytes':ar._NEW_EVIDENCE_BYTES,'method':'macOS getrusage; disk sampled at coordinator hooks, test boundaries and cleanup; intermediate peaks may be higher','historical_runtime':'not inspected or included','coexistence':'Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS.'})
+  return 0
+ 
+ if __name__=='__main__':
+- if sys.argv[1:] not in [['readiness'],['compatibility']]:raise SystemExit('Only readiness or compatibility is authorized')
++ if len(sys.argv)!=2 or sys.argv[1] not in ['readiness','compatibility']+['group:'+x for x in ['initialization','ownership','rotation','recovery','boundaries','cleanup','compatibility','make']]:raise SystemExit('Explicit authorized selection required')
+  try:code=run_suite(sys.argv[1])
+  except BaseException as exc:
+   try:preserve_failure(type(exc).__name__+': '+str(exc))

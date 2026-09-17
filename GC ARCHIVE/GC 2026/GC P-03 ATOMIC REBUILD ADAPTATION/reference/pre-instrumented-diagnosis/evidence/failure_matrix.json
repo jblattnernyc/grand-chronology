@@ -1,0 +1,1042 @@
+{
+  "status": "BLOCKED \u2014 unexplained source identity change",
+  "batches": [
+    {
+      "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+      "summary": {
+        "tests": 11,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "seconds": 6.1891584169999305
+      },
+      "methods": [
+        {
+          "name": "test_cleanup.Cleanup.test_deliberately_recorded_unknown_entry_refusal",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_batch_isolation",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_bounded_evidence",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_capture_records_identity_and_hash",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_failure_retention",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_journal_interruptions",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_diagnostic_malformed_records_refused",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_independent_retained_and_reappearing_detection",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_permission_failure_recorded_then_retry",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_persistent_evidence_and_registered_child_readiness",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+      "summary": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 1,
+        "skips": 0,
+        "seconds": 3.1526178329999084
+      },
+      "methods": [
+        {
+          "name": "test_initialization.Initialization.test_bootstrap_lock_covers_initialization_and_adoption",
+          "status": "passed"
+        },
+        {
+          "name": "test_initialization.Initialization.test_empty_initialization",
+          "status": "passed"
+        },
+        {
+          "name": "test_initialization.Initialization.test_initial_interruption_is_ambiguous_and_refused",
+          "status": "passed"
+        },
+        {
+          "name": "test_initialization.Initialization.test_legacy_adoption_preserves_bytes",
+          "status": "error",
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_initialization.py\", line 11, in test_legacy_adoption_preserves_bytes\n    f.sources('newgenerationmarker');f.run.rebuild(True);event('legacy_adoption',sha256=ar.digest(old),control=c)\n                                     ~~~~~~~~~~~~~^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 680, in rebuild\n    require(snapshot(self.sources)[0]==inv,'Sources changed during verification')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 38, in require\n    raise Refusal(reason)\natomic_rebuild.Refusal: Sources changed during verification\n"
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+      "synthetic_only": true,
+      "peak_sampled_live_runtime_bytes": 529996,
+      "python_peak_rss_bytes": 49446912,
+      "children_peak_rss_bytes": 37650432,
+      "new_evidence_bytes": 4488046,
+      "method": "macOS getrusage; disk sampled at coordinator hooks, test boundaries and cleanup; intermediate peaks may be higher",
+      "historical_runtime": "not inspected or included",
+      "coexistence": "Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS."
+    }
+  ],
+  "failed_group_peak_measurements": "Not saved; no peak inferred from retained bytes",
+  "final_new_run_verification": {
+    "pid": 5345,
+    "checks": [
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/fdbf8280-bc5c-42c3-8a87-630ce0d45d27",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a0087073-c3eb-491e-9585-1110b4777191",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/16294862-9880-4d65-aafc-9c497605f549",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/c4741c5e-44b2-4b2e-8a9b-4e41764a9455",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/4c0925d6-874d-4388-8b39-e9797aba936a",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/234946e8-e246-4228-8af4-cc95eaf680b4",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/44031264-8169-45b6-a28b-9d3c6f56edff",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/e29ae04d-fb84-41ad-a5df-578e6913b7bb",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/359784fc-b75e-42ee-b83f-6e9502e6aa9c",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/e4e0b7c0-d142-4321-90b9-a33edfda1ba0",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "89f1be63-9d30-4220-86af-bb4808658b61",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/57e0012e-0d48-4fb2-9327-5318e0518ac8",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3a9af8c3-7d5a-4523-9ac7-fa8d00649b9d",
+        "state": "preserved_failure",
+        "absent": false
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/7d773eb6-96fc-41a3-9538-8b79b48a2257",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/e57a2615-5749-4458-b247-4a0843ebee46",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/4bd7e8fb-314c-4d6f-9e2e-f9e000ffd5f8",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/fdd131ca-4daa-402c-91f9-4c2cd00a1a68",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/13f73d6d-7a21-4e32-bdbf-211c0584a203",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/2d73cce3-8ad1-4550-87b3-687dc0cbe714",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/debef495-b46f-4d3d-a5bd-b75d2b233597",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3eac2fbc-60cf-4466-ae08-7496e0932939",
+        "state": "independently_removed",
+        "absent": true
+      },
+      {
+        "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+        "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a45ad126-2823-4390-8027-b4d4effcf0d6",
+        "state": "preserved_failure",
+        "absent": false
+      }
+    ]
+  },
+  "retained": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3a9af8c3-7d5a-4523-9ac7-fa8d00649b9d",
+      "root_identity": [
+        16777233,
+        72179359
+      ],
+      "children_all_recorded_exited": true,
+      "diagnostic_files": [
+        "outputs/failure-ace7ff172e9b4f03aebae709baf169db.json",
+        "outputs/failure-e2d508c5f439490589be33ff38aabc07.json"
+      ],
+      "final_retained_inventory": [
+        {
+          "path": "catalog",
+          "identity": [
+            16777233,
+            72179363,
+            64,
+            1789485788000000000,
+            1789485791170307533
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "rebuild-runtime",
+          "identity": [
+            16777233,
+            72179364,
+            64,
+            1789485788000000000,
+            1789485791141079608
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "sources",
+          "identity": [
+            16777233,
+            72179362,
+            64,
+            1789485788000000000,
+            1789485791150098633
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "boundary_fixtures",
+          "identity": [
+            16777233,
+            72179365,
+            64,
+            1789485788000000000,
+            1789485791155232255
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "tmp",
+          "identity": [
+            16777233,
+            72179366,
+            64,
+            1789485787738245546,
+            1789485788347324527
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "outputs",
+          "identity": [
+            16777233,
+            72179360,
+            160,
+            1789485801000000000,
+            1789485802939048225
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "RUN_OWNER.json",
+          "identity": [
+            16777233,
+            72179367,
+            284,
+            1789485787739174219,
+            1789485793799355475
+          ],
+          "mode": 32768,
+          "sha256": "feef067b026acc460d3387705361e6d59e7ad5dedfbb4eaf2298c1b8aa9a45f0"
+        },
+        {
+          "path": "outputs/failure-e2d508c5f439490589be33ff38aabc07.json",
+          "identity": [
+            16777233,
+            72179862,
+            2546,
+            1789485790979404532,
+            1789485796359353987
+          ],
+          "mode": 32768,
+          "sha256": "1bc14b2b74d86bfebdc0e70314e21697e003e2dd8e6cb0e0206cd1a7cd217a3f"
+        },
+        {
+          "path": "outputs/failure-ace7ff172e9b4f03aebae709baf169db.json",
+          "identity": [
+            16777233,
+            72179856,
+            2215,
+            1789485790664622820,
+            1789485796372016122
+          ],
+          "mode": 32768,
+          "sha256": "92829fd718f8756f697ea7d05291f4b5c1bd0d491fcdc9c6204d7b4092a2793e"
+        },
+        {
+          "path": "outputs/ownership-3764.jsonl",
+          "identity": [
+            16777233,
+            72179361,
+            1981,
+            1789485790979117155,
+            1789485802880956795
+          ],
+          "mode": 32768,
+          "sha256": "b40068111bfe38f1443c711a174e1349bdc44a04fc9b42cf93f7eeecd9dce0d4"
+        }
+      ],
+      "regular_file_bytes": 7026
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a45ad126-2823-4390-8027-b4d4effcf0d6",
+      "root_identity": [
+        16777233,
+        72179748
+      ],
+      "children_all_recorded_exited": true,
+      "diagnostic_files": [
+        "outputs/failure-102a602e6c2744d3b3fc253eee9a53d1.json",
+        "outputs/failure-a678c5f11906416aa08b4a495e946900.json"
+      ],
+      "final_retained_inventory": [
+        {
+          "path": "catalog",
+          "identity": [
+            16777233,
+            72179752,
+            96,
+            1789485798000000000,
+            1789485800704077086
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "rebuild-runtime",
+          "identity": [
+            16777233,
+            72179753,
+            224,
+            1789485801000000000,
+            1789485802933039639
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "sources",
+          "identity": [
+            16777233,
+            72179751,
+            128,
+            1789485801000000000,
+            1789485802889957778
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "boundary_fixtures",
+          "identity": [
+            16777233,
+            72179754,
+            64,
+            1789485794000000000,
+            1789485797299647928
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "tmp",
+          "identity": [
+            16777233,
+            72179755,
+            384,
+            1789485790596549273,
+            1789485791746276103
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "outputs",
+          "identity": [
+            16777233,
+            72179749,
+            672,
+            1789485798000000000,
+            1789485800677361263
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "RUN_OWNER.json",
+          "identity": [
+            16777233,
+            72179756,
+            284,
+            1789485790295486828,
+            1789485796352449394
+          ],
+          "mode": 32768,
+          "sha256": "022a31e2fee2bf5244677fc2a08d37fbbf48bde1c0022cef73446c7656a6cbc2"
+        },
+        {
+          "path": "catalog/gc_text_files.sqlite",
+          "identity": [
+            16777233,
+            72179813,
+            126976,
+            1789485790498115000,
+            1789485800589177608
+          ],
+          "mode": 32768,
+          "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+        },
+        {
+          "path": "rebuild-runtime/recovery",
+          "identity": [
+            16777233,
+            72179794,
+            96,
+            1789485798000000000,
+            1789485800695399522
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "rebuild-runtime/attempts",
+          "identity": [
+            16777233,
+            72179793,
+            96,
+            1789485801000000000,
+            1789485802953915502
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "rebuild-runtime/rebuild.lock",
+          "identity": [
+            16777233,
+            72179791,
+            37,
+            1789485790374299372,
+            1789485800571815271
+          ],
+          "mode": 32768,
+          "sha256": "2d1a664e8d65730400f9730511a8c88aa0965ef2f6f822ee2287315ff0deeeae"
+        },
+        {
+          "path": "rebuild-runtime/CATALOG_OWNER.json",
+          "identity": [
+            16777233,
+            72179792,
+            499,
+            1789485790376267553,
+            1789485800552616086
+          ],
+          "mode": 32768,
+          "sha256": "515c2e19cb996be9646ef66e97f138eb7acf16acc7d205103f2ddd6e74e3eabe"
+        },
+        {
+          "path": "rebuild-runtime/control.json",
+          "identity": [
+            16777233,
+            72179806,
+            343,
+            1789485790452390035,
+            1789485800585137953
+          ],
+          "mode": 32768,
+          "sha256": "f6bea56c3a01b7483beb6f0568e380c768d857b9308f30a7f307aa219354dd04"
+        },
+        {
+          "path": "rebuild-runtime/recovery/76e0cb83-9fff-422e-afd0-169b139aa8fa.sqlite",
+          "identity": [
+            16777233,
+            72179845,
+            118784,
+            1789485790549318339,
+            1789485800561494069
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091",
+          "identity": [
+            16777233,
+            72179802,
+            160,
+            1789485801000000000,
+            1789485802909672382
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091/tmp",
+          "identity": [
+            16777233,
+            72179803,
+            64,
+            1789485790444275267,
+            1789485793834793572
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091/state.json",
+          "identity": [
+            16777233,
+            72179847,
+            521,
+            1789485790559364371,
+            1789485802929947283
+          ],
+          "mode": 32768,
+          "sha256": "0e7a6ec35c38a215944e276f9320f6b5a2de5a20687c23f6c068389c970b5e6e"
+        },
+        {
+          "path": "rebuild-runtime/attempts/5f0c202b-3575-4761-945e-728801d9f091/ATTEMPT_OWNER.json",
+          "identity": [
+            16777233,
+            72179804,
+            176,
+            1789485790446305448,
+            1789485802913565161
+          ],
+          "mode": 32768,
+          "sha256": "f19f821baf7551e19a53fe3bb61560ee4872bfd32f27730f3e8d3436ed3b1150"
+        },
+        {
+          "path": "sources/GC GPT-5.6",
+          "identity": [
+            16777233,
+            72179757,
+            96,
+            1789485801000000000,
+            1789485802950746479
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "sources/GC GPT-4",
+          "identity": [
+            16777233,
+            72179760,
+            96,
+            1789485801000000000,
+            1789485802936419164
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "sources/GC GPT-5.6/GC TEST",
+          "identity": [
+            16777233,
+            72179758,
+            96,
+            1789485801000000000,
+            1789485802895635945
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "sources/GC GPT-5.6/GC TEST/synthetic.md",
+          "identity": [
+            16777233,
+            72179759,
+            134,
+            1789485790427140139,
+            1789485802921723680
+          ],
+          "mode": 32768,
+          "sha256": "f35b5ecf75ff92d2481694265a2433950eae4a98c1a7e2ba0789a4dbf8649cad"
+        },
+        {
+          "path": "sources/GC GPT-4/GC TEST",
+          "identity": [
+            16777233,
+            72179761,
+            96,
+            1789485801000000000,
+            1789485802957560863
+          ],
+          "mode": 16384
+        },
+        {
+          "path": "sources/GC GPT-4/GC TEST/legacy.txt",
+          "identity": [
+            16777233,
+            72179762,
+            65,
+            1789485790428359898,
+            1789485802899506223
+          ],
+          "mode": 32768,
+          "sha256": "4af9fe23381ca76c53cb507bca63ea2b7cf77b4514974923b40a0bb2720dbb7d"
+        },
+        {
+          "path": "tmp/validation-40728359527b47db8faff4a890b7820a.sqlite",
+          "identity": [
+            16777233,
+            72179796,
+            118784,
+            1789485790390741952,
+            1789485790578554889
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "tmp/validation-71090d8e7b924ce3873307ca7e9b3b1b.sqlite",
+          "identity": [
+            16777233,
+            72179844,
+            118784,
+            1789485790542074618,
+            1789485790733470123
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "tmp/validation-1a9ac0fa433b486dae47b00febbf5cb3.sqlite",
+          "identity": [
+            16777233,
+            72179852,
+            126976,
+            1789485790596610607,
+            1789485790781308520
+          ],
+          "mode": 32768,
+          "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+        },
+        {
+          "path": "tmp/validation-558c3438924b4371839809c980e3ca17.sqlite",
+          "identity": [
+            16777233,
+            72179851,
+            126976,
+            1789485790585580566,
+            1789485790767481792
+          ],
+          "mode": 32768,
+          "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+        },
+        {
+          "path": "tmp/validation-f5412f00e4eb4e25a154028f98e01ee6.sqlite",
+          "identity": [
+            16777233,
+            72179846,
+            118784,
+            1789485790552368153,
+            1789485790740641176
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "tmp/validation-ec11f023b9374c1da9bbb551bd1a33db.sqlite",
+          "identity": [
+            16777233,
+            72179790,
+            118784,
+            1789485790367987033,
+            1789485790563022232
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "tmp/validation-d9b57cd44f044664af24a2a356c1c834.sqlite",
+          "identity": [
+            16777233,
+            72179797,
+            118784,
+            1789485790406779780,
+            1789485790580522529
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "tmp/validation-659b62f1e9f54271b72116d7aab10296.sqlite",
+          "identity": [
+            16777233,
+            72179840,
+            126976,
+            1789485790519245740,
+            1789485790719097391
+          ],
+          "mode": 32768,
+          "sha256": "a5e4ca102a315e26746137bd0684fe96afc4cb776c3d074fa07acf65a70660c9"
+        },
+        {
+          "path": "tmp/validation-ff6fe875d34a4c8e9227b479b52dce59.sqlite",
+          "identity": [
+            16777233,
+            72179850,
+            118784,
+            1789485790578004843,
+            1789485790758300141
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "tmp/validation-edc9208e6e9c414aae57c1b0016e0a2f.sqlite",
+          "identity": [
+            16777233,
+            72179801,
+            118784,
+            1789485790439671024,
+            1789485790596792483
+          ],
+          "mode": 32768,
+          "sha256": "3f98a35b524fc0c25b1ea2f16743ce102c6fd830337981d40998fbb9b9f145af"
+        },
+        {
+          "path": "outputs/capture-66b56dd62d8e476eaf28b86cce346d1a.json",
+          "identity": [
+            16777233,
+            72179808,
+            967,
+            1789485790461480728,
+            1789485800549855941
+          ],
+          "mode": 32768,
+          "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+        },
+        {
+          "path": "outputs/failure-a678c5f11906416aa08b4a495e946900.json",
+          "identity": [
+            16777233,
+            72179857,
+            16019,
+            1789485790673930889,
+            1789485800526988104
+          ],
+          "mode": 32768,
+          "sha256": "cea261a6477fb94a130bbf2d475c64f031daf5d6af00b9a8c6aae9f8bf639d95"
+        },
+        {
+          "path": "outputs/capture-aa7ea4be9c7843d7b1ac7ce95833a52a.json",
+          "identity": [
+            16777233,
+            72179839,
+            973,
+            1789485790513097319,
+            1789485800558638798
+          ],
+          "mode": 32768,
+          "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+        },
+        {
+          "path": "outputs/capture-9008b8b9624f41ceb04fcca7654c7dca.json",
+          "identity": [
+            16777233,
+            72179764,
+            911,
+            1789485790343711103,
+            1789485800568249078
+          ],
+          "mode": 32768,
+          "sha256": "9e6c904094051f64e440615f44f134096738c81084731888b717468ab9b8d85f"
+        },
+        {
+          "path": "outputs/capture-825f1c621e1844ec8dfd68d64326dceb.json",
+          "identity": [
+            16777233,
+            72179811,
+            967,
+            1789485790473393275,
+            1789485800504844648
+          ],
+          "mode": 32768,
+          "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+        },
+        {
+          "path": "outputs/capture-dde62550eb7243e9bac527b7bafe718d.json",
+          "identity": [
+            16777233,
+            72179763,
+            905,
+            1789485790340895082,
+            1789485800512202870
+          ],
+          "mode": 32768,
+          "sha256": "2f904de74543244d08748d866be5541cea4c0b10ab2fbea9cf00331f18b2756b"
+        },
+        {
+          "path": "outputs/capture-81278b28f02b46bd8cfd78b916273d67.json",
+          "identity": [
+            16777233,
+            72179809,
+            973,
+            1789485790463051323,
+            1789485800541758714
+          ],
+          "mode": 32768,
+          "sha256": "860ca20c6cb6ed79693a7c3adab243612cf67f8f64250f3af866d00d10359f51"
+        },
+        {
+          "path": "outputs/capture-fc904382453a46c3a01ceb552e613712.json",
+          "identity": [
+            16777233,
+            72179843,
+            973,
+            1789485790535781363,
+            1789485800532201393
+          ],
+          "mode": 32768,
+          "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+        },
+        {
+          "path": "outputs/capture-cd003daa666e4cf2899fc1d7b514938d.json",
+          "identity": [
+            16777233,
+            72179842,
+            967,
+            1789485790534428103,
+            1789485800592385340
+          ],
+          "mode": 32768,
+          "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+        },
+        {
+          "path": "outputs/capture-a6dacdde8e12425abd473122dbcb5e4a.json",
+          "identity": [
+            16777233,
+            72179799,
+            973,
+            1789485790418136531,
+            1789485796364450066
+          ],
+          "mode": 32768,
+          "sha256": "c64c2c27cc2af3fd798d7a857e7dbdd1f168e8d604ce8b7573441d01b32b2436"
+        },
+        {
+          "path": "outputs/capture-3c75912ee9194e7183e6ec4321c62c3f.json",
+          "identity": [
+            16777233,
+            72179853,
+            967,
+            1789485790610503085,
+            1789485800546750501
+          ],
+          "mode": 32768,
+          "sha256": "fc2de5cdbb3514e629ca4b56fb60ff87524e4c9fdcbb5621b9e2f069677802ee"
+        },
+        {
+          "path": "outputs/ownership-3764.jsonl",
+          "identity": [
+            16777233,
+            72179750,
+            22043,
+            1789485790987740886,
+            1789485800595610156
+          ],
+          "mode": 32768,
+          "sha256": "c6be2abc5a827bb495419a16700ede4518ca961be43b7461882a27cd30191e59"
+        },
+        {
+          "path": "outputs/capture-78f8125d5a484069a3d149b70ad1a1d9.json",
+          "identity": [
+            16777233,
+            72179854,
+            973,
+            1789485790611915429,
+            1789485800574845376
+          ],
+          "mode": 32768,
+          "sha256": "1390a119c887b63cb104ef2ea9a5d3d8052739c4adf418b6d723470ac9f121b1"
+        },
+        {
+          "path": "outputs/failure-102a602e6c2744d3b3fc253eee9a53d1.json",
+          "identity": [
+            16777233,
+            72179863,
+            16350,
+            1789485790987992054,
+            1789485800519357256
+          ],
+          "mode": 32768,
+          "sha256": "fb35713393f28fff61ad7700cad20b7f176abafd9c10050192820eb28096f0db"
+        },
+        {
+          "path": "outputs/capture-7317a3dc88e54e4a98f5b7a00f21de00.json",
+          "identity": [
+            16777233,
+            72179849,
+            973,
+            1789485790571491128,
+            1789485800555521816
+          ],
+          "mode": 32768,
+          "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+        },
+        {
+          "path": "outputs/capture-aafd443a088942b9b8c163841f948bb6.json",
+          "identity": [
+            16777233,
+            72179798,
+            967,
+            1789485790416764771,
+            1789485800522699448
+          ],
+          "mode": 32768,
+          "sha256": "d85d27b53a724503bb043cbea97c44f4bd12ab8d62fc810244820ba88ac7dda6"
+        },
+        {
+          "path": "outputs/capture-a9ed28c229fe4309b717dae5b43539fb.json",
+          "identity": [
+            16777233,
+            72179812,
+            973,
+            1789485790474495033,
+            1789485800536316340
+          ],
+          "mode": 32768,
+          "sha256": "df090e1a60536a792047789409d48ae8c117f0042e996e31d7bc5f7ee8a2b023"
+        },
+        {
+          "path": "outputs/capture-868f1734a29049188e5819d4e34c3671.json",
+          "identity": [
+            16777233,
+            72179838,
+            967,
+            1789485790511670809,
+            1789485800577874941
+          ],
+          "mode": 32768,
+          "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+        },
+        {
+          "path": "outputs/capture-f2e49c25a5264c9081b9302b82dda583.json",
+          "identity": [
+            16777233,
+            72179848,
+            967,
+            1789485790570136743,
+            1789485800581985513
+          ],
+          "mode": 32768,
+          "sha256": "77a9447087cfa630a5e7de43078ca483b848a023735401698354b1384783fd2d"
+        }
+      ],
+      "regular_file_bytes": 1530043
+    }
+  ],
+  "source_observations": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a45ad126-2823-4390-8027-b4d4effcf0d6/sources/GC GPT-4/GC TEST/legacy.txt",
+      "sha256": "4af9fe23381ca76c53cb507bca63ea2b7cf77b4514974923b40a0bb2720dbb7d",
+      "device": 16777233,
+      "inode": 72179762,
+      "size": 65,
+      "mtime_ns": 1789485790428359898,
+      "observed_ctime_ns": [
+        1789485790428359898,
+        1789485790592206740
+      ],
+      "difference_ns": 163846842
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a45ad126-2823-4390-8027-b4d4effcf0d6/sources/GC GPT-5.6/GC TEST/synthetic.md",
+      "sha256": "f35b5ecf75ff92d2481694265a2433950eae4a98c1a7e2ba0789a4dbf8649cad",
+      "device": 16777233,
+      "inode": 72179759,
+      "size": 134,
+      "mtime_ns": 1789485790427140139,
+      "observed_ctime_ns": [
+        1789485790427140139,
+        1789485790587096619
+      ],
+      "difference_ns": 159956480
+    }
+  ],
+  "interpretation": "Within the same captured bytes, device, inode, size and mtime, both synthetic sources had differing ctime values. Intentional source rewriting before rebuild accounts for earlier different content/stat groups; it does not explain these later ctime-only differences. No external cause is established.",
+  "remaining_requirements": [
+    "Remaining initialization tests",
+    "Ownership/concurrency group",
+    "Rotation group",
+    "Recovery/interruption group",
+    "Boundary group",
+    "Compatibility group",
+    "Root/index Make group"
+  ],
+  "historical_runtime": "Not inspected or changed"
+}

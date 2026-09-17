@@ -203,6 +203,14 @@ After separately authorized closeout and archival movement, the completed folder
 
 These checks validate repository structure; they do not determine whether closeout was substantively complete, apply filesystem immutable flags, authorize movement, stage content, commit, or push. Those remain separate owner-authorized operations governed by `GC_GUIDELINES.md`.
 
+## Fixed P-03 Historical File Size Exception
+
+The owner-approved `HISTORICAL_SIZE_EXCEPTIONS` table in `check_git_repository.py` identifies exactly seven accessioned P-03 `test_results.json` records by repository-relative path, byte count, and SHA-256. These fixed historical records total 508,694,371 bytes. This exception is separate from the P-04 wording-only repairs.
+
+For each listed path present in the Git index, the scope safeguard requires a regular working-tree file without symbolic links in its relative path and one regular stage-0 Git blob. Both copies must independently match the approved byte count and SHA-256. Missing files, changed working inputs, unavailable blobs, conflicted entries, and mismatches fail validation, including alterations that reduce a listed file below the ordinary limit. Untracked exception paths are not required to be present. No other file receives an exemption; the ordinary default limit remains 25 MiB and the existing explicit size-limit option is unchanged.
+
+The exception does not authorize changes to historical records, relax path eligibility, collision, credential, or preservation safeguards, or bypass publication hooks. It does not validate or reactivate P-03 software. Focused tests use temporary synthetic files and mocked Git responses without staging repository content or executing archived code. Actual staged evidence and the full publication checks require a separately authorized publication phase.
+
 ## Closed GPT-5.6 Transition Safeguard
 
 The ordinary `immutability` command remains the default. It permits new archive additions and recognizes only the exact owner-authorized rename of `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` from `GC ARCHIVE/GC 2026/GC DRAFT RUNNER` to `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`; every other modification, deletion, rename, or movement of an archive record remains prohibited. The pre-push hook and CI use `immutability-or-gpt56-transition`: nontransition changes pass under these ordinary rules, while a prohibited transcript change, reserved transition-manifest path, or transition trailer is considered exceptional only when the head commit contains exactly one manifest trailer and one later-authorization trailer. The referenced central JSON manifest must use the closed schema and exact four-entry population implemented in `validate_gpt56_transition.py`.

@@ -1,0 +1,23 @@
+{
+  "stage": "namespace_to_capture",
+  "source_path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/a45ad126-2823-4390-8027-b4d4effcf0d6/sources/GC GPT-4/GC TEST/legacy.txt",
+  "expected_identity": {
+    "device": 16777233,
+    "inode": 72179762,
+    "size": 65,
+    "mtime_ns": 1789485790327926944,
+    "ctime_ns": 1789485790327926944
+  },
+  "observed_identity": {
+    "device": 16777233,
+    "inode": 72179762,
+    "size": 65,
+    "mtime_ns": 1789485790327926944,
+    "ctime_ns": 1789485790327926944
+  },
+  "captured_sha256": "4af9fe23381ca76c53cb507bca63ea2b7cf77b4514974923b40a0bb2720dbb7d",
+  "previous_capture_sha256": "4af9fe23381ca76c53cb507bca63ea2b7cf77b4514974923b40a0bb2720dbb7d",
+  "expected_checksum_at_namespace_inventory": null,
+  "checksum_note": "Namespace inventory reads metadata only. Previous checksum is from a prior capture, not an inferred checksum at inventory.",
+  "identity_equal": true
+}

@@ -1,0 +1,143 @@
+{
+  "status": "BLOCKED",
+  "test_batches": [
+    {
+      "batch": "c58c17e7-2c90-4e27-9f3a-69ab681cbecf",
+      "recorded_status": "BLOCKED",
+      "summary": {
+        "tests": 1,
+        "failures": 0,
+        "errors": 1,
+        "skips": 0,
+        "seconds": 0.02828766699985863
+      },
+      "methods": [
+        {
+          "name": "test_cleanup.Cleanup.test_deliberately_recorded_unknown_entry_refusal",
+          "status": "error",
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_cleanup.py\", line 17, in test_deliberately_recorded_unknown_entry_refusal\n    f=self.fixture();p=f.path/'rebuild-runtime/unexpected';p.write_text('deliberately injected');f.extra.add('rebuild-runtime/unexpected')\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 183, in fixture\n    def fixture(self,**kwargs):return Fixture(**kwargs)\n                                      ~~~~~~~^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/fixture_factory.py\", line 58, in __init__\n    if DATA is None:raise ar.Refusal('Evidence readiness required before run creation')\n                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\natomic_rebuild.Refusal: Evidence readiness required before run creation\n"
+        }
+      ]
+    },
+    {
+      "batch": "8ee44ccb-bacf-4ff3-98f4-ca83cb8e7a42",
+      "recorded_status": "PASSED",
+      "summary": {
+        "tests": 0,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "seconds": 0.011725750000096014
+      },
+      "methods": []
+    },
+    {
+      "batch": "52bfc0bf-cf4b-44d1-aba5-27e0288b6907",
+      "recorded_status": "PASSED",
+      "summary": {
+        "tests": 4,
+        "failures": 0,
+        "errors": 0,
+        "skips": 0,
+        "seconds": 0.6720974169998044
+      },
+      "methods": [
+        {
+          "name": "test_cleanup.Cleanup.test_deliberately_recorded_unknown_entry_refusal",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_independent_retained_and_reappearing_detection",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_permission_failure_recorded_then_retry",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_persistent_evidence_and_registered_child_readiness",
+          "status": "passed"
+        }
+      ]
+    },
+    {
+      "batch": "6c0e36a5-a908-4f32-9f28-4aadf0f7d78c",
+      "recorded_status": "BLOCKED",
+      "summary": {
+        "tests": 12,
+        "failures": 0,
+        "errors": 1,
+        "skips": 0,
+        "seconds": 5.797253833000013
+      },
+      "methods": [
+        {
+          "name": "test_boundaries.Boundaries.test_changed_identity_and_unsupported_schema",
+          "status": "passed"
+        },
+        {
+          "name": "test_boundaries.Boundaries.test_eligible_changes_and_ignored_byte_policy",
+          "status": "passed"
+        },
+        {
+          "name": "test_boundaries.Boundaries.test_escapes_case_links_hardlinks_and_unavailable",
+          "status": "passed"
+        },
+        {
+          "name": "test_boundaries.Boundaries.test_wal_sidecar_refusal_without_repair",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_deliberately_recorded_unknown_entry_refusal",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_independent_retained_and_reappearing_detection",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_permission_failure_recorded_then_retry",
+          "status": "passed"
+        },
+        {
+          "name": "test_cleanup.Cleanup.test_persistent_evidence_and_registered_child_readiness",
+          "status": "passed"
+        },
+        {
+          "name": "test_compatibility.Compatibility.test_ast_schema_queries_and_versions",
+          "status": "passed"
+        },
+        {
+          "name": "test_compatibility.Compatibility.test_candidate_corruption_fts_schema_and_identity_refused",
+          "status": "passed"
+        },
+        {
+          "name": "test_compatibility.Compatibility.test_parser_regressions_in_bounded_temporary_directory",
+          "status": "passed"
+        },
+        {
+          "name": "test_compatibility.Compatibility.test_saved_queries_fts_searches_and_metadata",
+          "status": "error",
+          "traceback": "Traceback (most recent call last):\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/tests/test_compatibility.py\", line 24, in test_saved_queries_fts_searches_and_metadata\n    f.run.rebuild(True);v=f.run.verify(True);self.assertEqual(v['saved_queries'],19);self.assertTrue(v['fts_external_content'])\n                          ~~~~~~~~~~~~^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 635, in verify\n    inv,items=snapshot(self.sources)\n              ~~~~~~~~^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 167, in snapshot\n    require(identity(info)==expected,'Source changed before capture')\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/implementation/atomic_rebuild.py\", line 37, in require\n    raise Refusal(reason)\natomic_rebuild.Refusal: Source changed before capture\n"
+        }
+      ]
+    }
+  ],
+  "interpretation": [
+    "Batch with zero tests was an accidental invocation of an unsupported cleanup argument before its implementation; recorded PASSED is not validation. A zero-test guard was subsequently added.",
+    "Initial readiness failed because __main__ and fixture_factory were separate module instances; a module alias corrected this.",
+    "Repaired readiness passed four tests.",
+    "Full suite stopped at twelve methods: eleven passed, one error. Seven nested parser regression tests passed.",
+    "Source changed before capture was not deliberately injected in the failing test. The tuple includes device, inode, size, mtime and ctime; the exception did not preserve the path or differing field. No causal attribution or retry was made.",
+    "Cleanup-recovery bookkeeping aliased mutable event/cleanup lists across batches. Per-batch event totals are unreliable; do not use them as scenario evidence. Method summaries and raw output remain available."
+  ],
+  "unestablished": [
+    "Complete ownership/concurrency suite",
+    "Dedicated initialization/adoption suite",
+    "Three successive publication and rotation suite",
+    "Recovery and interruption suite",
+    "Serial/parallel/combined Make suite",
+    "Complete resource peaks"
+  ],
+  "cleanup": "All 32 continuation run paths independently absent; historical 51-run report not revalidated."
+}

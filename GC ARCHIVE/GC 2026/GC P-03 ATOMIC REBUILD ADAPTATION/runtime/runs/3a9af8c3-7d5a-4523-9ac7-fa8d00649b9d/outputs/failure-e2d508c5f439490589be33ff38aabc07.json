@@ -1,0 +1,119 @@
+{
+  "batch": "0114a64b-b7ba-4cbf-9902-a953a21c0260",
+  "run": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/3a9af8c3-7d5a-4523-9ac7-fa8d00649b9d",
+  "token": "80523291-5589-43e7-88ac-479faee11c83",
+  "reason": "Unexpected suite failure",
+  "inventory": [
+    {
+      "path": "RUN_OWNER.json",
+      "identity": [
+        16777233,
+        72179367,
+        284,
+        1789485787739174219,
+        1789485787920293939
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "feef067b026acc460d3387705361e6d59e7ad5dedfbb4eaf2298c1b8aa9a45f0"
+    },
+    {
+      "path": "boundary_fixtures",
+      "identity": [
+        16777233,
+        72179365,
+        64,
+        1789485787738101086,
+        1789485787738119920
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "catalog",
+      "identity": [
+        16777233,
+        72179363,
+        64,
+        1789485787737794167,
+        1789485787737814709
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "outputs",
+      "identity": [
+        16777233,
+        72179360,
+        128,
+        1789485790664566820,
+        1789485790664566820
+      ],
+      "mode": 16384,
+      "nlink": 4
+    },
+    {
+      "path": "outputs/failure-ace7ff172e9b4f03aebae709baf169db.json",
+      "identity": [
+        16777233,
+        72179856,
+        2215,
+        1789485790664622820,
+        1789485790804894362
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "92829fd718f8756f697ea7d05291f4b5c1bd0d491fcdc9c6204d7b4092a2793e"
+    },
+    {
+      "path": "outputs/ownership-3764.jsonl",
+      "identity": [
+        16777233,
+        72179361,
+        1704,
+        1789485790664500528,
+        1789485790664500528
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "f3e36a538c07c01abb5a2f5b7be3da06742fb287e013a941b8c299b406a19908"
+    },
+    {
+      "path": "rebuild-runtime",
+      "identity": [
+        16777233,
+        72179364,
+        64,
+        1789485787737951252,
+        1789485787737970044
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "sources",
+      "identity": [
+        16777233,
+        72179362,
+        64,
+        1789485787737617249,
+        1789485787737635249
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "tmp",
+      "identity": [
+        16777233,
+        72179366,
+        64,
+        1789485787738245546,
+        1789485788347324527
+      ],
+      "mode": 16384,
+      "nlink": 2
+    }
+  ]
+}

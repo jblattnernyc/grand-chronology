@@ -1,0 +1,138 @@
+from fixture_factory import *
+
+class Cleanup(Case):
+ def test_permission_failure_recorded_then_retry(self):
+  f=self.fixture();f.sources()
+  with self.assertRaises(PermissionError):f.cleanup(inject='permission')
+  self.assertTrue(f.path.exists());self.assertFalse(CLEANUPS[-1]['attempted']);f.cleanup()
+  self.assertTrue(CLEANUPS[-1]['independently_absent']);event('cleanup_permission_retry',record=CLEANUPS[-1])
+ def test_independent_retained_and_reappearing_detection(self):
+  f=self.fixture();p=f.path/'boundary_fixtures/retained';p.mkdir();f.extra.add('boundary_fixtures/retained')
+  def verify():
+   return f.finish(f.spawn([sys.executable,'-B','-c',VERIFY_CODE,str(p)]))
+  retained=verify();self.assertEqual(retained['returncode'],1);p.rmdir();removed=verify();self.assertEqual(removed['returncode'],0)
+  p.mkdir();reappeared=verify();self.assertEqual(reappeared['returncode'],1)
+  event('deliberate_remnant_detection',retained=retained,removed=removed,reappeared=reappeared,deliberate_harness_recreation=True)
+ def test_deliberately_recorded_unknown_entry_refusal(self):
+  f=self.fixture();p=f.path/'rebuild-runtime/unexpected';p.write_text('deliberately injected');f.extra.add('rebuild-runtime/unexpected')
+  with self.assertRaises(ar.Refusal):f.run.cleanup(True)
+  event('unknown_runtime_refused',path=str(p))
+
+ def test_persistent_evidence_and_registered_child_readiness(self):
+  f=self.fixture(initial=False)
+  result=f.finish(f.child("print('readiness-child', flush=True)"))
+  self.assertEqual(result['returncode'],0)
+  evidence=ar.read_evidence(W/'evidence/test_results.json')
+  self.assertEqual(evidence['runs'][f.path.name]['children'][-1]['state'],'exited')
+  self.assertIn('readiness-child',evidence['runs'][f.path.name]['children'][-1]['stdout'])
+  f.cleanup();self.assertTrue(CLEANUPS[-1]['independently_absent'])
+  event('persistent_readiness',child=result,cleanup=CLEANUPS[-1]['verification'])
+
+ def test_diagnostic_journal_interruptions(self):
+  f=self.fixture(initial=False)
+  p=f.write('tmp/journal.json','{"baseline":1}\n')
+  ar.append_evidence(p,{'complete':1})
+  for fraction in [0.05,0.5,0.99]:
+   code="""import os,sys
+from pathlib import Path
+from atomic_rebuild import evidence_frame
+p=Path(sys.argv[1])/'tmp/journal.json'
+frame=b'\\n'+evidence_frame({'interrupted':float(sys.argv[2])})
+fd=os.open(p,os.O_WRONLY|os.O_APPEND)
+os.write(fd,frame[:max(1,int(len(frame)*float(sys.argv[2])))])
+os.fsync(fd)
+os.close(fd)
+os._exit(77)
+"""
+   before=ar.read_evidence(p);out=f.finish(f.child(code,str(fraction)))
+   self.assertEqual(out['returncode'],77);self.assertEqual(ar.read_evidence(p),before)
+   ar.append_evidence(p,{'complete':fraction});self.assertEqual(ar.read_evidence(p),{'complete':fraction})
+   event('diagnostic_journal_interruption',fraction=fraction,child=out,previous_record_preserved=True)
+  def denied(fd):raise OSError(5,'deliberate synchronization failure')
+  with mock.patch.object(ar.os,'fsync',side_effect=denied):
+   with self.assertRaises(OSError):ar.append_evidence(p,{'complete':'sync-error'})
+  # Complete bytes after a failed fsync are not a durability claim.
+  event('diagnostic_journal_sync_error_propagated')
+
+ def test_diagnostic_batch_isolation(self):
+  import fixture_factory as ff
+  before=clone(ff.DATA['previous_batches']);events=clone(ff.EVENTS);cleanups=clone(ff.CLEANUPS)
+  event('diagnostic_isolation_probe')
+  self.assertEqual(ff.DATA['previous_batches'],before)
+  self.assertIsNot(ff.DATA['active_events'],ff.EVENTS)
+  self.assertIsNot(ff.DATA['cleanup_records'],ff.CLEANUPS)
+  frozen=clone(ff.DATA['active_events']);ff.EVENTS.append({'scenario':'intentional_in_memory_probe'})
+  self.assertEqual(ff.DATA['active_events'],frozen)
+  ff.EVENTS.pop();ff.persist()
+  event('diagnostic_batch_isolation_passed')
+
+ def test_diagnostic_failure_retention(self):
+  import types,fixture_factory as ff
+  f=self.fixture(initial=False);f.write('sources/synthetic.md',SAMPLE)
+  probe=Case();probe.owned=[f];probe._outcome=types.SimpleNamespace(result=types.SimpleNamespace(errors=[(probe,'deliberately simulated failure')],failures=[]))
+  Case.tearDown(probe)
+  self.assertTrue(f.path.exists());self.assertEqual(ff.DATA['runs'][f.path.name]['state'],'preserved_failure')
+  self.assertTrue(ff.DATA['runs'][f.path.name]['diagnostic_inventory'])
+  event('diagnostic_deliberate_failure_retained',run=str(f.path),unexpected=False)
+  # This is an explicitly simulated failure fixture, not an unexpected failure.
+  f.cleanup();self.assertTrue(ff.CLEANUPS[-1]['independently_absent'])
+
+ def test_diagnostic_capture_records_identity_and_hash(self):
+  import types
+  f=self.fixture(initial=False);p=f.write('sources/synthetic.md',SAMPLE)
+  ar.snapshot(f.run.sources)
+  original=ar.read_bytes
+  def altered(path):
+   data,info=original(path)
+   if path==p:
+    info=types.SimpleNamespace(st_dev=info.st_dev,st_ino=info.st_ino,st_size=info.st_size,st_mtime_ns=info.st_mtime_ns,st_ctime_ns=info.st_ctime_ns+1)
+   return data,info
+  with mock.patch.object(ar,'read_bytes',side_effect=altered):
+   with self.assertRaises(ar.Refusal):ar.snapshot(f.run.sources)
+  observations=[json.loads(q.read_text()) for q in (f.path/'outputs').glob('capture-*.json')]
+  difference=[x for x in observations if x.get('identity_equal') is False]
+  self.assertEqual(len(difference),1)
+  row=difference[0];self.assertEqual(row['source_path'],str(p));self.assertEqual(row['captured_sha256'],ar.digest(SAMPLE.encode()))
+  self.assertEqual(row['previous_capture_sha256'],row['captured_sha256'])
+  self.assertEqual(row['observed_identity']['ctime_ns'],row['expected_identity']['ctime_ns']+1)
+  event('diagnostic_injected_identity_logged',observation=row,deliberately_injected=True)
+
+ def test_diagnostic_malformed_records_refused(self):
+  f=self.fixture(initial=False)
+  for index,extra in enumerate([b'\nnot-json\n',b'\n{"format":"P03_DIAGNOSTIC_FRAME_V2",broken}\n',b'\n{"format":"unknown","payload":{}}\n',b'\n{"format":"P03_DIAGNOSTIC_FRAME_V2","payload":{},"sha256":"bad"}\n']):
+   p=f.write('tmp/malformed-'+str(index)+'.json',b'{"baseline":1}\n'+extra)
+   with self.assertRaises(ar.Refusal):ar.read_evidence(p)
+  event('malformed_records_refused',cases=4)
+
+ def test_diagnostic_constructor_and_recording_failure(self):
+  import fixture_factory as ff
+  # These are deliberate injections; their explicitly owned fixtures are disposable.
+  with mock.patch.object(ar.Run,'initial',side_effect=OSError('injected constructor failure')):
+   with self.assertRaises(OSError):self.fixture()
+  f=self.owned[-1];self.assertIn(f,ff.FIXTURES)
+  ff.preserve_failure('Deliberate constructor-failure readiness probe')
+  self.assertTrue(list((f.path/'outputs').glob('failure-*.json')))
+  original=ff.RECORDING_FAILED
+  try:
+   with mock.patch.object(ar,'append_evidence',side_effect=OSError('injected recording failure')):
+    with self.assertRaises(OSError):ff.persist()
+   self.assertTrue(ff.RECORDING_FAILED)
+   ff.preserve_failure('Deliberate evidence-failure readiness probe')
+   self.assertTrue(f.path.exists())
+  finally:ff.RECORDING_FAILED=original
+  # Restore only deliberately marked probe state for the readiness anchor.
+  for record in ff.DATA['runs'].values():
+   if record['state']=='preserved_failure':record['state']='created'
+  ff.persist();f.cleanup();event('constructor_and_recording_failure_retained')
+
+ def test_diagnostic_bounded_evidence(self):
+  import fixture_factory as ff
+  self.assertEqual(ff.DATA['previous_batches'],[])
+  f=self.fixture(initial=False);p=f.write('tmp/bounded.json','{"baseline":1}\n')
+  before=p.stat().st_size
+  for i in range(10):ar.append_evidence(p,{'small':i})
+  self.assertLess(p.stat().st_size-before,4096)
+  self.assertEqual(ar.read_evidence(p),{'small':9})
+  with mock.patch.object(ar,'MAX_FRAME_BYTES',32):
+   with self.assertRaises(ar.Refusal):ar.append_evidence(p,{'oversize':'x'*100})
+  event('bounded_evidence_verified',bytes_added=p.stat().st_size-before)

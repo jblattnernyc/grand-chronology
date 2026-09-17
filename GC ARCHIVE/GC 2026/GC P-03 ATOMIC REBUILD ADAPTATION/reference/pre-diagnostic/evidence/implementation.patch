@@ -1,0 +1,2243 @@
+--- reference/accepted/implementation/atomic_rebuild.py
++++ implementation/atomic_rebuild.py
+@@ -21,7 +21,7 @@
+ 
+ import build_gc_text_index as builder
+ 
+-WORKSPACE = Path('/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD')
++WORKSPACE = Path('/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION')
+ RUNS = WORKSPACE / 'runtime/runs'
+ SCHEMA = WORKSPACE / 'implementation/gc_schema.sql'
+ QUERIES = WORKSPACE / 'implementation/gc_queries.sql'
+@@ -63,6 +63,7 @@
+             return None
+         require(matches == [part.name], f'Missing or case-colliding path: {part}')
+         s = os.lstat(part)
++        require(not unavailable(s), f'Unavailable input: {part}')
+         require(not stat.S_ISLNK(s.st_mode), f'Symbolic link refused: {part}')
+         if part != p or directory:
+             require(stat.S_ISDIR(s.st_mode), f'Ordinary directory required: {part}')
+@@ -124,108 +125,197 @@
+     def suffix(self): return self.path.suffix
+ 
+ 
++
++def unavailable(info):
++    return bool(getattr(info, "st_flags", 0) & stat.SF_DATALESS)
++
++def identity(s):
++    return [s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns]
++
++
++def inventory(root):
++    """Inventory names/metadata without opening ignored bytes or excluded subtrees."""
++    inspect(root,directory=True)
++    selected={}
++    def visit(d):
++        names=sorted(os.listdir(d))
++        require(len({n.casefold() for n in names})==len(names),'Case-only source collision')
++        for name in names:
++            p=d/name
++            # Exclude before traversal. Hidden content cannot become eligible without
++            # a visible namespace change, which a subsequent inventory will detect.
++            if name.startswith('.') or p==root/'GC INDEX': continue
++            s=os.lstat(p)
++            require(not stat.S_ISLNK(s.st_mode),'Symbolic source refused')
++            require(not unavailable(s),'Unavailable source metadata')
++            if stat.S_ISDIR(s.st_mode):
++                inspect(p,directory=True);visit(p)
++            elif p.suffix in ('.md','.txt'):
++                inspect(p)
++                selected[p.relative_to(root).as_posix()]=identity(s)
++            else:
++                require(stat.S_ISREG(s.st_mode),'Unsupported source entry')
++    visit(root)
++    return selected
++
++
+ def snapshot(root):
+-    inspect(root, directory=True)
+-    inventory, selected = {}, []
+-    def visit(directory):
+-        names = os.listdir(directory)
+-        require(len({n.casefold() for n in names}) == len(names), 'Case-only source collision')
+-        for name in sorted(names):
+-            p = directory / name
+-            s = os.lstat(p)
+-            require(not stat.S_ISLNK(s.st_mode), f'Symbolic source refused: {p}')
+-            if stat.S_ISDIR(s.st_mode):
+-                inspect(p, directory=True)
+-                visit(p)
+-            else:
+-                data, info = read_bytes(p)
+-                relative = p.relative_to(root)
+-                inventory[relative.as_posix()] = {'sha256':digest(data),'bytes':len(data),
+-                    'mtime_ns':info.st_mtime_ns,'inode':info.st_ino,'device':info.st_dev}
+-                # Same selection policy as the unchanged iterator: lowercase suffix,
+-                # no hidden component, and exclusion of the root GC INDEX subtree.
+-                if (p.suffix in ('.md','.txt') and relative.parts[0] != 'GC INDEX'
+-                        and not any(x.startswith('.') for x in relative.parts)):
+-                    selected.append(SnapshotPath(p,data,info))
+-    visit(root)
+-    selected.sort(key=lambda p: str(p.path))
+-    return inventory, selected
+-
++    names=inventory(root)
++    records=[];captured={}
++    for rel,expected in names.items():
++        data,info=read_bytes(root/rel)
++        require(identity(info)==expected,'Source changed before capture')
++        captured[rel]={'identity':expected,'sha256':digest(data),'bytes':len(data)}
++        records.append(SnapshotPath(root/rel,data,info))
++    require(inventory(root)==names,'Source namespace changed during capture')
++    return captured,records
++
++
++def valid_uuid(value):
++    try:return isinstance(value,str) and str(uuid.UUID(value))==value
++    except (ValueError,TypeError,AttributeError):return False
++
++
++# Continuation-only authorization and write-intent journal. Historical run
++# namespaces cannot be selected by the CLI or harness. No production defaults.
++AUTHORIZED = {}
++_AUDITING = False
++
++def register_run(path, token):
++    path = lexical(path, RUNS)
++    require(path.parent == RUNS and valid_uuid(path.name), 'Run authorization path')
++    evidence = json.loads(read_bytes(WORKSPACE/'evidence/test_results.json')[0])
++    record = evidence.get('runs', {}).get(path.name)
++    require(record is not None and record['token'] == token and record['batch'] == os.environ.get('P03_BATCH'),
++            'Run is not owned by this continuation')
++    AUTHORIZED[str(path)] = token
++
++def audit_intent(event, args):
++    global _AUDITING
++    if _AUDITING or not AUTHORIZED: return
++    paths=[]
++    if event == 'open':
++        path, mode, flags=args
++        if isinstance(path, (str, bytes, os.PathLike)) and (flags & (os.O_CREAT|os.O_WRONLY|os.O_RDWR|os.O_TRUNC)):
++            paths=[os.fsdecode(path)]
++    elif event == 'os.mkdir':
++        if isinstance(args[0], (str,bytes,os.PathLike)): paths=[os.fsdecode(args[0])]
++    elif event in ('os.rename','os.link','os.symlink'):
++        paths=[os.fsdecode(x) for x in args[:2]]
++    elif event == 'sqlite3.connect':
++        raw=str(args[0])
++        if raw.startswith('file:'): return # read-only validation; no creation
++        paths=[raw]+[raw+x for x in SIDECARS]
++    if not paths:return
++    # All experimental mutations must select an explicitly registered new run.
++    # Evidence is separately written through the harness; no runtime scan occurs.
++    for raw in paths:
++        path=os.path.abspath(raw)
++        if path.startswith(str(WORKSPACE/'evidence')+'/'):continue
++        roots=[r for r in AUTHORIZED if path==r or path.startswith(r+'/')]
++        require(len(roots)==1, 'Unregistered write intent: '+path)
++        root=roots[0]
++        _AUDITING=True
++        try:
++            log=Path(root)/'outputs'/('ownership-'+str(os.getpid())+'.jsonl')
++            # Bootstrapping creates outputs before any audited operation.
++            fd=os.open(log,os.O_WRONLY|os.O_APPEND|os.O_CREAT|os.O_NOFOLLOW,0o600)
++            try:
++                payload=json.dumps({'pid':os.getpid(),'token':AUTHORIZED[root],'event':event,'path':path})+'\n'
++                os.write(fd,payload.encode());os.fsync(fd)
++            finally:os.close(fd)
++        finally:_AUDITING=False
++
++sys.addaudithook(audit_intent)
+ 
+ class Run:
+-    def __init__(self, run, sources, database):
+-        self.path = lexical(run, RUNS)
+-        require(self.path.parent == RUNS and re.fullmatch(r'[A-Za-z0-9_-]+',self.path.name),
+-                'Unique direct run directory required')
+-        # Check lexical destinations before reading even the owner marker.
+-        self.sources = lexical(sources, self.path)
+-        self.database = lexical(database, self.path)
+-        require(self.sources == self.path/'sources', 'Exact synthetic sources path required')
+-        require(self.database == self.path/'catalog/gc_text_files.sqlite', 'Exact synthetic database required')
+-        inspect(self.path, directory=True)
+-        for name in ['sources','catalog','candidate','recovery','boundary_fixtures','tmp']:
+-            info = inspect(self.path/name, directory=True)
+-            require(info.st_dev == os.lstat(self.path).st_dev, 'Run directories must share one filesystem')
+-        self.owner = json.loads(read_bytes(self.path/'RUN_OWNER.json')[0])
+-        require(self.owner.get('profile') == 'P03_SYNTHETIC' and self.owner.get('run_id') == self.path.name
+-                and self.owner.get('run_path') == str(self.path)
+-                and str(uuid.UUID(self.owner.get('token',''))) == self.owner['token'], 'Invalid run owner')
+-        self.candidate = self.path/'candidate/candidate.sqlite'
+-        self.previous = self.path/'recovery/previous.sqlite'
+-        self.state_path = self.path/'catalog/recovery_state.json'
+-        self.lock_path = self.path/'catalog/rebuild.lock'
++    def __init__(self,run,sources=None,database=None):
++        self.path=lexical(run,RUNS)
++        require(str(self.path) in AUTHORIZED, 'Run not registered for this continuation')
++        require(self.path.parent==RUNS and valid_uuid(self.path.name),'Exact UUID run required')
++        self.sources=lexical(sources if sources is not None else self.path/'sources',self.path)
++        self.database=lexical(database if database is not None else self.path/'catalog/gc_text_files.sqlite',self.path)
++        require(self.sources==self.path/'sources' and self.database==self.path/'catalog/gc_text_files.sqlite','Exact synthetic paths required')
++        inspect(self.path,directory=True)
++        for name in ['sources','catalog','rebuild-runtime','boundary_fixtures','tmp','outputs']:
++            require(inspect(self.path/name,directory=True).st_dev==self.path.stat().st_dev,'Cross-device run')
++        self.owner=json.loads(read_bytes(self.path/'RUN_OWNER.json')[0])
++        require(self.owner=={'profile':'P03_SUCCESSOR_SYNTHETIC','run_id':self.path.name,'run_path':str(self.path),'token':self.owner.get('token')}
++                and valid_uuid(self.owner['token']),'Malformed run ownership')
++        self.runtime=self.path/'rebuild-runtime'
++        self.owner_path=self.runtime/'CATALOG_OWNER.json'
++        self.lock_path=self.runtime/'rebuild.lock'
++        self.control_path=self.runtime/'control.json'
++        self.attempt=None
++        for key in ['TMPDIR','TMP','TEMP','SQLITE_TMPDIR','XDG_CACHE_HOME']:
++            os.environ[key]=str(self.path/'tmp')
++        os.environ['PYTHONDONTWRITEBYTECODE']='1'
+         self.check_layout()
+-        # Environment is set before any synthetic SQLite connection or subprocess.
+-        for key in ['TMPDIR','TMP','TEMP','SQLITE_TMPDIR']:
+-            os.environ[key] = str(self.path/'tmp')
+-        os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
+ 
+     def check_layout(self):
+-        require(set(os.listdir(self.path)) == {'RUN_OWNER.json','sources','catalog','candidate',
+-                'recovery','boundary_fixtures','tmp'}, 'Unexpected run root entries')
+-        for directory, allowed in [('catalog',{'gc_text_files.sqlite','rebuild.lock','recovery_state.json'}),
+-                                   ('candidate',{'candidate.sqlite'}),('recovery',{'previous.sqlite'})]:
+-            permitted = allowed | {n+s for n in allowed if n.endswith('.sqlite') for s in SIDECARS}
+-            require(set(os.listdir(self.path/directory)) <= permitted, 'Unexpected controlled directory entries')
+-            for name in os.listdir(self.path/directory): inspect(self.path/directory/name)
+-
+-    def hook(self, callback, stage):
+-        if callback:
+-            callback(stage,self)
++        require(set(os.listdir(self.path))=={'RUN_OWNER.json','sources','catalog','rebuild-runtime','boundary_fixtures','tmp','outputs'},'Unexpected run root')
++        require(set(os.listdir(self.path/'catalog'))<={'gc_text_files.sqlite'},'Catalog sidecar or unknown entry')
++        for p in (self.path/'catalog').iterdir():inspect(p)
++        require(set(os.listdir(self.runtime))<={'CATALOG_OWNER.json','rebuild.lock','control.json','attempts','recovery'},'Unknown runtime entry')
++        for p in self.runtime.iterdir():inspect(p,directory=p.name in {'attempts','recovery'})
++        for d in ['attempts','recovery']:
++            if not (self.runtime/d).exists():continue
++            for p in (self.runtime/d).iterdir():
++                if d=='recovery':
++                    require(p.suffix=='.sqlite' and valid_uuid(p.stem),'Unknown recovery entry');inspect(p)
++                else:
++                    require(valid_uuid(p.name),'Unknown attempt directory');inspect(p,directory=True)
++                    require(set(os.listdir(p))<={'ATTEMPT_OWNER.json','state.json','candidate.sqlite','tmp'},'Unknown attempt entry')
++                    for q in p.iterdir():inspect(q,directory=q.name=='tmp')
++                    marker=json.loads(read_bytes(p/'ATTEMPT_OWNER.json')[0])
++                    require(marker=={'version':1,'catalog_id':self.catalog_owner()['catalog_id'],'attempt_id':p.name,'run_token':self.owner['token']},'Foreign attempt ownership')
++
++    def catalog_owner(self):
++        value=json.loads(read_bytes(self.owner_path)[0])
++        require(set(value)=={'version','catalog_id','database','runtime','run_token','lock_identity'},'Malformed catalog ownership')
++        require(value['version']==1 and valid_uuid(value['catalog_id']) and value['database']==str(self.database)
++                and value['runtime']==str(self.runtime) and value['run_token']==self.owner['token'],'Foreign/unsupported catalog ownership')
++        lock=inspect(self.lock_path)
++        require(value['lock_identity']==[lock.st_dev,lock.st_ino] and read_bytes(self.lock_path)[0]==(value['catalog_id']+'\n').encode(),'Changed lock identity')
++        return value
+ 
+     @contextmanager
+-    def coordination(self, maintenance, *, consumer=False):
+-        require(maintenance or consumer, 'Maintenance coordination assertion required')
+-        s = inspect(self.lock_path, missing=True)
+-        if s is None:
+-            try:
+-                create_file(self.lock_path, (self.owner['token']+'\n').encode())
+-            except FileExistsError:
+-                pass
+-        fd = os.open(self.lock_path, os.O_RDONLY | os.O_NOFOLLOW)
++    def coordination(self,maintenance=False,*,consumer=False,bootstrap=False):
++        require(maintenance or consumer,'Explicit maintenance assertion required')
++        if bootstrap:
++            require(set(os.listdir(self.runtime))==set(),'Ambiguous initial runtime; no inferred ownership')
++            catalog_id=str(uuid.uuid4())
++            create_file(self.lock_path,(catalog_id+'\n').encode())
++        else:catalog_id=self.catalog_owner()['catalog_id']
++        fd=os.open(self.lock_path,os.O_RDONLY|os.O_NOFOLLOW)
+         try:
+-            require(os.read(fd,4096).decode() == self.owner['token']+'\n', 'Unknown lock ownership')
+-            mode = fcntl.LOCK_SH if consumer else fcntl.LOCK_EX
+-            try:
+-                fcntl.flock(fd, mode | fcntl.LOCK_NB)
+-            except BlockingIOError as e:
+-                raise Refusal('Competing rebuild or active cooperating consumer') from e
+-            s = inspect(self.lock_path)
+-            require((s.st_dev,s.st_ino) == (os.fstat(fd).st_dev,os.fstat(fd).st_ino), 'Lock identity changed')
++            try:fcntl.flock(fd,(fcntl.LOCK_SH if consumer else fcntl.LOCK_EX)|fcntl.LOCK_NB)
++            except BlockingIOError as e:raise Refusal('Active cooperating consumer or concurrent maintenance') from e
++            s=inspect(self.lock_path)
++            require((s.st_dev,s.st_ino)==(os.fstat(fd).st_dev,os.fstat(fd).st_ino),'Lock identity changed')
++            if bootstrap:
++                require(set(os.listdir(self.runtime))=={'rebuild.lock'},'Concurrent ownership initialization')
++                owner={'version':1,'catalog_id':catalog_id,'database':str(self.database),'runtime':str(self.runtime),'run_token':self.owner['token'],'lock_identity':[s.st_dev,s.st_ino]}
++                create_file(self.owner_path,(json.dumps(owner,sort_keys=True)+'\n').encode())
++                for name in ['attempts','recovery']:(self.runtime/name).mkdir()
++                synchronize(self.runtime,directory=True)
++            else:self.catalog_owner()
+             yield
+-        finally:
+-            os.close(fd)  # Never unlink the stable coordination inode here.
+-
+-    def standalone(self, path):
+-        path = lexical(path, self.path)
+-        require(path in {self.database,self.candidate,self.previous} or
+-                (path.parent==self.path/'tmp' and re.fullmatch(r'(?:validation|restore)-[0-9a-f]{32}\.sqlite',path.name)),
+-                'Unapproved synthetic database location')
+-        data, _ = read_bytes(path)
+-        for suffix in SIDECARS:
+-            require(not os.path.lexists(str(path)+suffix), f'SQLite sidecar refused: {path}{suffix}')
+-        require(len(data)>=100 and data[:16]==b'SQLite format 3\x00', 'Invalid SQLite header')
+-        require(data[18:20] == b'\x01\x01', 'WAL or unsupported SQLite format refused')
++        finally:os.close(fd)
++
++    def hook(self,callback,stage):
++        if callback:callback(stage,self)
++
++    def standalone(self,path):
++        path=lexical(path,self.path)
++        allowed=(path==self.database or (path.parent==self.runtime/'recovery' and valid_uuid(path.stem) and path.suffix=='.sqlite')
++                 or (path.name=='candidate.sqlite' and path.parent.parent==self.runtime/'attempts' and valid_uuid(path.parent.name))
++                 or (path.parent==self.path/'tmp' and re.fullmatch(r'(?:validation|restore)-[0-9a-f]{32}\.sqlite',path.name)))
++        require(allowed,'Unapproved database location')
++        for suffix in SIDECARS:require(not os.path.lexists(str(path)+suffix),'SQLite sidecar refused without repair')
++        data,_=read_bytes(path)
++        require(len(data)>=100 and data[:16]==b'SQLite format 3\0','Invalid SQLite header')
++        require(data[18:20]==b'\1\1','WAL or unsupported format refused')
+         return digest(data)
+ 
+     def connect(self, path, *, writable=False):
+@@ -303,177 +393,268 @@
+         require(self.standalone(path)==before, 'Validation changed database bytes')
+         return result
+ 
+-    def validate_copy(self, path):
+-        """Run FTS's write-command validation on an isolated copy, never the old catalog."""
++    def validate_copy(self,path):
+         original=self.standalone(path)
+         p=self.path/'tmp'/('validation-'+uuid.uuid4().hex+'.sqlite')
+         create_file(p,read_bytes(path)[0])
+-        try:
+-            result=self.validate(p,fts=True)
+-            require(self.standalone(path)==original and result['sha256']==original, 'Validation-copy disagreement')
+-            return result
+-        finally:
+-            # This exact, locally created file is removed only if no sidecars remain.
+-            if os.path.lexists(p):
+-                self.standalone(p)
+-                p.unlink()
+-
+-    def state(self, value):
++        result=self.validate(p,fts=True)
++        require(self.standalone(path)==original and result['sha256']==original,'Validation-copy disagreement')
++        # Retain for diagnostic-first harness cleanup and independent verification.
++        return result
++
++    def put(self,path,value,callback=None,label='state'):
+         p=self.path/'tmp'/('state-'+uuid.uuid4().hex+'.json')
+         create_file(p,(json.dumps(value,sort_keys=True,indent=2)+'\n').encode())
+-        inspect(self.state_path,missing=True)
+-        os.replace(p,self.state_path)
+-        synchronize(self.state_path.parent,directory=True)
+-
+-    def read_state(self):
+-        state=json.loads(read_bytes(self.state_path)[0])
+-        require(state.get('owner')==self.owner['token'] and state.get('phase') in PHASES,
+-                'Unknown recovery state')
+-        for k in ['old_sha256','candidate_sha256']:
+-            require(state.get(k) is None or re.fullmatch(r'[0-9a-f]{64}',state[k]), 'Invalid generation identity')
+-        return state
+-
+-    def rebuild(self, *, maintenance=False, callback=None):
++        inspect(path,missing=True)
++        self.hook(callback,label+'_before_replace')
++        os.replace(p,path)
++        self.hook(callback,label+'_after_replace')
++        synchronize(path.parent,directory=True)
++
++    def control(self):
++        c=json.loads(read_bytes(self.control_path)[0]);owner=self.catalog_owner()
++        require(set(c)=={'version','catalog_id','phase','current','recovery','attempt'} and c['version']==1
++                and c['catalog_id']==owner['catalog_id'] and c['phase'] in {'ready','working','recovering'},'Malformed control record')
++        for item in [c['current'],c['recovery']]:
++            if item is not None:
++                require(set(item)=={'id','sha256','build_id'} and valid_uuid(item['id'])
++                        and re.fullmatch('[0-9a-f]{64}',item['sha256']) and (item['build_id'] is None or valid_uuid(item['build_id'])),'Malformed generation identity')
++        require(c['current'] is not None and (c['attempt'] is None or valid_uuid(c['attempt'])),'Missing/ambiguous current generation')
++        require((c['phase']=='ready')==(c['attempt'] is None),'Ambiguous attempt state')
++        return c
++
++    def generation(self,path,generation_id=None):
++        v=self.validate_copy(path)
++        return {'id':generation_id or str(uuid.uuid4()),'sha256':v['sha256'],'build_id':v['build_id']}
++
++    def assert_generation(self,path,g):
++        require(g is not None and self.standalone(path)==g['sha256'],'Unknown/newer generation')
++        v=self.validate_copy(path)
++        require(v['build_id']==g['build_id'],'Generation build identity mismatch')
++        return v
++
++    def recovery_path(self,g):return self.runtime/'recovery'/(g['id']+'.sqlite')
++
++    def initial(self,action,maintenance=False,callback=None):
++        require(maintenance,'Explicit maintenance assertion required')
++        # The ordinary run directory is the stable bootstrap lock before a
++        # catalog lock exists. Validation/adoption writes also occur under it.
++        info=inspect(self.path,directory=True)
++        fd=os.open(self.path,os.O_RDONLY|os.O_NOFOLLOW)
++        try:
++            require([info.st_dev,info.st_ino]==[os.fstat(fd).st_dev,os.fstat(fd).st_ino],'Changed bootstrap directory')
++            try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++            except BlockingIOError as exc:raise Refusal('Concurrent bootstrap maintenance') from exc
++            return self._initial_locked(action,maintenance,callback)
++        finally:os.close(fd)
++
++    def _initial_locked(self,action,maintenance=False,callback=None):
++        require(action in {'initialize','adopt'},'Explicit initial action required')
++        require(maintenance,'Explicit maintenance assertion required')
++        self.check_layout()
++        require(set(os.listdir(self.runtime))==set(),'Ambiguous initial ownership state')
++        if action=='initialize':
++            require(set(os.listdir(self.path/'catalog'))==set(),'Initialization requires empty catalog namespace')
++            require(set(os.listdir(self.sources))==set(),'Initialization requires empty synthetic source namespace')
++        else:
++            old=self.validate_copy(self.database)
++            require(old['build_id'] is None,'Adoption requires a legacy catalog without build identity')
++        with self.coordination(maintenance,bootstrap=True):
++            self.hook(callback,'ownership_created')
++            if action=='initialize':
++                attempt=self.new_attempt(None,action,callback)
++                candidate=attempt/'candidate.sqlite'
++                _,records=self.construct(candidate,str(uuid.uuid4()),callback)
++                new=self.generation(candidate)
++                self.put(attempt/'state.json',{'version':1,'catalog_id':self.catalog_owner()['catalog_id'],'action':action,'phase':'initializing','old':None,'new':new,'prior_recovery':None},callback)
++                self.hook(callback,'initial_before_replace')
++                require(not os.path.lexists(self.database),'Initial catalog collision')
++                os.replace(candidate,self.database)
++                synchronize(self.database.parent,directory=True)
++                self.hook(callback,'initial_after_replace')
++                self.assert_generation(self.database,new)
++            else:new={'id':str(uuid.uuid4()),'sha256':old['sha256'],'build_id':None}
++            c={'version':1,'catalog_id':self.catalog_owner()['catalog_id'],'phase':'ready','current':new,'recovery':None,'attempt':None}
++            self.put(self.control_path,c,callback,'control')
++            require(self.control()==c,'Initial control verification failed')
++            self.assert_generation(self.database,new)
++            self.hook(callback,'initial_verified')
++            return c
++
++    def new_attempt(self,c,action,callback):
++        p=self.runtime/'attempts'/str(uuid.uuid4());p.mkdir();(p/'tmp').mkdir()
++        create_file(p/'ATTEMPT_OWNER.json',(json.dumps({'version':1,'catalog_id':self.catalog_owner()['catalog_id'],'attempt_id':p.name,'run_token':self.owner['token']})+'\n').encode())
++        self.attempt=p
++        self.hook(callback,'attempt_created')
++        return p
++
++    def construct(self,candidate,build_id,callback):
++        inv,sources=snapshot(self.sources)
++        self.hook(callback,'captured')
++        records=[];indexed_at=builder.utc_now()
++        for p in sources:
++            self.hook(callback,'source_read')
++            records.append(builder.build_record(p,self.sources,indexed_at))
++        require(snapshot(self.sources)[0]==inv,'Sources changed during parsing')
++        self.hook(callback,'constructing')
++        create_file(candidate,b'')
++        conn=sqlite3.connect(candidate,timeout=0)
++        try:
++            conn.execute('PRAGMA temp_store=MEMORY');conn.execute('PRAGMA synchronous=FULL')
++            conn.executescript(read_bytes(SCHEMA)[0].decode())
++            builder.write_metadata(conn,self.sources,self.database,SCHEMA,indexed_at,len(records))
++            conn.execute('INSERT INTO index_metadata VALUES (?,?)',('rebuild_build_id',build_id))
++            builder.insert_records(conn,records)
++            self.hook(callback,'before_commit');conn.execute('PRAGMA optimize');conn.commit()
++        finally:conn.close()
++        self.hook(callback,'constructed')
++        self.validate(candidate,expected_records=records,build_id=build_id,fts=True)
++        self.hook(callback,'validated')
++        synchronize(candidate);synchronize(candidate.parent,directory=True)
++        self.hook(callback,'candidate_synced')
++        require(snapshot(self.sources)[0]==inv,'Sources changed after construction')
++        return inv,records
++
++    def read_attempt(self,c):
++        require(c['attempt'] is not None,'No pending attempt')
++        p=self.runtime/'attempts'/c['attempt'];inspect(p,directory=True)
++        state=json.loads(read_bytes(p/'state.json')[0])
++        require(state.get('version')==1 and state.get('catalog_id')==c['catalog_id']
++                and state.get('action')=='rebuild' and state.get('phase') in {'building','preserving','publishing','recovering','verified'}
++                and state.get('old')==c['current'] and state.get('prior_recovery')==c['recovery'],'Unrecognized attempt state')
++        new=state.get('new')
++        require(new is None or (set(new)=={'id','sha256','build_id'} and valid_uuid(new['id']) and valid_uuid(new['build_id'])
++                and re.fullmatch('[0-9a-f]{64}',new['sha256'])),'Malformed candidate generation')
++        return p,state
++
++    def rebuild(self,maintenance=False,callback=None):
+         with self.coordination(maintenance):
+-            self.check_layout()
+-            for p in [self.candidate,self.previous,self.state_path]:
+-                require(inspect(p,missing=True) is None, 'Attempt collision; use a unique run or recover')
+-            for p in [self.candidate,self.previous]:
+-                for suffix in SIDECARS:
+-                    require(not os.path.lexists(str(p)+suffix), 'Orphan candidate/recovery sidecar refused')
+-            old = self.validate_copy(self.database)  # Missing/invalid initial catalog is a refusal.
+-            self.hook(callback,'initial_validated')
+-            inventory, sources = snapshot(self.sources)
+-            state={'owner':self.owner['token'],'build_id':str(uuid.uuid4()),'phase':'building',
+-                   'old_sha256':old['sha256'],'candidate_sha256':None,'source_inventory':inventory}
+-            self.state(state)
++            self.check_layout();c=self.control()
++            require(c['phase']=='ready','Pending attempt requires recovery')
++            self.assert_generation(self.database,c['current'])
++            if c['recovery']:self.assert_generation(self.recovery_path(c['recovery']),c['recovery'])
++            expected={self.recovery_path(c['recovery']).name} if c['recovery'] else set()
++            require(set(os.listdir(self.runtime/'recovery'))==expected,'Unresolved recovery rotation; explicit cleanup required')
++            p=self.new_attempt(c,'rebuild',callback)
++            state={'version':1,'catalog_id':c['catalog_id'],'action':'rebuild','phase':'building','old':c['current'],'new':None,'prior_recovery':c['recovery']}
++            self.put(p/'state.json',state,callback)
++            c.update(phase='working',attempt=p.name);self.put(self.control_path,c,callback,'control')
+             self.hook(callback,'building')
+-            indexed_at=builder.utc_now()
+-            records=[]
+-            for p in sources:
+-                self.hook(callback,'source_read')
+-                records.append(builder.build_record(p,self.sources,indexed_at))
+-            require(snapshot(self.sources)[0]==inventory,'Sources changed during extraction')
+-            self.hook(callback,'constructing')
+-            create_file(self.candidate,b'')
+-            conn=sqlite3.connect(self.candidate,timeout=0)
+-            try:
+-                conn.execute('PRAGMA temp_store=MEMORY')
+-                conn.execute('PRAGMA synchronous=FULL')
+-                conn.executescript(read_bytes(SCHEMA)[0].decode())
+-                builder.write_metadata(conn,self.sources,self.database,SCHEMA,indexed_at,len(records))
+-                conn.execute('INSERT INTO index_metadata VALUES (?,?)',('rebuild_build_id',state['build_id']))
+-                builder.insert_records(conn,records)
+-                self.hook(callback,'before_commit')
+-                conn.execute('PRAGMA optimize')
+-                conn.commit()
+-            finally:
+-                conn.close()
+-            self.hook(callback,'constructed')
+-            result=self.validate(self.candidate,expected_records=records,build_id=state['build_id'],fts=True)
+-            state.update(phase='validated',candidate_sha256=result['sha256'])
+-            self.state(state)
+-            self.hook(callback,'validated')
+-            self.hook(callback,'candidate_sync')
+-            synchronize(self.candidate)
+-            synchronize(self.candidate.parent,directory=True)
+-            require(snapshot(self.sources)[0]==inventory,'Sources changed before preservation')
+-            require(self.standalone(self.database)==old['sha256'],'Initial catalog generation changed')
++            inv,records=self.construct(p/'candidate.sqlite',str(uuid.uuid4()),callback)
++            new=self.generation(p/'candidate.sqlite');state.update(new=new,phase='preserving')
++            self.put(p/'state.json',state,callback)
++            require(snapshot(self.sources)[0]==inv,'Sources changed before preservation')
++            self.assert_generation(self.database,c['current'])
+             self.hook(callback,'preserving')
+-            create_file(self.previous,read_bytes(self.database)[0])
+-            recovered=self.validate_copy(self.previous)
+-            require(recovered['sha256']==old['sha256'],'Recovery generation mismatch')
+-            synchronize(self.previous.parent,directory=True)
+-            state['phase']='preserved'; self.state(state)
++            previous=self.recovery_path(c['current'])
++            create_file(previous,read_bytes(self.database)[0])
++            self.assert_generation(previous,c['current']);synchronize(previous.parent,directory=True)
+             self.hook(callback,'preserved')
+-            require(snapshot(self.sources)[0]==inventory,'Sources changed before publication')
+-            require(self.standalone(self.database)==old['sha256'],'Unknown/newer catalog before publication')
+-            require(self.standalone(self.candidate)==state['candidate_sha256'],'Candidate changed after validation')
+-            state['phase']='publishing'; self.state(state)
++            state['phase']='publishing';self.put(p/'state.json',state,callback)
+             self.hook(callback,'before_replace')
+-            require(self.standalone(self.database)==old['sha256'],'Unknown/newer catalog at replacement')
+-            require(self.standalone(self.candidate)==state['candidate_sha256'],'Candidate changed at replacement')
+-            require(snapshot(self.sources)[0]==inventory,'Sources changed at replacement')
+-            os.replace(self.candidate,self.database)
++            require(snapshot(self.sources)[0]==inv,'Sources changed before publication')
++            self.assert_generation(self.database,c['current']);self.assert_generation(p/'candidate.sqlite',new)
++            os.replace(p/'candidate.sqlite',self.database)
+             self.hook(callback,'after_replace')
+-            synchronize(self.database.parent,directory=True)
+-            synchronize(self.candidate.parent,directory=True)
+-            state['phase']='published'; self.state(state)
++            synchronize(self.database.parent,directory=True);synchronize(p,directory=True)
+             self.hook(callback,'post_verification')
+-            published=self.validate_copy(self.database)
+-            require(published['sha256']==state['candidate_sha256'],'Postpublication identity failed')
+-            self.validate(self.database,expected_records=records,build_id=state['build_id'])
+-            require(snapshot(self.sources)[0]==inventory,'Sources changed during publication verification')
+-            state['phase']='verified'; self.state(state)
+-            self.hook(callback,'verified')
+-            return {'status':'SUCCESS','phase':state['phase'],'candidate':result,
+-                    'published':published,'previous':old,'source_inventory':inventory}
+-
+-    def recover(self, *, maintenance=False, callback=None):
++            self.assert_generation(self.database,new)
++            self.validate(self.database,expected_records=records,build_id=new['build_id'])
++            require(snapshot(self.sources)[0]==inv,'Sources changed during verification')
++            state['phase']='verified';self.put(p/'state.json',state,callback)
++            final=dict(c,phase='ready',attempt=None,current=new,recovery=c['current'])
++            self.put(self.control_path,final,callback,'publication_control')
++            require(self.control()==final,'Control publication verification failed')
++            self.assert_generation(self.database,new)
++            self.hook(callback,'control_verified')
++            self.rotate(final,callback)
++            return {'status':'SUCCESS','control':final,'source_inventory':inv}
++
++    def rotate(self,c,callback=None):
++        # Retired generation authorization comes from verified completed attempt state.
++        active={self.recovery_path(c['recovery']).name} if c['recovery'] else set()
++        for p in sorted((self.runtime/'recovery').iterdir()):
++            if p.name in active:continue
++            authorized=None
++            for attempt in (self.runtime/'attempts').iterdir():
++                sp=attempt/'state.json'
++                if not sp.exists():continue
++                s=json.loads(read_bytes(sp)[0]);old=s.get('prior_recovery')
++                if (s.get('phase')=='verified' and s.get('new')==c['current'] and s.get('old')==c['recovery']
++                    and old and self.recovery_path(old)==p):authorized=old
++                # Aborted attempt recovery duplicates current; retained previous stays.
++                if s.get('phase')=='recovering' and s.get('old')==c['current'] and self.recovery_path(c['current'])==p:authorized=c['current']
++            require(authorized is not None,'Unidentified recovery generation; cleanup refused')
++            self.assert_generation(p,authorized);self.hook(callback,'rotation_before_unlink')
++            require(self.standalone(p)==authorized['sha256'],'Recovery identity changed before cleanup')
++            p.unlink();synchronize(p.parent,directory=True)
++            self.hook(callback,'rotation_after_unlink')
++        require(set(os.listdir(self.runtime/'recovery'))==active,'Recovery steady-state mismatch')
++        if c['recovery']:self.assert_generation(self.recovery_path(c['recovery']),c['recovery'])
++
++    def cleanup(self,maintenance=False,callback=None):
+         with self.coordination(maintenance):
+-            self.check_layout()
+-            state=self.read_state()
+-            current=self.standalone(self.database)
+-            require(current in {state['old_sha256'],state['candidate_sha256']},
+-                    'Unknown or newer generation; recovery refuses overwrite')
+-            if current==state['old_sha256']:
+-                self.validate_copy(self.database)
+-                return {'status':'RECOVERY_NOT_NEEDED','phase':state['phase'],'sha256':current}
+-            require(state['phase'] in {'publishing','published','verified','recovering','recovered'},
+-                    'State does not identify a published candidate')
+-            old=self.validate_copy(self.previous)
+-            require(old['sha256']==state['old_sha256'],'Recovery copy identity mismatch')
+-            self.hook(callback,'recovery_validated')
+-            state['phase']='recovering'; self.state(state)
+-            staged=self.path/'tmp'/('restore-'+uuid.uuid4().hex+'.sqlite')
+-            create_file(staged,read_bytes(self.previous)[0])
+-            require(self.validate_copy(staged)['sha256']==state['old_sha256'],'Staged recovery invalid')
+-            self.hook(callback,'recovery_sync')
+-            synchronize(staged)
+-            require(self.standalone(self.database)==state['candidate_sha256'],'Newer generation during recovery')
+-            self.hook(callback,'recovery_replace')
+-            require(self.standalone(self.database)==state['candidate_sha256'],'Newer generation at recovery replacement')
+-            require(self.standalone(staged)==state['old_sha256'],'Staged recovery changed at replacement')
+-            os.replace(staged,self.database)
+-            self.hook(callback,'recovery_replaced')
+-            synchronize(self.database.parent,directory=True)
+-            synchronize(staged.parent,directory=True)
+-            require(self.validate_copy(self.database)['sha256']==state['old_sha256'],'Recovery verification failed')
+-            state['phase']='recovered'; self.state(state)
+-            self.hook(callback,'recovered')
+-            return {'status':'RECOVERED','phase':'recovered','sha256':state['old_sha256']}
++            self.check_layout();c=self.control();require(c['phase']=='ready','Pending recovery; cleanup refused')
++            self.assert_generation(self.database,c['current']);self.rotate(c,callback)
++            return {'status':'ROTATION_CLEAN','control':c}
++
++    def recover(self,maintenance=False,callback=None):
++        with self.coordination(maintenance):
++            self.check_layout();c=self.control()
++            if c['phase']=='ready':
++                self.assert_generation(self.database,c['current'])
++                self.rotate(c,callback)
++                return {'status':'RECOVERY_NOT_NEEDED','control':c}
++            p,s=self.read_attempt(c);old=s['old'];new=s['new'];current=self.standalone(self.database)
++            require(current==old['sha256'] or (new is not None and current==new['sha256']),'Unknown/newer bytes; recovery refused')
++            if current!=old['sha256']:
++                require(s['phase'] in {'publishing','verified','recovering'},'Replacement not recorded')
++                self.assert_generation(self.recovery_path(old),old)
++            s['phase']='recovering';self.put(p/'state.json',s,callback)
++            self.hook(callback,'recovery_recorded')
++            if current!=old['sha256']:
++                staged=self.path/'tmp'/('restore-'+uuid.uuid4().hex+'.sqlite')
++                create_file(staged,read_bytes(self.recovery_path(old))[0]);self.assert_generation(staged,old)
++                synchronize(staged);self.hook(callback,'recovery_before_replace')
++                require(self.standalone(self.database)==new['sha256'],'Newer generation at recovery replacement')
++                require(self.standalone(staged)==old['sha256'],'Changed restore copy')
++                os.replace(staged,self.database);self.hook(callback,'recovery_after_replace')
++                synchronize(self.database.parent,directory=True);synchronize(staged.parent,directory=True)
++            self.assert_generation(self.database,old)
++            self.hook(callback,'recovery_verified')
++            final=dict(c,phase='ready',attempt=None)
++            self.put(self.control_path,final,callback,'recovery_control')
++            require(self.control()==final,'Recovery control mismatch')
++            self.rotate(final,callback)
++            return {'status':'RECOVERED','control':final}
++
++    def verify(self,maintenance=False):
++        with self.coordination(maintenance):
++            self.check_layout();c=self.control();require(c['phase']=='ready','Pending attempt')
++            result=self.assert_generation(self.database,c['current'])
++            inv,items=snapshot(self.sources)
++            conn=self.connect(self.database)
++            try:indexed_at=dict(conn.execute('SELECT key,value FROM index_metadata'))['indexed_at']
++            finally:conn.close()
++            records=[builder.build_record(p,self.sources,indexed_at) for p in items]
++            self.validate(self.database,expected_records=records,build_id=c['current']['build_id'])
++            result['status']='VERIFIED';return result
+ 
+ 
+ def main(argv=None):
+-    parser=argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument('action',choices=['rebuild','verify','recover'])
+-    parser.add_argument('--run',required=True)
+-    parser.add_argument('--text-root',required=True)
+-    parser.add_argument('--db',required=True)
+-    parser.add_argument('--maintenance-window',action='store_true')
+-    args=parser.parse_args(argv)
++    p=argparse.ArgumentParser(description='Successor synthetic catalog experiment; no production defaults.')
++    p.add_argument('action',choices=['initialize','adopt','rebuild','recover','verify','cleanup'])
++    p.add_argument('--run',required=True);p.add_argument('--text-root',required=True);p.add_argument('--db',required=True)
++    p.add_argument('--maintenance-window',action='store_true');args=p.parse_args(argv)
+     try:
+-        run=Run(args.run,args.text_root,args.db)
+-        if args.action=='rebuild': result=run.rebuild(maintenance=args.maintenance_window)
+-        elif args.action=='recover': result=run.recover(maintenance=args.maintenance_window)
+-        else:
+-            with run.coordination(args.maintenance_window):
+-                state=run.read_state()
+-                result=run.validate_copy(run.database)
+-                require(state['phase']=='verified' and result['sha256']==state['candidate_sha256'],
+-                        'Unverified or unknown published generation')
+-                require(snapshot(run.sources)[0]==state['source_inventory'],'Sources changed since publication')
+-                result['status']='VERIFIED'
+-        print(json.dumps(result,sort_keys=True))
+-        return 0
+-    except KeyboardInterrupt:
+-        print(json.dumps({'status':'INTERRUPTED','recovery':'Inspect recorded state under maintenance coordination'}))
+-        return 130
+-    except Exception as exc:
+-        print(json.dumps({'status':'REFUSED' if isinstance(exc,Refusal) else 'FAILED',
+-                          'error':str(exc),'type':type(exc).__name__,
+-                          'recovery':'No automatic repair; inspect state and use explicit recover if eligible'}))
+-        return 2
+-
+-if __name__=='__main__':
+-    raise SystemExit(main())
++        r=Run(args.run,args.text_root,args.db)
++        if args.action in {'initialize','adopt'}:result=r.initial(args.action,args.maintenance_window)
++        else:result=getattr(r,args.action)(maintenance=args.maintenance_window)
++        print(json.dumps(result,sort_keys=True));return 0
++    except Exception as e:
++        print(json.dumps({'status':'REFUSED' if isinstance(e,Refusal) else 'FAILED','type':type(e).__name__,'error':str(e)}));return 2
++
++if os.environ.get('P03_OWNED_RUN'):
++    register_run(Path(os.environ['P03_OWNED_RUN']), os.environ['P03_RUN_TOKEN'])
++
++if __name__=='__main__':raise SystemExit(main())
+--- reference/canonical/build_gc_text_index.py
++++ implementation/build_gc_text_index.py
+@@ -16,9 +16,6 @@
+ 
+ 
+ SCRIPT_DIR = Path(__file__).resolve().parent
+-DEFAULT_TEXT_ROOT = SCRIPT_DIR.parent
+-DEFAULT_DB_PATH = SCRIPT_DIR / "gc_text_files.sqlite"
+-DEFAULT_SCHEMA_PATH = SCRIPT_DIR / "gc_schema.sql"
+ SCHEMA_VERSION = "5"
+ EXTRACTION_RULES_VERSION = "2026-08-03.1"
+ 
+@@ -1155,56 +1152,10 @@
+     )
+ 
+ 
+-def build_database(text_root: Path, db_path: Path, schema_path: Path) -> int:
+-    text_root = text_root.resolve()
+-    db_path = db_path.resolve()
+-    schema_path = schema_path.resolve()
+-    if not text_root.exists() or not text_root.is_dir():
+-        raise FileNotFoundError(f"Text root does not exist: {text_root}")
+-    if not schema_path.exists():
+-        raise FileNotFoundError(f"Schema file does not exist: {schema_path}")
+-
+-    db_path.parent.mkdir(parents=True, exist_ok=True)
+-    if db_path.exists():
+-        db_path.unlink()
+-    for suffix in ("-wal", "-shm"):
+-        sidecar = Path(str(db_path) + suffix)
+-        if sidecar.exists():
+-            sidecar.unlink()
+-
+-    indexed_at = utc_now()
+-    records = [build_record(path, text_root, indexed_at) for path in iter_session_files(text_root)]
+-
+-    conn = sqlite3.connect(db_path)
+-    try:
+-        conn.executescript(schema_path.read_text(encoding="utf-8"))
+-        write_metadata(conn, text_root, db_path, schema_path, indexed_at, len(records))
+-        insert_records(conn, records)
+-        conn.execute("PRAGMA optimize")
+-        conn.commit()
+-    finally:
+-        conn.close()
+-
+-    return len(records)
+-
+-
+-def parse_args(argv: list[str]) -> argparse.Namespace:
+-    parser = argparse.ArgumentParser(description="Build the Grand Chronology text-file SQLite index.")
+-    parser.add_argument("--text-root", type=Path, default=DEFAULT_TEXT_ROOT, help="Path to GC TEXT FILES.")
+-    parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH, help="Output SQLite database path.")
+-    parser.add_argument("--schema", type=Path, default=DEFAULT_SCHEMA_PATH, help="Schema SQL path.")
+-    return parser.parse_args(argv)
+-
+-
+ def main(argv: list[str]) -> int:
+-    args = parse_args(argv)
+-    try:
+-        count = build_database(args.text_root, args.db, args.schema)
+-    except Exception as exc:
+-        print(f"Build failed: {exc}", file=sys.stderr)
+-        return 1
+-    print(f"Indexed {count} session files into {args.db}")
+-    return 0
++    # The workspace entry point has no production defaults or direct builder path.
++    from atomic_rebuild import main as atomic_main
++    return atomic_main(argv)
+ 
+ 
+ if __name__ == "__main__":
+--- reference/canonical/Makefile
++++ implementation/Makefile
+@@ -1,164 +1,20 @@
+-# Grand Chronology Text Files SQLite Index Makefile
+-#
+-# Local maintenance commands for the SQLite catalog in this directory.
+-# Run from GC TEXT FILES/GC INDEX, or use:
+-#   make -C "GC TEXT FILES/GC INDEX" <target>
+-
+-SHELL := /bin/zsh
+-.DEFAULT_GOAL := help
+-
++# Adapted from copied canonical index graph; synthetic paths are mandatory.
++SHELL := /bin/sh
++.DEFAULT_GOAL := check
+ PYTHON ?= python3
+-SQLITE ?= sqlite3
+-
+-DB := gc_text_files.sqlite
+-BUILDER := build_gc_text_index.py
+-SCHEMA := gc_schema.sql
+-QUERIES := gc_queries.sql
+-GIT_GUARD := check_git_repository.py
+-TRANSITION_VALIDATOR := validate_gpt56_transition.py
+-CREDENTIAL_GUARD := check_committed_credentials.py
+-GIT_RECOVERY := run_git_recovery_test.py
+-
+-.PHONY: help
+-help: ## Show available Makefile targets.
+-	@printf "Grand Chronology Text Files SQLite Index\n\n"
+-	@printf "Usage:\n"
+-	@printf "  make <target>\n"
+-	@printf "  make -C \"GC TEXT FILES/GC INDEX\" <target>\n\n"
+-	@printf "Targets:\n"
+-	@awk 'BEGIN {FS = ":.*## "}; /^[A-Za-z0-9_.-]+:.*## / {printf "  %-18s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+-
+-.PHONY: source-paths-check
+-source-paths-check: ## Confirm that reproducible index source and documentation files are present.
+-	@test -f "$(BUILDER)"
+-	@test -f "$(SCHEMA)"
+-	@test -f "$(QUERIES)"
+-	@test -f "$(GIT_GUARD)"
+-	@test -f "$(TRANSITION_VALIDATOR)"
+-	@test -f "$(CREDENTIAL_GUARD)"
+-	@test -f "$(GIT_RECOVERY)"
+-	@test -f "test_build_gc_text_index.py"
+-	@test -f "test_git_repository.py"
+-	@test -f "test_validate_gpt56_transition.py"
+-	@test -f "test_committed_credentials.py"
+-	@test -f "test_git_recovery.py"
+-	@test -f "test_sqlite_readonly.py"
+-	@test -f "AGENTS.md"
+-	@test -f "README.md"
+-	@test -f "USER_GUIDE.md"
+-	@test -f "CHANGELOG.md"
+-	@printf "Required reproducible index source files are present.\n"
+-
+-.PHONY: database-paths-check
+-database-paths-check: require-database ## Confirm that the generated local SQLite catalog is present.
+-	@printf "Generated SQLite catalog is present.\n"
+-
+-.PHONY: paths-check
+-paths-check: source-paths-check database-paths-check ## Confirm source files and the generated local database are present.
+-
+-.PHONY: require-database
+-require-database:
+-	@if [ ! -f "$(DB)" ]; then \
+-		printf "SQLite catalog does not exist: %s\n" "$(DB)" >&2; \
+-		exit 1; \
+-	fi
+-
+-.PHONY: python-check
+-python-check: ## Compile-check the index builder.
+-	@"$(PYTHON)" -m py_compile "$(BUILDER)"
+-	@"$(PYTHON)" -m py_compile "$(GIT_GUARD)"
+-	@"$(PYTHON)" -m py_compile "$(TRANSITION_VALIDATOR)"
+-	@"$(PYTHON)" -m py_compile "$(CREDENTIAL_GUARD)"
+-	@"$(PYTHON)" -m py_compile "$(GIT_RECOVERY)"
+-	@printf "Python compile check passed.\n"
+-
+-.PHONY: test
+-test: ## Run focused index-package regression tests.
+-	@"$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_validate_gpt56_transition.py test_committed_credentials.py test_git_recovery.py test_sqlite_readonly.py
+-
+-.PHONY: git-scope-check
+-git-scope-check: ## Reject active workspaces, invalid accessions, collisions, and forbidden tracked files.
+-	@"$(PYTHON)" "$(GIT_GUARD)" scope
+-
+-.PHONY: git-archive-check
+-git-archive-check: ## Reject staged changes to existing transcripts and historical archive records.
+-	@"$(PYTHON)" "$(GIT_GUARD)" immutability
+-
+-.PHONY: credential-check
+-credential-check: ## Scan the committed tree for high-confidence credential patterns.
+-	@"$(PYTHON)" "$(CREDENTIAL_GUARD)" --tree HEAD
+-
+-.PHONY: source-check
+-source-check: source-paths-check python-check test ## Check reproducible source without requiring the generated database.
+-	@printf "Index reproducible-source checks completed.\n"
+-
+-.PHONY: rebuild
+-rebuild: ## Rebuild the SQLite index from GC TEXT FILES.
+-	@"$(PYTHON)" "$(BUILDER)"
+-
+-.PHONY: integrity
+-integrity: require-database ## Run SQLite integrity check.
+-	@"$(SQLITE)" -readonly "$(DB)" "PRAGMA integrity_check;"
+-
+-.PHONY: metadata
+-metadata: require-database ## Show build metadata.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT key, value FROM index_metadata ORDER BY key;"
+-
+-.PHONY: count
+-count: require-database ## Count indexed session files.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT COUNT(*) AS indexed_session_files FROM sessions;"
+-
+-.PHONY: formats
+-formats: require-database ## Count indexed files by source format.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, file_extension, COUNT(*) AS n FROM sessions GROUP BY source_format, file_extension ORDER BY source_format, file_extension;"
+-
+-.PHONY: quality
+-quality: require-database ## Summarize extracted metadata quality.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, metadata_quality, COUNT(*) AS n FROM sessions GROUP BY source_format, metadata_quality ORDER BY source_format, metadata_quality;"
+-
+-.PHONY: gaps
+-gaps: require-database ## Summarize incomplete extracted metadata patterns.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, notes, COUNT(*) AS n FROM sessions WHERE metadata_quality <> 'complete' GROUP BY source_format, notes ORDER BY source_format, n DESC, notes;"
+-
+-.PHONY: timestamps
+-timestamps: require-database ## Summarize timestamp convention classifications.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present, COUNT(*) AS n FROM sessions GROUP BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present ORDER BY source_format, timestamp_convention, timestamp_convention_status, timestamp_consistency_status, current_convention_status, timestamp_iso_precision, timestamp_timezone_abbrev, timestamp_utc_offset, timestamp_closing_request_present;"
+-
+-.PHONY: recent
+-recent: require-database ## Show the 20 most recent timestamped sessions.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT generation_folder, topic_folder, session_date, topic, ai_generated_title, filename FROM sessions WHERE timestamp_iso8601 IS NOT NULL ORDER BY timestamp_iso8601 DESC LIMIT 20;"
+-
+-.PHONY: duplicates
+-duplicates: require-database ## Show duplicate file checksums.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT sha256, COUNT(*) AS n FROM sessions GROUP BY sha256 HAVING n > 1 ORDER BY n DESC, sha256;"
+-
+-.PHONY: duplicate-paths
+-duplicate-paths: require-database ## Show paths for files with duplicate checksums.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT sha256, relative_path FROM sessions WHERE sha256 IN (SELECT sha256 FROM sessions GROUP BY sha256 HAVING COUNT(*) > 1) ORDER BY sha256, relative_path;"
+-
+-.PHONY: duplicate-timestamps
+-duplicate-timestamps: require-database ## Show duplicate ISO 8601 timestamps.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" "SELECT timestamp_iso8601, COUNT(*) AS n FROM sessions WHERE timestamp_iso8601 IS NOT NULL GROUP BY timestamp_iso8601 HAVING n > 1 ORDER BY n DESC, timestamp_iso8601;"
+-
+-.PHONY: queries
+-queries: require-database ## Run the saved query companion.
+-	@"$(SQLITE)" -readonly -header -column "$(DB)" < "$(QUERIES)"
+-
+-.PHONY: validate
+-validate: integrity metadata count formats quality gaps timestamps ## Run standard read-only validation queries.
+-
+-.PHONY: check
+-check: paths-check python-check test validate ## Run package, builder, and database checks.
+-
+-.PHONY: rebuild-check
+-rebuild-check: rebuild check ## Rebuild the database and run package validation.
+-
+-.PHONY: clean-preview
+-clean-preview: ## List disposable local cache and sidecar files.
+-	@find . -maxdepth 2 \( -name "__pycache__" -o -name ".pytest_cache" -o -name ".mypy_cache" -o -name ".ruff_cache" -o -name "*.pyc" -o -name "*.pyo" -o -name "*.sqlite-wal" -o -name "*.sqlite-shm" -o -name "*.sqlite-journal" -o -name "*.db-wal" -o -name "*.db-shm" -o -name "*.db-journal" \) -print
+-
+-.PHONY: clean
+-clean: ## Remove disposable local cache and SQLite sidecar files.
+-	@rm -rf __pycache__ .pytest_cache .mypy_cache .ruff_cache
+-	@find . -maxdepth 1 -type f \( -name "*.pyc" -o -name "*.pyo" -o -name "*.sqlite-wal" -o -name "*.sqlite-shm" -o -name "*.sqlite-journal" -o -name "*.db-wal" -o -name "*.db-shm" -o -name "*.db-journal" \) -delete
+-	@printf "Disposable local index files removed.\n"
++.PHONY: require-input rebuild check validate rebuild-check initialize adopt recover cleanup clean
++require-input:
++	@test -n "$(RUN)" && test "$(MAINTENANCE)" = "1"
++ifneq ($(filter rebuild rebuild-check,$(MAKECMDGOALS)),)
++check: rebuild
++endif
++rebuild-check: check
++validate: check
++rebuild: require-input
++	@"$(PYTHON)" -B atomic_rebuild.py rebuild --run "$(RUN)" --text-root "$(RUN)/sources" --db "$(RUN)/catalog/gc_text_files.sqlite" --maintenance-window
++check: require-input
++	@"$(PYTHON)" -B atomic_rebuild.py verify --run "$(RUN)" --text-root "$(RUN)/sources" --db "$(RUN)/catalog/gc_text_files.sqlite" --maintenance-window
++initialize adopt recover cleanup: require-input
++	@"$(PYTHON)" -B atomic_rebuild.py $@ --run "$(RUN)" --text-root "$(RUN)/sources" --db "$(RUN)/catalog/gc_text_files.sqlite" --maintenance-window
++clean:
++	@printf '%s\n' 'Generic cleanup refused; use the owned synthetic harness.' >&2; exit 2
+--- reference/accepted/tests/fixture_factory.py
++++ tests/fixture_factory.py
+@@ -1,238 +1,252 @@
+-"""Invented fixtures and positively owned, no-follow cleanup for P-03 only."""
+-from __future__ import annotations
+-import hashlib
+-import io
+-import json
+-import os
++"""Synthetic-only harness with diagnostic inventories and fresh-process cleanup checks."""
++import ast,contextlib,fcntl,hashlib,io,json,os,resource,sqlite3,stat,subprocess,sys,time,unittest,uuid,threading
+ from pathlib import Path
+-import re
+-import sqlite3
+-import stat
+-import subprocess
+-import sys
+-import time
+-import unittest
+-import uuid
+-
+-WORKSPACE=Path('/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC INDEX SCHEMA 6 AND ATOMIC REBUILD')
++from unittest import mock
+ sys.dont_write_bytecode=True
+-sys.path.insert(0,str(WORKSPACE/'implementation'))
++if __name__=='__main__':sys.modules['fixture_factory']=sys.modules[__name__]
++W=Path('/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION')
++sys.path.insert(0,str(W/'implementation'))
+ import atomic_rebuild as ar
+ import build_gc_text_index as builder
+-
+-_prior_path=WORKSPACE/'evidence/test_results.json'
+-_PRIOR=json.loads(_prior_path.read_text()) if _prior_path.exists() else {}
+-HISTORY=_PRIOR.get('history',[])
+-if _PRIOR.get('events') or 'unittest' in _PRIOR:
+-    HISTORY.append({k:v for k,v in _PRIOR.items() if k!='history'})
+-EVENTS=[]
+-FIXTURES=[]
+-
+-SAMPLE='''# Synthetic Chronology
+-
+-## USER
+-What is a synthetic epoch?
+-
+-## ASSISTANT
+-Syntheticmarker inflationary epoch radiocarbon café.
+-
+-## USER
+-[SYNTHETIC EPOCH]
+-
+-AI-GENERATED TITLE: "Synthetic Chronology"
+-
+-CONVERSATION ID: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee
+-
+-ASSISTANT: ChatGPT (GPT-5.6 Sol)
+-
+-DEVELOPER: OpenAI
+-
+-USER: Synthetic Researcher
+-
+-TIMESTAMP: Monday, June 29th, 2026 at 11:49:03 EDT (-04:00) - RFC 2822: Mon, 29 Jun 2026 11:49:03 -0400 - ISO 8601: 2026-06-29T15:49:03Z - UNIX TIMESTAMP: 1782748143 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
+-
+-## ASSISTANT
+-Synthetic summary.
+-'''
++EVENTS=[];CLEANUPS=[];FIXTURES=[];PEAK=0
++SAMPLE='# Synthetic chronology\n\n## USER\nWhat is a synthetic epoch?\n\n## ASSISTANT\nSyntheticmarker inflationary epoch café.\n'
++
++DATA=None
++BATCH=None
++
++def save_json(path, value):
++ # Fail closed on any recording failure; no disposable cleanup follows it.
++ payload=(json.dumps(value,indent=2)+'\n').encode()
++ fd=os.open(path,os.O_WRONLY|os.O_TRUNC|os.O_NOFOLLOW)
++ try:
++  with os.fdopen(fd,'wb',closefd=False) as stream:
++   stream.write(payload);stream.flush()
++  os.fsync(fd)
++ finally:os.close(fd)
++ if path.read_bytes()!=payload:raise ar.Refusal('Evidence readback failed')
++
++def persist():
++ if DATA is None:raise ar.Refusal('Evidence has not been initialized')
++ DATA['active_events']=EVENTS
++ DATA['cleanup_records']=CLEANUPS
++ save_json(W/'evidence/test_results.json',DATA)
++ save_json(W/'evidence/cleanup_verification.json',{'scope':'New continuation runs only; historical runtime uninspected and unchanged','batch':BATCH,'records':CLEANUPS})
++
++
++def event(name,**data):
++ EVENTS.append({'scenario':name,**data});persist()
++
++def measure():
++ global PEAK
++ size=0
++ for f in FIXTURES:
++  if not f.path.exists():continue
++  for d,dirs,files in os.walk(f.path,followlinks=False):
++   for n in files:
++    s=os.lstat(Path(d)/n)
++    if stat.S_ISREG(s.st_mode):size+=s.st_size
++ PEAK=max(PEAK,size)
++ return size
++
++VERIFY_CODE="""import json,os,sys
++from pathlib import Path
++p=Path(sys.argv[1]); print(json.dumps({'path':str(p),'absent':not os.path.lexists(p),'pid':os.getpid()}))
++raise SystemExit(1 if os.path.lexists(p) else 0)
++"""
+ 
+ class Fixture:
+-    def __init__(self,label='test',initial=True):
+-        self.name=re.sub('[^A-Za-z0-9_-]','_',label)+'_'+uuid.uuid4().hex
+-        self.path=ar.RUNS/self.name
+-        ar.inspect(ar.RUNS,directory=True)
+-        self.path.mkdir(mode=0o700)
+-        self.owned={'RUN_OWNER.json','catalog/rebuild.lock','catalog/recovery_state.json',
+-                    'catalog/gc_text_files.sqlite','candidate/candidate.sqlite','recovery/previous.sqlite'}
+-        for d in ['sources','catalog','candidate','recovery','boundary_fixtures','tmp']:
+-            (self.path/d).mkdir()
+-        self.token=str(uuid.uuid4())
+-        ar.create_file(self.path/'RUN_OWNER.json',json.dumps({'profile':'P03_SYNTHETIC','run_id':self.name,
+-                      'run_path':str(self.path),'token':self.token}).encode())
+-        self.children=[]
+-        self.cleaned=False
+-        FIXTURES.append(self)
+-        self.run=ar.Run(str(self.path),str(self.path/'sources'),str(self.path/'catalog/gc_text_files.sqlite'))
+-        self.write('sources/GC GPT-5.6/GC PREHISTORY/synthetic.md',SAMPLE)
+-        self.write('sources/GC GPT-4/GC TEST/legacy.txt','USER\nWhat is synthetic legacy?\nASSISTANT\nSyntheticmarker legacy.\n')
+-        if initial:
+-            self.seed()
+-        self.old=ar.digest(self.run.database.read_bytes()) if initial else None
+-
+-    def write(self,rel,data):
+-        p=ar.lexical(str(self.path/rel),self.path)
+-        require_parent=p.parent
+-        # Only harness-created directories beneath this run.
+-        require_parent.mkdir(parents=True,exist_ok=True)
+-        ar.inspect(require_parent,directory=True)
+-        if os.path.lexists(p): ar.inspect(p)
+-        if isinstance(data,str):data=data.encode()
+-        p.write_bytes(data)
+-        self.owned.add(rel)
+-        return p
+-
+-    def seed(self):
+-        require=ar.require
+-        require(not os.path.lexists(self.run.database),'Initial seed collision')
+-        inventory,items=ar.snapshot(self.run.sources)
+-        records=[builder.build_record(p,self.run.sources,'2026-09-13T00:00:00Z') for p in items]
+-        connection=sqlite3.connect(self.run.database)
+-        try:
+-            connection.execute('PRAGMA temp_store=MEMORY')
+-            connection.executescript(ar.read_bytes(ar.SCHEMA)[0].decode())
+-            builder.write_metadata(connection,self.run.sources,self.run.database,ar.SCHEMA,
+-                                   '2026-09-13T00:00:00Z',len(records))
+-            builder.insert_records(connection,records)
+-            connection.commit()
+-        finally: connection.close()
+-        self.run.validate(self.run.database,expected_records=records,fts=True)
+-
+-    def changed(self):
+-        p=self.path/'sources/GC GPT-5.6/GC PREHISTORY/synthetic.md'
+-        self.write(p.relative_to(self.path).as_posix(),SAMPLE+'\nNewgenerationmarker.\n')
+-
+-    def env(self):
+-        env=os.environ.copy()
+-        env.update({k:str(self.path/'tmp') for k in ['TMPDIR','TMP','TEMP','SQLITE_TMPDIR']})
+-        env['PYTHONDONTWRITEBYTECODE']='1'
+-        env['PYTHONPATH']=str(WORKSPACE/'implementation')+os.pathsep+str(WORKSPACE/'tests')
+-        return env
+-
+-    def child(self,code,*args):
+-        p=subprocess.Popen([sys.executable,'-B','-c',code,str(self.path),*args],cwd=self.path/'tmp',
+-                           env=self.env(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+-        self.children.append(p)
+-        return p
+-
+-    def wait_ready(self,p):
+-        # Child writes a single handshake before waiting on its own bounded timer.
+-        import select
+-        ready,_,_=select.select([p.stdout],[],[],10)
+-        ar.require(bool(ready),'Child handshake timeout')
+-        line=p.stdout.readline().strip()
+-        ar.require(line=='READY','Child did not confirm readiness: '+line)
+-
+-    def stop(self,p):
+-        ar.require(p in self.children,'Unowned process')
+-        if p.poll() is None:p.terminate()
+-        try: out,err=p.communicate(timeout=10)
+-        except subprocess.TimeoutExpired:
+-            p.kill();out,err=p.communicate(timeout=10)
+-        return {'returncode':p.returncode,'stdout':out,'stderr':err}
+-
+-    def inventory(self):
+-        entries=[]
+-        def visit(d):
+-            for name in sorted(os.listdir(d)):
+-                p=d/name;s=os.lstat(p);rel=p.relative_to(self.path).as_posix()
+-                entry={'path':rel,'mode':stat.S_IFMT(s.st_mode),'bytes':s.st_size}
+-                if stat.S_ISLNK(s.st_mode):entry['target']=os.readlink(p)
+-                elif stat.S_ISREG(s.st_mode):entry['sha256']=hashlib.sha256(p.read_bytes()).hexdigest()
+-                elif not stat.S_ISDIR(s.st_mode):raise ar.Refusal('Unexpected special entry')
+-                entries.append(entry)
+-                if stat.S_ISDIR(s.st_mode):visit(p)
+-        visit(self.path)
+-        return entries
+-
+-    def cleanup(self,inject=False):
+-        ar.require(all(p.poll() is not None for p in self.children),'Active harness child at cleanup')
+-        ar.require(json.loads(ar.read_bytes(self.path/'RUN_OWNER.json')[0])['token']==self.token,
+-                   'Uncertain cleanup ownership')
+-        entries=self.inventory()
+-        owned_directories={'sources','catalog','candidate','recovery','boundary_fixtures','tmp'}
+-        for rel in self.owned:
+-            owned_directories.update(str(p) for p in Path(rel).parents if str(p)!='.')
+-        for entry in entries:
+-            rel=entry['path'];mode=entry['mode']
+-            if mode==stat.S_IFDIR:
+-                ar.require(rel in owned_directories, 'Unexpected cleanup directory: '+rel)
+-                continue
+-            base=rel
+-            for suffix in ar.SIDECARS:
+-                if base.endswith(suffix):base=base[:-len(suffix)]
+-            allowed=(base in self.owned or
+-                     bool(re.fullmatch(r'tmp/(?:state-[0-9a-f]{32}\.json|(?:validation|restore)-[0-9a-f]{32}\.sqlite)(?:-wal|-shm|-journal)?',rel)))
+-            ar.require(allowed,'Unexpected cleanup entry: '+rel)
+-            if mode==stat.S_IFLNK:
+-                ar.require(rel.startswith('boundary_fixtures/'),'Link outside boundary fixture area')
+-                target=os.readlink(self.path/rel)
+-                ar.lexical(target,self.path)
+-            elif mode==stat.S_IFREG and os.lstat(self.path/rel).st_nlink!=1:
+-                ar.require(rel.startswith('boundary_fixtures/') or
+-                           any(e.get('path','').startswith('boundary_fixtures/') and e['mode']==stat.S_IFREG
+-                               and os.lstat(self.path/e['path']).st_ino==os.lstat(self.path/rel).st_ino for e in entries),
+-                           'Unknown hard-link ownership')
+-        # Record diagnostic identities before any deletion. Never descend a link.
+-        EVENTS.append({'kind':'cleanup_inventory','run':self.name,'entries':entries})
+-        persist()
+-        if inject:raise PermissionError('Injected cleanup permission failure before unlink')
+-        for entry in sorted(entries,key=lambda e:len(Path(e['path']).parts),reverse=True):
+-            p=self.path/entry['path']
+-            if entry['mode']==stat.S_IFDIR:p.rmdir()
+-            else:p.unlink()
+-        self.path.rmdir();self.cleaned=True
+-        EVENTS.append({'kind':'cleanup','run':self.name,'status':'removed'})
+-
+-
+-def persist(results=None):
+-    target=WORKSPACE/'evidence/test_results.json'
+-    payload={'scope':'P-03 synthetic only','history':HISTORY,'events':EVENTS}
+-    if results is not None:payload['unittest']=results
+-    target.write_text(json.dumps(payload,indent=2)+'\n')
+-
+-
+-def event(name,fixture,**values):
+-    EVENTS.append({'scenario':name,'run':fixture.name,**values})
+-    persist()
+-
++ def __init__(self,initial=True):
++  self.path=ar.RUNS/str(uuid.uuid4());self.token=str(uuid.uuid4());self.children=[];self.extra=set();self.cleaned=False
++  if DATA is None:raise ar.Refusal('Evidence readiness required before run creation')
++  DATA['runs'][self.path.name]={'token':self.token,'batch':BATCH,'path':str(self.path),'state':'creation_intent','children':[]};persist()
++  ar.inspect(ar.RUNS,directory=True)
++  if any(n.casefold()==self.path.name.casefold() for n in os.listdir(ar.RUNS)):raise ar.Refusal('Run collision')
++  ar._AUDITING=True
++  try:
++   self.path.mkdir()
++   (self.path/'outputs').mkdir()
++  finally:ar._AUDITING=False
++  ar.register_run(self.path,self.token)
++  for d in ['sources','catalog','rebuild-runtime','boundary_fixtures','tmp']:(self.path/d).mkdir()
++  ar.create_file(self.path/'RUN_OWNER.json',json.dumps({'profile':'P03_SUCCESSOR_SYNTHETIC','run_id':self.path.name,'run_path':str(self.path),'token':self.token}).encode())
++  self.root_id=ar.identity(self.path.stat())[:2];FIXTURES.append(self)
++  DATA['runs'][self.path.name].update(state='created',root_identity=self.root_id);persist()
++  self.run=ar.Run(self.path)
++  if initial:self.run.initial('initialize',True)
++  self.old=ar.digest(self.run.database.read_bytes()) if self.run.database.exists() else None
++ def write(self,rel,data):
++  p=ar.lexical(str(self.path/rel),self.path);p.parent.mkdir(parents=True,exist_ok=True);ar.inspect(p.parent,directory=True)
++  if p.exists():ar.inspect(p)
++  p.write_bytes(data.encode() if isinstance(data,str) else data);self.extra.add(rel);return p
++ def sources(self,marker=''):
++  self.write('sources/GC GPT-5.6/GC TEST/synthetic.md',SAMPLE+marker)
++  self.write('sources/GC GPT-4/GC TEST/legacy.txt','USER\nWhat is synthetic legacy?\nASSISTANT\nSyntheticmarker legacy.\n')
++ def env(self):
++  e=dict(os.environ,PYTHONDONTWRITEBYTECODE='1',PYTHONPATH=str(W/'implementation')+os.pathsep+str(W/'tests'))
++  e.update(P03_BATCH=BATCH,P03_OWNED_RUN=str(self.path),P03_RUN_TOKEN=self.token)
++  e.update({k:str(self.path/'tmp') for k in ['TMPDIR','TMP','TEMP','SQLITE_TMPDIR','XDG_CACHE_HOME']});return e
++ def spawn(self,cmd,*,cwd=None):
++  record={'launch_id':str(uuid.uuid4()),'command':cmd,'state':'launch_intent','pid':None}
++  DATA['runs'][self.path.name]['children'].append(record);persist()
++  p=subprocess.Popen(cmd,cwd=cwd or self.path/'tmp',env=self.env(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
++  self.children.append(p);record.update(pid=p.pid,state='launched');persist()
++  return p
++ def child(self,code,*args):
++  return self.spawn([sys.executable,'-B','-c',code,str(self.path),*args])
++ def finish(self,p):
++  ar.require(p in self.children,'Unowned child')
++  try:o,e=p.communicate(timeout=30)
++  except subprocess.TimeoutExpired:
++   p.kill();o,e=p.communicate(timeout=10)
++   self.record_exit(p,o,e)
++   raise ar.Refusal('Owned child timeout; exact result persisted')
++  self.record_exit(p,o,e)
++  return {'returncode':p.returncode,'stdout':o,'stderr':e}
++ def record_exit(self,p,o,e):
++  rec=next(x for x in DATA['runs'][self.path.name]['children'] if x['pid']==p.pid)
++  rec.update(state='exited',returncode=p.returncode,stdout=o,stderr=e);persist()
++ def seed(self):
++  self.sources();inv,items=ar.snapshot(self.run.sources);records=[builder.build_record(p,self.run.sources,'2026-09-14T00:00:00Z') for p in items]
++  ar.create_file(self.run.database,b'');c=sqlite3.connect(self.run.database)
++  try:
++   c.execute('PRAGMA temp_store=MEMORY');c.executescript(ar.read_bytes(ar.SCHEMA)[0].decode());builder.write_metadata(c,self.run.sources,self.run.database,ar.SCHEMA,'2026-09-14T00:00:00Z',len(records));builder.insert_records(c,records);c.commit()
++  finally:c.close()
++ def inventory(self):
++  entries=[]
++  def visit(p):
++   for n in sorted(os.listdir(p)):
++    q=p/n;s=q.lstat();rel=q.relative_to(self.path).as_posix();v={'path':rel,'identity':ar.identity(s),'mode':stat.S_IFMT(s.st_mode),'nlink':s.st_nlink}
++    if stat.S_ISREG(s.st_mode):v['sha256']=hashlib.sha256(q.read_bytes()).hexdigest()
++    elif stat.S_ISLNK(s.st_mode):v['target']=os.readlink(q)
++    elif not stat.S_ISDIR(s.st_mode):raise ar.Refusal('Special cleanup entry')
++    entries.append(v)
++    if stat.S_ISDIR(s.st_mode):visit(q)
++  visit(self.path);return entries
++ def cleanup(self,inject=None):
++  if self.cleaned:return
++  ar.require(all(p.poll() is not None for p in self.children),'Active owned child prevents cleanup')
++  ar.require(ar.identity(self.path.stat())[:2]==self.root_id,'Changed run identity')
++  ar.require(json.loads(ar.read_bytes(self.path/'RUN_OWNER.json')[0])['token']==self.token,'Unknown run owner')
++  lock=self.path/'rebuild-runtime/rebuild.lock';fd=None
++  if lock.exists():
++   ar.inspect(lock);fd=os.open(lock,os.O_RDONLY|os.O_NOFOLLOW)
++   try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++   except BaseException:os.close(fd);raise
++  try:
++   entries=self.inventory()
++   expected={'RUN_OWNER.json','sources','catalog','rebuild-runtime','boundary_fixtures','tmp','outputs'}
++   for log in (self.path/'outputs').glob('ownership-*.jsonl'):
++    expected.add(log.relative_to(self.path).as_posix())
++    for line in ar.read_bytes(log)[0].decode().splitlines():
++     row=json.loads(line);ar.require(row['token']==self.token,'Foreign intent journal')
++     q=ar.lexical(row['path'],self.path);expected.add(q.relative_to(self.path).as_posix())
++   for v in entries:
++    rel=v['path'];parts=Path(rel).parts
++    ar.require(rel in expected,'Unregistered cleanup entry: '+rel)
++    if v['mode']==stat.S_IFLNK:
++     ar.require(parts[0]=='boundary_fixtures','Link outside fixtures');ar.lexical(v['target'],self.path)
++    if v['nlink']>1 and v['mode']==stat.S_IFREG:ar.require(parts[0]=='boundary_fixtures','Hard link outside fixtures')
++   rec={'run':str(self.path),'owner':self.token,'root_identity':self.root_id,'children_exited':True,'entries':entries,'attempted':False,'independently_absent':False}
++   CLEANUPS.append(rec);measure();persist()
++   if inject=='permission':raise PermissionError('Injected deletion refusal')
++   rec['attempted']=True;persist()
++   # Stop journaling this run before deleting its already captured journal.
++   ar.AUTHORIZED.pop(str(self.path))
++   for v in sorted(entries,key=lambda x:len(Path(x['path']).parts),reverse=True):
++    p=self.path/v['path'];s=p.lstat()
++    # Directory sizes/times change as owned children are deleted; inode/type must not.
++    ar.require(ar.identity(s)[:2]==v['identity'][:2] and stat.S_IFMT(s.st_mode)==v['mode'],'Identity changed before deletion')
++    if stat.S_ISDIR(s.st_mode):p.rmdir()
++    else:
++     if stat.S_ISREG(s.st_mode):ar.require(hashlib.sha256(p.read_bytes()).hexdigest()==v['sha256'],'Changed cleanup bytes')
++     p.unlink()
++   if inject!='retain_root':self.path.rmdir()
++   # Verification runs in a surviving new run. Final anchor verification uses
++   # the workspace cwd and the anchor's now-absent tmp path: no temporary I/O.
++   owner=next((f for f in FIXTURES if f is not self and not f.cleaned and (f.path/'tmp').is_dir()),None)
++   if owner:
++    proc=owner.spawn([sys.executable,'-B','-c',VERIFY_CODE,str(self.path)])
++    result=owner.finish(proc)
++   else:
++    record={'launch_id':str(uuid.uuid4()),'state':'launch_intent','purpose':'final_anchor_absence','pid':None};DATA['final_verifiers'].append(record);persist()
++    e=self.env();e.pop('P03_OWNED_RUN',None);e.pop('P03_RUN_TOKEN',None)
++    proc=subprocess.Popen([sys.executable,'-B','-c',VERIFY_CODE,str(self.path)],cwd=W,env=e,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
++    record.update(pid=proc.pid,state='launched');persist()
++    o,e=proc.communicate(timeout=10);result={'returncode':proc.returncode,'stdout':o,'stderr':e}
++    record.update(state='exited',**result);persist()
++   rec['verification']=result;rec['independently_absent']=result['returncode']==0
++   persist();ar.require(rec['independently_absent'],'Independent cleanup found retained directory')
++   self.cleaned=True
++   DATA['runs'][self.path.name]['state']='independently_removed';persist()
++  finally:
++   if fd is not None:os.close(fd)
+ 
+ class Case(unittest.TestCase):
+-    def fixture(self,**kwargs):return Fixture(self._testMethodName,**kwargs)
+-    def assert_old(self,f):self.assertEqual(ar.digest(f.run.database.read_bytes()),f.old)
+-
+-
+-def execute_suite():
+-    stream=io.StringIO()
+-    suite=unittest.defaultTestLoader.discover(str(WORKSPACE/'tests'),pattern='test_*.py')
+-    result=unittest.TextTestRunner(stream=stream,verbosity=2).run(suite)
+-    output={'tests_run':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),
+-            'skipped':len(result.skipped),'successful':result.wasSuccessful(),'raw_output':stream.getvalue()}
+-    persist(output)
+-    cleanup_errors=[]
+-    for f in FIXTURES:
+-        if not f.cleaned:
+-            try:
+-                for child in f.children:
+-                    if child.poll() is None:f.stop(child)
+-                f.cleanup()
+-            except Exception as exc:cleanup_errors.append({'run':str(f.path),'error':str(exc)})
+-    output['cleanup_errors']=cleanup_errors
+-    output['retained_runs']=[str(f.path) for f in FIXTURES if not f.cleaned]
+-    persist(output)
+-    print(stream.getvalue())
+-    print(json.dumps({k:v for k,v in output.items() if k!='raw_output'},indent=2))
+-    return 0 if result.wasSuccessful() and not cleanup_errors else 1
+-
+-if __name__=='__main__':
+-    # Keep one module identity for shared test evidence and fixture ownership.
+-    sys.modules['fixture_factory']=sys.modules[__name__]
+-    raise SystemExit(execute_suite())
++ def fixture(self,**kwargs):return Fixture(**kwargs)
++ def tearDown(self):
++  measure()
++  for f in list(FIXTURES):
++   if f is not ANCHOR and not f.cleaned:f.cleanup()
++
++ANCHOR=None
++
++class PersistentStream:
++ def write(self,text):
++  DATA['raw_output']+=text;persist();sys.stdout.write(text);sys.stdout.flush()
++ def flush(self):sys.stdout.flush()
++
++class RecordedResult(unittest.TextTestResult):
++ def startTest(self,test):
++  DATA['methods'].append({'name':test.id(),'status':'running'});persist();super().startTest(test)
++ def addSuccess(self,test):
++  DATA['methods'][-1]['status']='passed';persist();super().addSuccess(test)
++ def addFailure(self,test,err):
++  DATA['methods'][-1].update(status='failed',traceback=self._exc_info_to_string(err,test));persist();super().addFailure(test,err)
++ def addError(self,test,err):
++  DATA['methods'][-1].update(status='error',traceback=self._exc_info_to_string(err,test));persist();super().addError(test,err)
++ def addSubTest(self,test,subtest,err):
++  DATA.setdefault('subtests',[]).append({'name':str(subtest),'status':'passed' if err is None else 'failed','traceback':None if err is None else self._exc_info_to_string(err,test)});persist();super().addSubTest(test,subtest,err)
++
++def run_suite(pattern='test_*.py'):
++ global ANCHOR,DATA,BATCH
++ ar.inspect(W/'evidence',directory=True)
++ # Existing evidence is preserved before each invocation; do not discard batches.
++ previous=json.loads((W/'evidence/test_results.json').read_text())
++ BATCH=str(uuid.uuid4());os.environ['P03_BATCH']=BATCH
++ DATA={'batch':BATCH,'status':'READINESS','previous_batches':previous.get('previous_batches',[])+([previous] if 'batch' in previous else []),'runs':{},'methods':[],'raw_output':'','active_events':[],'final_verifiers':[]}
++ # Strip nested prior history to prevent repeated duplication.
++ for old in DATA['previous_batches']:old.pop('previous_batches',None)
++ persist();ar.require(json.loads((W/'evidence/test_results.json').read_text())['batch']==BATCH,'Evidence readiness')
++ ANCHOR=Fixture(initial=False)
++ DATA['status']='RUNNING';persist();start=time.monotonic()
++ suite=unittest.defaultTestLoader.discover(str(W/'tests'),pattern=pattern)
++ ar.require(suite.countTestCases()>0,'No tests selected')
++ result=unittest.TextTestRunner(stream=PersistentStream(),resultclass=RecordedResult,verbosity=2,failfast=True).run(suite)
++ DATA['summary']={'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skips':len(result.skipped),'seconds':time.monotonic()-start};persist()
++ # On failure preserve new runtime; no speculative broad cleanup or rerun.
++ if not result.wasSuccessful():
++  DATA['status']='BLOCKED';persist();return 1
++ ANCHOR.cleanup()
++ DATA['status']='PASSED';persist()
++ save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'synthetic_only':True,'peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'method':'macOS getrusage; disk sampled at test boundaries and cleanup; intermediate peaks may be higher','historical_runtime':'not inspected or included','coexistence':'Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS.'})
++ return 0
++
++def cleanup_recorded_batch():
++ global DATA,BATCH
++ saved=json.loads((W/'evidence/test_results.json').read_text())
++ batches=saved.get('previous_batches',[])+[saved]
++ for batch in batches:
++  DATA=batch;BATCH=DATA['batch'];os.environ['P03_BATCH']=BATCH
++  EVENTS[:]=DATA.get('active_events',[]);CLEANUPS[:]=DATA.get('cleanup_records',[]);FIXTURES.clear()
++  persist()
++  for run_id,rec in DATA['runs'].items():
++   if rec['state']=='independently_removed':continue
++   ar.require(rec['state']=='created' and all(c['state']=='exited' for c in rec['children']),'Incomplete persistent ownership')
++   f=Fixture.__new__(Fixture);f.path=ar.RUNS/run_id;f.token=rec['token'];f.root_id=rec['root_identity'];f.children=[];f.extra=set();f.cleaned=False
++   ar.require(str(f.path)==rec['path'],'Recorded path mismatch');ar.register_run(f.path,f.token);FIXTURES.append(f)
++  for f in FIXTURES:f.cleanup()
++  DATA['new_runtime_cleanup']='independently_verified';persist()
++ saved['previous_batches']=batches[:-1];DATA=saved;BATCH=saved['batch'];persist()
++ return 0
++
++if __name__=='__main__':raise SystemExit(cleanup_recorded_batch() if sys.argv[1:] == ['--cleanup-recorded-batch'] else run_suite(sys.argv[1] if len(sys.argv)>1 else 'test_*.py'))
+--- reference/canonical/root.Makefile
++++ tests/root.Makefile
+@@ -1,398 +1,12 @@
+-# Grand Chronology Makefile
+-#
+-# Root-level convenience commands for operating the Grand Chronology archive
+-# and its working applications. The canonical methodology remains
+-# GC_GUIDELINES.md.
+-
+-SHELL := /bin/zsh
+-.DEFAULT_GOAL := help
+-
+-PYTHON ?= python3
+-MAMBA ?= mamba
+-
+-ROOT := $(CURDIR)
+-
+-RUNNER_DIR := $(ROOT)/GC APPS/GC RUNNER
+-RUNNER := $(RUNNER_DIR)/gc_runner.py
+-RUNNER_BUILDER := $(RUNNER_DIR)/GC RUNNER BUILDER
+-
+-VERIFIER_DIR := $(ROOT)/GC APPS/GC VERIFIER
+-VERIFIER := $(VERIFIER_DIR)/gc_verifier.py
+-VERIFIER_BUILDER := $(VERIFIER_DIR)/GC VERIFIER BUILDER
+-
+-NLP_DIR := $(ROOT)/GC APPS/GC NLP
+-NLP := $(NLP_DIR)/gc_nlp.py
+-NLP_ENV := $(NLP_DIR)/environment.yml
+-
+-MCP_DIR := $(ROOT)/GC APPS/GC MCP SERVER
+-MCP := $(MCP_DIR)/run_gc_mcp_server.py
+-
+-INDEX_DIR := $(ROOT)/GC TEXT FILES/GC INDEX
+-INDEX_GIT_GUARD := $(INDEX_DIR)/check_git_repository.py
+-INDEX_TRANSITION_VALIDATOR := $(INDEX_DIR)/validate_gpt56_transition.py
+-INDEX_CREDENTIAL_GUARD := $(INDEX_DIR)/check_committed_credentials.py
+-INDEX_GIT_RECOVERY := $(INDEX_DIR)/run_git_recovery_test.py
+-RECOVERY_ALLOW_SOURCE_CHANGES ?= 0
+-
+-SKILL_DIR := $(ROOT)/skills/grand-chronology
+-SKILL := $(SKILL_DIR)/SKILL.md
+-SKILL_AGENT_CONFIG := $(SKILL_DIR)/agents/openai.yaml
+-
+-DOCS := README.md GC_GUIDELINES.md AGENTS.md USER_GUIDE.md GIT_RECOVERY.md skills/grand-chronology/SKILL.md
+-INDEX_DOCS := \
+-	GC\ TEXT\ FILES/GC\ INDEX/AGENTS.md \
+-	GC\ TEXT\ FILES/GC\ INDEX/README.md \
+-	GC\ TEXT\ FILES/GC\ INDEX/USER_GUIDE.md \
+-	GC\ TEXT\ FILES/GC\ INDEX/CHANGELOG.md
+-APP_DOCS := \
+-	GC\ APPS/GC\ RUNNER/AGENTS.md \
+-	GC\ APPS/GC\ RUNNER/README.md \
+-	GC\ APPS/GC\ RUNNER/USER_GUIDE.md \
+-	GC\ APPS/GC\ RUNNER/CHANGELOG.md \
+-	GC\ APPS/GC\ VERIFIER/AGENTS.md \
+-	GC\ APPS/GC\ VERIFIER/README.md \
+-	GC\ APPS/GC\ VERIFIER/USER_GUIDE.md \
+-	GC\ APPS/GC\ VERIFIER/CHANGELOG.md \
+-	GC\ APPS/GC\ NLP/AGENTS.md \
+-	GC\ APPS/GC\ NLP/README.md \
+-	GC\ APPS/GC\ NLP/USER_GUIDE.md \
+-	GC\ APPS/GC\ NLP/CHANGELOG.md \
+-	GC\ APPS/GC\ MCP\ SERVER/AGENTS.md \
+-	GC\ APPS/GC\ MCP\ SERVER/README.md \
+-	GC\ APPS/GC\ MCP\ SERVER/USER_GUIDE.md \
+-	GC\ APPS/GC\ MCP\ SERVER/CHANGELOG.md
+-
+-.PHONY: help
+-help: ## Show available Makefile targets.
+-	@printf "Grand Chronology Makefile\n\n"
+-	@printf "Usage:\n  make <target>\n\n"
+-	@printf "Targets:\n"
+-	@awk 'BEGIN {FS = ":.*## "}; /^[A-Za-z0-9_.-]+:.*## / {printf "  %-22s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
+-
+-.PHONY: paths-check
+-paths-check: ## Confirm that active project files and application entry points exist.
+-	@test -f "$(ROOT)/README.md"
+-	@test -f "$(ROOT)/GC_GUIDELINES.md"
+-	@test -f "$(ROOT)/AGENTS.md"
+-	@test -f "$(ROOT)/USER_GUIDE.md"
+-	@test -f "$(ROOT)/GIT_RECOVERY.md"
+-	@test -f "$(SKILL)"
+-	@test -f "$(SKILL_AGENT_CONFIG)"
+-	@test -f "$(INDEX_DIR)/AGENTS.md"
+-	@test -f "$(INDEX_DIR)/README.md"
+-	@test -f "$(INDEX_DIR)/USER_GUIDE.md"
+-	@test -f "$(INDEX_DIR)/CHANGELOG.md"
+-	@test -f "$(INDEX_GIT_GUARD)"
+-	@test -f "$(INDEX_TRANSITION_VALIDATOR)"
+-	@test -f "$(INDEX_CREDENTIAL_GUARD)"
+-	@test -f "$(INDEX_GIT_RECOVERY)"
+-	@test -f "$(RUNNER)"
+-	@test -f "$(VERIFIER)"
+-	@test -f "$(NLP)"
+-	@test -f "$(MCP)"
+-	@test -f "$(RUNNER_DIR)/Makefile"
+-	@test -f "$(VERIFIER_DIR)/Makefile"
+-	@test -f "$(NLP_DIR)/Makefile"
+-	@test -f "$(MCP_DIR)/Makefile"
+-	@test -f "$(RUNNER_DIR)/USER_GUIDE.md"
+-	@test -f "$(VERIFIER_DIR)/USER_GUIDE.md"
+-	@test -f "$(NLP_DIR)/USER_GUIDE.md"
+-	@test -f "$(MCP_DIR)/USER_GUIDE.md"
+-	@test -d "$(RUNNER_BUILDER)"
+-	@test -d "$(VERIFIER_BUILDER)"
+-	@printf "Active project paths are present.\n"
+-
+-.PHONY: docs-check
+-docs-check: ## Check active documentation for known misspellings and active-path drift.
+-	@command -v rg >/dev/null
+-	@printf "Checking active documentation for stale strings...\n"
+-	@! rg -n 'SUPPLEMANTARY|GC TEXT FILES/GPT-|GC APPS/GC VERIFIER/gc_verify_v2\.py|GC APPS/GC OPENAI EXPORT STAGER|Documents/AI/GRAND CHRONOLOGY' $(DOCS) $(INDEX_DOCS) $(APP_DOCS)
+-	@printf "Active documentation string check passed.\n"
+-
+-.PHONY: check
+-check: paths-check docs-check index-source-check runner-check verifier-check nlp-check mcp-check git-scope-check credential-check ## Run non-destructive project and application checks.
+-	@printf "Grand Chronology checks completed.\n"
+-
+-.PHONY: index-help
+-index-help: ## Show SQLite index Makefile targets.
+-	@$(MAKE) -C "$(INDEX_DIR)" help
+-
+-.PHONY: index-rebuild
+-index-rebuild: ## Rebuild the SQLite session-file index.
+-	@$(MAKE) -C "$(INDEX_DIR)" rebuild
+-
+-.PHONY: index-validate
+-index-validate: ## Run standard SQLite index validation queries.
+-	@$(MAKE) -C "$(INDEX_DIR)" validate
+-
+-.PHONY: index-check
+-index-check: ## Run SQLite index package, builder, and database checks.
+-	@$(MAKE) -C "$(INDEX_DIR)" check
+-
+-.PHONY: index-source-check
+-index-source-check: ## Check reproducible index source without requiring the generated database.
+-	@$(MAKE) -C "$(INDEX_DIR)" source-check
+-
+-.PHONY: index-rebuild-check
+-index-rebuild-check: ## Rebuild the SQLite index and run package validation.
+-	@$(MAKE) -C "$(INDEX_DIR)" rebuild-check
+-
+-.PHONY: git-scope-check
+-git-scope-check: ## Reject active workspaces, invalid accessions, collisions, and forbidden tracked files.
+-	@$(PYTHON) "$(INDEX_GIT_GUARD)" scope
+-
+-.PHONY: archive-git-check
+-archive-git-check: ## Reject staged changes to existing transcripts or historical archive records.
+-	@$(PYTHON) "$(INDEX_GIT_GUARD)" immutability
+-
+-.PHONY: credential-check
+-credential-check: ## Scan the committed tree for high-confidence credential patterns.
+-	@$(PYTHON) "$(INDEX_CREDENTIAL_GUARD)" --tree HEAD
+-
+-.PHONY: staged-credential-check
+-staged-credential-check: ## Scan the staged index for high-confidence credential patterns.
+-	@$(PYTHON) "$(INDEX_CREDENTIAL_GUARD)" --staged
+-
+-.PHONY: git-check
+-git-check: git-scope-check archive-git-check credential-check staged-credential-check ## Run all local Git repository safeguards.
+-	@printf "Grand Chronology Git safeguards passed.\n"
+-
+-.PHONY: git-hooks-install
+-git-hooks-install: ## Activate the tracked local Git hooks for this clone.
+-	@git config --local core.hooksPath .githooks
+-	@test -x .githooks/pre-push
+-	@printf "Grand Chronology local Git hooks activated.\n"
+-
+-.PHONY: recovery-test
+-recovery-test: ## Clone, fully validate, and remove a temporary copy of the private repository.
+-	@if [[ "$(RECOVERY_ALLOW_SOURCE_CHANGES)" == "1" ]]; then \
+-		$(PYTHON) "$(INDEX_GIT_RECOVERY)" --allow-source-changes; \
+-	else \
+-		$(PYTHON) "$(INDEX_GIT_RECOVERY)"; \
+-	fi
+-
+-.PHONY: index-metadata
+-index-metadata: ## Show SQLite index build metadata.
+-	@$(MAKE) -C "$(INDEX_DIR)" metadata
+-
+-.PHONY: index-quality
+-index-quality: ## Summarize SQLite index metadata quality.
+-	@$(MAKE) -C "$(INDEX_DIR)" quality
+-
+-.PHONY: index-gaps
+-index-gaps: ## Summarize SQLite index metadata gaps.
+-	@$(MAKE) -C "$(INDEX_DIR)" gaps
+-
+-.PHONY: index-timestamps
+-index-timestamps: ## Summarize detailed SQLite index timestamp classifications.
+-	@$(MAKE) -C "$(INDEX_DIR)" timestamps
+-
+-.PHONY: runner-help
+-runner-help: ## Show Grand Chronology Runner Makefile targets.
+-	@$(MAKE) -C "$(RUNNER_DIR)" help
+-
+-.PHONY: runner-run
+-runner-run: ## Launch Grand Chronology Runner from source.
+-	@$(MAKE) -C "$(RUNNER_DIR)" run
+-
+-.PHONY: runner-check
+-runner-check: ## Run Grand Chronology Runner local checks.
+-	@$(MAKE) -C "$(RUNNER_DIR)" check
+-
+-.PHONY: runner-python-check
+-runner-python-check: ## Compile Grand Chronology Runner source without launching the GUI.
+-	@$(MAKE) -C "$(RUNNER_DIR)" python-check
+-
+-.PHONY: runner-docs-check
+-runner-docs-check: ## Run Grand Chronology Runner documentation checks.
+-	@$(MAKE) -C "$(RUNNER_DIR)" docs-check
+-
+-.PHONY: runner-build
+-runner-build: ## Build the current Grand Chronology Runner app and DMG.
+-	@$(MAKE) -C "$(RUNNER_DIR)" build
+-
+-.PHONY: runner-build-app
+-runner-build-app: ## Build only the current Grand Chronology Runner .app bundle.
+-	@$(MAKE) -C "$(RUNNER_DIR)" build-app
+-
+-.PHONY: runner-build-dmg
+-runner-build-dmg: ## Build only the current Grand Chronology Runner DMG.
+-	@$(MAKE) -C "$(RUNNER_DIR)" build-dmg
+-
+-.PHONY: verifier-help
+-verifier-help: ## Show Grand Chronology Verifier Makefile targets.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" help
+-
+-.PHONY: verifier-run
+-verifier-run: ## Launch Grand Chronology Verifier from source.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" run
+-
+-.PHONY: verifier-check
+-verifier-check: ## Run Grand Chronology Verifier local checks.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" check
+-
+-.PHONY: verifier-python-check
+-verifier-python-check: ## Compile Grand Chronology Verifier source without launching the GUI.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" python-check
+-
+-.PHONY: verifier-docs-check
+-verifier-docs-check: ## Run Grand Chronology Verifier documentation checks.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" docs-check
+-
+-.PHONY: verifier-build
+-verifier-build: ## Build the current Grand Chronology Verifier app and DMG.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" build
+-
+-.PHONY: verifier-build-app
+-verifier-build-app: ## Build only the current Grand Chronology Verifier .app bundle.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" build-app
+-
+-.PHONY: verifier-build-dmg
+-verifier-build-dmg: ## Build only the current Grand Chronology Verifier DMG.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" build-dmg
+-
+-.PHONY: verifier-version
+-verifier-version: ## Print the active Grand Chronology Verifier version.
+-	@$(MAKE) -C "$(VERIFIER_DIR)" version
+-
+-.PHONY: nlp-help
+-nlp-help: ## Show GC NLP Makefile targets.
+-	@$(MAKE) -C "$(NLP_DIR)" help
+-
+-.PHONY: nlp-run
+-nlp-run: ## Launch GC NLP from source.
+-	@$(MAKE) -C "$(NLP_DIR)" run
+-
+-.PHONY: nlp-check
+-nlp-check: ## Run GC NLP local checks.
+-	@$(MAKE) -C "$(NLP_DIR)" check
+-
+-.PHONY: nlp-python-check
+-nlp-python-check: ## Compile GC NLP source without starting an interactive session.
+-	@$(MAKE) -C "$(NLP_DIR)" python-check
+-
+-.PHONY: nlp-docs-check
+-nlp-docs-check: ## Run GC NLP documentation checks.
+-	@$(MAKE) -C "$(NLP_DIR)" docs-check
+-
+-.PHONY: nlp-env-check
+-nlp-env-check: ## Validate GC NLP environment definition files.
+-	@$(MAKE) -C "$(NLP_DIR)" env-check
+-
+-.PHONY: nlp-env
+-nlp-env: ## Create the GC NLP mamba environment.
+-	@"$(MAMBA)" env create -f "$(NLP_ENV)"
+-
+-.PHONY: mcp-help
+-mcp-help: ## Show Grand Chronology MCP Server Makefile targets.
+-	@$(MAKE) -C "$(MCP_DIR)" help
+-
+-.PHONY: mcp-run
+-mcp-run: ## Run the Grand Chronology MCP Server over stdio.
+-	@$(MAKE) -C "$(MCP_DIR)" run
+-
+-.PHONY: mcp-run-http
+-mcp-run-http: ## Run the Grand Chronology MCP Server with Streamable HTTP transport.
+-	@$(MAKE) -C "$(MCP_DIR)" run-http
+-
+-.PHONY: mcp-check
+-mcp-check: ## Run Grand Chronology MCP Server local checks.
+-	@$(MAKE) -C "$(MCP_DIR)" check
+-
+-.PHONY: mcp-python-check
+-mcp-python-check: ## Compile Grand Chronology MCP Server source without starting the server.
+-	@$(MAKE) -C "$(MCP_DIR)" python-check
+-
+-.PHONY: mcp-docs-check
+-mcp-docs-check: ## Run Grand Chronology MCP Server documentation checks.
+-	@$(MAKE) -C "$(MCP_DIR)" docs-check
+-
+-.PHONY: mcp-test
+-mcp-test: ## Run Grand Chronology MCP Server unit tests.
+-	@$(MAKE) -C "$(MCP_DIR)" test
+-
+-.PHONY: run-runner
+-run-runner: runner-run ## Alias for runner-run.
+-
+-.PHONY: run-verifier
+-run-verifier: verifier-run ## Alias for verifier-run.
+-
+-.PHONY: run-nlp
+-run-nlp: nlp-run ## Alias for nlp-run.
+-
+-.PHONY: run-mcp
+-run-mcp: mcp-run ## Alias for mcp-run.
+-
+-.PHONY: build-runner
+-build-runner: runner-build ## Alias for runner-build.
+-
+-.PHONY: build-runner-app
+-build-runner-app: runner-build-app ## Alias for runner-build-app.
+-
+-.PHONY: build-verifier
+-build-verifier: verifier-build ## Alias for verifier-build.
+-
+-.PHONY: build-verifier-app
+-build-verifier-app: verifier-build-app ## Alias for verifier-build-app.
+-
+-CLEAN_PRUNE_PATHS = \
+-	-path "./GC TEXT FILES" -o \
+-	-path "./GC ARCHIVE" -o \
+-	-path "./GC PUBLIC EDITION" -o \
+-	-path "*/.venv" -o \
+-	-path "*/venv" -o \
+-	-path "*/build" -o \
+-	-path "*/dist" -o \
+-	-path "*/node_modules"
+-
+-.PHONY: clean-preview
+-clean-preview: ## List disposable files that the clean target would remove.
+-	@find . \( $(CLEAN_PRUNE_PATHS) \) -prune -o \
+-		\( -name ".DS_Store" \
+-		-o -name "__pycache__" \
+-		-o -name "*.pyc" \
+-		-o -name "*.pyo" \
+-		-o -name ".pytest_cache" \
+-		-o -name ".mypy_cache" \
+-		-o -name ".ruff_cache" \) -print
+-
+-.PHONY: clean
+-clean: ## Remove disposable Finder and Python cache files outside protected, dependency, and build directories.
+-	@find . \( $(CLEAN_PRUNE_PATHS) \) -prune -o \
+-		-name ".DS_Store" -exec rm -f {} +
+-	@find . \( $(CLEAN_PRUNE_PATHS) \) -prune -o \
+-		-name "__pycache__" -type d -exec rm -rf {} +
+-	@find . \( $(CLEAN_PRUNE_PATHS) \) -prune -o \
+-		\( -name "*.pyc" -o -name "*.pyo" \) -exec rm -f {} +
+-	@find . \( $(CLEAN_PRUNE_PATHS) \) -prune -o \
+-		\( -name ".pytest_cache" \
+-		-o -name ".mypy_cache" \
+-		-o -name ".ruff_cache" \) \
+-		-type d -exec rm -rf {} +
+-	@printf "Disposable cache files removed.\n"
+-
+-.PHONY: clean-builds
+-clean-builds: ## Run interactive builder cleanup scripts for active app builders.
+-	@cd "$(RUNNER_BUILDER)" && ./clean_old_builds.sh
+-	@cd "$(VERIFIER_BUILDER)" && ./clean_old_builds.sh
+-
+-.PHONY: list-apps
+-list-apps: ## Print active application entry points.
+-	@printf "Runner:   %s\n" "$(RUNNER)"
+-	@printf "Verifier: %s\n" "$(VERIFIER)"
+-	@printf "GC NLP:   %s\n" "$(NLP)"
+-	@printf "GC MCP:   %s\n" "$(MCP)"
+-
+-.PHONY: docs
+-docs: ## Print primary project and SQLite index documentation paths.
+-	@printf "%s\n" "$(ROOT)/README.md"
+-	@printf "%s\n" "$(ROOT)/GC_GUIDELINES.md"
+-	@printf "%s\n" "$(ROOT)/USER_GUIDE.md"
+-	@printf "%s\n" "$(ROOT)/AGENTS.md"
+-	@printf "%s\n" "$(ROOT)/GIT_RECOVERY.md"
+-	@printf "%s\n" "$(SKILL)"
+-	@printf "%s\n" "$(SKILL_AGENT_CONFIG)"
+-	@printf "%s\n" "$(INDEX_DIR)/README.md"
+-	@printf "%s\n" "$(INDEX_DIR)/USER_GUIDE.md"
+-	@printf "%s\n" "$(INDEX_DIR)/AGENTS.md"
+-	@printf "%s\n" "$(INDEX_DIR)/CHANGELOG.md"
++# Bounded adaptation of canonical root index entry points only.
++SHELL := /bin/sh
++.DEFAULT_GOAL := index-check
++.PHONY: index-rebuild index-rebuild-check index-check index-validate dispatch
++# One submake owns the complete combined goal graph, including under -j.
++GOALS := $(patsubst index-%,%,$(filter index-rebuild index-rebuild-check index-check index-validate,$(MAKECMDGOALS)))
++ifeq ($(strip $(GOALS)),)
++GOALS := check
++endif
++index-rebuild index-rebuild-check index-check index-validate: dispatch
++dispatch:
++	@$(MAKE) -C ../implementation $(GOALS)
+--- /dev/null
++++ tests/test_boundaries.py
+@@ -0,0 +1,63 @@
++from fixture_factory import *
++
++class Boundaries(Case):
++ def test_escapes_case_links_hardlinks_and_unavailable(self):
++  f=self.fixture()
++  for path in ['/tmp/forbidden',str(f.path)+'/../outside']:
++   with self.assertRaises(ar.Refusal):ar.lexical(path,f.path)
++  with self.assertRaises(ar.Refusal):ar.Run(f.path,database=W/'reference/canonical/gc_text_files.sqlite')
++  p=f.write('boundary_fixtures/file.md','synthetic');q=f.path/'boundary_fixtures/alias.md';os.link(p,q);f.extra.add('boundary_fixtures/alias.md')
++  with self.assertRaises(ar.Refusal):ar.read_bytes(p)
++  q.unlink();q.symlink_to(p)
++  with self.assertRaises(ar.Refusal):ar.read_bytes(q)
++  with self.assertRaises(ar.Refusal):ar.inspect(str(p).replace('file.md','FILE.md'))
++  f.sources()
++  original=ar.unavailable
++  with mock.patch.object(ar,'unavailable',side_effect=lambda s:s.st_ino==p.stat().st_ino or original(s)):
++   with self.assertRaises(ar.Refusal):ar.read_bytes(p)
++  event('path_boundaries',synthetic_dataless_injection=True)
++ def test_eligible_changes_and_ignored_byte_policy(self):
++  for mode in ['addition','disappearance','bytes','newly_eligible','ignored']:
++   f=self.fixture();f.sources();binary=f.write('sources/unrelated.bin',b'\0binary');hidden=f.write('sources/.hidden.md','ignored');f.write('sources/GC INDEX/runtime/ignored.md','ignored')
++   original=ar.read_bytes
++   def no_binary(p):
++    if p==binary or p==hidden or '/GC INDEX/' in str(p):raise AssertionError('Ignored bytes opened')
++    return original(p)
++   done=False
++   def change(stage,r):
++    nonlocal done
++    if stage!='captured' or done:return
++    done=True
++    if mode=='addition':f.write('sources/new.md',SAMPLE)
++    elif mode=='disappearance':(f.path/'sources/GC GPT-4/GC TEST/legacy.txt').unlink()
++    elif mode=='bytes':f.sources('changed')
++    elif mode=='newly_eligible':binary.rename(f.path/'sources/new.md')
++    else:binary.write_bytes(b'new ignored bytes')
++   with mock.patch.object(ar,'read_bytes',side_effect=no_binary):
++    if mode=='ignored':f.run.rebuild(True,change)
++    else:
++     with self.assertRaises(ar.Refusal):f.run.rebuild(True,change)
++     self.assertEqual(ar.digest(f.run.database.read_bytes()),f.old)
++   event('source_boundary',mode=mode)
++ def test_wal_sidecar_refusal_without_repair(self):
++  for suffix in ['-wal','-shm','-journal','wal_header']:
++   f=self.fixture(initial=False);f.seed()
++   if suffix=='wal_header':
++    data=bytearray(f.run.database.read_bytes());data[18:20]=b'\2\2';f.run.database.write_bytes(data)
++   else:f.write('catalog/gc_text_files.sqlite'+suffix,b'invented sidecar')
++   before=f.inventory()
++   with self.assertRaises(ar.Refusal):f.run.initial('adopt',True)
++   self.assertEqual(before,f.inventory());event('unsupported_sqlite_refused',kind=suffix)
++ def test_changed_identity_and_unsupported_schema(self):
++  f=self.fixture();f.sources();original=ar.read_bytes
++  def changed(p):
++   data,s=original(p)
++   if str(p).endswith('synthetic.md'):
++    class Info:
++     st_dev=s.st_dev;st_ino=s.st_ino+1;st_size=s.st_size;st_mtime_ns=s.st_mtime_ns;st_ctime_ns=s.st_ctime_ns
++    return data,Info()
++   return data,s
++  with mock.patch.object(ar,'read_bytes',side_effect=changed):
++   with self.assertRaises(ar.Refusal):ar.snapshot(f.run.sources)
++  f=self.fixture(initial=False);f.seed();c=sqlite3.connect(f.run.database);c.execute('CREATE TABLE unsupported(x)');c.commit();c.close()
++  with self.assertRaises(ar.Refusal):f.run.initial('adopt',True)
+--- /dev/null
++++ tests/test_cleanup.py
+@@ -0,0 +1,29 @@
++from fixture_factory import *
++
++class Cleanup(Case):
++ def test_permission_failure_recorded_then_retry(self):
++  f=self.fixture();f.sources()
++  with self.assertRaises(PermissionError):f.cleanup(inject='permission')
++  self.assertTrue(f.path.exists());self.assertFalse(CLEANUPS[-1]['attempted']);f.cleanup()
++  self.assertTrue(CLEANUPS[-1]['independently_absent']);event('cleanup_permission_retry',record=CLEANUPS[-1])
++ def test_independent_retained_and_reappearing_detection(self):
++  f=self.fixture();p=f.path/'boundary_fixtures/retained';p.mkdir();f.extra.add('boundary_fixtures/retained')
++  def verify():
++   return f.finish(f.spawn([sys.executable,'-B','-c',VERIFY_CODE,str(p)]))
++  retained=verify();self.assertEqual(retained['returncode'],1);p.rmdir();removed=verify();self.assertEqual(removed['returncode'],0)
++  p.mkdir();reappeared=verify();self.assertEqual(reappeared['returncode'],1)
++  event('deliberate_remnant_detection',retained=retained,removed=removed,reappeared=reappeared,deliberate_harness_recreation=True)
++ def test_deliberately_recorded_unknown_entry_refusal(self):
++  f=self.fixture();p=f.path/'rebuild-runtime/unexpected';p.write_text('deliberately injected');f.extra.add('rebuild-runtime/unexpected')
++  with self.assertRaises(ar.Refusal):f.run.cleanup(True)
++  event('unknown_runtime_refused',path=str(p))
++
++ def test_persistent_evidence_and_registered_child_readiness(self):
++  f=self.fixture(initial=False)
++  result=f.finish(f.child("print('readiness-child', flush=True)"))
++  self.assertEqual(result['returncode'],0)
++  evidence=json.loads((W/'evidence/test_results.json').read_text())
++  self.assertEqual(evidence['runs'][f.path.name]['children'][-1]['state'],'exited')
++  self.assertIn('readiness-child',evidence['runs'][f.path.name]['children'][-1]['stdout'])
++  f.cleanup();self.assertTrue(CLEANUPS[-1]['independently_absent'])
++  event('persistent_readiness',child=result,cleanup=CLEANUPS[-1]['verification'])
+--- /dev/null
++++ tests/test_compatibility.py
+@@ -0,0 +1,45 @@
++from fixture_factory import *
++
++class Compatibility(Case):
++ def test_ast_schema_queries_and_versions(self):
++  ca=ast.parse((W/'reference/canonical/build_gc_text_index.py').read_text());impl=ast.parse((W/'implementation/build_gc_text_index.py').read_text())
++  nodes={n.name:ast.dump(n,include_attributes=False) for n in ca.body if isinstance(n,(ast.FunctionDef,ast.ClassDef))}
++  count=0
++  for n in impl.body:
++   if isinstance(n,(ast.FunctionDef,ast.ClassDef)) and n.name!='main':self.assertEqual(ast.dump(n,include_attributes=False),nodes[n.name]);count+=1
++  for name in ['gc_schema.sql','gc_queries.sql']:self.assertEqual((W/'implementation'/name).read_bytes(),(W/'reference/canonical'/name).read_bytes())
++  self.assertEqual(builder.SCHEMA_VERSION,'5');self.assertEqual(builder.EXTRACTION_RULES_VERSION,'2026-08-03.1');event('semantic_identity',unchanged_functions_and_classes=count)
++ def test_parser_regressions_in_bounded_temporary_directory(self):
++  f=self.fixture();import tempfile,types
++  text=(W/'reference/canonical/test_build_gc_text_index.py').read_text()
++  module=types.ModuleType('successor_parser_regressions')
++  # Derive in memory, replace temporary construction with explicit owning-run dir.
++  text=text.replace('tempfile.TemporaryDirectory()', 'tempfile.TemporaryDirectory(dir=BOUNDED_TMP)')
++  module.__dict__['BOUNDED_TMP']=str(f.path/'tmp')
++  exec(compile(text,str(W/'tests/test_compatibility.py')+'::derived_parser_regressions','exec'),module.__dict__)
++  out=io.StringIO();result=unittest.TextTestRunner(stream=out,verbosity=2).run(unittest.defaultTestLoader.loadTestsFromModule(module))
++  event('parser_regressions',tests=result.testsRun,failures=len(result.failures),errors=len(result.errors),output=out.getvalue());self.assertTrue(result.wasSuccessful());self.assertEqual(result.testsRun,7)
++ def test_saved_queries_fts_searches_and_metadata(self):
++  f=self.fixture();f.sources('newgenerationmarker');f.write('sources/GC GPT-4/GC TEST/bad_utf8.txt',b'USER\nWhat is a synthetic encoding?\nASSISTANT\nSyntheticmarker \xff\n')
++  f.run.rebuild(True);v=f.run.verify(True);self.assertEqual(v['saved_queries'],19);self.assertTrue(v['fts_external_content'])
++  c=f.run.connect(f.run.database)
++  try:
++   counts={word:c.execute('SELECT count(*) FROM sessions_fts WHERE sessions_fts MATCH ?',(word,)).fetchone()[0] for word in ['syntheticmarker','inflationary','newgenerationmarker']}
++   self.assertEqual(counts,{'syntheticmarker':3,'inflationary':1,'newgenerationmarker':1})
++   m=dict(c.execute('SELECT key,value FROM index_metadata'));self.assertEqual(m['database_name'],'gc_text_files.sqlite');self.assertTrue(ar.valid_uuid(m['rebuild_build_id']))
++  finally:c.close()
++  event('catalog_validation',validation=v,searches=counts,metadata=m)
++ def test_candidate_corruption_fts_schema_and_identity_refused(self):
++  for kind in ['fts','schema','version','metadata','row','bytes']:
++   f=self.fixture();f.sources()
++   def corrupt(stage,r):
++    if stage!='constructed':return
++    p=r.attempt/'candidate.sqlite'
++    if kind=='bytes':p.write_bytes(b'corrupt');return
++    c=sqlite3.connect(p)
++    try:
++     sql={'fts':"INSERT INTO sessions_fts(sessions_fts) VALUES ('delete-all')",'schema':'CREATE TABLE extra(x)','version':'PRAGMA user_version=6','metadata':"UPDATE index_metadata SET value='candidate.sqlite' WHERE key='database_name'",'row':"UPDATE sessions SET topic='incorrect'"}[kind]
++     c.execute(sql);c.commit()
++    finally:c.close()
++   with self.assertRaises(Exception):f.run.rebuild(True,corrupt)
++   self.assertEqual(ar.digest(f.run.database.read_bytes()),f.old);event('candidate_invalid',kind=kind)
+--- /dev/null
++++ tests/test_initialization.py
+@@ -0,0 +1,42 @@
++from fixture_factory import *
++
++class Initialization(Case):
++ def test_empty_initialization(self):
++  f=self.fixture(initial=False);c=f.run.initial('initialize',True)
++  self.assertIsNone(c['recovery']);self.assertEqual(f.run.verify(True)['rows'],0)
++  event('empty_initialization',control=c)
++ def test_legacy_adoption_preserves_bytes(self):
++  f=self.fixture(initial=False);f.seed();old=f.run.database.read_bytes();c=f.run.initial('adopt',True)
++  self.assertIsNone(c['current']['build_id']);self.assertEqual(old,f.run.database.read_bytes());f.run.verify(True)
++  f.sources('newgenerationmarker');f.run.rebuild(True);event('legacy_adoption',sha256=ar.digest(old),control=c)
++ def test_missing_and_invalid_catalog(self):
++  for value in [None,b'invalid']:
++   with self.subTest(value=value):
++    f=self.fixture(initial=False)
++    if value:f.write('catalog/gc_text_files.sqlite',value)
++    with self.assertRaises(Exception):f.run.rebuild(True)
++    with self.assertRaises(Exception):f.run.initial('adopt',True)
++    self.assertEqual(list(f.run.runtime.iterdir()),[])
++ def test_nonempty_initialization_refused(self):
++  f=self.fixture(initial=False);f.sources()
++  with self.assertRaises(ar.Refusal):f.run.initial('initialize',True)
++ def test_initial_interruption_is_ambiguous_and_refused(self):
++  for stage in ['ownership_created','initial_before_replace','initial_after_replace','control_before_replace','control_after_replace']:
++   f=self.fixture(initial=False)
++   def stop(s,r):
++    if s==stage:raise OSError('Injected initial interruption')
++   with self.assertRaises(OSError):f.run.initial('initialize',True,stop)
++   with self.assertRaises(ar.Refusal):f.run.initial('initialize',True)
++   event('initial_interruption',stage=stage,entries=[p.name for p in f.run.runtime.iterdir()])
++
++ def test_bootstrap_lock_covers_initialization_and_adoption(self):
++  for action in ['initialize','adopt']:
++   f=self.fixture(initial=False)
++   if action=='adopt':f.seed()
++   fd=os.open(f.path,os.O_RDONLY)
++   try:
++    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
++    with self.assertRaises(ar.Refusal):f.run.initial(action,True)
++    self.assertEqual(list(f.run.runtime.iterdir()),[])
++   finally:os.close(fd)
++   f.run.initial(action,True);event('bootstrap_exclusion',action=action)
+--- /dev/null
++++ tests/test_make.py
+@@ -0,0 +1,16 @@
++from fixture_factory import *
++
++class Make(Case):
++ def test_serial_parallel_and_combined_graphs(self):
++  for root in [False,True]:
++   for jobs,goals in [(1,['rebuild-check']),(4,['rebuild-check']),(4,['rebuild','check','rebuild-check'])]:
++    f=self.fixture();f.sources();before=len(list((f.run.runtime/'attempts').iterdir()))
++    cmd=['make','-j'+str(jobs)]
++    if root:cmd+=['-f','root.Makefile'];goals=['index-'+x for x in goals]
++    cmd+=goals+['RUN='+str(f.path),'MAINTENANCE=1','PYTHON='+sys.executable]
++    p=f.spawn(cmd,cwd=W/('tests' if root else 'implementation'));result=f.finish(p)
++    self.assertEqual(result['returncode'],0,result);self.assertEqual(len(list((f.run.runtime/'attempts').iterdir())),before+1);f.run.verify(True)
++    event('make_graph',root=root,jobs=jobs,goals=goals,result=result)
++ def test_missing_and_generic_clean_refused(self):
++  for goal in ['check','clean']:
++   f=self.fixture(initial=False);p=f.spawn(['make',goal,'RUN='+str(f.path),'MAINTENANCE=1','PYTHON='+sys.executable],cwd=W/'implementation');result=f.finish(p);self.assertNotEqual(result['returncode'],0);self.assertFalse(f.run.database.exists())
+--- /dev/null
++++ tests/test_ownership.py
+@@ -0,0 +1,38 @@
++from fixture_factory import *
++
++class Ownership(Case):
++ def test_maintenance_assertion(self):
++  f=self.fixture()
++  for method in [f.run.rebuild,f.run.recover,f.run.cleanup,f.run.verify]:
++   with self.assertRaises(ar.Refusal):method()
++ def test_foreign_malformed_missing_ownership(self):
++  for field,value in [('version',2),('catalog_id','bad'),('database','/not/authorized'),('run_token',str(uuid.uuid4()))]:
++   f=self.fixture();p=f.run.owner_path;original=p.read_bytes();owner=json.loads(original);owner[field]=value;p.write_text(json.dumps(owner))
++   with self.assertRaises(ar.Refusal):f.run.rebuild(True)
++   self.assertEqual(ar.digest(f.run.database.read_bytes()),f.old);p.write_bytes(original)
++  f=self.fixture();p=f.run.owner_path;original=p.read_bytes();p.unlink()
++  with self.assertRaises(Exception):f.run.rebuild(True)
++  p.write_bytes(original)
++ def test_lock_inode_replacement_refused(self):
++  f=self.fixture();p=f.run.lock_path;b=p.read_bytes();p.unlink();p.write_bytes(b)
++  with self.assertRaises(ar.Refusal):f.run.rebuild(True)
++ def test_shared_and_exclusive_lock_lifetime(self):
++  f=self.fixture();f.sources()
++  for consumer in [True,False]:
++   code="""import sys,time
++from pathlib import Path
++from atomic_rebuild import Run
++r=Run(Path(sys.argv[1]))
++with r.coordination(True,consumer=sys.argv[2]=='True'):
++ c=r.connect(r.database);c.execute('SELECT count(*) FROM sessions').fetchone()
++ print('READY',flush=True);sys.stdin.read(0);time.sleep(1)
++ c.execute('SELECT count(*) FROM sessions').fetchone();c.close()
++"""
++   p=f.child(code,str(consumer))
++   import select
++   self.assertTrue(select.select([p.stdout],[],[],5)[0]);self.assertEqual(p.stdout.readline().strip(),'READY')
++   for action in [f.run.rebuild,f.run.recover,f.run.cleanup]:
++    with self.assertRaises(ar.Refusal):action(True)
++   with self.assertRaises(BlockingIOError):f.cleanup()
++   result=f.finish(p);self.assertEqual(result['returncode'],0);event('lock_lifetime',consumer=consumer,result=result)
++  f.run.rebuild(True)
+--- /dev/null
++++ tests/test_recovery.py
+@@ -0,0 +1,70 @@
++from fixture_factory import *
++
++class Recovery(Case):
++ def test_process_interruptions_and_retries(self):
++  stages=['building','captured','source_read','constructing','before_commit','constructed','validated','candidate_synced','preserving','preserved','before_replace','after_replace','post_verification','publication_control_before_replace','publication_control_after_replace','control_verified']
++  for stage in stages:
++   with self.subTest(stage=stage):
++    f=self.fixture();f.sources();old=f.run.control()['current']
++    code="""import os,sys
++from pathlib import Path
++from atomic_rebuild import Run
++r=Run(Path(sys.argv[1]))
++def hook(stage,r):
++ if stage==sys.argv[2]:os._exit(73)
++r.rebuild(True,hook)
++"""
++    result=f.finish(f.child(code,stage));self.assertEqual(result['returncode'],73)
++    out=f.run.recover(True);again=f.run.recover(True)
++    if stage not in ['publication_control_after_replace','control_verified']:self.assertEqual(f.run.control()['current'],old)
++    self.assertEqual(again['status'],'RECOVERY_NOT_NEEDED');event('rebuild_process_interruption',stage=stage,result=result,recovery=out)
++ def test_recovery_process_interruptions(self):
++  stages=['recovery_recorded','recovery_before_replace','recovery_after_replace','recovery_verified','recovery_control_before_replace','recovery_control_after_replace']
++  for stage in stages:
++   f=self.fixture();f.sources();old=f.run.control()['current']
++   def fail(s,r):
++    if s=='after_replace':raise OSError('postpublication failure')
++   with self.assertRaises(OSError):f.run.rebuild(True,fail)
++   code="""import os,sys
++from pathlib import Path
++from atomic_rebuild import Run
++r=Run(Path(sys.argv[1]))
++def hook(stage,r):
++ if stage==sys.argv[2]:os._exit(74)
++r.recover(True,hook)
++"""
++   result=f.finish(f.child(code,stage));self.assertEqual(result['returncode'],74);out=f.run.recover(True)
++   self.assertEqual(f.run.control()['current'],old);self.assertEqual(f.run.standalone(f.run.database),old['sha256'])
++   event('recovery_process_interruption',stage=stage,result=result,retry=out)
++ def test_unknown_newer_recovery_refusal(self):
++  f=self.fixture();f.sources()
++  def fail(s,r):
++   if s=='after_replace':raise OSError('injected')
++  with self.assertRaises(OSError):f.run.rebuild(True,fail)
++  c=sqlite3.connect(f.run.database);c.execute("INSERT INTO index_metadata VALUES ('unidentified','newer')");c.commit();c.close();unknown=f.run.database.read_bytes()
++  with self.assertRaises(ar.Refusal):f.run.recover(True)
++  self.assertEqual(unknown,f.run.database.read_bytes());event('unknown_newer_refused',sha256=ar.digest(unknown))
++ def test_injected_construction_and_io_failures(self):
++  for kind in ['parse','read','disk_full','permission','sync','replace','validation','postpublication']:
++   f=self.fixture();f.sources();old=f.run.database.read_bytes()
++   stage={'parse':'source_read','read':'source_read','disk_full':'constructing','permission':'preserving','sync':'candidate_synced','replace':'before_replace','validation':'validated','postpublication':'post_verification'}[kind]
++   def fail(s,r):
++    if s==stage:raise OSError(28 if kind=='disk_full' else 13,'Injected '+kind)
++   with self.assertRaises(OSError):f.run.rebuild(True,fail)
++   if kind!='postpublication':self.assertEqual(old,f.run.database.read_bytes())
++   result=f.run.recover(True);self.assertEqual(old,f.run.database.read_bytes());event('injected_failure',kind=kind,recovery=result)
++ def test_real_call_fault_injection(self):
++  for target in ['builder.build_record','read_bytes','synchronize','os.replace']:
++   f=self.fixture();f.sources();old=f.run.database.read_bytes()
++   if target=='builder.build_record':patch=mock.patch.object(builder,'build_record',side_effect=ValueError('injected parser failure'))
++   elif target=='read_bytes':
++    original=ar.read_bytes
++    def deny(p):
++     if str(p).endswith('synthetic.md'):raise PermissionError('injected source denial')
++     return original(p)
++    patch=mock.patch.object(ar,'read_bytes',side_effect=deny)
++   elif target=='synchronize':patch=mock.patch.object(ar,'synchronize',side_effect=OSError(5,'injected fsync failure'))
++   else:patch=mock.patch.object(ar.os,'replace',side_effect=OSError(13,'injected replace failure'))
++   with patch:
++    with self.assertRaises(Exception):f.run.rebuild(True)
++   self.assertEqual(old,f.run.database.read_bytes());event('call_fault',target=target)
+--- /dev/null
++++ tests/test_rotation.py
+@@ -0,0 +1,25 @@
++from fixture_factory import *
++
++class Rotation(Case):
++ def test_three_successive_publications(self):
++  f=self.fixture();lock=ar.identity(f.run.lock_path.stat())[:2];generations=[f.run.control()['current']];observed=[]
++  for i in range(3):
++   f.sources(' generation'+str(i))
++   def hook(stage,r):
++    if stage=='control_verified':observed.append(len(list((r.runtime/'recovery').iterdir())))
++    measure()
++   result=f.run.rebuild(True,hook);c=f.run.control();generations.append(c['current'])
++   self.assertEqual(c['recovery'],generations[-2]);self.assertEqual(len(list((f.run.runtime/'recovery').iterdir())),1)
++   self.assertEqual(ar.identity(f.run.lock_path.stat())[:2],lock);f.run.verify(True)
++  self.assertEqual(observed,[1,2,2]);self.assertEqual(len({g['id'] for g in generations}),4)
++  event('three_publications',generations=generations,temporary_recovery_counts=observed,stable_lock=lock)
++ def test_rotation_cleanup_retries(self):
++  for stage in ['rotation_before_unlink','rotation_after_unlink','publication_control_after_replace','control_verified']:
++   f=self.fixture();f.sources();f.run.rebuild(True);prior=f.run.control();f.sources('newgenerationmarker')
++   def fail(s,r):
++    if s==stage:raise PermissionError('Injected rotation interruption')
++   with self.assertRaises(PermissionError):f.run.rebuild(True,fail)
++   new=f.run.control();self.assertNotEqual(new['current'],prior['current'])
++   f.run.cleanup(True);f.run.cleanup(True);f.run.verify(True)
++   self.assertEqual(len(list((f.run.runtime/'recovery').iterdir())),1)
++   event('rotation_retry',stage=stage,control=new)

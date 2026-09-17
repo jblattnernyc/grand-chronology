@@ -1,0 +1,502 @@
+{
+  "batch": "6f7ffcf0-26a4-4d98-9a01-57b9d9d89dad",
+  "run": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/77b7a972-9c58-444a-91a1-4a60aab856d2",
+  "token": "f673749b-f69d-4f79-b680-a59434eb9d94",
+  "reason": "Unexpected suite failure",
+  "inventory": [
+    {
+      "path": "RUN_OWNER.json",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805243330000,
+      "monotonic_ns": 12693690131458,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221749,
+        284,
+        1789505801615957319,
+        1789505801710388157
+      ],
+      "mode": 32768,
+      "permissions": 384,
+      "flags": 64,
+      "nlink": 1,
+      "uid": 501,
+      "gid": 20,
+      "opened": {
+        "identity": [
+          16777233,
+          72221749,
+          284,
+          1789505801615957319,
+          1789505801710388157
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "sha256": "2a22f9afe9ffb151b2ed1b0f18c2925ca27a7a3c7bc80b4009f23691b8c85dc4",
+      "read_end": {
+        "identity": [
+          16777233,
+          72221749,
+          284,
+          1789505801615957319,
+          1789505801710388157
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "end": {
+        "identity": [
+          16777233,
+          72221749,
+          284,
+          1789505801615957319,
+          1789505801710388157
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "boundary_fixtures",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805243475000,
+      "monotonic_ns": 12693690277208,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221747,
+        64,
+        1789505801614242142,
+        1789505801614332934
+      ],
+      "mode": 16384,
+      "permissions": 493,
+      "flags": 0,
+      "nlink": 2,
+      "uid": 501,
+      "gid": 20,
+      "end": {
+        "identity": [
+          16777233,
+          72221747,
+          64,
+          1789505801614242142,
+          1789505801614332934
+        ],
+        "mode": 16384,
+        "permissions": 493,
+        "flags": 0,
+        "nlink": 2,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "catalog",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805243565000,
+      "monotonic_ns": 12693690366291,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221745,
+        64,
+        1789505801613646138,
+        1789505801613678180
+      ],
+      "mode": 16384,
+      "permissions": 493,
+      "flags": 0,
+      "nlink": 2,
+      "uid": 501,
+      "gid": 20,
+      "end": {
+        "identity": [
+          16777233,
+          72221745,
+          64,
+          1789505801613646138,
+          1789505801613678180
+        ],
+        "mode": 16384,
+        "permissions": 493,
+        "flags": 0,
+        "nlink": 2,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "outputs",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805243652000,
+      "monotonic_ns": 12693690453708,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221742,
+        160,
+        1789505804915539713,
+        1789505804915539713
+      ],
+      "mode": 16384,
+      "permissions": 493,
+      "flags": 0,
+      "nlink": 5,
+      "uid": 501,
+      "gid": 20,
+      "end": {
+        "identity": [
+          16777233,
+          72221742,
+          160,
+          1789505804915539713,
+          1789505804915539713
+        ],
+        "mode": 16384,
+        "permissions": 493,
+        "flags": 0,
+        "nlink": 5,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "outputs/failure-61b5e2fecedc44b48e3515604cf0ae5a.json",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805243739000,
+      "monotonic_ns": 12693690540166,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221750,
+        8015,
+        1789505801692908257,
+        1789505801736280527
+      ],
+      "mode": 32768,
+      "permissions": 384,
+      "flags": 64,
+      "nlink": 1,
+      "uid": 501,
+      "gid": 20,
+      "opened": {
+        "identity": [
+          16777233,
+          72221750,
+          8015,
+          1789505801692908257,
+          1789505801736280527
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "sha256": "16a791af0f5bc662f9ba007435c65a34c7f8047d59dfc924ec5e59148e3d86c9",
+      "read_end": {
+        "identity": [
+          16777233,
+          72221750,
+          8015,
+          1789505801692908257,
+          1789505801736280527
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "end": {
+        "identity": [
+          16777233,
+          72221750,
+          8015,
+          1789505801692908257,
+          1789505801736280527
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "outputs/failure-ea6735c24fd54eb5b92e1d54e3362666.json",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805243855000,
+      "monotonic_ns": 12693690656750,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221872,
+        9547,
+        1789505804915670422,
+        1789505805026421071
+      ],
+      "mode": 32768,
+      "permissions": 384,
+      "flags": 64,
+      "nlink": 1,
+      "uid": 501,
+      "gid": 20,
+      "opened": {
+        "identity": [
+          16777233,
+          72221872,
+          9547,
+          1789505804915670422,
+          1789505805026421071
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "sha256": "55c85db3343fdec37b45c1f5c2e35205a6186ad3c48f174598693506f3d2a634",
+      "read_end": {
+        "identity": [
+          16777233,
+          72221872,
+          9547,
+          1789505804915670422,
+          1789505805026421071
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "end": {
+        "identity": [
+          16777233,
+          72221872,
+          9547,
+          1789505804915670422,
+          1789505805026421071
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "outputs/ownership-14248.jsonl",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805244510000,
+      "monotonic_ns": 12693691311333,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221743,
+        4891,
+        1789505804915421587,
+        1789505804915421587
+      ],
+      "mode": 32768,
+      "permissions": 384,
+      "flags": 64,
+      "nlink": 1,
+      "uid": 501,
+      "gid": 20,
+      "opened": {
+        "identity": [
+          16777233,
+          72221743,
+          4891,
+          1789505804915421587,
+          1789505804915421587
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "sha256": "9ac8e155ba1906efee67f0d02e400ceeae60e4e1de87cc86713ad9bb2352945c",
+      "read_end": {
+        "identity": [
+          16777233,
+          72221743,
+          4891,
+          1789505804915421587,
+          1789505804915421587
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "end": {
+        "identity": [
+          16777233,
+          72221743,
+          4891,
+          1789505804915421587,
+          1789505804915421587
+        ],
+        "mode": 32768,
+        "permissions": 384,
+        "flags": 64,
+        "nlink": 1,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "rebuild-runtime",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805244907000,
+      "monotonic_ns": 12693691708208,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221746,
+        64,
+        1789505801613903056,
+        1789505801613943765
+      ],
+      "mode": 16384,
+      "permissions": 493,
+      "flags": 0,
+      "nlink": 2,
+      "uid": 501,
+      "gid": 20,
+      "end": {
+        "identity": [
+          16777233,
+          72221746,
+          64,
+          1789505801613903056,
+          1789505801613943765
+        ],
+        "mode": 16384,
+        "permissions": 493,
+        "flags": 0,
+        "nlink": 2,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "sources",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805245000000,
+      "monotonic_ns": 12693691801583,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221744,
+        64,
+        1789505801613405553,
+        1789505801613437970
+      ],
+      "mode": 16384,
+      "permissions": 493,
+      "flags": 0,
+      "nlink": 2,
+      "uid": 501,
+      "gid": 20,
+      "end": {
+        "identity": [
+          16777233,
+          72221744,
+          64,
+          1789505801613405553,
+          1789505801613437970
+        ],
+        "mode": 16384,
+        "permissions": 493,
+        "flags": 0,
+        "nlink": 2,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    },
+    {
+      "path": "tmp",
+      "phase": "inventory_capture",
+      "wall_time_ns": 1789505805245087000,
+      "monotonic_ns": 12693691888458,
+      "pid": 14248,
+      "thread_id": 8286125952,
+      "identity": [
+        16777233,
+        72221748,
+        64,
+        1789505801614571894,
+        1789505802219265453
+      ],
+      "mode": 16384,
+      "permissions": 493,
+      "flags": 0,
+      "nlink": 2,
+      "uid": 501,
+      "gid": 20,
+      "end": {
+        "identity": [
+          16777233,
+          72221748,
+          64,
+          1789505801614571894,
+          1789505802219265453
+        ],
+        "mode": 16384,
+        "permissions": 493,
+        "flags": 0,
+        "nlink": 2,
+        "uid": 501,
+        "gid": 20
+      },
+      "stable": true
+    }
+  ]
+}

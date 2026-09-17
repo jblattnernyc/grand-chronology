@@ -1,0 +1,329 @@
+--- reference/pre-instrumented-diagnosis/implementation/atomic_rebuild.py
++++ implementation/atomic_rebuild.py
+@@ -18,6 +18,9 @@
+ import stat
+ import sys
+ import uuid
++import time
++import threading
++import ctypes
+ 
+ import build_gc_text_index as builder
+ 
+@@ -192,6 +195,120 @@
+ 
+ CAPTURE_HISTORY={}
+ 
++# Bounded diagnostic instrumentation. These are observations, not an OS-wide audit.
++DIAGNOSTIC_COUNTS={}
++DIAGNOSTIC_BYTES={}
++DIAGNOSTIC_PHASE={}
++DIAGNOSTIC_LOCK=threading.RLock()
++DIAGNOSTIC_LIMIT=8*1024*1024
++DIAGNOSTIC_MAX_RECORDS=2048
++INTENT_SEQUENCE=0
++
++def diagnostic_root(path):
++    roots=[Path(r) for r in AUTHORIZED if str(path)==r or str(path).startswith(r+'/')]
++    require(len(roots)==1,'Diagnostic path must belong to this process registered run')
++    return roots[0]
++
++def diagnostic_clock(root):
++    return {'wall_time_ns':time.time_ns(),'monotonic_ns':time.monotonic_ns(),
++            'pid':os.getpid(),'thread_id':threading.get_ident(),
++            'phase':DIAGNOSTIC_PHASE.get(str(root),'fixture_or_bootstrap')}
++
++def diagnostic_emit(root,kind,**details):
++    root=diagnostic_root(root)
++    with DIAGNOSTIC_LOCK:
++        key=(str(root),os.getpid())
++        sequence=DIAGNOSTIC_COUNTS.get(key,0)+1
++        payload={'format':'P03_SOURCE_DIAGNOSTIC_V1','run':str(root),
++                 'token':AUTHORIZED[str(root)],'sequence':sequence,
++                 **diagnostic_clock(root),'kind':kind,**details}
++        raw=evidence_frame(payload)
++        require(sequence<=DIAGNOSTIC_MAX_RECORDS and DIAGNOSTIC_BYTES.get(key,0)+len(raw)<=DIAGNOSTIC_LIMIT,
++                'Diagnostic evidence budget exceeded')
++        DIAGNOSTIC_COUNTS[key]=sequence
++        DIAGNOSTIC_BYTES[key]=DIAGNOSTIC_BYTES.get(key,0)+len(raw)
++        name=uuid.uuid4().hex
++        staged=root/'tmp'/('diagnostic-'+name+'.json')
++        target=root/'outputs'/('diagnostic-'+name+'.json')
++        create_file(staged,raw)
++        # Any interruption leaves an owned staging entry, never an accepted prefix.
++        os.replace(staged,target)
++        synchronize(target.parent,directory=True)
++        synchronize(staged.parent,directory=True)
++        require(read_bytes(target)[0]==raw,'Diagnostic readback mismatch')
++        return target
++
++def read_diagnostic(path):
++    raw,_=read_bytes(path)
++    require(raw.endswith(b'\n'),'Interrupted diagnostic record')
++    try:record=json.loads(raw)
++    except (ValueError,UnicodeError) as exc:raise Refusal('Malformed diagnostic record') from exc
++    value=_frame_value(record)
++    require(value.get('format')=='P03_SOURCE_DIAGNOSTIC_V1','Unknown diagnostic payload')
++    return value
++
++def diagnostic_xattrs(path):
++    # Installed Darwin libc, read-only/no-follow APIs; no helper child or cache.
++    require(sys.platform=='darwin','Diagnostic xattr implementation requires Darwin')
++    lib=ctypes.CDLL(None,use_errno=True)
++    listing=lib.listxattr;listing.argtypes=[ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_int];listing.restype=ctypes.c_ssize_t
++    getter=lib.getxattr;getter.argtypes=[ctypes.c_char_p,ctypes.c_char_p,ctypes.c_void_p,ctypes.c_size_t,ctypes.c_uint32,ctypes.c_int];getter.restype=ctypes.c_ssize_t
++    raw=os.fsencode(path)
++    n=listing(raw,None,0,1)
++    if n<0:raise OSError(ctypes.get_errno(),'Diagnostic listxattr failed',str(path))
++    require(n<=8192,'Diagnostic xattr-name budget exceeded')
++    buf=ctypes.create_string_buffer(max(n,1));got=listing(raw,buf,n,1)
++    require(got==n,'Extended attribute names changed during observation')
++    names=[x for x in buf.raw[:n].split(b'\0') if x]
++    require(len(names)<=32,'Diagnostic xattr-count budget exceeded')
++    result={};total=0
++    for name in sorted(names):
++        size=getter(raw,name,None,0,0,1)
++        if size<0:raise OSError(ctypes.get_errno(),'Diagnostic getxattr failed',str(path))
++        total+=size;require(size<=16384 and total<=65536,'Diagnostic xattr-value budget exceeded')
++        b=ctypes.create_string_buffer(max(size,1));got=getter(raw,name,b,size,0,1)
++        require(got==size,'Extended attribute changed during observation')
++        value=b.raw[:size]
++        result[os.fsdecode(name)]={'bytes':size,'sha256':digest(value),'hex':value.hex()}
++    return result
++
++def diagnostic_source_state(path):
++    info=inspect(path)
++    data=None
++    try:
++        data,after=read_bytes(path)
++        attrs=diagnostic_xattrs(path)
++        end=inspect(path)
++    except BaseException as exc:
++        diagnostic_emit(diagnostic_root(path),'source_observation_failed',path=str(path),
++                        expected_identity=identity(info),captured_sha256=None if data is None else digest(data),
++                        exception_type=type(exc).__name__,exception=str(exc))
++        raise
++    return {'identity':identity(info),'read_identity':identity(after),'end_identity':identity(end),
++            'sha256':digest(data),'mode':stat.S_IMODE(info.st_mode),'flags':info.st_flags,
++            'uid':info.st_uid,'gid':info.st_gid,'nlink':info.st_nlink,'xattrs':attrs,
++            'stable_identity':identity(info)==identity(after)==identity(end)}
++
++@contextmanager
++def diagnostic_operation(path,operation,**arguments):
++    root=diagnostic_root(path)
++    source=str(path).startswith(str(root/'sources')+'/')
++    before=diagnostic_source_state(path) if source and os.path.lexists(path) else None
++    operation_id=str(uuid.uuid4())
++    diagnostic_emit(root,'operation_begin',operation_id=operation_id,operation=operation,
++                    path=str(path),arguments=arguments,source_before=before)
++    if before is not None:require(before['stable_identity'],'Source changed before instrumented operation')
++    try:yield
++    except BaseException as exc:
++        diagnostic_emit(root,'operation_failed',operation_id=operation_id,operation=operation,
++                        path=str(path),exception_type=type(exc).__name__,exception=str(exc))
++        raise
++    else:
++        after=diagnostic_source_state(path) if source and os.path.lexists(path) else None
++        diagnostic_emit(root,'operation_completed',operation_id=operation_id,operation=operation,
++                        path=str(path),source_after=after)
++        if after is not None:require(after['stable_identity'],'Source changed during instrumented operation')
++
+ def source_diagnostic(path,stage,expected,observed,checksum=None,**details):
+     roots=[r for r in AUTHORIZED if str(path).startswith(r+'/sources/')]
+     if not roots:return
+@@ -278,7 +395,17 @@
+     names=inventory(root)
+     records=[];captured={}
+     for rel,expected in names.items():
++        before=diagnostic_source_state(root/rel)
+         data,info=read_bytes(root/rel)
++        after=diagnostic_source_state(root/rel)
++        diagnostic_emit(diagnostic_root(root),'source_capture',path=str(root/rel),
++                        expected_identity=expected,source_before=before,source_after=after,
++                        captured_identity=identity(info),captured_sha256=digest(data))
++        require(before['stable_identity'] and after['stable_identity'] and
++                before['identity']==identity(info)==after['identity'] and
++                before['sha256']==digest(data)==after['sha256'] and
++                before['mode']==after['mode'] and before['flags']==after['flags'] and
++                before['xattrs']==after['xattrs'],'Source changed during diagnostic capture')
+         source_diagnostic(root/rel,'namespace_to_capture',expected,identity(info),digest(data),identity_equal=identity(info)==expected)
+         require(identity(info)==expected,'Source changed before capture: '+str(root/rel))
+         captured[rel]={'identity':expected,'sha256':digest(data),'bytes':len(data)}
+@@ -307,7 +434,7 @@
+     AUTHORIZED[str(path)] = token
+ 
+ def audit_intent(event, args):
+-    global _AUDITING
++    global _AUDITING,INTENT_SEQUENCE
+     if _AUDITING or not AUTHORIZED: return
+     paths=[]
+     if event == 'open':
+@@ -318,6 +445,8 @@
+         if isinstance(args[0], (str,bytes,os.PathLike)): paths=[os.fsdecode(args[0])]
+     elif event in ('os.rename','os.link','os.symlink'):
+         paths=[os.fsdecode(x) for x in args[:2]]
++    elif event in ('os.chmod','os.chown','os.utime','os.chflags','os.setxattr','os.removexattr'):
++        if isinstance(args[0],(str,bytes,os.PathLike)):paths=[os.fsdecode(args[0])]
+     elif event == 'sqlite3.connect':
+         raw=str(args[0])
+         if raw.startswith('file:'): return # read-only validation; no creation
+@@ -337,8 +466,16 @@
+             # Bootstrapping creates outputs before any audited operation.
+             fd=os.open(log,os.O_WRONLY|os.O_APPEND|os.O_CREAT|os.O_NOFOLLOW,0o600)
+             try:
+-                payload=json.dumps({'pid':os.getpid(),'token':AUTHORIZED[root],'event':event,'path':path})+'\n'
+-                os.write(fd,payload.encode());os.fsync(fd)
++                INTENT_SEQUENCE+=1
++                arguments=[repr(x)[:512] for x in args]
++                payload=json.dumps({'pid':os.getpid(),'token':AUTHORIZED[root],'event':event,'path':path,
++                                    'sequence':INTENT_SEQUENCE,**diagnostic_clock(root),
++                                    'arguments':arguments,'record_type':'intent_only'})+'\n'
++                require(os.fstat(fd).st_size+len(payload.encode())<=8*1024*1024,'Intent journal budget exceeded')
++                pending=memoryview(payload.encode())
++                while pending:
++                    count=os.write(fd,pending);require(count>0,'Intent journal short write');pending=pending[count:]
++                os.fsync(fd)
+             finally:os.close(fd)
+         finally:_AUDITING=False
+ 
+@@ -420,6 +557,8 @@
+         finally:os.close(fd)
+ 
+     def hook(self,callback,stage):
++        DIAGNOSTIC_PHASE[str(self.path)]=stage
++        diagnostic_emit(self.path,'phase',stage=stage)
+         if OBSERVE:OBSERVE()
+         if callback:callback(stage,self)
+ 
+@@ -524,7 +663,8 @@
+         create_file(p,(json.dumps(value,sort_keys=True,indent=2)+'\n').encode())
+         inspect(path,missing=True)
+         self.hook(callback,label+'_before_replace')
+-        os.replace(p,path)
++        with diagnostic_operation(path,'state_replace',source=str(p)):
++            os.replace(p,path)
+         self.hook(callback,label+'_after_replace')
+         synchronize(path.parent,directory=True)
+ 
+@@ -671,9 +811,11 @@
+             self.hook(callback,'before_replace')
+             require(snapshot(self.sources)[0]==inv,'Sources changed before publication')
+             self.assert_generation(self.database,c['current']);self.assert_generation(p/'candidate.sqlite',new)
+-            os.replace(p/'candidate.sqlite',self.database)
++            with diagnostic_operation(self.database,'catalog_replace',source=str(p/'candidate.sqlite')):
++                os.replace(p/'candidate.sqlite',self.database)
+             self.hook(callback,'after_replace')
+-            synchronize(self.database.parent,directory=True);synchronize(p,directory=True)
++            with diagnostic_operation(self.database,'publication_directory_synchronization'):
++                synchronize(self.database.parent,directory=True);synchronize(p,directory=True)
+             self.hook(callback,'post_verification')
+             self.assert_generation(self.database,new)
+             self.validate(self.database,expected_records=records,build_id=new['build_id'])
+--- reference/pre-instrumented-diagnosis/tests/fixture_factory.py
++++ tests/fixture_factory.py
+@@ -93,7 +93,9 @@
+  def write(self,rel,data):
+   p=ar.lexical(str(self.path/rel),self.path);p.parent.mkdir(parents=True,exist_ok=True);ar.inspect(p.parent,directory=True)
+   if p.exists():ar.inspect(p)
+-  p.write_bytes(data.encode() if isinstance(data,str) else data);self.extra.add(rel);return p
++  with ar.diagnostic_operation(p,'fixture_write',bytes=len(data.encode() if isinstance(data,str) else data)):
++   p.write_bytes(data.encode() if isinstance(data,str) else data)
++  self.extra.add(rel);return p
+  def sources(self,marker=''):
+   self.write('sources/GC GPT-5.6/GC TEST/synthetic.md',SAMPLE+marker)
+   self.write('sources/GC GPT-4/GC TEST/legacy.txt','USER\nWhat is synthetic legacy?\nASSISTANT\nSyntheticmarker legacy.\n')
+@@ -168,7 +170,7 @@
+    DATA['capture_summary']['mismatches']+=sum(x.get('identity_equal') is False for x in capture_records)
+    persist()
+    rec={'run':str(self.path),'owner':self.token,'root_identity':self.root_id,'children_exited':True,'entries':entries,'attempted':False,'independently_absent':False}
+-   save_json(W/'evidence/cleanup_verification.json',{'batch':BATCH,'kind':'predeletion_inventory','record':clone(rec),'capture_records':capture_records})
++   save_json(W/'evidence/cleanup_verification.json',{'batch':BATCH,'kind':'predeletion_inventory','record':clone(rec),'capture_records':capture_records,'instrumentation_records':[ar.read_diagnostic(p) for p in sorted((self.path/'outputs').glob('diagnostic-*.json'))]})
+    CLEANUPS.append(rec);measure();persist()
+    if inject=='permission':raise PermissionError('Injected deletion refusal')
+    rec['attempted']=True;persist()
+@@ -249,7 +251,9 @@
+  DATA['status']='RUNNING';persist();start=time.monotonic()
+  names={
+   'readiness':['test_cleanup.Cleanup.test_diagnostic_journal_interruptions','test_cleanup.Cleanup.test_diagnostic_batch_isolation','test_cleanup.Cleanup.test_diagnostic_failure_retention','test_cleanup.Cleanup.test_diagnostic_capture_records_identity_and_hash','test_cleanup.Cleanup.test_diagnostic_malformed_records_refused','test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure','test_cleanup.Cleanup.test_diagnostic_bounded_evidence'],
+-  'compatibility':['test_compatibility.Compatibility.test_saved_queries_fts_searches_and_metadata']}
++  'compatibility':['test_compatibility.Compatibility.test_saved_queries_fts_searches_and_metadata'],
++  'instrumentation-readiness':['test_cleanup.Cleanup.test_instrumented_atomic_records','test_cleanup.Cleanup.test_instrumented_source_observations','test_cleanup.Cleanup.test_diagnostic_constructor_and_recording_failure','test_cleanup.Cleanup.test_diagnostic_failure_retention','test_cleanup.Cleanup.test_persistent_evidence_and_registered_child_readiness'],
++  'adoption-diagnostic':['test_initialization.Initialization.test_legacy_adoption_preserves_bytes']}
+  names.update({'group:'+name:['test_'+name] for name in ['initialization','ownership','rotation','recovery','boundaries','cleanup','compatibility','make']})
+  ar.require(selection in names,'Only authorized diagnostic selections are permitted')
+  suite=unittest.defaultTestLoader.loadTestsFromNames(names[selection])
+@@ -258,14 +262,16 @@
+  DATA['summary']={'tests':result.testsRun,'failures':len(result.failures),'errors':len(result.errors),'skips':len(result.skipped),'seconds':time.monotonic()-start};persist()
+  # On failure preserve new runtime; no speculative broad cleanup or rerun.
+  if not result.wasSuccessful():
+-  DATA['status']='BLOCKED';persist();preserve_failure('Unexpected suite failure');return 1
++  DATA['status']='BLOCKED';persist();preserve_failure('Unexpected suite failure')
++  save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'status':'BLOCKED','peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'new_evidence_bytes':ar._NEW_EVIDENCE_BYTES,'measurement_limit':'Sampled disk; failures can precede final samples; RSS is per-process high-water, not simultaneous aggregate'})
++  return 1
+  ANCHOR.cleanup()
+  DATA['status']='PASSED';persist()
+  save_json(W/'evidence/resource_measurements.json',{'batch':BATCH,'synthetic_only':True,'peak_sampled_live_runtime_bytes':PEAK,'python_peak_rss_bytes':resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,'children_peak_rss_bytes':resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss,'new_evidence_bytes':ar._NEW_EVIDENCE_BYTES,'method':'macOS getrusage; disk sampled at coordinator hooks, test boundaries and cleanup; intermediate peaks may be higher','historical_runtime':'not inspected or included','coexistence':'Live, candidate, recovery, validation copies, source files, logs and temporary work included when sampled; captured source bytes also in RSS.'})
+  return 0
+ 
+ if __name__=='__main__':
+- if len(sys.argv)!=2 or sys.argv[1] not in ['readiness','compatibility']+['group:'+x for x in ['initialization','ownership','rotation','recovery','boundaries','cleanup','compatibility','make']]:raise SystemExit('Explicit authorized selection required')
++ if len(sys.argv)!=2 or sys.argv[1] not in ['readiness','compatibility','instrumentation-readiness','adoption-diagnostic']+['group:'+x for x in ['initialization','ownership','rotation','recovery','boundaries','cleanup','compatibility','make']]:raise SystemExit('Explicit authorized selection required')
+  try:code=run_suite(sys.argv[1])
+  except BaseException as exc:
+   try:preserve_failure(type(exc).__name__+': '+str(exc))
+--- reference/pre-instrumented-diagnosis/tests/test_cleanup.py
++++ tests/test_cleanup.py
+@@ -136,3 +136,53 @@
+   with mock.patch.object(ar,'MAX_FRAME_BYTES',32):
+    with self.assertRaises(ar.Refusal):ar.append_evidence(p,{'oversize':'x'*100})
+   event('bounded_evidence_verified',bytes_added=p.stat().st_size-before)
++
++
++ def test_instrumented_atomic_records(self):
++  f=self.fixture(initial=False)
++  first=ar.diagnostic_emit(f.path,'readiness_baseline')
++  original=ar.read_bytes(first)[0]
++  code="""import os,sys
++from pathlib import Path
++import atomic_rebuild as ar
++def stop(src,dst):os._exit(77)
++ar.os.replace=stop
++ar.diagnostic_emit(Path(sys.argv[1]),'deliberately_interrupted')
++"""
++  out=f.finish(f.child(code))
++  self.assertEqual(out['returncode'],77)
++  self.assertEqual(ar.read_bytes(first)[0],original)
++  published=list((f.path/'outputs').glob('diagnostic-*.json'))
++  self.assertEqual(published,[first])
++  staged=list((f.path/'tmp').glob('diagnostic-*.json'))
++  self.assertEqual(len(staged),1)
++  self.assertEqual(ar.read_diagnostic(staged[0])['kind'],'deliberately_interrupted')
++  malformed=f.write('tmp/deliberately_partial.json',b'{"format":')
++  with self.assertRaises(ar.Refusal):ar.read_diagnostic(malformed)
++  with mock.patch.object(ar,'DIAGNOSTIC_MAX_RECORDS',0):
++   with self.assertRaises(ar.Refusal):ar.diagnostic_emit(f.path,'deliberate_budget_refusal')
++  event('instrumented_atomic_readiness',child=out,staging_retained_until_owned_cleanup=True,
++        published_checksum=ar.digest(original),malformed_refused=True,budget_refused=True)
++
++ def test_instrumented_source_observations(self):
++  f=self.fixture(initial=False)
++  p=f.write('sources/synthetic.md',SAMPLE)
++  ar.snapshot(f.run.sources)
++  rows=[ar.read_diagnostic(p) for p in (f.path/'outputs').glob('diagnostic-*.json')]
++  capture=next(x for x in rows if x['kind']=='source_capture')
++  for side in ['source_before','source_after']:
++   state=capture[side]
++   self.assertTrue(state['stable_identity'])
++   self.assertEqual(state['sha256'],ar.digest(SAMPLE.encode()))
++   self.assertEqual(state['nlink'],1)
++   self.assertIn('flags',state);self.assertIn('mode',state);self.assertIsInstance(state['xattrs'],dict)
++  self.assertEqual(capture['source_before']['identity'],capture['source_after']['identity'])
++  begin=next(x for x in rows if x['kind']=='operation_begin')
++  end=next(x for x in rows if x['kind']=='operation_completed')
++  self.assertEqual(begin['operation_id'],end['operation_id'])
++  self.assertIsNone(begin['source_before'])
++  self.assertEqual(end['source_after']['sha256'],ar.digest(SAMPLE.encode()))
++  self.assertEqual(len({x['sequence'] for x in rows}),len(rows))
++  for x in rows:
++   for key in ['wall_time_ns','monotonic_ns','pid','thread_id','phase']:self.assertIn(key,x)
++  event('instrumented_source_readiness',capture=capture,operation_begin=begin,operation_completed=end)

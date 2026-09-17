@@ -1,0 +1,7 @@
+# Later integration proposal — not ready or authorized
+
+Do not integrate or operate this prototype on production data. Before another synthetic attempt, separately authorize diagnostic continuation that retains failed fixtures, records expected/observed identity tuples and exact paths, fixes batch-list aliasing, makes evidence persistence interruption-safe, and validates launch/cleanup ownership after interruption. Preserve all existing failure evidence. Do not weaken identity checks or attribute unexplained changes to storage synchronization without evidence.
+
+Later canonical review targets, only after complete synthetic acceptance, remain GC TEXT FILES/GC INDEX/build_gc_text_index.py, a separately approved coordinator, the index Makefile and focused tests, README.md, USER_GUIDE.md, CHANGELOG.md, and root Makefile index sequencing. Keep schema, FTS, saved queries, extraction functions and versions unchanged unless separately authorized. Do not simply remove synthetic path restrictions for production use.
+
+Owner decisions remain necessary for operational storage placement, actual maintenance/client coordination, legacy adoption, recovery disposition, independent backup coverage, production validation, canonical integration, Git operations and archival accession. Historical runtime inspection/cleanup remains a separate scope. P-01/P-02, applications and services remain closed or excluded as originally directed.

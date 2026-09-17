@@ -1,0 +1,106 @@
+{
+  "batch": "29486e9f-5b8c-4460-bc0f-d1e7a3519f80",
+  "run": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC P-03 ATOMIC REBUILD ADAPTATION/runtime/runs/2a204916-d559-41cf-bdeb-b03dd7a3f746",
+  "owner": "f34b3d55-fe30-4217-b569-c083f2377237",
+  "reason": "Refusal: Entry identity changed before deletion approval",
+  "inventory": [
+    {
+      "path": "RUN_OWNER.json",
+      "identity": [
+        16777233,
+        72219694,
+        284,
+        1789504759136916770,
+        1789504759215842367
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "8938941f9d3435139e616ff3f091a9d19128b91cf61dda71ec58c0742d15b0bc"
+    },
+    {
+      "path": "boundary_fixtures",
+      "identity": [
+        16777233,
+        72219692,
+        64,
+        1789504759135517219,
+        1789504759135538720
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "catalog",
+      "identity": [
+        16777233,
+        72219690,
+        64,
+        1789504759135114425,
+        1789504759135139550
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "outputs",
+      "identity": [
+        16777233,
+        72219687,
+        96,
+        1789504759134749798,
+        1789504759134749798
+      ],
+      "mode": 16384,
+      "nlink": 3
+    },
+    {
+      "path": "outputs/ownership-13294.jsonl",
+      "identity": [
+        16777233,
+        72219688,
+        3534,
+        1789504759136789936,
+        1789504759213281142
+      ],
+      "mode": 32768,
+      "nlink": 1,
+      "sha256": "a119128cdab7a6a2222edd70671777493db2b4ce470e35a0a29626d234ee09f4"
+    },
+    {
+      "path": "rebuild-runtime",
+      "identity": [
+        16777233,
+        72219691,
+        64,
+        1789504759135322885,
+        1789504759135344093
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "sources",
+      "identity": [
+        16777233,
+        72219689,
+        64,
+        1789504759134897257,
+        1789504759134919799
+      ],
+      "mode": 16384,
+      "nlink": 2
+    },
+    {
+      "path": "tmp",
+      "identity": [
+        16777233,
+        72219693,
+        64,
+        1789504759135705054,
+        1789504759135725554
+      ],
+      "mode": 16384,
+      "nlink": 2
+    }
+  ]
+}

@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 
 import unittest
+import contextlib
+import hashlib
+import io
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+import check_git_repository as guard
 
 from check_git_repository import (
     Change,
@@ -13,6 +21,124 @@ from check_git_repository import (
     scope_violation,
     special_stage_entries,
 )
+
+
+class HistoricalSizeExceptionTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.path = "GC ARCHIVE/GC 2026/synthetic/evidence.json"
+        self.content = b"synthetic preserved evidence"
+        self.file = self.root / self.path
+        self.file.parent.mkdir(parents=True)
+        self.file.write_bytes(self.content)
+        self.oid = "a" * 40
+        self.records = [f"100644 {self.oid} 0\t{self.path}"]
+        self.blob = self.content
+        self.paths = [self.path]
+        self.exceptions = {self.path: (len(self.content), hashlib.sha256(self.content).hexdigest())}
+
+    def run_scope(self, limit=1):
+        def git(args):
+            if args == ["ls-files", "-z"]:
+                return ("\0".join(self.paths) + "\0").encode()
+            if args == ["ls-files", "--stage", "-z"]:
+                return ("\0".join(self.records) + "\0").encode()
+            if args == ["cat-file", "blob", self.oid]:
+                if isinstance(self.blob, Exception):
+                    raise self.blob
+                return self.blob
+            self.fail(f"Unexpected Git call: {args}")
+        with patch.object(guard, "repository_root", return_value=self.root), \
+             patch.object(guard, "run_git", side_effect=git), \
+             patch.object(guard, "HISTORICAL_SIZE_EXCEPTIONS", self.exceptions), \
+             contextlib.redirect_stdout(io.StringIO()), \
+             contextlib.redirect_stderr(io.StringIO()):
+            return guard.check_scope(limit)
+
+    def test_exact_working_and_staged_bytes_pass(self):
+        self.assertEqual(self.run_scope(), 0)
+
+    def test_changed_working_size_fails_even_below_limit(self):
+        self.file.write_bytes(b"x")
+        self.assertEqual(self.run_scope(100), 1)
+
+    def test_same_size_working_corruption_fails(self):
+        self.file.write_bytes(b"x" * len(self.content))
+        self.assertEqual(self.run_scope(), 1)
+
+    def test_staged_size_and_digest_are_independently_checked(self):
+        for blob in (b"x", b"x" * len(self.content)):
+            with self.subTest(blob=blob):
+                self.blob = blob
+                self.assertEqual(self.run_scope(), 1)
+
+    def test_missing_working_file_fails(self):
+        self.file.unlink()
+        self.assertEqual(self.run_scope(), 1)
+
+    def test_missing_conflicted_and_nonregular_stage_entries_fail(self):
+        for records in ([], [f"100644 {self.oid} 1\t{self.path}"],
+                        self.records * 2, [f"120000 {self.oid} 0\t{self.path}"],
+                        [f"160000 {self.oid} 0\t{self.path}"],
+                        [f"100644 invalid 0\t{self.path}"]):
+            with self.subTest(records=records):
+                self.records = records
+                self.assertEqual(self.run_scope(), 1)
+
+    def test_unavailable_staged_blob_fails(self):
+        self.blob = RuntimeError("synthetic unavailable blob")
+        self.assertEqual(self.run_scope(), 1)
+
+    def test_working_file_symlink_fails(self):
+        target = self.root / "target"
+        target.write_bytes(self.content)
+        self.file.unlink()
+        self.file.symlink_to(target)
+        self.assertEqual(self.run_scope(), 1)
+
+    def test_parent_symlink_fails(self):
+        parent = self.file.parent
+        moved = parent.with_name("moved")
+        parent.rename(moved)
+        parent.symlink_to(moved, target_is_directory=True)
+        self.assertEqual(self.run_scope(), 1)
+
+    def test_unlisted_oversized_path_fails(self):
+        self.exceptions = {}
+        self.assertEqual(self.run_scope(), 1)
+        self.assertEqual(self.run_scope(100), 0)
+
+    def test_same_bytes_at_different_path_do_not_qualify(self):
+        self.paths = [self.path.replace("evidence.json", "copy.json")]
+        (self.root / self.paths[0]).write_bytes(self.content)
+        self.assertEqual(self.run_scope(), 1)
+
+    def test_exception_does_not_bypass_case_collisions(self):
+        self.paths.append(self.path.upper())
+        self.assertEqual(self.run_scope(), 1)
+
+    def test_changing_input_fails(self):
+        original_fstat = guard.os.fstat
+        calls = 0
+        def changing_fstat(fd):
+            nonlocal calls
+            calls += 1
+            if calls == 2:
+                self.file.write_bytes(b"changed while reading")
+            return original_fstat(fd)
+        with patch.object(guard.os, "fstat", side_effect=changing_fstat):
+            self.assertEqual(self.run_scope(), 1)
+
+    def test_exception_does_not_bypass_forbidden_paths(self):
+        with patch.object(guard, "scope_violation", return_value="synthetic forbidden path"):
+            self.assertEqual(self.run_scope(), 1)
+
+    def test_ordinary_limit_and_approved_population_remain_fixed(self):
+        self.assertEqual(guard.DEFAULT_MAX_FILE_BYTES, 25 * 1024 * 1024)
+        self.assertEqual(len(guard.HISTORICAL_SIZE_EXCEPTIONS), 7)
+        self.assertEqual(sum(size for size, _ in guard.HISTORICAL_SIZE_EXCEPTIONS.values()), 508694371)
 
 
 class GitRepositoryGuardTests(unittest.TestCase):
