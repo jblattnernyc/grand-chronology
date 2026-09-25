@@ -189,7 +189,7 @@ Respond to ordinary requests such as "Please provide the tab-separated line for 
 - Read `GIT_RECOVERY.md` and the index-package recovery instructions completely.
 - Run `make git-check` before a commit when committing is explicitly authorized.
 - Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout.
-- Treat Git as a content-recovery layer for tracked `GC ARCHIVE` files, not as a metadata-complete backup; Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps.
+- Treat the private Git remote as the required recovery layer for committed and pushed `GC ARCHIVE` contents and paths; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. Do not claim metadata-complete recovery or remote protection for unpushed archive additions.
 - Never treat Git as a complete backup of excluded trees such as `GC PUBLIC EDITION`.
 - Never broaden a recovery test into permission to push, tag, or change remote settings.
 

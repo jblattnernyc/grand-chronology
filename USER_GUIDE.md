@@ -45,7 +45,7 @@ The following remain local and are not restored by cloning the private repositor
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`, which is rebuilt locally
 - Downloaded NLP models, virtual environments, build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
-Maintain independent backups of every excluded tree. Also maintain a metadata-preserving backup of `GC ARCHIVE`, because Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
+Maintain independent backups of excluded material that cannot be reconstructed from tracked sources. Committed and pushed `GC ARCHIVE` file contents and paths are recoverable from the private Git remote; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, so a clone cannot restore those properties. Archive additions are not protected by the remote until pushed. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
 
 Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. Active application source is maintained outside `GC ARCHIVE`.
 
@@ -212,7 +212,7 @@ Recommended procedure:
 4. Copy each prompt into ChatGPT in order.
 5. After each response, advance to the next prompt.
 6. At Prompt #35, complete the metadata and use the Runner’s Copy control to generate the complete block, including its timestamp.
-7. Paste promptly. If delayed before submission, copy again and replace the unsent block.
+7. Paste promptly. Before submission, confirm that the pasted terminal line ends with the closing summary request and has no trailing characters. If delayed or if the pasted block is altered, copy Prompt #35 again, replace the entire unsent block, and check it once more.
 8. Submit Prompt #35 and allow ChatGPT to produce the conversation summary.
 
 The prompt sequence is intentionally stable even when a prompt seems awkward for a particular topic. Category mismatch is not itself a protocol error.
@@ -584,7 +584,9 @@ The MCP server is read-only. It must not be used to edit, overwrite, rename, mov
 
 Update documentation when behavior, workflow, or directory rules change.
 
-Use this hierarchy:
+Use the following list to identify where documentation updates belong. It describes documentation responsibilities, not authority precedence.
+
+For authority precedence, follow `GC_GUIDELINES.md`, root `AGENTS.md`, applicable nested `AGENTS.md`, then component documentation. The list below does not change that order:
 
 1. `GC_GUIDELINES.md` for canonical methodology.
 2. `README.md` for top-level orientation.

@@ -25,7 +25,7 @@ The following paths are deliberately absent from a recovery clone:
 
 The excluded local trees remain outside this Git recovery procedure. `GC PUBLIC EDITION` also retains its own independent Git history. The generated SQLite database is reconstructed from tracked transcripts, schema, builder source, and extraction rules.
 
-Tracked `GC ARCHIVE` files are restored by a clone and verified through a separate SHA-256 manifest comparison. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. A successful Git recovery therefore proves tracked content recovery, not metadata-complete restoration; maintain an independent metadata-preserving backup.
+Committed and pushed `GC ARCHIVE` files are restored by a clone and verified through a separate SHA-256 manifest comparison. A separate external backup of `GC ARCHIVE` is not required by project policy. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, and no metadata-preserving backup of this tree is required; a successful Git recovery proves tracked content recovery, not metadata-complete restoration. Unpushed archive additions are outside the remote recovery boundary.
 
 The clone restores `skills/grand-chronology`, including `SKILL.md` and `agents/openai.yaml`, but it does not recreate the local discovery link at `~/.codex/skills/grand-chronology`. Recreate that link explicitly through the post-clone procedure in `USER_GUIDE.md`. The recovery utility must not create or modify personal Codex configuration under the user's home directory.
 

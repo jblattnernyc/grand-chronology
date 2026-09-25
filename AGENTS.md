@@ -126,7 +126,7 @@ Reference timestamp pattern:
 3. Do not track `GC PUBLIC EDITION`; it retains its own Git history and requires separate backup coverage.
 4. Do not track the reproducible `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database, SQLite sidecars, downloaded models, dependency folders, active application build products, generated reports outside `GC ARCHIVE`, or Autorunner `outputs/runs` directories. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are eligible for tracking as fixed evidence.
 5. Existing archived `.md` and `.txt` transcript files may not be modified, deleted, renamed, or moved in Git. New transcript additions remain permitted through the official archival workflow.
-6. Git preserves tracked file content and names but does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. Maintain an independent metadata-preserving backup of `GC ARCHIVE`.
+6. After an authorized archive addition is committed and pushed, the private Git remote preserves its tracked contents and paths. No separate external or metadata-preserving backup of `GC ARCHIVE` is required. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps; do not claim that a clone restores them. Unpushed additions are not protected by the remote.
 7. Run `make git-check` before committing. Run `make index-rebuild-check` when a local database must be generated or refreshed.
 8. Do not treat a Git remote as a complete backup of excluded local workspace material or untracked filesystem metadata.
 9. Every new clone must run `make git-hooks-install` before it is permitted to push `main`; the current private repository has no server-side `main` protection under its present GitHub plan.
@@ -146,9 +146,11 @@ Stop on any filename collision, case-only ambiguity, source or branch identity u
 1. Select a topic from the current research plan or established scholarly priorities.
 2. Generate and run the fixed 35 prompts.
 3. Insert Prompt #35 metadata block and live timestamp.
-4. Export the chat as Markdown only through the adopted exporter policy and only when separate owner authorization permits operational use.
-5. Move transcript into the correct topic directory under `GC TEXT FILES`.
-6. Record metadata in the corresponding `.xlsx` spreadsheet:
+4. Export the chat as Markdown to the approved staging directory through the adopted exporter policy and only when separate owner authorization permits operational use.
+5. Before placement, confirm from the staged export and session record that the applicable protocol requirements are satisfied, complete John Blattner's mandatory direct human source comparison, and confirm the classification, exact filename, destination, and absence of collisions under `GC_GUIDELINES.md`. The Grand Chronology Verifier is optional and is never a completion requirement. Keep failed, questionable, or exporter-damaged output outside `GC TEXT FILES`.
+6. Under applicable placement authorization, move only an accepted new official transcript into the correct topic directory under `GC TEXT FILES`, preserving its exact workflow-emitted filename and bytes. Classify accepted faithful exports of incomplete or protocol-error sessions for the applicable supplementary destination instead. Treat every placed transcript as immutable immediately after placement.
+7. Confirm the placed file and destination read-only.
+8. Under applicable workbook authorization, record metadata in the corresponding `.xlsx` spreadsheet and validate the saved entry read-only:
    - Conversation title
    - Date in `YYYY-MM-DD` format
    - ISO 8601 timestamp
@@ -156,8 +158,6 @@ Stop on any filename collision, case-only ambiguity, source or branch identity u
    - Conversation ID, when applicable
    - Filename
    - Notes, when applicable
-7. Confirm from the session record that the applicable protocol requirements are satisfied. The method of review is discretionary; use of the Grand Chronology Verifier is optional and is never a completion requirement.
-8. After a transcript has been placed under `GC TEXT FILES`, treat that archived transcript file as immutable.
 
 ## Adopted ChatGPT Exporter Policy
 

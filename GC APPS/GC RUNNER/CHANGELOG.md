@@ -10,6 +10,7 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ### Changed
 
+- The move to Runner-generated Prompt #35 timestamps followed discovery of a trailing backslash after the closing summary request in the GPT-5.6 “Define GTA Clones” session during the September 22 fifteen-session preflight. That session was classified as a protocol error and preserved unchanged. The record does not establish how the character was introduced.
 - Prompt #35 Copy now generates the complete canonical timestamp line from one UTC clock reading, with Eastern human-readable and RFC 2822 fields, second-precision UTC ISO 8601, Unix seconds, the archival marker, and the closing summary request. Each copy reads the clock again; copies within one second may agree.
 - The preview retains an explicit copy-time placeholder. Generated timestamps are not cached or persisted as session state. Timestamp generation failures are reported before the clipboard is cleared.
 - Preserved canonical prompts, metadata ordering, Conversation ID validation, numbering behavior, and state-file compatibility.

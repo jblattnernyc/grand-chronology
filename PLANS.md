@@ -6,7 +6,7 @@
 
 **Initial planning date:** September 1, 2026
 
-**Program status:** P-01 AND P-02 CLOSED; P-03 CEASED AND ACCESSIONED; P-04 COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED; NO FURTHER ASSESSMENT OR FUNCTIONAL CHANGES AUTHORIZED
+**Program status:** P-01 AND P-02 CLOSED; P-03 CEASED AND ACCESSIONED; P-04 COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED; P-05 CLOSED WITH LIMITATIONS — OWNER-ACCEPTED; P-06 COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED
 
 ## 1. Purpose
 
@@ -199,8 +199,8 @@ Run the complete network recovery test only under explicit authority, from a cle
 | P-02 | `GC PROTOCOL AND METADATA SEMANTIC CONTRACT` | `CLOSED — existing disposition and limitations preserved` | P-01 | Canonical methodology, application/index specifications, and shared fixtures as separately approved |
 | P-03 | `GC INDEX SCHEMA 6 AND ATOMIC REBUILD` and its adaptation successor | `CEASED — ACCESSIONED; no canonical integration` | P-02 | None; existing `GC TEXT FILES/GC INDEX` remains active |
 | P-04 | `GC APPLICATION SEMANTIC ALIGNMENT` (proposed workspace; not created) | `COMPLETE WITH LIMITATIONS — owner-accepted and closed` | Accepted P-02 decisions, P-03 closeout, existing schema-5 index | Six wording-only repairs in MCP Server instructions/documentation and index documentation; Runner and Verifier unchanged |
-| P-05 | `GC CLASSIFICATION AND WORKBOOK RECONCILIATION` | `PLANNED` | Accepted P-02 decisions, P-04 outcomes, existing index capabilities | Approved `.xlsx` records and additive reconciliation documentation |
-| P-06 | `GC DOCUMENTATION ARCHITECTURE REVIEW` | `PLANNED` | Recorded P-01 through P-05 dispositions and implemented behavior | Root, component, and repository-owned skill documentation as separately approved |
+| P-05 | `GC CLASSIFICATION AND WORKBOOK RECONCILIATION` (proposed workspace; not created) | `CLOSED WITH LIMITATIONS — owner-accepted` | Accepted P-02 decisions, P-04 outcomes, existing index capabilities | Accepted five-unit assessment and owner disposition recorded in the private Codex task; closure recorded here; no repairs |
+| P-06 | `GC DOCUMENTATION ARCHITECTURE REVIEW` (proposed workspace; not created) | `COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED` | Recorded P-01 through P-05 dispositions and documented implemented behavior | Accepted 14-document assessment and five wording-only replacements across four active documents; closure recorded here |
 
 Dates and durations remain intentionally unset. Each project will be estimated only after its charter and prerequisite decisions are complete.
 
@@ -508,7 +508,7 @@ The accepted repairs clarified saved index timestamp classifications versus opti
 
 Validation consisted of source comparison and read-only review; runtime behavior and corpus impact were not tested. Comparison confirmed that `server.py` was unchanged outside its instruction string and that the other inspected files remained unchanged. Executable logic, parsers, SQL, response fields, registration names, schema version `5`, and extraction rules `2026-08-03.1` were preserved. Runner and Verifier were not modified. No project code or tests were executed, and no database or transcript was opened during the repair phase.
 
-No functional changes or further assessment are authorized. P-01 and P-02 remain closed with their recorded limitations; P-03 remains ceased and accessioned with no canonical integration. P-05 remains planned and has not been initiated. Git operations were not performed for the repairs or this closeout update.
+No functional changes or further assessment are authorized. P-01 and P-02 remain closed with their recorded limitations; P-03 remains ceased and accessioned with no canonical integration. At the September 16 P-04 closeout, P-05 remained planned and had not been initiated; its subsequent disposition is recorded in Section 12. Git operations were not performed for the P-04 repairs or closeout update.
 
 Sections 11.1–11.10 preserve the original planning scope and charter proposal as historical context. They are not outstanding work, continuing authority, or evidence that the broader provisional acceptance criteria were achieved.
 
@@ -625,6 +625,20 @@ These criteria apply only to separately authorized implementation. An assessment
 
 ## 12. Project P-05 — Classification and Workbook Reconciliation
 
+### Accepted closeout — September 17, 2026
+
+**CLOSED WITH LIMITATIONS — OWNER-ACCEPTED.** John Blattner accepted and closed the initial bounded read-only five-unit assessment, then separately authorized closure of the broader P-05 project with limitations. The assessment and owner decisions are recorded in the private Codex task. No project workspace or separate report was created, and no workspace accession was required or performed.
+
+The sample comprised Battle of Cowpens Overview, Musilanguage Explanation, Musical Protolanguage Theory, the June 4, 2026, Clarification Request, and the current-generation MUSIC topic-only placeholder. It covered four selected transcripts, five selected workbook rows across three workbooks, and the four matching saved index records. No sixth review unit was added. No repairs were made; transcripts, workbooks, and the index remained unchanged.
+
+The accepted assessment found agreement in the selected workbook metadata, preserved Cowpens's binding 7/7 draft disposition and complete Notes, distinguished Musical Protolanguage's Eastern local date from its UTC date, and confirmed the permitted current-generation placeholder. The owner clarified that the experimental sessions intentionally tested variations of topic placement, including the absence of a topic represented by `[ ]`. Those intentional variations are not, by themselves, missing metadata or protocol errors. The selected experimental record's saved `missing: topic` diagnostic remains an index-representation limitation, not a direction to correct the preserved session. This clarification does not establish a new general protocol rule or full protocol certification.
+
+The assessment confirmed the expected schema version `5` and extraction rules `2026-08-03.1`, with matching current transcript checksums for the four selected index records. No rebuild was indicated within the assessed scope. Optional Verifier diagnostics were not run. Corpus-wide reconciliation was not performed, and historical totals of classification tensions, date discrepancies, and placeholder rows were not verified. Closure therefore does not establish achievement of the broader original reconciliation objective, corpus-wide index agreement, export fidelity, scholarly accuracy, or complete backup coverage.
+
+The owner elected to preserve the records as-is. A possible future workbook Notes column or index enhancement remains optional and requires separate authorization. This documentation-only closure update changes only `PLANS.md`; it does not authorize further P-05 assessment or repairs, Git operations, or P-06 initiation. P-01 through P-04 retain their existing dispositions and limitations.
+
+Sections 12.1–12.9 preserve the original planning scope as historical context. They are not outstanding work, continuing authority, or evidence that the provisional acceptance criteria were achieved.
+
 ### 12.1 Provisional workspace
 
 ```text
@@ -633,7 +647,7 @@ These criteria apply only to separately authorized implementation. An assessment
 
 ### 12.2 Planning baseline
 
-The initial assessment identified a working inventory of classification tensions, date discrepancies, and placeholder-row questions. Earlier planning summarized these as five classification tensions, six date discrepancies, and twenty-nine placeholder rows. These figures are historical planning inputs, not current verified counts; the project must reconfirm them read-only at initiation before any disposition or edit is proposed.
+Earlier historical assessments identified a working inventory of classification tensions, date discrepancies, and placeholder-row questions. Earlier planning summarized these as five classification tensions, six date discrepancies, and twenty-nine placeholder rows. These figures remain historical planning inputs, not current verified counts. The accepted five-unit assessment did not reconfirm those totals, and closure does not authorize further inventory work.
 
 ### 12.3 Problem statement
 
@@ -707,6 +721,27 @@ An official-folder transcript that fails an applicable protocol rule must not be
 - Whether additive discrepancy documentation belongs in a canonical active location or only in the project accession
 
 ## 13. Project P-06 — Documentation Architecture Review
+
+### Accepted closeout — September 25, 2026
+
+**COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED.** John Blattner accepted the bounded documentation assessment and the five separately authorized wording-only repairs, then authorized this P-06 closure. The assessment, exact replacement proposal, implementation results, validation, and owner acceptance are recorded in the private Codex task. No project workspace or separate report was created, and no workspace accession was required or performed.
+
+The assessment covered 14 active documents: `skills/grand-chronology/SKILL.md`, `GC_GUIDELINES.md`, root `AGENTS.md`, `README.md`, `USER_GUIDE.md`, and `PLANS.md`, plus the `AGENTS.md` and `README.md` files for the index, Runner, Verifier, and MCP Server. The task confirmed the physical working directory as the existing local repository, checked scoped path safety and applicable ancestor-instruction locations, and found matching initial and final SHA-256 checksums for all 14 assessed documents. It compared authority, audiences, current policy, historical evidence, application and index semantics, accepted dispositions, and documentation organization against governing policy and documented implemented behavior, including the Runner copy-time timestamp workflow.
+
+The selected documentation was substantially consistent. Four findings led to five approved passage replacements across four files:
+
+- `USER_GUIDE.md`: distinguished documentation-maintenance responsibilities from authority precedence.
+- `README.md`: placed acceptance and classification before archival placement, and replaced the stale Draft Runner version summary with stable responsibilities and a link to current workflow guidance.
+- `AGENTS.md`: aligned the abbreviated session workflow with preplacement review, acceptance, and classification.
+- `GC APPS/GC RUNNER/AGENTS.md`: aligned maintenance validation with root policy and distinguished source, GUI, and documentation-only checks.
+
+Before implementation, path safety and unchanged inputs were reconfirmed. Saved-file review confirmed the exact approved wording and consistency with governing instructions. Reversing only the five replacements in memory reproduced each original file's SHA-256 checksum, establishing that unrelated bytes in the four edited files were unchanged. No executable source, metadata fields, protocol, or application behavior was changed. The accepted documentation remains at those canonical active paths.
+
+Validation was limited to document inspection, scoped filesystem checks, checksums, and read-only comparison. No application source was inspected, no project code, applications, services, tests, Verifier, or Make targets were run, and no transcript, workbook, or SQLite contents were accessed. Excluded guides, changelogs, linked decision records, archived project workspaces, public-edition material, backup systems, and personal configuration were not inspected. No Git, network, browser, installation, export, placement, or storage-provider operations were performed. The result does not establish runtime correctness, current database or corpus agreement, export fidelity, scholarly accuracy, complete backup coverage, or satisfaction of every original provisional P-06 acceptance criterion.
+
+This closure update changes only `PLANS.md`. It preserves P-01 through P-05 dispositions and limitations and grants no further assessment, repair, or operational authority. Formal GPT-5.6 closeout and GPT-6 activation were not initiated; their existing conditions and separate authorization requirements remain controlling. Generation-specific documentation updates await established facts and do not automatically reopen P-06.
+
+Sections 13.1–13.8 below preserve the original planning scope as historical context. They are not outstanding work, continuing authority, or evidence that every provisional deliverable or acceptance criterion was completed.
 
 ### 13.1 Provisional workspace
 
@@ -799,11 +834,13 @@ The existing schema-5 index, extraction rules `2026-08-03.1`, saved queries, and
 
 ### 14.3 Application dependency
 
-P-04 clarified the interpretation of existing application and catalog outputs without changing functional behavior or executing tests. Its closure does not establish runtime validation or corpus impact for later P-05 work. The Verifier remains optional; P-05 must still be supportable through direct source inspection under separate authorization.
+P-04 clarified the interpretation of existing application and catalog outputs without changing functional behavior or executing tests. Its closure does not establish runtime validation or corpus impact for later P-05 work. The Verifier remains optional; the accepted P-05 assessment used bounded direct source inspection and did not run the Verifier. P-05 closure establishes neither full protocol certification nor corpus-wide reconciliation.
 
 ### 14.4 Documentation dependency
 
-P-06 occurs last so that it can document accepted behavior rather than anticipated behavior. Necessary documentation and changelog changes still accompany each earlier canonical implementation; P-06 addresses the architecture and cumulative consistency of the whole documentation system.
+P-06, the final project in the P-01 through P-06 improvement program, is owner-accepted and closed as `COMPLETE WITH LIMITATIONS`, as recorded in Section 13. Its bounded assessment addressed durable rule ownership, audience separation, navigation, and synchronization against current governing policy and documented implemented behavior. Its five wording-only repairs did not validate application execution or corpus-wide correctness.
+
+P-06 reached its accepted terminal disposition before formal GPT-5.6 closeout and independently of GPT-6 availability. Necessary documentation and changelog changes still accompany later authorized implementations. GPT-5.6 closeout and GPT-6 activation should receive focused documentation updates for their actual changes, without automatically reopening P-06 or repeating its full review. Their existing conditions and separate authorization requirements remain unchanged.
 
 ### 14.5 Backup dependency
 
@@ -897,7 +934,13 @@ Optional details that may be recorded during P-01 preflight include the destinat
 
 P-01 and P-02 remain closed. P-03 is ceased and both accepted workspaces have completed verified archival placement; no canonical integration occurred. No further P-03 development or testing is planned.
 
-P-04 is owner-accepted and closed as `COMPLETE WITH LIMITATIONS`, as recorded in Section 11. No further assessment or functional changes are authorized. P-05 remains planned; any initiation requires a separate bounded owner authorization. This roadmap update does not initiate P-05 or reopen a prior project. Git publication and backup operations remain separate decisions and were not performed for this update.
+P-04 is owner-accepted and closed as `COMPLETE WITH LIMITATIONS`, as recorded in Section 11. P-05 is owner-accepted and `CLOSED WITH LIMITATIONS` after the five-unit assessment, as recorded in Section 12. No repairs were made, and corpus-wide reconciliation was not performed. No further work on either project is authorized.
+
+P-06 is owner-accepted and closed as `COMPLETE WITH LIMITATIONS`, following the 14-document assessment and five wording-only repairs recorded in Section 13. All six projects now have recorded terminal dispositions; their limitations remain in force. No further program assessment or implementation is authorized by this roadmap.
+
+No operational next step is initiated by this closure. Formal GPT-5.6 closeout and GPT-6 activation remain separate owner decisions subject to their existing conditions. Any later documentation maintenance must have its own applicable authorization and reflect established facts; it does not automatically reopen P-06.
+
+The earlier September 25, 2026 planning update recommended P-06 before formal GPT-5.6 closeout but did not itself initiate or authorize the project. P-06 subsequently proceeded under separate assessment, repair, and closure authorizations. Earlier closeout records retain their historical sequencing statements; the additive P-06 sequencing addendum in the active `GC GPT 5.6 CLOSEOUT - 2026-09-22` workspace remains the referenced planning record. This closure grants no Git, backup, workbook, transcript, index, exporter, or browser authority.
 
 ## 19. Plan Maintenance
 
@@ -919,3 +962,6 @@ Substantive revisions should:
 | 2026-09-02 | Owner accepted the roadmap and simplified P-01 to a sampled validation of the existing SanDisk Time Machine backup arrangement. |
 | 2026-09-16 | Preserved owner-confirmed P-01/P-02 closure; recorded P-03 cessation and verified accession of both workspaces with no canonical integration; re-scoped later dependencies to the existing index; proposed a bounded assessment-first P-04 charter. |
 | 2026-09-16 | Recorded owner-accepted P-04 closure as `COMPLETE WITH LIMITATIONS`, the six-file wording-only repairs, and source-comparison/read-only validation limitations; preserved the original proposal as historical context and prior project dispositions. No P-05 initiation or Git operations. |
+| 2026-09-17 | Recorded owner-accepted P-05 closure with limitations after the five-unit read-only assessment and intentional experimental-topic clarification. No repairs or corpus-wide reconciliation were performed; preserved original planning scope as historical context. Transcripts, workbooks, and index unchanged; no Git operations or P-06 initiation. |
+| 2026-09-25 | Recorded the owner-authorized planning update recommending P-06 before formal GPT-5.6 closeout, independently of GPT-6 availability. P-06 remains planned and not initiated; future generation-specific changes receive focused documentation updates. Earlier closeout records are preserved with an additive sequencing record; no operational or implementation authority is granted. |
+| 2026-09-25 | Recorded owner-accepted P-06 closure as `COMPLETE WITH LIMITATIONS — OWNER-ACCEPTED AND CLOSED` after the bounded 14-document assessment and five wording-only replacements across four active documents. Recorded exact-text and checksum validation, preserved prior dispositions and original planning scope, and synchronized current status and dependencies. Only `PLANS.md` changed for closure; no Git operations, formal GPT-5.6 closeout, or GPT-6 activation. |

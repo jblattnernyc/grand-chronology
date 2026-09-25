@@ -40,7 +40,7 @@ The private Grand Chronology Git repository tracks the canonical methodology, pr
 
 The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, active build products, generated audit reports outside `GC ARCHIVE`, Autorunner `outputs/runs` directories, and Active GC Project Workspaces at their root-level development paths remain untracked. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are tracked as fixed evidence.
 
-A clone of the private repository restores the scholarly transcript corpus, historical project archive, and reproducible project source, but it does not restore untracked Active GC Project Workspaces or replace backups of excluded workspace material or macOS filesystem metadata. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records. The scope guard rejects active project workspaces staged at their development paths, invalid year-based archive accession paths or artifacts, case-only collisions, and archive symbolic links. Active application source is maintained outside the historical archive.
+A clone of the private repository restores committed and pushed scholarly transcripts, historical project archive contents and paths, and reproducible project source. Project policy does not require a separate external backup of `GC ARCHIVE`. A clone does not restore untracked Active GC Project Workspaces or macOS extended attributes, Finder metadata, immutable flags, or creation timestamps; excluded workspace material remains subject to its own backup policy. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records. The scope guard rejects active project workspaces staged at their development paths, invalid year-based archive accession paths or artifacts, case-only collisions, and archive symbolic links. Active application source is maintained outside the historical archive.
 
 Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and `GC ARCHIVE` records, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. The current private repository has no server-side `main` protection under its present GitHub plan, so every clone must activate the hook before it is permitted to push `main`.
 
@@ -128,7 +128,7 @@ The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces
 
 ### Private Draft Runner
 
-Grand Chronology Draft Runner is an owner-designated active private program stored at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py`. Version `0.6.0-personal` follows Grand Chronology Runner 2.10.0 metadata behavior while retaining only canonical Prompts #1, #2, #14, #30, #31, and #35. It records Conversation ID and Library Search manually, omits the retired Icon Color setting, uses a separate personal state file, performs no ChatGPT or external-service operation, and produces intentional drafts rather than official 35-prompt sessions. It remains outside the official application stack and is maintained only with explicit owner authorization.
+Grand Chronology Draft Runner is an owner-designated active private program stored at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py`. It presents canonical Prompts #1, #2, #14, #30, #31, and #35, uses a separate personal state file, performs no ChatGPT or external-service operation, and produces intentional drafts rather than official 35-prompt sessions. It remains outside the official application stack and is maintained only with explicit owner authorization. See the [Grand Chronology User Guide](USER_GUIDE.md) for the current Draft Runner metadata and copy-time timestamp workflow.
 
 ### Archived OpenAI Export Stager
 
@@ -179,12 +179,12 @@ The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`,
 1. Select a topic from the current research plan or established scholarly priorities.
 2. Use Grand Chronology Runner to guide the fixed 35-prompt sequence.
 3. In Runner 3.0.0 or later, complete the Prompt #35 metadata and use Copy to generate the complete block with its terminal timestamp line. Paste promptly; if delayed before submission, copy again and replace the unsent block. Time Stamper is no longer required for this workflow.
-4. Export the conversation as Markdown through the established workflow.
-5. Move the new Markdown file into the appropriate folder under `GC TEXT FILES/`.
-6. Update the corresponding Microsoft Excel `.xlsx` spreadsheet index.
-7. Review the session record against the canonical protocol and classify it appropriately; no particular application is required.
-8. Optionally run Grand Chronology Verifier and review its advisory results.
-9. Preserve protocol-error or incomplete sessions in the appropriate supplementary folder instead of editing the exported transcript.
+4. Under applicable owner authorization, export the conversation as Markdown to the approved staging directory through the adopted exporter workflow in `GC_GUIDELINES.md`.
+5. Before placement, review the staged export and session record, complete John Blattner's mandatory direct human source comparison, and determine the appropriate classification and destination under `GC_GUIDELINES.md`. The Grand Chronology Verifier may assist protocol review but is optional and advisory.
+6. Keep failed, questionable, or exporter-damaged output outside `GC TEXT FILES`. Classify accepted faithful exports of incomplete or protocol-error sessions for the appropriate supplementary folder.
+7. Under applicable placement authorization, move only the accepted new file into its confirmed destination, preserving its exact workflow-emitted filename and bytes. Treat the transcript as immutable immediately after placement.
+8. Confirm the placed file and destination read-only.
+9. Under applicable workbook authorization, update the corresponding Microsoft Excel `.xlsx` spreadsheet index and validate the saved entry read-only.
 
 ## Contributor Rules
 

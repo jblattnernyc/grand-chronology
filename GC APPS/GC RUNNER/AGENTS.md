@@ -52,12 +52,12 @@ When changing Runner logic:
 3. Add changes in an additive way when possible.
 4. Keep default values aligned with current project conventions unless explicitly instructed otherwise.
 
-## Required Validation Before Completion
-1. Run:
-   - `python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py"`
-2. Confirm self-tests pass and app launches.
-3. Confirm through source-level checks that Prompt #35 output remains verifier-compatible; launching or using the Verifier application is not required.
-4. If metadata fields changed, update user docs and changelog in the same work unit.
+## Validation Before Completion
+1. For Runner source changes, prefer the local Makefile checks. Select checks appropriate to the change and run only those permitted by the applicable task authorization.
+2. A GUI smoke test is optional and should be performed when an application launch is explicitly requested or relevant to the software change, within the applicable authorization.
+3. When prompt generation or metadata behavior changes, confirm through source-level checks that Prompt #35 output remains verifier-compatible; launching or using the Verifier application is not required.
+4. For documentation-only changes, compare the edited passages with the governing instructions and relevant component documentation, and confirm that changes remain within the approved scope. Application execution is not required solely because documentation changed.
+5. If metadata fields changed, update user docs and changelog in the same work unit. Report the checks performed and any material validation limitations.
 
 ## Definition of Done (Runner Changes)
 A Runner change is complete only when:

@@ -115,6 +115,8 @@ Beginning with Runner `3.0.0`, each Copy action for Prompt #35 generates the com
 
 Time Stamper is no longer required once you actually use the updated Runner source or application build. Older installed builds retain their previous behavior. The separately maintained private Draft Runner adopts the same copy-time timestamp workflow beginning with `0.8.0-personal`. Use the Runner’s Copy button or its copy-current-prompt shortcut outside text fields, and paste promptly. If delayed before submission, copy again and replace the unsent block. The timestamp records copying time, not submission time. Confirm that the computer clock is correct.
 
+Before submitting Prompt #35, confirm that the pasted terminal line ends with the closing summary request and has no trailing characters. If the pasted block is altered, copy Prompt #35 again, replace the entire unsent block, and check it once more.
+
 The preview retains an explicit copy-time placeholder. Selecting and copying preview text directly does not generate a timestamp. Generated timestamps are never saved as reusable session state or presented as live previews. Copies within the same second may legitimately agree.
 
 ## Keyboard Shortcuts
