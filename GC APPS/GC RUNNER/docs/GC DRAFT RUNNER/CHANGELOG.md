@@ -6,6 +6,20 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.8.0-personal] - 2026-09-24
+
+### Changed
+
+- Matched Runner v3.0.0 timestamp behavior: every Prompt #35 Copy action captures one clock reading and emits the complete canonical Eastern, RFC 2822, UTC ISO 8601, and Unix timestamp line, archival marker, and summary request.
+- Replaced manual Time Stamper guidance with an explicit copy-time preview placeholder. Timestamps are neither cached nor persisted; generation errors are reported before clipboard clearing.
+- Retained canonical identifiers 1, 2, 14, 30, 31, and 35, the fixed draft Notes field, Conversation ID validation, GPT-5.6 defaults, personal state schema 6, and official-state refusal.
+- Preserved the unpackaged, self-contained implementation and draft-only classification. No official Runner source, archived records, or model options changed.
+
+### Validation and Provenance
+
+- Added six focused timestamp/copy regression tests and Copy-button checks to the non-persisting UI smoke test. All six tests, embedded self-tests, the macOS UI smoke test with mocked clipboard, and repository/Runner documentation checks passed. Confirmed exact timestamp-formatter parity with Runner v3.0.0 and unchanged draft profile, Notes, state paths/schema, and model default.
+- Updated source and README provenance to the current Runner v3.0.0 SHA-256. The Draft Runner does not import the official Runner at runtime.
+
 ## [0.7.0-personal] - 2026-09-09
 
 ### Added

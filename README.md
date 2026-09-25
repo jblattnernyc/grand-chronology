@@ -178,7 +178,7 @@ The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`,
 
 1. Select a topic from the current research plan or established scholarly priorities.
 2. Use Grand Chronology Runner to guide the fixed 35-prompt sequence.
-3. Insert the Prompt #35 metadata block in ChatGPT, then insert the terminal Time Stamper line as the final line.
+3. In Runner 3.0.0 or later, complete the Prompt #35 metadata and use Copy to generate the complete block with its terminal timestamp line. Paste promptly; if delayed before submission, copy again and replace the unsent block. Time Stamper is no longer required for this workflow.
 4. Export the conversation as Markdown through the established workflow.
 5. Move the new Markdown file into the appropriate folder under `GC TEXT FILES/`.
 6. Update the corresponding Microsoft Excel `.xlsx` spreadsheet index.

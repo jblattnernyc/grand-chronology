@@ -21,7 +21,8 @@ Grand Chronology Draft Runner is an owner-authorized, private, nonofficial Pytho
 3. Do not submit prompts, control ChatGPT or a browser, access ChatGPT Library, account data, files, or external services, export conversations, update spreadsheets, rebuild the SQLite index, or run the Verifier.
 4. Do not write to, modify, rename, move, or delete archived transcripts under `GC TEXT FILES`.
 5. Do not modify or replace the official `gc_runner.py`; the Draft Runner remains self-contained and independently maintained.
-6. Do not package, sign, build, or distribute the Draft Runner unless a later owner authorization establishes a separate packaging workflow.
+6. Preserve Runner v3 timestamp behavior: generate all four fields from one clock reading on each Prompt #35 copy; retain only a placeholder in previews and never save generated timestamps as reusable state. Preserve the fixed draft Notes before the timestamp line.
+7. Do not package, sign, build, or distribute the Draft Runner unless a later owner authorization establishes a separate packaging workflow.
 
 ## Authorized Maintenance
 
@@ -35,5 +36,7 @@ Run the managed Python runtime after an authorized source change:
 /Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "gc_draft_runner.py" --self-test
 /Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "gc_draft_runner.py" --ui-smoke-test
 ```
+
+Also run `python3 -m unittest test_gc_draft_runner.py` with the managed runtime from this directory.
 
 Confirm that the tests preserve personal-state isolation, Prompt #35 field ordering, and the six-prompt draft profile. A Draft Runner result does not make a session official.

@@ -171,7 +171,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Version `0.7.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 2.11.0 Prompt #35 behavior, including a manually transcribed Conversation ID, no Icon Color field, default-off Library Search, and Writing between Memory and Record mode with default-off Reference my writing style, but retains a separate personal state file and draft-only classification. Existing schema-1 through schema-5 state remains readable and saves as schema 6; a missing Writing setting defaults to Off, and a legacy `icon_color` value is ignored and omitted on the next personal-state save. The program does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+Version `0.8.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 3.0.0 Prompt #35 behavior, including a freshly generated complete timestamp on each copy with no timestamp persistence, a manually transcribed Conversation ID, no Icon Color field, default-off Library Search, and Writing between Memory and Record mode with default-off Reference my writing style, but retains a separate personal state file and draft-only classification. Existing schema-1 through schema-5 state remains readable and saves as schema 6; a missing Writing setting defaults to Off, and a legacy `icon_color` value is ignored and omitted on the next personal-state save. The program does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
 
 Launch it with the managed Python runtime:
 
@@ -211,8 +211,8 @@ Recommended procedure:
 3. Use the Runner's single Topic field for the standard ChatGPT workflow. Prepare any approved contextual Prompt #1 exception manually outside the Runner.
 4. Copy each prompt into ChatGPT in order.
 5. After each response, advance to the next prompt.
-6. At Prompt #35, insert the generated metadata block.
-7. Add the live timestamp using the required timestamp format.
+6. At Prompt #35, complete the metadata and use the Runner’s Copy control to generate the complete block, including its timestamp.
+7. Paste promptly. If delayed before submission, copy again and replace the unsent block.
 8. Submit Prompt #35 and allow ChatGPT to produce the conversation summary.
 
 The prompt sequence is intentionally stable even when a prompt seems awkward for a particular topic. Category mismatch is not itself a protocol error.
@@ -249,7 +249,13 @@ The timestamp line must include:
 - `[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE]`
 - `Could you please provide a summary of this conversation?`
 
-The timestamp line is inserted as the final line of Prompt #35 using the Time Stamper extension. Configure Time Stamper's `$1` helper as the UTC-conversion field: use `$1 offset = 4` during EDT and `$1 offset = 5` during EST, with `$1 Format` set to `Y-m-d\TH:i:s\Z`.
+Beginning with Runner `3.0.0`, each Copy action for Prompt #35 generates the complete terminal timestamp line from one system-clock reading. Eastern Time is derived through `America/New_York`, including automatic daylight saving transitions. The human-readable, RFC 2822, UTC ISO 8601, and Unix fields represent the same instant at second-level precision. The existing archival marker and closing summary request remain on the final line.
+
+Time Stamper is no longer required once you actually use the updated Runner source or application build. Older installed builds retain their previous behavior. The separately maintained private Draft Runner adopts the same copy-time timestamp workflow beginning with `0.8.0-personal`. Use the Runner’s Copy button or its copy-current-prompt shortcut outside text fields, and paste promptly. If delayed before submission, copy again and replace the unsent block. The timestamp records copying time, not submission time. Confirm that the computer clock is correct.
+
+The preview retains an explicit copy-time placeholder. Selecting and copying preview text directly does not generate a timestamp. Generated timestamps are never saved as reusable session state or presented as live previews. Copies within the same second may legitimately agree.
+
+The former Time Stamper configuration remains documented as historical reference in `GC_GUIDELINES.md`.
 
 Use `GC_GUIDELINES.md` for the exact template.
 

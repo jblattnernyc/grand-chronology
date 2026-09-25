@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Derived from Grand Chronology Runner v2.11.0 on 2026-09-09.
+Aligned with Grand Chronology Runner v3.0.0 on 2026-09-24.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  801f762900330c72d08f891b3083075daafc7064b8b0d814d955081340e32f33
+  2cc93cbc35a7d816d5067fc7b5fe74fac4d8da84bdc539a4dc15d8025e54c912
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -21,18 +21,21 @@ import sys
 import tempfile
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from zoneinfo import ZoneInfo
 import tkinter as tk
 from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.7.0-personal"
+APP_VERSION = "0.8.0-personal"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 STATE_SCHEMA_VERSION = 6
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
-TIMESTAMP_PLACEHOLDER = "(ENTER TIMESTAMP HERE)"
+TIMESTAMP_PLACEHOLDER = "(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)"
 CONVERSATION_ID_PLACEHOLDER = "(ENTER FULL CHATGPT CONVERSATION UUID HERE)"
 CANONICAL_UUID_RE = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
@@ -445,7 +448,31 @@ def format_multiline_field(label: str, value: str) -> list[str]:
     return [f"{label}: {lines[0]}", *lines[1:]]
 
 
-def build_q35_block(state: RunnerState) -> str:
+def build_timestamp_line() -> str:
+    """Capture one instant and render the canonical terminal line, without caching."""
+    instant = datetime.now(timezone.utc).replace(microsecond=0)
+    eastern = instant.astimezone(ZoneInfo("America/New_York"))
+    # Explicit English names keep output independent of the process locale.
+    weekdays = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+    months = ("January", "February", "March", "April", "May", "June",
+              "July", "August", "September", "October", "November", "December")
+    day = eastern.day
+    suffix = "th" if 11 <= day % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    offset = eastern.strftime("%z")
+    human = (
+        f"{weekdays[eastern.weekday()]}, {months[eastern.month - 1]} {day}{suffix}, "
+        f"{eastern.year:04d} at {eastern:%H:%M:%S} {eastern.tzname()} "
+        f"({offset[:3]}:{offset[3:]})"
+    )
+    return (
+        f"TIMESTAMP: {human} - RFC 2822: {format_datetime(eastern)} - "
+        f"ISO 8601: {instant:%Y-%m-%dT%H:%M:%SZ} - UNIX TIMESTAMP: {int(instant.timestamp())} - "
+        "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - "
+        "Could you please provide a summary of this conversation?"
+    )
+
+
+def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACEHOLDER) -> str:
     state = normalize_state(state)
     header = (state.conversation_title or "").strip() or to_upper_topic(state.topic) or "TOPIC OF CONVERSATION"
     title = (state.ai_generated_title or "").strip() or "(ENTER AI-GENERATED CONVERSATION TITLE HERE)"
@@ -534,7 +561,7 @@ def build_q35_block(state: RunnerState) -> str:
             "",
             f"NOTES: {DRAFT_NOTES}",
             "",
-            TIMESTAMP_PLACEHOLDER,
+            timestamp_line,
         ]
     )
     return "\n".join(lines)
@@ -1177,8 +1204,8 @@ class App(tk.Tk):
         ttk.Label(
             self.left,
             text=(
-                "Reminder: complete #35 with the AI-generated title, Conversation ID, and "
-                "current Grand Chronology Time Stamper line before submission."
+                "Complete #35 title and Conversation ID; Copy generates its timestamp "
+                "and summary request. This remains an intentional draft."
             ),
             foreground="#64748b",
             wraplength=360,
@@ -1576,13 +1603,14 @@ class App(tk.Tk):
                 "Prompt #35 was not copied. Enter the exact lowercase, hyphenated ChatGPT conversation UUID or clear the field to retain the nonfinal placeholder.",
             )
             return
-        text = format_for_copy(prompt, self.state_data.include_numbering)
         try:
+            text = (build_q35_block(self.state_data, timestamp_line=build_timestamp_line())
+                    if prompt.is_metadata else format_for_copy(prompt, self.state_data.include_numbering))
             self.clipboard_clear()
             self.clipboard_append(text)
             self.update()
             self.toast("Copied to clipboard")
-        except tk.TclError as error:
+        except Exception as error:
             messagebox.showwarning("Copy failed", str(error))
 
     def mark_asked_next(self) -> None:
@@ -1736,6 +1764,23 @@ def run_ui_smoke_checks(app: App) -> None:
     assert "REFERENCE SAVED MEMORIES" not in label_texts
     assert "REFERENCE BROWSER MEMORIES" not in label_texts
     assert "REFERENCE CHAT HISTORY" not in label_texts
+
+
+    from unittest.mock import patch
+    app.state_data.current_index = LAST_INDEX
+    app.prompts_cache = build_prompts(app.state_data)
+    app.render_current()
+    preview = app.content_text.get("1.0", "end-1c")
+    assert preview.endswith(TIMESTAMP_PLACEHOLDER)
+    copied = []
+    copy_button = next(widget for widget in widgets
+                       if isinstance(widget, ttk.Button) and widget.cget("text") == "Copy")
+    with patch.object(app, "clipboard_clear"), patch.object(app, "clipboard_append", side_effect=copied.append):
+        copy_button.invoke()
+        copy_button.invoke()
+    assert len(copied) == 2
+    assert all("\nTIMESTAMP: " in text and f"NOTES: {DRAFT_NOTES}" in text for text in copied)
+    assert app.content_text.get("1.0", "end-1c") == preview
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:

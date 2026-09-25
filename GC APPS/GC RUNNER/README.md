@@ -1,6 +1,14 @@
-# Grand Chronology Runner (v2.11.0)
+# Grand Chronology Runner (v3.0.0)
 
-Build and package the Grand Chronology Runner v2.11.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
+Build and package the Grand Chronology Runner v3.0.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
+
+## Prompt #35 timestamp workflow
+
+Beginning with Runner `3.0.0`, each Copy action for Prompt #35 generates the complete terminal timestamp line from one system-clock reading. Eastern Time is derived through `America/New_York`, including automatic daylight saving transitions. The human-readable, RFC 2822, UTC ISO 8601, and Unix fields represent the same instant at second-level precision. The existing archival marker and closing summary request remain on the final line.
+
+Time Stamper is no longer required once you actually use the updated Runner source or application build. Older installed builds retain their previous behavior. The separately maintained private Draft Runner adopts the same copy-time timestamp workflow beginning with `0.8.0-personal`. Use the Runner’s Copy button or its copy-current-prompt shortcut outside text fields, and paste promptly. If delayed before submission, copy again and replace the unsent block. The timestamp records copying time, not submission time. Confirm that the computer clock is correct.
+
+The preview retains an explicit copy-time placeholder. Selecting and copying preview text directly does not generate a timestamp. Generated timestamps are never saved as reusable session state or presented as live previews. Copies within the same second may legitimately agree.
 
 ## Active Build Location
 `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER`
@@ -83,8 +91,8 @@ Output:
 - `dist/Grand Chronology Runner.app`
 
 Bundle metadata defaults:
-- Version: `2.11.0`
-- Bundle ID: `com.johnblattner.grandchronology.v2_11`
+- Version: `3.0.0`
+- Bundle ID: `com.johnblattner.grandchronology.v3_0`
 
 ## Recommended: Build Everything
 ```bash
@@ -96,7 +104,7 @@ This workflow:
 1. Verifies synchronized release metadata before any cleanup occurs.
 2. Cleans old build artifacts (with confirmation).
 3. Builds, signs, and verifies the `.app`.
-4. Builds and verifies `release/Grand Chronology Runner v2.11.0.dmg`.
+4. Builds and verifies `release/Grand Chronology Runner v3.0.0.dmg`.
 5. Opens only the completed DMG.
 6. Waits for the user to drag the app into Applications and press Enter before the workflow finishes.
 
@@ -113,7 +121,7 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 ```
 
 Output:
-- `release/Grand Chronology Runner v2.11.0.dmg`
+- `release/Grand Chronology Runner v3.0.0.dmg`
 
 ## Release Metadata and Customization
 
@@ -132,4 +140,4 @@ Non-version build settings such as the entry point and icon remain in `build_mac
   ```
 
 ## Archival Note
-Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v2.11.0 build pipeline.
+Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v3.0.0 build pipeline.

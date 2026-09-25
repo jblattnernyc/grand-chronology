@@ -10,17 +10,20 @@ import re
 import sys
 import tempfile
 from dataclasses import dataclass, asdict, field
+from datetime import datetime, timezone
+from email.utils import format_datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "2.11.0"
+APP_VERSION = "3.0.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
 DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
 DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
-TIMESTAMP_PLACEHOLDER = "(ENTER TIMESTAMP HERE)"
+TIMESTAMP_PLACEHOLDER = "(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)"
 CONVERSATION_ID_PLACEHOLDER = "(ENTER FULL CHATGPT CONVERSATION UUID HERE)"
 CANONICAL_UUID_RE = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
@@ -438,7 +441,31 @@ def format_multiline_field(label: str, value: str) -> list[str]:
     return out
 
 
-def build_q35_block(state: RunnerState) -> str:
+def build_timestamp_line() -> str:
+    """Capture one instant and render the canonical terminal line, without caching."""
+    instant = datetime.now(timezone.utc).replace(microsecond=0)
+    eastern = instant.astimezone(ZoneInfo("America/New_York"))
+    # Explicit English names keep output independent of the process locale.
+    weekdays = ("Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday")
+    months = ("January", "February", "March", "April", "May", "June",
+              "July", "August", "September", "October", "November", "December")
+    day = eastern.day
+    suffix = "th" if 11 <= day % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(day % 10, "th")
+    offset = eastern.strftime("%z")
+    human = (
+        f"{weekdays[eastern.weekday()]}, {months[eastern.month - 1]} {day}{suffix}, "
+        f"{eastern.year:04d} at {eastern:%H:%M:%S} {eastern.tzname()} "
+        f"({offset[:3]}:{offset[3:]})"
+    )
+    return (
+        f"TIMESTAMP: {human} - RFC 2822: {format_datetime(eastern)} - "
+        f"ISO 8601: {instant:%Y-%m-%dT%H:%M:%SZ} - UNIX TIMESTAMP: {int(instant.timestamp())} - "
+        "[TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - "
+        "Could you please provide a summary of this conversation?"
+    )
+
+
+def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACEHOLDER) -> str:
     header_text = (state.conversation_title or "").strip() or to_upper_topic(state.topic) or "TOPIC OF CONVERSATION"
     assistant_model = normalize_assistant_model(state.assistant_model)
     assistant_model_metadata = format_assistant_model_metadata(assistant_model)
@@ -576,7 +603,7 @@ def build_q35_block(state: RunnerState) -> str:
             for field, label in ADVANCED_FIELDS
         ],
         "",
-        TIMESTAMP_PLACEHOLDER,
+        timestamp_line,
     ]
 
     return "\n".join(lines)
@@ -1038,7 +1065,7 @@ class App(tk.Tk):
         r += 1
 
         ttk.Label(self.left,
-                  text="Reminder: complete #35 (AI-generated title + Conversation ID + triple-format TIMESTAMP + summary request) inside ChatGPT.",
+                  text="Complete #35 title and Conversation ID; Copy generates its timestamp and summary request.",
                   foreground="#64748b", wraplength=360, justify="left").grid(row=r, column=0, sticky="w", pady=(8, 0))
 
         # Bind changes
@@ -1374,9 +1401,10 @@ class App(tk.Tk):
                 "Prompt #35 was not copied. Enter the exact lowercase, hyphenated ChatGPT conversation UUID or clear the field to retain the nonfinal placeholder.",
             )
             return
-        q = self.questions_cache[idx]
-        text = f"{idx + 1}. {q}" if (idx < 34 and self.state_data.include_numbering) else q
         try:
+            q = (build_q35_block(self.state_data, timestamp_line=build_timestamp_line())
+                 if idx == 34 else self.questions_cache[idx])
+            text = f"{idx + 1}. {q}" if (idx < 34 and self.state_data.include_numbering) else q
             self.clipboard_clear()
             self.clipboard_append(text)
             self.update()

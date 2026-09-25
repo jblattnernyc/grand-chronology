@@ -6,6 +6,37 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-09-24
+
+### Changed
+
+- Prompt #35 Copy now generates the complete canonical timestamp line from one UTC clock reading, with Eastern human-readable and RFC 2822 fields, second-precision UTC ISO 8601, Unix seconds, the archival marker, and the closing summary request. Each copy reads the clock again; copies within one second may agree.
+- The preview retains an explicit copy-time placeholder. Generated timestamps are not cached or persisted as session state. Timestamp generation failures are reported before the clipboard is cleared.
+- Preserved canonical prompts, metadata ordering, Conversation ID validation, numbering behavior, and state-file compatibility.
+- Removed Time Stamper as a prospective requirement when using Runner 3.0.0 or later. Older installed builds and the private Draft Runner retain their existing behavior. Historical records and the adopted exporter policy remain unchanged.
+
+### Validation
+
+- Added focused regressions for exact formatting, four-field agreement, both Eastern daylight saving transitions, date and year rollover, ordinal suffixes, repeated copying, failure handling, and preview/state preservation.
+
+### Packaging
+
+- At the owner’s request, designated this timestamp-workflow update as major release `3.0.0`, superseding its provisional `2.12.0` development label.
+- Advanced the source release to `3.0.0`, bundle identifier `com.johnblattner.grandchronology.v3_0`, and derived DMG name `Grand Chronology Runner v3.0.0.dmg`. Installation is a separate operation.
+- Built the macOS application with the existing Python 3.14.5 arm64 environment. A temporary PyInstaller cache avoided a permission failure in the existing user cache. Verified bundle version and identity and equality of embedded bytecode with current source. The initial source-validation phase did not install the application or create a DMG.
+- The workspace bundle acquires Finder metadata that prevents strict signature verification in place. A temporary copy with extended attributes removed passed strict signature verification without re-signing; the builder also passed its staging signature check. The later owner-authorized distribution and installation validation is recorded below.
+- Source GUI smoke testing passed with macOS GUI access, temporary session state, the actual Tk Copy button, and a mocked clipboard. The preview and saved state retained no generated timestamp; the Verifier parser classified copied output as current and offset-consistent. The user's clipboard and personal session state were not modified.
+
+
+### Authorized distribution and installation validation
+
+- On September 24, 2026, created `GC RUNNER BUILDER/release/Grand Chronology Runner v3.0.0.dmg` from a temporary staging copy with workspace extended attributes removed. The compressed HFS+ image contains the application and an Applications shortcut with a standard Finder layout. Disk-image integrity verification passed; the enclosed application passed strict signature verification after read-only mounting, without re-signing it.
+- DMG SHA-256: `f169f116cce036cd925587a6f9c41c4530640d9dec723666e2c87761c00d7690`.
+- Installed the verified DMG application at `/Applications/Grand Chronology Runner.app`; no existing Runner bundle was present at that destination. Verified the complete installed file/symlink inventory against the mounted application, version `3.0.0`, bundle identity, and strict signature. Refreshed macOS application registration to distinguish the installed application from the build copy.
+- Confirmed the running executable was the installed application. Using synthetic metadata and the native copy-current-prompt keyboard shortcut, copied Prompt #35 twice and inspected the clipboard output in a temporary TextEdit document. The copies retained identical metadata and recorded `2026-09-25T01:10:08Z` and `2026-09-25T01:10:50Z`; the Verifier parser classified both as current and offset-consistent. No generated timestamp was stored in Runner state. This complements the earlier source-level Copy-button smoke test; automated mouse clicks in the installed Tk window were inconclusive.
+- Closed the synthetic test applications, restored the owner's original session file byte-for-byte with its original permissions and modification time, and unmounted the DMG. No official conversation was conducted, and no ChatGPT or exporter operation occurred. Model options remain unchanged; GPT-6 addition remains deferred until the formal GPT-5.6 closeout and availability to ChatGPT Plus subscribers in regular Chat at chatgpt.com.
+
+
 ## [2.11.0] - 2026-09-08
 
 ### Added

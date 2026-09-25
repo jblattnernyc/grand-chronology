@@ -20,7 +20,7 @@ Primary responsibilities:
 
 ## Non-Negotiable Invariants
 1. Prompts #1 to #34 must remain canonical and in exact order.
-2. Prompt #35 must preserve the required metadata structure and timestamp placeholder workflow.
+2. Prompt #35 must preserve the required metadata structure and canonical timestamp format. Generate the entire timestamp line from one clock reading on each Prompt #35 Copy action; retain only an explicit copy-time placeholder in previews and never persist generated timestamps as reusable state.
 3. Field labels in Prompt #35 must remain stable and parseable by `gc_verifier.py`.
 4. State-file compatibility must be preserved for:
    - `~/.grand_chronology_state.json`

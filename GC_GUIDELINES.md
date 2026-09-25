@@ -316,11 +316,21 @@ This first session about the Big Bang will serve as the initial entry in the Gra
 
 ## HOW TO CREATE LIVE TIMESTAMPS
 
-Timestamps are created using the Time Stamper extension on Google Chrome. The Time Stamper line must be inserted as the final line of Prompt #35. For this reason, the closing summary request remains appended to the `TIMESTAMP:` line.
+Beginning with Runner `3.0.0`, each Copy action for Prompt #35 generates the complete terminal timestamp line from one system-clock reading. Eastern Time is derived through `America/New_York`, including automatic daylight saving transitions. The human-readable, RFC 2822, UTC ISO 8601, and Unix fields represent the same instant at second-level precision. The existing archival marker and closing summary request remain on the final line.
+
+Time Stamper is no longer required once you actually use the updated Runner source or application build. Older installed builds retain their previous behavior. The separately maintained private Draft Runner adopts the same copy-time timestamp workflow beginning with `0.8.0-personal`. Use the Runner’s Copy button or its copy-current-prompt shortcut outside text fields, and paste promptly. If delayed before submission, copy again and replace the unsent block. The timestamp records copying time, not submission time. Confirm that the computer clock is correct.
+
+The preview retains an explicit copy-time placeholder. Selecting and copying preview text directly does not generate a timestamp. Generated timestamps are never saved as reusable session state or presented as live previews. Copies within the same second may legitimately agree.
+
+This prospective change was authorized on September 24, 2026. It preserves the canonical 35-prompt protocol, metadata contract, timestamp format, historical records, and adopted ChatGPT exporter policy.
 
 The terminal timestamp line records local Eastern Time (America/New_York) for the human-readable and RFC 2822 fields, while the ISO 8601 field records the same instant converted to UTC with a terminal `Z` at second-level precision. The `UNIX TIMESTAMP` field records seconds since the Unix Epoch.
 
-Configure Time Stamper's time-zone offset helper as follows:
+### Historical Time Stamper configuration
+
+Before Runner 3.0.0, the workflow used the Time Stamper Chrome extension to insert the final line manually. The following former configuration is retained as historical reference, not as a requirement for future sessions using the updated Runner.
+
+The time-zone offset helper was configured as follows:
 
 - During EDT (`-04:00`), set `$1 offset` to `4`.
 - During EST (`-05:00`), set `$1 offset` to `5`.
@@ -336,7 +346,7 @@ Character Format - Custom:
 \T\I\M\E\S\T\A\M\P: l, F jS, Y \a\t H:i:s T (P) - \R\F\C 2822: r - \I\S\O 8601: $1 - \U\N\I\X \T\I\M\E\S\T\A\M\P: U - [\T\I\M\E\S\T\A\M\P \A\N\D \C\H\A\T \D\E\T\A\I\L\S \R\E\C\O\R\D\E\D \F\O\R \A\R\C\H\I\V\A\L \R\E\F\E\R\E\N\C\E] - \C\o\u\l\d \y\o\u \p\l\e\a\s\e \p\r\o\v\i\d\e \a \s\u\m\m\a\r\y \o\f \t\h\i\s \c\o\n\v\e\r\s\a\t\i\o\n\?
 ```
 
-To change the keyboard shortcut used to insert a timestamp, enter this URL into the address bar:
+The former keyboard-shortcut configuration used this address:
 
 ```text
 chrome://extensions/shortcuts
@@ -345,7 +355,7 @@ chrome://extensions/shortcuts
 Keyboard Shortcuts: Time Stamper
 
 - Insert timestamp: option ⌥ + L
-- Press option + L to create a timestamp and press Enter to record the timestamp.
+- Former operation: option + L created a timestamp; Enter recorded it.
 
 ## HOW TO ARCHIVE CHATGPT CONVERSATIONS
 

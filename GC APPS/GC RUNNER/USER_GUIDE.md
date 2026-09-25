@@ -1,16 +1,16 @@
-# Grand Chronology Runner v2.11.0 User Guide
+# Grand Chronology Runner v3.0.0 User Guide
 
-This guide explains how to use Grand Chronology Runner v2.11.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
+This guide explains how to use Grand Chronology Runner v3.0.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
 
 ## Overview
-Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. It does not generate timestamps; those are inserted manually in the target conversation per your workflow.
+Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. Copy generates the complete Prompt #35 timestamp line at the moment of copying.
 
 ## Quick Start
 1. Launch **Grand Chronology Runner**.
 2. In **Session Details**, fill in the topic and metadata.
 3. Use **Copy** to paste each prompt into ChatGPT.
 4. Click **Mark asked & Next** after each prompt.
-5. Complete #35 by entering the timestamp manually in ChatGPT.
+5. Complete the #35 metadata, then use Copy to generate its timestamp and paste the complete block promptly.
 
 ## Session Details (Left Panel)
 - **Topic (x)**
@@ -105,13 +105,17 @@ The metadata block is generated automatically for ChatGPT. It contains the quote
 CONVERSATION ID: (ENTER FULL CHATGPT CONVERSATION UUID HERE)
 ```
 
-This placeholder is explicitly nonfinal and must be replaced with the exact canonical UUID before final session use. The block ends with:
+This placeholder is explicitly nonfinal and must be replaced with the exact canonical UUID before final session use. The preview ends with:
 
 ```text
-(ENTER TIMESTAMP HERE)
+(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)
 ```
 
-This is intentional. Paste the block into the target conversation and replace this placeholder with the Time Stamper line as the final line of Prompt #35. The Time Stamper line should include local Eastern Time (America/New_York), RFC 2822, UTC ISO 8601, `UNIX TIMESTAMP`, the archival marker, and the closing summary request.
+Beginning with Runner `3.0.0`, each Copy action for Prompt #35 generates the complete terminal timestamp line from one system-clock reading. Eastern Time is derived through `America/New_York`, including automatic daylight saving transitions. The human-readable, RFC 2822, UTC ISO 8601, and Unix fields represent the same instant at second-level precision. The existing archival marker and closing summary request remain on the final line.
+
+Time Stamper is no longer required once you actually use the updated Runner source or application build. Older installed builds retain their previous behavior. The separately maintained private Draft Runner adopts the same copy-time timestamp workflow beginning with `0.8.0-personal`. Use the Runner’s Copy button or its copy-current-prompt shortcut outside text fields, and paste promptly. If delayed before submission, copy again and replace the unsent block. The timestamp records copying time, not submission time. Confirm that the computer clock is correct.
+
+The preview retains an explicit copy-time placeholder. Selecting and copying preview text directly does not generate a timestamp. Generated timestamps are never saved as reusable session state or presented as live previews. Copies within the same second may legitimately agree.
 
 ## Keyboard Shortcuts
 - **Enter**: Mark asked & Next (only when focus is not in a text field)
@@ -137,7 +141,7 @@ When the Runner loads an older state file, any enabled legacy saved-memory, brow
 1. Enter the topic in the single **Topic (x)** field.
 2. Enter the exact Conversation ID and confirm Assistant/Developer/User values, Intelligence settings, and personalization settings.
 3. Copy each question in order.
-4. When finished, paste block #35 and replace the timestamp placeholder with the live Time Stamper line.
+4. When finished, use Copy on #35 and paste the complete block with its newly generated timestamp.
 5. Export and archive the conversation per Grand Chronology guidelines.
 
 ## Troubleshooting
@@ -155,7 +159,7 @@ When the Runner loads an older state file, any enabled legacy saved-memory, brow
 
 ## FAQ
 **Q: Can the app generate the timestamp automatically?**
-A: No. The timestamp placeholder is intentional; you insert it manually in ChatGPT.
+A: Yes. Copying #35 generates a fresh timestamp. The preview intentionally retains a placeholder.
 
 **Q: Will changing the topic update already asked prompts?**
 A: It updates the displayed text, but asked status remains unchanged.

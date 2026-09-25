@@ -8,11 +8,11 @@ The owner designates this directory as an active private application within `GC 
 
 ## Provenance
 
-- Personal tool version: `0.7.0-personal`
-- Current derivation and interface-parity revision date: `2026-09-09`
-- Current parity source: `Grand Chronology Runner v2.11.0`
+- Personal tool version: `0.8.0-personal`
+- Current derivation and interface-parity revision date: `2026-09-24`
+- Current parity source: `Grand Chronology Runner v3.0.0`
 - Official source: `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
-- Official source SHA-256 at derivation: `801f762900330c72d08f891b3083075daafc7064b8b0d814d955081340e32f33`
+- Official source SHA-256 at derivation: `2cc93cbc35a7d816d5067fc7b5fe74fac4d8da84bdc539a4dc15d8025e54c912`
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 The personal script is self-contained and does not import the official Runner at runtime.
@@ -33,6 +33,8 @@ Version `0.6.0-personal` brings General-setting and Prompt #35 parity into line 
 
 Version `0.7.0-personal` matches Runner v2.11.0 by adding **Writing** between **Memory** and **Record mode**, with **Reference my writing style** defaulting to **Off**. Prompt #35 records the selected ON/OFF value. The six-prompt profile and fixed draft Notes field remain unchanged.
 
+Version `0.8.0-personal` matches Runner v3.0.0 by generating the complete timestamp line on every Prompt #35 Copy action. It retains personal state schema 6, the six-prompt profile, fixed draft Notes, and current model options.
+
 Because this tool is launched as an unpackaged Python script, the macOS application menu may display `python`, and native colors may differ from the packaged official application. No application packaging or hard-coded replacement theme is used.
 
 ## Selected Draft Profile
@@ -44,13 +46,13 @@ The tool presents these canonical prompts in their original relative order:
 3. Prompt #14: `Could you please provide a timeline of x?`
 4. Prompt #30: `What is the historiography of x?`
 5. Prompt #31: `Could you please provide a timeline of the historiography of x?`
-6. Prompt #35: Current metadata block and timestamp placeholder
+6. Prompt #35: Current metadata block with a timestamp generated on Copy
 
 The interface displays and optionally copies the original canonical identifiers `1`, `2`, `14`, `30`, `31`, and `35`. It does not renumber them as 1–6.
 
 ## Prompt #35
 
-Prompt #35 retains the current GPT-5.6 identity, settings, personalization, and timestamp-placeholder structure. `CONVERSATION ID` appears immediately after `AI-GENERATED TITLE`. If the field is blank, the generated block uses the clear nonfinal placeholder `(ENTER FULL CHATGPT CONVERSATION UUID HERE)`. A nonempty supplied value must use the exact lowercase, hyphenated 8-4-4-4-12 UUID representation before Prompt #35 can be copied or marked complete; the program preserves the supplied text and never silently rewrites it.
+Prompt #35 retains the current GPT-5.6 identity, settings, personalization, and canonical timestamp format. `CONVERSATION ID` appears immediately after `AI-GENERATED TITLE`. If the field is blank, the generated block uses the clear nonfinal placeholder `(ENTER FULL CHATGPT CONVERSATION UUID HERE)`. A nonempty supplied value must use the exact lowercase, hyphenated 8-4-4-4-12 UUID representation before Prompt #35 can be copied or marked complete; the program preserves the supplied text and never silently rewrites it.
 
 The General settings appear in the exact order `APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`. The settings block also includes `SUGGESTED PROMPTS` immediately after `FAST ANSWERS`, a single `ENABLE MEMORY` line in place of the deprecated saved-memory, browser-memory, and chat-history lines, and the exact Advanced order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF` and is only a manually selected metadata record. The tool does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
 
@@ -64,7 +66,9 @@ NOTES: This intentional Grand Chronology draft uses canonical Prompts #1, #2, #1
 
 The Notes field is not editable. The tool does not add the specialized status and runtime fields used by noncanonical Ollama incomplete-draft finalization.
 
-Replace `(ENTER TIMESTAMP HERE)` manually with the current Grand Chronology Time Stamper line before submitting Prompt #35.
+Use **Copy** (or the copy-current-prompt shortcut outside text fields) to generate the complete terminal timestamp line from one clock reading. All four fields represent the same instant: Eastern human-readable time with abbreviation and offset, RFC 2822 with numeric offset, UTC ISO 8601 ending in `Z` at second precision, and Unix seconds. Eastern daylight saving time is resolved through `America/New_York`. The existing archival marker and closing summary request remain on the terminal line, after the fixed draft Notes field.
+
+The preview retains `(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)` and never presents an earlier timestamp as live. Generated timestamps are not persisted. Paste promptly; if delayed before submission, copy again and replace the unsent block. Copies within one second may agree. The timestamp records copying time, not submission time, and depends on the computer clock. Time Stamper is no longer required when using Draft Runner `0.8.0-personal`; directly selecting preview text does not generate a timestamp.
 
 ## Launch
 
@@ -94,6 +98,14 @@ The embedded tests verify Conversation ID placement, placeholder behavior, exact
 
 Writing regression checks cover OFF/ON metadata values and exact placement, schema-5 migration, preservation of unrelated state, and save/load round trips. The interface smoke test also checks the Writing heading, control, and default.
 
+Run the focused timestamp regressions from this directory:
+
+```bash
+/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 -m unittest test_gc_draft_runner.py
+```
+
+They cover exact formatting, agreement among all four fields, both Eastern daylight saving transitions, date/year rollover, ordinal suffixes, repeated copying, preview/state preservation, unchanged numbered draft prompts, and generation failure before clipboard clearing. The UI smoke test also invokes the real Copy button with a mocked clipboard, without saving state.
+
 The program fails closed if its prompt-profile self-tests fail.
 
 ## State
@@ -114,7 +126,7 @@ The tool refuses to use the official Runner state file:
 
 If the personal state cannot be saved because of a filesystem error, the interface displays a controlled warning and leaves the official Runner state untouched. The personal and official state files are never shared automatically.
 
-Version `0.7.0-personal` uses personal state schema 6. Existing schema-1 through schema-5 state remains readable. Older states without `reference_my_writing_style` default to `OFF`; the selected value persists across restarts, Reset progress retains it, and Hard reset restores Off. A legacy schema-4 `icon_color` value is ignored without affecting unrelated state and is omitted on the next personal-state save. `conversation_id` defaults to blank and `adv_library_search` defaults to `OFF` when the applicable field is absent; no identifier is inferred, generated, reconstructed, or backfilled. An explicit `enable_memory` value still takes precedence during legacy memory migration. Otherwise, any enabled legacy `memory_saved`, `memory_browser`, or `memory_chat` value migrates to `enable_memory: ON`; if all three values were off or absent, the current setting defaults to `OFF`. The next personal-state save writes only the current schema and omits retired and deprecated keys. Topic, progress, navigation position, custom-field modes, and saved custom text are preserved.
+Version `0.8.0-personal` retains personal state schema 6. Existing schema-1 through schema-5 state remains readable. Older states without `reference_my_writing_style` default to `OFF`; the selected value persists across restarts, Reset progress retains it, and Hard reset restores Off. A legacy schema-4 `icon_color` value is ignored without affecting unrelated state and is omitted on the next personal-state save. `conversation_id` defaults to blank and `adv_library_search` defaults to `OFF` when the applicable field is absent; no identifier is inferred, generated, reconstructed, or backfilled. An explicit `enable_memory` value still takes precedence during legacy memory migration. Otherwise, any enabled legacy `memory_saved`, `memory_browser`, or `memory_chat` value migrates to `enable_memory: ON`; if all three values were off or absent, the current setting defaults to `OFF`. The next personal-state save writes only the current schema and omits retired and deprecated keys. Topic, progress, navigation position, custom-field modes, and saved custom text are preserved.
 
 ## Archival Classification
 
