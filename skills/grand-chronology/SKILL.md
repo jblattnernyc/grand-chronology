@@ -86,7 +86,7 @@ The archived OpenAI Export Stager remains ceased and inactive and must not be us
 - Require the owner to identify the exact root-level `GC <PROJECT NAME>` path and the finite scope before creating or changing the workspace. The `GC ` prefix does not itself provide authority.
 - Distinguish the workspace from the permanent roots `GC APPS`, `GC ARCHIVE`, `GC TEXT FILES`, and `GC PUBLIC EDITION`.
 - Keep the active workspace outside `GC ARCHIVE`, mutable only within scope, and ordinarily untracked. Never stage, commit, or push it at the development path. Preserve all unrelated repository and archival boundaries.
-- Warn that Git does not back up the untracked workspace. Use an owner-approved independent backup or bounded phases when loss risk is material; do not create a nested repository or commit unfinished work into `GC ARCHIVE` as a workaround.
+- Explain that the private Git remote does not back up the untracked workspace. Recommend an owner-approved independent backup or shorter phases when loss would be material, but do not make backup availability or verification a prerequisite for authorized workspace work. Do not create a nested repository or commit unfinished work into `GC ARCHIVE` as a workaround.
 - Before closeout, identify the terminal disposition, outcome, limitations, preservation purpose, test results, and any continuing active-source location. Remove credentials, dependencies, caches, bytecode, application bundles, disk images, disposable build products, temporary files, and symbolic links.
 - If the project produces continuing application source, incorporate accepted maintainable source into its separately authorized canonical `GC APPS` location before accession. Archived project source is historical evidence, not active source.
 

@@ -45,7 +45,7 @@ The following remain local and are not restored by cloning the private repositor
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`, which is rebuilt locally
 - Downloaded NLP models, virtual environments, build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
-Maintain independent backups of excluded material that cannot be reconstructed from tracked sources. Committed and pushed `GC ARCHIVE` file contents and paths are recoverable from the private Git remote; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, so a clone cannot restore those properties. Archive additions are not protected by the remote until pushed. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
+Maintain independent backups of excluded material that cannot be reconstructed from tracked sources, except Active GC Project Workspaces, which follow the risk-based policy below. `GC PUBLIC EDITION` retains its separate backup coverage. Committed and pushed `GC ARCHIVE` file contents and paths are recoverable from the private Git remote; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, so a clone cannot restore those properties. Archive additions are not protected by the remote until pushed. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
 
 Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. Active application source is maintained outside `GC ARCHIVE`.
 
@@ -113,7 +113,7 @@ While active, the workspace:
 - must not be staged, committed, or pushed at its root-level development path; and
 - does not authorize changes to transcripts, existing archive records, unrelated application source, spreadsheets, the SQLite index, exporter staging, or `GC PUBLIC EDITION`.
 
-Because Git does not protect an untracked workspace, maintain an independent backup appropriate to the project's duration and importance. Consider short phases for long projects so completed phases can be accessioned without leaving a large body of untracked work indefinitely.
+The private Git remote does not protect an untracked workspace before authorized accession and push. Independent backup is recommended when the work will remain active for an extended period or would be difficult to recreate, but neither backup availability nor backup verification is a prerequisite for authorized workspace creation, development, or closeout. The owner may accept temporary loss risk or use shorter phases to limit the amount of unbacked work.
 
 ### Closeout state
 
