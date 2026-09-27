@@ -1,0 +1,72 @@
+{
+  "source_sha256": "06a99452eb8e50409a22db82fc6d6accfd3c0bcf7ac1e4c70e509cf096906482",
+  "temporary_build_root": "/tmp/gc-runner-310-build-hw6jwgc4",
+  "builder_copy": "Exact-byte copies of active builder files; managed .venv reused through a temporary link.",
+  "files": [
+    {
+      "source": "GC APPS/GC RUNNER/gc_runner.py",
+      "sha256": "06a99452eb8e50409a22db82fc6d6accfd3c0bcf7ac1e4c70e509cf096906482",
+      "bytes": 58421
+    },
+    {
+      "source": "GC APPS/GC RUNNER/README.md",
+      "sha256": "e20e30918e99d0fc0564783af5444cb31e00050cbbc38dff3874285d7a92eb50",
+      "bytes": 12487
+    },
+    {
+      "source": "GC APPS/GC RUNNER/USER_GUIDE.md",
+      "sha256": "e76e82ebc77cb7ab1769f910b2a6e87b99f3450f127c9ce266506aca8cbb6dcd",
+      "bytes": 11599
+    },
+    {
+      "source": "GC APPS/GC RUNNER/CHANGELOG.md",
+      "sha256": "b3ff57691a92fc6fd278fcb65eae430e1c44561dda8871a95d77ffdaba6b5ff2",
+      "bytes": 31641
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/Grand Chronology Runner.spec",
+      "sha256": "285f25a133b1223dc1c40912182eef5f191e389b6e8d2e71293918c2c14bdadc",
+      "bytes": 973
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/build_all.sh",
+      "sha256": "ff27d0db6de44209a8cedbfb554a4a97873e8639e2aef5c024fa3c8fb4bb36d9",
+      "bytes": 1036
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/build_mac_app_pyinstaller.sh",
+      "sha256": "179eee8bf55929d43fb54f5febefa27d0359f805943bdae1de413a21500be281",
+      "bytes": 6718
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/clean_old_builds.sh",
+      "sha256": "a901a7bc519b8b98b4b606a8e6a251fe727212520b48ba105ef5255b9c1c06df",
+      "bytes": 1818
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/make_app_dmg.sh",
+      "sha256": "623a9cc6db3c434b89700f4fed8cf7057bd04073a3acfe4d3c12507506e02dac",
+      "bytes": 3765
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/release_metadata.sh",
+      "sha256": "5f38be95a29806b7b8e94701aceb7bd4e2aadbd6da1706cfe2f0239bb6b81884",
+      "bytes": 1257
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/verify_release_metadata.sh",
+      "sha256": "6c97f1116c6de210d09792369202ab5f4d9bc299669ac5c93a528042ebf94ce9",
+      "bytes": 1438
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/icon-windowed.icns",
+      "sha256": "b038b8697ebc110aaeddb2c41527174f1cc022bbf5690ab10dd2ae7c262b5e80",
+      "bytes": 2354477
+    },
+    {
+      "source": "GC APPS/GC RUNNER/GC RUNNER BUILDER/dmg_background.png",
+      "sha256": "83e216c9ab0b36dfc47b0dfc28f007aa09d0198b98d57c5c90c2eba7fe50af97",
+      "bytes": 3444
+    }
+  ]
+}

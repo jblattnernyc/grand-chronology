@@ -1,0 +1,14 @@
+$ make verifier-check
+Verifier paths are present.
+Checking Verifier documentation for stale strings...
+Verifier documentation string check passed.
+Verifier Python compile check passed.
+.................................
+----------------------------------------------------------------------
+Ran 33 tests in 0.107s
+
+OK
+[ok] Verifier release metadata is synchronized: 2.6.0 (com.johnblattner.grandchronology.verifier)
+Grand Chronology Verifier checks completed.
+
+Exit: 0

@@ -1,0 +1,6 @@
+PASS: all 34 canonical base prompts equal HEAD.
+PASS: all ten moved evidence/authorization files match pre-move SHA-256.
+PASS: source paths absent after movement.
+PASS: no tracked changes in transcript, historical archive, public edition, Draft Runner, semantic-contract, or semantic-fixture paths.
+PASS: Git index remains empty; no staging.
+Scope: Git comparison checks tracked changes, not a full independent filesystem archive audit.

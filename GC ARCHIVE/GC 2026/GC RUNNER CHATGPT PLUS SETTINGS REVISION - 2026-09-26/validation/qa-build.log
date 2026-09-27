@@ -1,0 +1,40 @@
+35 INFO: PyInstaller: 6.21.0, contrib hooks: 2026.6
+35 INFO: Python: 3.14.5
+42 INFO: Platform: macOS-27.0-arm64-arm-64bit-Mach-O
+42 INFO: Python environment: /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv
+43 INFO: wrote /tmp/gc-runner-310-build-hw6jwgc4/qa-spec/GC Runner 3.1.0 Isolated QA.spec
+47 INFO: Module search paths (PYTHONPATH):
+['/Users/john-blattner/.pyenv/versions/3.14.5/lib/python314.zip',
+ '/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14',
+ '/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14/lib-dynload',
+ '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER '
+ 'BUILDER/.venv/lib/python3.14/site-packages',
+ '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER']
+135 INFO: checking Analysis
+144 INFO: checking PYZ
+145 INFO: EXE target arch: arm64
+145 INFO: Code signing identity: None
+147 INFO: checking PKG
+147 INFO: Bootloader /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/bootloader/Darwin-64bit/runw
+147 INFO: checking EXE
+148 INFO: Building because icon changed
+148 INFO: Building EXE from EXE-00.toc
+148 INFO: Copying bootloader EXE to /tmp/gc-runner-310-build-hw6jwgc4/qa-build/GC Runner 3.1.0 Isolated QA/GC Runner 3.1.0 Isolated QA
+148 INFO: Converting EXE to target arch (arm64)
+165 INFO: Removing signature(s) from EXE
+179 INFO: Modifying Mach-O image UUID(s) in EXE
+180 INFO: Appending PKG archive to EXE
+181 INFO: Fixing EXE headers for code signing
+200 INFO: Re-signing the EXE
+235 INFO: Building EXE from EXE-00.toc completed successfully.
+236 INFO: checking COLLECT
+241 INFO: Removing dir /tmp/gc-runner-310-build-hw6jwgc4/qa-dist/GC Runner 3.1.0 Isolated QA
+270 INFO: Building COLLECT COLLECT-00.toc
+506 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+509 INFO: checking BUNDLE
+509 INFO: Building BUNDLE because BUNDLE-00.toc is non existent
+509 INFO: Removing dir /tmp/gc-runner-310-build-hw6jwgc4/qa-dist/GC Runner 3.1.0 Isolated QA.app
+510 INFO: Building BUNDLE BUNDLE-00.toc
+2071 INFO: Signing the BUNDLE...
+2218 INFO: Building BUNDLE BUNDLE-00.toc completed successfully.
+2221 INFO: Build complete! The results are available in: /tmp/gc-runner-310-build-hw6jwgc4/qa-dist

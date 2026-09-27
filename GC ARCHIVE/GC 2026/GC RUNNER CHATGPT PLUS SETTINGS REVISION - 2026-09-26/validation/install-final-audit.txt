@@ -1,0 +1,23 @@
+Final post-installation audit — September 27, 2026
+Installed app: version 3.1.0; bundle ID com.johnblattner.grandchronology.v3_1
+Installed tree: PASS (385 files, 16 symlinks; exact validated manifest match)
+Recovery app: version 3.0.0; bundle ID com.johnblattner.grandchronology.v3_0
+Recovery tree: PASS (385 files, 16 symlinks; exact pre-installation manifest match)
+Accepted source SHA-256: PASS
+Task-specific temporary staging removed: PASS
+$ /usr/bin/codesign --verify --deep --strict /Applications/Grand Chronology Runner.app
+(no output)
+Exit: 0
+$ /usr/bin/plutil -lint /Applications/Grand Chronology Runner.app/Contents/Info.plist
+/Applications/Grand Chronology Runner.app/Contents/Info.plist: OK
+Exit: 0
+$ /usr/bin/make -C /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER docs-check
+Checking Runner documentation for stale strings...
+Runner documentation string check passed.
+Exit: 0
+$ /usr/bin/make -C /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER release-metadata-check
+[ok] Runner release metadata is synchronized: 3.1.0 (com.johnblattner.grandchronology.v3_1)
+Exit: 0
+Application launch: not performed
+Actual Runner state access: none
+Result: PASS

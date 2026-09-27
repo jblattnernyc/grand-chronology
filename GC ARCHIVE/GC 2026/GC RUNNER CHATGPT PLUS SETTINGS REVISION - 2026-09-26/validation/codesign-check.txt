@@ -1,0 +1,11 @@
+$ codesign --verify --deep --strict /tmp/gc-runner-310-build-hw6jwgc4/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app
+staging bundle: exit 0
+(no diagnostic output)
+
+$ codesign --verify --deep --strict /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner v3.1.0.app
+retained workspace bundle: exit 1
+/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner v3.1.0.app: resource fork, Finder information, or similar detritus not allowed
+
+$ codesign --verify --deep --strict /tmp/gc-runner-310-build-hw6jwgc4/strict-check/Grand Chronology Runner.app
+clean temporary copy of retained bundle: exit 0
+(no diagnostic output)

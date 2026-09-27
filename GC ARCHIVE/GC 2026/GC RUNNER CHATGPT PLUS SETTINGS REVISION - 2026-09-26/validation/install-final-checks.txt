@@ -1,0 +1,20 @@
+Installed bundle version: 3.1.0
+Installed bundle ID: com.johnblattner.grandchronology.v3_1
+Installed file tree: exact match to validated build (385 files, 16 symlinks)
+Installed strict signature: PASS
+Recovery copy version: 3.0.0
+Recovery copy file tree: exact match to prior installation
+Accepted source SHA-256: 06a99452eb8e50409a22db82fc6d6accfd3c0bcf7ac1e4c70e509cf096906482
+Application launch: not performed
+Runner state access: none
+Launch Services registration command: exit 0
+
+$ make -C GC APPS/GC RUNNER docs-check
+Checking Runner documentation for stale strings...
+Runner documentation string check passed.
+Exit: 0
+
+$ make -C GC APPS/GC RUNNER release-metadata-check
+[ok] Runner release metadata is synchronized: 3.1.0 (com.johnblattner.grandchronology.v3_1)
+Exit: 0
+

@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "temporary_directory": "/tmp/gc-runner-310-install-del3z_br",
+  "staged_app": "/tmp/gc-runner-310-install-del3z_br/Grand Chronology Runner.app",
+  "recovery_check_app": "/tmp/gc-runner-310-install-del3z_br/rollback-verification.app",
+  "installed_target": "/Applications/Grand Chronology Runner.app",
+  "recovery_copy": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner v3.0.0 installed recovery.app",
+  "source_bundle": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner v3.1.0.app",
+  "version": "3.1.0",
+  "bundle_identifier": "com.johnblattner.grandchronology.v3_1",
+  "strict_signature_staging": "PASS",
+  "strict_signature_recovery": "PASS",
+  "staged_file_tree_matches_build_manifest": true,
+  "recovery_file_tree_matches_previous_install": true,
+  "file_count": 385,
+  "symlink_count": 16
+}

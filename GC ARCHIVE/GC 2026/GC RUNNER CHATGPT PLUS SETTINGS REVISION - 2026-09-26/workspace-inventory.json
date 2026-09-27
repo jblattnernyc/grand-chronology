@@ -1,0 +1,370 @@
+{
+  "status": "COMPLETE — OWNER-ACCEPTED RUNNER 3.1.0 SOURCE AND INSTALLED APPLICATION; RELATED DRAFT SOURCE ACCEPTED",
+  "acceptance_date": "2026-09-26",
+  "build_validation_date": "2026-09-26",
+  "files": [
+    {
+      "path": "ASSESSMENT.md",
+      "bytes": 9580,
+      "sha256": "7bf557e2b5d5234a6498f011845a04e0df47312cc057cef869cc73a10502f2e9"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/AGENTS.md",
+      "bytes": 32173,
+      "sha256": "8476e040990abef9063ad85bc870d71bd8936195455060516805dec0157ec858"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/GC APPS/GC RUNNER/CHANGELOG.md",
+      "bytes": 31173,
+      "sha256": "63aacec30312069339601425eb2fb88c91e63a3c93bb3d20a67a583c22a4dd93"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/GC APPS/GC RUNNER/GC RUNNER BUILDER/Grand Chronology Runner.spec",
+      "bytes": 973,
+      "sha256": "bda0f1e47d48ada44e14c77a7b71bccf7daa545f40b894c2fcad8bae4a41430e"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/GC APPS/GC RUNNER/gc_runner.py",
+      "bytes": 60545,
+      "sha256": "0f5c4bce30ec84ae5ab80208f7c81fb45b0b2d0a632b418e46caab0d14777bc6"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/GC APPS/GC RUNNER/README.md",
+      "bytes": 11621,
+      "sha256": "923d26b80a2f6de30c853433a6213de77a0345aeeed8da713e609b779be955af"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/GC APPS/GC RUNNER/test_gc_runner.py",
+      "bytes": 33696,
+      "sha256": "2c02710c9ec1cd71326d9f101affa4bf069fffccaa88d7b430254b09ddca009b"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/GC APPS/GC RUNNER/USER_GUIDE.md",
+      "bytes": 11135,
+      "sha256": "917de14aceac7f2bb636a5bbe079ef30b3f0f654bb1a4fe255be514e3fe63941"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/GC_GUIDELINES.md",
+      "bytes": 70238,
+      "sha256": "3697bc6c62e2f7a8bf336dd1f76f99e42455372ec0912985311a6c10d2060f27"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/README.md",
+      "bytes": 20450,
+      "sha256": "33183dee276f23ef4e69f574754f67f8a5d5831757be016e1d3ce4453126b84b"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/active-files/USER_GUIDE.md",
+      "bytes": 47399,
+      "sha256": "48249e4f80bede09c2ec2ad48dd8527bf805b44cc1ecf4b7f17b0256a7b33178"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/inventory.json",
+      "bytes": 6252,
+      "sha256": "563ab9e556510750e1bf3b0bdc95b174bd3cfee3d50d25bbe2a32cbe76b8188d"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/PRESERVATION.md",
+      "bytes": 456,
+      "sha256": "1ac5239f00467812620424628e1eb3853eed2b0703f546e1e24e2723789bdfeb"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/ASSESSMENT.md",
+      "bytes": 7378,
+      "sha256": "b3d74c9e4cff49b19b64f1eebe1c4f4371e1f2b302edaa4e76aad84f4bab346d"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/changed-files.txt",
+      "bytes": 274,
+      "sha256": "e44a4c1e50e07bbf095a6213e9ffa97045ab78ca11e111f6f70cc5363016a76d"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/CLOSEOUT.md",
+      "bytes": 3571,
+      "sha256": "49abf8534efd7a33a0301131d719eb70f91f3642ccb8101b873aa98fba3c8a6e"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/evidence-inventory.json",
+      "bytes": 3089,
+      "sha256": "a51923916c9572fdf19ab7c869a4024a253bc35ae03608a42a63ad935b8da601"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/GC RUNNER CHATGPT PLUS SETTINGS REVISION - 2026-09-26 AUTHORIZATION PROMPT.md",
+      "bytes": 10170,
+      "sha256": "354d62d84f038f89ba3045371c9811943d6055b3f33a430595d5e3e5f8f9c2e4"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/IMPLEMENTATION_DECISIONS.md",
+      "bytes": 3914,
+      "sha256": "d4e8e244d8532a2f3dad5ac00d4de068ba06aa404cdbe6681e237eb9f542907e"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/synthetic-prompt-35.txt",
+      "bytes": 861,
+      "sha256": "d68b3446b4b0d5eaa0f10a021d6842bb3ce1d4ba8d4435fcc318e8c7a8892ded"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/validation/docs-check.txt",
+      "bytes": 93,
+      "sha256": "a26374fdfc6c2d1eee66c55cd34ed0e76aa074d11cc928ef5a294ee6cdb41467"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/validation/paths-check.txt",
+      "bytes": 34,
+      "sha256": "2dd131e9bb0a29fdb05c808c663a6b79bdc596bc05e081795d2a25406dda2374"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/validation/preservation-checks.txt",
+      "bytes": 437,
+      "sha256": "c5fcd8674480e8aa678855a6ccea195a2925478f3a226f6bebf65921de6ea765"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/validation/runner-check.txt",
+      "bytes": 428,
+      "sha256": "208b1a41ffa94bb162c21c8632ccd9f9560cc3d5ee9f55048fca863e4e4c5e62"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/validation/runner-with-gui.txt",
+      "bytes": 127,
+      "sha256": "d7ebcf4c533a4b939f3647f9e873bef2455d63f5f92e69f93724d6d9b046bcc7"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/validation/verifier-check.txt",
+      "bytes": 437,
+      "sha256": "47ade28e09ef912aba74a2dab7bc651bb9a7b68dbbc8ce1fcdfc1b599af0d721"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/VALIDATION_REPORT.md",
+      "bytes": 6493,
+      "sha256": "15688cad0b471274e7e7feff31900e1a05c92d9b4596fcb7c40d64e876dd8d1c"
+    },
+    {
+      "path": "attempted-4.0.0-preservation/workspace-records/workspace-inventory.json",
+      "bytes": 4220,
+      "sha256": "860073d64683968bb3d1315fa43a3ff590f5f1b107f46e1a763a2bc63fde8a5a"
+    },
+    {
+      "path": "BUILD_VALIDATION_REPORT.md",
+      "bytes": 6717,
+      "sha256": "8922b6289053e07c859b264a9c0b556f98ee908cf5dc38d80198e01edead2ac3"
+    },
+    {
+      "path": "changed-files.txt",
+      "bytes": 274,
+      "sha256": "e44a4c1e50e07bbf095a6213e9ffa97045ab78ca11e111f6f70cc5363016a76d"
+    },
+    {
+      "path": "CLOSEOUT.md",
+      "bytes": 10683,
+      "sha256": "7a3cb4c015b329298e2d9b5849ff48e62f6d7c1dbbf3f80c4c549a899c92781e"
+    },
+    {
+      "path": "evidence-inventory.json",
+      "bytes": 4927,
+      "sha256": "d30a4e90951b9000fdacc7351d25e6d0b1123063ae05dcba1fa0aded58b662f4"
+    },
+    {
+      "path": "evidence/screencapture-chatgpt-settings-account-2026-09-25-22_54_56.pdf",
+      "bytes": 208776,
+      "sha256": "fd2e5a031d91ca377d066e458da638be911926618fa3c92a9dc318ddc45884ce"
+    },
+    {
+      "path": "evidence/screencapture-chatgpt-settings-appearance-2026-09-25-22_53_03.pdf",
+      "bytes": 283558,
+      "sha256": "60acbe684f8d0e5ae2297f60faca4751037f348ce6739f0e139a3bcc3986994d"
+    },
+    {
+      "path": "evidence/screencapture-chatgpt-settings-general-settings-2026-09-25-22_40_38.pdf",
+      "bytes": 173120,
+      "sha256": "da5b2f75d6398cc28e5297819832c9417ed2b2251579ae4860fb73a6583b887a"
+    },
+    {
+      "path": "evidence/screencapture-chatgpt-settings-personalization-2026-09-25-22_41_28.pdf",
+      "bytes": 522156,
+      "sha256": "d40954cb25392a40cf3b18bbddc5d3b762af77c65979b36249e86f6d978a3f14"
+    },
+    {
+      "path": "evidence/screencapture-chatgpt-settings-personalization-2026-09-25-23_02_20.pdf",
+      "bytes": 357475,
+      "sha256": "f5b5f41ba8c328ecaf8751e148e1e6e18a78abc67d2e3b06e43c425adb5ed711"
+    },
+    {
+      "path": "evidence/screencapture-chatgpt-settings-pets-2026-09-25-22_53_48.pdf",
+      "bytes": 288405,
+      "sha256": "ccd9ec45e737415ee335418672716bc67fcbbbba5d836b4e63b8bc4cc53605e6"
+    },
+    {
+      "path": "evidence/Screenshot 2026-09-25 at 11.10.45 PM.png",
+      "bytes": 160875,
+      "sha256": "9ed0d55d2631220c7e49763e017fc0c8c651870f1c1c3d47402f184bec50f086"
+    },
+    {
+      "path": "evidence/Screenshot 2026-09-25 at 11.10.53 PM.png",
+      "bytes": 159410,
+      "sha256": "fbf06a4575454b4a7ab02cf101632513cda047632cb7566a84bb0c79770d420c"
+    },
+    {
+      "path": "evidence/Screenshot 2026-09-25 at 11.11.00 PM.png",
+      "bytes": 162986,
+      "sha256": "dd0a64168f8df8935ae0f41169686c1778fa4d36e5c3ca05b7c5b56a5eb2137e"
+    },
+    {
+      "path": "evidence/Screenshot 2026-09-26 at 10.55.25 PM.png",
+      "bytes": 259493,
+      "sha256": "0c330f4a904af505d6559339b43ee2c11d3d925baf23cbc43b05d786badded8b"
+    },
+    {
+      "path": "evidence/Screenshot 2026-09-26 at 10.55.44 PM.png",
+      "bytes": 338514,
+      "sha256": "beb4b8d053b12ac96879678307bde94d0bc0ee4a3c23b4d78872f759299104d4"
+    },
+    {
+      "path": "evidence/Screenshot 2026-09-26 at 10.55.52 PM.png",
+      "bytes": 307555,
+      "sha256": "130bb67093b5808ae2888fd248bf12361fe03ddc3cd4b84b11077e8f3831d4b8"
+    },
+    {
+      "path": "GC RUNNER CHATGPT PLUS SETTINGS REVISION - 2026-09-26 AUTHORIZATION PROMPT.md",
+      "bytes": 10170,
+      "sha256": "354d62d84f038f89ba3045371c9811943d6055b3f33a430595d5e3e5f8f9c2e4"
+    },
+    {
+      "path": "IMPLEMENTATION_DECISIONS.md",
+      "bytes": 6870,
+      "sha256": "761e9890d99a94ef5c76d0a0cfeef1b80678c9dc94ce7d9c55b777afdc6ddf0b"
+    },
+    {
+      "path": "INSTALLATION_REPORT.md",
+      "bytes": 5071,
+      "sha256": "72263cdc93211803d323f84029afd3b5159dd65114f28769f5a4cbe89e153b70"
+    },
+    {
+      "path": "synthetic-prompt-35.txt",
+      "bytes": 1119,
+      "sha256": "6b6cc16894287a57ffac90b52072ba7968f96cac7363c308d024357bfd77f952"
+    },
+    {
+      "path": "validation/build-app.log",
+      "bytes": 7549,
+      "sha256": "91917c6e5b22a14369a726254ff5bcacd8d6479431c609ed70c9b2973b9c7dea"
+    },
+    {
+      "path": "validation/build-inputs.json",
+      "bytes": 2693,
+      "sha256": "f8aa83dfce474b75fbe487a765e9f9b82268420d1e7a8468c0dfae8872021793"
+    },
+    {
+      "path": "validation/build-temp-path.txt",
+      "bytes": 34,
+      "sha256": "09526c5f6a8ab9d0cc08933226fff844f90527faf138ff71e98231acc3b82de9"
+    },
+    {
+      "path": "validation/built-bytecode-gui.txt",
+      "bytes": 344,
+      "sha256": "881227bf4da7363976f1b17f3461269889828f6cd6fbfb88eb9adcabcd00f8e0"
+    },
+    {
+      "path": "validation/bundle-manifest.json",
+      "bytes": 81066,
+      "sha256": "c782e423194b9baa329d7cf61d86422c68f42aebc4e3d4ccd6a96ca468016645"
+    },
+    {
+      "path": "validation/codesign-check.txt",
+      "bytes": 747,
+      "sha256": "34b34ea37e4e84431d6ed26e1de997accc1387055469fa737c50ea67a25732e2"
+    },
+    {
+      "path": "validation/docs-check.txt",
+      "bytes": 120,
+      "sha256": "a22e5b8cf6002f9943d8d7265e6a1f013ff85ac20b484a514a34d54b5803a9d1"
+    },
+    {
+      "path": "validation/install-final-audit.txt",
+      "bytes": 1198,
+      "sha256": "ad9c761558556400bf88a8d17d77944ec095e168843f08e2587074008c23e14a"
+    },
+    {
+      "path": "validation/install-final-checks.txt",
+      "bytes": 778,
+      "sha256": "63cfeb3ddc4b29a630362ea2277811e15a152c6a2d5b2a38c5d1843ac83057ec"
+    },
+    {
+      "path": "validation/install-preflight.json",
+      "bytes": 950,
+      "sha256": "09b3a42d427ceff87d74dcb7509cba8f3342173fb32402e8d3afa5e4dd51f856"
+    },
+    {
+      "path": "validation/installation-result.json",
+      "bytes": 686,
+      "sha256": "dfa0dc2413fb57ba8906e9e14bdd9ba0ebdadb72aea167c4d49c983c66ac9714"
+    },
+    {
+      "path": "validation/installed-3.0.0-recovery-manifest.json",
+      "bytes": 81157,
+      "sha256": "485bb6fb2e64f1e25c304dd9e3254898ef7132acdd5be1406e648f568228fae9"
+    },
+    {
+      "path": "validation/paths-check.txt",
+      "bytes": 62,
+      "sha256": "e9e8660ebfec2b9453ea029d345fba1ce7bdcd64a95cc29fad44f7c0c5b30004"
+    },
+    {
+      "path": "validation/post-build-runner-check.txt",
+      "bytes": 430,
+      "sha256": "c4cc92ee45f90132de54cd77010796695656926ddbeb7726f186de911db5481c"
+    },
+    {
+      "path": "validation/preservation-checks.txt",
+      "bytes": 419,
+      "sha256": "1a4dfdccbf7f65844bd714961cb5ae7cd9e36d70bed35e330eed25ca27602f9d"
+    },
+    {
+      "path": "validation/qa-build.log",
+      "bytes": 2311,
+      "sha256": "9c5c243392c4785c0ac418a94ea3e908c8567fa2fbf0e8b8fe67ec56e4ab6a16"
+    },
+    {
+      "path": "validation/qa-result.json",
+      "bytes": 299,
+      "sha256": "2af7418fa3a53a71bac911db91a0a6cb03ababf241474588912cd45aa4bbf21d"
+    },
+    {
+      "path": "validation/qa-run.log",
+      "bytes": 177,
+      "sha256": "8e26227620776734349e8349097250eaaccc452522bdab8ca2dc19a322e216ed"
+    },
+    {
+      "path": "validation/qa-runtime-hook.py",
+      "bytes": 1527,
+      "sha256": "5212cdfdabe49f4dd2999ef7d3995d51a9f89aa20195b07aba913b3a7e62207e"
+    },
+    {
+      "path": "validation/runner-check.txt",
+      "bytes": 506,
+      "sha256": "cd4ce66e5dcf091e968e9abdcc24d6b0f94a462b0fcd1f4a1c80a63c58df321f"
+    },
+    {
+      "path": "validation/runner-with-gui.txt",
+      "bytes": 129,
+      "sha256": "b7346fe6af68cfdb2cb299c8f7db2f26d53984bb2025fffc675f9de338cb39a8"
+    },
+    {
+      "path": "validation/verifier-check.txt",
+      "bytes": 468,
+      "sha256": "bd93b6f504376d4f888a9ad85402709b4a9e0db2b3354fc84aed3518c20deef3"
+    },
+    {
+      "path": "VALIDATION_REPORT.md",
+      "bytes": 6460,
+      "sha256": "092c18fe05e95f0223a989814a1d449f2169261cb79849d28c3c14362ea22c59"
+    }
+  ],
+  "installation_date": "2026-09-27",
+  "installed_app_acceptance_date": "2026-09-27",
+  "draft_source_acceptance_date": "2026-09-27",
+  "draft_source_version": "0.9.0-personal",
+  "draft_source_location": "GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py (outside this workspace)",
+  "draft_standalone_app_decision": "Current owner decision: source-run Draft Runner; a future standalone application may be considered only under separate authorization and a packaging workflow.",
+  "final_inventory_date": "2026-09-27",
+  "inventory_rule": "Every regular workspace file except this self-referential inventory; byte counts and SHA-256 of exact bytes."
+}
