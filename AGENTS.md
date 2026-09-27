@@ -235,6 +235,10 @@ Use `GC_GUIDELINES.md` for the canonical exporter requirements, linked owner dec
    - Purpose: Guide the owner-authorized, nonofficial six-prompt draft profile using canonical Prompts #1, #2, #14, #30, #31, and #35.
    - Status: Active private program outside the official application stack; maintenance requires explicit owner authorization and must preserve its separate state path, draft-only classification, and external-service prohibition.
 
+## Application Development Change Control
+
+For owner-authorized changes to any Grand Chronology application in this private repository, use accepted behavior as the baseline and stay within the authorized scope. Assessment, brainstorming, or design approval alone does not authorize implementation. When implementation is authorized and the intended behavior is precise, proceed without another approval. Before coding an unresolved material choice affecting the interface, prompts or outputs, saved state, version, or component boundary, present a concise before-and-after proposal for owner direction. Stop if a finding requires a material departure from the approved result. Use focused validation and report the relevant behavior; obtain owner visual acceptance of material GUI changes before packaging. Create reports, manifests, or workspace evidence when requested or proportionate to the work, without requiring them for routine changes. Build, installation, publication, Git, and archival actions require authority expressly covering them; one request may cover multiple specified actions. Existing component and preservation rules remain in force.
+
 ## Repository-Owned Codex Skill
 
 1. The repository-owned Grand Chronology skill source is:
