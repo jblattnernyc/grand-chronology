@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Aligned with Grand Chronology Runner v3.0.0 on 2026-09-24.
+Aligned with Grand Chronology Runner v3.1.0 on 2026-09-27.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  2cc93cbc35a7d816d5067fc7b5fe74fac4d8da84bdc539a4dc15d8025e54c912
+  06a99452eb8e50409a22db82fc6d6accfd3c0bcf7ac1e4c70e509cf096906482
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -19,7 +19,7 @@ import os
 import re
 import sys
 import tempfile
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, fields
 from pathlib import Path
 from datetime import datetime, timezone
 from email.utils import format_datetime
@@ -29,9 +29,9 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.8.0-personal"
+APP_VERSION = "0.9.0-personal"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
-STATE_SCHEMA_VERSION = 6
+STATE_SCHEMA_VERSION = 7
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
@@ -88,7 +88,7 @@ ACCENT_COLOR_OPTIONS: ChoiceOptions = (
 )
 LANGUAGE_OPTIONS: ChoiceOptions = (
     ("Auto-detect", "Auto-detect"),
-    ("English (US)", "English (US)"),
+    ("English", "English"),
 )
 BASE_STYLE_OPTIONS: ChoiceOptions = (
     ("DEFAULT", "Default"),
@@ -125,9 +125,8 @@ PET_OPTIONS: ChoiceOptions = (
     ("BSOD", "BSOD"),
     ("NULL SIGNAL", "Null Signal"),
 )
-ADVANCED_FIELDS: tuple[tuple[str, str], ...] = (
+SEARCH_VOICE_FIELDS: tuple[tuple[str, str], ...] = (
     ("adv_web_search", "WEB SEARCH"),
-    ("adv_canvas", "CANVAS"),
     ("adv_chatgpt_voice", "CHATGPT VOICE"),
     ("adv_library_search", "LIBRARY SEARCH"),
     ("adv_connector_search", "CONNECTOR SEARCH"),
@@ -159,6 +158,10 @@ DRAFT_PROMPTS: tuple[PromptSpec, ...] = (
 PROMPT_COUNT = len(DRAFT_PROMPTS)
 LAST_INDEX = PROMPT_COUNT - 1
 CANONICAL_PROMPT_IDS = tuple(spec.canonical_id for spec in DRAFT_PROMPTS)
+
+RETIRED_STATE_FIELDS = {
+    "appearance", "contrast", "accent_color", "higher_intelligence", "pet", "adv_canvas",
+}
 
 STATE_STRING_FIELDS = (
     "conversation_title",
@@ -205,12 +208,13 @@ STATE_STRING_FIELDS = (
 VAR_FIELDS = tuple(
     name
     for name in STATE_STRING_FIELDS
-    if name not in {"custom_instructions_text", "more_about_text"}
+    if name not in {"custom_instructions_text", "more_about_text", *RETIRED_STATE_FIELDS}
 )
 
 
 @dataclass
 class RunnerState:
+    extra_state: dict = field(default_factory=dict)
     schema_version: int = STATE_SCHEMA_VERSION
     profile_id: str = PROFILE_ID
     conversation_title: str = ""
@@ -225,7 +229,7 @@ class RunnerState:
     appearance: str = DEFAULT_APPEARANCE
     contrast: str = DEFAULT_CONTRAST
     accent_color: str = DEFAULT_ACCENT_COLOR
-    language: str = "English (US)"
+    language: str = "English"
     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
     enable_dictation: str = DEFAULT_ENABLE_DICTATION
     base_style_tone: str = "DEFAULT"
@@ -263,37 +267,38 @@ class RunnerState:
             raise ValueError("The personal draft Runner cannot use the official state path.")
         if not path.exists():
             return None
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            if not isinstance(data, dict):
-                return None
+        # Invalid state must stop startup rather than be replaced by autosaved defaults.
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("Draft Runner state must be a JSON object; the file was not changed.")
+        defaults = cls()
+        known = {item.name for item in fields(cls)} - {"extra_state"}
+        values = {name: value for name, value in data.items() if name in known}
+        for name, value in values.items():
+            if type(value) is not type(getattr(defaults, name)):
+                raise ValueError(f"Invalid Draft Runner state field type: {name}; the file was not changed.")
+        for name in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode"):
+            if values.get(name, "NONE") not in {"NONE", "CUSTOM"}:
+                raise ValueError(f"Unrecognized inclusion mode: {name}; the file was not changed.")
+        profile_matches = data.get("profile_id") == PROFILE_ID
+        if profile_matches and "asked" in values and (len(values["asked"]) != PROMPT_COUNT or
+                                                      any(type(value) is not bool for value in values["asked"])):
+            raise ValueError("Invalid saved draft progress; the file was not changed.")
+        if profile_matches and "current_index" in values and not 0 <= values["current_index"] <= LAST_INDEX:
+            raise ValueError("Invalid saved draft prompt index; the file was not changed.")
+        if "enable_memory" not in data:
+            legacy = [data[name] for name in LEGACY_MEMORY_FIELDS if name in data]
+            if any(not isinstance(value, str) or value.upper() not in {"ON", "OFF"} for value in legacy):
+                raise ValueError("Unrecognized legacy memory value; the file was not changed.")
+            values["enable_memory"] = "ON" if any(value.upper() == "ON" for value in legacy) else DEFAULT_TOGGLE
 
-            state = cls()
-            for name in STATE_STRING_FIELDS:
-                value = data.get(name)
-                if isinstance(value, str):
-                    setattr(state, name, value)
-
-            if not isinstance(data.get("enable_memory"), str):
-                legacy_memory_enabled = any(
-                    isinstance(data.get(name), str)
-                    and normalize_choice(data[name], TOGGLE_OPTIONS, DEFAULT_TOGGLE) == "ON"
-                    for name in LEGACY_MEMORY_FIELDS
-                )
-                state.enable_memory = "ON" if legacy_memory_enabled else DEFAULT_TOGGLE
-
-            profile_matches = data.get("profile_id") == PROFILE_ID
-            asked = data.get("asked") if profile_matches else None
-            if not isinstance(asked, list):
-                asked = [False] * PROMPT_COUNT
-            state.asked = [bool(value) for value in (asked + [False] * PROMPT_COUNT)[:PROMPT_COUNT]]
-
-            state.current_index = int(data.get("current_index", 0)) if profile_matches else 0
-            state.include_numbering = bool(data.get("include_numbering", False))
-            state.complete_banner_dismissed = bool(data.get("complete_banner_dismissed", False))
-            return normalize_state(state)
-        except (OSError, TypeError, ValueError, json.JSONDecodeError):
-            return None
+        if not profile_matches:
+            values["asked"] = [False] * PROMPT_COUNT
+            values["current_index"] = 0
+        values["profile_id"] = PROFILE_ID
+        values["schema_version"] = STATE_SCHEMA_VERSION
+        extras = {name: value for name, value in data.items() if name not in known}
+        return normalize_state(cls(**values, extra_state=extras))
 
     def save(self, path: Path, *, durable: bool = True) -> None:
         if path == OFFICIAL_STATE_PATH:
@@ -302,7 +307,9 @@ class RunnerState:
         temp_path: Path | None = None
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            payload = json.dumps(asdict(normalize_state(self)), ensure_ascii=False, indent=2)
+            data = asdict(normalize_state(self))
+            extras = data.pop("extra_state")
+            payload = json.dumps({**extras, **data}, ensure_ascii=False, indent=2)
             with tempfile.NamedTemporaryFile(
                 mode="w",
                 encoding="utf-8",
@@ -323,36 +330,32 @@ class RunnerState:
                 temp_path.unlink(missing_ok=True)
 
 
-def normalize_option(value: str, default: str) -> str:
-    cleaned = (value or "").strip()
-    return cleaned.upper() if cleaned else default
-
-
-def normalize_choice(value: str, choices: ChoiceOptions, default: str) -> str:
-    cleaned = normalize_option(value, default)
-    valid_values = {option_value for option_value, _label in choices}
-    return cleaned if cleaned in valid_values else default
+def normalize_known_option(value: str, options: ChoiceOptions) -> str:
+    for stored, label in options:
+        if value.upper() in {stored.upper(), label.upper()}:
+            return stored
+    return value
 
 
 def normalize_language(value: str) -> str:
-    cleaned = (value or "").strip().upper()
-    if cleaned == "AUTO-DETECT":
-        return "Auto-detect"
-    return "English (US)"
+    if value.upper() == "ENGLISH (US)":
+        return "English"
+    return normalize_known_option(value, LANGUAGE_OPTIONS)
 
 
 def normalize_model(value: str) -> str:
-    cleaned = (value or "").strip()
-    aliases = {
-        "5.5": "GPT-5.5",
-        "GPT-5.5": "GPT-5.5",
-        "5.6": "GPT-5.6 Sol",
-        "5.6 SOL": "GPT-5.6 Sol",
-        "GPT-5.6": "GPT-5.6 Sol",
-        "GPT-5.6 SOL": "GPT-5.6 Sol",
-    }
-    valid_models = {option_value for option_value, _label in ASSISTANT_MODEL_OPTIONS}
-    return aliases.get(cleaned.upper(), cleaned if cleaned in valid_models else DEFAULT_ASSISTANT_MODEL)
+    return value
+
+
+def format_setting(value: str, options: ChoiceOptions) -> str:
+    normalized = normalize_known_option(value, options)
+    return normalized.upper() if normalized in {stored for stored, _label in options} else value
+
+
+def session_selections_supported(state: RunnerState) -> bool:
+    return (state.assistant_model in {stored for stored, _label in ASSISTANT_MODEL_OPTIONS}
+            and normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
+            in {stored for stored, _label in INTELLIGENCE_LEVEL_OPTIONS})
 
 
 def is_canonical_conversation_id(value: str) -> bool:
@@ -364,58 +367,26 @@ def normalize_state(state: RunnerState) -> RunnerState:
     state.schema_version = STATE_SCHEMA_VERSION
     state.profile_id = PROFILE_ID
     state.assistant_model = normalize_model(state.assistant_model)
-    state.intelligence_level = normalize_choice(
-        state.intelligence_level,
-        INTELLIGENCE_LEVEL_OPTIONS,
-        DEFAULT_INTELLIGENCE_LEVEL,
-    )
-    state.appearance = normalize_choice(state.appearance, APPEARANCE_OPTIONS, DEFAULT_APPEARANCE)
-    state.contrast = normalize_choice(state.contrast, CONTRAST_OPTIONS, DEFAULT_CONTRAST)
-    state.accent_color = normalize_choice(
-        state.accent_color,
-        ACCENT_COLOR_OPTIONS,
-        DEFAULT_ACCENT_COLOR,
-    )
+    state.intelligence_level = normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
     state.language = normalize_language(state.language)
-    state.higher_intelligence = normalize_choice(
-        state.higher_intelligence,
-        TOGGLE_OPTIONS,
-        DEFAULT_HIGHER_INTELLIGENCE,
-    )
-    state.enable_dictation = normalize_choice(
-        state.enable_dictation,
-        TOGGLE_OPTIONS,
-        DEFAULT_ENABLE_DICTATION,
-    )
-    state.base_style_tone = normalize_choice(state.base_style_tone, BASE_STYLE_OPTIONS, "DEFAULT")
+    state.enable_dictation = normalize_known_option(state.enable_dictation, TOGGLE_OPTIONS)
+    state.base_style_tone = normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS)
     for name in ("warm", "enthusiastic", "headers_lists", "emoji"):
-        setattr(state, name, normalize_choice(getattr(state, name), LEVEL_OPTIONS, "DEFAULT"))
-    state.fast_answers = normalize_choice(state.fast_answers, TOGGLE_OPTIONS, DEFAULT_TOGGLE)
-    state.suggested_prompts = normalize_choice(
-        state.suggested_prompts,
-        TOGGLE_OPTIONS,
-        DEFAULT_TOGGLE,
-    )
-    state.custom_instructions_mode = normalize_choice(
-        state.custom_instructions_mode,
-        CUSTOM_OPTIONS,
-        "NONE",
-    )
-    state.pet = normalize_choice(state.pet, PET_OPTIONS, DEFAULT_PET)
-    state.nickname_mode = normalize_choice(state.nickname_mode, CUSTOM_OPTIONS, "NONE")
-    state.occupation_mode = normalize_choice(state.occupation_mode, CUSTOM_OPTIONS, "NONE")
-    state.more_about_mode = normalize_choice(state.more_about_mode, CUSTOM_OPTIONS, "NONE")
+        setattr(state, name, normalize_known_option(getattr(state, name), LEVEL_OPTIONS))
+    for name in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode"):
+        setattr(state, name, normalize_known_option(getattr(state, name), CUSTOM_OPTIONS))
     for name in (
         "enable_memory",
         "reference_my_writing_style",
+        "fast_answers",
+        "suggested_prompts",
         "record_history",
         "adv_web_search",
-        "adv_canvas",
         "adv_chatgpt_voice",
         "adv_library_search",
         "adv_connector_search",
     ):
-        setattr(state, name, normalize_choice(getattr(state, name), TOGGLE_OPTIONS, DEFAULT_TOGGLE))
+        setattr(state, name, normalize_known_option(getattr(state, name), TOGGLE_OPTIONS))
     state.asked = [bool(value) for value in (state.asked + [False] * PROMPT_COUNT)[:PROMPT_COUNT]]
     state.current_index = max(0, min(LAST_INDEX, int(state.current_index)))
     return state
@@ -481,8 +452,8 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         conversation_id = CONVERSATION_ID_PLACEHOLDER
     assistant = (
         f"{state.assistant_name} ({state.assistant_model})"
-        if state.assistant_name
-        else f"AI Name ({state.assistant_model})"
+        if state.assistant_name and state.assistant_model
+        else (state.assistant_name or "AI Name (Model Name)")
     )
 
     custom_instructions = pick_multi_line_value(
@@ -506,58 +477,43 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         "",
         f"USER: {state.user_name or 'User Name'}",
         "",
+        f"MODEL: {state.assistant_model}",
+        f"THINKING EFFORT: {state.intelligence_level}",
+        "",
         "SETTINGS",
         "",
         "GENERAL",
-        f"APPEARANCE: {state.appearance}",
-        f"CONTRAST: {state.contrast}",
-        f"ACCENT COLOR: {state.accent_color}",
-        f"LANGUAGE: {normalize_option(state.language, 'ENGLISH (US)')}",
-        f"HIGHER INTELLIGENCE: {state.higher_intelligence}",
-        f"ENABLE DICTATION: {state.enable_dictation}",
-        "",
-        "INTELLIGENCE",
-        f"MODEL: {state.assistant_model}",
-        f"LEVEL: {state.intelligence_level}",
+        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}",
+        f"ENABLE DICTATION: {format_setting(state.enable_dictation, TOGGLE_OPTIONS)}",
         "",
         "PERSONALIZATION",
-        f"BASE STYLE AND TONE: {state.base_style_tone}",
         "",
-        "CHARACTERISTICS",
-        f"WARM: {state.warm}",
-        f"ENTHUSIASTIC: {state.enthusiastic}",
-        f"HEADERS & LISTS: {state.headers_lists}",
-        f"EMOJI: {state.emoji}",
-        f"FAST ANSWERS: {state.fast_answers}",
-        f"SUGGESTED PROMPTS: {state.suggested_prompts}",
+        "CHATGPT MEMORY",
+        f"ENABLE MEMORY: {format_setting(state.enable_memory, TOGGLE_OPTIONS)}",
         "",
+        "CUSTOM INSTRUCTIONS",
     ]
-    lines.extend(format_multiline_field("CUSTOM INSTRUCTIONS", custom_instructions))
-    lines.extend(
-        [
-            "",
-            f"PET: {state.pet}",
-            "",
-            "ABOUT YOU",
-            f"NICKNAME: {nickname}",
-            f"OCCUPATION: {occupation}",
-        ]
-    )
+    lines.extend(format_multiline_field("CHATGPT CUSTOM INSTRUCTIONS", custom_instructions))
+    lines.extend([f"NICKNAME: {nickname}", f"OCCUPATION: {occupation}"])
     lines.extend(format_multiline_field("MORE ABOUT YOU", more_about))
     lines.extend(
         [
             "",
-            "MEMORY",
-            f"ENABLE MEMORY: {state.enable_memory}",
-            "",
             "WRITING",
-            f"REFERENCE MY WRITING STYLE: {state.reference_my_writing_style}",
+            f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, TOGGLE_OPTIONS)}",
             "",
-            "RECORD MODE",
-            f"REFERENCE RECORD HISTORY: {state.record_history}",
+            "CHATGPT CHARACTERISTICS",
+            f"BASE STYLE AND TONE: {format_setting(state.base_style_tone, BASE_STYLE_OPTIONS)}",
+            f"WARMTH: {format_setting(state.warm, LEVEL_OPTIONS)}",
+            f"ENTHUSIASM: {format_setting(state.enthusiastic, LEVEL_OPTIONS)}",
+            f"HEADERS AND LISTS: {format_setting(state.headers_lists, LEVEL_OPTIONS)}",
+            f"EMOJI: {format_setting(state.emoji, LEVEL_OPTIONS)}",
             "",
-            "ADVANCED",
-            *[f"{label}: {getattr(state, name)}" for name, label in ADVANCED_FIELDS],
+            "ADDITIONAL CHATGPT SETTINGS",
+            f"FAST ANSWERS: {format_setting(state.fast_answers, TOGGLE_OPTIONS)}",
+            f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, TOGGLE_OPTIONS)}",
+            f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
+            *[f"{label}: {format_setting(getattr(state, name), TOGGLE_OPTIONS)}" for name, label in SEARCH_VOICE_FIELDS],
             "",
             f"NOTES: {DRAFT_NOTES}",
             "",
@@ -583,44 +539,28 @@ def format_for_copy(prompt: GeneratedPrompt, include_numbering: bool) -> str:
 
 
 def run_self_tests() -> None:
-    synthetic_conversation_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
-    expected_templates = (
+    synthetic_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
+    assert APP_VERSION == "0.9.0-personal"
+    assert STATE_SCHEMA_VERSION == 7
+    assert STATE_PATH != OFFICIAL_STATE_PATH
+    assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
+    assert CANONICAL_PROMPT_IDS == (1, 2, 14, 30, 31, 35)
+    assert tuple(spec.template for spec in DRAFT_PROMPTS[:-1]) == (
         "What is x?",
         "Could you please explain x in depth?",
         "Could you please provide a timeline of x?",
         "What is the historiography of x?",
         "Could you please provide a timeline of the historiography of x?",
     )
-    assert PROMPT_COUNT == 6
-    assert CANONICAL_PROMPT_IDS == (1, 2, 14, 30, 31, 35)
-    assert tuple(spec.template for spec in DRAFT_PROMPTS[:-1]) == expected_templates
     assert DRAFT_PROMPTS[-1].is_metadata
-    assert DRAFT_PROMPTS[-1].template is None
-    assert STATE_PATH != OFFICIAL_STATE_PATH
-    assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
-    assert STATE_SCHEMA_VERSION == 6
-    assert RunnerState().conversation_id == ""
-    assert "icon_color" not in STATE_STRING_FIELDS
-    assert "icon_color" not in asdict(RunnerState())
-    assert RunnerState().suggested_prompts == DEFAULT_TOGGLE
-    assert RunnerState().reference_my_writing_style == DEFAULT_TOGGLE
-    for value in ("OFF", "ON"):
-        writing_state = RunnerState(reference_my_writing_style=value)
-        writing_lines = build_q35_block(writing_state).splitlines()
-        start = writing_lines.index("MEMORY")
-        assert writing_lines[start:start + 9] == [
-            "MEMORY", "ENABLE MEMORY: OFF", "",
-            "WRITING", f"REFERENCE MY WRITING STYLE: {value}", "",
-            "RECORD MODE", "REFERENCE RECORD HISTORY: OFF", "",
-        ]
-    assert RunnerState().enable_memory == DEFAULT_TOGGLE
-    assert RunnerState().adv_library_search == DEFAULT_TOGGLE
+    assert replace_x_with_topic("index", "TOPIC") == "index"
+    assert replace_x_with_topic("What is x?", r"C:\X") == r"What is C:\X?"
 
     state = RunnerState(
         topic="the Big Bang",
         conversation_title="BIG BANG",
         ai_generated_title="Big Bang Explained",
-        conversation_id=synthetic_conversation_id,
+        conversation_id=synthetic_id,
         adv_library_search="ON",
     )
     prompts = build_prompts(state)
@@ -629,211 +569,130 @@ def run_self_tests() -> None:
     assert prompts[2].text == "Could you please provide a timeline of the Big Bang?"
     assert prompts[3].text == "What is the historiography of the Big Bang?"
     assert "x" not in prompts[4].text
-    assert replace_x_with_topic("index", "TOPIC") == "index"
-    assert replace_x_with_topic("What is x?", r"C:\\X") == r"What is C:\\X?"
+    assert format_for_copy(prompts[2], True).startswith("14. ")
+    assert format_for_copy(prompts[-1], True) == prompts[-1].text
 
-    q35 = prompts[-1].text
-    q35_lines = q35.splitlines()
-    assert q35.startswith("[BIG BANG]\n\nAI-GENERATED TITLE: \"Big Bang Explained\"")
-    q35_nonempty = [line for line in q35_lines if line]
-    title_index = q35_nonempty.index('AI-GENERATED TITLE: "Big Bang Explained"')
-    assert q35_nonempty[title_index + 1] == f"CONVERSATION ID: {synthetic_conversation_id}"
-    assert q35_nonempty[title_index + 2] == f"ASSISTANT: ChatGPT ({DEFAULT_ASSISTANT_MODEL})"
-    assert q35.count(f"NOTES: {DRAFT_NOTES}") == 1
-    assert q35_lines[-1] == TIMESTAMP_PLACEHOLDER
-    assert "DRAFT STATUS" not in q35
-    assert "NONCANONICAL FINAL DRAFT PROMPT" not in q35
-    assert "UNSUBMITTED CANONICAL PROMPTS" not in q35
-    general_index = q35_lines.index("GENERAL")
-    assert q35_lines[general_index + 1 : general_index + 7] == [
-        "APPEARANCE: SYSTEM",
-        "CONTRAST: SYSTEM",
-        "ACCENT COLOR: DEFAULT",
-        "LANGUAGE: ENGLISH (US)",
-        "HIGHER INTELLIGENCE: ON",
+    q35_lines = [line for line in prompts[-1].text.splitlines() if line]
+    assert q35_lines == [
+        "[BIG BANG]",
+        'AI-GENERATED TITLE: "Big Bang Explained"',
+        f"CONVERSATION ID: {synthetic_id}",
+        f"ASSISTANT: ChatGPT ({DEFAULT_ASSISTANT_MODEL})",
+        "DEVELOPER: OpenAI",
+        "USER: John Blattner",
+        f"MODEL: {DEFAULT_ASSISTANT_MODEL}",
+        "THINKING EFFORT: HIGH",
+        "SETTINGS",
+        "GENERAL",
+        "LANGUAGE: ENGLISH",
         "ENABLE DICTATION: OFF",
-    ]
-    assert "ICON COLOR" not in q35
-    assert q35_lines[q35_lines.index("FAST ANSWERS: OFF") + 1] == "SUGGESTED PROMPTS: OFF"
-    assert "ENABLE MEMORY: OFF" in q35_lines
-    assert "REFERENCE SAVED MEMORIES: OFF" not in q35_lines
-    assert "REFERENCE BROWSER MEMORIES: OFF" not in q35_lines
-    assert "REFERENCE CHAT HISTORY: OFF" not in q35_lines
-    assert q35_lines[q35_lines.index("ADVANCED") + 1 : q35_lines.index("ADVANCED") + 6] == [
+        "PERSONALIZATION",
+        "CHATGPT MEMORY",
+        "ENABLE MEMORY: OFF",
+        "CUSTOM INSTRUCTIONS",
+        "CHATGPT CUSTOM INSTRUCTIONS: NONE",
+        "NICKNAME: NONE",
+        "OCCUPATION: NONE",
+        "MORE ABOUT YOU: NONE",
+        "WRITING",
+        "REFERENCE MY WRITING STYLE: OFF",
+        "CHATGPT CHARACTERISTICS",
+        "BASE STYLE AND TONE: DEFAULT",
+        "WARMTH: DEFAULT",
+        "ENTHUSIASM: DEFAULT",
+        "HEADERS AND LISTS: DEFAULT",
+        "EMOJI: DEFAULT",
+        "ADDITIONAL CHATGPT SETTINGS",
+        "FAST ANSWERS: OFF",
+        "SUGGESTED PROMPTS: OFF",
+        "REFERENCE RECORD HISTORY: OFF",
         "WEB SEARCH: OFF",
-        "CANVAS: OFF",
         "CHATGPT VOICE: OFF",
         "LIBRARY SEARCH: ON",
         "CONNECTOR SEARCH: OFF",
+        f"NOTES: {DRAFT_NOTES}",
+        TIMESTAMP_PLACEHOLDER,
     ]
-    assert q35.index("ADVANCED") < q35.index("NOTES:") < q35.index(TIMESTAMP_PLACEHOLDER)
+    for obsolete in ("HIGHER INTELLIGENCE:", "CANVAS:", "INTELLIGENCE\n", "ADVANCED\n",
+                     "APPEARANCE:", "PET:", "HEADERS & LISTS:", "ENGLISH (US)"):
+        assert obsolete not in prompts[-1].text
+    assert build_q35_block(RunnerState()).find(CONVERSATION_ID_PLACEHOLDER) >= 0
+    assert is_canonical_conversation_id(synthetic_id)
+    assert not is_canonical_conversation_id(synthetic_id.upper())
 
-    placeholder_q35 = build_q35_block(RunnerState())
-    assert f"CONVERSATION ID: {CONVERSATION_ID_PLACEHOLDER}" in placeholder_q35
-    assert is_canonical_conversation_id(synthetic_conversation_id)
-    assert not is_canonical_conversation_id(synthetic_conversation_id.upper())
-    assert not is_canonical_conversation_id(f" {synthetic_conversation_id}")
-    invalid_conversation_id = "NOT-A-UUID"
-    invalid_q35 = build_q35_block(RunnerState(conversation_id=invalid_conversation_id))
-    assert f"CONVERSATION ID: {invalid_conversation_id}" in invalid_q35
-    assert not is_canonical_conversation_id(invalid_conversation_id)
+    with tempfile.TemporaryDirectory(prefix="gc-draft-runner-test-") as temporary_dir:
+        state_path = Path(temporary_dir) / "state.json"
+        legacy = {
+            "schema_version": 6,
+            "profile_id": PROFILE_ID,
+            "topic": "synthetic topic",
+            "language": "ENGLISH (US)",
+            "assistant_model": "Unlisted model",
+            "intelligence_level": "Custom effort",
+            "appearance": "DARK",
+            "higher_intelligence": "ON",
+            "adv_canvas": "ON",
+            "icon_color": "PURPLE",
+            "memory_saved": "ON",
+            "custom_instructions_mode": "NONE",
+            "custom_instructions_text": "Retain disabled synthetic text.",
+            "asked": [True, False, True, False, False, False],
+            "current_index": 2,
+        }
+        state_path.write_text(json.dumps(legacy), encoding="utf-8")
+        loaded = RunnerState.load(state_path)
+        assert loaded is not None
+        assert loaded.schema_version == STATE_SCHEMA_VERSION
+        assert loaded.language == "English"
+        assert loaded.assistant_model == "Unlisted model"
+        assert loaded.intelligence_level == "Custom effort"
+        assert not session_selections_supported(loaded)
+        assert loaded.enable_memory == "ON"
+        assert loaded.asked == legacy["asked"] and loaded.current_index == 2
+        assert loaded.custom_instructions_text == legacy["custom_instructions_text"]
+        assert loaded.appearance == "DARK" and loaded.adv_canvas == "ON"
+        assert loaded.extra_state["icon_color"] == "PURPLE"
+        assert loaded.extra_state["memory_saved"] == "ON"
+        assert json.loads(state_path.read_text()) == legacy
+        loaded.save(state_path)
+        saved = json.loads(state_path.read_text())
+        assert saved["schema_version"] == STATE_SCHEMA_VERSION
+        assert saved["language"] == "English"
+        assert saved["assistant_model"] == "Unlisted model"
+        assert saved["intelligence_level"] == "Custom effort"
+        assert saved["icon_color"] == "PURPLE" and saved["memory_saved"] == "ON"
+        assert saved["appearance"] == "DARK" and saved["adv_canvas"] == "ON"
+        assert saved["asked"] == legacy["asked"] and saved["current_index"] == 2
+        assert RunnerState.load(state_path).assistant_model == "Unlisted model"
 
-    invalid_state = RunnerState(
-        conversation_id=invalid_conversation_id,
+        invalid = '{"schema_version":'
+        state_path.write_text(invalid, encoding="utf-8")
+        try:
+            RunnerState.load(state_path)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("Invalid state was silently replaced.")
+        assert state_path.read_text() == invalid
+
+    fake_app = type("FakeDraftApp", (), {})()
+    fake_app.state_data = RunnerState(
+        assistant_model="Unlisted model", intelligence_level="Custom effort",
         current_index=LAST_INDEX,
     )
-    fake_app = type("FakeDraftApp", (), {})()
-    fake_app.state_data = invalid_state
-    fake_app.prompts_cache = build_prompts(invalid_state)
-    warnings: list[tuple[str, str]] = []
-    original_showwarning = messagebox.showwarning
-    messagebox.showwarning = lambda title, text: warnings.append((title, text))
+    fake_app.prompts_cache = build_prompts(fake_app.state_data)
+    warnings = []
+    original_warning = messagebox.showwarning
+    messagebox.showwarning = lambda title, detail: warnings.append((title, detail))
     try:
         App.copy_current(fake_app)
         App.mark_asked_next(fake_app)
     finally:
-        messagebox.showwarning = original_showwarning
+        messagebox.showwarning = original_warning
     assert len(warnings) == 2
-    assert invalid_state.asked[LAST_INDEX] is False
-
-    assert format_for_copy(prompts[2], True).startswith("14. ")
-    assert format_for_copy(prompts[-1], True) == q35
-
-    with tempfile.TemporaryDirectory(prefix="gc-draft-runner-test-") as temporary_dir:
-        state_path = Path(temporary_dir) / "state.json"
-        state.asked = [True, False, True, False, False, False]
-        state.current_index = 2
-        state.save(state_path)
-        loaded = RunnerState.load(state_path)
-        assert loaded is not None
-        assert loaded.profile_id == PROFILE_ID
-        assert loaded.schema_version == STATE_SCHEMA_VERSION
-        assert loaded.asked == state.asked
-        assert loaded.current_index == 2
-        assert loaded.conversation_id == synthetic_conversation_id
-        assert loaded.adv_library_search == "ON"
-        assert len(loaded.asked) == PROMPT_COUNT
-
-        legacy_writing = asdict(state)
-        legacy_writing["schema_version"] = 5
-        legacy_writing.pop("reference_my_writing_style")
-        state_path.write_text(json.dumps(legacy_writing), encoding="utf-8")
-        writing_loaded = RunnerState.load(state_path)
-        assert writing_loaded is not None
-        assert writing_loaded.reference_my_writing_style == "OFF"
-        assert writing_loaded.schema_version == STATE_SCHEMA_VERSION
-        assert json.loads(state_path.read_text()) == legacy_writing
-        expected_state = asdict(writing_loaded)
-        for value in ("ON", "OFF"):
-            writing_loaded.reference_my_writing_style = value
-            writing_loaded.save(state_path)
-            writing_loaded = RunnerState.load(state_path)
-            assert writing_loaded is not None
-            expected_state["reference_my_writing_style"] = value
-            assert asdict(writing_loaded) == expected_state
-
-        legacy_base = {
-            "schema_version": 1,
-            "profile_id": PROFILE_ID,
-            "topic": "preserved topic",
-            "custom_instructions_mode": "NONE",
-            "custom_instructions_text": "Preserve this text.",
-            "occupation_mode": "NONE",
-            "occupation_text": "Preserve this disabled occupation.",
-            "more_about_mode": "NONE",
-            "more_about_text": "Preserve this disabled profile text.",
-            "asked": [True, False, True, False, False, False],
-            "current_index": 2,
-        }
-
-        for legacy_field in LEGACY_MEMORY_FIELDS:
-            state_path.write_text(
-                json.dumps({**legacy_base, legacy_field: "ON"}),
-                encoding="utf-8",
-            )
-            migrated = RunnerState.load(state_path)
-            assert migrated is not None
-            assert migrated.enable_memory == "ON"
-            assert migrated.topic == "preserved topic"
-            assert migrated.custom_instructions_mode == "NONE"
-            assert migrated.custom_instructions_text == "Preserve this text."
-            assert migrated.occupation_text == "Preserve this disabled occupation."
-            assert migrated.more_about_text == "Preserve this disabled profile text."
-            assert migrated.conversation_id == ""
-            assert migrated.adv_library_search == "OFF"
-            assert migrated.asked == legacy_base["asked"]
-            assert migrated.current_index == 2
-
-        state_path.write_text(json.dumps(legacy_base), encoding="utf-8")
-        migrated_off = RunnerState.load(state_path)
-        assert migrated_off is not None
-        assert migrated_off.enable_memory == "OFF"
-
-        state_path.write_text(
-            json.dumps(
-                {
-                    **legacy_base,
-                    "schema_version": 4,
-                    "icon_color": "PURPLE",
-                    "conversation_id": synthetic_conversation_id,
-                    "adv_library_search": "ON",
-                }
-            ),
-            encoding="utf-8",
-        )
-        migrated_schema_4 = RunnerState.load(state_path)
-        assert migrated_schema_4 is not None
-        assert migrated_schema_4.schema_version == STATE_SCHEMA_VERSION
-        assert migrated_schema_4.topic == "preserved topic"
-        assert migrated_schema_4.custom_instructions_text == "Preserve this text."
-        assert migrated_schema_4.occupation_text == "Preserve this disabled occupation."
-        assert migrated_schema_4.more_about_text == "Preserve this disabled profile text."
-        assert migrated_schema_4.conversation_id == synthetic_conversation_id
-        assert migrated_schema_4.adv_library_search == "ON"
-        assert migrated_schema_4.asked == legacy_base["asked"]
-        assert migrated_schema_4.current_index == 2
-        assert "icon_color" not in asdict(migrated_schema_4)
-        migrated_schema_4.save(state_path)
-        migrated_schema_4_payload = json.loads(state_path.read_text(encoding="utf-8"))
-        assert migrated_schema_4_payload["schema_version"] == STATE_SCHEMA_VERSION
-        assert migrated_schema_4_payload["topic"] == "preserved topic"
-        assert migrated_schema_4_payload["conversation_id"] == synthetic_conversation_id
-        assert migrated_schema_4_payload["adv_library_search"] == "ON"
-        assert "icon_color" not in migrated_schema_4_payload
-
-        state_path.write_text(
-            json.dumps(
-                {
-                    **legacy_base,
-                    "enable_memory": "OFF",
-                    "memory_saved": "ON",
-                    "suggested_prompts": "ON",
-                }
-            ),
-            encoding="utf-8",
-        )
-        explicit_current = RunnerState.load(state_path)
-        assert explicit_current is not None
-        assert explicit_current.enable_memory == "OFF"
-        assert explicit_current.suggested_prompts == "ON"
-        explicit_current.save(state_path)
-        saved_payload = json.loads(state_path.read_text(encoding="utf-8"))
-        assert saved_payload["schema_version"] == STATE_SCHEMA_VERSION
-        assert saved_payload["enable_memory"] == "OFF"
-        assert saved_payload["suggested_prompts"] == "ON"
-        assert saved_payload["conversation_id"] == ""
-        assert saved_payload["adv_library_search"] == "OFF"
-        assert "icon_color" not in saved_payload
-        assert all(field not in saved_payload for field in LEGACY_MEMORY_FIELDS)
-
-        state_path.write_text(
-            json.dumps({"profile_id": "different-profile", "asked": [True] * 35}),
-            encoding="utf-8",
-        )
-        mismatched = RunnerState.load(state_path)
-        assert mismatched is not None
-        assert mismatched.asked == [False] * PROMPT_COUNT
-        assert mismatched.current_index == 0
+    assert not fake_app.state_data.asked[LAST_INDEX]
+    assert fake_app.state_data.assistant_model == "Unlisted model"
+    assert fake_app.state_data.intelligence_level == "Custom effort"
 
     try:
         RunnerState().save(OFFICIAL_STATE_PATH)
@@ -1011,33 +870,16 @@ class App(tk.Tk):
         self._field(identity_row, 0, "User", self.vars["user_name"], col=1)
         row += 1
 
+        self._radio_group(self.left, row, "MODEL", self.vars["assistant_model"], ASSISTANT_MODEL_OPTIONS, per_row=2)
+        row += 1
+        self._radio_group(self.left, row, "THINKING EFFORT", self.vars["intelligence_level"], INTELLIGENCE_LEVEL_OPTIONS, per_row=3)
+        row += 1
+
         self._section_header(self.left, row, "SETTINGS")
         row += 1
         self._section_header(self.left, row, "GENERAL")
         row += 1
-        self._radio_group(self.left, row, "APPEARANCE", self.vars["appearance"], APPEARANCE_OPTIONS, per_row=3)
-        row += 1
-        self._radio_group(self.left, row, "CONTRAST", self.vars["contrast"], CONTRAST_OPTIONS, per_row=3)
-        row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "ACCENT COLOR",
-            self.vars["accent_color"],
-            ACCENT_COLOR_OPTIONS,
-            per_row=3,
-        )
-        row += 1
         self._radio_group(self.left, row, "LANGUAGE", self.vars["language"], LANGUAGE_OPTIONS, per_row=2)
-        row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "HIGHER INTELLIGENCE",
-            self.vars["higher_intelligence"],
-            TOGGLE_OPTIONS,
-            per_row=2,
-        )
         row += 1
         self._radio_group(
             self.left,
@@ -1049,81 +891,29 @@ class App(tk.Tk):
         )
         row += 1
 
-        self._section_header(self.left, row, "INTELLIGENCE")
-        row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "MODEL",
-            self.vars["assistant_model"],
-            ASSISTANT_MODEL_OPTIONS,
-            per_row=2,
-        )
-        row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "LEVEL",
-            self.vars["intelligence_level"],
-            INTELLIGENCE_LEVEL_OPTIONS,
-            per_row=3,
-        )
-        row += 1
-
         self._section_header(self.left, row, "PERSONALIZATION")
         row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "BASE STYLE AND TONE",
-            self.vars["base_style_tone"],
-            BASE_STYLE_OPTIONS,
-            per_row=4,
-        )
-        row += 1
-
-        self._section_header(self.left, row, "CHARACTERISTICS")
-        row += 1
-        for field_name, label in (
-            ("warm", "WARM"),
-            ("enthusiastic", "ENTHUSIASTIC"),
-            ("headers_lists", "HEADERS & LISTS"),
-            ("emoji", "EMOJI"),
-        ):
-            self._radio_group(self.left, row, label, self.vars[field_name], LEVEL_OPTIONS, per_row=3)
-            row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "FAST ANSWERS",
-            self.vars["fast_answers"],
-            TOGGLE_OPTIONS,
-            per_row=2,
-        )
+        self._section_header(self.left, row, "CHATGPT MEMORY")
         row += 1
         self._radio_group(
             self.left,
             row,
-            "SUGGESTED PROMPTS",
-            self.vars["suggested_prompts"],
+            "ENABLE MEMORY",
+            self.vars["enable_memory"],
             TOGGLE_OPTIONS,
             per_row=2,
         )
         row += 1
 
+        self._section_header(self.left, row, "CUSTOM INSTRUCTIONS")
+        row += 1
         self.custom_instructions_text = self._radio_with_text(
             self.left,
             row,
-            "CUSTOM INSTRUCTIONS",
+            "CHATGPT CUSTOM INSTRUCTIONS",
             self.vars["custom_instructions_mode"],
             self.state_data.custom_instructions_text,
         )
-        row += 1
-
-        self._radio_group(self.left, row, "PET", self.vars["pet"], PET_OPTIONS, per_row=3)
-        row += 1
-
-        self._section_header(self.left, row, "ABOUT YOU")
         row += 1
         self.nickname_entry = self._radio_with_entry(
             self.left,
@@ -1150,18 +940,6 @@ class App(tk.Tk):
         )
         row += 1
 
-        self._section_header(self.left, row, "MEMORY")
-        row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "ENABLE MEMORY",
-            self.vars["enable_memory"],
-            TOGGLE_OPTIONS,
-            per_row=2,
-        )
-        row += 1
-
         self._section_header(self.left, row, "WRITING")
         row += 1
         self._radio_group(
@@ -1170,21 +948,27 @@ class App(tk.Tk):
         )
         row += 1
 
-        self._section_header(self.left, row, "RECORD MODE")
+        self._section_header(self.left, row, "CHATGPT CHARACTERISTICS")
         row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "REFERENCE RECORD HISTORY",
-            self.vars["record_history"],
-            TOGGLE_OPTIONS,
-            per_row=2,
-        )
+        self._radio_group(self.left, row, "BASE STYLE AND TONE", self.vars["base_style_tone"], BASE_STYLE_OPTIONS, per_row=4)
         row += 1
+        for field_name, label in (
+            ("warm", "WARMTH"),
+            ("enthusiastic", "ENTHUSIASM"),
+            ("headers_lists", "HEADERS AND LISTS"),
+            ("emoji", "EMOJI"),
+        ):
+            self._radio_group(self.left, row, label, self.vars[field_name], LEVEL_OPTIONS, per_row=3)
+            row += 1
 
-        self._section_header(self.left, row, "ADVANCED")
+        self._section_header(self.left, row, "ADDITIONAL CHATGPT SETTINGS")
         row += 1
-        for field_name, label in ADVANCED_FIELDS:
+        for field_name, label in (
+            ("fast_answers", "FAST ANSWERS"),
+            ("suggested_prompts", "SUGGESTED PROMPTS"),
+            ("record_history", "REFERENCE RECORD HISTORY"),
+            *SEARCH_VOICE_FIELDS,
+        ):
             self._radio_group(self.left, row, label, self.vars[field_name], TOGGLE_OPTIONS, per_row=2)
             row += 1
 
@@ -1596,6 +1380,12 @@ class App(tk.Tk):
 
     def copy_current(self) -> None:
         prompt = self.prompts_cache[self.state_data.current_index]
+        if prompt.is_metadata and not session_selections_supported(self.state_data):
+            messagebox.showwarning(
+                "Select Model and Thinking Effort",
+                "Prompt #35 was not copied. Select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+            )
+            return
         conversation_id = self.state_data.conversation_id
         if prompt.is_metadata and conversation_id and not is_canonical_conversation_id(conversation_id):
             messagebox.showwarning(
@@ -1615,6 +1405,12 @@ class App(tk.Tk):
 
     def mark_asked_next(self) -> None:
         current_prompt = self.prompts_cache[self.state_data.current_index]
+        if current_prompt.is_metadata and not session_selections_supported(self.state_data):
+            messagebox.showwarning(
+                "Select Model and Thinking Effort",
+                "Prompt #35 cannot be marked complete until you select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+            )
+            return
         conversation_id = self.state_data.conversation_id
         if current_prompt.is_metadata and conversation_id and not is_canonical_conversation_id(conversation_id):
             messagebox.showwarning(
@@ -1729,11 +1525,12 @@ def walk_widgets(widget: tk.Misc):
 
 def run_ui_smoke_checks(app: App) -> None:
     widgets = tuple(walk_widgets(app))
-    label_texts = {
+    label_order = [
         str(widget.cget("text"))
-        for widget in widgets
+        for widget in walk_widgets(app.left)
         if isinstance(widget, ttk.Label)
-    }
+    ]
+    label_texts = set(label_order)
     assert not any(isinstance(widget, ttk.Combobox) for widget in widgets), (
         "Official-parity interface must not contain dropdown choice fields"
     )
@@ -1754,13 +1551,25 @@ def run_ui_smoke_checks(app: App) -> None:
     assert app.conversation_id_status_lbl.cget("text") == (
         "Required before final use; Prompt #35 will show a nonfinal placeholder."
     )
-    assert "SUGGESTED PROMPTS" in label_texts
-    assert "ENABLE MEMORY" in label_texts
-    assert "WRITING" in label_texts
-    assert "REFERENCE MY WRITING STYLE" in label_texts
+    expected_order = (
+        "MODEL", "THINKING EFFORT", "SETTINGS", "GENERAL", "LANGUAGE",
+        "ENABLE DICTATION", "PERSONALIZATION", "CHATGPT MEMORY", "ENABLE MEMORY",
+        "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS", "NICKNAME", "OCCUPATION",
+        "MORE ABOUT YOU", "WRITING", "REFERENCE MY WRITING STYLE",
+        "CHATGPT CHARACTERISTICS", "BASE STYLE AND TONE", "WARMTH", "ENTHUSIASM",
+        "HEADERS AND LISTS", "EMOJI", "ADDITIONAL CHATGPT SETTINGS", "FAST ANSWERS",
+        "SUGGESTED PROMPTS", "REFERENCE RECORD HISTORY", "WEB SEARCH", "CHATGPT VOICE",
+        "LIBRARY SEARCH", "CONNECTOR SEARCH",
+    )
+    assert all(label in label_texts for label in expected_order)
+    assert [label_order.index(label) for label in expected_order] == sorted(
+        label_order.index(label) for label in expected_order
+    )
+    assert app.vars["language"].get() == "English"
     assert app.vars["reference_my_writing_style"].get() == "OFF"
-    assert "ICON COLOR" not in label_texts
-    assert "LIBRARY SEARCH" in label_texts
+    assert not ({"ICON COLOR", "APPEARANCE", "PET", "HIGHER INTELLIGENCE", "INTELLIGENCE",
+                 "LEVEL", "CHARACTERISTICS", "MEMORY", "RECORD MODE", "ADVANCED", "CANVAS"}
+                & label_texts)
     assert "REFERENCE SAVED MEMORIES" not in label_texts
     assert "REFERENCE BROWSER MEMORIES" not in label_texts
     assert "REFERENCE CHAT HISTORY" not in label_texts
@@ -1781,6 +1590,19 @@ def run_ui_smoke_checks(app: App) -> None:
     assert len(copied) == 2
     assert all("\nTIMESTAMP: " in text and f"NOTES: {DRAFT_NOTES}" in text for text in copied)
     assert app.content_text.get("1.0", "end-1c") == preview
+
+    app.vars["assistant_model"].set("Unlisted model")
+    app.vars["intelligence_level"].set("Custom effort")
+    assert app.state_data.assistant_model == "Unlisted model"
+    assert app.state_data.intelligence_level == "Custom effort"
+    for variable in (app.vars["assistant_model"], app.vars["intelligence_level"]):
+        related = [widget for widget in widgets if isinstance(widget, ttk.Radiobutton)
+                   and str(widget.cget("variable")) == str(variable)]
+        assert related and not any(widget.instate(("selected",)) for widget in related)
+    with patch.object(app, "clipboard_clear") as clear, patch.object(messagebox, "showwarning") as warning:
+        copy_button.invoke()
+    clear.assert_not_called()
+    warning.assert_called_once()
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:
@@ -1808,7 +1630,7 @@ def main(argv: list[str] | None = None) -> int:
 
     try:
         app = App(persist=not args.ui_smoke_test)
-    except (tk.TclError, ValueError) as error:
+    except (tk.TclError, ValueError, OSError) as error:
         print(f"[GC DRAFT RUNNER] Launch failed: {error}", file=sys.stderr)
         return 3
 

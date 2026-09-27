@@ -82,7 +82,7 @@ Prompt #35 must include:
 5. `ASSISTANT: ...`
 6. `DEVELOPER: ...`
 7. `USER: ...`
-8. Settings and personalization details, when applicable. Current ChatGPT `ADVANCED` settings use the exact order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`; `LIBRARY SEARCH` is a manually recorded setting and defaults to `OFF`.
+8. Settings and personalization details, when applicable. Runner 3.1.0 records composer `MODEL` and `THINKING EFFORT` before `SETTINGS`; `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` follows `CHATGPT MEMORY`, `CUSTOM INSTRUCTIONS`, `WRITING`, `CHATGPT CHARACTERISTICS`, and `ADDITIONAL CHATGPT SETTINGS`, with exact fields and order in `GC_GUIDELINES.md`. Higher Intelligence and Canvas are omitted as absent from the observed Plus interface. Appearance, Pets, and Account are excluded by scope. Record actual selections; Runner presets are not product defaults. Preserve the 3.0.0 radio-button and text-entry interface conventions. Migrate English (US) to English. Retain unsupported model/effort values without a selected radio and require an explicit supported selection before copying or marking Prompt #35. Preserve unfamiliar and legacy state values. The active Runner has no Local Ollama interface; historical Local Ollama rules remain unchanged. John Blattner accepted the 3.1.0 source interface on September 26, 2026 after running it and supplying review screenshots. Source acceptance does not authorize building or installation.
 9. Terminal timestamp line with required timestamp fields:
    - Human-readable local date-time in Eastern Time (America/New_York) with time-zone abbreviation and UTC offset
    - RFC 2822 with numeric UTC offset

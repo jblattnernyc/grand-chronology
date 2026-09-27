@@ -6,6 +6,24 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.9.0-personal] - 2026-09-27
+
+### Changed
+
+- Aligned the radio-button settings groups and Prompt #35 labels and order with the owner-accepted Grand Chronology Runner 3.1.0 form. Moved Model and Thinking Effort before Settings; General now records Language and Enable Dictation; Personalization follows ChatGPT Memory, Custom Instructions, Writing, ChatGPT Characteristics, and Additional ChatGPT Settings.
+- Replaced `English (US)` with `English` in the current language choices. Removed obsolete Higher Intelligence and Canvas controls and excluded Appearance and Pets from the current Prompt #35 form. Retained the six canonical draft prompt identifiers, fixed draft Notes immediately before the timestamp, two-column layout, original None/Custom text controls, and copy-time timestamp behavior.
+
+### State and validation
+
+- Advanced personal state to schema 7. Older `English (US)` values migrate to `English`; unsupported saved model and thinking-effort values remain unchanged, show no selected radio, and block Prompt #35 copying or completion until a supported selection is made. Retired settings and unfamiliar keys remain in saved state without appearing in the current form. Malformed state stops startup without overwriting the file.
+- Synthetic embedded self-tests, 14 focused unit tests, and the non-persisting macOS Tk interface smoke test passed. These checks used temporary state or `persist=False`; no personal state file was read or modified.
+- Updated derivation provenance to Runner 3.1.0 source SHA-256 `06a99452eb8e50409a22db82fc6d6accfd3c0bcf7ac1e4c70e509cf096906482`. The Draft Runner remains a private, nonofficial, unpackaged script with no external-service operation; no official Runner source was changed.
+
+### Owner acceptance
+
+- On September 27, 2026, John Blattner independently ran the source GUI and explicitly accepted its interface. He confirmed the revised settings order and fixed draft Notes placement in a copied Prompt #35 example. Its Eastern, RFC 2822, UTC, and Unix timestamp fields are internally consistent. The example contains placeholder title and conversation-ID values and is not an official session record. Personal setting text was not copied into this changelog.
+- No Draft Runner package or installation, Git operation, or archival accession is implied by source acceptance.
+
 ## [0.8.0-personal] - 2026-09-24
 
 ### Changed

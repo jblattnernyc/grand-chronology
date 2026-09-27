@@ -171,7 +171,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Version `0.8.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. It follows Runner 3.0.0 Prompt #35 behavior, including a freshly generated complete timestamp on each copy with no timestamp persistence, a manually transcribed Conversation ID, no Icon Color field, default-off Library Search, and Writing between Memory and Record mode with default-off Reference my writing style, but retains a separate personal state file and draft-only classification. Existing schema-1 through schema-5 state remains readable and saves as schema 6; a missing Writing setting defaults to Off, and a legacy `icon_color` value is ignored and omitted on the next personal-state save. The program does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+Version `0.9.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering them. Its settings radio groups and Prompt #35 metadata follow the accepted Runner 3.1.0 order, with the fixed draft Notes field before the copy-time timestamp. It retains a separate personal state file and draft-only classification. Personal state schema 7 reads earlier states, migrates `English (US)` to `English`, preserves retired and unfamiliar values, and retains unsupported saved model or thinking-effort values until an explicit supported choice is made. The tool remains unpackaged and does not access ChatGPT, a browser, ChatGPT Library, account data, files, or any external service. See the [Draft Runner README](GC%20APPS/GC%20RUNNER/docs/GC%20DRAFT%20RUNNER/README.md) for the exact field order and migration rules.
 
 Launch it with the managed Python runtime:
 
@@ -227,16 +227,25 @@ Prompt #35 must include the required metadata block. At minimum, it must preserv
 - `ASSISTANT: ...`
 - `DEVELOPER: ...`
 - `USER: ...`
-- Settings details when applicable, including the current `GENERAL` subsection (`APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`), `INTELLIGENCE` subsection (defaulting to `GPT-5.6 Sol` and `HIGH`), and exact `ADVANCED` order (`WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`)
-- Personalization details when applicable, including the current `PET` field between Custom Instructions and About You, and `WRITING` between Memory and Record mode
+- Composer Model and Thinking effort, followed by General and Personalization settings as specified below
 - Terminal timestamp line
 - Closing summary request phrase
 
-Beginning with Grand Chronology Runner version `2.10.0`, `ICON COLOR` is no longer a current official Runner field because OpenAI removed the setting from General settings in the ChatGPT web interface. Existing archived transcripts and historical Runner records that contain it remain unchanged.
+The owner-approved Runner `3.1.0` source revision (September 26, 2026) updates the standard ChatGPT Plus form using the September 25 account-interface evidence and the approved field selections. John Blattner accepted the Runner 3.1.0 source interface on September 26, 2026 after running gc_runner.py and supplying three review screenshots. The Runner 3.1.0 macOS bundle was built and validated on September 26, 2026, and the verified application was installed on September 27, 2026. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` contains these groups, in order:
 
-Beginning with Grand Chronology Runner version `2.11.0`, Writing contains `REFERENCE MY WRITING STYLE`, defaulting to `OFF`. The Runner records the selected `OFF` or `ON` value in Prompt #35. Older saved states default the missing field to Off; subsequent saves retain the selection and Hard reset restores Off. This is a manual metadata record and does not read or change ChatGPT settings.
+1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+3. `WRITING`: `REFERENCE MY WRITING STYLE`.
+4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
 
-`LIBRARY SEARCH` defaults to `OFF` and is only a manual record of the setting observed for the session. The Runner does not access or configure ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
+Runner 3.1.0 preserves the accepted 3.0.0 interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+
+All values are manually recorded. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+
+Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+
+The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a profile selector or local-runtime workflow to the Runner. The dated semantic-contract release remains unchanged. The September 8 semantic contract's General/Advanced ordering is a historical baseline; a separately authorized successor should incorporate this revision.
 
 An approved local Ollama session may omit `AI-GENERATED TITLE` only when the metadata block includes `SESSION PROFILE: LOCAL_OLLAMA`. A ChatGPT `CONVERSATION ID` does not apply to Local Ollama. This exception does not waive any other identity, settings, timestamp, or summary-request requirement. Existing preserved local Ollama sessions created before the explicit profile field may remain recognizable through their unambiguous local runtime metadata.
 

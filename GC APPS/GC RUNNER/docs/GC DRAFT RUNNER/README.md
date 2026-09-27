@@ -8,14 +8,16 @@ The owner designates this directory as an active private application within `GC 
 
 ## Provenance
 
-- Personal tool version: `0.8.0-personal`
-- Current derivation and interface-parity revision date: `2026-09-24`
-- Current parity source: `Grand Chronology Runner v3.0.0`
+- Personal tool version: `0.9.0-personal`
+- Current derivation and interface-parity revision date: `2026-09-27`
+- Current parity source: `Grand Chronology Runner v3.1.0`
 - Official source: `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
-- Official source SHA-256 at derivation: `2cc93cbc35a7d816d5067fc7b5fe74fac4d8da84bdc539a4dc15d8025e54c912`
+- Official source SHA-256 at derivation: `06a99452eb8e50409a22db82fc6d6accfd3c0bcf7ac1e4c70e509cf096906482`
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 The personal script is self-contained and does not import the official Runner at runtime.
+
+On September 27, 2026, John Blattner ran `gc_draft_runner.py` and accepted the `0.9.0-personal` source interface. He confirmed the current settings order and the fixed draft Notes before the timestamp in a copied Prompt #35 example. The example's four timestamp representations agree to the second. Its title and conversation ID remain placeholders, so it is a review example rather than an archival-ready session record. Personal Custom Instructions and profile values from that example are not reproduced here. This source acceptance does not establish a packaging or installation workflow.
 
 ## Interface
 
@@ -35,6 +37,8 @@ Version `0.7.0-personal` matches Runner v2.11.0 by adding **Writing** between **
 
 Version `0.8.0-personal` matches Runner v3.0.0 by generating the complete timestamp line on every Prompt #35 Copy action. It retains personal state schema 6, the six-prompt profile, fixed draft Notes, and current model options.
 
+Version `0.9.0-personal` aligns the settings radio groups and Prompt #35 metadata with the owner-accepted Runner v3.1.0 form. It retains the six-prompt profile, fixed draft Notes, two-column layout, None/Custom controls, and copy-time timestamp behavior. The separate personal state advances to schema 7 with lossless handling of retired and unfamiliar values.
+
 Because this tool is launched as an unpackaged Python script, the macOS application menu may display `python`, and native colors may differ from the packaged official application. No application packaging or hard-coded replacement theme is used.
 
 ## Selected Draft Profile
@@ -52,11 +56,18 @@ The interface displays and optionally copies the original canonical identifiers 
 
 ## Prompt #35
 
-Prompt #35 retains the current GPT-5.6 identity, settings, personalization, and canonical timestamp format. `CONVERSATION ID` appears immediately after `AI-GENERATED TITLE`. If the field is blank, the generated block uses the clear nonfinal placeholder `(ENTER FULL CHATGPT CONVERSATION UUID HERE)`. A nonempty supplied value must use the exact lowercase, hyphenated 8-4-4-4-12 UUID representation before Prompt #35 can be copied or marked complete; the program preserves the supplied text and never silently rewrites it.
+Prompt #35 retains the current identity and canonical timestamp format. `CONVERSATION ID` appears immediately after `AI-GENERATED TITLE`. If the field is blank, the generated block uses the clear nonfinal placeholder `(ENTER FULL CHATGPT CONVERSATION UUID HERE)`. A nonempty supplied value must use the exact lowercase, hyphenated 8-4-4-4-12 UUID representation before Prompt #35 can be copied or marked complete; the program preserves the supplied text and never silently rewrites it.
 
-The General settings appear in the exact order `APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`. The settings block also includes `SUGGESTED PROMPTS` immediately after `FAST ANSWERS`, a single `ENABLE MEMORY` line in place of the deprecated saved-memory, browser-memory, and chat-history lines, and the exact Advanced order `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF` and is only a manually selected metadata record. The tool does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or an external service.
+`MODEL` and `THINKING EFFORT` follow the identity fields, before `SETTINGS`. The current form uses this order:
 
-The `WRITING` section appears between `MEMORY` and `RECORD MODE`, with the single field `REFERENCE MY WRITING STYLE: OFF` or `ON`. This is a manually selected metadata record only; it does not read or change ChatGPT settings.
+1. `GENERAL`: `LANGUAGE`, `ENABLE DICTATION`.
+2. `PERSONALIZATION` → `CHATGPT MEMORY`: `ENABLE MEMORY`.
+3. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+4. `WRITING`: `REFERENCE MY WRITING STYLE`.
+5. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+6. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+
+The fixed draft Notes line follows those settings and precedes the timestamp. Appearance and Pets are omitted from this Prompt #35 form by scope; Higher Intelligence and Canvas are absent from the observed Plus interface. Retired controls and headings are not emitted as `OFF`. All settings are manually selected metadata; the Draft Runner does not read or change ChatGPT settings, use a browser or external service, or access ChatGPT Library or account data.
 
 Prompt #35 automatically adds one fixed Notes field:
 
@@ -94,9 +105,7 @@ Run the Tkinter construction smoke test without saving personal state:
 /Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py" --ui-smoke-test
 ```
 
-The embedded tests verify Conversation ID placement, placeholder behavior, exact validation, state persistence, schema-1 memory migration, explicit current-value precedence, nondestructive schema-4 migration with the retired `icon_color` key, default-off migration for older state without Library Search, removal of retired and deprecated keys on the next save, preservation of draft progress and custom values, and exact Prompt #35 General and Advanced-setting order. The graphical-interface smoke test also confirms that the settings use radio-button groups rather than dropdown menus, that all six canonical navigation buttons are present, that **Conversation ID**, **Suggested Prompts**, **Enable Memory**, and **Library Search** are displayed, that **Icon Color** and the deprecated memory controls are absent, and that default conditional fields are disabled.
-
-Writing regression checks cover OFF/ON metadata values and exact placement, schema-5 migration, preservation of unrelated state, and save/load round trips. The interface smoke test also checks the Writing heading, control, and default.
+The embedded tests verify all six canonical identifiers and prompt texts, exact revised Prompt #35 field order and Notes placement, Conversation ID handling, synthetic schema-6 migration, retention of retired and unfamiliar values, English (US) migration, and unsupported model/effort refusal. The graphical-interface smoke test verifies radio groups, all six navigation buttons, the current label order, absence of retired controls, conditional text fields, copy-time timestamps, and unselected radios for unsupported saved session values. It never loads or saves personal state.
 
 Run the focused timestamp regressions from this directory:
 
@@ -126,7 +135,7 @@ The tool refuses to use the official Runner state file:
 
 If the personal state cannot be saved because of a filesystem error, the interface displays a controlled warning and leaves the official Runner state untouched. The personal and official state files are never shared automatically.
 
-Version `0.8.0-personal` retains personal state schema 6. Existing schema-1 through schema-5 state remains readable. Older states without `reference_my_writing_style` default to `OFF`; the selected value persists across restarts, Reset progress retains it, and Hard reset restores Off. A legacy schema-4 `icon_color` value is ignored without affecting unrelated state and is omitted on the next personal-state save. `conversation_id` defaults to blank and `adv_library_search` defaults to `OFF` when the applicable field is absent; no identifier is inferred, generated, reconstructed, or backfilled. An explicit `enable_memory` value still takes precedence during legacy memory migration. Otherwise, any enabled legacy `memory_saved`, `memory_browser`, or `memory_chat` value migrates to `enable_memory: ON`; if all three values were off or absent, the current setting defaults to `OFF`. The next personal-state save writes only the current schema and omits retired and deprecated keys. Topic, progress, navigation position, custom-field modes, and saved custom text are preserved.
+Version `0.9.0-personal` uses personal state schema 7 and reads earlier personal schemas. Existing topic, six-prompt progress, navigation position, custom-field modes, and saved custom text remain. Saved `English (US)` becomes `English`, emitted as `ENGLISH`; unknown language values remain unchanged. Unsupported saved model and thinking-effort values remain exact, show no selected radio, and block copying or marking Prompt #35 until a supported value is chosen. Other prompts and navigation remain available. Retired settings such as Appearance, Pets, Higher Intelligence, and Canvas, as well as unfamiliar keys, are retained in saved state but omitted from the current form and Prompt #35. Legacy memory fields are retained; if `enable_memory` is absent, any legacy memory value of `ON` migrates the current setting to `ON`, while an explicit `enable_memory` value takes precedence. Missing current fields retain their defined presets; the program does not treat those presets as universal product defaults. Invalid state stops startup without replacing the file. Reset progress retains settings; Hard reset intentionally restores personal defaults.
 
 ## Archival Classification
 

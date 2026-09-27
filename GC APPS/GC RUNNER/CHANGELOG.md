@@ -6,6 +6,39 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-09-26
+
+Status: source interface accepted by John Blattner on September 26, 2026 after running gc_runner.py and reviewing its appearance. Three owner-supplied screenshots document the visual review. The macOS application bundle was built and validated under separate authorization, then installed and verified on September 27, 2026. No DMG was created.
+
+### Changed
+
+- Applied the owner-approved Prompt #35 schema change within version 3. Composer MODEL and THINKING EFFORT precede SETTINGS; GENERAL contains LANGUAGE and ENABLE DICTATION. PERSONALIZATION follows CHATGPT MEMORY, CUSTOM INSTRUCTIONS, WRITING, CHATGPT CHARACTERISTICS, and ADDITIONAL CHATGPT SETTINGS.
+- Renamed WARM, ENTHUSIASTIC, and HEADERS & LISTS to WARMTH, ENTHUSIASM, and HEADERS AND LISTS; instruction text uses CHATGPT CUSTOM INSTRUCTIONS. This is a breaking metadata-label/order change explicitly approved by the owner.
+- Restored the accepted 3.0.0 radio-button controls, original None/Custom text layout, two-column presentation, and existing navigation/help conventions. Removed the attempted revision's editable dropdowns, added explanatory paragraph, and local-runtime profile interface.
+- Omitted unavailable Higher Intelligence and Canvas controls. Appearance and Pets are excluded by scope; Account remains excluded. Retained the fixed prompt sequence, identity requirements, copy-time timestamp, and closing summary request.
+
+### Compatibility and validation
+
+- Explicitly migrate English (US) to English. Retain unsupported saved model/effort values without selecting a radio; Copy and Mark asked for #35 require an explicit supported selection. Other prompts and navigation remain usable.
+- Preserve retired fields, unknown JSON keys, and inert legacy profile/runtime data. Normalize recognized setting spellings only. Preserve current-memory precedence and original legacy memory keys. Invalid state stops loading before autosave.
+- Added synthetic migration, field-order, UI, and old/new Verifier interoperability tests. Development and preview use isolated synthetic state.
+- The unaccepted attempted 4.0.0 source and its reports, including its original changelog entry, were preserved in the authorized workspace before corrective edits. It is not an accepted release.
+- Updated active documentation and source-derived release metadata for 3.1.0 (`com.johnblattner.grandchronology.v3_1`). The dated semantic contract remains historical; a successor requires separate authorization.
+
+### Built application validation — September 26, 2026
+
+- Built the accepted 3.1.0 source with an exact copy of the existing builder in isolated temporary storage, preserving the earlier 3.0.0 build. Retained the new application at `GC RUNNER BUILDER/dist/Grand Chronology Runner v3.1.0.app`.
+- Verified `CFBundleShortVersionString` and `CFBundleVersion` as `3.1.0`, bundle identifier `com.johnblattner.grandchronology.v3_1`, and exact embedded-code correspondence to the accepted source. The staged and retained bundle file trees matched byte for byte.
+- A temporary QA bundle with a state-redirection test hook exercised the packaged executable and real Tk interface using synthetic state and a mocked clipboard. Prompt #35 copy, timestamp generation, and progress persistence passed. The test hook is not part of the retained release bundle.
+- Strict signature verification passed on the staging bundle and a clean temporary copy of the retained bundle. File Provider extended attributes attached to the retained workspace copy cause strict verification at that path to fail. At that build checkpoint, installation remained a separate decision.
+- Build evidence and complete validation results are in the authorized project workspace. At the build-validation checkpoint, no DMG had been created or application installed.
+
+### Authorized installation validation — September 27, 2026
+
+- Verified that `/Applications/Grand Chronology Runner.app` was the strictly signed 3.0.0 application before replacement. Preserved a byte-verified 3.0.0 recovery copy in the active Runner builder's `dist` directory and checked that a clean copy passed strict signature verification.
+- Installed from a clean, strictly verified copy of the validated 3.1.0 bundle. Confirmed installed version `3.1.0`, bundle identifier `com.johnblattner.grandchronology.v3_1`, byte-for-byte agreement of all bundle files and symlinks with the validated build, and a passing strict signature check in `/Applications`.
+- Registered the installed bundle with macOS Launch Services. The application was not launched, so the personal Runner state was not read or modified by this installation workflow. Installation evidence and the recovery location are recorded in the authorized workspace. No DMG or Git operation was performed.
+
 ## [3.0.0] - 2026-09-24
 
 ### Changed

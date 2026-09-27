@@ -171,21 +171,44 @@ DEVELOPER: Name of organization behind AI model
 
 USER: User Name
 
+MODEL: Actual composer model selection
+THINKING EFFORT: Actual composer effort selection
+
 SETTINGS
 
 GENERAL
-APPEARANCE: Appearance setting
-CONTRAST: Contrast setting
-ACCENT COLOR: Accent color setting
-LANGUAGE: Language setting
-HIGHER INTELLIGENCE: Higher intelligence setting
-ENABLE DICTATION: Enable dictation setting
+LANGUAGE: Actual language selection
+ENABLE DICTATION: OFF or ON
 
-INTELLIGENCE
-MODEL: Model selection
-LEVEL: Intelligence level
+PERSONALIZATION
 
-[ADDITIONAL SETTINGS, PERSONALIZATION OPTIONS, AND FEATURES SPECIFIC TO THE CONVERSATION MAY BE LISTED HERE WHEN APPLICABLE]
+CHATGPT MEMORY
+ENABLE MEMORY: OFF or ON
+
+CUSTOM INSTRUCTIONS
+CHATGPT CUSTOM INSTRUCTIONS: Text or NONE
+NICKNAME: Text or NONE
+OCCUPATION: Text or NONE
+MORE ABOUT YOU: Text or NONE
+
+WRITING
+REFERENCE MY WRITING STYLE: OFF or ON
+
+CHATGPT CHARACTERISTICS
+BASE STYLE AND TONE: Actual selection
+WARMTH: Actual selection
+ENTHUSIASM: Actual selection
+HEADERS AND LISTS: Actual selection
+EMOJI: Actual selection
+
+ADDITIONAL CHATGPT SETTINGS
+FAST ANSWERS: OFF or ON
+SUGGESTED PROMPTS: OFF or ON
+REFERENCE RECORD HISTORY: OFF or ON
+WEB SEARCH: OFF or ON
+CHATGPT VOICE: OFF or ON
+LIBRARY SEARCH: OFF or ON
+CONNECTOR SEARCH: OFF or ON
 
 [OPTIONAL AND EXTRA INFORMATION MAY BE PLACED HERE WHEN APPLICABLE]
 
@@ -253,52 +276,41 @@ DEVELOPER: OpenAI
 
 USER: John Blattner
 
+MODEL: GPT-5.6 Sol
+THINKING EFFORT: HIGH
+
 SETTINGS
 
 GENERAL
-APPEARANCE: SYSTEM
-CONTRAST: SYSTEM
-ACCENT COLOR: DEFAULT
-LANGUAGE: ENGLISH (US)
-HIGHER INTELLIGENCE: ON
+LANGUAGE: ENGLISH
 ENABLE DICTATION: OFF
 
-INTELLIGENCE
-MODEL: GPT-5.6 Sol
-LEVEL: HIGH
-
 PERSONALIZATION
-BASE STYLE AND TONE: PROFESSIONAL
 
-CHARACTERISTICS
-WARM: LESS
-ENTHUSIASTIC: LESS
-HEADERS & LISTS: MORE
-EMOJI: LESS
-FAST ANSWERS: OFF
-SUGGESTED PROMPTS: OFF
+CHATGPT MEMORY
+ENABLE MEMORY: OFF
 
-CUSTOM INSTRUCTIONS: NONE
-
-PET: DEFAULT
-
-ABOUT YOU
+CUSTOM INSTRUCTIONS
+CHATGPT CUSTOM INSTRUCTIONS: NONE
 NICKNAME: NONE
 OCCUPATION: NONE
 MORE ABOUT YOU: NONE
 
-MEMORY
-ENABLE MEMORY: OFF
-
 WRITING
 REFERENCE MY WRITING STYLE: OFF
 
-RECORD MODE
-REFERENCE RECORD HISTORY: OFF
+CHATGPT CHARACTERISTICS
+BASE STYLE AND TONE: PROFESSIONAL
+WARMTH: LESS
+ENTHUSIASM: LESS
+HEADERS AND LISTS: MORE
+EMOJI: LESS
 
-ADVANCED
+ADDITIONAL CHATGPT SETTINGS
+FAST ANSWERS: OFF
+SUGGESTED PROMPTS: OFF
+REFERENCE RECORD HISTORY: OFF
 WEB SEARCH: ON
-CANVAS: OFF
 CHATGPT VOICE: OFF
 LIBRARY SEARCH: OFF
 CONNECTOR SEARCH: OFF
@@ -306,11 +318,23 @@ CONNECTOR SEARCH: OFF
 TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
 ```
 
-For current ChatGPT setting records, the `GENERAL` fields appear in this exact order: `APPEARANCE`, `CONTRAST`, `ACCENT COLOR`, `LANGUAGE`, `HIGHER INTELLIGENCE`, `ENABLE DICTATION`. Beginning with Grand Chronology Runner version `2.10.0`, `ICON COLOR` is no longer recorded because OpenAI removed the setting from General settings in the ChatGPT web interface. Existing archived transcripts and historical Runner records that contain `ICON COLOR` remain unchanged and retain their historical metadata value.
+The owner-approved Runner `3.1.0` source revision (September 26, 2026) updates the standard ChatGPT Plus form using the September 25 account-interface evidence and the approved field selections. John Blattner accepted the Runner 3.1.0 source interface on September 26, 2026 after running gc_runner.py and supplying three review screenshots. The Runner 3.1.0 macOS bundle was built and validated on September 26, 2026, and the verified application was installed on September 27, 2026. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` contains these groups, in order:
 
-Beginning with Grand Chronology Runner version `2.11.0`, `WRITING` appears between `MEMORY` and `RECORD MODE` in current ChatGPT personalization metadata. Its single field, `REFERENCE MY WRITING STYLE`, defaults to `OFF` and records the manually selected `OFF` or `ON` value. The Runner does not read or change ChatGPT settings. Existing archived transcripts and historical records remain unchanged.
+1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+3. `WRITING`: `REFERENCE MY WRITING STYLE`.
+4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
 
-The current `ADVANCED` fields appear in this exact order: `WEB SEARCH`, `CANVAS`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`. `LIBRARY SEARCH` defaults to `OFF`. It is a manually selected metadata record only; the Runner does not access, configure, or operate ChatGPT, a browser, ChatGPT Library, account data, files, or any external service.
+Runner 3.1.0 preserves the accepted 3.0.0 interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+
+All values are manually recorded. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+
+Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+
+The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a profile selector or local-runtime workflow to the Runner. The dated semantic-contract release remains unchanged. The September 8 semantic contract's General/Advanced ordering is a historical baseline; a separately authorized successor should incorporate this revision.
+
+The example above illustrates the current schema; its values are illustrative, not a preserved historical transcript or a declaration of product defaults.
 
 This first session about the Big Bang will serve as the initial entry in the Grand Chronology, acting as the foundation of the entire project by marking the origin of the universe. This will be followed by entries on the Planck Epoch, Grand Unification Epoch, Inflationary Epoch, Electroweak Epoch, Quark Epoch, and so on.
 

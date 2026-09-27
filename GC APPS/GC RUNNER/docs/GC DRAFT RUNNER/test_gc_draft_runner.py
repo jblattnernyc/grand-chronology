@@ -87,7 +87,8 @@ class RunnerTimestampTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
             state.save(path)
-            self.assertEqual(json.loads(path.read_text()), original)
+            self.assertEqual(json.loads(path.read_text()),
+                             {key: value for key, value in original.items() if key != "extra_state"})
             self.assertTrue(draft.build_q35_block(draft.RunnerState.load(path)).endswith(draft.TIMESTAMP_PLACEHOLDER))
 
     def test_other_prompts_and_preview_do_not_read_clock(self):
@@ -110,6 +111,152 @@ class RunnerTimestampTests(unittest.TestCase):
              patch.object(draft.messagebox, "showwarning") as warning:
             draft.App.copy_current(fake)
         warning.assert_called_once_with("Copy failed", "clock unavailable")
+
+
+class DraftSettingsMigrationTests(unittest.TestCase):
+    def test_revised_prompt_order_preserves_draft_notes(self):
+        block = draft.build_q35_block(draft.RunnerState()).splitlines()
+        expected = [
+            "MODEL: GPT-5.6 Sol", "THINKING EFFORT: HIGH", "SETTINGS", "GENERAL",
+            "LANGUAGE: ENGLISH", "ENABLE DICTATION: OFF", "PERSONALIZATION",
+            "CHATGPT MEMORY", "ENABLE MEMORY: OFF", "CUSTOM INSTRUCTIONS",
+            "CHATGPT CUSTOM INSTRUCTIONS: NONE", "NICKNAME: NONE", "OCCUPATION: NONE",
+            "MORE ABOUT YOU: NONE", "WRITING", "REFERENCE MY WRITING STYLE: OFF",
+            "CHATGPT CHARACTERISTICS", "BASE STYLE AND TONE: DEFAULT", "WARMTH: DEFAULT",
+            "ENTHUSIASM: DEFAULT", "HEADERS AND LISTS: DEFAULT", "EMOJI: DEFAULT",
+            "ADDITIONAL CHATGPT SETTINGS", "FAST ANSWERS: OFF", "SUGGESTED PROMPTS: OFF",
+            "REFERENCE RECORD HISTORY: OFF", "WEB SEARCH: OFF", "CHATGPT VOICE: OFF",
+            "LIBRARY SEARCH: OFF", "CONNECTOR SEARCH: OFF", f"NOTES: {draft.DRAFT_NOTES}",
+            draft.TIMESTAMP_PLACEHOLDER,
+        ]
+        self.assertEqual([line for line in block if line][6:], expected)
+        self.assertEqual(draft.CANONICAL_PROMPT_IDS, (1, 2, 14, 30, 31, 35))
+
+    def test_legacy_state_migrates_without_losing_unfamiliar_values(self):
+        legacy = {
+            "schema_version": 6,
+            "profile_id": draft.PROFILE_ID,
+            "topic": "synthetic topic",
+            "language": "English (US)",
+            "assistant_model": "Unlisted model",
+            "intelligence_level": "Custom effort",
+            "appearance": "DARK",
+            "pet": "CODEX",
+            "higher_intelligence": "ON",
+            "adv_canvas": "ON",
+            "icon_color": "PURPLE",
+            "future_key": {"value": 42},
+            "memory_saved": "ON",
+            "custom_instructions_mode": "NONE",
+            "custom_instructions_text": "Retained synthetic text",
+            "asked": [True, False, True, False, False, False],
+            "current_index": 2,
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            path.write_text(json.dumps(legacy))
+            loaded = draft.RunnerState.load(path)
+            self.assertEqual(json.loads(path.read_text()), legacy)
+            self.assertEqual(loaded.language, "English")
+            self.assertEqual(loaded.enable_memory, "ON")
+            self.assertEqual((loaded.assistant_model, loaded.intelligence_level),
+                             ("Unlisted model", "Custom effort"))
+            self.assertFalse(draft.session_selections_supported(loaded))
+            self.assertEqual((loaded.asked, loaded.current_index),
+                             (legacy["asked"], 2))
+            loaded.save(path)
+            saved = json.loads(path.read_text())
+            for key in ("appearance", "pet", "higher_intelligence", "adv_canvas",
+                        "icon_color", "future_key", "memory_saved", "custom_instructions_text"):
+                self.assertEqual(saved[key], legacy[key])
+            self.assertEqual(saved["language"], "English")
+            self.assertEqual(saved["schema_version"], 7)
+            self.assertEqual(saved["assistant_model"], "Unlisted model")
+            self.assertEqual(saved["intelligence_level"], "Custom effort")
+
+    def test_earlier_personal_schemas_and_explicit_memory_precedence(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            for schema in range(1, 7):
+                with self.subTest(schema=schema):
+                    payload = {
+                        "schema_version": schema,
+                        "profile_id": draft.PROFILE_ID,
+                        "language": "ENGLISH (US)",
+                        "memory_browser": "ON",
+                        "asked": [True, False, False, False, False, False],
+                        "current_index": 1,
+                    }
+                    path.write_text(json.dumps(payload))
+                    loaded = draft.RunnerState.load(path)
+                    self.assertEqual(loaded.schema_version, 7)
+                    self.assertEqual(loaded.language, "English")
+                    self.assertEqual(loaded.enable_memory, "ON")
+                    self.assertEqual(loaded.reference_my_writing_style, "OFF")
+                    self.assertEqual(loaded.asked, payload["asked"])
+                    self.assertEqual(loaded.current_index, 1)
+                    loaded.save(path)
+                    saved = json.loads(path.read_text())
+                    self.assertEqual(saved["memory_browser"], "ON")
+                    self.assertEqual(saved["schema_version"], 7)
+            payload["enable_memory"] = "OFF"
+            path.write_text(json.dumps(payload))
+            self.assertEqual(draft.RunnerState.load(path).enable_memory, "OFF")
+
+    def test_unknown_language_stays_unknown(self):
+        state = draft.RunnerState(language="Unlisted language")
+        self.assertEqual(draft.normalize_state(state).language, "Unlisted language")
+        self.assertIn("LANGUAGE: Unlisted language", draft.build_q35_block(state))
+
+    def test_different_profile_does_not_import_progress(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            path.write_text(json.dumps({
+                "profile_id": "different-profile", "asked": [True] * 35,
+                "current_index": 34, "topic": "synthetic topic",
+            }))
+            loaded = draft.RunnerState.load(path)
+            self.assertEqual(loaded.asked, [False] * draft.PROMPT_COUNT)
+            self.assertEqual(loaded.current_index, 0)
+            self.assertEqual(loaded.topic, "synthetic topic")
+
+    def test_unsupported_session_values_block_only_prompt_35(self):
+        state = draft.RunnerState(assistant_model="Unlisted model",
+                                  intelligence_level="Custom effort", current_index=draft.LAST_INDEX)
+        fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state))
+        with patch.object(draft.messagebox, "showwarning") as warning:
+            draft.App.copy_current(fake)
+            draft.App.mark_asked_next(fake)
+        self.assertEqual(warning.call_count, 2)
+        self.assertFalse(state.asked[draft.LAST_INDEX])
+        self.assertIn("MODEL: Unlisted model", fake.prompts_cache[-1].text)
+        self.assertIn("THINKING EFFORT: Custom effort", fake.prompts_cache[-1].text)
+        self.assertEqual(fake.prompts_cache[0].text, "What is x?")
+
+    def test_invalid_conversation_id_still_blocks_prompt_35(self):
+        state = draft.RunnerState(conversation_id="NOT-A-UUID", current_index=draft.LAST_INDEX)
+        fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state))
+        with patch.object(draft.messagebox, "showwarning") as warning:
+            draft.App.copy_current(fake)
+            draft.App.mark_asked_next(fake)
+        self.assertEqual(warning.call_count, 2)
+        self.assertFalse(state.asked[draft.LAST_INDEX])
+        self.assertIn("CONVERSATION ID: NOT-A-UUID", fake.prompts_cache[-1].text)
+        self.assertIn(draft.CONVERSATION_ID_PLACEHOLDER,
+                      draft.build_q35_block(draft.RunnerState()))
+
+    def test_malformed_state_fails_without_replacement(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            path.write_text('{"schema_version":')
+            with self.assertRaises(ValueError):
+                draft.RunnerState.load(path)
+            self.assertEqual(path.read_text(), '{"schema_version":')
+            wrong_type = '{"assistant_model": 42}'
+            path.write_text(wrong_type)
+            with self.assertRaises(ValueError):
+                draft.RunnerState.load(path)
+            self.assertEqual(path.read_text(), wrong_type)
 
 
 

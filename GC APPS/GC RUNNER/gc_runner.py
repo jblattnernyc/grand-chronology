@@ -9,7 +9,7 @@ import os
 import re
 import sys
 import tempfile
-from dataclasses import dataclass, asdict, field
+from dataclasses import dataclass, asdict, field, fields
 from datetime import datetime, timezone
 from email.utils import format_datetime
 from zoneinfo import ZoneInfo
@@ -18,7 +18,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "3.0.0"
+APP_VERSION = "3.1.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
 DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
@@ -37,25 +37,6 @@ INTELLIGENCE_LEVEL_OPTIONS = [
     ("MEDIUM", "Medium"),
     ("HIGH", "High"),
 ]
-VALID_ASSISTANT_MODELS = {value for value, _label in ASSISTANT_MODEL_OPTIONS}
-VALID_INTELLIGENCE_LEVELS = {value for value, _label in INTELLIGENCE_LEVEL_OPTIONS}
-LEGACY_DEFAULT_ASSISTANT_MODELS = {
-    "GPT-5.2 Thinking - Extended Thinking",
-    "GPT-5.4 Thinking - Extended Thinking",
-    "GPT-5.5 Thinking - Extended Thinking",
-}
-ASSISTANT_MODEL_ALIASES = {
-    "5.5": "GPT-5.5",
-    "GPT-5.5": "GPT-5.5",
-    "5.6": "GPT-5.6 Sol",
-    "5.6 SOL": "GPT-5.6 Sol",
-    "GPT-5.6": "GPT-5.6 Sol",
-    "GPT-5.6 SOL": "GPT-5.6 Sol",
-}
-INTELLIGENCE_LEVEL_ALIASES = {
-    "EXTENDED THINKING": "HIGH",
-    "THINKING - EXTENDED THINKING": "HIGH",
-}
 DEFAULT_TOGGLE = "OFF"
 DEFAULT_HIGHER_INTELLIGENCE = "ON"
 DEFAULT_ENABLE_DICTATION = "OFF"
@@ -64,9 +45,8 @@ DEFAULT_CONTRAST = "SYSTEM"
 DEFAULT_ACCENT_COLOR = "DEFAULT"
 DEFAULT_PET = "DEFAULT"
 LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
-ADVANCED_FIELDS: list[tuple[str, str]] = [
+SEARCH_VOICE_FIELDS: list[tuple[str, str]] = [
     ("adv_web_search", "WEB SEARCH"),
-    ("adv_canvas", "CANVAS"),
     ("adv_chatgpt_voice", "CHATGPT VOICE"),
     ("adv_library_search", "LIBRARY SEARCH"),
     ("adv_connector_search", "CONNECTOR SEARCH"),
@@ -135,7 +115,7 @@ CUSTOM_OPTIONS = [
 ]
 LANGUAGE_OPTIONS = [
     ("Auto-detect", "Auto-detect"),
-    ("English (US)", "English (US)"),
+    ("English", "English"),
 ]
 APPEARANCE_OPTIONS = [
     ("SYSTEM", "System"),
@@ -173,24 +153,35 @@ VALID_CONTRASTS = {value for value, _label in CONTRAST_OPTIONS}
 VALID_ACCENT_COLORS = {value for value, _label in ACCENT_COLOR_OPTIONS}
 VALID_PETS = {value for value, _label in PET_OPTIONS}
 
+ENUM_FIELDS = {
+    **{key: TOGGLE_OPTIONS for key in (
+        "enable_dictation", "enable_memory", "reference_my_writing_style", "fast_answers",
+        "suggested_prompts", "record_history", *[key for key, _ in SEARCH_VOICE_FIELDS],
+    )},
+    "base_style_tone": BASE_STYLE_OPTIONS,
+    **{key: LEVEL_OPTIONS for key in ("warm", "enthusiastic", "headers_lists", "emoji")},
+}
+
 # ------------------------------------------------------------------------------
 # State & helpers
 # ------------------------------------------------------------------------------
 @dataclass
 class RunnerState:
+    extra_state: dict = field(default_factory=dict)
     conversation_title: str = ""
     ai_generated_title: str = ""
     conversation_id: str = ""
     topic: str = ""
     assistant_name: str = "ChatGPT"
     assistant_model: str = DEFAULT_ASSISTANT_MODEL
+    # Keep the legacy key for saved-state compatibility; UI/output use Thinking effort.
     intelligence_level: str = DEFAULT_INTELLIGENCE_LEVEL
     developer_name: str = "OpenAI"
     user_name: str = "John Blattner"
     appearance: str = DEFAULT_APPEARANCE
     contrast: str = DEFAULT_CONTRAST
     accent_color: str = DEFAULT_ACCENT_COLOR
-    language: str = "English (US)"
+    language: str = "English"
     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
     enable_dictation: str = DEFAULT_ENABLE_DICTATION
     base_style_tone: str = "DEFAULT"
@@ -226,107 +217,48 @@ class RunnerState:
     def load(path: Path) -> "RunnerState | None":
         if not path.exists():
             return None
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-            asked = data.get("asked")
-            if not isinstance(asked, list):
-                asked = [False] * 35
-            asked = (asked + [False] * 35)[:35]  # normalize length
-            legacy_memory_enabled = any(
-                normalize_option(data.get(field, DEFAULT_TOGGLE), DEFAULT_TOGGLE) == "ON"
-                for field in LEGACY_MEMORY_FIELDS
-            )
-            migrated_memory_default = "ON" if legacy_memory_enabled else DEFAULT_TOGGLE
-            st = RunnerState(
-                conversation_title=data.get("conversation_title", ""),
-                topic=data.get("topic", ""),
-                ai_generated_title=data.get("ai_generated_title", ""),
-                conversation_id=(
-                    data.get("conversation_id", "")
-                    if isinstance(data.get("conversation_id", ""), str)
-                    else ""
-                ),
-                assistant_name=data.get("assistant_name", "ChatGPT"),
-                assistant_model=normalize_assistant_model(data.get("assistant_model", DEFAULT_ASSISTANT_MODEL)),
-                intelligence_level=normalize_intelligence_level(
-                    data.get("intelligence_level", DEFAULT_INTELLIGENCE_LEVEL)
-                ),
-                developer_name=data.get("developer_name", "OpenAI"),
-                user_name=data.get("user_name", "John Blattner"),
-                appearance=normalize_choice(
-                    data.get("appearance", DEFAULT_APPEARANCE),
-                    VALID_APPEARANCES,
-                    DEFAULT_APPEARANCE,
-                ),
-                contrast=normalize_choice(
-                    data.get("contrast", DEFAULT_CONTRAST),
-                    VALID_CONTRASTS,
-                    DEFAULT_CONTRAST,
-                ),
-                accent_color=normalize_choice(
-                    data.get("accent_color", DEFAULT_ACCENT_COLOR),
-                    VALID_ACCENT_COLORS,
-                    DEFAULT_ACCENT_COLOR,
-                ),
-                language=normalize_language(data.get("language", "English (US)")),
-                higher_intelligence=normalize_option(
-                    data.get("higher_intelligence", DEFAULT_HIGHER_INTELLIGENCE),
-                    DEFAULT_HIGHER_INTELLIGENCE,
-                ),
-                enable_dictation=normalize_option(
-                    data.get("enable_dictation", DEFAULT_ENABLE_DICTATION),
-                    DEFAULT_ENABLE_DICTATION,
-                ),
-                base_style_tone=normalize_option(data.get("base_style_tone", "DEFAULT"), "DEFAULT"),
-                warm=normalize_option(data.get("warm", "DEFAULT"), "DEFAULT"),
-                enthusiastic=normalize_option(data.get("enthusiastic", "DEFAULT"), "DEFAULT"),
-                headers_lists=normalize_option(data.get("headers_lists", "DEFAULT"), "DEFAULT"),
-                emoji=normalize_option(data.get("emoji", "DEFAULT"), "DEFAULT"),
-                fast_answers=normalize_option(data.get("fast_answers", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                suggested_prompts=normalize_option(
-                    data.get("suggested_prompts", DEFAULT_TOGGLE),
-                    DEFAULT_TOGGLE,
-                ),
-                custom_instructions_mode=normalize_option(data.get("custom_instructions_mode", "NONE"), "NONE"),
-                custom_instructions_text=data.get("custom_instructions_text", ""),
-                pet=normalize_choice(data.get("pet", DEFAULT_PET), VALID_PETS, DEFAULT_PET),
-                nickname_mode=normalize_option(data.get("nickname_mode", "NONE"), "NONE"),
-                nickname_text=data.get("nickname_text", ""),
-                occupation_mode=normalize_option(data.get("occupation_mode", "NONE"), "NONE"),
-                occupation_text=data.get("occupation_text", ""),
-                more_about_mode=normalize_option(data.get("more_about_mode", "NONE"), "NONE"),
-                more_about_text=data.get("more_about_text", ""),
-                enable_memory=normalize_option(
-                    data.get("enable_memory", migrated_memory_default),
-                    migrated_memory_default,
-                ),
-                reference_my_writing_style=normalize_choice(
-                    data.get("reference_my_writing_style", DEFAULT_TOGGLE),
-                    {"OFF", "ON"},
-                    DEFAULT_TOGGLE,
-                ),
-                record_history=normalize_option(data.get("record_history", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                adv_web_search=normalize_option(data.get("adv_web_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                adv_canvas=normalize_option(data.get("adv_canvas", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                adv_chatgpt_voice=normalize_option(data.get("adv_chatgpt_voice", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                adv_library_search=normalize_option(data.get("adv_library_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                adv_connector_search=normalize_option(data.get("adv_connector_search", DEFAULT_TOGGLE), DEFAULT_TOGGLE),
-                include_numbering=bool(data.get("include_numbering", False)),
-                asked=asked,
-                current_index=int(data.get("current_index", 0)),
-                complete_banner_dismissed=bool(data.get("complete_banner_dismissed", False)),
-            )
-            st.current_index = max(0, min(34, st.current_index))
-            return st
-        except Exception:
-            # Corrupt state? Start fresh.
-            return None
+        # Never recover a malformed file by silently starting and autosaving defaults.
+        # Unknown keys and retired settings remain available for lossless resaving.
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(data, dict):
+            raise ValueError("Runner state must be a JSON object; the file was not changed.")
+        defaults = RunnerState()
+        known = {item.name for item in fields(RunnerState)} - {"extra_state"}
+        values = {key: value for key, value in data.items() if key in known}
+        for key, value in values.items():
+            expected = getattr(defaults, key)
+            if type(value) is not type(expected):
+                raise ValueError(f"Invalid state field type: {key}; the file was not changed.")
+        for key in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode"):
+            if values.get(key, "NONE") not in {"NONE", "CUSTOM"}:
+                raise ValueError(f"Unrecognized inclusion mode: {key}; the file was not changed.")
+        if "asked" in values and (len(values["asked"]) != 35 or
+                                  any(type(v) is not bool for v in values["asked"])):
+            raise ValueError("Invalid saved progress; the file was not changed.")
+        if not 0 <= values.get("current_index", 0) <= 34:
+            raise ValueError("Invalid saved prompt index; the file was not changed.")
+        if "enable_memory" not in data:
+            legacy = [data[key] for key in LEGACY_MEMORY_FIELDS if key in data]
+            if any(not isinstance(v, str) or v.upper() not in {"ON", "OFF"} for v in legacy):
+                raise ValueError("Unrecognized legacy memory value; the file was not changed.")
+            values["enable_memory"] = "ON" if any(v.upper() == "ON" for v in legacy) else DEFAULT_TOGGLE
+        # Even an unknown persisted key named extra_state is retained as data;
+        # the in-memory container is not a reserved key in the saved format.
+        extras = {key: value for key, value in data.items() if key not in known}
+        state = RunnerState(**values, extra_state=extras)
+        state.language = normalize_language(state.language)
+        state.intelligence_level = normalize_intelligence_level(state.intelligence_level)
+        for key, options in ENUM_FIELDS.items():
+            setattr(state, key, normalize_known_option(getattr(state, key), options))
+        return state
 
     def save(self, path: Path, *, durable: bool = True) -> None:
         temp_path: Path | None = None
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
-            payload = json.dumps(asdict(self), ensure_ascii=False, indent=2)
+            data = asdict(self)
+            extras = data.pop("extra_state")
+            payload = json.dumps({**extras, **data}, ensure_ascii=False, indent=2)
             with tempfile.NamedTemporaryFile(
                 mode="w",
                 encoding="utf-8",
@@ -374,43 +306,40 @@ def normalize_choice(value: str, valid_values: set[str], default: str) -> str:
 
 
 def normalize_assistant_model(value: str) -> str:
-    cleaned = (value or "").strip()
-    if not cleaned or cleaned in LEGACY_DEFAULT_ASSISTANT_MODELS:
-        return DEFAULT_ASSISTANT_MODEL
-    alias = ASSISTANT_MODEL_ALIASES.get(cleaned.upper())
-    if alias:
-        return alias
-    if cleaned in VALID_ASSISTANT_MODELS:
-        return cleaned
-    return DEFAULT_ASSISTANT_MODEL
+    """Compatibility entry point: never replace a recorded model selection."""
+    return value
 
 
 def format_assistant_model_metadata(value: str) -> str:
-    return normalize_assistant_model(value)
+    return value
 
 
 def normalize_intelligence_level(value: str) -> str:
-    cleaned = (value or "").strip()
-    if not cleaned:
-        return DEFAULT_INTELLIGENCE_LEVEL
-    upper = cleaned.upper()
-    if upper in INTELLIGENCE_LEVEL_ALIASES:
-        return INTELLIGENCE_LEVEL_ALIASES[upper]
-    if upper in VALID_INTELLIGENCE_LEVELS:
-        return upper
-    return DEFAULT_INTELLIGENCE_LEVEL
+    """Normalize recognized effort spelling; retain unsupported values exactly."""
+    return normalize_known_option(value, INTELLIGENCE_LEVEL_OPTIONS)
 
 
-def normalize_language(value: str, default: str = "English (US)") -> str:
-    cleaned = (value or "").strip()
-    if not cleaned:
-        return default
-    upper = cleaned.upper()
-    if upper == "AUTO-DETECT":
-        return "Auto-detect"
-    if upper == "ENGLISH (US)":
-        return "English (US)"
-    return default
+def normalize_language(value: str, default: str = "English") -> str:
+    if value.upper() == "ENGLISH (US)":
+        return "English"
+    return normalize_known_option(value, LANGUAGE_OPTIONS)
+
+
+def normalize_known_option(value: str, options: list[tuple[str, str]]) -> str:
+    for stored, label in options:
+        if value.upper() in {stored.upper(), label.upper()}:
+            return stored
+    return value
+
+
+def format_setting(value: str, options: list[tuple[str, str]]) -> str:
+    normalized = normalize_known_option(value, options)
+    return normalized.upper() if normalized in {v for v, _ in options} else value
+
+
+def session_selections_supported(state: RunnerState) -> bool:
+    return (state.assistant_model in {v for v, _ in ASSISTANT_MODEL_OPTIONS}
+            and normalize_intelligence_level(state.intelligence_level) in {v for v, _ in INTELLIGENCE_LEVEL_OPTIONS})
 
 
 def is_canonical_conversation_id(value: str) -> bool:
@@ -478,57 +407,6 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
     developer_text = state.developer_name or "Name of organization behind AI model"
     user_text = state.user_name or "User Name"
 
-    language = normalize_option(state.language, "ENGLISH (US)")
-    appearance = normalize_choice(
-        getattr(state, "appearance", DEFAULT_APPEARANCE),
-        VALID_APPEARANCES,
-        DEFAULT_APPEARANCE,
-    )
-    contrast = normalize_choice(
-        getattr(state, "contrast", DEFAULT_CONTRAST),
-        VALID_CONTRASTS,
-        DEFAULT_CONTRAST,
-    )
-    accent_color = normalize_choice(
-        getattr(state, "accent_color", DEFAULT_ACCENT_COLOR),
-        VALID_ACCENT_COLORS,
-        DEFAULT_ACCENT_COLOR,
-    )
-    higher_intelligence = normalize_option(
-        getattr(state, "higher_intelligence", DEFAULT_HIGHER_INTELLIGENCE),
-        DEFAULT_HIGHER_INTELLIGENCE,
-    )
-    enable_dictation = normalize_option(
-        getattr(state, "enable_dictation", DEFAULT_ENABLE_DICTATION),
-        DEFAULT_ENABLE_DICTATION,
-    )
-    base_style = normalize_option(state.base_style_tone, "DEFAULT")
-    warm = normalize_option(state.warm, "DEFAULT")
-    enthusiastic = normalize_option(state.enthusiastic, "DEFAULT")
-    headers_lists = normalize_option(state.headers_lists, "DEFAULT")
-    emoji = normalize_option(state.emoji, "DEFAULT")
-    fast_answers = normalize_option(state.fast_answers, DEFAULT_TOGGLE)
-    suggested_prompts = normalize_option(
-        getattr(state, "suggested_prompts", DEFAULT_TOGGLE),
-        DEFAULT_TOGGLE,
-    )
-
-    custom_instructions = pick_multi_line_value(state.custom_instructions_mode, state.custom_instructions_text)
-    pet = normalize_choice(getattr(state, "pet", DEFAULT_PET), VALID_PETS, DEFAULT_PET)
-    nickname = pick_single_line_value(state.nickname_mode, state.nickname_text)
-    occupation = pick_single_line_value(state.occupation_mode, state.occupation_text)
-    more_about = pick_multi_line_value(state.more_about_mode, state.more_about_text)
-
-    enable_memory = normalize_option(
-        getattr(state, "enable_memory", DEFAULT_TOGGLE),
-        DEFAULT_TOGGLE,
-    )
-    reference_my_writing_style = normalize_choice(
-        getattr(state, "reference_my_writing_style", DEFAULT_TOGGLE),
-        {"OFF", "ON"},
-        DEFAULT_TOGGLE,
-    )
-    record_history = normalize_option(state.record_history, DEFAULT_TOGGLE)
     conversation_id = getattr(state, "conversation_id", "")
     if not isinstance(conversation_id, str) or not conversation_id:
         conversation_id = CONVERSATION_ID_PLACEHOLDER
@@ -549,62 +427,27 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
     ]
 
     lines.extend([
-        "SETTINGS",
-        "",
-        "GENERAL",
-        f"APPEARANCE: {appearance}",
-        f"CONTRAST: {contrast}",
-        f"ACCENT COLOR: {accent_color}",
-        f"LANGUAGE: {language}",
-        f"HIGHER INTELLIGENCE: {higher_intelligence}",
-        f"ENABLE DICTATION: {enable_dictation}",
-        "",
-        "INTELLIGENCE",
         f"MODEL: {assistant_model_metadata}",
-        f"LEVEL: {intelligence_level}",
-        "",
-        "PERSONALIZATION",
-        f"BASE STYLE AND TONE: {base_style}",
-        "",
-        "CHARACTERISTICS",
-        f"WARM: {warm}",
-        f"ENTHUSIASTIC: {enthusiastic}",
-        f"HEADERS & LISTS: {headers_lists}",
-        f"EMOJI: {emoji}",
-        f"FAST ANSWERS: {fast_answers}",
-        f"SUGGESTED PROMPTS: {suggested_prompts}",
-        "",
+        f"THINKING EFFORT: {intelligence_level}", "",
+        "SETTINGS", "", "GENERAL",
+        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", f"ENABLE DICTATION: {format_setting(state.enable_dictation, ENUM_FIELDS['enable_dictation'])}", "",
+        "PERSONALIZATION", "", "CHATGPT MEMORY", f"ENABLE MEMORY: {format_setting(state.enable_memory, ENUM_FIELDS['enable_memory'])}", "",
+        "CUSTOM INSTRUCTIONS",
     ])
-
-    lines += format_multiline_field("CUSTOM INSTRUCTIONS", custom_instructions)
-    lines += [
-        "",
-        f"PET: {pet}",
-        "",
-        "ABOUT YOU",
-        f"NICKNAME: {nickname}",
-        f"OCCUPATION: {occupation}",
-    ]
-    lines += format_multiline_field("MORE ABOUT YOU", more_about)
-    lines += [
-        "",
-        "MEMORY",
-        f"ENABLE MEMORY: {enable_memory}",
-        "",
-        "WRITING",
-        f"REFERENCE MY WRITING STYLE: {reference_my_writing_style}",
-        "",
-        "RECORD MODE",
-        f"REFERENCE RECORD HISTORY: {record_history}",
-        "",
-        "ADVANCED",
-        *[
-            f"{label}: {normalize_option(getattr(state, field), DEFAULT_TOGGLE)}"
-            for field, label in ADVANCED_FIELDS
-        ],
-        "",
-        timestamp_line,
-    ]
+    lines += format_multiline_field("CHATGPT CUSTOM INSTRUCTIONS", pick_multi_line_value(
+        state.custom_instructions_mode, state.custom_instructions_text))
+    lines += [f"NICKNAME: {pick_single_line_value(state.nickname_mode, state.nickname_text)}",
+              f"OCCUPATION: {pick_single_line_value(state.occupation_mode, state.occupation_text)}"]
+    lines += format_multiline_field("MORE ABOUT YOU", pick_multi_line_value(state.more_about_mode, state.more_about_text))
+    lines += ["", "WRITING", f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, ENUM_FIELDS['reference_my_writing_style'])}", "",
+              "CHATGPT CHARACTERISTICS", f"BASE STYLE AND TONE: {format_setting(state.base_style_tone, ENUM_FIELDS['base_style_tone'])}",
+              f"WARMTH: {format_setting(state.warm, ENUM_FIELDS['warm'])}", f"ENTHUSIASM: {format_setting(state.enthusiastic, ENUM_FIELDS['enthusiastic'])}",
+              f"HEADERS AND LISTS: {format_setting(state.headers_lists, ENUM_FIELDS['headers_lists'])}", f"EMOJI: {format_setting(state.emoji, ENUM_FIELDS['emoji'])}", "",
+              "ADDITIONAL CHATGPT SETTINGS", f"FAST ANSWERS: {format_setting(state.fast_answers, ENUM_FIELDS['fast_answers'])}",
+              f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, ENUM_FIELDS['suggested_prompts'])}",
+              f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, ENUM_FIELDS['record_history'])}",
+              *[f"{label}: {format_setting(getattr(state, key), TOGGLE_OPTIONS)}" for key, label in SEARCH_VOICE_FIELDS],
+              "", timestamp_line]
 
     return "\n".join(lines)
 
@@ -617,102 +460,14 @@ def build_questions(state: RunnerState) -> list[str]:
 
 # --------------------------- Self-tests (console) ------------------------------
 def run_self_tests() -> None:
-    # Keep existing tests; add a few more.
-    assert len(GC_QUESTIONS_BASE) == 34, "Expected 34 base questions"
-    assert replace_x_with_topic("What is x?", "Big Bang") == "What is Big Bang?", "Substitution failed"
-    assert replace_x_with_topic("index", "TOPIC") == "index", "Boundary replacement failed"
-    assert replace_x_with_topic("What is x?", r"C:\\X") == r"What is C:\\X?", "Replacement should be literal"
-    assert RunnerState().include_numbering is False, "Include numbering should default to off"
-    assert RunnerState().higher_intelligence == DEFAULT_HIGHER_INTELLIGENCE, "Higher Intelligence should default to on"
-    assert RunnerState().enable_dictation == DEFAULT_ENABLE_DICTATION, "Enable Dictation should default to off"
-    assert RunnerState().appearance == DEFAULT_APPEARANCE, "Appearance should default to System"
-    assert RunnerState().contrast == DEFAULT_CONTRAST, "Contrast should default to System"
-    assert RunnerState().accent_color == DEFAULT_ACCENT_COLOR, "Accent Color should default to Default"
-    assert RunnerState().pet == DEFAULT_PET, "Pet should default to Default"
-    assert RunnerState().suggested_prompts == DEFAULT_TOGGLE, "Suggested Prompts should default to off"
-    assert RunnerState().enable_memory == DEFAULT_TOGGLE, "Enable Memory should default to off"
-    assert RunnerState().reference_my_writing_style == DEFAULT_TOGGLE, "Writing should default to off"
-    assert RunnerState().adv_library_search == DEFAULT_TOGGLE, "Library Search should default to off"
-    assert normalize_assistant_model("GPT-5.4 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
-    assert normalize_assistant_model("GPT-5.5 Thinking - Extended Thinking") == DEFAULT_ASSISTANT_MODEL
-    assert normalize_assistant_model("GPT-5.3") == DEFAULT_ASSISTANT_MODEL
-    assert normalize_assistant_model("O3") == DEFAULT_ASSISTANT_MODEL
-    assert format_assistant_model_metadata("5.5") == "GPT-5.5"
-    assert format_assistant_model_metadata("5.6 Sol") == "GPT-5.6 Sol"
-    assert normalize_intelligence_level("Extended Thinking") == DEFAULT_INTELLIGENCE_LEVEL
-    assert normalize_intelligence_level("medium") == "MEDIUM"
-    # Q35 structure: explicit title
-    st = RunnerState()
-    st.conversation_title = "BIG BANG"
-    st.topic = "the Big Bang"
-    st.assistant_name = "ChatGPT"
-    st.assistant_model = DEFAULT_ASSISTANT_MODEL
-    st.intelligence_level = DEFAULT_INTELLIGENCE_LEVEL
-    st.developer_name = "OpenAI"
-    st.user_name = "John Blattner"
-    st.ai_generated_title = "Big Bang Explained"
-    st.conversation_id = "11111111-2222-4333-8444-555555555555"
-    blk = build_q35_block(st).split("\n")
-    assert blk[0] == "[BIG BANG]"
-    assert blk[2] == 'AI-GENERATED TITLE: "Big Bang Explained"'
-    assert blk[4] == "CONVERSATION ID: 11111111-2222-4333-8444-555555555555"
-    assert blk[6] == f"ASSISTANT: ChatGPT ({format_assistant_model_metadata(DEFAULT_ASSISTANT_MODEL)})"
-    assert blk[8] == "DEVELOPER: OpenAI"
-    assert blk[10] == "USER: John Blattner"
-    assert "SETTINGS" in blk
-    assert "GENERAL" in blk
-    assert "APPEARANCE: SYSTEM" in blk
-    assert blk[blk.index("APPEARANCE: SYSTEM") + 1] == "CONTRAST: SYSTEM"
-    assert blk[blk.index("CONTRAST: SYSTEM") + 1] == "ACCENT COLOR: DEFAULT"
-    assert blk[blk.index("ACCENT COLOR: DEFAULT") + 1] == "LANGUAGE: ENGLISH (US)"
-    assert not any(line.startswith("ICON COLOR:") for line in blk)
-    assert "LANGUAGE: ENGLISH (US)" in blk
-    assert blk[blk.index("LANGUAGE: ENGLISH (US)") + 1] == "HIGHER INTELLIGENCE: ON"
-    assert blk[blk.index("HIGHER INTELLIGENCE: ON") + 1] == "ENABLE DICTATION: OFF"
-    assert "INTELLIGENCE" in blk
-    assert f"MODEL: {format_assistant_model_metadata(DEFAULT_ASSISTANT_MODEL)}" in blk
-    assert f"LEVEL: {DEFAULT_INTELLIGENCE_LEVEL}" in blk
-    assert "PERSONALIZATION" in blk
-    assert "BASE STYLE AND TONE: DEFAULT" in blk
-    assert "FAST ANSWERS: OFF" in blk
-    assert blk[blk.index("FAST ANSWERS: OFF") + 1] == "SUGGESTED PROMPTS: OFF"
-    assert "CUSTOM INSTRUCTIONS: NONE" in blk
-    assert blk[blk.index("CUSTOM INSTRUCTIONS: NONE") + 2] == "PET: DEFAULT"
-    assert blk[blk.index("PET: DEFAULT") + 2] == "ABOUT YOU"
-    assert "ENABLE MEMORY: OFF" in blk
-    assert blk[blk.index("MEMORY") : blk.index("RECORD MODE") + 1] == [
-        "MEMORY", "ENABLE MEMORY: OFF", "",
-        "WRITING", "REFERENCE MY WRITING STYLE: OFF", "", "RECORD MODE",
-    ]
-    assert "REFERENCE SAVED MEMORIES: OFF" not in blk
-    assert "REFERENCE BROWSER MEMORIES: OFF" not in blk
-    assert "REFERENCE CHAT HISTORY: OFF" not in blk
-    advanced_lines = [line for line in blk if line in {
-        "WEB SEARCH: OFF",
-        "CANVAS: OFF",
-        "CHATGPT VOICE: OFF",
-        "LIBRARY SEARCH: OFF",
-        "CONNECTOR SEARCH: OFF",
-    }]
-    assert advanced_lines == [
-        "WEB SEARCH: OFF",
-        "CANVAS: OFF",
-        "CHATGPT VOICE: OFF",
-        "LIBRARY SEARCH: OFF",
-        "CONNECTOR SEARCH: OFF",
-    ], "Advanced settings order changed unexpectedly"
-    assert TIMESTAMP_PLACEHOLDER in blk
-    # Q35 fallback: topic uppercased
-    st2 = RunnerState()
-    st2.topic = "Big Bang"
-    blk2 = build_q35_block(st2).split("\n")
-    assert blk2[0] == "[BIG BANG]"
-    # Size & invariant
-    qs = build_questions(RunnerState())
-    assert len(qs) == 35
-    assert TIMESTAMP_PLACEHOLDER in qs[34]
-    # Extra invariants
-    assert "x" not in replace_x_with_topic("What is x?", "A"), "All x should be replaced"
+    assert len(GC_QUESTIONS_BASE) == 34
+    assert replace_x_with_topic("What is x?", "Big Bang") == "What is Big Bang?"
+    assert replace_x_with_topic("index", "TOPIC") == "index"
+    assert len(build_questions(RunnerState())) == 35
+    block = build_q35_block(RunnerState(assistant_model="Unlisted model", intelligence_level="Custom effort"))
+    assert "MODEL: Unlisted model" in block and "THINKING EFFORT: Custom effort" in block
+    assert "HIGHER INTELLIGENCE:" not in block and "CANVAS:" not in block
+    assert block.endswith(TIMESTAMP_PLACEHOLDER)
     print("[GC] Self-tests passed")
 
 # GUI
@@ -743,7 +498,12 @@ class App(tk.Tk):
         style.configure("LeftPane.Vertical.TScrollbar", width=8)
 
         # Load state
-        self.state_data = RunnerState.load(STATE_PATH) or RunnerState()
+        try:
+            self.state_data = RunnerState.load(STATE_PATH) or RunnerState()
+        except (OSError, ValueError, TypeError) as exc:
+            messagebox.showerror("State could not be loaded", str(exc), parent=self)
+            self.destroy()
+            raise SystemExit(1) from exc
         self.questions_cache = build_questions(self.state_data)
 
         # Layout: 2 columns
@@ -769,6 +529,7 @@ class App(tk.Tk):
         self.left_scroll.grid(row=0, column=1, sticky="ns")
 
         self.left = ttk.Frame(self.left_canvas, padding=10)
+        self.left.columnconfigure(0, weight=1)
         self.left_window = self.left_canvas.create_window((0, 0), window=self.left, anchor="nw")
         self.left.bind("<Configure>", self._on_left_configure)
         self.left_canvas.bind("<Configure>", self._on_left_canvas_configure)
@@ -902,150 +663,110 @@ class App(tk.Tk):
         self._field(row2, 0, "User", self.user_var, col=1)
         r += 1
 
+        self.model_var = tk.StringVar(value=self.state_data.assistant_model)
+        self._radio_group(self.left, r, "MODEL", self.model_var, ASSISTANT_MODEL_OPTIONS, per_row=2)
+        r += 1
+
+        self.intelligence_level_var = tk.StringVar(value=self.state_data.intelligence_level)
+        self._radio_group(self.left, r, "THINKING EFFORT", self.intelligence_level_var, INTELLIGENCE_LEVEL_OPTIONS, per_row=3)
+        r += 1
+
         self._section_header(self.left, r, "SETTINGS")
         r += 1
+
         self._section_header(self.left, r, "GENERAL")
         r += 1
-        self.appearance_var = tk.StringVar(value=self.state_data.appearance)
-        self._radio_group(self.left, r, "APPEARANCE", self.appearance_var, APPEARANCE_OPTIONS, per_row=3)
-        r += 1
-        self.contrast_var = tk.StringVar(value=self.state_data.contrast)
-        self._radio_group(self.left, r, "CONTRAST", self.contrast_var, CONTRAST_OPTIONS, per_row=3)
-        r += 1
-        self.accent_color_var = tk.StringVar(value=self.state_data.accent_color)
-        self._radio_group(self.left, r, "ACCENT COLOR", self.accent_color_var, ACCENT_COLOR_OPTIONS, per_row=3)
-        r += 1
+
         self.language_var = tk.StringVar(value=self.state_data.language)
         self._radio_group(self.left, r, "LANGUAGE", self.language_var, LANGUAGE_OPTIONS, per_row=2)
         r += 1
-        self.higher_intelligence_var = tk.StringVar(
-            value=normalize_option(
-                getattr(self.state_data, "higher_intelligence", DEFAULT_HIGHER_INTELLIGENCE),
-                DEFAULT_HIGHER_INTELLIGENCE,
-            )
-        )
-        self._radio_group(self.left, r, "HIGHER INTELLIGENCE", self.higher_intelligence_var, TOGGLE_OPTIONS, per_row=2)
-        r += 1
-        self.enable_dictation_var = tk.StringVar(
-            value=normalize_option(
-                getattr(self.state_data, "enable_dictation", DEFAULT_ENABLE_DICTATION),
-                DEFAULT_ENABLE_DICTATION,
-            )
-        )
-        self._radio_group(self.left, r, "ENABLE DICTATION", self.enable_dictation_var, TOGGLE_OPTIONS, per_row=2)
-        r += 1
 
-        self._section_header(self.left, r, "INTELLIGENCE")
-        r += 1
-        self.model_var = tk.StringVar(value=normalize_assistant_model(self.state_data.assistant_model))
-        self._radio_group(self.left, r, "MODEL", self.model_var, ASSISTANT_MODEL_OPTIONS, per_row=2)
-        r += 1
-        self.intelligence_level_var = tk.StringVar(
-            value=normalize_intelligence_level(self.state_data.intelligence_level)
-        )
-        self._radio_group(
-            self.left,
-            r,
-            "LEVEL",
-            self.intelligence_level_var,
-            INTELLIGENCE_LEVEL_OPTIONS,
-            per_row=3,
-        )
+        self.enable_dictation_var = tk.StringVar(value=self.state_data.enable_dictation)
+        self._radio_group(self.left, r, "ENABLE DICTATION", self.enable_dictation_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
         self._section_header(self.left, r, "PERSONALIZATION")
         r += 1
-        self.base_style_var = tk.StringVar(value=self.state_data.base_style_tone)
-        self._radio_group(self.left, r, "BASE STYLE AND TONE", self.base_style_var, BASE_STYLE_OPTIONS, per_row=4)
+
+        self._section_header(self.left, r, "CHATGPT MEMORY")
         r += 1
 
-        self._section_header(self.left, r, "CHARACTERISTICS")
-        r += 1
-        self.warm_var = tk.StringVar(value=self.state_data.warm)
-        self._radio_group(self.left, r, "WARM", self.warm_var, LEVEL_OPTIONS, per_row=3)
-        r += 1
-        self.enthusiastic_var = tk.StringVar(value=self.state_data.enthusiastic)
-        self._radio_group(self.left, r, "ENTHUSIASTIC", self.enthusiastic_var, LEVEL_OPTIONS, per_row=3)
-        r += 1
-        self.headers_lists_var = tk.StringVar(value=self.state_data.headers_lists)
-        self._radio_group(self.left, r, "HEADERS & LISTS", self.headers_lists_var, LEVEL_OPTIONS, per_row=3)
-        r += 1
-        self.emoji_var = tk.StringVar(value=self.state_data.emoji)
-        self._radio_group(self.left, r, "EMOJI", self.emoji_var, LEVEL_OPTIONS, per_row=3)
-        r += 1
-        self.fast_answers_var = tk.StringVar(value=self.state_data.fast_answers)
-        self._radio_group(self.left, r, "FAST ANSWERS", self.fast_answers_var, TOGGLE_OPTIONS, per_row=2)
-        r += 1
-        self.suggested_prompts_var = tk.StringVar(value=self.state_data.suggested_prompts)
-        self._radio_group(
-            self.left,
-            r,
-            "SUGGESTED PROMPTS",
-            self.suggested_prompts_var,
-            TOGGLE_OPTIONS,
-            per_row=2,
-        )
-        r += 1
-
-        self.custom_instr_mode_var = tk.StringVar(value=self.state_data.custom_instructions_mode)
-        self.custom_instr_text = self._radio_with_text(
-            self.left,
-            r,
-            "CUSTOM INSTRUCTIONS",
-            self.custom_instr_mode_var,
-            self.state_data.custom_instructions_text,
-        )
-        r += 1
-
-        self.pet_var = tk.StringVar(value=self.state_data.pet)
-        self._radio_group(self.left, r, "PET", self.pet_var, PET_OPTIONS, per_row=3)
-        r += 1
-
-        self._section_header(self.left, r, "ABOUT YOU")
-        r += 1
-        self.nickname_mode_var = tk.StringVar(value=self.state_data.nickname_mode)
-        self.nickname_text_var = tk.StringVar(value=self.state_data.nickname_text)
-        self.nickname_entry = self._radio_with_entry(self.left, r, "NICKNAME", self.nickname_mode_var, self.nickname_text_var)
-        r += 1
-        self.occupation_mode_var = tk.StringVar(value=self.state_data.occupation_mode)
-        self.occupation_text_var = tk.StringVar(value=self.state_data.occupation_text)
-        self.occupation_entry = self._radio_with_entry(self.left, r, "OCCUPATION", self.occupation_mode_var, self.occupation_text_var)
-        r += 1
-        self.more_about_mode_var = tk.StringVar(value=self.state_data.more_about_mode)
-        self.more_about_text = self._radio_with_text(
-            self.left,
-            r,
-            "MORE ABOUT YOU",
-            self.more_about_mode_var,
-            self.state_data.more_about_text,
-        )
-        r += 1
-
-        self._section_header(self.left, r, "MEMORY")
-        r += 1
         self.enable_memory_var = tk.StringVar(value=self.state_data.enable_memory)
         self._radio_group(self.left, r, "ENABLE MEMORY", self.enable_memory_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
-        self._section_header(self.left, r, "WRITING")
+        self._section_header(self.left, r, "CUSTOM INSTRUCTIONS")
         r += 1
-        self.reference_my_writing_style_var = tk.StringVar(value=self.state_data.reference_my_writing_style)
-        self._radio_group(
-            self.left, r, "REFERENCE MY WRITING STYLE",
-            self.reference_my_writing_style_var, TOGGLE_OPTIONS, per_row=2,
+
+        self.custom_instr_mode_var = tk.StringVar(value=self.state_data.custom_instructions_mode)
+        self.custom_instr_text = self._radio_with_text(
+            self.left, r, "CHATGPT CUSTOM INSTRUCTIONS", self.custom_instr_mode_var, self.state_data.custom_instructions_text,
         )
         r += 1
 
-        self._section_header(self.left, r, "RECORD MODE")
+        self.nickname_mode_var = tk.StringVar(value=self.state_data.nickname_mode)
+        self.nickname_text_var = tk.StringVar(value=self.state_data.nickname_text)
+        self.nickname_entry = self._radio_with_entry(self.left, r, "NICKNAME", self.nickname_mode_var, self.nickname_text_var)
         r += 1
+
+        self.occupation_mode_var = tk.StringVar(value=self.state_data.occupation_mode)
+        self.occupation_text_var = tk.StringVar(value=self.state_data.occupation_text)
+        self.occupation_entry = self._radio_with_entry(self.left, r, "OCCUPATION", self.occupation_mode_var, self.occupation_text_var)
+        r += 1
+
+        self.more_about_mode_var = tk.StringVar(value=self.state_data.more_about_mode)
+        self.more_about_text = self._radio_with_text(
+            self.left, r, "MORE ABOUT YOU", self.more_about_mode_var, self.state_data.more_about_text,
+        )
+        r += 1
+
+        self._section_header(self.left, r, "WRITING")
+        r += 1
+
+        self.reference_my_writing_style_var = tk.StringVar(value=self.state_data.reference_my_writing_style)
+        self._radio_group(self.left, r, "REFERENCE MY WRITING STYLE", self.reference_my_writing_style_var, TOGGLE_OPTIONS, per_row=2)
+        r += 1
+
+        self._section_header(self.left, r, "CHATGPT CHARACTERISTICS")
+        r += 1
+
+        self.base_style_var = tk.StringVar(value=self.state_data.base_style_tone)
+        self._radio_group(self.left, r, "BASE STYLE AND TONE", self.base_style_var, BASE_STYLE_OPTIONS, per_row=4)
+        r += 1
+
+        self.warm_var = tk.StringVar(value=self.state_data.warm)
+        self._radio_group(self.left, r, "WARMTH", self.warm_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
+        self.enthusiastic_var = tk.StringVar(value=self.state_data.enthusiastic)
+        self._radio_group(self.left, r, "ENTHUSIASM", self.enthusiastic_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
+        self.headers_lists_var = tk.StringVar(value=self.state_data.headers_lists)
+        self._radio_group(self.left, r, "HEADERS AND LISTS", self.headers_lists_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
+        self.emoji_var = tk.StringVar(value=self.state_data.emoji)
+        self._radio_group(self.left, r, "EMOJI", self.emoji_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
+        self._section_header(self.left, r, "ADDITIONAL CHATGPT SETTINGS")
+        r += 1
+
+        self.fast_answers_var = tk.StringVar(value=self.state_data.fast_answers)
+        self._radio_group(self.left, r, "FAST ANSWERS", self.fast_answers_var, TOGGLE_OPTIONS, per_row=2)
+        r += 1
+
+        self.suggested_prompts_var = tk.StringVar(value=self.state_data.suggested_prompts)
+        self._radio_group(self.left, r, "SUGGESTED PROMPTS", self.suggested_prompts_var, TOGGLE_OPTIONS, per_row=2)
+        r += 1
+
         self.record_history_var = tk.StringVar(value=self.state_data.record_history)
         self._radio_group(self.left, r, "REFERENCE RECORD HISTORY", self.record_history_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
-        self._section_header(self.left, r, "ADVANCED")
-        r += 1
         self.advanced_vars: dict[str, tk.StringVar] = {}
-        for field, label in ADVANCED_FIELDS:
+        for field, label in SEARCH_VOICE_FIELDS:
             var = tk.StringVar(value=getattr(self.state_data, field, DEFAULT_TOGGLE))
             self.advanced_vars[field] = var
             self._radio_group(self.left, r, label, var, TOGGLE_OPTIONS, per_row=2)
@@ -1078,11 +799,7 @@ class App(tk.Tk):
         self.intelligence_level_var.trace_add("write", lambda *_: self.on_details_changed())
         self.dev_var.trace_add("write", lambda *_: self.on_details_changed())
         self.user_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.appearance_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.contrast_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.accent_color_var.trace_add("write", lambda *_: self.on_details_changed())
         self.language_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.higher_intelligence_var.trace_add("write", lambda *_: self.on_details_changed())
         self.enable_dictation_var.trace_add("write", lambda *_: self.on_details_changed())
         self.base_style_var.trace_add("write", lambda *_: self.on_details_changed())
         self.warm_var.trace_add("write", lambda *_: self.on_details_changed())
@@ -1092,7 +809,6 @@ class App(tk.Tk):
         self.fast_answers_var.trace_add("write", lambda *_: self.on_details_changed())
         self.suggested_prompts_var.trace_add("write", lambda *_: self.on_details_changed())
         self.custom_instr_mode_var.trace_add("write", lambda *_: self._on_custom_instr_mode())
-        self.pet_var.trace_add("write", lambda *_: self.on_details_changed())
         self.nickname_mode_var.trace_add("write", lambda *_: self._on_nickname_mode())
         self.occupation_mode_var.trace_add("write", lambda *_: self._on_occupation_mode())
         self.more_about_mode_var.trace_add("write", lambda *_: self._on_more_about_mode())
@@ -1356,11 +1072,7 @@ class App(tk.Tk):
         s.intelligence_level = self.intelligence_level_var.get()
         s.developer_name = self.dev_var.get()
         s.user_name = self.user_var.get()
-        s.appearance = self.appearance_var.get()
-        s.contrast = self.contrast_var.get()
-        s.accent_color = self.accent_color_var.get()
         s.language = self.language_var.get()
-        s.higher_intelligence = self.higher_intelligence_var.get()
         s.enable_dictation = self.enable_dictation_var.get()
         s.base_style_tone = self.base_style_var.get()
         s.warm = self.warm_var.get()
@@ -1371,7 +1083,6 @@ class App(tk.Tk):
         s.suggested_prompts = self.suggested_prompts_var.get()
         s.custom_instructions_mode = self.custom_instr_mode_var.get()
         s.custom_instructions_text = self.custom_instr_text.get("1.0", "end-1c")
-        s.pet = self.pet_var.get()
         s.nickname_mode = self.nickname_mode_var.get()
         s.nickname_text = self.nickname_text_var.get()
         s.occupation_mode = self.occupation_mode_var.get()
@@ -1394,6 +1105,12 @@ class App(tk.Tk):
 
     def copy_current(self) -> None:
         idx = self.state_data.current_index
+        if idx == 34 and not session_selections_supported(self.state_data):
+            messagebox.showwarning(
+                "Select Model and Thinking Effort",
+                "Prompt #35 was not copied. Select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+            )
+            return
         conversation_id = getattr(self.state_data, "conversation_id", "")
         if idx == 34 and conversation_id and not is_canonical_conversation_id(conversation_id):
             messagebox.showwarning(
@@ -1414,6 +1131,12 @@ class App(tk.Tk):
 
     def mark_asked_next(self) -> None:
         s = self.state_data
+        if s.current_index == 34 and not session_selections_supported(s):
+            messagebox.showwarning(
+                "Select Model and Thinking Effort",
+                "Prompt #35 cannot be marked complete until you select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+            )
+            return
         if s.current_index == 34 and s.conversation_id and not is_canonical_conversation_id(s.conversation_id):
             messagebox.showwarning(
                 "Invalid Conversation ID",
@@ -1457,11 +1180,7 @@ class App(tk.Tk):
             self.intelligence_level_var.set(normalize_intelligence_level(s.intelligence_level))
             self.dev_var.set(s.developer_name)
             self.user_var.set(s.user_name)
-            self.appearance_var.set(s.appearance)
-            self.contrast_var.set(s.contrast)
-            self.accent_color_var.set(s.accent_color)
             self.language_var.set(s.language)
-            self.higher_intelligence_var.set(s.higher_intelligence)
             self.enable_dictation_var.set(s.enable_dictation)
             self.base_style_var.set(s.base_style_tone)
             self.warm_var.set(s.warm)
@@ -1471,7 +1190,6 @@ class App(tk.Tk):
             self.fast_answers_var.set(s.fast_answers)
             self.suggested_prompts_var.set(s.suggested_prompts)
             self.custom_instr_mode_var.set(s.custom_instructions_mode)
-            self.pet_var.set(s.pet)
             self.nickname_mode_var.set(s.nickname_mode)
             self.nickname_text_var.set(s.nickname_text)
             self.occupation_mode_var.set(s.occupation_mode)

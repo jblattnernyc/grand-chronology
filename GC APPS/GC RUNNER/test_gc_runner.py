@@ -1,4 +1,7 @@
 import json
+import importlib.util
+import os
+import sys
 import re
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -15,22 +18,12 @@ SYNTHETIC_CONVERSATION_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
 
 class RunnerPromptTests(unittest.TestCase):
     def test_writing_metadata_order_and_values(self):
-        self.assertEqual(gc_runner.RunnerState().reference_my_writing_style, "OFF")
         for value in ("OFF", "ON"):
-            with self.subTest(value=value):
-                state = gc_runner.RunnerState(reference_my_writing_style=value)
-                lines = gc_runner.build_q35_block(state).splitlines()
-                start = lines.index("MEMORY")
-                self.assertEqual(lines[start : start + 9], [
-                    "MEMORY", "ENABLE MEMORY: OFF", "",
-                    "WRITING", f"REFERENCE MY WRITING STYLE: {value}", "",
-                    "RECORD MODE", "REFERENCE RECORD HISTORY: OFF", "",
-                ])
-                self.assertEqual(lines.count("WRITING"), 1)
-                self.assertEqual(
-                    gc_runner.build_questions(state)[:34],
-                    gc_runner.build_questions(gc_runner.RunnerState())[:34],
-                )
+            lines = gc_runner.build_q35_block(gc_runner.RunnerState(reference_my_writing_style=value)).splitlines()
+            start = lines.index("WRITING")
+            self.assertEqual(lines[start:start + 4], ["WRITING", f"REFERENCE MY WRITING STYLE: {value}", "", "CHATGPT CHARACTERISTICS"])
+            self.assertLess(lines.index("CHATGPT MEMORY"), lines.index("CUSTOM INSTRUCTIONS"))
+            self.assertLess(lines.index("MORE ABOUT YOU: NONE"), start)
 
     def test_writing_legacy_state_and_round_trip(self):
         with tempfile.TemporaryDirectory() as tmpdir:
@@ -91,16 +84,16 @@ class RunnerPromptTests(unittest.TestCase):
         self.assertIn(f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}", block)
         self.assertIn("ASSISTANT: ChatGPT (GPT-5.6 Sol)", block)
         self.assertIn("GENERAL", block)
-        self.assertIn("APPEARANCE: SYSTEM", block)
-        self.assertIn("CONTRAST: SYSTEM", block)
-        self.assertIn("ACCENT COLOR: DEFAULT", block)
+        self.assertNotIn("APPEARANCE: SYSTEM", block)
+        self.assertNotIn("CONTRAST: SYSTEM", block)
+        self.assertNotIn("ACCENT COLOR: DEFAULT", block)
         self.assertNotIn("ICON COLOR:", block)
-        self.assertIn("HIGHER INTELLIGENCE: ON", block)
+        self.assertNotIn("HIGHER INTELLIGENCE: ON", block)
         self.assertIn("ENABLE DICTATION: OFF", block)
-        self.assertIn("INTELLIGENCE", block)
+        self.assertNotIn("INTELLIGENCE", block)
         self.assertIn("MODEL: GPT-5.6 Sol", block)
-        self.assertIn("LEVEL: HIGH", block)
-        self.assertIn("PET: DEFAULT", block)
+        self.assertIn("THINKING EFFORT: HIGH", block)
+        self.assertNotIn("PET: DEFAULT", block)
         self.assertNotIn("ADVANCED VOICE:", block)
         self.assertIn(gc_runner.TIMESTAMP_PLACEHOLDER, block)
         self.assertNotIn("SESSION PROFILE:", block)
@@ -251,7 +244,7 @@ class RunnerTimestampTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
             state.save(path)
-            self.assertEqual(json.loads(path.read_text()), original)
+            self.assertEqual(json.loads(path.read_text()), {k: v for k, v in original.items() if k != "extra_state"})
             self.assertTrue(gc_runner.build_q35_block(gc_runner.RunnerState.load(path)).endswith(gc_runner.TIMESTAMP_PLACEHOLDER))
 
     def test_other_prompts_and_preview_do_not_read_clock(self):
@@ -326,47 +319,19 @@ class RunnerStatePersistenceTests(unittest.TestCase):
 
     def test_prompt_35_current_field_order(self):
         lines = gc_runner.build_q35_block(gc_runner.RunnerState()).splitlines()
-
-        expected_general = [
-            "APPEARANCE: SYSTEM",
-            "CONTRAST: SYSTEM",
-            "ACCENT COLOR: DEFAULT",
-            "LANGUAGE: ENGLISH (US)",
-            "HIGHER INTELLIGENCE: ON",
-            "ENABLE DICTATION: OFF",
-        ]
-        general_index = lines.index("GENERAL")
-        self.assertEqual(lines[general_index + 1 : general_index + 7], expected_general)
-        self.assertFalse(any(line.startswith("ICON COLOR:") for line in lines))
-        characteristics_index = lines.index("CHARACTERISTICS")
-        self.assertEqual(
-            lines[characteristics_index + 1 : characteristics_index + 7],
-            [
-                "WARM: DEFAULT",
-                "ENTHUSIASTIC: DEFAULT",
-                "HEADERS & LISTS: DEFAULT",
-                "EMOJI: DEFAULT",
-                "FAST ANSWERS: OFF",
-                "SUGGESTED PROMPTS: OFF",
-            ],
-        )
-        self.assertLess(lines.index("CUSTOM INSTRUCTIONS: NONE"), lines.index("PET: DEFAULT"))
-        self.assertLess(lines.index("PET: DEFAULT"), lines.index("ABOUT YOU"))
-        memory_index = lines.index("MEMORY")
-        self.assertEqual(lines[memory_index + 1 : memory_index + 2], ["ENABLE MEMORY: OFF"])
-        self.assertNotIn("REFERENCE SAVED MEMORIES: OFF", lines)
-        self.assertNotIn("REFERENCE BROWSER MEMORIES: OFF", lines)
-        self.assertNotIn("REFERENCE CHAT HISTORY: OFF", lines)
-        self.assertEqual(
-            lines[lines.index("ADVANCED") + 1 : lines.index("ADVANCED") + 6],
-            [
-                "WEB SEARCH: OFF",
-                "CANVAS: OFF",
-                "CHATGPT VOICE: OFF",
-                "LIBRARY SEARCH: OFF",
-                "CONNECTOR SEARCH: OFF",
-            ],
-        )
+        self.assertEqual(lines[lines.index("GENERAL") + 1:lines.index("PERSONALIZATION")],
+                         ["LANGUAGE: ENGLISH", "ENABLE DICTATION: OFF", ""])
+        expected = ["PERSONALIZATION", "", "CHATGPT MEMORY", "ENABLE MEMORY: OFF", "",
+                    "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS: NONE", "NICKNAME: NONE",
+                    "OCCUPATION: NONE", "MORE ABOUT YOU: NONE", "", "WRITING",
+                    "REFERENCE MY WRITING STYLE: OFF", "", "CHATGPT CHARACTERISTICS",
+                    "BASE STYLE AND TONE: DEFAULT", "WARMTH: DEFAULT", "ENTHUSIASM: DEFAULT",
+                    "HEADERS AND LISTS: DEFAULT", "EMOJI: DEFAULT", "", "ADDITIONAL CHATGPT SETTINGS",
+                    "FAST ANSWERS: OFF", "SUGGESTED PROMPTS: OFF", "REFERENCE RECORD HISTORY: OFF",
+                    "WEB SEARCH: OFF", "CHATGPT VOICE: OFF", "LIBRARY SEARCH: OFF", "CONNECTOR SEARCH: OFF", ""]
+        self.assertEqual(lines[lines.index("PERSONALIZATION"):-1], expected)
+        self.assertLess(lines.index("MODEL: GPT-5.6 Sol"), lines.index("SETTINGS"))
+        self.assertEqual(lines[lines.index("MODEL: GPT-5.6 Sol") + 1], "THINKING EFFORT: HIGH")
 
     def test_state_save_is_atomic_and_leaves_no_temporary_file(self):
         state = gc_runner.RunnerState(topic="the Big Bang")
@@ -431,7 +396,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
         self.assertEqual(scheduled[0][0], 400)
         self.assertEqual(fake._save_after_id, "new-save")
 
-    def test_legacy_state_migrates_removed_settings_and_ignores_removed_fields(self):
+    def test_legacy_state_preserves_retired_and_unknown_fields(self):
         payload = {
             "topic": "the Big Bang",
             "assistant_name": "ChatGPT",
@@ -455,7 +420,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             self.assertIsNotNone(loaded)
             self.assertEqual(loaded.topic, "the Big Bang")
             self.assertEqual(loaded.assistant_name, "ChatGPT")
-            self.assertEqual(loaded.assistant_model, "GPT-5.6 Sol")
+            self.assertEqual(loaded.assistant_model, "5.4")
             self.assertEqual(loaded.appearance, "SYSTEM")
             self.assertEqual(loaded.contrast, "SYSTEM")
             self.assertEqual(loaded.accent_color, "DEFAULT")
@@ -465,14 +430,16 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             self.assertEqual(loaded.adv_library_search, "OFF")
             self.assertEqual(loaded.current_index, 12)
             self.assertFalse(hasattr(loaded, "initial_query_subject"))
-            self.assertFalse(hasattr(loaded, "session_profile"))
+            self.assertEqual(loaded.extra_state["session_profile"], "LOCAL_OLLAMA")
             self.assertFalse(hasattr(loaded, "timestamp_inserted_confirmed"))
             self.assertFalse(hasattr(loaded, "adv_advanced_voice"))
             self.assertFalse(hasattr(loaded, "icon_color"))
 
             loaded.save(path)
             migrated = json.loads(path.read_text(encoding="utf-8"))
-            self.assertNotIn("icon_color", migrated)
+            self.assertEqual(migrated["icon_color"], "PURPLE")
+            for key, value in payload.items():
+                self.assertEqual(migrated[key], value)
             self.assertEqual(migrated["adv_library_search"], "OFF")
 
     def test_legacy_memory_state_migrates_to_consolidated_toggle(self):
@@ -496,9 +463,9 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             loaded.save(path)
             resaved = json.loads(path.read_text(encoding="utf-8"))
             self.assertEqual(resaved["enable_memory"], "ON")
-            self.assertNotIn("memory_saved", resaved)
-            self.assertNotIn("memory_browser", resaved)
-            self.assertNotIn("memory_chat", resaved)
+            self.assertEqual(resaved["memory_saved"], payload["memory_saved"])
+            self.assertEqual(resaved["memory_browser"], payload["memory_browser"])
+            self.assertEqual(resaved["memory_chat"], payload["memory_chat"])
 
     def test_explicit_enable_memory_takes_precedence_over_legacy_state(self):
         payload = {
@@ -525,7 +492,223 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             loaded = gc_runner.RunnerState.load(path)
 
             self.assertIsNotNone(loaded)
-            self.assertEqual(loaded.assistant_model, "GPT-5.5")
+            self.assertEqual(loaded.assistant_model, "5.5")
+
+
+class SettingsRevisionTests(unittest.TestCase):
+    def test_all_retired_and_unknown_values_survive_two_saves(self):
+        original = {"assistant_model": "Unlisted Model / revision B", "intelligence_level": "Extended Thinking",
+                    "language": "Français", "appearance": "CUSTOM", "contrast": "73",
+                    "accent_color": "#123456", "pet": "Custom pet", "higher_intelligence": "ON",
+                    "adv_canvas": "ON", "icon_color": "BLUE", "unknown_future_key": {"nested": [1, True]}, "extra_state": {"original": "Synthetic value"},
+                    "custom_instructions_mode": "CUSTOM", "custom_instructions_text": "Synthetic line one\nSynthetic line two",
+                    "asked": [True] * 12 + [False] * 23, "current_index": 12}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            path.write_text(json.dumps(original))
+            before = path.read_bytes()
+            state = gc_runner.RunnerState.load(path)
+            self.assertEqual(path.read_bytes(), before)
+            for _ in range(2):
+                state.save(path)
+                saved = json.loads(path.read_text())
+                for key, value in original.items():
+                    self.assertEqual(saved[key], value, key)
+                state = gc_runner.RunnerState.load(path)
+            block = gc_runner.build_q35_block(state)
+            for field in ("APPEARANCE", "CONTRAST", "ACCENT COLOR", "PET", "HIGHER INTELLIGENCE", "CANVAS", "ICON COLOR"):
+                self.assertNotIn(field + ":", block)
+            self.assertIn("MODEL: Unlisted Model / revision B", block)
+            self.assertIn("THINKING EFFORT: Extended Thinking", block)
+            self.assertIn("LANGUAGE: Français", block)
+            self.assertIn("CHATGPT CUSTOM INSTRUCTIONS: Synthetic line one\nSynthetic line two", block)
+
+    def test_invalid_state_is_not_silently_replaced(self):
+        cases = ['{', '[]', '{"assistant_model": 42}', '{"current_index": 35}',
+                 '{"asked": [true]}', '{"custom_instructions_mode": "UNKNOWN"}', '{"memory_chat": "MAYBE"}']
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            for text in cases:
+                path.write_text(text)
+                with self.assertRaises(ValueError):
+                    gc_runner.RunnerState.load(path)
+                self.assertEqual(path.read_text(), text)
+
+    def test_language_migration_and_recognized_attempt_values(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            for value, expected in [("English (US)", "English"), ("ENGLISH (US)", "English"),
+                                    ("ENGLISH", "English"), ("English", "English"),
+                                    ("AUTO-DETECT", "Auto-detect"), ("Français", "Français")]:
+                with self.subTest(language=value):
+                    path.write_text(json.dumps({"language": value, "intelligence_level": "High",
+                                                "base_style_tone": "Professional", "enable_memory": "On"}))
+                    before = path.read_bytes()
+                    state = gc_runner.RunnerState.load(path)
+                    self.assertEqual(path.read_bytes(), before)
+                    self.assertEqual(state.language, expected)
+                    self.assertEqual(state.intelligence_level, "HIGH")
+                    self.assertIn("BASE STYLE AND TONE: PROFESSIONAL", gc_runner.build_q35_block(state))
+                    self.assertEqual(state.enable_memory, "ON")
+                    state.save(path)
+                    self.assertEqual(gc_runner.RunnerState.load(path).language, expected)
+        self.assertEqual([label for _, label in gc_runner.LANGUAGE_OPTIONS], ["Auto-detect", "English"])
+
+    def test_legacy_profile_is_inert_and_preserved(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            for profile in ("LOCAL_OLLAMA", "UNKNOWN"):
+                payload = {"session_profile": profile, "ollama_model": "synthetic-model"}
+                path.write_text(json.dumps(payload))
+                state = gc_runner.RunnerState.load(path)
+                block = gc_runner.build_q35_block(state)
+                self.assertNotIn("SESSION PROFILE:", block)
+                self.assertNotIn("synthetic-model", block)
+                self.assertIn("CONVERSATION ID:", block)
+                state.save(path)
+                for key, value in payload.items():
+                    self.assertEqual(json.loads(path.read_text())[key], value)
+
+    def test_unsupported_session_selections_block_only_prompt_35(self):
+        for model, effort in [("5.5", "HIGH"), ("GPT-5.6 Sol", "Extended Thinking"),
+                              ("Future Model", "Future Effort"), ("", "")]:
+            with self.subTest(model=model, effort=effort):
+                state = gc_runner.RunnerState(assistant_model=model, intelligence_level=effort)
+                copied = []
+                fake = SimpleNamespace(state_data=state, questions_cache=gc_runner.build_questions(state),
+                                       clipboard_clear=lambda: None, clipboard_append=copied.append,
+                                       update=lambda: None, toast=lambda _: None,
+                                       _save_now=lambda: None, render_all=lambda: None)
+                with patch.object(gc_runner.messagebox, "showwarning") as warning:
+                    gc_runner.App.copy_current(fake)
+                    gc_runner.App.mark_asked_next(fake)
+                    self.assertEqual(copied, ["What is x?"])
+                    warning.assert_not_called()
+                    state.current_index = 34
+                    gc_runner.App.copy_current(fake)
+                    gc_runner.App.mark_asked_next(fake)
+                    self.assertEqual(warning.call_count, 2)
+                    self.assertFalse(state.asked[34])
+                    self.assertEqual(len(copied), 1)
+                    self.assertEqual((state.assistant_model, state.intelligence_level), (model, effort))
+                    state.assistant_model, state.intelligence_level = "GPT-5.6 Sol", "HIGH"
+                    gc_runner.App.copy_current(fake)
+                    gc_runner.App.mark_asked_next(fake)
+                    self.assertEqual(len(copied), 2)
+                    self.assertTrue(state.asked[34])
+
+    def test_verifier_accepts_old_and_revised_synthetic_sessions(self):
+        path = Path(__file__).resolve().parents[1] / "GC VERIFIER" / "gc_verifier.py"
+        spec = importlib.util.spec_from_file_location("gc_settings_revision_verifier", path)
+        verifier = importlib.util.module_from_spec(spec)
+        sys.modules[spec.name] = verifier
+        spec.loader.exec_module(verifier)
+        state = gc_runner.RunnerState(topic="the Big Bang", ai_generated_title="Synthetic Big Bang",
+                                      conversation_id=SYNTHETIC_CONVERSATION_ID, user_name="Synthetic Researcher")
+        timestamp = "TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?"
+        revised = gc_runner.build_q35_block(state, timestamp_line=timestamp)
+        old = revised[:revised.index("MODEL:")] + "SETTINGS\n\nGENERAL\nAPPEARANCE: SYSTEM\nCONTRAST: SYSTEM\nACCENT COLOR: DEFAULT\nLANGUAGE: ENGLISH (US)\nHIGHER INTELLIGENCE: ON\nENABLE DICTATION: OFF\n\nINTELLIGENCE\nMODEL: GPT-5.6 Sol\nLEVEL: HIGH\n\nPERSONALIZATION\nBASE STYLE AND TONE: DEFAULT\n\nCHARACTERISTICS\nWARM: DEFAULT\nENTHUSIASTIC: DEFAULT\nHEADERS & LISTS: DEFAULT\nEMOJI: DEFAULT\nFAST ANSWERS: OFF\nSUGGESTED PROMPTS: OFF\n\nCUSTOM INSTRUCTIONS: NONE\n\nPET: DEFAULT\n\nABOUT YOU\nNICKNAME: NONE\nOCCUPATION: NONE\nMORE ABOUT YOU: NONE\n\nMEMORY\nENABLE MEMORY: OFF\n\nWRITING\nREFERENCE MY WRITING STYLE: OFF\n\nRECORD MODE\nREFERENCE RECORD HISTORY: OFF\n\nADVANCED\nWEB SEARCH: OFF\nCANVAS: OFF\nCHATGPT VOICE: OFF\nLIBRARY SEARCH: OFF\nCONNECTOR SEARCH: OFF\n\n" + timestamp
+        for name, block in (("old", old), ("revised", revised)):
+            with self.subTest(schema=name):
+                messages = []
+                for prompt in gc_runner.build_questions(state)[:34] + [block]:
+                    messages += [{"role": "user", "content": prompt},
+                                 {"role": "assistant", "content": "Synthetic response containing a complete explanatory sentence."}]
+                report = verifier.analyze_messages(messages)
+                self.assertTrue(report.pass_status, report.fail_reasons)
+                meta, extras, summary = verifier.parse_prompt_35_meta(block)
+                self.assertTrue(summary)
+                if name == "revised":
+                    for key in ("THINKING EFFORT", "WARMTH", "ENTHUSIASM", "HEADERS AND LISTS", "CHATGPT CUSTOM INSTRUCTIONS"):
+                        self.assertIn(key, extras)
+
+
+@unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in Tk GUI test with isolated state")
+class RunnerSettingsGuiTests(unittest.TestCase):
+    def test_radio_layout_copy_reset_and_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic-state.json"
+            original = {"assistant_model": "Unlisted model", "intelligence_level": "Unlisted effort",
+                        "adv_canvas": "ON", "appearance": "Custom appearance", "unknown_key": "Synthetic retained value"}
+            path.write_text(json.dumps(original))
+            with patch.object(gc_runner, "STATE_PATH", path):
+                app = gc_runner.App()
+                try:
+                    app.update_idletasks()
+                    self.assertEqual(app.model_var.get(), "Unlisted model")
+                    self.assertEqual(app.intelligence_level_var.get(), "Unlisted effort")
+                    for name in ("appearance_var", "contrast_var", "pet_var", "higher_intelligence_var"):
+                        self.assertFalse(hasattr(app, name))
+                    self.assertNotIn("adv_canvas", app.advanced_vars)
+                    def descendants(widget):
+                        return [child for parent in [widget] for child in parent.winfo_children()
+                                for child in [child, *descendants(child)]]
+                    widgets = descendants(app.left)
+                    self.assertFalse(any(isinstance(w, gc_runner.ttk.Combobox) for w in widgets))
+                    labels = [str(w.cget("text")) for w in widgets if isinstance(w, gc_runner.ttk.Label)]
+                    self.assertNotIn("Session profile", labels)
+                    self.assertNotIn("INTELLIGENCE", labels)
+                    expected = ["Session Details", "Topic (x)", "Conversation Title [appears in brackets]",
+                                "AI-Generated Title (for #35)", "Conversation ID (full ChatGPT UUID)",
+                                "Assistant", "Developer", "User", "MODEL", "THINKING EFFORT", "SETTINGS",
+                                "GENERAL", "LANGUAGE", "ENABLE DICTATION", "PERSONALIZATION", "CHATGPT MEMORY",
+                                "ENABLE MEMORY", "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS",
+                                "NICKNAME", "OCCUPATION", "MORE ABOUT YOU", "WRITING", "REFERENCE MY WRITING STYLE",
+                                "CHATGPT CHARACTERISTICS", "BASE STYLE AND TONE", "WARMTH", "ENTHUSIASM",
+                                "HEADERS AND LISTS", "EMOJI", "ADDITIONAL CHATGPT SETTINGS", "FAST ANSWERS",
+                                "SUGGESTED PROMPTS", "REFERENCE RECORD HISTORY", "WEB SEARCH", "CHATGPT VOICE",
+                                "LIBRARY SEARCH", "CONNECTOR SEARCH"]
+                    self.assertEqual([label for label in labels if label in expected], expected)
+                    radios = [w for w in widgets if isinstance(w, gc_runner.ttk.Radiobutton)]
+                    model_radios = [w for w in radios if str(w.cget("variable")) == str(app.model_var)]
+                    effort_radios = [w for w in radios if str(w.cget("variable")) == str(app.intelligence_level_var)]
+                    self.assertEqual([str(w.cget("text")) for w in model_radios], ["GPT-5.5", "GPT-5.6 Sol"])
+                    self.assertFalse(any(w.instate(["selected"]) for w in model_radios + effort_radios))
+                    app.jump_to(34)
+                    with patch.object(gc_runner.messagebox, "showwarning") as warning, patch.object(app, "clipboard_clear") as cleared:
+                        app.copy_current()
+                        app.mark_asked_next()
+                        self.assertEqual(warning.call_count, 2)
+                        cleared.assert_not_called()
+                        self.assertFalse(app.state_data.asked[34])
+                    model_radios[1].invoke()
+                    effort_radios[2].invoke()
+                    self.assertEqual(app.state_data.assistant_model, "GPT-5.6 Sol")
+                    self.assertEqual(app.state_data.intelligence_level, "HIGH")
+                    # Original 3.0.0 text and entry geometry is retained.
+                    parent = app.custom_instr_text.master
+                    self.assertEqual(int(app.custom_instr_text.grid_info()["row"]), 1)
+                    self.assertEqual(int(app.nickname_entry.grid_info()["row"]), 0)
+                    self.assertEqual(int(app.nickname_entry.grid_info()["column"]), 3)
+                    self.assertEqual(app.custom_instr_text.cget("state"), "disabled")
+                    app.custom_instr_mode_var.set("CUSTOM")
+                    self.assertEqual(app.custom_instr_text.cget("state"), "normal")
+                    app.custom_instr_text.insert("1.0", "Synthetic instructions\nSecond line")
+                    app.on_details_changed()
+                    app.conversation_id_var.set(SYNTHETIC_CONVERSATION_ID)
+                    app.state_data.current_index = 34
+                    with patch.object(app, "clipboard_clear"), patch.object(app, "clipboard_append") as copied:
+                        app.copy_current()
+                        self.assertIn("THINKING EFFORT: HIGH", copied.call_args.args[0])
+                        self.assertIn("Second line", copied.call_args.args[0])
+                    app.reset_progress()
+                    self.assertEqual(app.model_var.get(), "GPT-5.6 Sol")
+                    app._save_now()
+                    saved = json.loads(path.read_text())
+                    self.assertEqual(saved["adv_canvas"], "ON")
+                    self.assertEqual(saved["appearance"], "Custom appearance")
+                    self.assertEqual(saved["unknown_key"], original["unknown_key"])
+                    self.assertNotIn("TIMESTAMP:", path.read_text())
+                    restored = gc_runner.RunnerState.load(path)
+                    self.assertEqual(restored.intelligence_level, "HIGH")
+                    app.hard_reset()
+                    self.assertEqual(app.model_var.get(), gc_runner.DEFAULT_ASSISTANT_MODEL)
+                    self.assertEqual(app.custom_instr_text.get("1.0", "end-1c"), "")
+                    self.assertEqual(app.state_data.extra_state, {})
+                    self.assertNotIn("unknown_key", json.loads(path.read_text()))
+                finally:
+                    app._cancel_scheduled_save()
+                    app.destroy()
 
 
 if __name__ == "__main__":
