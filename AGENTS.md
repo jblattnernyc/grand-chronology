@@ -153,7 +153,7 @@ Within an authorized implementation, complete the requested edits, relevant docu
 
 ## Paused Development
 
-GC NLP and all GC Autorunner development are paused by owner direction. Do not edit, execute, test, or reactivate those components as part of other maintenance. Resumption requires a later explicit owner instruction. Preserve historical ceased or inactive dispositions; this current development boundary does not rewrite historical evidence.
+GC NLP development remains paused by owner direction. Its existing functionality and routine validation, including pre-push checks, may continue within the applicable task authorization; the development pause does not prohibit that use or validation. Changes to GC NLP application source or resumption of its development require a later explicit owner instruction. All GC Autorunner development remains paused; do not edit, execute, test, or reactivate any GC Autorunner as part of other maintenance. Resumption of Autorunner work requires a later explicit owner instruction. Preserve historical ceased or inactive dispositions; this current development boundary does not rewrite historical evidence.
 
 ## Repository-Owned Codex Skill
 
@@ -215,7 +215,7 @@ python3 "GC APPS/GC NLP/gc_nlp.py"
 python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --help
 ```
 
-Select checks by their actual dependencies and effects. The aggregate root `make check` includes NLP validation; do not run it while that testing remains excluded by the owner. The listed commands are references, not authorization to operate a paused component. For documentation-only work, use scoped document and reference inspection; application execution is not required solely because documentation changed.
+Select checks by their actual dependencies and effects. The aggregate root `make check` includes NLP validation, which may continue within the applicable task authorization, including pre-push checks. The NLP development pause does not by itself exclude this validation. The listed commands are references, not independent operational authorization, and GC Autorunner restrictions remain in force. For documentation-only work, use scoped document and reference inspection; application execution is not required solely because documentation changed.
 
 For source-maintenance validation, prefer the Makefile checks because they are non-destructive and do not launch GUI applications. Direct Python launch commands remain optional and useful when an application launch is explicitly requested or relevant to a software change. These commands do not define the completion requirements for an official session.
 

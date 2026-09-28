@@ -46,7 +46,7 @@ Read only the supporting references needed for the requested task. Paths to proj
 | Maintain an active application, index source, or Git safeguards; validate work | [Maintenance](references/maintenance.md), selecting only applicable sections, and the applicable nested `AGENTS.md`. |
 | Create or close an active project workspace; accession accepted work | [Workspaces](references/workspaces.md) and the complete canonical workspace/accession section. |
 
-GC NLP and all GC Autorunner development are paused by owner direction. Do not edit, execute, test, or reactivate those components as part of other work; resumption requires a later explicit owner instruction. Preserve historical ceased or inactive dispositions. Shared component descriptions do not authorize maintenance.
+GC NLP development remains paused by owner direction. Its existing functionality and routine validation, including pre-push checks, may continue within the applicable task authorization. Changes to GC NLP application source or resumption of development require a later explicit owner instruction. All GC Autorunner development remains paused; do not edit, execute, test, or reactivate any GC Autorunner as part of other work. Resumption of Autorunner work requires a later explicit owner instruction. Preserve historical ceased or inactive dispositions. Shared component descriptions do not authorize development.
 
 ## Export and historical authority
 

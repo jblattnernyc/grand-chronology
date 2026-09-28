@@ -151,7 +151,7 @@ Active development and operational use of Grand Chronology OpenAI Export Stager 
 
 ## Grand Chronology Codex Skill
 
-The repository-owned Codex skill is located at `skills/grand-chronology`. Its main file states essential safeguards and routes relevant tasks to maintained project documents and focused references for session review, spreadsheet metadata, maintenance, and workspaces. It preserves the distinction between archival integrity, protocol conformance, and scholarly validation. GC NLP and all GC Autorunner development are paused by owner direction; shared component descriptions do not authorize their maintenance, execution, testing, or reactivation.
+The repository-owned Codex skill is located at `skills/grand-chronology`. Its main file states essential safeguards and routes relevant tasks to maintained project documents and focused references for session review, spreadsheet metadata, maintenance, and workspaces. It preserves the distinction between archival integrity, protocol conformance, and scholarly validation. GC NLP development remains paused, while its existing functionality and routine validation, including pre-push checks, may continue within the applicable task authorization. All GC Autorunner development remains paused; shared component descriptions do not authorize Autorunner maintenance, execution, testing, or reactivation.
 
 The skill does not replace `GC_GUIDELINES.md`, the root `AGENTS.md`, or an applicable nested `AGENTS.md`. Those documents retain their established authority. The repository stores the skill source, while a local symbolic link under `~/.codex/skills/grand-chronology` makes the same source discoverable to Codex. See `USER_GUIDE.md` for post-clone activation instructions.
 

@@ -1,6 +1,6 @@
 # Maintenance, validation, and recovery
 
-Read only the sections relevant to the authorized task, together with applicable component instructions. GC NLP and all GC Autorunner development are paused by owner direction; do not edit, execute, test, or reactivate them as part of other maintenance. Historical ceased or inactive dispositions remain historical evidence. A later explicit owner instruction is required to resume their work.
+Read only the sections relevant to the authorized task, together with applicable component instructions. GC NLP development remains paused, while its existing functionality and routine validation, including pre-push checks, may continue within the applicable task authorization. Changes to GC NLP application source or resumption of development require a later explicit owner instruction. All GC Autorunner development remains paused; do not edit, execute, test, or reactivate any GC Autorunner as part of other maintenance. A later explicit owner instruction is required to resume Autorunner work. Historical ceased or inactive dispositions remain historical evidence.
 
 ### Work on the SQLite index
 
