@@ -1,0 +1,102 @@
+{
+  "status": "CANDIDATE ONLY \u2014 NOT APPROVED OR APPLIED",
+  "files": [
+    {
+      "target_path": "skills/grand-chronology/SKILL.md",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/SKILL.md",
+      "operation": "replace",
+      "baseline_sha256": "51c506fe89de94cf3d12698249db84ec6058aeee573382ccc2f6542c02b5dfd8",
+      "proposed_sha256": "159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7",
+      "proposed_bytes": 7548
+    },
+    {
+      "target_path": "skills/grand-chronology/agents/openai.yaml",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/agents/openai.yaml",
+      "operation": "replace",
+      "baseline_sha256": "f07f0f26e6a3f725a3e4b2601da5f08a89095ddb946f269352be4ff7c40e38ec",
+      "proposed_sha256": "995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39",
+      "proposed_bytes": 254
+    },
+    {
+      "target_path": "skills/grand-chronology/references/session-review.md",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/references/session-review.md",
+      "operation": "add",
+      "baseline_sha256": null,
+      "proposed_sha256": "50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e",
+      "proposed_bytes": 6473
+    },
+    {
+      "target_path": "skills/grand-chronology/references/spreadsheets.md",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/references/spreadsheets.md",
+      "operation": "add",
+      "baseline_sha256": null,
+      "proposed_sha256": "ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd",
+      "proposed_bytes": 4117
+    },
+    {
+      "target_path": "skills/grand-chronology/references/workspaces.md",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/references/workspaces.md",
+      "operation": "add",
+      "baseline_sha256": null,
+      "proposed_sha256": "a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec",
+      "proposed_bytes": 2918
+    },
+    {
+      "target_path": "skills/grand-chronology/references/maintenance.md",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/references/maintenance.md",
+      "operation": "add",
+      "baseline_sha256": null,
+      "proposed_sha256": "491b359a7730877036e153671d12996f7c87b5d482e8a697c2e0440a9205447b",
+      "proposed_bytes": 7413
+    },
+    {
+      "target_path": "AGENTS.md",
+      "candidate_path": "PROPOSED_FILES/AGENTS.md",
+      "operation": "replace",
+      "baseline_sha256": "877d904ba135f690d86c14b74388172dd3d0f5738ffbf358646b113e981e5a5c",
+      "proposed_sha256": "f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c",
+      "proposed_bytes": 26687
+    },
+    {
+      "target_path": "USER_GUIDE.md",
+      "candidate_path": "PROPOSED_FILES/USER_GUIDE.md",
+      "operation": "replace",
+      "baseline_sha256": "4d2e1c9c00ff257739ee5442d2c40054cb6094c95ef867f85be8829d60c808a5",
+      "proposed_sha256": "54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c",
+      "proposed_bytes": 49353
+    },
+    {
+      "target_path": "README.md",
+      "candidate_path": "PROPOSED_FILES/README.md",
+      "operation": "replace",
+      "baseline_sha256": "d659b307d33ac7eacd5ecd6a11243e54afacab1c8383cfeaff33083b37c0d1fd",
+      "proposed_sha256": "0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241",
+      "proposed_bytes": 21588
+    },
+    {
+      "target_path": "Makefile",
+      "candidate_path": "PROPOSED_FILES/Makefile",
+      "operation": "replace",
+      "baseline_sha256": "3a052bee6553b99be29a74ce13f73e6f37ef472c434beef956c701904a7a7580",
+      "proposed_sha256": "c4aebaf9e8e0faac60e19da2f77aac6c970d12cbb7a5a45d62f2349bc2451744",
+      "proposed_bytes": 13713
+    },
+    {
+      "target_path": "skills/grand-chronology/scripts/check_docs.py",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/scripts/check_docs.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "proposed_sha256": "b7fb3026650a7e43eac91aee2fb3c3636078686f0e2a71c9971837af82e5d77b",
+      "proposed_bytes": 6861
+    },
+    {
+      "target_path": "skills/grand-chronology/scripts/test_check_docs.py",
+      "candidate_path": "PROPOSED_FILES/skills/grand-chronology/scripts/test_check_docs.py",
+      "operation": "add",
+      "baseline_sha256": null,
+      "proposed_sha256": "ef298c702d050ad318c96e232a679490881724057f980d5b9340d61a0e15ea88",
+      "proposed_bytes": 3646
+    }
+  ],
+  "revision": 2
+}

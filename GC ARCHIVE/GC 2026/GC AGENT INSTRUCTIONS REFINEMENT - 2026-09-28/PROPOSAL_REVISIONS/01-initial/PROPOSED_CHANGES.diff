@@ -1,0 +1,605 @@
+--- a/skills/grand-chronology/SKILL.md
++++ b/skills/grand-chronology/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: grand-chronology
+-description: "Operate, analyze, audit, maintain, and extend the Grand Chronology repository and its archival research workflow. Use when Codex works on Grand Chronology methodology, official 35-prompt sessions, Prompt #35 metadata, immutable transcripts, topic spreadsheets, the SQLite index, Runner, Verifier, NLP, MCP server, archival QA, recovery safeguards, or project documentation. Also use for requests to assess protocol compliance, classify drafts and protocol errors, reconcile archive metadata, or design source-backed chronological research layers."
++description: "Apply Grand Chronology rules to repository maintenance, session review, archival operations, and metadata work. Use for tasks involving the Grand Chronology project."
+ ---
+ 
+ # Grand Chronology
+@@ -34,193 +34,25 @@
+ 
+ If a request would require changing an existing transcript, stop and propose a preservation-safe additive alternative.
+ 
+-## Route authorized ChatGPT exporter work
++## Select the relevant route
+ 
+-Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary Grand Chronology individual-conversation Markdown exporter under a rolling-current-version policy. Version `6.10.0` is current.
++Read only the supporting references needed for the requested task. Paths to project documents below are relative to the Grand Chronology repository root. Supporting references supplement the governing documents; they do not replace them.
+ 
+-GPT-5.6 is the transition boundary. Use the exact current official release as the default only for a separately authorized GPT-5.6 preservation export. Preserve earlier model generations under their historical exporter and filename conventions. Existing Mark tests, pilots, and regression outputs are inactive historical evidence, not official preservation exports. The July 29 adoption and August 2 transition use of version `6.8.1` remain immutable historical facts.
++| Task | Required reading |
++|---|---|
++| Explain methodology; prepare, review, or classify a session; develop scholarly synthesis | [Session review](references/session-review.md) and the relevant canonical protocol, metadata, timestamp, and classification sections of `GC_GUIDELINES.md`. |
++| Inspect or operate an exporter; accept or place a new transcript | The complete HOW TO ARCHIVE CHATGPT CONVERSATIONS chapter of `GC_GUIDELINES.md` and current task authorization, before any operation; use [session review](references/session-review.md) for classification. |
++| Prepare TSV or reconcile/edit workbook metadata | [Spreadsheet metadata](references/spreadsheets.md), the confirmed workbook schema and source record, and relevant canonical directory and exporter requirements. |
++| Maintain an active application, index source, or Git safeguards; validate work | [Maintenance](references/maintenance.md), selecting only applicable sections, and the applicable nested `AGENTS.md`. |
++| Create or close an active project workspace; accession accepted work | [Workspaces](references/workspaces.md) and the complete canonical workspace/accession section. |
+ 
+-**Status: ADOPTED — EACH OPERATION REQUIRES SEPARATE OWNER AUTHORIZATION**
++GC NLP and all GC Autorunner development are paused by owner direction. Do not edit, execute, test, or reactivate those components as part of other work; resumption requires a later explicit owner instruction. Preserve historical ceased or inactive dispositions. Shared component descriptions do not authorize maintenance.
+ 
+-Adoption and documentation implementation do not authorize installation, activation, browser operation, ChatGPT access, any production export, transcript placement, spreadsheet work, or SQLite-index work. Require separate owner authority before any operational step.
++## Export and historical authority
+ 
+-When later authority expressly covers an exporter operation:
++The canonical exporter chapter controls the current adopted exporter, official distribution, settings, exact filenames and bytes, dedicated profile, approved external staging, human comparison, failure disposition, and suspension rules. Read the whole chapter for an export operation, including its completed-workflow and source-specific disposition sections. Adoption does not authorize operation. John Blattner remains responsible for direct human source comparison; inspection/export authority does not authorize source-conversation changes. SQLite and Git remain later, separately authorized stages.
+ 
+-1. Read the adopted exporter workflow and current operator policy in `GC_GUIDELINES.md` and the applicable task authorization completely before acting. Consult the linked owner decisions when their provenance or detailed scope is relevant.
+-2. Use only the current Mark Zhao release from the official Chrome Web Store distribution with extension ID `ilmdofdhpnhffldihboadndccenlnfll`; never sideload. Confirm the exact installed version for every export.
+-3. Use a dedicated local, nonsynchronized Grand Chronology browser profile containing no unrelated extensions.
+-4. Confirm the exact version, identity, official distribution, permissions, disclosures, account and payment requirements, relevant interface and network behavior, settings, output format, filename behavior, and visible-content fidelity before every export. A version-number change alone is not a suspension trigger; stop on a material difference.
+-5. Enable the exporter only for one authorized export, export exactly one current conversation as Markdown, and disable it immediately after download.
+-6. Use filename option `{Timestamp}-{Custom Part}-{Conversation Title}` with Custom Part `ChatGPT`.
+-7. Keep `Show / Hide Export Buttons` and `Auto-close Selector After Export` on. Keep `Content Title` on; enable User Info Name as `John Blattner`; keep User Info Email off; use Date & Time `All`, date order `Year/Month/Day`, and time format `24h`; and keep Copy to Clipboard off.
+-8. Require Chrome to ask where each file should be saved. Include all visible user and assistant content, explicit roles when configurable, Message Timestamps, the conversation link, Web Search Sources, and Deep Research References when applicable and available.
+-9. Disable or avoid selected-message, assistant-only, bulk, folder, project, date-range, export-all, thought, reasoning, analysis, hidden-process, PDF, cloud, synchronization, upload, Drive, remote-conversion, and public-sharing functions.
+-10. Do not create a public share link or open external citation links.
+-11. Stage the raw `.md` file in a separately approved ordinary local, nonsymbolic, nonsynchronized location outside the repository and `GC TEXT FILES`.
+-12. Confirm the original exporter filename, source title and conversation ID, exact version, source state, settings, and exporter disablement in the private Codex task. Routine authorized exports do not require a separate JSON package, checksum manifest, network summary, regression matrix, technical checklist, or per-export event directory unless later authority expressly requires one.
+-13. Preserve the raw Markdown byte-for-byte and retain the exact workflow-emitted filename. Never reconstruct, normalize, retimestamp, slugify, or rename it. Treat `Year/Month/Day` as the exporter's presentation order rather than as a replacement for Prompt #35 or workbook timestamps, and do not infer the `{Timestamp}` component's semantics from its label.
+-14. Require direct human source comparison before placement, including every response boundary, an interior anchor in every response, the five longest responses paragraph by paragraph, Prompt #35 and final summary or the applicable draft-final exchange, visible citations and links, complex content, fragments, branches, hidden-process leakage, and unresolved internal tokens.
+-15. Keep failed, questionable, incomplete, or exporter-damaged outputs outside `GC TEXT FILES`. Never edit raw output, repeat a passing export, replace a transcript, or update a spreadsheet or index for a failed file. Require owner disposition before any repeat.
+-16. John Blattner or Codex may place accepted new transcripts and edit specified workbook entries when authorized for the task. Confirm destinations and validate placed transcripts and saved workbook rows read-only. Treat SQLite and Git as later, separate stages.
+-
+-Codex may inspect or control the browser and exporter, place accepted new transcripts, and edit specified workbook entries within the applicable owner task authorization. John Blattner may operate personally and remains the required direct human source reviewer. Follow applicable tool instructions and ordinary safe interaction practices. Do not infer permission for messages or other source-conversation changes from inspection or export authority. Distinguish owner attestations from independent observations. The current operator policy in `GC_GUIDELINES.md` controls and grants no operational authority by itself.
+-
+-### Completed-workflow boundaries
+-
+-The August 25 six-source workflow is `COMPLETE — CLOSED AUGUST 27, 2026; NO CONTINUING OPERATIONAL AUTHORITY`. Use `GC_GUIDELINES.md` for the completed source and workbook records, source-specific disposition, retired roadmap, and archived staging location. Preserve those records. Do not recreate the former external staging location, reuse the archived tree, repeat accepted exports, or resume closed authorizations. Future operations require separate owner authorization and a separately approved ordinary local staging directory outside the repository and `GC TEXT FILES`; SQLite and Git remain separate stages.
+-
+-Pionxzh version `2.32.3` is the approved fallback candidate but must not be installed, activated, or used with Tampermonkey without a separate owner decision. Mark Zhao failure does not activate the fallback automatically.
+-
+-Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preservation exports. Preserve existing Superpower evidence and Verifier compatibility as historical records. Do not substitute any Superpower version without new controlled evidence and a new owner decision.
+-
+-Suspend operation after a material ChatGPT-interface change, permission or disclosure change, identity or official-distribution mismatch, new account or payment requirement, unexpected cloud, network, format, filename, or remote behavior, source uncertainty, or mandatory review failure. Do not suspend solely because the current official version number changed.
+-
+-The four-record GPT-5.6 replacement exception completed on August 2, 2026, and is closed. Follow its exact scope, classifications, and preservation requirements in `GC_GUIDELINES.md`; do not reuse or expand it or infer authority for future operations. Preserve its manifest, archived originals, active successors, and confirmed workbook records.
+-
+-The archived OpenAI Export Stager remains ceased and inactive and must not be used. The Grand Chronology Verifier remains entirely optional and advisory.
+-
+-## Route the task
+-
+-### Work in an Active GC Project Workspace
+-
+-- Require the owner to identify the exact root-level `GC <PROJECT NAME>` path and the finite scope before creating or changing the workspace. The `GC ` prefix does not itself provide authority.
+-- Distinguish the workspace from the permanent roots `GC APPS`, `GC ARCHIVE`, `GC TEXT FILES`, and `GC PUBLIC EDITION`.
+-- Keep the active workspace outside `GC ARCHIVE`, mutable only within scope, and ordinarily untracked. Never stage, commit, or push it at the development path. Preserve all unrelated repository and archival boundaries.
+-- Explain that the private Git remote does not back up the untracked workspace. Recommend an owner-approved independent backup or shorter phases when loss would be material, but do not make backup availability or verification a prerequisite for authorized workspace work. Do not create a nested repository or commit unfinished work into `GC ARCHIVE` as a workaround.
+-- Before closeout, identify the terminal disposition, outcome, limitations, preservation purpose, test results, and any continuing active-source location. Remove credentials, dependencies, caches, bytecode, application bundles, disk images, disposable build products, temporary files, and symbolic links.
+-- If the project produces continuing application source, incorporate accepted maintainable source into its separately authorized canonical `GC APPS` location before accession. Archived project source is historical evidence, not active source.
+-
+-### Accession a completed project workspace
+-
+-- Require separate authority for archival movement. Workspace creation or development authority does not authorize accession, filesystem flags, Git staging, a commit, or a push.
+-- Use the year of closeout and accession for the exact destination `GC ARCHIVE/GC YYYY/GC <PROJECT NAME>`. Confirm the accepted source, destination, inventory, terminal status, owner acceptance, and absence of exact or case-only collisions before moving anything.
+-- Move the complete accepted folder once. Do not leave competing active and archival copies. Stop on ambiguity, an existing destination, a symbolic link, an ineligible artifact, an inventory mismatch, or a destination outside the approved year directory.
+-- After verified placement, treat the folder as immutable immediately. If separately authorized, apply filesystem protections, stage only the intended new archive addition, run `make git-check`, commit, push, and verify the exact result.
+-- Never revise an accessioned folder. Handle later work through a separately authorized successor workspace, additive erratum or addendum, revised assessment, or canonical active-source maintenance.
+-
+-### Analyze, explain, or audit
+-
+-Use read-only evidence appropriate to the request. For explanations, consult the relevant methodology without initiating an operational audit. For focused assessments, inspect only the relevant documents, files, or application surfaces and report the dimensions that matter. For comprehensive archive audits, distinguish the following dimensions and apply the archive-wide checks below:
+-
+-1. Archival integrity
+-2. Protocol conformance
+-3. Metadata quality
+-4. Software and operational quality
+-5. Factual or scholarly reliability
+-
+-If the optional Verifier is used, do not equate `PASS` with official status or factual correctness. State that `PASS` is an advisory result describing structural validity under the application's current rules. The absence of a Verifier run or report is not a defect, protocol error, or incomplete workflow.
+-
+-### Create an official session
+-
+-1. Select the current model-generation tree and intended topic folder.
+-2. Use the exact canonical 35-prompt protocol from `GC_GUIDELINES.md`.
+-3. Preserve the controlled Prompt #1 rule: `What is <nonempty subject>?` may contain a contextual qualifier.
+-4. Preserve prompts #2 through #34 exactly and in order, substituting only the primary topic.
+-5. Build Prompt #35 with the required identity, settings, timestamp, archival marker, and closing summary request. For a current ChatGPT session, transcribe the exact full canonical `CONVERSATION ID` from the confirmed source and place it immediately after `AI-GENERATED TITLE`. The Runner and other project applications must not retrieve it. Never infer, generate, normalize, reconstruct, or fabricate the identifier. Source-conversation inspection requires applicable task authorization; do not describe a new Prompt #35 as complete while its required identifier is missing or unverified. Record `LIBRARY SEARCH` only as the manually selected default-off Runner setting.
+-6. Use `SESSION PROFILE: LOCAL_OLLAMA` only for the approved Local Ollama exception; do not waive other Prompt #35 requirements.
+-7. When separate owner authority permits exporter operation, follow the exact rolling-current Mark Zhao settings, operator boundary, dedicated-profile, staging, raw-byte, and direct human-review controls above. Otherwise, stop before browser or exporter operation.
+-8. Review the staged export against the canonical protocol and classify it before final placement as official, extra chat, draft, or protocol error. The Grand Chronology Verifier may be used as an optional aid but is never required.
+-9. Confirm the exact destination and collision absence. John Blattner or Codex, as authorized, places the accepted new file without editing or renaming it; confirm the placement read-only and treat the transcript as immutable immediately after placement.
+-10. Identify the corresponding `.xlsx` row and values. John Blattner or Codex, as authorized, edits only the approved workbook entries; validate the saved workbook read-only. Rebuild or audit SQLite only under separate authority.
+-11. Complete the final documented review of protocol conformance and the timestamp convention without requiring any particular application.
+-
+-Apply the binding source-specific preservation dispositions in `GC_GUIDELINES.md` when classifying or working with a previously dispositioned source.
+-
+-### Verify or classify transcripts
+-
+-- Identify the source's intended session type, applicable profile, historical requirements, and any known export-fidelity limitations. Apply binding source-specific dispositions in `GC_GUIDELINES.md`.
+-- For official-session protocol review, check exactly 35 normalized USER and 35 normalized ASSISTANT turns, alternation, canonical prompt stems, Prompt #35 identity metadata, terminal timestamp structure, and the closing request. Inspect the transcript directly; the Grand Chronology Verifier is an optional aid, never a requirement.
+-- Classify faithful exports by source intent: intentionally abbreviated or unfinished conversations are drafts; completed sessions intended to be official but invalidated by a protocol defect are protocol errors; complete protocol-conforming duplicates or tests are extra chats. Classification alone does not authorize placement.
+-- Keep damaged, questionable, incomplete, or unresolved exporter outputs outside `GC TEXT FILES` pending owner disposition. Do not relabel an export failure as a faithful draft or protocol-error record.
+-- Report protocol conformance and timestamp-convention status separately. Recognized historical timestamp conventions and absence of the newer Conversation ID field do not alone invalidate immutable historical records; current requirements still apply to newly prepared official sessions.
+-- Apply the approved Local Ollama exceptions, including recognition of preserved sessions predating the profile field through unambiguous local runtime metadata. Do not waive other required metadata.
+-- Distinguish factual errors or awkward answers from protocol defects; preserve the original record and address content concerns additively.
+-- When an existing official-folder transcript fails applicable rules, do not relocate it. Record the discrepancy additively and recommend a replacement session when appropriate.
+-- Do not equate a protocol result with a completed archival workflow: required direct human review, accepted placement, and saved workbook records must also be established.
+-
+-### Work on the SQLite index
+-
+-- Read `GC TEXT FILES/GC INDEX/AGENTS.md` completely.
+-- Treat transcripts as authoritative sources and the SQLite database as a reproducible generated catalog.
+-- Extract metadata conservatively; never fabricate missing values.
+-- Keep `conversation_id` nullable. Prefer a canonical Prompt #35 value and use a directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent; do not let absence change historical metadata-quality behavior.
+-- Preserve `.md` and legacy `.txt` coverage, SHA-256 checksums, FTS search, and timestamp classifications.
+-- Update schema or extraction-rule versions and documentation when required by the index change-control contract.
+-- Prefer `make index-source-check` for source validation and `make index-rebuild-check` when an approved rebuild is required.
+-
+-### Work on applications
+-
+-Respect component boundaries:
+-
+-- Runner: canonical prompt generation, Prompt #35 preparation, and session state
+-- Private Draft Runner: the explicitly owner-authorized six-prompt draft profile at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`, with separate personal state, draft-only classification, and no external-service operation
+-- Verifier: optional structural and metadata auditing
+-- NLP: grounded retrieval and citation-backed answers over selected transcripts
+-- MCP server: bounded, read-only archive access
+-
+-Do not move responsibilities between components without explicit authorization and synchronized documentation. Preserve public entry points and compatibility where practical.
+-
+-### Work on topic spreadsheets
+-
+-- Treat `.xlsx` files as active human-facing indexes and legacy spreadsheet formats as preservation sources.
+-- Determine the current default ChatGPT model generation from the current model-generation tree identified in the root `AGENTS.md`.
+-- Retain topic-only placeholder rows only in spreadsheet indexes for the current default ChatGPT model generation, and require every placeholder row to contain a nonempty Topic field.
+-- Require spreadsheet indexes for previous ChatGPT model generations to contain only completed session records; do not retain rows without a Topic field as placeholders in any model generation.
+-- Reconcile topic, Date in `YYYY-MM-DD` format, ISO timestamp, generated title, and filename against the transcript and SQLite catalog, and preserve applicable Notes fields.
+-- Preserve existing workbook style and schema unless the user requests a redesign.
+-- Recognize documented legacy schemas that predate the filename column; report them as historical limitations rather than inventing values.
+-- Do not edit a workbook when the user requested only analysis.
+-
+-#### Prepare tab-separated metadata on request
+-
+-Respond to ordinary requests such as "Please provide the tab-separated line for this session" without requiring a special invocation phrase. Do not generate entries automatically after sessions. Notes remain separate, case-by-case tasks.
+-
+-- Use the confirmed target workbook, worksheet, column order, and intended paste range. Reuse established, verified task context; use permitted read-only inspection or ask a focused question only when essential information is missing. Do not impose a universal schema, add columns, or assume a destination row.
+-- Include only requested metadata fields supported by the workbook and source record, such as Topic or Conversation Title, Date, ISO 8601 Timestamp, AI-Generated Title, Conversation ID, and Filename. Preserve distinctions between title fields.
+-- Preserve exact source-backed identifiers, titles, and filenames. Never reconstruct, normalize, rename, or retimestamp filenames. Use the recorded session timestamp and applicable workbook date convention, not the current time or an assumed timestamp derived from the export filename.
+-- Distinguish legitimate historical absence from missing or unverified required information. Do not invent values or conceal discrepancies with placeholders. Resolve essential uncertainty before describing an entry as ready to paste.
+-- Return a plain-text code block using actual tab characters between fields and one physical line per ordinary row. Omit headers unless requested. Keep destination instructions, explanations, and warnings outside the block; include no numbering, Markdown table separators, or unverified placeholders in the data.
+-- Protect every cell outside the requested paste range. An empty TSV field does not mean "leave the existing cell unchanged." End each row at its last intended field. If an excluded column separates requested fields, provide separate, clearly identified contiguous paste blocks or clarify the destination. Include intentional blanks only when their meaning and exact target are established.
+-- Respect existing workbook schemas and data conventions. TSV carries no workbook styling and does not guarantee Excel's interpretation of values. Flag embedded tabs, line breaks, or formula-like text that would make a simple paste unsafe; resolve the issue before offering a ready-to-paste block rather than silently changing the metadata.
+-- Preparing TSV is separate from pasting, saving, or verifying it. A TSV request does not authorize workbook edits, Excel operation, or clipboard manipulation; those actions require applicable task authorization, whether performed by John Blattner or Codex. Producing TSV does not establish that a workbook was updated, a session is official, or an archival workflow is complete.
+-
+-### Work on Git recovery or safeguards
+-
+-- Read `GIT_RECOVERY.md` and the index-package recovery instructions completely.
+-- Run `make git-check` before a commit when committing is explicitly authorized.
+-- Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout.
+-- Treat the private Git remote as the required recovery layer for committed and pushed `GC ARCHIVE` contents and paths; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. Do not claim metadata-complete recovery or remote protection for unpushed archive additions.
+-- Never treat Git as a complete backup of excluded trees such as `GC PUBLIC EDITION`.
+-- Never broaden a recovery test into permission to push, tag, or change remote settings.
+-
+-## Validate proportionately
+-
+-Choose the smallest checks that establish the requested result within the applicable authorization. Non-destructive checks are not necessarily read-only:
+-
+-- **Read-only inspection:** Use scoped document or filesystem inspection and explicitly read-only catalog access. Confirm that the catalog exists before querying it; do not create or rebuild it as part of an inspection. Do not assume `make index-quality`, `make index-gaps`, or `make index-timestamps` is strictly read-only: inspect opening behavior and prerequisites, because an ordinary SQLite invocation can create a missing catalog.
+-- **Source-maintenance checks:** `make check`, `make index-source-check`, and `make index-check` may create caches or temporary test artifacts; `make index-check` also requires an existing catalog. Check the selected targets for Git or database operations and run only those permitted by the task.
+-- **Git safeguards:** Run `make git-check` only when Git inspection is permitted; it does not authorize a commit or push.
+-- **Rebuilds:** Use `make index-rebuild-check` only under applicable rebuild authority. A missing catalog does not itself authorize a rebuild.
+-
+-Run the Verifier GUI only when the user expressly requests it or chooses it as an optional aid. Run other GUI applications, interactive NLP sessions, database rebuilds, packaging, or network recovery only when the task requires them. Report skipped dependencies and untested surfaces explicitly.
+-
+-For archive-wide audits, reconcile at least:
+-
+-- Filesystem transcript count against SQLite session count
+-- Duplicate checksums and duplicate ISO timestamps
+-- Topic-folder classification against canonical protocol requirements
+-- Spreadsheet filename records against existing files
+-- Current versus historical timestamp conventions
+-- Git and filesystem immutability protections
+-
+-## Preserve scholarly distinctions
+-
+-Treat the transcript corpus as evidence of AI-assisted research activity, not automatically as an authoritative chronology. For scholarly synthesis:
+-
+-- Require independent primary or reliable secondary sources for promoted factual claims.
+-- Record disagreements, date uncertainty, competing periodizations, and speculative status.
+-- Prefer additive structured claims, events, relationships, citations, and review status linked back to immutable transcripts.
+-- Keep archival authenticity, protocol validity, and scholarly validation as separate fields or judgments.
++The August 25 six-source workflow and August 2 four-record replacement exception are closed. Do not resume them, repeat accepted exports, reuse retired staging, or expand the replacement exception. The archived OpenAI Export Stager remains ceased and inactive. Preserve historical exporter evidence; do not substitute a fallback without the required owner decision. The Verifier remains optional and advisory.
+ 
+ ## Complete the task
+ 
+--- a/skills/grand-chronology/agents/openai.yaml
++++ b/skills/grand-chronology/agents/openai.yaml
+@@ -1,4 +1,4 @@
+ interface:
+   display_name: "Grand Chronology"
+   short_description: "Operate and audit the Grand Chronology archive"
+-  default_prompt: "Use $grand-chronology to audit this project task against its canonical methodology and preservation rules."
++  default_prompt: "Use $grand-chronology to complete the requested project task under the applicable methodology and preservation rules."
+--- /dev/null
++++ b/skills/grand-chronology/references/session-review.md
+@@ -0,0 +1,53 @@
++# Session preparation, classification, and scholarly review
++
++Read the relevant canonical sections of `GC_GUIDELINES.md` before applying this reference. For export, placement, or workbook operations, first read its complete HOW TO ARCHIVE CHATGPT CONVERSATIONS chapter and current task authorization. This reference does not authorize an operation.
++
++### Analyze, explain, or audit
++
++Use read-only evidence appropriate to the request. For explanations, consult the relevant methodology without initiating an operational audit. For focused assessments, inspect only the relevant documents, files, or application surfaces and report the dimensions that matter. For comprehensive archive audits, distinguish the following dimensions and apply the archive-wide checks in [maintenance.md](maintenance.md):
++
++1. Archival integrity
++2. Protocol conformance
++3. Metadata quality
++4. Software and operational quality
++5. Factual or scholarly reliability
++
++If the optional Verifier is used, do not equate `PASS` with official status or factual correctness. State that `PASS` is an advisory result describing structural validity under the application's current rules. The absence of a Verifier run or report is not a defect, protocol error, or incomplete workflow.
++
++### Create an official session
++
++1. Select the current model-generation tree and intended topic folder.
++2. Use the exact canonical 35-prompt protocol from `GC_GUIDELINES.md`.
++3. Preserve the controlled Prompt #1 rule: `What is <nonempty subject>?` may contain a contextual qualifier.
++4. Preserve prompts #2 through #34 exactly and in order, substituting only the primary topic.
++5. Build Prompt #35 with the required identity, settings, timestamp, archival marker, and closing summary request. For a current ChatGPT session, transcribe the exact full canonical `CONVERSATION ID` from the confirmed source and place it immediately after `AI-GENERATED TITLE`. The Runner and other project applications must not retrieve it. Never infer, generate, normalize, reconstruct, or fabricate the identifier. Source-conversation inspection requires applicable task authorization; do not describe a new Prompt #35 as complete while its required identifier is missing or unverified. Record `LIBRARY SEARCH` only as the manually selected default-off Runner setting.
++6. Use `SESSION PROFILE: LOCAL_OLLAMA` only for the approved Local Ollama exception; do not waive other Prompt #35 requirements.
++7. When separate owner authority permits exporter operation, follow the complete HOW TO ARCHIVE CHATGPT CONVERSATIONS chapter of `GC_GUIDELINES.md`, including its exact rolling-current Mark Zhao settings, operator boundary, dedicated-profile, staging, raw-byte, and direct human-review controls. Otherwise, stop before browser or exporter operation.
++8. Review the staged export against the canonical protocol and classify it before final placement as official, extra chat, draft, or protocol error. The Grand Chronology Verifier may be used as an optional aid but is never required.
++9. Confirm the exact destination and collision absence. John Blattner or Codex, as authorized, places the accepted new file without editing or renaming it; confirm the placement read-only and treat the transcript as immutable immediately after placement.
++10. Identify the corresponding `.xlsx` row and values. John Blattner or Codex, as authorized, edits only the approved workbook entries; validate the saved workbook read-only. Rebuild or audit SQLite only under separate authority.
++11. Complete the final documented review of protocol conformance and the timestamp convention without requiring any particular application.
++
++Apply the binding source-specific preservation dispositions in `GC_GUIDELINES.md` when classifying or working with a previously dispositioned source.
++
++### Verify or classify transcripts
++
++- Identify the source's intended session type, applicable profile, historical requirements, and any known export-fidelity limitations. Apply binding source-specific dispositions in `GC_GUIDELINES.md`.
++- For official-session protocol review, check exactly 35 normalized USER and 35 normalized ASSISTANT turns, alternation, canonical prompt stems, Prompt #35 identity metadata, terminal timestamp structure, and the closing request. Inspect the transcript directly; the Grand Chronology Verifier is an optional aid, never a requirement.
++- Classify faithful exports by source intent: intentionally abbreviated or unfinished conversations are drafts; completed sessions intended to be official but invalidated by a protocol defect are protocol errors; complete protocol-conforming duplicates or tests are extra chats. Classification alone does not authorize placement.
++- Keep damaged, questionable, incomplete, or unresolved exporter outputs outside `GC TEXT FILES` pending owner disposition. Do not relabel an export failure as a faithful draft or protocol-error record.
++- Report protocol conformance and timestamp-convention status separately. Recognized historical timestamp conventions and absence of the newer Conversation ID field do not alone invalidate immutable historical records; current requirements still apply to newly prepared official sessions.
++- Apply the approved Local Ollama exceptions, including recognition of preserved sessions predating the profile field through unambiguous local runtime metadata. Do not waive other required metadata.
++- Distinguish factual errors or awkward answers from protocol defects; preserve the original record and address content concerns additively.
++- When an existing official-folder transcript fails applicable rules, do not relocate it. Record the discrepancy additively and recommend a replacement session when appropriate.
++- Do not equate a protocol result with a completed archival workflow: required direct human review, accepted placement, and saved workbook records must also be established.
++
++## Preserve scholarly distinctions
++
++Treat the transcript corpus as evidence of AI-assisted research activity, not automatically as an authoritative chronology. For scholarly synthesis:
++
++- Require independent primary or reliable secondary sources for promoted factual claims.
++- Record disagreements, date uncertainty, competing periodizations, and speculative status.
++- Prefer additive structured claims, events, relationships, citations, and review status linked back to immutable transcripts.
++- Keep archival authenticity, protocol validity, and scholarly validation as separate fields or judgments.
++
+--- /dev/null
++++ b/skills/grand-chronology/references/spreadsheets.md
+@@ -0,0 +1,28 @@
++# Spreadsheet metadata and TSV preparation
++
++Use this reference only for spreadsheet metadata, workbook, or TSV tasks. Apply the current task authorization; preparation of text does not authorize workbook operation.
++
++### Work on topic spreadsheets
++
++- Treat `.xlsx` files as active human-facing indexes and legacy spreadsheet formats as preservation sources.
++- Determine the current default ChatGPT model generation from the current model-generation tree identified in the root `AGENTS.md`.
++- Retain topic-only placeholder rows only in spreadsheet indexes for the current default ChatGPT model generation, and require every placeholder row to contain a nonempty Topic field.
++- Require spreadsheet indexes for previous ChatGPT model generations to contain only completed session records; do not retain rows without a Topic field as placeholders in any model generation.
++- Reconcile topic, Date in `YYYY-MM-DD` format, ISO timestamp, generated title, and filename against the transcript and SQLite catalog, and preserve applicable Notes fields.
++- Preserve existing workbook style and schema unless the user requests a redesign.
++- Recognize documented legacy schemas that predate the filename column; report them as historical limitations rather than inventing values.
++- Do not edit a workbook when the user requested only analysis.
++
++#### Prepare tab-separated metadata on request
++
++Respond to ordinary requests such as "Please provide the tab-separated line for this session" without requiring a special invocation phrase. Do not generate entries automatically after sessions. Notes remain separate, case-by-case tasks.
++
++- Use the confirmed target workbook, worksheet, column order, and intended paste range. Reuse established, verified task context; use permitted read-only inspection or ask a focused question only when essential information is missing. Do not impose a universal schema, add columns, or assume a destination row.
++- Include only requested metadata fields supported by the workbook and source record, such as Topic or Conversation Title, Date, ISO 8601 Timestamp, AI-Generated Title, Conversation ID, and Filename. Preserve distinctions between title fields.
++- Preserve exact source-backed identifiers, titles, and filenames. Never reconstruct, normalize, rename, or retimestamp filenames. Use the recorded session timestamp and applicable workbook date convention, not the current time or an assumed timestamp derived from the export filename.
++- Distinguish legitimate historical absence from missing or unverified required information. Do not invent values or conceal discrepancies with placeholders. Resolve essential uncertainty before describing an entry as ready to paste.
++- Return a plain-text code block using actual tab characters between fields and one physical line per ordinary row. Omit headers unless requested. Keep destination instructions, explanations, and warnings outside the block; include no numbering, Markdown table separators, or unverified placeholders in the data.
++- Protect every cell outside the requested paste range. An empty TSV field does not mean "leave the existing cell unchanged." End each row at its last intended field. If an excluded column separates requested fields, provide separate, clearly identified contiguous paste blocks or clarify the destination. Include intentional blanks only when their meaning and exact target are established.
++- Respect existing workbook schemas and data conventions. TSV carries no workbook styling and does not guarantee Excel's interpretation of values. Flag embedded tabs, line breaks, or formula-like text that would make a simple paste unsafe; resolve the issue before offering a ready-to-paste block rather than silently changing the metadata.
++- Preparing TSV is separate from pasting, saving, or verifying it. A TSV request does not authorize workbook edits, Excel operation, or clipboard manipulation; those actions require applicable task authorization, whether performed by John Blattner or Codex. Producing TSV does not establish that a workbook was updated, a session is official, or an archival workflow is complete.
++
+--- /dev/null
++++ b/skills/grand-chronology/references/workspaces.md
+@@ -0,0 +1,21 @@
++# Active workspaces and archival accession
++
++Read the complete ACTIVE GC PROJECT WORKSPACES AND ARCHIVAL ACCESSION section of `GC_GUIDELINES.md` before workspace creation, closeout, or accession. Apply its historical-archive and Git boundaries.
++
++### Work in an Active GC Project Workspace
++
++- Require the owner to identify the exact root-level `GC <PROJECT NAME>` path and the finite scope before creating or changing the workspace. The `GC ` prefix does not itself provide authority.
++- Distinguish the workspace from the permanent roots `GC APPS`, `GC ARCHIVE`, `GC TEXT FILES`, and `GC PUBLIC EDITION`.
++- Keep the active workspace outside `GC ARCHIVE`, mutable only within scope, and ordinarily untracked. Never stage, commit, or push it at the development path. Preserve all unrelated repository and archival boundaries.
++- Explain that the private Git remote does not back up the untracked workspace. Recommend an owner-approved independent backup or shorter phases when loss would be material, but do not make backup availability or verification a prerequisite for authorized workspace work. Do not create a nested repository or commit unfinished work into `GC ARCHIVE` as a workaround.
++- Before closeout, identify the terminal disposition, outcome, limitations, preservation purpose, test results, and any continuing active-source location. Remove credentials, dependencies, caches, bytecode, application bundles, disk images, disposable build products, temporary files, and symbolic links.
++- If the project produces continuing application source, incorporate accepted maintainable source into its separately authorized canonical `GC APPS` location before accession. Archived project source is historical evidence, not active source.
++
++### Accession a completed project workspace
++
++- Require separate authority for archival movement. Workspace creation or development authority does not authorize accession, filesystem flags, Git staging, a commit, or a push.
++- Use the year of closeout and accession for the exact destination `GC ARCHIVE/GC YYYY/GC <PROJECT NAME>`. Confirm the accepted source, destination, inventory, terminal status, owner acceptance, and absence of exact or case-only collisions before moving anything.
++- Move the complete accepted folder once. Do not leave competing active and archival copies. Stop on ambiguity, an existing destination, a symbolic link, an ineligible artifact, an inventory mismatch, or a destination outside the approved year directory.
++- After verified placement, treat the folder as immutable immediately. If separately authorized, apply filesystem protections, stage only the intended new archive addition, run `make git-check`, commit, push, and verify the exact result.
++- Never revise an accessioned folder. Handle later work through a separately authorized successor workspace, additive erratum or addendum, revised assessment, or canonical active-source maintenance.
++
+--- /dev/null
++++ b/skills/grand-chronology/references/maintenance.md
+@@ -0,0 +1,55 @@
++# Maintenance, validation, and recovery
++
++Read only the sections relevant to the authorized task, together with applicable component instructions. GC NLP and all GC Autorunner development are paused by owner direction; do not edit, execute, test, or reactivate them as part of other maintenance. Historical ceased or inactive dispositions remain historical evidence. A later explicit owner instruction is required to resume their work.
++
++### Work on the SQLite index
++
++- Read `GC TEXT FILES/GC INDEX/AGENTS.md` completely.
++- Treat transcripts as authoritative sources and the SQLite database as a reproducible generated catalog.
++- Extract metadata conservatively; never fabricate missing values.
++- Keep `conversation_id` nullable. Prefer a canonical Prompt #35 value and use a directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent; do not let absence change historical metadata-quality behavior.
++- Preserve `.md` and legacy `.txt` coverage, SHA-256 checksums, FTS search, and timestamp classifications.
++- Update schema or extraction-rule versions and documentation when required by the index change-control contract.
++- Prefer `make index-source-check` for source validation and `make index-rebuild-check` when an approved rebuild is required.
++
++### Work on applications
++
++Respect component boundaries:
++
++- Runner: canonical prompt generation, Prompt #35 preparation, and session state
++- Private Draft Runner: the explicitly owner-authorized six-prompt draft profile at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`, with separate personal state, draft-only classification, and no external-service operation
++- Verifier: optional structural and metadata auditing
++- NLP: grounded retrieval and citation-backed answers over selected transcripts
++- MCP server: bounded, read-only archive access
++
++Do not move responsibilities between components without explicit authorization and synchronized documentation. Preserve public entry points and compatibility where practical.
++
++### Work on Git recovery or safeguards
++
++- Read `GIT_RECOVERY.md` and the index-package recovery instructions completely.
++- Run `make git-check` before a commit when committing is explicitly authorized.
++- Run `make recovery-test` only as an explicit network operation from a clean, synchronized `main` checkout.
++- Treat the private Git remote as the required recovery layer for committed and pushed `GC ARCHIVE` contents and paths; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. Do not claim metadata-complete recovery or remote protection for unpushed archive additions.
++- Never treat Git as a complete backup of excluded trees such as `GC PUBLIC EDITION`.
++- Never broaden a recovery test into permission to push, tag, or change remote settings.
++
++## Validate proportionately
++
++Choose the smallest checks that establish the requested result within the applicable authorization. Non-destructive checks are not necessarily read-only:
++
++- **Read-only inspection:** Use scoped document or filesystem inspection and explicitly read-only catalog access. Confirm that the catalog exists before querying it; do not create or rebuild it as part of an inspection. Do not assume `make index-quality`, `make index-gaps`, or `make index-timestamps` is strictly read-only: inspect opening behavior and prerequisites, because an ordinary SQLite invocation can create a missing catalog.
++- **Source-maintenance checks:** `make check`, `make index-source-check`, and `make index-check` may create caches or temporary test artifacts; `make index-check` also requires an existing catalog. Check the selected targets for Git or database operations and run only those permitted by the task.
++- **Git safeguards:** Run `make git-check` only when Git inspection is permitted; it does not authorize a commit or push.
++- **Rebuilds:** Use `make index-rebuild-check` only under applicable rebuild authority. A missing catalog does not itself authorize a rebuild.
++
++Run the Verifier GUI only when the user expressly requests it or chooses it as an optional aid. Run other GUI applications, interactive NLP sessions, database rebuilds, packaging, or network recovery only when the task requires them. Report skipped dependencies and untested surfaces explicitly.
++
++For archive-wide audits, reconcile at least:
++
++- Filesystem transcript count against SQLite session count
++- Duplicate checksums and duplicate ISO timestamps
++- Topic-folder classification against canonical protocol requirements
++- Spreadsheet filename records against existing files
++- Current versus historical timestamp conventions
++- Git and filesystem immutability protections
++
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -34,67 +34,13 @@
+ 6. Preserve archival traceability: each session must remain uniquely identifiable by timestamp and filename.
+ 7. Treat existing archived transcript files under `GC TEXT FILES` as immutable preservation records.
+ 
+-## Canonical 35-Prompt Protocol
+-For official sessions, prompts 2 to 34 must follow this exact canonical sequence (substitute `x` with the primary topic). Prompt 1 must use the exact frame `What is <nonempty subject>?`; its subject normally equals `x` but may include a contextual qualifier needed to disambiguate the initial query:
+-
+-1. What is x?
+-2. Could you please explain x in depth?
+-3. Are there any other terms for x?
+-4. Why is it known as x?
+-5. What is the history of x?
+-6. Could you please provide a timeline of the history of x?
+-7. Where did x occur?
+-8. Why did x occur?
+-9. How did x occur?
+-10. When did x occur?
+-11. When did x begin?
+-12. When did x end?
+-13. What was the duration of x?
+-14. Could you please provide a timeline of x?
+-15. What occurred before x?
+-16. What occurred during x?
+-17. What occurred after x?
+-18. What were the causes of x?
+-19. What were the main events of x?
+-20. What were the effects of x?
+-21. What forms our understanding of x?
+-22. What are the main concepts of x?
+-23. What are the main theories of x?
+-24. When was x proposed?
+-25. Who proposed x?
+-26. When was x named?
+-27. What developments contributed to the naming of x?
+-28. What is the history of the concept of x?
+-29. Could you please provide a timeline of the history of the concept of x?
+-30. What is the historiography of x?
+-31. Could you please provide a timeline of the historiography of x?
+-32. What is the significance of x?
+-33. What is the importance of x?
+-34. Could you please provide a detailed alphanumeric outline of the topics of this conversation?
+-35. [TIMESTAMP BLOCK]
+-
+-## Prompt #35 Metadata Contract
+-Prompt #35 must include:
+-1. `[TOPIC OF CONVERSATION]`
+-2. `SESSION PROFILE: LOCAL_OLLAMA` when invoking the approved Local Ollama exception
+-3. `AI-GENERATED TITLE: "..."` (quoted and non-placeholder), except under the approved Local Ollama exception
+-4. `CONVERSATION ID: ...` immediately after `AI-GENERATED TITLE` for current and future ChatGPT sessions; the value must be the full canonical ChatGPT conversation UUID
+-5. `ASSISTANT: ...`
+-6. `DEVELOPER: ...`
+-7. `USER: ...`
+-8. Settings and personalization details, when applicable. Runner 3.1.0 records composer `MODEL` and `THINKING EFFORT` before `SETTINGS`; `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` follows `CHATGPT MEMORY`, `CUSTOM INSTRUCTIONS`, `WRITING`, `CHATGPT CHARACTERISTICS`, and `ADDITIONAL CHATGPT SETTINGS`, with exact fields and order in `GC_GUIDELINES.md`. Higher Intelligence and Canvas are omitted as absent from the observed Plus interface. Appearance, Pets, and Account are excluded by scope. Record actual selections; Runner presets are not product defaults. Preserve the 3.0.0 radio-button and text-entry interface conventions. Migrate English (US) to English. Retain unsupported model/effort values without a selected radio and require an explicit supported selection before copying or marking Prompt #35. Preserve unfamiliar and legacy state values. The active Runner has no Local Ollama interface; historical Local Ollama rules remain unchanged. John Blattner accepted the 3.1.0 source interface on September 26, 2026 after running it and supplying review screenshots. Source acceptance does not authorize building or installation.
+-9. Terminal timestamp line with required timestamp fields:
+-   - Human-readable local date-time in Eastern Time (America/New_York) with time-zone abbreviation and UTC offset
+-   - RFC 2822 with numeric UTC offset
+-   - ISO 8601 converted to UTC `Z` at second-level precision
+-   - `UNIX TIMESTAMP`
+-10. Closing phrase:
+-   - `Could you please provide a summary of this conversation?`
+-
+-An approved local Ollama session may omit `AI-GENERATED TITLE` only when Prompt #35 includes `SESSION PROFILE: LOCAL_OLLAMA`. A ChatGPT `CONVERSATION ID` does not apply to Local Ollama. Existing preserved local Ollama transcripts created before adoption of the profile field may remain recognizable through unambiguous local Ollama runtime metadata. No other Prompt #35 requirement is waived.
+-
+-Reference timestamp pattern:
+-`TIMESTAMP: <Weekday>, <Month> <DayOrdinal>, <Year> at <HH:MM:SS> <EST/EDT> (<UTC offset>) - RFC 2822: <local RFC 2822 with numeric offset> - ISO 8601: <UTC YYYY-MM-DDTHH:MM:SSZ> - UNIX TIMESTAMP: <epoch seconds> - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?`
++## Canonical Session Contract
++
++Before preparing or reviewing an official session, read the complete CHAT FORMAT, UNIVERSAL APPLICATION OF THE GRAND CHRONOLOGY TEMPLATE, OFFICIAL 35-PROMPT GRAND CHRONOLOGY TEMPLATE, and HOW TO CREATE LIVE TIMESTAMPS sections of [GC_GUIDELINES.md](GC_GUIDELINES.md). Those sections retain the exact prompt sequence, complete Prompt #35 schema and example, current Runner field and state conventions, Local Ollama historical exceptions, and timestamp requirements.
++
++Official sessions require 35 USER prompts and 35 ASSISTANT responses in order. Prompt #1 uses `What is <nonempty subject>?` and may include the permitted contextual qualifier. Prompts #2 through #34 retain exact canonical wording and order. Prompt #35 includes the required identity and settings metadata, the exact canonical ChatGPT conversation UUID immediately after the quoted non-placeholder AI-generated title for current ChatGPT sessions, and the terminal timestamp and summary request. Apply the documented Local Ollama exception only within its approved scope; it does not add an active Local Ollama interface to Runner.
++
++The timestamp records one instant using Eastern local human-readable and RFC 2822 forms, UTC ISO 8601 with `Z` at second precision, and Unix seconds. Preserve the archival marker and exact closing summary request. Record actual settings; Runner presets are not product defaults. Preserve unsupported and historical state as specified by the canonical contract. Accepted source behavior does not itself authorize building or installation.
+ 
+ ## Directory and File Policy
+ 1. Official transcripts belong in:
+@@ -161,53 +107,17 @@
+ 
+ ## Adopted ChatGPT Exporter Policy
+ 
+-Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary Grand Chronology individual-conversation Markdown exporter under a rolling-current-version policy. The current adopted version is `6.10.0`.
+-
+-**Status: ADOPTED — EACH OPERATION REQUIRES SEPARATE OWNER AUTHORIZATION**
+-
+-The owner decision authorizes the synchronized documentation amendments. It does not authorize installation, activation, browser operation, ChatGPT access, any production export, transcript placement, spreadsheet work, or SQLite-index work. Agents must not infer operational authority from adoption status.
+-
+-GPT-5.6 is the transition boundary, and the exact current official release of Mark Zhao is the default beginning with that generation. Earlier generations remain unchanged. Existing Mark tests, pilots, and regression outputs are inactive historical evidence and do not count as official preservation exports. The historical adoption and transition use of version `6.8.1` remain unchanged facts.
+-
+-For any later separately authorized export operation:
+-
+-1. Use only the current release installed from the official Chrome Web Store distribution for extension ID `ilmdofdhpnhffldihboadndccenlnfll`; do not sideload. Version `6.10.0` is current as of August 25, 2026.
+-2. Use a dedicated local, nonsynchronized Grand Chronology browser profile containing no unrelated extensions.
+-3. Verify and record the exact installed version, identity, official distribution, permissions, disclosures, account and payment requirements, relevant interface and network behavior, settings, output format, filename behavior, and visible-content fidelity before every operation. A version-number change alone is not a suspension trigger; stop on any material difference.
+-4. Enable the exporter only during one authorized event and disable it immediately after download.
+-5. Export exactly one current conversation and choose Markdown only.
+-6. Use filename option `{Timestamp}-{Custom Part}-{Conversation Title}` with Custom Part `ChatGPT`.
+-7. Keep `Show / Hide Export Buttons` and `Auto-close Selector After Export` on. Keep `Content Title` on; enable User Info Name as `John Blattner`; keep User Info Email off; use Date & Time `All`, date order `Year/Month/Day`, and time format `24h`; and keep Copy to Clipboard off.
+-8. Require Chrome to ask where each file should be saved.
+-9. Include all visible user and assistant messages, explicit role labels when configurable, the conversation link, Message Timestamps, Web Search Sources, and Deep Research References when applicable and available.
+-10. Disable or avoid selected-message, assistant-only, folder, project, date-range, bulk, export-all, thought, reasoning, analysis, hidden-process, PDF, cloud, synchronization, upload, Drive, remote-conversion, and public-sharing functions.
+-11. Do not create a public share link or open external citation links.
+-12. Stage the download in a separately approved ordinary local directory outside the repository and `GC TEXT FILES`, not in a symbolic link or cloud-synchronized location.
+-13. Confirm the exact conversation title and ID, exporter version, settings, source state, and exporter disablement in the private Codex task. Routine exports do not require a separate JSON package, checksum manifest, network summary, regression matrix, technical checklist, or event directory unless a later authorization expressly requires one.
+-14. Preserve the raw Markdown byte-for-byte. Do not edit, normalize, annotate, repair, or add provenance to it.
+-15. Preserve the exact workflow-emitted filename throughout staging and any later-authorized placement. Do not reconstruct, normalize, retimestamp, or rename it. Stop on an exact or case-only collision. Treat `Year/Month/Day` as the exporter's presentation order, not as a replacement for Prompt #35 or workbook timestamps, and do not infer the `{Timestamp}` component's semantics from its label.
+-16. Require direct human comparison with the visible source before placement. Review the first and final messages, every response boundary, an interior anchor in every assistant response, the five longest responses paragraph by paragraph, Prompt #35 and final summary or the declared draft-final exchange, citations and visible links, complex content, fragments, branches, hidden process, and unresolved internal tokens.
+-17. Require John Blattner to complete direct source comparison before placement; Codex then confirms the exact destination, filename, classification, and preserved structure before and after placement by the authorized operator.
+-18. Keep failed, questionable, partial, or exporter-damaged outputs outside `GC TEXT FILES`; never correct them in place.
+-19. Do not repeat a passing export. Preserve a failed or ambiguous file unchanged in staging, and do not repeat it without explicit owner disposition.
+-20. John Blattner or Codex may perform placement of accepted new transcripts and `.xlsx` editing when the applicable owner task authorization covers those actions. Codex identifies destinations and entries and validates the saved results read-only. SQLite and Git require later, separate authorization.
+-21. Treat the transcript as immutable immediately after authorized placement.
+-
+-John Blattner or Codex may perform browser inspection or control, export, accepted-new-transcript placement, and specified workbook edits within the applicable owner task authorization. John remains responsible for mandatory direct human source comparison. Follow applicable tool instructions and ordinary safe interaction practices; inspection or export authority does not authorize messages or other source-conversation changes. Distinguish owner attestations from independent observations. The current operator policy in `GC_GUIDELINES.md` controls; policy adoption grants no operational authority and does not revive terminated or completed authorizations.
++Before any authorized exporter inspection or operation, transcript acceptance, or placement, read the complete HOW TO ARCHIVE CHATGPT CONVERSATIONS chapter of [GC_GUIDELINES.md](GC_GUIDELINES.md) and the applicable task authorization. That chapter governs exporter identity and official distribution, the rolling-current version policy, exact settings, dedicated browser profile, approved external staging, complete visible-content capture, exact filenames and bytes, required direct human comparison, classification, placement, workbook validation, failure disposition, repetition, fallback, and suspension.
++
++**ADOPTED — EACH OPERATION REQUIRES SEPARATE OWNER AUTHORIZATION.** Adoption does not authorize installation, activation, browser operation, ChatGPT access, export, placement, workbook work, or SQLite work. John Blattner or Codex may perform the steps covered by the current authorization; John remains responsible for direct human source comparison. Inspection or export authority does not authorize messages or changes to the source conversation. SQLite and Git remain later, separately authorized stages.
++
++GPT-5.6 remains the exporter and filename transition boundary. Earlier generations and existing historical exporter evidence retain their documented status. The current adopted version and its dated evidence are maintained in the canonical chapter; confirm the actual installed official version for every authorized operation. A version change alone is not a suspension trigger; material differences are governed by the canonical suspension rules.
+ 
+ ### Completed-workflow boundaries
+ 
+-The August 25 six-source workflow is `COMPLETE — CLOSED AUGUST 27, 2026; NO CONTINUING OPERATIONAL AUTHORITY`. Its accepted transcripts, confirmed workbook records, source-specific disposition, retired roadmap, and archived staging tree are documented in `GC_GUIDELINES.md`. Preserve those completed records. Do not recreate the former external staging location, reuse the archived tree, repeat accepted exports, or resume the completed authorization. Future operations require separate owner authorization and a separately approved ordinary local staging directory outside the repository and `GC TEXT FILES`; SQLite and Git remain separate stages.
+-
+-The four-record GPT-5.6 replacement exception completed on August 2, 2026, and is closed. Follow its exact scope, classifications, and evidence-preservation requirements in `GC_GUIDELINES.md`. Do not reuse or expand the exception, replace any other transcript, or infer authority for future operations. Preserve the manifest, archived originals, active successors, and confirmed workbook records; ordinary transcript immutability remains controlling.
+-
+-Pionxzh version `2.32.3` is the approved fallback candidate, but installation, Tampermonkey use, activation, and operation require a separate owner decision. Mark Zhao unavailability or failure does not activate the fallback automatically.
+-
+-Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preservation exports. No Superpower version may be substituted without new controlled evidence and a new owner decision. Preserve existing Superpower records and Verifier compatibility as historical evidence.
+-
+-Suspend operation after a material ChatGPT-interface change, permissions or disclosure change, identity or official-distribution mismatch, new account or payment requirement, unexpected cloud, network, format, filename, or remote behavior, source uncertainty, or mandatory review failure. Do not suspend solely because the current official version number changed. Do not use the archived OpenAI Export Stager. The Grand Chronology Verifier remains entirely optional and advisory.
+-
+-Use `GC_GUIDELINES.md` for the canonical exporter requirements, linked owner decisions, and binding source-specific preservation dispositions.
++The August 25 six-source workflow is complete and closed, with no continuing operational authority. The August 2 four-record replacement exception is also complete and closed. Read the canonical chapter's completed-workflow, staging-closure, and source-specific disposition sections when the task touches those records. Do not resume either authorization, repeat accepted exports, recreate retired staging, reuse archived staging, expand the exception, or alter its evidence. Future operations require separate authority and a separately approved ordinary local staging directory outside the repository and `GC TEXT FILES`.
++
++Pionxzh is only an approved fallback candidate; failure of Mark Zhao does not authorize its installation or operation. Superpower 8.3.0 must not be used for preservation exports, and another version requires new evidence and an owner decision. Do not operate the archived OpenAI Export Stager. The Verifier remains optional and advisory.
+ 
+ ## Archived OpenAI Export Stager Status
+ 
+@@ -239,6 +149,12 @@
+ 
+ For owner-authorized changes to any Grand Chronology application in this private repository, use accepted behavior as the baseline and stay within the authorized scope. Assessment, brainstorming, or design approval alone does not authorize implementation. When implementation is authorized and the intended behavior is precise, proceed without another approval. Before coding an unresolved material choice affecting the interface, prompts or outputs, saved state, version, or component boundary, present a concise before-and-after proposal for owner direction. Stop if a finding requires a material departure from the approved result. Use focused validation and report the relevant behavior; obtain owner visual acceptance of material GUI changes before packaging. Create reports, manifests, or workspace evidence when requested or proportionate to the work, without requiring them for routine changes. Build, installation, publication, Git, and archival actions require authority expressly covering them; one request may cover multiple specified actions. Existing component and preservation rules remain in force.
+ 
++Within an authorized implementation, complete the requested edits, relevant documentation, and applicable permitted validation. Correct failures introduced by the change and rerun affected checks without requesting repeated approval for work already covered. If completion depends on an unresolved material decision, owner acceptance, or a separately authorized operation, complete independent work and identify the exact remaining dependency. Do not claim that source completion establishes deployment, archival completion, or production database validation.
++
++## Paused Development
++
++GC NLP and all GC Autorunner development are paused by owner direction. Do not edit, execute, test, or reactivate those components as part of other maintenance. Resumption requires a later explicit owner instruction. Preserve historical ceased or inactive dispositions; this current development boundary does not rewrite historical evidence.
++
+ ## Repository-Owned Codex Skill
+ 
+ 1. The repository-owned Grand Chronology skill source is:
+@@ -299,6 +215,8 @@
+ python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --help
+ ```
+ 
++Select checks by their actual dependencies and effects. The aggregate root `make check` includes NLP validation; do not run it while that testing remains excluded by the owner. The listed commands are references, not authorization to operate a paused component. For documentation-only work, use scoped document and reference inspection; application execution is not required solely because documentation changed.
++
+ For source-maintenance validation, prefer the Makefile checks because they are non-destructive and do not launch GUI applications. Direct Python launch commands remain optional and useful when an application launch is explicitly requested or relevant to a software change. These commands do not define the completion requirements for an official session.
+ 
+ ## Definition of Done (Official Session)
+--- a/USER_GUIDE.md
++++ b/USER_GUIDE.md
+@@ -617,8 +617,8 @@
+ - Treat official Markdown exports and preserved legacy text exports as immutable preservation records.
+ - Prefer errata, annotations, revised sessions, index metadata, and supplementary notes over transcript edits.
+ - Do not place generated reports, build artifacts, cache files, or temporary files in official transcript folders.
+-- Preserve timestamp-leading filenames.
+-- Do not reuse filename timestamps.
++- Preserve earlier generations under their documented historical filename conventions. For GPT-5.6 exports under the adopted workflow, preserve the exact exporter-emitted filename; never reconstruct, normalize, rename, or retimestamp it.
++- Stop on exact or case-only filename collisions. Do not infer filename timestamp semantics or change a filename to resolve a collision.
+ - Keep protocol failures visible rather than hiding them in official topic folders.
+ - Keep archived builders, old builds, and superseded files clearly separated from active application source.
+ 
+@@ -634,20 +634,20 @@
+ 6. Check for incorrect variants of `GC SUPPLEMENTARY MATERIALS`.
+ 7. Confirm active Verifier references use `gc_verifier.py`.
+ 8. Remove disposable files such as `.DS_Store` or `__pycache__` when appropriate.
+-9. Preserve archived historical material unless removal is explicitly authorized.
++9. Preserve existing tracked historical material under `GC ARCHIVE` unchanged; corrections use additive records under the governing archival policy.
+ 10. Treat tracked `GC ARCHIVE` files as append-only preservation records; add new evidence instead of revising existing files.
+ 11. Confirm that no noncanonical top-level `GC ` project workspace is staged or tracked at its active path.
+ 12. Confirm that every new project-folder accession is under the correct `GC ARCHIVE/GC YYYY` year, contains no ineligible artifacts or symbolic links, and has no exact or case-only collision.
+ 13. Run `make git-check` before committing repository changes.
+-14. Run `make recovery-test` after substantive Git recovery or safeguard changes and confirm that the temporary clone was removed.
+-
+-The root Makefile provides a non-destructive documentation and path check:
++14. After substantive Git recovery or safeguard changes, run the network `make recovery-test` only under explicit applicable authorization and its documented prerequisites; confirm that its program-created temporary clone was removed. Without that authority, report the network test as pending rather than performing it.
++
++The root Makefile provides an aggregate project check, whose dependencies must fit the authorized scope:
+ 
+ ```bash
+ make check
+ ```
+ 
+-The root `make check` target also delegates to all four official application Makefiles and runs the reproducible index-source and Git-scope checks. If Python compile checks create local `__pycache__` directories, remove them after validation or use the relevant `clean-preview` target to review disposable files before cleaning.
++The root `make check` target includes path and documentation checks, all four official application checks, index-source checks, Git-scope checks, and credential checks. It is not a documentation-only or strictly read-only command. GC NLP and all GC Autorunner development are paused by owner direction; do not run excluded component tests or execute those applications as part of this maintenance. Select focused checks after inspecting their dependencies. Documentation-only work ordinarily uses scoped text and reference inspection. If authorized compile checks create local `__pycache__` directories, use scoped cleanup consistent with the task and preserve unrelated files.
+ 
+ ## 17. Quick Reference
+ 
+--- a/README.md
++++ b/README.md
+@@ -151,7 +151,7 @@
+ 
+ ## Grand Chronology Codex Skill
+ 
+-The repository-owned Codex skill is located at `skills/grand-chronology`. It directs Codex to the canonical methodology and applicable `AGENTS.md` files, enforces transcript and historical-archive immutability, routes work across the Runner, Verifier, NLP, MCP server, SQLite index, and spreadsheet workflows, and preserves the distinction between archival integrity, protocol conformance, and scholarly validation.
++The repository-owned Codex skill is located at `skills/grand-chronology`. Its main file states essential safeguards and routes relevant tasks to maintained project documents and focused references for session review, spreadsheet metadata, maintenance, and workspaces. It preserves the distinction between archival integrity, protocol conformance, and scholarly validation. GC NLP and all GC Autorunner development are paused by owner direction; shared component descriptions do not authorize their maintenance, execution, testing, or reactivation.
+ 
+ The skill does not replace `GC_GUIDELINES.md`, the root `AGENTS.md`, or an applicable nested `AGENTS.md`. Those documents retain their established authority. The repository stores the skill source, while a local symbolic link under `~/.codex/skills/grand-chronology` makes the same source discoverable to Codex. See `USER_GUIDE.md` for post-clone activation instructions.
+ 

@@ -1,0 +1,72 @@
+{
+  "revision": 2,
+  "checked_utc": "2026-09-28T06:05:00+00:00",
+  "checks": [
+    "baseline and canonical exact: AGENTS.md",
+    "baseline and canonical exact: README.md",
+    "baseline and canonical exact: USER_GUIDE.md",
+    "baseline and canonical exact: skills/grand-chronology/SKILL.md",
+    "baseline and canonical exact: skills/grand-chronology/agents/openai.yaml",
+    "baseline and canonical exact: Makefile",
+    "context unchanged: GC_GUIDELINES.md",
+    "context unchanged: PLANS.md",
+    "context unchanged: GIT_RECOVERY.md",
+    "context unchanged: Makefile",
+    "candidate hash and target: skills/grand-chronology/SKILL.md",
+    "candidate hash and target: skills/grand-chronology/agents/openai.yaml",
+    "candidate hash and target: skills/grand-chronology/references/session-review.md",
+    "candidate hash and target: skills/grand-chronology/references/spreadsheets.md",
+    "candidate hash and target: skills/grand-chronology/references/workspaces.md",
+    "candidate hash and target: skills/grand-chronology/references/maintenance.md",
+    "candidate hash and target: AGENTS.md",
+    "candidate hash and target: USER_GUIDE.md",
+    "candidate hash and target: README.md",
+    "candidate hash and target: Makefile",
+    "candidate hash and target: skills/grand-chronology/scripts/check_docs.py",
+    "candidate hash and target: skills/grand-chronology/scripts/test_check_docs.py",
+    "Makefile has only one additive standalone target; existing recipes and dependencies exact",
+    "no workspace symlinks, bytecode cache, virtual environment, or uv lock",
+    "temporary uv environment no longer exists",
+    "no tracked working or staged changes"
+  ],
+  "executed_checks": [
+    {
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28/PROPOSED_FILES/skills/grand-chronology/scripts",
+        "-p",
+        "test_check_docs.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_bad_heading (test_check_docs.DocumentationChecks.test_bad_heading) ... ok\ntest_bad_interface (test_check_docs.DocumentationChecks.test_bad_interface) ... ok\ntest_canonical_fragment (test_check_docs.DocumentationChecks.test_canonical_fragment) ... ok\ntest_external_links_not_fetched (test_check_docs.DocumentationChecks.test_external_links_not_fetched) ... ok\ntest_fenced_and_inline_examples_ignored (test_check_docs.DocumentationChecks.test_fenced_and_inline_examples_ignored) ... ok\ntest_missing_reference (test_check_docs.DocumentationChecks.test_missing_reference) ... ok\ntest_out_of_scope_link (test_check_docs.DocumentationChecks.test_out_of_scope_link) ... ok\ntest_reference_must_be_discoverable (test_check_docs.DocumentationChecks.test_reference_must_be_discoverable) ... ok\ntest_stale_path (test_check_docs.DocumentationChecks.test_stale_path) ... ok\ntest_symlink_rejected (test_check_docs.DocumentationChecks.test_symlink_rejected) ... ok\ntest_valid_fixture (test_check_docs.DocumentationChecks.test_valid_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.078s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "make",
+        "-f",
+        "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28/PROPOSED_FILES/Makefile",
+        "skill-docs-check",
+        "SKILL_DIR=/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28/PROPOSED_FILES/skills/grand-chronology"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: fixed skill files, inline local links, heading fragments, reference discovery, and metadata field conventions. Full YAML and behavioral validation are separate.\n",
+      "stderr": ""
+    }
+  ],
+  "bundled_validator_record": "VALIDATOR_RUN.json",
+  "git": {
+    "status": "## main...origin/main\n?? \"GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28/\"\n?? \"GC GPT 5.6 CLOSEOUT - 2026-09-22/\"\n",
+    "working_diff": "",
+    "staged_diff": ""
+  },
+  "temporary_uv_environment_removed": true,
+  "initial_helper_test_failure": "macOS /var alias was incorrectly treated as an in-scope symlink; boundary normalization fixed it, all 11 tests now pass.",
+  "prior_validation": "PROPOSAL_REVISIONS/01-initial/VALIDATION_RESULTS.json"
+}

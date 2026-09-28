@@ -617,8 +617,8 @@ Follow these rules:
 - Treat official Markdown exports and preserved legacy text exports as immutable preservation records.
 - Prefer errata, annotations, revised sessions, index metadata, and supplementary notes over transcript edits.
 - Do not place generated reports, build artifacts, cache files, or temporary files in official transcript folders.
-- Preserve timestamp-leading filenames.
-- Do not reuse filename timestamps.
+- Preserve earlier generations under their documented historical filename conventions. For GPT-5.6 exports under the adopted workflow, preserve the exact exporter-emitted filename; never reconstruct, normalize, rename, or retimestamp it.
+- Stop on exact or case-only filename collisions. Do not infer filename timestamp semantics or change a filename to resolve a collision.
 - Keep protocol failures visible rather than hiding them in official topic folders.
 - Keep archived builders, old builds, and superseded files clearly separated from active application source.
 
@@ -634,20 +634,20 @@ Use this checklist after major documentation or application changes:
 6. Check for incorrect variants of `GC SUPPLEMENTARY MATERIALS`.
 7. Confirm active Verifier references use `gc_verifier.py`.
 8. Remove disposable files such as `.DS_Store` or `__pycache__` when appropriate.
-9. Preserve archived historical material unless removal is explicitly authorized.
+9. Preserve existing tracked historical material under `GC ARCHIVE` unchanged; corrections use additive records under the governing archival policy.
 10. Treat tracked `GC ARCHIVE` files as append-only preservation records; add new evidence instead of revising existing files.
 11. Confirm that no noncanonical top-level `GC ` project workspace is staged or tracked at its active path.
 12. Confirm that every new project-folder accession is under the correct `GC ARCHIVE/GC YYYY` year, contains no ineligible artifacts or symbolic links, and has no exact or case-only collision.
 13. Run `make git-check` before committing repository changes.
-14. Run `make recovery-test` after substantive Git recovery or safeguard changes and confirm that the temporary clone was removed.
+14. After substantive Git recovery or safeguard changes, run the network `make recovery-test` only under explicit applicable authorization and its documented prerequisites; confirm that its program-created temporary clone was removed. Without that authority, report the network test as pending rather than performing it.
 
-The root Makefile provides a non-destructive documentation and path check:
+The root Makefile provides an aggregate project check, whose dependencies must fit the authorized scope:
 
 ```bash
 make check
 ```
 
-The root `make check` target also delegates to all four official application Makefiles and runs the reproducible index-source and Git-scope checks. If Python compile checks create local `__pycache__` directories, remove them after validation or use the relevant `clean-preview` target to review disposable files before cleaning.
+The root `make check` target includes path and documentation checks, all four official application checks, index-source checks, Git-scope checks, and credential checks. It is not a documentation-only or strictly read-only command. GC NLP and all GC Autorunner development are paused by owner direction; do not run excluded component tests or execute those applications as part of this maintenance. Select focused checks after inspecting their dependencies. Documentation-only work ordinarily uses scoped text and reference inspection. If authorized compile checks create local `__pycache__` directories, use scoped cleanup consistent with the task and preserve unrelated files.
 
 ## 17. Quick Reference
 

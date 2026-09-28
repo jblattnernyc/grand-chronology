@@ -1,0 +1,268 @@
+{
+  "status": "IMPLEMENTATION COMPLETE — OWNER ACCEPTANCE PENDING",
+  "revision": 2,
+  "final_record_verification": {
+    "command": "python3 -B - <<'PY'\nimport pathlib,json,hashlib,datetime,subprocess\nr=pathlib.Path.cwd(); w=r/'GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28'\nprior={\"PROPOSED_CHANGES.md\":\"81aefce5c31ff6f89c93c2516fb13d0e85b78c1892c72b2ab77ddd2786078b47\",\"CLOSEOUT.md\":\"2183a774cfda697d331879e70a979bf1d7303a499ac312e9c6b225c2f7007f2a\",\"VALIDATOR_RUN.json\":\"0331d5193fc2f35abaa4de8553fc9489a58f9925bc5ba1138a95f4b9e879adf5\",\"BASELINE_MANIFEST.json\":\"49bbc4bda2fa001b67a5b3de489407ac4d6ca5deba75c14a3c79005761e8d6c9\",\"VALIDATION.md\":\"572a7c3e07aec57ffafa5d9c477c549737b4d32338c619b768fe0c2790c39f99\",\"PROJECT.md\":\"779da7f7c48aaf69321fd7996d9ce73df9eb8df6304b393c3e8b0337d8eebc20\",\"VALIDATION_RESULTS.json\":\"0e905410e02ce5d19d1a84dcfab3d72a78d018e242888c902c222b7843ba9caf\",\"PROPOSED_CHANGES.diff\":\"f191a67ca37e2fe35c46940ad81939ae718c6d72d1e8de0dc324e4bc79d62412\",\"SOURCE_INVENTORY.json\":\"4ee06b4e2e3fc5d907d00dd6d78892227890d3ac397ef75a072644dfbf2e9f49\",\"PROPOSAL_MANIFEST.json\":\"66165bd8fcf3c886c093951cd733d473992e75151a436ebc0450be05146892f5\",\"REQUIREMENT_MAPPING.md\":\"ecdb702fb5fcbe7d180e74b72fa5366f6e2a67afc8c75a4638a059bd03ef1a98\",\"BASELINE/USER_GUIDE.md\":\"4d2e1c9c00ff257739ee5442d2c40054cb6094c95ef867f85be8829d60c808a5\",\"BASELINE/Makefile\":\"3a052bee6553b99be29a74ce13f73e6f37ef472c434beef956c701904a7a7580\",\"BASELINE/README.md\":\"d659b307d33ac7eacd5ecd6a11243e54afacab1c8383cfeaff33083b37c0d1fd\",\"BASELINE/AGENTS.md\":\"877d904ba135f690d86c14b74388172dd3d0f5738ffbf358646b113e981e5a5c\",\"PROPOSED_FILES/USER_GUIDE.md\":\"54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c\",\"PROPOSED_FILES/Makefile\":\"c4aebaf9e8e0faac60e19da2f77aac6c970d12cbb7a5a45d62f2349bc2451744\",\"PROPOSED_FILES/README.md\":\"0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241\",\"PROPOSED_FILES/AGENTS.md\":\"f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_CHANGES.md\":\"2ac680ea25289086d0240d0e7e0b2dd4ae720ed5777d30048686ca53b5550e7c\",\"PROPOSAL_REVISIONS/01-initial/CLOSEOUT.md\":\"0e13ae348604ec3a7573182b31a13f45a0fe0a162a55015190d2424dc06d25c1\",\"PROPOSAL_REVISIONS/01-initial/VALIDATION.md\":\"6b8f470525c05da33a93cbd76d4aa819e98a9e524a6781e2e84d1eb0f3e2f927\",\"PROPOSAL_REVISIONS/01-initial/PROJECT.md\":\"dda1b8e3b76b987370bfda1a6ea65af1b97e72710a2902fdad96f1ade87c873b\",\"PROPOSAL_REVISIONS/01-initial/VALIDATION_RESULTS.json\":\"986eff35e1857a9c8ce0ce0c24d41d066d115c366b60754fe1daefb259022f6f\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_CHANGES.diff\":\"257ca4c364bf8353d01747a04572578de05dd78318701177a4a81bb6a0dfb276\",\"PROPOSAL_REVISIONS/01-initial/PROPOSAL_MANIFEST.json\":\"9918d3e7c0e21d2f931e4104b7595c9e8d048773953c085abd0c2cf0cdd79aa3\",\"PROPOSAL_REVISIONS/01-initial/REQUIREMENT_MAPPING.md\":\"8888f578c681fe1d034b192402aa569e0d2b0b5b5b13cbca807bb5db05a13eef\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/USER_GUIDE.md\":\"54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/README.md\":\"0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/AGENTS.md\":\"f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/SKILL.md\":\"159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/workspaces.md\":\"a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/spreadsheets.md\":\"ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/session-review.md\":\"50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/maintenance.md\":\"2ae9e41ebc119a1796967d93857fc1310bb3fbd7dad0f47e019c7ab14071c60b\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/agents/openai.yaml\":\"995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39\",\"PROPOSED_FILES/skills/grand-chronology/SKILL.md\":\"159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7\",\"PROPOSED_FILES/skills/grand-chronology/references/workspaces.md\":\"a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec\",\"PROPOSED_FILES/skills/grand-chronology/references/spreadsheets.md\":\"ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd\",\"PROPOSED_FILES/skills/grand-chronology/references/session-review.md\":\"50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e\",\"PROPOSED_FILES/skills/grand-chronology/references/maintenance.md\":\"491b359a7730877036e153671d12996f7c87b5d482e8a697c2e0440a9205447b\",\"PROPOSED_FILES/skills/grand-chronology/agents/openai.yaml\":\"995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39\",\"PROPOSED_FILES/skills/grand-chronology/scripts/check_docs.py\":\"b7fb3026650a7e43eac91aee2fb3c3636078686f0e2a71c9971837af82e5d77b\",\"PROPOSED_FILES/skills/grand-chronology/scripts/test_check_docs.py\":\"ef298c702d050ad318c96e232a679490881724057f980d5b9340d61a0e15ea88\",\"BASELINE/skills/grand-chronology/SKILL.md\":\"51c506fe89de94cf3d12698249db84ec6058aeee573382ccc2f6542c02b5dfd8\",\"BASELINE/skills/grand-chronology/agents/openai.yaml\":\"f07f0f26e6a3f725a3e4b2601da5f08a89095ddb946f269352be4ff7c40e38ec\"}\nmarkers={'PROJECT.md':'# GC Agent Instructions Refinement — September 28, 2026','VALIDATION.md':'# Validation — proposal revision 2','CLOSEOUT.md':'# Project disposition'}\nfor name,expected in prior.items():\n    data=(w/name).read_bytes()\n    if name in markers:\n        data=data[data.index(markers[name].encode()):]\n    assert hashlib.sha256(data).hexdigest()==expected,name\nm=json.loads((w/'PROPOSAL_MANIFEST.json').read_text())\nfor f in m['files']:\n    assert (r/f['target_path']).read_bytes()==(w/f['candidate_path']).read_bytes()\nfor name in ('IMPLEMENTATION_RESULTS.json','IMPLEMENTATION_VALIDATOR_RUN.json'):\n    json.loads((w/name).read_text())\nfor name in ('PROJECT.md','VALIDATION.md','CLOSEOUT.md','IMPLEMENTATION.md'):\n    assert 'IMPLEMENTATION COMPLETE — OWNER ACCEPTANCE PENDING' in (w/name).read_text()\nfor area in (w,r/'skills/grand-chronology'):\n    for p in area.rglob('*'):\n        assert not p.is_symlink()\n        assert p.name not in ('__pycache__','.venv','uv.lock','.uv-cache') and p.suffix not in ('.pyc','.pyo')\nstatus=subprocess.run(['git','status','--short','--branch'],check=True,text=True,capture_output=True).stdout\nprint(json.dumps({'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'all_twelve_canonical_files_match':True,'original_evidence_preserved':True,'earlier_markdown_records_preserved_as_exact_suffixes':True,'implementation_json_parses':True,'required_status_recorded':True,'workspace_and_skill_artifact_checks_passed':True,'git_status':status},indent=2))\nPY",
+    "exit_code": 0,
+    "checked_utc": "2026-09-28T15:43:16.413458+00:00",
+    "all_twelve_canonical_files_match": true,
+    "original_evidence_preserved": true,
+    "earlier_markdown_records_preserved_as_exact_suffixes": true,
+    "implementation_json_parses": true,
+    "required_status_recorded": true,
+    "workspace_and_skill_artifact_checks_passed": true,
+    "git_status": "## main...origin/main\n M AGENTS.md\n M Makefile\n M README.md\n M USER_GUIDE.md\n M skills/grand-chronology/SKILL.md\n M skills/grand-chronology/agents/openai.yaml\n?? \"GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28/\"\n?? \"GC GPT 5.6 CLOSEOUT - 2026-09-22/\"\n?? skills/grand-chronology/references/\n?? skills/grand-chronology/scripts/\n"
+  },
+  "owner_authorization": "John Blattner's September 28, 2026 request approves revision 2 and implementation of its twelve manifest-defined candidates, focused validation, isolated PyYAML validation, and workspace implementation/validation/closeout records. Owner acceptance, accession, and Git mutations are not included.",
+  "preflight": {
+    "command": "python3 -B - <<'PY'\nimport json, hashlib, difflib, pathlib, datetime, stat\nroot=pathlib.Path.cwd()\nw=root/'GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28'\np=json.loads((w/'PROPOSAL_MANIFEST.json').read_text())\nb=json.loads((w/'BASELINE_MANIFEST.json').read_text())\nexpected={'AGENTS.md','README.md','USER_GUIDE.md','Makefile','skills/grand-chronology/SKILL.md','skills/grand-chronology/agents/openai.yaml',*(f'skills/grand-chronology/references/{n}.md' for n in ('session-review','spreadsheets','workspaces','maintenance')),'skills/grand-chronology/scripts/check_docs.py','skills/grand-chronology/scripts/test_check_docs.py'}\nassert p['revision']==2 and len(p['files'])==12\nassert {f['target_path'] for f in p['files']}==expected\nassert len(b['files'])==6\ndef digest(data): return hashlib.sha256(data).hexdigest()\ndef safe(path):\n    for part in [path,*path.parents]:\n        assert not part.is_symlink(), f'Symlink: {part}'\n        if part.parent.exists():\n            names=[x.name for x in part.parent.iterdir() if x.name.casefold()==part.name.casefold()]\n            assert names in ([],[part.name]), f'Case ambiguity: {part}: {names}'\n        if part.exists():\n            assert part.is_file() or part.is_dir(), f'Nonregular path: {part}'\nbaselines={}\nchecks=[]\nfor f in b['files']:\n    path=w/f['baseline_path']; target=root/f['repository_relative_path']\n    safe(path); safe(target)\n    data=path.read_bytes()\n    assert len(data)==f['bytes'] and digest(data)==f['sha256'], str(path)\n    assert target.read_bytes()==data, f'Canonical baseline mismatch: {target}'\n    baselines[f['repository_relative_path']]=data\n    checks.append('Baseline size/hash and canonical bytes match: '+f['repository_relative_path'])\ndiff=''\nfor f in p['files']:\n    source=w/f['candidate_path']; target=root/f['target_path']\n    safe(source); safe(target)\n    data=source.read_bytes()\n    assert len(data)==f['proposed_bytes'] and digest(data)==f['proposed_sha256'], str(source)\n    if f['operation']=='replace':\n        old=baselines[f['target_path']]\n        assert digest(old)==f['baseline_sha256']\n        before='a/'+f['target_path']\n    else:\n        assert f['operation']=='add' and not target.exists(), f'Target collision: {target}'\n        assert f['baseline_sha256'] is None\n        old=b''; before='/dev/null'\n    diff+=''.join(difflib.unified_diff(old.decode().splitlines(True),data.decode().splitlines(True),fromfile=before,tofile='b/'+f['target_path']))\n    checks.append('Candidate size/hash and path identity verified: '+f['target_path'])\nassert diff.encode()==(w/'PROPOSED_CHANGES.diff').read_bytes(), 'Proposal diff differs from baseline/candidate reconstruction'\nold=baselines['Makefile']\nnew=(w/'PROPOSED_FILES/Makefile').read_bytes()\naddition=b'.PHONY: skill-docs-check\\nskill-docs-check: ## Check maintained skill documentation without application or database operations.\\n\\t@\"$(PYTHON)\" -B \"$(SKILL_DIR)/scripts/check_docs.py\" --root \"$(ROOT)\" --skill-dir \"$(SKILL_DIR)\"\\n\\n'\nassert new.count(addition)==1 and new.replace(addition,b'',1)==old\nchecks+=['Exact unified diff reconstruction matches approved diff','Makefile equals baseline plus only the approved standalone target']\nevidence={}\nfor path in w.rglob('*'):\n    assert not path.is_symlink(), str(path)\n    if path.is_file(): evidence[str(path.relative_to(w))]=digest(path.read_bytes())\ncontext={n:digest((root/n).read_bytes()) for n in ('GC_GUIDELINES.md','PLANS.md','GIT_RECOVERY.md')}\nprint(json.dumps({'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'checks':checks,'preserved_workspace_sha256':evidence,'context_sha256':context},indent=2))\nPY",
+    "exit_code": 0,
+    "checked_utc": "2026-09-28T15:39:59.819632+00:00",
+    "checks": [
+      "Baseline size/hash and canonical bytes match: AGENTS.md",
+      "Baseline size/hash and canonical bytes match: README.md",
+      "Baseline size/hash and canonical bytes match: USER_GUIDE.md",
+      "Baseline size/hash and canonical bytes match: skills/grand-chronology/SKILL.md",
+      "Baseline size/hash and canonical bytes match: skills/grand-chronology/agents/openai.yaml",
+      "Baseline size/hash and canonical bytes match: Makefile",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/SKILL.md",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/agents/openai.yaml",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/references/session-review.md",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/references/spreadsheets.md",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/references/workspaces.md",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/references/maintenance.md",
+      "Candidate size/hash and path identity verified: AGENTS.md",
+      "Candidate size/hash and path identity verified: USER_GUIDE.md",
+      "Candidate size/hash and path identity verified: README.md",
+      "Candidate size/hash and path identity verified: Makefile",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/scripts/check_docs.py",
+      "Candidate size/hash and path identity verified: skills/grand-chronology/scripts/test_check_docs.py",
+      "Exact unified diff reconstruction matches approved diff",
+      "Makefile equals baseline plus only the approved standalone target"
+    ],
+    "preserved_workspace_sha256": {
+      "PROPOSED_CHANGES.md": "81aefce5c31ff6f89c93c2516fb13d0e85b78c1892c72b2ab77ddd2786078b47",
+      "CLOSEOUT.md": "2183a774cfda697d331879e70a979bf1d7303a499ac312e9c6b225c2f7007f2a",
+      "VALIDATOR_RUN.json": "0331d5193fc2f35abaa4de8553fc9489a58f9925bc5ba1138a95f4b9e879adf5",
+      "BASELINE_MANIFEST.json": "49bbc4bda2fa001b67a5b3de489407ac4d6ca5deba75c14a3c79005761e8d6c9",
+      "VALIDATION.md": "572a7c3e07aec57ffafa5d9c477c549737b4d32338c619b768fe0c2790c39f99",
+      "PROJECT.md": "779da7f7c48aaf69321fd7996d9ce73df9eb8df6304b393c3e8b0337d8eebc20",
+      "VALIDATION_RESULTS.json": "0e905410e02ce5d19d1a84dcfab3d72a78d018e242888c902c222b7843ba9caf",
+      "PROPOSED_CHANGES.diff": "f191a67ca37e2fe35c46940ad81939ae718c6d72d1e8de0dc324e4bc79d62412",
+      "SOURCE_INVENTORY.json": "4ee06b4e2e3fc5d907d00dd6d78892227890d3ac397ef75a072644dfbf2e9f49",
+      "PROPOSAL_MANIFEST.json": "66165bd8fcf3c886c093951cd733d473992e75151a436ebc0450be05146892f5",
+      "REQUIREMENT_MAPPING.md": "ecdb702fb5fcbe7d180e74b72fa5366f6e2a67afc8c75a4638a059bd03ef1a98",
+      "BASELINE/USER_GUIDE.md": "4d2e1c9c00ff257739ee5442d2c40054cb6094c95ef867f85be8829d60c808a5",
+      "BASELINE/Makefile": "3a052bee6553b99be29a74ce13f73e6f37ef472c434beef956c701904a7a7580",
+      "BASELINE/README.md": "d659b307d33ac7eacd5ecd6a11243e54afacab1c8383cfeaff33083b37c0d1fd",
+      "BASELINE/AGENTS.md": "877d904ba135f690d86c14b74388172dd3d0f5738ffbf358646b113e981e5a5c",
+      "PROPOSED_FILES/USER_GUIDE.md": "54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c",
+      "PROPOSED_FILES/Makefile": "c4aebaf9e8e0faac60e19da2f77aac6c970d12cbb7a5a45d62f2349bc2451744",
+      "PROPOSED_FILES/README.md": "0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241",
+      "PROPOSED_FILES/AGENTS.md": "f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_CHANGES.md": "2ac680ea25289086d0240d0e7e0b2dd4ae720ed5777d30048686ca53b5550e7c",
+      "PROPOSAL_REVISIONS/01-initial/CLOSEOUT.md": "0e13ae348604ec3a7573182b31a13f45a0fe0a162a55015190d2424dc06d25c1",
+      "PROPOSAL_REVISIONS/01-initial/VALIDATION.md": "6b8f470525c05da33a93cbd76d4aa819e98a9e524a6781e2e84d1eb0f3e2f927",
+      "PROPOSAL_REVISIONS/01-initial/PROJECT.md": "dda1b8e3b76b987370bfda1a6ea65af1b97e72710a2902fdad96f1ade87c873b",
+      "PROPOSAL_REVISIONS/01-initial/VALIDATION_RESULTS.json": "986eff35e1857a9c8ce0ce0c24d41d066d115c366b60754fe1daefb259022f6f",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_CHANGES.diff": "257ca4c364bf8353d01747a04572578de05dd78318701177a4a81bb6a0dfb276",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSAL_MANIFEST.json": "9918d3e7c0e21d2f931e4104b7595c9e8d048773953c085abd0c2cf0cdd79aa3",
+      "PROPOSAL_REVISIONS/01-initial/REQUIREMENT_MAPPING.md": "8888f578c681fe1d034b192402aa569e0d2b0b5b5b13cbca807bb5db05a13eef",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/USER_GUIDE.md": "54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/README.md": "0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/AGENTS.md": "f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/SKILL.md": "159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/workspaces.md": "a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/spreadsheets.md": "ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/session-review.md": "50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/maintenance.md": "2ae9e41ebc119a1796967d93857fc1310bb3fbd7dad0f47e019c7ab14071c60b",
+      "PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/agents/openai.yaml": "995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39",
+      "PROPOSED_FILES/skills/grand-chronology/SKILL.md": "159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7",
+      "PROPOSED_FILES/skills/grand-chronology/references/workspaces.md": "a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec",
+      "PROPOSED_FILES/skills/grand-chronology/references/spreadsheets.md": "ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd",
+      "PROPOSED_FILES/skills/grand-chronology/references/session-review.md": "50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e",
+      "PROPOSED_FILES/skills/grand-chronology/references/maintenance.md": "491b359a7730877036e153671d12996f7c87b5d482e8a697c2e0440a9205447b",
+      "PROPOSED_FILES/skills/grand-chronology/agents/openai.yaml": "995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39",
+      "PROPOSED_FILES/skills/grand-chronology/scripts/check_docs.py": "b7fb3026650a7e43eac91aee2fb3c3636078686f0e2a71c9971837af82e5d77b",
+      "PROPOSED_FILES/skills/grand-chronology/scripts/test_check_docs.py": "ef298c702d050ad318c96e232a679490881724057f980d5b9340d61a0e15ea88",
+      "BASELINE/skills/grand-chronology/SKILL.md": "51c506fe89de94cf3d12698249db84ec6058aeee573382ccc2f6542c02b5dfd8",
+      "BASELINE/skills/grand-chronology/agents/openai.yaml": "f07f0f26e6a3f725a3e4b2601da5f08a89095ddb946f269352be4ff7c40e38ec"
+    },
+    "context_sha256": {
+      "GC_GUIDELINES.md": "73d0d241477cf7b19c107e0041a2b01e93159f24760765bcd12e7f4d9104eee4",
+      "PLANS.md": "965e6762ca203c02963880ba756322aef285bb53468b5c3897a26b5061a41f90",
+      "GIT_RECOVERY.md": "42f7dd4e32dabb05fe48abdad30447f6f39eb0e74be78d2a1720c56fcb9a4d0d"
+    }
+  },
+  "implementation": {
+    "command": "python3 -B - <<'PY'\nimport pathlib, json, hashlib, subprocess\nroot=pathlib.Path.cwd()\nw=root/'GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28'\nm=json.loads((w/'PROPOSAL_MANIFEST.json').read_text())\nfor f in m['files']:\n    src=w/f['candidate_path']; dst=root/f['target_path']\n    assert hashlib.sha256(src.read_bytes()).hexdigest()==f['proposed_sha256']\n    assert not any(p.is_symlink() for p in (dst,*dst.parents))\n    if f['operation']=='replace':\n        assert hashlib.sha256(dst.read_bytes()).hexdigest()==f['baseline_sha256']\n    else:\n        assert not dst.exists()\nfor f in m['files']:\n    src=w/f['candidate_path']; dst=root/f['target_path']\n    subprocess.run(['/bin/mkdir','-p',str(dst.parent)],check=True)\n    subprocess.run(['/bin/cp',str(src),str(dst)],check=True)\n    subprocess.run(['/usr/bin/cmp',str(src),str(dst)],check=True)\n    print('Exact candidate bytes saved: '+f['target_path'])\nPY",
+    "exit_code": 0,
+    "output": "Exact candidate bytes saved: skills/grand-chronology/SKILL.md\nExact candidate bytes saved: skills/grand-chronology/agents/openai.yaml\nExact candidate bytes saved: skills/grand-chronology/references/session-review.md\nExact candidate bytes saved: skills/grand-chronology/references/spreadsheets.md\nExact candidate bytes saved: skills/grand-chronology/references/workspaces.md\nExact candidate bytes saved: skills/grand-chronology/references/maintenance.md\nExact candidate bytes saved: AGENTS.md\nExact candidate bytes saved: USER_GUIDE.md\nExact candidate bytes saved: README.md\nExact candidate bytes saved: Makefile\nExact candidate bytes saved: skills/grand-chronology/scripts/check_docs.py\nExact candidate bytes saved: skills/grand-chronology/scripts/test_check_docs.py\n"
+  },
+  "executed_checks": [
+    {
+      "cmd": "make skill-docs-check",
+      "chunk_id": "0e6ad5",
+      "wall_time_seconds": 0.108795208,
+      "exit_code": 0,
+      "original_token_count": 42,
+      "output": "PASS: fixed skill files, inline local links, heading fragments, reference discovery, and metadata field conventions. Full YAML and behavioral validation are separate.\n"
+    },
+    {
+      "cmd": "python3 -B -m unittest discover -s skills/grand-chronology/scripts -p test_check_docs.py -v",
+      "chunk_id": "f63db8",
+      "wall_time_seconds": 0.077395167,
+      "exit_code": 0,
+      "original_token_count": 284,
+      "output": "test_bad_heading (test_check_docs.DocumentationChecks.test_bad_heading) ... ok\ntest_bad_interface (test_check_docs.DocumentationChecks.test_bad_interface) ... ok\ntest_canonical_fragment (test_check_docs.DocumentationChecks.test_canonical_fragment) ... ok\ntest_external_links_not_fetched (test_check_docs.DocumentationChecks.test_external_links_not_fetched) ... ok\ntest_fenced_and_inline_examples_ignored (test_check_docs.DocumentationChecks.test_fenced_and_inline_examples_ignored) ... ok\ntest_missing_reference (test_check_docs.DocumentationChecks.test_missing_reference) ... ok\ntest_out_of_scope_link (test_check_docs.DocumentationChecks.test_out_of_scope_link) ... ok\ntest_reference_must_be_discoverable (test_check_docs.DocumentationChecks.test_reference_must_be_discoverable) ... ok\ntest_stale_path (test_check_docs.DocumentationChecks.test_stale_path) ... ok\ntest_symlink_rejected (test_check_docs.DocumentationChecks.test_symlink_rejected) ... ok\ntest_valid_fixture (test_check_docs.DocumentationChecks.test_valid_fixture) ... ok\n\n----------------------------------------------------------------------\nRan 11 tests in 0.057s\n\nOK\n"
+    },
+    {
+      "cmd": "/opt/homebrew/bin/uv --version",
+      "chunk_id": "8253a7",
+      "wall_time_seconds": 0.1940255,
+      "exit_code": 0,
+      "original_token_count": 14,
+      "output": "uv 0.12.19 (Homebrew 2026-09-24 aarch64-apple-darwin)\n"
+    },
+    {
+      "cmd": "python3 -B -c 'import sys; print(sys.executable); print(sys.version)'",
+      "chunk_id": "150b07",
+      "wall_time_seconds": 0.000007375,
+      "exit_code": 0,
+      "original_token_count": 33,
+      "output": "/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3\n3.14.5 (main, May 16 2026, 00:48:18) [Clang 21.0.0 (clang-2100.0.123.102)]\n"
+    },
+    {
+      "cmd": "git diff --stat",
+      "chunk_id": "cbc425",
+      "wall_time_seconds": 0.000007417,
+      "exit_code": 0,
+      "original_token_count": 104,
+      "output": " AGENTS.md                                  | 122 +++---------------\n Makefile                                   |   4 +\n README.md                                  |   2 +-\n USER_GUIDE.md                              |  12 +-\n skills/grand-chronology/SKILL.md           | 196 +++--------------------------\n skills/grand-chronology/agents/openai.yaml |   2 +-\n 6 files changed, 46 insertions(+), 292 deletions(-)\n"
+    },
+    {
+      "cmd": "git diff --cached --stat",
+      "chunk_id": "e47a91",
+      "wall_time_seconds": 0.00000675,
+      "exit_code": 0,
+      "original_token_count": 0,
+      "output": ""
+    }
+  ],
+  "verification": {
+    "command": "python3 -B - <<'PY'\nimport json,pathlib,hashlib,subprocess,datetime\nroot=pathlib.Path.cwd(); w=root/'GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28'\nm=json.loads((w/'PROPOSAL_MANIFEST.json').read_text())\ndef sha(data): return hashlib.sha256(data).hexdigest()\nresults=[]\nfor f in m['files']:\n    data=(root/f['target_path']).read_bytes()\n    assert data==(w/f['candidate_path']).read_bytes()\n    assert sha(data)==f['proposed_sha256']\n    results.append({'path':f['target_path'],'bytes':len(data),'sha256':sha(data),'matches_approved_candidate':True})\nbaseline=json.loads((w/'BASELINE_MANIFEST.json').read_text())\nfor f in baseline['files']:\n    data=(w/f['baseline_path']).read_bytes()\n    assert len(data)==f['bytes'] and sha(data)==f['sha256']\n    head=subprocess.run(['git','show','HEAD:'+f['repository_relative_path']],capture_output=True,check=True).stdout\n    assert head==data, f'Baseline differs from HEAD: {f[\"repository_relative_path\"]}'\ndef git(*args):\n    r=subprocess.run(['git',*args],text=True,capture_output=True,check=True)\n    return r.stdout\nchanged=git('diff','--name-only').splitlines()\nassert set(changed)=={f['target_path'] for f in m['files'] if f['operation']=='replace'}\nassert not git('diff','--cached','--name-only')\nnew=git('ls-files','--others','--exclude-standard','--','skills/grand-chronology').splitlines()\nassert set(new)=={f['target_path'] for f in m['files'] if f['operation']=='add'}\ndiff=git('diff','--no-ext-diff','--no-color')\nold=(w/'BASELINE/Makefile').read_bytes()\nnewmake=(root/'Makefile').read_bytes()\naddition=b'.PHONY: skill-docs-check\\nskill-docs-check: ## Check maintained skill documentation without application or database operations.\\n\\t@\"$(PYTHON)\" -B \"$(SKILL_DIR)/scripts/check_docs.py\" --root \"$(ROOT)\" --skill-dir \"$(SKILL_DIR)\"\\n\\n'\nassert newmake.replace(addition,b'',1)==old and newmake.count(addition)==1\nprior={\"PROPOSED_CHANGES.md\":\"81aefce5c31ff6f89c93c2516fb13d0e85b78c1892c72b2ab77ddd2786078b47\",\"CLOSEOUT.md\":\"2183a774cfda697d331879e70a979bf1d7303a499ac312e9c6b225c2f7007f2a\",\"VALIDATOR_RUN.json\":\"0331d5193fc2f35abaa4de8553fc9489a58f9925bc5ba1138a95f4b9e879adf5\",\"BASELINE_MANIFEST.json\":\"49bbc4bda2fa001b67a5b3de489407ac4d6ca5deba75c14a3c79005761e8d6c9\",\"VALIDATION.md\":\"572a7c3e07aec57ffafa5d9c477c549737b4d32338c619b768fe0c2790c39f99\",\"PROJECT.md\":\"779da7f7c48aaf69321fd7996d9ce73df9eb8df6304b393c3e8b0337d8eebc20\",\"VALIDATION_RESULTS.json\":\"0e905410e02ce5d19d1a84dcfab3d72a78d018e242888c902c222b7843ba9caf\",\"PROPOSED_CHANGES.diff\":\"f191a67ca37e2fe35c46940ad81939ae718c6d72d1e8de0dc324e4bc79d62412\",\"SOURCE_INVENTORY.json\":\"4ee06b4e2e3fc5d907d00dd6d78892227890d3ac397ef75a072644dfbf2e9f49\",\"PROPOSAL_MANIFEST.json\":\"66165bd8fcf3c886c093951cd733d473992e75151a436ebc0450be05146892f5\",\"REQUIREMENT_MAPPING.md\":\"ecdb702fb5fcbe7d180e74b72fa5366f6e2a67afc8c75a4638a059bd03ef1a98\",\"BASELINE/USER_GUIDE.md\":\"4d2e1c9c00ff257739ee5442d2c40054cb6094c95ef867f85be8829d60c808a5\",\"BASELINE/Makefile\":\"3a052bee6553b99be29a74ce13f73e6f37ef472c434beef956c701904a7a7580\",\"BASELINE/README.md\":\"d659b307d33ac7eacd5ecd6a11243e54afacab1c8383cfeaff33083b37c0d1fd\",\"BASELINE/AGENTS.md\":\"877d904ba135f690d86c14b74388172dd3d0f5738ffbf358646b113e981e5a5c\",\"PROPOSED_FILES/USER_GUIDE.md\":\"54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c\",\"PROPOSED_FILES/Makefile\":\"c4aebaf9e8e0faac60e19da2f77aac6c970d12cbb7a5a45d62f2349bc2451744\",\"PROPOSED_FILES/README.md\":\"0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241\",\"PROPOSED_FILES/AGENTS.md\":\"f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_CHANGES.md\":\"2ac680ea25289086d0240d0e7e0b2dd4ae720ed5777d30048686ca53b5550e7c\",\"PROPOSAL_REVISIONS/01-initial/CLOSEOUT.md\":\"0e13ae348604ec3a7573182b31a13f45a0fe0a162a55015190d2424dc06d25c1\",\"PROPOSAL_REVISIONS/01-initial/VALIDATION.md\":\"6b8f470525c05da33a93cbd76d4aa819e98a9e524a6781e2e84d1eb0f3e2f927\",\"PROPOSAL_REVISIONS/01-initial/PROJECT.md\":\"dda1b8e3b76b987370bfda1a6ea65af1b97e72710a2902fdad96f1ade87c873b\",\"PROPOSAL_REVISIONS/01-initial/VALIDATION_RESULTS.json\":\"986eff35e1857a9c8ce0ce0c24d41d066d115c366b60754fe1daefb259022f6f\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_CHANGES.diff\":\"257ca4c364bf8353d01747a04572578de05dd78318701177a4a81bb6a0dfb276\",\"PROPOSAL_REVISIONS/01-initial/PROPOSAL_MANIFEST.json\":\"9918d3e7c0e21d2f931e4104b7595c9e8d048773953c085abd0c2cf0cdd79aa3\",\"PROPOSAL_REVISIONS/01-initial/REQUIREMENT_MAPPING.md\":\"8888f578c681fe1d034b192402aa569e0d2b0b5b5b13cbca807bb5db05a13eef\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/USER_GUIDE.md\":\"54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/README.md\":\"0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/AGENTS.md\":\"f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/SKILL.md\":\"159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/workspaces.md\":\"a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/spreadsheets.md\":\"ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/session-review.md\":\"50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/references/maintenance.md\":\"2ae9e41ebc119a1796967d93857fc1310bb3fbd7dad0f47e019c7ab14071c60b\",\"PROPOSAL_REVISIONS/01-initial/PROPOSED_FILES/skills/grand-chronology/agents/openai.yaml\":\"995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39\",\"PROPOSED_FILES/skills/grand-chronology/SKILL.md\":\"159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7\",\"PROPOSED_FILES/skills/grand-chronology/references/workspaces.md\":\"a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec\",\"PROPOSED_FILES/skills/grand-chronology/references/spreadsheets.md\":\"ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd\",\"PROPOSED_FILES/skills/grand-chronology/references/session-review.md\":\"50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e\",\"PROPOSED_FILES/skills/grand-chronology/references/maintenance.md\":\"491b359a7730877036e153671d12996f7c87b5d482e8a697c2e0440a9205447b\",\"PROPOSED_FILES/skills/grand-chronology/agents/openai.yaml\":\"995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39\",\"PROPOSED_FILES/skills/grand-chronology/scripts/check_docs.py\":\"b7fb3026650a7e43eac91aee2fb3c3636078686f0e2a71c9971837af82e5d77b\",\"PROPOSED_FILES/skills/grand-chronology/scripts/test_check_docs.py\":\"ef298c702d050ad318c96e232a679490881724057f980d5b9340d61a0e15ea88\",\"BASELINE/skills/grand-chronology/SKILL.md\":\"51c506fe89de94cf3d12698249db84ec6058aeee573382ccc2f6542c02b5dfd8\",\"BASELINE/skills/grand-chronology/agents/openai.yaml\":\"f07f0f26e6a3f725a3e4b2601da5f08a89095ddb946f269352be4ff7c40e38ec\"}\nfor name,expected in prior.items():\n    assert sha((w/name).read_bytes())==expected, 'Preserved evidence changed: '+name\ncontext={\"GC_GUIDELINES.md\":\"73d0d241477cf7b19c107e0041a2b01e93159f24760765bcd12e7f4d9104eee4\",\"PLANS.md\":\"965e6762ca203c02963880ba756322aef285bb53468b5c3897a26b5061a41f90\",\"GIT_RECOVERY.md\":\"42f7dd4e32dabb05fe48abdad30447f6f39eb0e74be78d2a1720c56fcb9a4d0d\"}\nfor name,expected in context.items():\n    assert sha((root/name).read_bytes())==expected, 'Context changed: '+name\nfor area in (w,root/'skills/grand-chronology'):\n    for path in area.rglob('*'):\n        assert not path.is_symlink(), str(path)\n        assert path.name not in ('__pycache__','.venv','uv.lock','.uv-cache') and path.suffix not in ('.pyc','.pyo'), str(path)\nprint(json.dumps({'checked_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'canonical_files':results,'baseline_files_match_HEAD':True,'makefile_only_approved_addition':True,'all_preexisting_workspace_evidence_unchanged':True,'context_unchanged':True,'no_dependency_or_bytecode_artifacts':True,'git_status':git('status','--short','--branch'),'git_diff_sha256':sha(diff.encode()),'git_changed_paths':changed,'git_new_skill_paths':new,'staged_changes':False},indent=2))\nPY",
+    "exit_code": 0,
+    "checked_utc": "2026-09-28T15:41:18.728007+00:00",
+    "canonical_files": [
+      {
+        "path": "skills/grand-chronology/SKILL.md",
+        "bytes": 7548,
+        "sha256": "159cc06e9078d9bd78a74597452f676d8cdff92b7118a16712adc2bfdc4d70a7",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "skills/grand-chronology/agents/openai.yaml",
+        "bytes": 254,
+        "sha256": "995480a4a8e857c6078868ff5476b8a493f72848dd2f2f774c0cff819f945b39",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "skills/grand-chronology/references/session-review.md",
+        "bytes": 6473,
+        "sha256": "50e6be69be2c4823ae5fe87946fa6475865968263a330640f7d5293a5d18a55e",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "skills/grand-chronology/references/spreadsheets.md",
+        "bytes": 4117,
+        "sha256": "ff52e5b46db5741e66cfbbf3fd97a6d7ac01aec26d7cf241dcb1aaf6ba0b30fd",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "skills/grand-chronology/references/workspaces.md",
+        "bytes": 2918,
+        "sha256": "a4e67cde745658952e0514bf09b0fe405391a6ced151cfb1cb3578f5f2a9aeec",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "skills/grand-chronology/references/maintenance.md",
+        "bytes": 7413,
+        "sha256": "491b359a7730877036e153671d12996f7c87b5d482e8a697c2e0440a9205447b",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "AGENTS.md",
+        "bytes": 26687,
+        "sha256": "f92efb3ad2ca1aba989632ed4326780ab5ccae410992b93a8e970b43b744760c",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "USER_GUIDE.md",
+        "bytes": 49353,
+        "sha256": "54391c13cd94bfeb4022de165f07fd20405235fa2cacf53f11f0dc879a86187c",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "README.md",
+        "bytes": 21588,
+        "sha256": "0b8d5de22bd3ed8147b69b47d7bff191fe72b16a6cf9152cdf29b35688eaf241",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "Makefile",
+        "bytes": 13713,
+        "sha256": "c4aebaf9e8e0faac60e19da2f77aac6c970d12cbb7a5a45d62f2349bc2451744",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "skills/grand-chronology/scripts/check_docs.py",
+        "bytes": 6861,
+        "sha256": "b7fb3026650a7e43eac91aee2fb3c3636078686f0e2a71c9971837af82e5d77b",
+        "matches_approved_candidate": true
+      },
+      {
+        "path": "skills/grand-chronology/scripts/test_check_docs.py",
+        "bytes": 3646,
+        "sha256": "ef298c702d050ad318c96e232a679490881724057f980d5b9340d61a0e15ea88",
+        "matches_approved_candidate": true
+      }
+    ],
+    "baseline_files_match_HEAD": true,
+    "makefile_only_approved_addition": true,
+    "all_preexisting_workspace_evidence_unchanged": true,
+    "context_unchanged": true,
+    "no_dependency_or_bytecode_artifacts": true,
+    "git_status": "## main...origin/main\n M AGENTS.md\n M Makefile\n M README.md\n M USER_GUIDE.md\n M skills/grand-chronology/SKILL.md\n M skills/grand-chronology/agents/openai.yaml\n?? \"GC AGENT INSTRUCTIONS REFINEMENT - 2026-09-28/\"\n?? \"GC GPT 5.6 CLOSEOUT - 2026-09-22/\"\n?? skills/grand-chronology/references/\n?? skills/grand-chronology/scripts/\n",
+    "git_diff_sha256": "72a3e96933a01a200dbf3b8c946412ef8fac52e49508f1edaf27ab4dad7e7798",
+    "git_changed_paths": [
+      "AGENTS.md",
+      "Makefile",
+      "README.md",
+      "USER_GUIDE.md",
+      "skills/grand-chronology/SKILL.md",
+      "skills/grand-chronology/agents/openai.yaml"
+    ],
+    "git_new_skill_paths": [
+      "skills/grand-chronology/references/maintenance.md",
+      "skills/grand-chronology/references/session-review.md",
+      "skills/grand-chronology/references/spreadsheets.md",
+      "skills/grand-chronology/references/workspaces.md",
+      "skills/grand-chronology/scripts/check_docs.py",
+      "skills/grand-chronology/scripts/test_check_docs.py"
+    ],
+    "staged_changes": false
+  },
+  "validator_record": "IMPLEMENTATION_VALIDATOR_RUN.json",
+  "historical_records": [
+    "VALIDATION_RESULTS.json",
+    "VALIDATOR_RUN.json",
+    "PROPOSAL_REVISIONS/01-initial"
+  ],
+  "limitations": [
+    "Static documentation, scaffold, and YAML validation only; no comparative model-behavior or production validation.",
+    "No application operation or testing, aggregate make check, workbook/database access, browser/exporter operation, network recovery, Git mutation, archive accession, or filesystem protection change.",
+    "No archive-wide filesystem comparison; scope confirmed by exact candidate comparison and read-only Git inspection."
+  ],
+  "unresolved_technical_issues": [],
+  "remaining_dependency": "Owner acceptance of the implemented result."
+}

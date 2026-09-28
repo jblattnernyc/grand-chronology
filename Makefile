@@ -109,6 +109,10 @@ docs-check: ## Check active documentation for known misspellings and active-path
 	@! rg -n 'SUPPLEMANTARY|GC TEXT FILES/GPT-|GC APPS/GC VERIFIER/gc_verify_v2\.py|GC APPS/GC OPENAI EXPORT STAGER|Documents/AI/GRAND CHRONOLOGY' $(DOCS) $(INDEX_DOCS) $(APP_DOCS)
 	@printf "Active documentation string check passed.\n"
 
+.PHONY: skill-docs-check
+skill-docs-check: ## Check maintained skill documentation without application or database operations.
+	@"$(PYTHON)" -B "$(SKILL_DIR)/scripts/check_docs.py" --root "$(ROOT)" --skill-dir "$(SKILL_DIR)"
+
 .PHONY: check
 check: paths-check docs-check index-source-check runner-check verifier-check nlp-check mcp-check git-scope-check credential-check ## Run non-destructive project and application checks.
 	@printf "Grand Chronology checks completed.\n"
