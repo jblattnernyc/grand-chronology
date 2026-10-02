@@ -1,0 +1,61 @@
+{
+  "accepted_treatment": {
+    "attempt": 2,
+    "byte_count": 9503,
+    "path": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W/attempt-2/treatment.xlsx",
+    "sha256": "a71bd530e2ddb480d87d6b99e4078d9f6a5f4993fe3008a08f01631985d922e6",
+    "xattrs_after_validation": {
+      "com.apple.lastuseddate#PS": "jDN+agAAAACXi6YUAAAAAA==",
+      "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+      "com.apple.quarantine": "MDI4Mzs2YTdlMzM4NztNaWNyb3NvZnQgRXhjZWw7"
+    }
+  },
+  "active_source_preserved": true,
+  "all_active_workbooks_preserved": true,
+  "archive_transcripts_public_preserved": true,
+  "attempts_used": 2,
+  "excel_closed": true,
+  "lock_files": [],
+  "order_2_processed": false,
+  "repository": {
+    "actions": {
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+      "status": "completed",
+      "url": "https://github.com/jblattnernyc/grand-chronology-private/actions/runs/31728610455"
+    },
+    "branch": "main",
+    "cached_diff_rc": 0,
+    "head": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "hook_executable": true,
+    "hook_hash": "e8e5829f580504cd02cf25865fb989d9154e266b",
+    "hook_tree": "100755 blob e8e5829f580504cd02cf25865fb989d9154e266b\t.githooks/pre-push",
+    "hooks_path": ".githooks",
+    "live_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "local_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "status": ""
+  },
+  "retries_used": 1,
+  "source_reference": {
+    "byte_count": 5571,
+    "device": 16777228,
+    "flags": 0,
+    "gid": 20,
+    "inode": 67055858,
+    "mode_octal": "0o644",
+    "mtime_ns": 1786655020761098574,
+    "path": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W/source_reference_UNOPENED.xlsx",
+    "regular": true,
+    "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982",
+    "symlink": false,
+    "uid": 501,
+    "xattrs_base64": {
+      "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+      "com.apple.quarantine": "MDI4Mzs2YTdlMzEyYzs7"
+    }
+  },
+  "status": "PASS",
+  "time": "2026-08-13T21:14:32+00:00",
+  "workspace_retained": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W"
+}

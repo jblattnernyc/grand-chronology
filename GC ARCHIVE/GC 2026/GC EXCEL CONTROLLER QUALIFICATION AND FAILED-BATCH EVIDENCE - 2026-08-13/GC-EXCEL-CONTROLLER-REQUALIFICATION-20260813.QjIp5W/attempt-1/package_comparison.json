@@ -1,0 +1,192 @@
+{
+  "added": [
+    "docProps/app.xml",
+    "docProps/core.xml"
+  ],
+  "changed": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "xl/_rels/workbook.xml.rels",
+    "xl/sharedStrings.xml",
+    "xl/styles.xml",
+    "xl/theme/theme1.xml",
+    "xl/workbook.xml",
+    "xl/worksheets/sheet1.xml"
+  ],
+  "pass": false,
+  "removed": [],
+  "source_content_types": [
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+      "PartName": "/xl/sharedStrings.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+      "Extension": "xml",
+      "tag": "Default"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+      "PartName": "/xl/styles.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+      "PartName": "/xl/worksheets/sheet1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.theme+xml",
+      "PartName": "/xl/theme/theme1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-package.relationships+xml",
+      "Extension": "rels",
+      "tag": "Default"
+    }
+  ],
+  "source_parts": 8,
+  "source_relationships": [
+    {
+      "container": "_rels/.rels",
+      "id": "R9f1b4d2cff8a4c03",
+      "mode": null,
+      "target": "/xl/workbook.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "R1e77a6af883546dc",
+      "mode": null,
+      "target": "/xl/worksheets/sheet1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "R2ca3d1a764f841b9",
+      "mode": null,
+      "target": "/xl/sharedStrings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "R74bb799b4f15419c",
+      "mode": null,
+      "target": "/xl/theme/theme1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "Rd261fc8c247c4fc2",
+      "mode": null,
+      "target": "/xl/styles.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+    }
+  ],
+  "treatment_content_types": [
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.extended-properties+xml",
+      "PartName": "/docProps/app.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+      "PartName": "/xl/sharedStrings.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+      "PartName": "/xl/workbook.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+      "PartName": "/xl/styles.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+      "PartName": "/xl/worksheets/sheet1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.theme+xml",
+      "PartName": "/xl/theme/theme1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-package.core-properties+xml",
+      "PartName": "/docProps/core.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-package.relationships+xml",
+      "Extension": "rels",
+      "tag": "Default"
+    },
+    {
+      "ContentType": "application/xml",
+      "Extension": "xml",
+      "tag": "Default"
+    }
+  ],
+  "treatment_parts": 10,
+  "treatment_relationships": [
+    {
+      "container": "_rels/.rels",
+      "id": "rId1",
+      "mode": null,
+      "target": "xl/workbook.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+    },
+    {
+      "container": "_rels/.rels",
+      "id": "rId2",
+      "mode": null,
+      "target": "docProps/core.xml",
+      "type": "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties"
+    },
+    {
+      "container": "_rels/.rels",
+      "id": "rId3",
+      "mode": null,
+      "target": "docProps/app.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId1",
+      "mode": null,
+      "target": "worksheets/sheet1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId2",
+      "mode": null,
+      "target": "theme/theme1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId3",
+      "mode": null,
+      "target": "styles.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId4",
+      "mode": null,
+      "target": "sharedStrings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
+    }
+  ],
+  "unexpected": [
+    "xl/_rels/workbook.xml.rels",
+    "xl/sharedStrings.xml",
+    "xl/theme/theme1.xml"
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "byte_count": 9503,
+  "content_types": [
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.extended-properties+xml",
+      "PartName": "/docProps/app.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+      "PartName": "/xl/sharedStrings.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+      "PartName": "/xl/workbook.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+      "PartName": "/xl/styles.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+      "PartName": "/xl/worksheets/sheet1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.theme+xml",
+      "PartName": "/xl/theme/theme1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-package.core-properties+xml",
+      "PartName": "/docProps/core.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-package.relationships+xml",
+      "Extension": "rels",
+      "tag": "Default"
+    },
+    {
+      "ContentType": "application/xml",
+      "Extension": "xml",
+      "tag": "Default"
+    }
+  ],
+  "part_names": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "docProps/app.xml",
+    "docProps/core.xml",
+    "xl/_rels/workbook.xml.rels",
+    "xl/sharedStrings.xml",
+    "xl/styles.xml",
+    "xl/theme/theme1.xml",
+    "xl/workbook.xml",
+    "xl/worksheets/sheet1.xml"
+  ],
+  "parts": {
+    "[Content_Types].xml": "bfa02ea1994b73dca866ea3b6596340fe00063d19eab5957c7d8e6a5fa10599a",
+    "_rels/.rels": "73e5a29f48d5ab979eeda062493bc7e679265c1344ef936978b8becec5549497",
+    "docProps/app.xml": "9a6063955adfd2735cdd6afb44f109b8fc80abe7f3a5f37db1db06b24eeee605",
+    "docProps/core.xml": "fac3992bfffdc4aec5f9329ddebd9e28ae36050b3dca6b748f3e6585b5196375",
+    "xl/_rels/workbook.xml.rels": "353383fbe90f202be596bdf0a86439c704d7024f4f8c19ebc9d06b42a341dba1",
+    "xl/sharedStrings.xml": "f923c58b589a870bd6e412193f50464f0a9a1d46ff7c627154b4642d26468fcf",
+    "xl/styles.xml": "3c9dd248ce9e76191da615dd7246e88458047e4f37d7bf52c8252f5cd152edd3",
+    "xl/theme/theme1.xml": "975b832574b3f4c678b86c6fcb1d076f7aebedc1dd8be0720794f50615dd898e",
+    "xl/workbook.xml": "26b4285745f23334216f49656848dcb9ec17fb1c95ee84e01f56e91e7687b14a",
+    "xl/worksheets/sheet1.xml": "8ea136e0c3a899c2d7ca49ca5344907ac21a3445ddfc48966421f97713237ada"
+  },
+  "path": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W/attempt-2/treatment.xlsx",
+  "relationships": [
+    {
+      "container": "_rels/.rels",
+      "id": "rId1",
+      "mode": null,
+      "target": "xl/workbook.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+    },
+    {
+      "container": "_rels/.rels",
+      "id": "rId2",
+      "mode": null,
+      "target": "docProps/core.xml",
+      "type": "http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties"
+    },
+    {
+      "container": "_rels/.rels",
+      "id": "rId3",
+      "mode": null,
+      "target": "docProps/app.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId1",
+      "mode": null,
+      "target": "worksheets/sheet1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId2",
+      "mode": null,
+      "target": "theme/theme1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId3",
+      "mode": null,
+      "target": "styles.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "rId4",
+      "mode": null,
+      "target": "sharedStrings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
+    }
+  ],
+  "risks": [],
+  "sha256": "a71bd530e2ddb480d87d6b99e4078d9f6a5f4993fe3008a08f01631985d922e6",
+  "xml_errors": []
+}

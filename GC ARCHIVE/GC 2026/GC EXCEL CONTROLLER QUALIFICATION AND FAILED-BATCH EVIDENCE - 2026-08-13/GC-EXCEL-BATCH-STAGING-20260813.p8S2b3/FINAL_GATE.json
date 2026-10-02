@@ -1,0 +1,105 @@
+{
+  "active_source_preservation": "PASS",
+  "batch_workspace": "/Users/john-blattner/Documents/GC-EXCEL-BATCH-STAGING-20260813.p8S2b3",
+  "batch_workspace_retained": true,
+  "cohort_qualification": {
+    "C01": "FAILED — CONTROLLER QUALIFICATION",
+    "C02": "NOT PROCESSED — SYSTEMIC STOP",
+    "C03": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C04": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C05": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C06": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C07": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C08": "NOT PROCESSED — SYSTEMIC STOP",
+    "C09": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C10": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C13": "NOT PROCESSED — REPRESENTATIVE NOT RUN",
+    "C14": "NOT PROCESSED — REPRESENTATIVE NOT RUN"
+  },
+  "counts": {
+    "BLOCKED": 0,
+    "FAILED": 1,
+    "NOT PROCESSED": 40,
+    "PASS": 0
+  },
+  "excel_closed": true,
+  "lock_files": [],
+  "prior_failed_directory": {
+    "exists": true,
+    "inode": 67031766,
+    "mtime_ns": 1786647621395523924,
+    "path": "/Users/john-blattner/Documents/GC-C01-ORDER1-20260813.NCDFww"
+  },
+  "repository": {
+    "actions_run": {
+      "conclusion": "success",
+      "event": "push",
+      "headSha": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+      "status": "completed",
+      "url": "https://github.com/jblattnernyc/grand-chronology-private/actions/runs/31728610455"
+    },
+    "branch": "main",
+    "head": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "hook_executable": true,
+    "hook_mode": "100755",
+    "hook_object": "e8e5829f580504cd02cf25865fb989d9154e266b",
+    "hook_worktree_object": "e8e5829f580504cd02cf25865fb989d9154e266b",
+    "hooks_path": ".githooks",
+    "live_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "local_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "staged_diff_returncode": 0,
+    "status": ""
+  },
+  "repository_state": "CLEAN AT AUTHORIZED BASELINE",
+  "retries_used": 2,
+  "source_population": {
+    "active_count": 41,
+    "boundary": {
+      "archive": {
+        "count": 1629,
+        "digest": "93258c0ff8a5d8fa2d6ffbca2e3482a51c4e1b72d272fc56395e140f2cf2682f",
+        "exists": true,
+        "kind": "archive"
+      },
+      "public": {
+        "count": 335,
+        "digest": "9e810a5fcfa7eab9c1eb4c867727328ece63e5b1ef6f76010ae26fb183642925",
+        "exists": true,
+        "kind": "public"
+      },
+      "transcripts": {
+        "count": 446,
+        "digest": "2488ef638e89ae3dc45ab795192d2dcd83b703e7617942fdde056f6f44d7a8d2",
+        "exists": true,
+        "kind": "transcripts"
+      }
+    },
+    "preserved_count": 4,
+    "repository": {
+      "actions_run": {
+        "conclusion": "success",
+        "event": "push",
+        "headSha": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+        "status": "completed",
+        "url": "https://github.com/jblattnernyc/grand-chronology-private/actions/runs/31728610455"
+      },
+      "branch": "main",
+      "head": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+      "hook_executable": true,
+      "hook_mode": "100755",
+      "hook_object": "e8e5829f580504cd02cf25865fb989d9154e266b",
+      "hook_worktree_object": "e8e5829f580504cd02cf25865fb989d9154e266b",
+      "hooks_path": ".githooks",
+      "live_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+      "local_origin_main": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+      "staged_diff_returncode": 0,
+      "status": ""
+    },
+    "time": "2026-08-13T20:50:17+00:00"
+  },
+  "temporary_xattr_names_observed": [
+    "com.apple.provenance",
+    "com.apple.quarantine"
+  ],
+  "time": "2026-08-13T20:50:14+00:00"
+}

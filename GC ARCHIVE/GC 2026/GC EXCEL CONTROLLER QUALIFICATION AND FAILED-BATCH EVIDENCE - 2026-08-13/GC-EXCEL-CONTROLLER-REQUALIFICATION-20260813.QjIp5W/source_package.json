@@ -1,0 +1,96 @@
+{
+  "byte_count": 5571,
+  "content_types": [
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sharedStrings+xml",
+      "PartName": "/xl/sharedStrings.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml",
+      "Extension": "xml",
+      "tag": "Default"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml",
+      "PartName": "/xl/styles.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml",
+      "PartName": "/xl/worksheets/sheet1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-officedocument.theme+xml",
+      "PartName": "/xl/theme/theme1.xml",
+      "tag": "Override"
+    },
+    {
+      "ContentType": "application/vnd.openxmlformats-package.relationships+xml",
+      "Extension": "rels",
+      "tag": "Default"
+    }
+  ],
+  "part_names": [
+    "[Content_Types].xml",
+    "_rels/.rels",
+    "xl/_rels/workbook.xml.rels",
+    "xl/sharedStrings.xml",
+    "xl/styles.xml",
+    "xl/theme/theme1.xml",
+    "xl/workbook.xml",
+    "xl/worksheets/sheet1.xml"
+  ],
+  "parts": {
+    "[Content_Types].xml": "3075df9f387d734283477155c9d4b0d9512b92c7e13b8e93ee95d72f235e5326",
+    "_rels/.rels": "4efc95d88707e2620f1a42f4e436cf8f7d63097430fc13c2f441bc3b1b2f41b2",
+    "xl/_rels/workbook.xml.rels": "5059e6da14b86c99da5880f1c5d3830ad1bd791b2f3fb4dccbbbdb2df1064d9d",
+    "xl/sharedStrings.xml": "e4e9025165257a481efc2c7e9276d6cbddf9b10427bdc384876a6dac1b1285a1",
+    "xl/styles.xml": "1f357a3e06ab22590c36f42589cd3e45f35cccf230866d41bc2f82a850834fda",
+    "xl/theme/theme1.xml": "a10d8bc1e4ef4e1570460ba5e3af30fc79e8ee0f365b3709e681cee3ad8ab8ec",
+    "xl/workbook.xml": "8ac396744f08e8ddd25c4a4d6a19b30b9bbbc6cacf11ca0f13f078f28118aa67",
+    "xl/worksheets/sheet1.xml": "f3fe2ca0e16d5f8fc109ed7840df982957b452d9a81603a05e516a59007c8e05"
+  },
+  "path": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W/source_reference_UNOPENED.xlsx",
+  "relationships": [
+    {
+      "container": "_rels/.rels",
+      "id": "R9f1b4d2cff8a4c03",
+      "mode": null,
+      "target": "/xl/workbook.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "R1e77a6af883546dc",
+      "mode": null,
+      "target": "/xl/worksheets/sheet1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "R2ca3d1a764f841b9",
+      "mode": null,
+      "target": "/xl/sharedStrings.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/sharedStrings"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "R74bb799b4f15419c",
+      "mode": null,
+      "target": "/xl/theme/theme1.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme"
+    },
+    {
+      "container": "xl/_rels/workbook.xml.rels",
+      "id": "Rd261fc8c247c4fc2",
+      "mode": null,
+      "target": "/xl/styles.xml",
+      "type": "http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles"
+    }
+  ],
+  "risks": [],
+  "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982",
+  "xml_errors": []
+}

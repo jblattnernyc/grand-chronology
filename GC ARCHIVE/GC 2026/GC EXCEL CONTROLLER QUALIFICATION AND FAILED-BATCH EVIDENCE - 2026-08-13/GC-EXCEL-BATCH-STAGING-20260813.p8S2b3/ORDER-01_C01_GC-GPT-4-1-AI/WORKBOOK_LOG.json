@@ -1,0 +1,14 @@
+{
+  "cohort": "C01",
+  "completed": "2026-08-13T20:45:05+00:00",
+  "events": [],
+  "failure": {
+    "message": "Non-retryable or exhausted Excel automation failure: {'kind': 'applescript', 'code': -27010, 'stdout': '', 'stderr': '/Users/john-blattner/Documents/GC-EXCEL-BATCH-STAGING-20260813.p8S2b3/excel_save.applescript:6821:6878: execution error: GC_EXCEL_CONTROLLER|-27010|Malformed width specification (-27010)\\n'}",
+    "time": "2026-08-13T20:45:05+00:00",
+    "type": "CampaignStop"
+  },
+  "order": 1,
+  "source": "GC TEXT FILES/GC GPT-4.1/GC AI/GC GPT-4.1 AI.xlsx",
+  "started": "2026-08-13T20:44:50+00:00",
+  "status": "FAILED"
+}

@@ -1,0 +1,7 @@
+COMMAND=["osascript", "/Users/john-blattner/Documents/GC-EXCEL-BATCH-STAGING-20260813.p8S2b3/excel_save.applescript", "treatment_topic_only", "/Users/john-blattner/Documents/GC-EXCEL-BATCH-STAGING-20260813.p8S2b3/ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-3/treatment.xlsx", "A=30.0,B=11.6640625,C=28.33203125,D=30.0,E=43.33203125", "A3:E10", "A3:A10", "A1:E1", "A2:E2"]
+RETURN_CODE=1
+STDOUT_BEGIN
+STDOUT_END
+STDERR_BEGIN
+/Users/john-blattner/Documents/GC-EXCEL-BATCH-STAGING-20260813.p8S2b3/excel_save.applescript:8752:8835: execution error: GC_EXCEL_CONTROLLER|-1728|PHASE=EXACTLY_ONE_SAVE|The object you are trying to access does not exist (-1728)
+STDERR_END

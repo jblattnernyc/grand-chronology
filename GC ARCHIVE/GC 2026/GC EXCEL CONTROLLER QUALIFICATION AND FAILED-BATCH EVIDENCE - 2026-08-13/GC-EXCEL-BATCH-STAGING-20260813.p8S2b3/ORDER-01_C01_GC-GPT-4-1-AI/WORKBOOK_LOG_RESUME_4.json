@@ -1,0 +1,14 @@
+{
+  "cohort": "C01",
+  "completed": "2026-08-13T20:48:59+00:00",
+  "events": [],
+  "failure": {
+    "message": "Non-retryable or exhausted Excel automation failure: {'kind': 'applescript', 'code': -1728, 'stdout': '', 'stderr': '/Users/john-blattner/Documents/GC-EXCEL-BATCH-STAGING-20260813.p8S2b3/excel_save.applescript:8752:8835: execution error: GC_EXCEL_CONTROLLER|-1728|PHASE=EXACTLY_ONE_SAVE|The object you are trying to access does not exist (-1728)\\n'}",
+    "time": "2026-08-13T20:48:59+00:00",
+    "type": "CampaignStop"
+  },
+  "order": 1,
+  "source": "GC TEXT FILES/GC GPT-4.1/GC AI/GC GPT-4.1 AI.xlsx",
+  "started": "2026-08-13T20:48:45+00:00",
+  "status": "FAILED"
+}

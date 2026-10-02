@@ -1,0 +1,73 @@
+{
+  "active_source": {
+    "byte_count": 5571,
+    "git_object": "4c7699b6be2732c0521958bb95efb42a23a72bce",
+    "path": "GC TEXT FILES/GC GPT-4.1/GC AI/GC GPT-4.1 AI.xlsx",
+    "preserved": true,
+    "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "byte_count": 9507,
+      "diagnosis_code": "NATIVE_WIDTH_TRANSLATION_MISMATCH",
+      "native_width_points": {
+        "A": 185.0,
+        "B": 75.0,
+        "C": 175.0,
+        "D": 185.0,
+        "E": 265.0
+      },
+      "path": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W/attempt-1/treatment.xlsx",
+      "save_count": 1,
+      "sha256": "e70710c828113ea51845081ddf543db9974feb44cf692ea62a8f5e664a58a9c1",
+      "status": "FAILED"
+    },
+    {
+      "attempt": 2,
+      "byte_count": 9503,
+      "native_width_points": {
+        "A": 180.0,
+        "B": 70.0,
+        "C": 170.0,
+        "D": 180.0,
+        "E": 260.0
+      },
+      "path": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W/attempt-2/treatment.xlsx",
+      "save_count": 1,
+      "sha256": "a71bd530e2ddb480d87d6b99e4078d9f6a5f4993fe3008a08f01631985d922e6",
+      "status": "PASS"
+    }
+  ],
+  "authorized_git_baseline": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+  "campaign": "ORDER-1 CONTROLLER REQUALIFICATION",
+  "counts": {
+    "blocked": 0,
+    "failed": 0,
+    "passed": 1,
+    "unprocessed_within_authorized_population": 0
+  },
+  "final_status": "PASS — STOPPED BEFORE ORDER 2",
+  "github_actions_run": {
+    "conclusion": "success",
+    "event": "push",
+    "head_sha": "631310ee4609bbcf93ad1a757cf87e194cb5d470",
+    "run_id": "31728610455",
+    "status": "completed"
+  },
+  "order_2_processed": false,
+  "repository_modified": false,
+  "retries_used": 1,
+  "source_reference": {
+    "byte_count": 5571,
+    "path": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W/source_reference_UNOPENED.xlsx",
+    "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982"
+  },
+  "validation": {
+    "native_property": "PASS",
+    "package": "PASS",
+    "semantic": "PASS",
+    "visual": "PASS"
+  },
+  "workspace": "/Users/john-blattner/Documents/GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W"
+}

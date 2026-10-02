@@ -1,0 +1,580 @@
+{
+  "recorded_at": "2026-10-02T23:19:12.961582+00:00",
+  "status": "PASS",
+  "members": {
+    "GC-EXCEL-BATCH-STAGING-20260813.p8S2b3": {
+      "BATCH_SUMMARY.md": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 6548,
+        "sha256": "3ccc5416551769a48ccc2468625e95888e5313c9ca96f6fd43c2e7c5eda41b0a",
+        "mtime_ns": "1786654217345499038"
+      },
+      "CLOSEOUT.md": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 19088,
+        "sha256": "2840249d313778a60cad5c08d467212fc4131286b5567fec280d907bd81ce04f",
+        "mtime_ns": "1790983152660906315"
+      },
+      "FINAL_GATE.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 3688,
+        "sha256": "bbbb9d9fbf3ce803dc4bcd27be6f79942c65d2fd1ab60d2d8fc0561dcff8377b",
+        "mtime_ns": "1786654217217317342"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI": {
+        "mode": 448,
+        "flags": 0,
+        "type": "directory"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/WORKBOOK_LOG.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 641,
+        "sha256": "6bb283f7fa385e33f8b1bc0922944a4bdccedc6e7596dc3196ddc3cffe784ded",
+        "mtime_ns": "1786653905220436096"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/WORKBOOK_LOG_RESUME_3.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 659,
+        "sha256": "2df79f8b6966a5b69f2ed225ae4d2584fa70102110377cca558f8dd03d5eeca9",
+        "mtime_ns": "1786653979061912775"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/WORKBOOK_LOG_RESUME_4.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 682,
+        "sha256": "466c64f4cac84339736bfc7fc79259517eca2e6989c34a61a19ab3b03c12e6ad",
+        "mtime_ns": "1786654139401576042"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts": {
+        "mode": 493,
+        "flags": 0,
+        "type": "directory"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-1": {
+        "mode": 493,
+        "flags": 0,
+        "type": "directory"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-1/excel_treatment.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 621,
+        "sha256": "6cc08f57628db20fe601c94d12382b5890cade65e1b53e20eac77f1ad3d85f30",
+        "mtime_ns": "1786653904891618490"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-1/treatment.xlsx": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 5571,
+        "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982",
+        "mtime_ns": "1786653891064397811"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-2": {
+        "mode": 493,
+        "flags": 0,
+        "type": "directory"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-2/excel_treatment.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 640,
+        "sha256": "6685015797b29e771ecb7b58cb71cb08c7018c7c5681876b77c7b1d51debec89",
+        "mtime_ns": "1786653978663182497"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-2/treatment.xlsx": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 5571,
+        "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982",
+        "mtime_ns": "1786653964733071327"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-3": {
+        "mode": 493,
+        "flags": 0,
+        "type": "directory"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-3/excel_treatment.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 663,
+        "sha256": "18581afab1abae6eab43698b26c2b7f629ec40ebbf5284fd1d10a233e39be31d",
+        "mtime_ns": "1786654139063841819"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/attempts/attempt-3/treatment.xlsx": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 5571,
+        "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982",
+        "mtime_ns": "1786654125881790161"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/evidence": {
+        "mode": 493,
+        "flags": 0,
+        "type": "directory"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/evidence/source_package.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 3580,
+        "sha256": "978bb03a7ac8a2587d993d8f7d7c3d04d43c5515869bbb38ae66a5adc8781f24",
+        "mtime_ns": "1786653890795985698"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/evidence/source_semantic.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 215223,
+        "sha256": "8e602f3c4bd43dd4a220061319c4c7f20e6180bc542cee93b45dd5fe01c53d81",
+        "mtime_ns": "1786653890799228668"
+      },
+      "ORDER-01_C01_GC-GPT-4-1-AI/source_reference_UNOPENED.xlsx": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 5571,
+        "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982",
+        "mtime_ns": "1786653857288399219"
+      },
+      "PREFLIGHT.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 2772,
+        "sha256": "983721239743d7956603bd09a6758eb84888f263e032da55a5b7845840064c45",
+        "mtime_ns": "1786653845764459304"
+      },
+      "addin_probe.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 574,
+        "sha256": "d3f0b95add8a71afe2636e4dc1d1e2aaa9a6ce26445820d1555552b31fcf9de9",
+        "mtime_ns": "1786652763165950775"
+      },
+      "batch_manifest.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 98765,
+        "sha256": "cafb70e8a42911bb639cf4c13651fd7be86f63a36308abb185b6a0b3fdb55cca",
+        "mtime_ns": "1786654217346512398"
+      },
+      "campaign.py": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 70310,
+        "sha256": "119787e7ff47fb49f431d89118661633e96e39f16b64766fe6b560065465f6dd",
+        "mtime_ns": "1786654206484191894"
+      },
+      "campaign_state.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 10946710,
+        "sha256": "628c3d05fbd1568a9133560d2aabacae790a43ef2273f933eef7f5502c8cac42",
+        "mtime_ns": "1786654217343410730"
+      },
+      "excel_readback.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 9060,
+        "sha256": "e11c33d174224d4f6f43ef9634bd5533f885921b4780f71351924af62be500ac",
+        "mtime_ns": "1786653224375036716"
+      },
+      "excel_save.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 8875,
+        "sha256": "ffcd6479e77c92a0fcdf080f4f51342bc7bff3ce035abf14d9cb4ae37a62de37",
+        "mtime_ns": "1786654119061810493"
+      },
+      "ui_probe.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 1570,
+        "sha256": "63257c6dee6d797929dbd3045f453a2b074c6749d2cf2c9c1f08a7cdd8d5225d",
+        "mtime_ns": "1786652966067945080"
+      },
+      "workbook_status.csv": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 9907,
+        "sha256": "37b7a7a5a11d6e6e69fd9c3d23e4e63aeec728e95abd7c6192f586ec6a60d2f8",
+        "mtime_ns": "1786654217345262527"
+      }
+    },
+    "GC-EXCEL-CONTROLLER-REQUALIFICATION-20260813.QjIp5W": {
+      "CAMPAIGN_MANIFEST.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 2335,
+        "sha256": "6ed9b2d7d13966c435be55d3c1aa392ea208b4db9d7e6d9c131f9257d154386f",
+        "mtime_ns": "1786655761311419385"
+      },
+      "FINAL_GATE.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 2273,
+        "sha256": "d83790ae13ba13f3044a930776e2b0007036e8bee7c24e1e822901d14b213814",
+        "mtime_ns": "1786655673017321348"
+      },
+      "POST_EVIDENCE_FINAL_CONFIRMATION.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 967,
+        "sha256": "4e519e504eac3d81f18915bc0cd23437ccfce5c2c99ae42a67bfff05fd657754",
+        "mtime_ns": "1786655795768207311"
+      },
+      "REQUALIFICATION_SUMMARY.md": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 1584,
+        "sha256": "7b0f9f9a4cddb8a9b8810cbf2f24532cd7025adbaf465764cdabf702d37766a0",
+        "mtime_ns": "1786655770446193933"
+      },
+      "TEMPORARY_METADATA_OBSERVATIONS.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 2161,
+        "sha256": "9dae132c5a87aa22caea63a41b8c95de0f4e5bb6c6b26b7adda538c646a7ca95",
+        "mtime_ns": "1786655761311178883"
+      },
+      "WORKBOOK_STATUS.csv": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 1026,
+        "sha256": "1994ee35c91d3eeb5e82930d71bc7f07d30a2baedd5c9da1d1ae8ee278daa150",
+        "mtime_ns": "1786655761310847520"
+      },
+      "attempt-1": {
+        "mode": 493,
+        "flags": 0,
+        "type": "directory"
+      },
+      "attempt-1/excel_readback_failure_diagnostic.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 1331,
+        "sha256": "3f3cb8aab9e12833fdb54283486a64b32f46b40b3a38c9b58b3c14345bdd9299",
+        "mtime_ns": "1786655341830965518"
+      },
+      "attempt-1/excel_treatment.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 361,
+        "sha256": "2869d177b37d1da9509d5dd397303aa51ac656e1115d29f30c39d966f71364fb",
+        "mtime_ns": "1786655034493586744"
+      },
+      "attempt-1/native_readback_failure_diagnostic.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 959,
+        "sha256": "8f3fe6b4c53798c828d3c3f719c537928edeadedd8d70524e377023955798255",
+        "mtime_ns": "1786655341831290483"
+      },
+      "attempt-1/native_visual.png": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 189190,
+        "sha256": "efdf88e3d4b959b0485fcbf0e9548d77b9539105176d8801a4bcb94e1151fdb6",
+        "mtime_ns": "1786655296374727725"
+      },
+      "attempt-1/package_comparison.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 5888,
+        "sha256": "4257de626933ee494ef95a566c1138ce1f5cf28fe490fdcda4285455b7b2aea7",
+        "mtime_ns": "1786655035726878643"
+      },
+      "attempt-1/semantic_comparison.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 327316,
+        "sha256": "0e1d38512888ce47c09f8887fac073d97c088850d050ae31daeb2ba444f83ba6",
+        "mtime_ns": "1786655035731479645"
+      },
+      "attempt-1/treatment.xlsx": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 9507,
+        "sha256": "e70710c828113ea51845081ddf543db9974feb44cf692ea62a8f5e664a58a9c1",
+        "mtime_ns": "1786655033885952472"
+      },
+      "attempt-1/treatment_package.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 4590,
+        "sha256": "4ea055e3532464fbc739b571d77ee15e0fa07273477f6ff6a8024040707340df",
+        "mtime_ns": "1786655035721678256"
+      },
+      "attempt-1/treatment_semantic.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 196546,
+        "sha256": "7619b2f003c65656453790e09eee54b9409a14b5b9346dc56a632169224cc6eb",
+        "mtime_ns": "1786655035724795341"
+      },
+      "attempt-2": {
+        "mode": 493,
+        "flags": 0,
+        "type": "directory"
+      },
+      "attempt-2/excel_readback.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 996,
+        "sha256": "e2c3b0035ba0c9c06d026c0d8da9ec980db6e5bc11745719efeeb97e38cebe42",
+        "mtime_ns": "1786655634734986213"
+      },
+      "attempt-2/excel_treatment.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 361,
+        "sha256": "c0b1fa3e4fa8c0f707afa83deddf993679d363644083d4724d15f3cdd82dbf5b",
+        "mtime_ns": "1786655623875018596"
+      },
+      "attempt-2/native_readback.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 1671,
+        "sha256": "d1551ac19df0dcc7fa389c6eb68848d6ed682fb4f4975f65b0803a1a0e91daf3",
+        "mtime_ns": "1786655635741035007"
+      },
+      "attempt-2/native_visual.png": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 189461,
+        "sha256": "062c8e1b5bdcac6b90f15cca9a118e24c1c130ae470702bd19ade8653c529e41",
+        "mtime_ns": "1786655634169081449"
+      },
+      "attempt-2/package_comparison_detailed.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 877,
+        "sha256": "f4dbf8e46e783fa4c3e9cfc1862719b0f3c29295b222003aeff84f2653351cd5",
+        "mtime_ns": "1786655625117558756"
+      },
+      "attempt-2/package_comparison_initial_classifier.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 5888,
+        "sha256": "4257de626933ee494ef95a566c1138ce1f5cf28fe490fdcda4285455b7b2aea7",
+        "mtime_ns": "1786655625112564920"
+      },
+      "attempt-2/semantic_comparison_detailed.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 1003,
+        "sha256": "e1a6a4b93e844fef9850a21d82425dff8c7bfbdb28cb77295561d553523aaf9c",
+        "mtime_ns": "1786655625117821383"
+      },
+      "attempt-2/semantic_comparison_initial_classifier.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 326755,
+        "sha256": "1a267ee1a7c8c25d79ce7030cac21f41b2dae5a24109b9fc1762c544e44694e1",
+        "mtime_ns": "1786655625117223978"
+      },
+      "attempt-2/treatment.xlsx": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 9503,
+        "sha256": "a71bd530e2ddb480d87d6b99e4078d9f6a5f4993fe3008a08f01631985d922e6",
+        "mtime_ns": "1786655623249640464"
+      },
+      "attempt-2/treatment_package.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 4590,
+        "sha256": "a130ccc65b64af0495c5cb2729149f761d18b099de33480f2a60e6333f411bf4",
+        "mtime_ns": "1786655625101961135"
+      },
+      "attempt-2/treatment_semantic.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 196540,
+        "sha256": "856ff6d9352f65fb48bd98cce0a49ac755ed022c31e6d6c58a1e2717892405c1",
+        "mtime_ns": "1786655625104977062"
+      },
+      "excel_environment_probe.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 2054,
+        "sha256": "8376c8ef13402ed17462b0033a2addf20e31a4a3ed4f1691b43ab4bea05d47dc",
+        "mtime_ns": "1786654754617657184"
+      },
+      "excel_environment_probe.log": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 144,
+        "sha256": "dd8882b73fc3f448a860d94c15666ed80d03450e5bdd34da77a3bbef678b4a02",
+        "mtime_ns": "1786655019537307262"
+      },
+      "excel_environment_probe.scpt": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 9508,
+        "sha256": "87f66051d3fa2c7b38444840728872ca8c7c0e615c93ea9659e06d1027ca33b6",
+        "mtime_ns": "1786655006684290717"
+      },
+      "excel_readback.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 6633,
+        "sha256": "9f83474485b004873d8f4a4c2a31e490d527e20462e6ab530e1942650e00a85f",
+        "mtime_ns": "1786654769511674642"
+      },
+      "excel_readback.scpt": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 33390,
+        "sha256": "260d5db727f6cd6cb4509fa1d02b491c7053152aa5a3459394cf7eb05a146885",
+        "mtime_ns": "1786655296961254119"
+      },
+      "excel_treatment.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 6269,
+        "sha256": "9aae1eeb3fb877adf5f582c6c47decc30ad6e6d72ae195ba2139de48ee6d3369",
+        "mtime_ns": "1786654754617961168"
+      },
+      "excel_treatment.scpt": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 26204,
+        "sha256": "1763d1d30480888664db712c924e69d516cc8edf8fade7ee33578be370283dff",
+        "mtime_ns": "1786655006772596542"
+      },
+      "excel_treatment_retry2.applescript": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 6297,
+        "sha256": "e6b4a775dd2d0d3340df0aba596a7c698846044cb9af1e17c9edae5b4d50a3b4",
+        "mtime_ns": "1786655430386359453"
+      },
+      "excel_treatment_retry2.scpt": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 29626,
+        "sha256": "68bdc0ebf68fe4a44bbed025ea0dadbc412ae588c9b31683d2e06d9b8fbb21b4",
+        "mtime_ns": "1786655623871910810"
+      },
+      "requalify.py": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 36060,
+        "sha256": "772328d532c1748d89bc2fb856d483e9d74d42d3ee8b668313c4f32d9f1ef3be",
+        "mtime_ns": "1786654989519925832"
+      },
+      "retry_order1.py": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 26797,
+        "sha256": "233237c95dbfdc37d05c6f35548bbd7b5af2fc3fa44a05fae38cc61fda4b79dd",
+        "mtime_ns": "1786655586064422369"
+      },
+      "source_package.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 3546,
+        "sha256": "72a54095befaee1d30eb982af7a326d3b7d14d688fd67de61e878aa339a86394",
+        "mtime_ns": "1786655020945656299"
+      },
+      "source_reference_UNOPENED.xlsx": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 5571,
+        "sha256": "c9fc40f46ac0512f31cf81480365c8ecd32d3af6204382542e95fefc10afb982",
+        "mtime_ns": "1786655020761098623"
+      },
+      "source_semantic.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 192641,
+        "sha256": "80a85e9ae32694bb027b9fdd361531e8cd1a27b6e217e2d53c056f0e3df663d6",
+        "mtime_ns": "1786655020948587819"
+      },
+      "state.json": {
+        "mode": 420,
+        "flags": 64,
+        "type": "file",
+        "bytes": 283148,
+        "sha256": "67a546ce0a279c7811e6f649fe2f162bb3af48222282e104daf5241fbc71b43c",
+        "mtime_ns": "1786655673021908521"
+      }
+    }
+  },
+  "file_count": 65,
+  "original_evidence_files": 64,
+  "excluded": [
+    "GC-EXCEL-BATCH-STAGING-20260813.p8S2b3/.DS_Store"
+  ],
+  "runner_recovery_unchanged_entries": 2834,
+  "deleted_folders": [
+    "/Users/john-blattner/Documents/GC-C01-ORDER1-20260813.NCDFww",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY RECOVERY COPIES"
+  ]
+}

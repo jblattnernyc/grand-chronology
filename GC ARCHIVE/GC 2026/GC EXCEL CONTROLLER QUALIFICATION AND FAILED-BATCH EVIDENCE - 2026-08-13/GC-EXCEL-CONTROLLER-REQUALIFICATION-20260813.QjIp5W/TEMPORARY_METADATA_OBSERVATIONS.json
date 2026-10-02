@@ -1,0 +1,55 @@
+{
+  "allowed_capture_only_attributes": [
+    "com.apple.decmpfs",
+    "com.apple.lastuseddate#PS",
+    "com.apple.provenance",
+    "com.apple.quarantine"
+  ],
+  "artifacts": {
+    "attempt_1_treatment": {
+      "after_copy": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTdlMzEyZDs7"
+      },
+      "after_excel_save": {
+        "com.apple.lastuseddate#PS": "NjF+agAAAABGcC0KAAAAAA==",
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTdlMzEzOTtNaWNyb3NvZnQgRXhjZWw7"
+      },
+      "after_no_save_diagnostic_and_final_capture": {
+        "com.apple.lastuseddate#PS": "OjJ+agAAAAC9YrEbAAAAAA==",
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDA4MzswMDAwMDAwMDs7"
+      }
+    },
+    "attempt_2_treatment": {
+      "after_copy": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTdlMzM3NTs7"
+      },
+      "after_excel_save": {
+        "com.apple.lastuseddate#PS": "gzN+agAAAACWNqknAAAAAA==",
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTdlMzM4NztNaWNyb3NvZnQgRXhjZWw7"
+      },
+      "after_native_validation": {
+        "com.apple.lastuseddate#PS": "jDN+agAAAACXi6YUAAAAAA==",
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTdlMzM4NztNaWNyb3NvZnQgRXhjZWw7"
+      },
+      "final_capture": {
+        "com.apple.lastuseddate#PS": "jDN+agAAAACXi6YUAAAAAA==",
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDA4MTswMDAwMDAwMDs7"
+      }
+    },
+    "source_reference_unopened": {
+      "after_copy_and_final_capture": {
+        "com.apple.provenance": "AQIAgB7PLMtd8pg=",
+        "com.apple.quarantine": "MDI4Mzs2YTdlMzEyYzs7"
+      }
+    }
+  },
+  "observations": "All observed temporary-copy changes are confined to the authorized capture-only attribute set. No unexpected temporary extended attribute was found. No attribute was repaired, normalized, removed, restored, or copied to an active workbook.",
+  "unexpected_temporary_attributes": []
+}
