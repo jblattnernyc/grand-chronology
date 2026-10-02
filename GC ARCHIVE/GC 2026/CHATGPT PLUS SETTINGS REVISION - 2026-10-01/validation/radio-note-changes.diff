@@ -1,0 +1,242 @@
+--- before-visual-feedback/GC APPS/GC RUNNER/gc_runner.py
++++ after-visual-feedback/GC APPS/GC RUNNER/gc_runner.py
+@@ -607,7 +607,11 @@
+             step = -1 if event.delta > 0 else 1
+         self.left_canvas.yview_scroll(step, "units")
+ 
+-    def _on_left_configure(self, _event) -> None:
++    def _on_left_configure(self, event) -> None:
++        note_width = max(1, event.width - 20)  # Match the frame's ten-pixel padding.
++        for note in self.explanatory_notes:
++            if int(note.cget("wraplength")) != note_width:
++                note.configure(wraplength=note_width)
+         self.left_canvas.configure(scrollregion=self.left_canvas.bbox("all"))
+ 
+     def _on_left_canvas_configure(self, event) -> None:
+@@ -615,6 +619,7 @@
+ 
+     # ---- Left pane (Session details) -----------------------------------------
+     def _build_left(self) -> None:
++        self.explanatory_notes = []
+         ttk.Label(self.left, text="Session Details", font=("TkDefaultFont", 13, "bold")).grid(row=0, column=0, sticky="w")
+ 
+         r = 1
+@@ -624,32 +629,23 @@
+ 
+         self.title_var = tk.StringVar(value=self.state_data.conversation_title)
+         self._field(self.left, r, "Conversation Title [appears in brackets]", self.title_var)
+-        ttk.Label(self.left, text="If left blank, the TOPIC uppercased will be used inside [ ].",
+-                  foreground="#64748b", wraplength=360, justify="left").grid(row=r+1, column=0, sticky="w", pady=(2, 6))
++        self._explanatory_note(r + 1, "If left blank, the TOPIC uppercased will be used inside [ ].")
+         r += 2
+ 
+         # AI-generated Title (used in #35 metadata directly under the [TOPIC OF CONVERSATION] header)
+         self.ai_title_var = tk.StringVar(value=getattr(self.state_data, "ai_generated_title", ""))
+         self._field(self.left, r, "AI-Generated Title (for #35)", self.ai_title_var)
+-        ttk.Label(self.left, text="This will go inside the quotes on the AI-GENERATED TITLE line in #35.",
+-                  foreground="#64748b", wraplength=360, justify="left").grid(row=r+1, column=0, sticky="w", pady=(2, 6))
++        self._explanatory_note(r + 1, "This will go inside the quotes on the AI-GENERATED TITLE line in #35.")
+         r += 2
+ 
+         self.conversation_id_var = tk.StringVar(value=getattr(self.state_data, "conversation_id", ""))
+         self._field(self.left, r, "Conversation ID (full ChatGPT UUID)", self.conversation_id_var)
+-        self.conversation_id_status_lbl = ttk.Label(
+-            self.left,
+-            foreground="#64748b",
+-            wraplength=360,
+-            justify="left",
+-        )
+-        self.conversation_id_status_lbl.grid(row=r+1, column=0, sticky="w", pady=(2, 6))
++        self.conversation_id_status_lbl = self._explanatory_note(r + 1, "")
+         self._update_conversation_id_status()
+         r += 2
+ 
+         self.assistant_var = tk.StringVar(value=ASSISTANT_NAME)
+-        self.assistant_entry = self._field(self.left, r, "Assistant", self.assistant_var)
+-        self.assistant_entry.configure(state="readonly")
++        self._radio_group(self.left, r, "Assistant", self.assistant_var, [(ASSISTANT_NAME, ASSISTANT_NAME)], per_row=1)
+         r += 1
+ 
+         self.dev_var = tk.StringVar(value=DEVELOPER_NAME)
+@@ -658,8 +654,9 @@
+         row2.grid(row=r, column=0, sticky="ew")
+         row2.columnconfigure(0, weight=1)
+         row2.columnconfigure(1, weight=1)
+-        self.developer_entry = self._field(row2, 0, "Developer", self.dev_var, col=0)
+-        self.developer_entry.configure(state="readonly")
++        developer_frame = ttk.Frame(row2)
++        developer_frame.grid(row=0, column=0, sticky="ew", padx=(0, 6))
++        self._radio_group(developer_frame, 0, "Developer", self.dev_var, [(DEVELOPER_NAME, DEVELOPER_NAME)], per_row=1)
+         self._field(row2, 0, "User", self.user_var, col=1)
+         r += 1
+ 
+@@ -781,9 +778,7 @@
+         ttk.Button(row3, text="Hard reset", command=self.hard_reset).grid(row=0, column=1)
+         r += 1
+ 
+-        ttk.Label(self.left,
+-                  text="Complete #35 title and Conversation ID; Copy generates its timestamp and summary request.",
+-                  foreground="#64748b", wraplength=360, justify="left").grid(row=r, column=0, sticky="w", pady=(8, 0))
++        self._explanatory_note(r, "Before copying Prompt #35, enter the AI-generated title and Conversation ID. Copy adds the timestamp and requests a conversation summary.", pady=(8, 0))
+ 
+         # Bind changes
+         self.topic_var.trace_add("write", lambda *_: self.on_details_changed())
+@@ -817,6 +812,12 @@
+         self._on_nickname_mode()
+         self._on_occupation_mode()
+         self._on_more_about_mode()
++
++    def _explanatory_note(self, row, text, *, pady=(2, 6)) -> ttk.Label:
++        note = ttk.Label(self.left, text=text, foreground="#64748b", wraplength=360, justify="left")
++        note.grid(row=row, column=0, sticky="ew", pady=pady)
++        self.explanatory_notes.append(note)
++        return note
+ 
+     def _field(self, parent, row, label, var, col=0) -> ttk.Entry:
+         """Builds a labeled Entry bound to a StringVar.
+--- before-visual-feedback/GC APPS/GC RUNNER/test_gc_runner.py
++++ after-visual-feedback/GC APPS/GC RUNNER/test_gc_runner.py
+@@ -654,6 +654,25 @@
+ 
+ @unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in Tk GUI test with isolated state")
+ class RunnerSettingsGuiTests(unittest.TestCase):
++    def assert_fixed_identity_radios(self, app):
++        def descendants(widget):
++            return [item for child in widget.winfo_children() for item in [child, *descendants(child)]]
++        widgets = descendants(app.left)
++        for var, value in ((app.assistant_var, "ChatGPT"), (app.dev_var, "OpenAI")):
++            radios = [w for w in widgets if isinstance(w, gc_runner.ttk.Radiobutton)
++                      and str(w.cget("variable")) == str(var)]
++            self.assertEqual(len(radios), 1)
++            radio = radios[0]
++            self.assertEqual(str(radio.cget("text")), value)
++            self.assertEqual(str(radio.cget("value")), value)
++            self.assertTrue(radio.instate(["selected"]))
++            radio.invoke()
++            radio.invoke()
++            self.assertTrue(radio.instate(["selected"]))
++            self.assertEqual(var.get(), value)
++            self.assertFalse(any(isinstance(w, gc_runner.ttk.Entry)
++                                 and str(w.cget("textvariable")) == str(var) for w in widgets))
++
+     def test_fixed_identity_survives_application_restart(self):
+         with tempfile.TemporaryDirectory() as directory:
+             path = Path(directory) / "synthetic-state.json"
+@@ -665,10 +684,7 @@
+                     app = gc_runner.App()
+                     try:
+                         app.update_idletasks()
+-                        self.assertEqual(app.assistant_entry.get(), "ChatGPT")
+-                        self.assertEqual(app.developer_entry.get(), "OpenAI")
+-                        self.assertTrue(app.assistant_entry.instate(["readonly"]))
+-                        self.assertTrue(app.developer_entry.instate(["readonly"]))
++                        self.assert_fixed_identity_radios(app)
+                         if iteration:
+                             self.assertEqual(app.topic_var.get(), "Synthetic topic")
+                             self.assertEqual(app.user_var.get(), "Synthetic User")
+@@ -698,11 +714,16 @@
+                     self.assertEqual(app.intelligence_level_var.get(), "Unlisted effort")
+                     self.assertEqual(app.assistant_var.get(), "ChatGPT")
+                     self.assertEqual(app.dev_var.get(), "OpenAI")
+-                    for entry, value in ((app.assistant_entry, "ChatGPT"), (app.developer_entry, "OpenAI")):
+-                        self.assertTrue(entry.instate(["readonly"]))
+-                        entry.delete(0, "end")
+-                        entry.insert(0, "Replacement")
+-                        self.assertEqual(entry.get(), value)
++                    self.assert_fixed_identity_radios(app)
++                    for width in (950, 1400, 1100):
++                        app.geometry(f"{width}x900")
++                        app.update()
++                        app.update_idletasks()
++                        note_width = app.left.winfo_width() - 20
++                        for note in app.explanatory_notes:
++                            self.assertEqual(int(note.cget("wraplength")), note_width)
++                            self.assertEqual(note.winfo_width(), note_width)
++                            self.assertEqual(str(note.cget("justify")), "left")
+                     for name in ("appearance_var", "contrast_var", "pet_var", "higher_intelligence_var", "enable_dictation_var"):
+                         self.assertFalse(hasattr(app, name))
+                     self.assertNotIn("adv_canvas", app.advanced_vars)
+--- before-visual-feedback/GC APPS/GC RUNNER/README.md
++++ after-visual-feedback/GC APPS/GC RUNNER/README.md
+@@ -49,7 +49,7 @@
+ 
+ The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
+ 
+-Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
++Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+--- before-visual-feedback/GC APPS/GC RUNNER/USER_GUIDE.md
++++ after-visual-feedback/GC APPS/GC RUNNER/USER_GUIDE.md
+@@ -29,13 +29,13 @@
+   - A blank field produces a clear nonfinal placeholder; a malformed nonempty value is shown as invalid and blocks copying or completing Prompt #35.
+ 
+ - **Assistant / Developer / User**
+-  - Assistant is fixed to ChatGPT; Developer is fixed to OpenAI. Both remain visible and cannot be edited. User remains editable.
++  - Assistant is fixed to ChatGPT; Developer is fixed to OpenAI. Each has one preselected radio option and no editable identity text field. User remains editable.
+ 
+ - **MODEL / THINKING EFFORT**: radio selections after the shared Developer/User row and before SETTINGS.
+ 
+ The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
+ 
+-Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
++Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+--- before-visual-feedback/GC APPS/GC RUNNER/CHANGELOG.md
++++ after-visual-feedback/GC APPS/GC RUNNER/CHANGELOG.md
+@@ -12,15 +12,17 @@
+ 
+ ### Changed
+ 
+-- Keep Assistant and Developer visible in their existing positions as read-only ChatGPT and OpenAI values. Prompt #35 enforces both identities independently of saved state; the selected model remains in parentheses and on the separate MODEL line.
++- Keep Assistant and Developer visible in their existing positions as single-option, preselected ChatGPT and OpenAI radio buttons. Prompt #35 enforces both identities independently of saved state; the selected model remains in parentheses and on the separate MODEL line.
+ - Remove Enable Dictation from the active General controls and future Prompt #35 output. October 1 evidence places it on the excluded Voice settings page. Retain the separate CHATGPT VOICE toggle under Additional ChatGPT Settings.
+ - Preserve the accepted radio buttons, None/Custom editors, layout, presets, canonical prompts, and copy-time timestamp behavior. Codex instructions and reference photos remain outside the standard form; More about you remains supported.
+ 
++- Following owner visual feedback, use one preselected radio option for each fixed identity. Explanatory notes fill the available left-panel width and wrap on resize. The closing note now reads: "Before copying Prompt #35, enter the AI-generated title and Conversation ID. Copy adds the timestamp and requests a conversation summary."
++
+ ### Compatibility and validation
+ 
+ - Preserve saved assistant_name, developer_name, and enable_dictation strings exactly as inactive data, including through unrelated edits and Reset progress. Hard reset retains its deliberate full-reset behavior.
+ - Update the prospective canonical metadata schema and current documentation; preserve historical records and the separate Draft Runner 3.1.0-based behavior.
+-- Add synthetic identity, dictation-retirement, save/reload, read-only-widget, and three-generation metadata interoperability coverage. Synchronize source release metadata to 3.2.0 and bundle identifier com.johnblattner.grandchronology.v3_2 without building a bundle.
++- Add synthetic identity, dictation-retirement, save/reload, single-option-radio, and three-generation metadata interoperability coverage. Synchronize source release metadata to 3.2.0 and bundle identifier com.johnblattner.grandchronology.v3_2 without building a bundle.
+ 
+ ## [3.1.0] - 2026-09-26
+ 
+--- before-visual-feedback/GC_GUIDELINES.md
++++ after-visual-feedback/GC_GUIDELINES.md
+@@ -318,7 +318,7 @@
+ 
+ The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
+ 
+-Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
++Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+--- before-visual-feedback/README.md
++++ after-visual-feedback/README.md
+@@ -70,7 +70,7 @@
+ 
+ The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
+ 
+-Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
++Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+--- before-visual-feedback/USER_GUIDE.md
++++ after-visual-feedback/USER_GUIDE.md
+@@ -233,7 +233,7 @@
+ 
+ The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
+ 
+-Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
++Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.

@@ -89,7 +89,7 @@ class RunnerPromptTests(unittest.TestCase):
         self.assertNotIn("ACCENT COLOR: DEFAULT", block)
         self.assertNotIn("ICON COLOR:", block)
         self.assertNotIn("HIGHER INTELLIGENCE: ON", block)
-        self.assertIn("ENABLE DICTATION: OFF", block)
+        self.assertNotIn("ENABLE DICTATION:", block)
         self.assertNotIn("INTELLIGENCE", block)
         self.assertIn("MODEL: GPT-5.6 Sol", block)
         self.assertIn("THINKING EFFORT: HIGH", block)
@@ -320,7 +320,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
     def test_prompt_35_current_field_order(self):
         lines = gc_runner.build_q35_block(gc_runner.RunnerState()).splitlines()
         self.assertEqual(lines[lines.index("GENERAL") + 1:lines.index("PERSONALIZATION")],
-                         ["LANGUAGE: ENGLISH", "ENABLE DICTATION: OFF", ""])
+                         ["LANGUAGE: ENGLISH", ""])
         expected = ["PERSONALIZATION", "", "CHATGPT MEMORY", "ENABLE MEMORY: OFF", "",
                     "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS: NONE", "NICKNAME: NONE",
                     "OCCUPATION: NONE", "MORE ABOUT YOU: NONE", "", "WRITING",
@@ -496,6 +496,34 @@ class RunnerStatePersistenceTests(unittest.TestCase):
 
 
 class SettingsRevisionTests(unittest.TestCase):
+    def test_fixed_identities_and_retired_dictation_preserve_saved_values(self):
+        for legacy in ("", "Synthetic legacy value", "on", "OFF", "Unknown setting"):
+            with self.subTest(legacy=legacy), tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "state.json"
+                original = {"assistant_name": legacy, "developer_name": legacy,
+                            "enable_dictation": legacy, "user_name": "Synthetic Researcher",
+                            "unknown_key": {"retained": True}}
+                path.write_text(json.dumps(original))
+                before = path.read_bytes()
+                state = gc_runner.RunnerState.load(path)
+                self.assertEqual(path.read_bytes(), before)
+                for model, _ in gc_runner.ASSISTANT_MODEL_OPTIONS:
+                    state.assistant_model = model
+                    state.topic = "the Big Bang"
+                    block = gc_runner.build_q35_block(state)
+                    self.assertIn(f"ASSISTANT: ChatGPT ({model})", block)
+                    self.assertIn(f"MODEL: {model}", block)
+                    self.assertIn("DEVELOPER: OpenAI", block)
+                    self.assertIn("USER: Synthetic Researcher", block)
+                    self.assertIn("GENERAL\nLANGUAGE: ENGLISH\n\nPERSONALIZATION", block)
+                    self.assertNotIn("ENABLE DICTATION:", block)
+                    self.assertIn("CHATGPT VOICE: OFF", block)
+                    state.save(path)
+                    saved = json.loads(path.read_text())
+                    for key, value in original.items():
+                        self.assertEqual(saved[key], value)
+                    state = gc_runner.RunnerState.load(path)
+
     def test_all_retired_and_unknown_values_survive_two_saves(self):
         original = {"assistant_model": "Unlisted Model / revision B", "intelligence_level": "Extended Thinking",
                     "language": "Français", "appearance": "CUSTOM", "contrast": "73",
@@ -608,7 +636,8 @@ class SettingsRevisionTests(unittest.TestCase):
         timestamp = "TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?"
         revised = gc_runner.build_q35_block(state, timestamp_line=timestamp)
         old = revised[:revised.index("MODEL:")] + "SETTINGS\n\nGENERAL\nAPPEARANCE: SYSTEM\nCONTRAST: SYSTEM\nACCENT COLOR: DEFAULT\nLANGUAGE: ENGLISH (US)\nHIGHER INTELLIGENCE: ON\nENABLE DICTATION: OFF\n\nINTELLIGENCE\nMODEL: GPT-5.6 Sol\nLEVEL: HIGH\n\nPERSONALIZATION\nBASE STYLE AND TONE: DEFAULT\n\nCHARACTERISTICS\nWARM: DEFAULT\nENTHUSIASTIC: DEFAULT\nHEADERS & LISTS: DEFAULT\nEMOJI: DEFAULT\nFAST ANSWERS: OFF\nSUGGESTED PROMPTS: OFF\n\nCUSTOM INSTRUCTIONS: NONE\n\nPET: DEFAULT\n\nABOUT YOU\nNICKNAME: NONE\nOCCUPATION: NONE\nMORE ABOUT YOU: NONE\n\nMEMORY\nENABLE MEMORY: OFF\n\nWRITING\nREFERENCE MY WRITING STYLE: OFF\n\nRECORD MODE\nREFERENCE RECORD HISTORY: OFF\n\nADVANCED\nWEB SEARCH: OFF\nCANVAS: OFF\nCHATGPT VOICE: OFF\nLIBRARY SEARCH: OFF\nCONNECTOR SEARCH: OFF\n\n" + timestamp
-        for name, block in (("old", old), ("revised", revised)):
+        previous = revised.replace("LANGUAGE: ENGLISH\n", "LANGUAGE: ENGLISH\nENABLE DICTATION: OFF\n", 1)
+        for name, block in (("old", old), ("3.1.0", previous), ("revised", revised)):
             with self.subTest(schema=name):
                 messages = []
                 for prompt in gc_runner.build_questions(state)[:34] + [block]:
@@ -625,10 +654,90 @@ class SettingsRevisionTests(unittest.TestCase):
 
 @unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in Tk GUI test with isolated state")
 class RunnerSettingsGuiTests(unittest.TestCase):
+    def test_completed_button_color_preserves_geometry_and_progress(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic-state.json"
+            with patch.object(gc_runner, "STATE_PATH", path):
+                app = gc_runner.App()
+                try:
+                    app.update()
+                    theme = gc_runner.ttk.Style(app).theme_use()
+                    geometry = [(b.winfo_x(), b.winfo_y(), b.winfo_width(), b.winfo_height())
+                                for b in app.grid_buttons]
+                    app.mark_asked_next()
+                    app.update()
+                    self.assertEqual(app.grid_buttons[0].cget("text"), "1 ✓")
+                    self.assertEqual(app.grid_buttons[0].cget("style"), "GCAsked.TButton")
+                    self.assertEqual(app.grid_buttons[1].cget("style"), "TButton")
+                    self.assertEqual(geometry, [(b.winfo_x(), b.winfo_y(), b.winfo_width(), b.winfo_height())
+                                                for b in app.grid_buttons])
+                    app.grid_buttons[0].invoke()
+                    self.assertEqual(app.state_data.current_index, 0)
+                    self.assertTrue(app.state_data.asked[0])
+                    self.assertTrue(gc_runner.RunnerState.load(path).asked[0])
+                    app.state_data = gc_runner.RunnerState.load(path)
+                    app.render_grid()
+                    self.assertEqual(app.grid_buttons[0].cget("style"), "GCAsked.TButton")
+                    app.reset_progress()
+                    app.update()
+                    self.assertTrue(all(b.cget("style") == "TButton" for b in app.grid_buttons))
+                    self.assertEqual(theme, gc_runner.ttk.Style(app).theme_use())
+                    self.assertEqual(geometry, [(b.winfo_x(), b.winfo_y(), b.winfo_width(), b.winfo_height())
+                                                for b in app.grid_buttons])
+                finally:
+                    app._cancel_scheduled_save()
+                    app.destroy()
+
+    def assert_fixed_identity_radios(self, app):
+        def descendants(widget):
+            return [item for child in widget.winfo_children() for item in [child, *descendants(child)]]
+        widgets = descendants(app.left)
+        for var, value in ((app.assistant_var, "ChatGPT"), (app.dev_var, "OpenAI")):
+            radios = [w for w in widgets if isinstance(w, gc_runner.ttk.Radiobutton)
+                      and str(w.cget("variable")) == str(var)]
+            self.assertEqual(len(radios), 1)
+            radio = radios[0]
+            self.assertEqual(str(radio.cget("text")), value)
+            self.assertEqual(str(radio.cget("value")), value)
+            self.assertTrue(radio.instate(["selected"]))
+            radio.invoke()
+            radio.invoke()
+            self.assertTrue(radio.instate(["selected"]))
+            self.assertEqual(var.get(), value)
+            self.assertFalse(any(isinstance(w, gc_runner.ttk.Entry)
+                                 and str(w.cget("textvariable")) == str(var) for w in widgets))
+
+    def test_fixed_identity_survives_application_restart(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic-state.json"
+            legacy = {"assistant_name": "Earlier assistant", "developer_name": "Earlier developer",
+                      "enable_dictation": "Unrecognized legacy value"}
+            path.write_text(json.dumps(legacy))
+            with patch.object(gc_runner, "STATE_PATH", path):
+                for iteration in range(2):
+                    app = gc_runner.App()
+                    try:
+                        app.update_idletasks()
+                        self.assert_fixed_identity_radios(app)
+                        if iteration:
+                            self.assertEqual(app.topic_var.get(), "Synthetic topic")
+                            self.assertEqual(app.user_var.get(), "Synthetic User")
+                        app.topic_var.set("Synthetic topic")
+                        app.user_var.set("Synthetic User")
+                        app._save_now()
+                        saved = json.loads(path.read_text())
+                        for key, value in legacy.items():
+                            self.assertEqual(saved[key], value)
+                    finally:
+                        app._cancel_scheduled_save()
+                        app.destroy()
+
     def test_radio_layout_copy_reset_and_restart(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "synthetic-state.json"
             original = {"assistant_model": "Unlisted model", "intelligence_level": "Unlisted effort",
+                        "assistant_name": "Synthetic legacy assistant", "developer_name": "Synthetic legacy developer",
+                        "enable_dictation": "on",
                         "adv_canvas": "ON", "appearance": "Custom appearance", "unknown_key": "Synthetic retained value"}
             path.write_text(json.dumps(original))
             with patch.object(gc_runner, "STATE_PATH", path):
@@ -637,7 +746,19 @@ class RunnerSettingsGuiTests(unittest.TestCase):
                     app.update_idletasks()
                     self.assertEqual(app.model_var.get(), "Unlisted model")
                     self.assertEqual(app.intelligence_level_var.get(), "Unlisted effort")
-                    for name in ("appearance_var", "contrast_var", "pet_var", "higher_intelligence_var"):
+                    self.assertEqual(app.assistant_var.get(), "ChatGPT")
+                    self.assertEqual(app.dev_var.get(), "OpenAI")
+                    self.assert_fixed_identity_radios(app)
+                    for width in (950, 1400, 1100):
+                        app.geometry(f"{width}x900")
+                        app.update()
+                        app.update_idletasks()
+                        note_width = app.left.winfo_width() - 20
+                        for note in app.explanatory_notes:
+                            self.assertEqual(int(note.cget("wraplength")), note_width)
+                            self.assertEqual(note.winfo_width(), note_width)
+                            self.assertEqual(str(note.cget("justify")), "left")
+                    for name in ("appearance_var", "contrast_var", "pet_var", "higher_intelligence_var", "enable_dictation_var"):
                         self.assertFalse(hasattr(app, name))
                     self.assertNotIn("adv_canvas", app.advanced_vars)
                     def descendants(widget):
@@ -648,10 +769,11 @@ class RunnerSettingsGuiTests(unittest.TestCase):
                     labels = [str(w.cget("text")) for w in widgets if isinstance(w, gc_runner.ttk.Label)]
                     self.assertNotIn("Session profile", labels)
                     self.assertNotIn("INTELLIGENCE", labels)
+                    self.assertNotIn("ENABLE DICTATION", labels)
                     expected = ["Session Details", "Topic (x)", "Conversation Title [appears in brackets]",
                                 "AI-Generated Title (for #35)", "Conversation ID (full ChatGPT UUID)",
                                 "Assistant", "Developer", "User", "MODEL", "THINKING EFFORT", "SETTINGS",
-                                "GENERAL", "LANGUAGE", "ENABLE DICTATION", "PERSONALIZATION", "CHATGPT MEMORY",
+                                "GENERAL", "LANGUAGE", "PERSONALIZATION", "CHATGPT MEMORY",
                                 "ENABLE MEMORY", "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS",
                                 "NICKNAME", "OCCUPATION", "MORE ABOUT YOU", "WRITING", "REFERENCE MY WRITING STYLE",
                                 "CHATGPT CHARACTERISTICS", "BASE STYLE AND TONE", "WARMTH", "ENTHUSIASM",
@@ -691,6 +813,9 @@ class RunnerSettingsGuiTests(unittest.TestCase):
                         app.copy_current()
                         self.assertIn("THINKING EFFORT: HIGH", copied.call_args.args[0])
                         self.assertIn("Second line", copied.call_args.args[0])
+                        self.assertIn("ASSISTANT: ChatGPT (GPT-5.6 Sol)", copied.call_args.args[0])
+                        self.assertIn("DEVELOPER: OpenAI", copied.call_args.args[0])
+                        self.assertNotIn("ENABLE DICTATION:", copied.call_args.args[0])
                     app.reset_progress()
                     self.assertEqual(app.model_var.get(), "GPT-5.6 Sol")
                     app._save_now()
@@ -698,10 +823,25 @@ class RunnerSettingsGuiTests(unittest.TestCase):
                     self.assertEqual(saved["adv_canvas"], "ON")
                     self.assertEqual(saved["appearance"], "Custom appearance")
                     self.assertEqual(saved["unknown_key"], original["unknown_key"])
+                    for key in ("assistant_name", "developer_name", "enable_dictation"):
+                        self.assertEqual(saved[key], original[key])
                     self.assertNotIn("TIMESTAMP:", path.read_text())
                     restored = gc_runner.RunnerState.load(path)
                     self.assertEqual(restored.intelligence_level, "HIGH")
+                    app.state_data = restored
+                    app._sync_ui_from_state()
+                    self.assertEqual(app.assistant_var.get(), "ChatGPT")
+                    self.assertEqual(app.dev_var.get(), "OpenAI")
+                    app.on_details_changed()
+                    app._save_now()
+                    for key in ("assistant_name", "developer_name", "enable_dictation"):
+                        self.assertEqual(json.loads(path.read_text())[key], original[key])
                     app.hard_reset()
+                    self.assertEqual(app.assistant_var.get(), "ChatGPT")
+                    self.assertEqual(app.dev_var.get(), "OpenAI")
+                    self.assertEqual(app.state_data.assistant_name, "ChatGPT")
+                    self.assertEqual(app.state_data.developer_name, "OpenAI")
+                    self.assertEqual(app.state_data.enable_dictation, "OFF")
                     self.assertEqual(app.model_var.get(), gc_runner.DEFAULT_ASSISTANT_MODEL)
                     self.assertEqual(app.custom_instr_text.get("1.0", "end-1c"), "")
                     self.assertEqual(app.state_data.extra_state, {})

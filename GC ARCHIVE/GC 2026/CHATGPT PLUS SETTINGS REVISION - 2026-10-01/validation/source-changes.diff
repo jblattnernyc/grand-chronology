@@ -1,0 +1,626 @@
+--- before/GC APPS/GC RUNNER/gc_runner.py
++++ after/GC APPS/GC RUNNER/gc_runner.py
+@@ -18,8 +18,10 @@
+ from tkinter import ttk, messagebox
+ 
+ APP_TITLE = "Grand Chronology Runner"
+-APP_VERSION = "3.1.0"
++APP_VERSION = "3.2.0"
+ APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
++ASSISTANT_NAME = "ChatGPT"
++DEVELOPER_NAME = "OpenAI"
+ STATE_PATH = Path.home() / ".grand_chronology_state.json"
+ DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
+ DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
+@@ -155,7 +157,7 @@
+ 
+ ENUM_FIELDS = {
+     **{key: TOGGLE_OPTIONS for key in (
+-        "enable_dictation", "enable_memory", "reference_my_writing_style", "fast_answers",
++        "enable_memory", "reference_my_writing_style", "fast_answers",
+         "suggested_prompts", "record_history", *[key for key, _ in SEARCH_VOICE_FIELDS],
+     )},
+     "base_style_tone": BASE_STYLE_OPTIONS,
+@@ -172,18 +174,19 @@
+     ai_generated_title: str = ""
+     conversation_id: str = ""
+     topic: str = ""
+-    assistant_name: str = "ChatGPT"
++    # Legacy identities remain saved data; current UI/output use fixed constants.
++    assistant_name: str = ASSISTANT_NAME
+     assistant_model: str = DEFAULT_ASSISTANT_MODEL
+     # Keep the legacy key for saved-state compatibility; UI/output use Thinking effort.
+     intelligence_level: str = DEFAULT_INTELLIGENCE_LEVEL
+-    developer_name: str = "OpenAI"
++    developer_name: str = DEVELOPER_NAME
+     user_name: str = "John Blattner"
+     appearance: str = DEFAULT_APPEARANCE
+     contrast: str = DEFAULT_CONTRAST
+     accent_color: str = DEFAULT_ACCENT_COLOR
+     language: str = "English"
+     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
+-    enable_dictation: str = DEFAULT_ENABLE_DICTATION
++    enable_dictation: str = DEFAULT_ENABLE_DICTATION  # Retired; preserve without normalization.
+     base_style_tone: str = "DEFAULT"
+     warm: str = "DEFAULT"
+     enthusiastic: str = "DEFAULT"
+@@ -399,12 +402,7 @@
+     assistant_model = normalize_assistant_model(state.assistant_model)
+     assistant_model_metadata = format_assistant_model_metadata(assistant_model)
+     intelligence_level = normalize_intelligence_level(state.intelligence_level)
+-    assistant_text = (
+-        f"{state.assistant_name} ({assistant_model_metadata})"
+-        if (state.assistant_name and assistant_model_metadata)
+-        else (state.assistant_name or "AI Name (Model Name)")
+-    )
+-    developer_text = state.developer_name or "Name of organization behind AI model"
++    assistant_text = f"{ASSISTANT_NAME} ({assistant_model_metadata})" if assistant_model_metadata else ASSISTANT_NAME
+     user_text = state.user_name or "User Name"
+ 
+     conversation_id = getattr(state, "conversation_id", "")
+@@ -420,7 +418,7 @@
+         "",
+         f"ASSISTANT: {assistant_text}",
+         "",
+-        f"DEVELOPER: {developer_text}",
++        f"DEVELOPER: {DEVELOPER_NAME}",
+         "",
+         f"USER: {user_text}",
+         "",
+@@ -430,7 +428,7 @@
+         f"MODEL: {assistant_model_metadata}",
+         f"THINKING EFFORT: {intelligence_level}", "",
+         "SETTINGS", "", "GENERAL",
+-        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", f"ENABLE DICTATION: {format_setting(state.enable_dictation, ENUM_FIELDS['enable_dictation'])}", "",
++        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", "",
+         "PERSONALIZATION", "", "CHATGPT MEMORY", f"ENABLE MEMORY: {format_setting(state.enable_memory, ENUM_FIELDS['enable_memory'])}", "",
+         "CUSTOM INSTRUCTIONS",
+     ])
+@@ -649,17 +647,19 @@
+         self._update_conversation_id_status()
+         r += 2
+ 
+-        self.assistant_var = tk.StringVar(value=self.state_data.assistant_name)
+-        self._field(self.left, r, "Assistant", self.assistant_var)
+-        r += 1
+-
+-        self.dev_var = tk.StringVar(value=self.state_data.developer_name)
++        self.assistant_var = tk.StringVar(value=ASSISTANT_NAME)
++        self.assistant_entry = self._field(self.left, r, "Assistant", self.assistant_var)
++        self.assistant_entry.configure(state="readonly")
++        r += 1
++
++        self.dev_var = tk.StringVar(value=DEVELOPER_NAME)
+         self.user_var = tk.StringVar(value=self.state_data.user_name)
+         row2 = ttk.Frame(self.left)
+         row2.grid(row=r, column=0, sticky="ew")
+         row2.columnconfigure(0, weight=1)
+         row2.columnconfigure(1, weight=1)
+-        self._field(row2, 0, "Developer", self.dev_var, col=0)
++        self.developer_entry = self._field(row2, 0, "Developer", self.dev_var, col=0)
++        self.developer_entry.configure(state="readonly")
+         self._field(row2, 0, "User", self.user_var, col=1)
+         r += 1
+ 
+@@ -679,10 +679,6 @@
+ 
+         self.language_var = tk.StringVar(value=self.state_data.language)
+         self._radio_group(self.left, r, "LANGUAGE", self.language_var, LANGUAGE_OPTIONS, per_row=2)
+-        r += 1
+-
+-        self.enable_dictation_var = tk.StringVar(value=self.state_data.enable_dictation)
+-        self._radio_group(self.left, r, "ENABLE DICTATION", self.enable_dictation_var, TOGGLE_OPTIONS, per_row=2)
+         r += 1
+ 
+         self._section_header(self.left, r, "PERSONALIZATION")
+@@ -794,13 +790,10 @@
+         self.title_var.trace_add("write", lambda *_: self.on_details_changed())
+         getattr(self, "ai_title_var", tk.StringVar()).trace_add("write", lambda *_: self.on_details_changed())
+         self.conversation_id_var.trace_add("write", lambda *_: self._on_conversation_id_changed())
+-        self.assistant_var.trace_add("write", lambda *_: self.on_details_changed())
+         self.model_var.trace_add("write", lambda *_: self.on_details_changed())
+         self.intelligence_level_var.trace_add("write", lambda *_: self.on_details_changed())
+-        self.dev_var.trace_add("write", lambda *_: self.on_details_changed())
+         self.user_var.trace_add("write", lambda *_: self.on_details_changed())
+         self.language_var.trace_add("write", lambda *_: self.on_details_changed())
+-        self.enable_dictation_var.trace_add("write", lambda *_: self.on_details_changed())
+         self.base_style_var.trace_add("write", lambda *_: self.on_details_changed())
+         self.warm_var.trace_add("write", lambda *_: self.on_details_changed())
+         self.enthusiastic_var.trace_add("write", lambda *_: self.on_details_changed())
+@@ -1067,13 +1060,10 @@
+         s.conversation_title = self.title_var.get()
+         s.ai_generated_title = getattr(self, 'ai_title_var', tk.StringVar()).get()
+         s.conversation_id = self.conversation_id_var.get()
+-        s.assistant_name = self.assistant_var.get()
+         s.assistant_model = self.model_var.get()
+         s.intelligence_level = self.intelligence_level_var.get()
+-        s.developer_name = self.dev_var.get()
+         s.user_name = self.user_var.get()
+         s.language = self.language_var.get()
+-        s.enable_dictation = self.enable_dictation_var.get()
+         s.base_style_tone = self.base_style_var.get()
+         s.warm = self.warm_var.get()
+         s.enthusiastic = self.enthusiastic_var.get()
+@@ -1175,13 +1165,12 @@
+             self.title_var.set(s.conversation_title)
+             self.ai_title_var.set(s.ai_generated_title)
+             self.conversation_id_var.set(s.conversation_id)
+-            self.assistant_var.set(s.assistant_name)
++            self.assistant_var.set(ASSISTANT_NAME)
+             self.model_var.set(normalize_assistant_model(s.assistant_model))
+             self.intelligence_level_var.set(normalize_intelligence_level(s.intelligence_level))
+-            self.dev_var.set(s.developer_name)
++            self.dev_var.set(DEVELOPER_NAME)
+             self.user_var.set(s.user_name)
+             self.language_var.set(s.language)
+-            self.enable_dictation_var.set(s.enable_dictation)
+             self.base_style_var.set(s.base_style_tone)
+             self.warm_var.set(s.warm)
+             self.enthusiastic_var.set(s.enthusiastic)
+--- before/GC APPS/GC RUNNER/test_gc_runner.py
++++ after/GC APPS/GC RUNNER/test_gc_runner.py
+@@ -89,7 +89,7 @@
+         self.assertNotIn("ACCENT COLOR: DEFAULT", block)
+         self.assertNotIn("ICON COLOR:", block)
+         self.assertNotIn("HIGHER INTELLIGENCE: ON", block)
+-        self.assertIn("ENABLE DICTATION: OFF", block)
++        self.assertNotIn("ENABLE DICTATION:", block)
+         self.assertNotIn("INTELLIGENCE", block)
+         self.assertIn("MODEL: GPT-5.6 Sol", block)
+         self.assertIn("THINKING EFFORT: HIGH", block)
+@@ -320,7 +320,7 @@
+     def test_prompt_35_current_field_order(self):
+         lines = gc_runner.build_q35_block(gc_runner.RunnerState()).splitlines()
+         self.assertEqual(lines[lines.index("GENERAL") + 1:lines.index("PERSONALIZATION")],
+-                         ["LANGUAGE: ENGLISH", "ENABLE DICTATION: OFF", ""])
++                         ["LANGUAGE: ENGLISH", ""])
+         expected = ["PERSONALIZATION", "", "CHATGPT MEMORY", "ENABLE MEMORY: OFF", "",
+                     "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS: NONE", "NICKNAME: NONE",
+                     "OCCUPATION: NONE", "MORE ABOUT YOU: NONE", "", "WRITING",
+@@ -496,6 +496,34 @@
+ 
+ 
+ class SettingsRevisionTests(unittest.TestCase):
++    def test_fixed_identities_and_retired_dictation_preserve_saved_values(self):
++        for legacy in ("", "Synthetic legacy value", "on", "OFF", "Unknown setting"):
++            with self.subTest(legacy=legacy), tempfile.TemporaryDirectory() as directory:
++                path = Path(directory) / "state.json"
++                original = {"assistant_name": legacy, "developer_name": legacy,
++                            "enable_dictation": legacy, "user_name": "Synthetic Researcher",
++                            "unknown_key": {"retained": True}}
++                path.write_text(json.dumps(original))
++                before = path.read_bytes()
++                state = gc_runner.RunnerState.load(path)
++                self.assertEqual(path.read_bytes(), before)
++                for model, _ in gc_runner.ASSISTANT_MODEL_OPTIONS:
++                    state.assistant_model = model
++                    state.topic = "the Big Bang"
++                    block = gc_runner.build_q35_block(state)
++                    self.assertIn(f"ASSISTANT: ChatGPT ({model})", block)
++                    self.assertIn(f"MODEL: {model}", block)
++                    self.assertIn("DEVELOPER: OpenAI", block)
++                    self.assertIn("USER: Synthetic Researcher", block)
++                    self.assertIn("GENERAL\nLANGUAGE: ENGLISH\n\nPERSONALIZATION", block)
++                    self.assertNotIn("ENABLE DICTATION:", block)
++                    self.assertIn("CHATGPT VOICE: OFF", block)
++                    state.save(path)
++                    saved = json.loads(path.read_text())
++                    for key, value in original.items():
++                        self.assertEqual(saved[key], value)
++                    state = gc_runner.RunnerState.load(path)
++
+     def test_all_retired_and_unknown_values_survive_two_saves(self):
+         original = {"assistant_model": "Unlisted Model / revision B", "intelligence_level": "Extended Thinking",
+                     "language": "Français", "appearance": "CUSTOM", "contrast": "73",
+@@ -608,7 +636,8 @@
+         timestamp = "TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?"
+         revised = gc_runner.build_q35_block(state, timestamp_line=timestamp)
+         old = revised[:revised.index("MODEL:")] + "SETTINGS\n\nGENERAL\nAPPEARANCE: SYSTEM\nCONTRAST: SYSTEM\nACCENT COLOR: DEFAULT\nLANGUAGE: ENGLISH (US)\nHIGHER INTELLIGENCE: ON\nENABLE DICTATION: OFF\n\nINTELLIGENCE\nMODEL: GPT-5.6 Sol\nLEVEL: HIGH\n\nPERSONALIZATION\nBASE STYLE AND TONE: DEFAULT\n\nCHARACTERISTICS\nWARM: DEFAULT\nENTHUSIASTIC: DEFAULT\nHEADERS & LISTS: DEFAULT\nEMOJI: DEFAULT\nFAST ANSWERS: OFF\nSUGGESTED PROMPTS: OFF\n\nCUSTOM INSTRUCTIONS: NONE\n\nPET: DEFAULT\n\nABOUT YOU\nNICKNAME: NONE\nOCCUPATION: NONE\nMORE ABOUT YOU: NONE\n\nMEMORY\nENABLE MEMORY: OFF\n\nWRITING\nREFERENCE MY WRITING STYLE: OFF\n\nRECORD MODE\nREFERENCE RECORD HISTORY: OFF\n\nADVANCED\nWEB SEARCH: OFF\nCANVAS: OFF\nCHATGPT VOICE: OFF\nLIBRARY SEARCH: OFF\nCONNECTOR SEARCH: OFF\n\n" + timestamp
+-        for name, block in (("old", old), ("revised", revised)):
++        previous = revised.replace("LANGUAGE: ENGLISH\n", "LANGUAGE: ENGLISH\nENABLE DICTATION: OFF\n", 1)
++        for name, block in (("old", old), ("3.1.0", previous), ("revised", revised)):
+             with self.subTest(schema=name):
+                 messages = []
+                 for prompt in gc_runner.build_questions(state)[:34] + [block]:
+@@ -625,10 +654,40 @@
+ 
+ @unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in Tk GUI test with isolated state")
+ class RunnerSettingsGuiTests(unittest.TestCase):
++    def test_fixed_identity_survives_application_restart(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "synthetic-state.json"
++            legacy = {"assistant_name": "Earlier assistant", "developer_name": "Earlier developer",
++                      "enable_dictation": "Unrecognized legacy value"}
++            path.write_text(json.dumps(legacy))
++            with patch.object(gc_runner, "STATE_PATH", path):
++                for iteration in range(2):
++                    app = gc_runner.App()
++                    try:
++                        app.update_idletasks()
++                        self.assertEqual(app.assistant_entry.get(), "ChatGPT")
++                        self.assertEqual(app.developer_entry.get(), "OpenAI")
++                        self.assertTrue(app.assistant_entry.instate(["readonly"]))
++                        self.assertTrue(app.developer_entry.instate(["readonly"]))
++                        if iteration:
++                            self.assertEqual(app.topic_var.get(), "Synthetic topic")
++                            self.assertEqual(app.user_var.get(), "Synthetic User")
++                        app.topic_var.set("Synthetic topic")
++                        app.user_var.set("Synthetic User")
++                        app._save_now()
++                        saved = json.loads(path.read_text())
++                        for key, value in legacy.items():
++                            self.assertEqual(saved[key], value)
++                    finally:
++                        app._cancel_scheduled_save()
++                        app.destroy()
++
+     def test_radio_layout_copy_reset_and_restart(self):
+         with tempfile.TemporaryDirectory() as directory:
+             path = Path(directory) / "synthetic-state.json"
+             original = {"assistant_model": "Unlisted model", "intelligence_level": "Unlisted effort",
++                        "assistant_name": "Synthetic legacy assistant", "developer_name": "Synthetic legacy developer",
++                        "enable_dictation": "on",
+                         "adv_canvas": "ON", "appearance": "Custom appearance", "unknown_key": "Synthetic retained value"}
+             path.write_text(json.dumps(original))
+             with patch.object(gc_runner, "STATE_PATH", path):
+@@ -637,7 +696,14 @@
+                     app.update_idletasks()
+                     self.assertEqual(app.model_var.get(), "Unlisted model")
+                     self.assertEqual(app.intelligence_level_var.get(), "Unlisted effort")
+-                    for name in ("appearance_var", "contrast_var", "pet_var", "higher_intelligence_var"):
++                    self.assertEqual(app.assistant_var.get(), "ChatGPT")
++                    self.assertEqual(app.dev_var.get(), "OpenAI")
++                    for entry, value in ((app.assistant_entry, "ChatGPT"), (app.developer_entry, "OpenAI")):
++                        self.assertTrue(entry.instate(["readonly"]))
++                        entry.delete(0, "end")
++                        entry.insert(0, "Replacement")
++                        self.assertEqual(entry.get(), value)
++                    for name in ("appearance_var", "contrast_var", "pet_var", "higher_intelligence_var", "enable_dictation_var"):
+                         self.assertFalse(hasattr(app, name))
+                     self.assertNotIn("adv_canvas", app.advanced_vars)
+                     def descendants(widget):
+@@ -648,10 +714,11 @@
+                     labels = [str(w.cget("text")) for w in widgets if isinstance(w, gc_runner.ttk.Label)]
+                     self.assertNotIn("Session profile", labels)
+                     self.assertNotIn("INTELLIGENCE", labels)
++                    self.assertNotIn("ENABLE DICTATION", labels)
+                     expected = ["Session Details", "Topic (x)", "Conversation Title [appears in brackets]",
+                                 "AI-Generated Title (for #35)", "Conversation ID (full ChatGPT UUID)",
+                                 "Assistant", "Developer", "User", "MODEL", "THINKING EFFORT", "SETTINGS",
+-                                "GENERAL", "LANGUAGE", "ENABLE DICTATION", "PERSONALIZATION", "CHATGPT MEMORY",
++                                "GENERAL", "LANGUAGE", "PERSONALIZATION", "CHATGPT MEMORY",
+                                 "ENABLE MEMORY", "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS",
+                                 "NICKNAME", "OCCUPATION", "MORE ABOUT YOU", "WRITING", "REFERENCE MY WRITING STYLE",
+                                 "CHATGPT CHARACTERISTICS", "BASE STYLE AND TONE", "WARMTH", "ENTHUSIASM",
+@@ -691,6 +758,9 @@
+                         app.copy_current()
+                         self.assertIn("THINKING EFFORT: HIGH", copied.call_args.args[0])
+                         self.assertIn("Second line", copied.call_args.args[0])
++                        self.assertIn("ASSISTANT: ChatGPT (GPT-5.6 Sol)", copied.call_args.args[0])
++                        self.assertIn("DEVELOPER: OpenAI", copied.call_args.args[0])
++                        self.assertNotIn("ENABLE DICTATION:", copied.call_args.args[0])
+                     app.reset_progress()
+                     self.assertEqual(app.model_var.get(), "GPT-5.6 Sol")
+                     app._save_now()
+@@ -698,10 +768,25 @@
+                     self.assertEqual(saved["adv_canvas"], "ON")
+                     self.assertEqual(saved["appearance"], "Custom appearance")
+                     self.assertEqual(saved["unknown_key"], original["unknown_key"])
++                    for key in ("assistant_name", "developer_name", "enable_dictation"):
++                        self.assertEqual(saved[key], original[key])
+                     self.assertNotIn("TIMESTAMP:", path.read_text())
+                     restored = gc_runner.RunnerState.load(path)
+                     self.assertEqual(restored.intelligence_level, "HIGH")
++                    app.state_data = restored
++                    app._sync_ui_from_state()
++                    self.assertEqual(app.assistant_var.get(), "ChatGPT")
++                    self.assertEqual(app.dev_var.get(), "OpenAI")
++                    app.on_details_changed()
++                    app._save_now()
++                    for key in ("assistant_name", "developer_name", "enable_dictation"):
++                        self.assertEqual(json.loads(path.read_text())[key], original[key])
+                     app.hard_reset()
++                    self.assertEqual(app.assistant_var.get(), "ChatGPT")
++                    self.assertEqual(app.dev_var.get(), "OpenAI")
++                    self.assertEqual(app.state_data.assistant_name, "ChatGPT")
++                    self.assertEqual(app.state_data.developer_name, "OpenAI")
++                    self.assertEqual(app.state_data.enable_dictation, "OFF")
+                     self.assertEqual(app.model_var.get(), gc_runner.DEFAULT_ASSISTANT_MODEL)
+                     self.assertEqual(app.custom_instr_text.get("1.0", "end-1c"), "")
+                     self.assertEqual(app.state_data.extra_state, {})
+--- before/GC APPS/GC RUNNER/README.md
++++ after/GC APPS/GC RUNNER/README.md
+@@ -1,6 +1,6 @@
+-# Grand Chronology Runner (v3.1.0)
++# Grand Chronology Runner (v3.2.0)
+ 
+-Build and package the Grand Chronology Runner v3.1.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
++Build and package the Grand Chronology Runner v3.2.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
+ 
+ ## Prompt #35 timestamp workflow
+ 
+@@ -47,7 +47,9 @@
+ - Copy-time timestamps, Conversation ID validation, and the fixed 35-prompt sequence remain unchanged.
+ - State saving remains debounced and atomic; navigation, resets, and closing save immediately.
+ 
+-The owner-approved Runner `3.1.0` source revision (September 26, 2026) updates the standard ChatGPT Plus form using the September 25 account-interface evidence and the approved field selections. John Blattner accepted the Runner 3.1.0 source interface on September 26, 2026 after running gc_runner.py and supplying three review screenshots. The Runner 3.1.0 macOS bundle was built and validated on September 26, 2026, and the verified application was installed on September 27, 2026. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` contains these groups, in order:
++The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
++
++Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+@@ -55,9 +57,13 @@
+ 4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+ 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+ 
+-Runner 3.1.0 preserves the accepted 3.0.0 interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
++Runner 3.2.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+ 
+-All values are manually recorded. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
++Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported although it is outside the captured editor content. Screenshot selections do not replace saved selections or Runner presets.
++
++The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. This schema applies prospectively when using Runner 3.2.0; earlier session records remain unchanged. The private Draft Runner continues to follow Runner 3.1.0 until separately authorized maintenance.
++
++Session-specific values are manually recorded; Assistant and Developer are fixed. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+ 
+ Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+ 
+@@ -65,7 +71,7 @@
+ 
+ ### Saved-state compatibility
+ 
+-Runner 3.1.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, Higher Intelligence, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets.
++Runner 3.2.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, Higher Intelligence, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets.
+ 
+ Unknown settings and model aliases remain intact. The explicit English migration and recognized enum normalization described above are the only setting-value translations. Malformed JSON, invalid field types or progress, and unrecognized legacy memory values without an explicit current memory setting stop loading before autosave. Reset progress retains settings; Hard reset deliberately clears all state, including retained legacy values. The personal state path remains `~/.grand_chronology_state.json`.
+ 
+@@ -107,8 +113,8 @@
+ - `dist/Grand Chronology Runner.app`
+ 
+ Bundle metadata defaults:
+-- Version: `3.1.0`
+-- Bundle ID: `com.johnblattner.grandchronology.v3_1`
++- Version: `3.2.0`
++- Bundle ID: `com.johnblattner.grandchronology.v3_2`
+ 
+ ## Recommended: Build Everything
+ ```bash
+@@ -120,7 +126,7 @@
+ 1. Verifies synchronized release metadata before any cleanup occurs.
+ 2. Cleans old build artifacts (with confirmation).
+ 3. Builds, signs, and verifies the `.app`.
+-4. Builds and verifies `release/Grand Chronology Runner v3.1.0.dmg`.
++4. Builds and verifies `release/Grand Chronology Runner v3.2.0.dmg`.
+ 5. Opens only the completed DMG.
+ 6. Waits for the user to drag the app into Applications and press Enter before the workflow finishes.
+ 
+@@ -137,7 +143,7 @@
+ ```
+ 
+ Output:
+-- `release/Grand Chronology Runner v3.1.0.dmg`
++- `release/Grand Chronology Runner v3.2.0.dmg`
+ 
+ ## Release Metadata and Customization
+ 
+@@ -156,4 +162,4 @@
+   ```
+ 
+ ## Archival Note
+-Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v3.1.0 build pipeline.
++Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v3.2.0 build pipeline.
+--- before/GC APPS/GC RUNNER/USER_GUIDE.md
++++ after/GC APPS/GC RUNNER/USER_GUIDE.md
+@@ -1,6 +1,6 @@
+-# Grand Chronology Runner v3.1.0 User Guide
++# Grand Chronology Runner v3.2.0 User Guide
+ 
+-This guide explains how to use Grand Chronology Runner v3.1.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
++This guide explains how to use Grand Chronology Runner v3.2.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
+ 
+ ## Overview
+ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. Copy generates the complete Prompt #35 timestamp line at the moment of copying.
+@@ -29,11 +29,13 @@
+   - A blank field produces a clear nonfinal placeholder; a malformed nonempty value is shown as invalid and blocks copying or completing Prompt #35.
+ 
+ - **Assistant / Developer / User**
+-  - These populate the metadata block for archival reference.
++  - Assistant is fixed to ChatGPT; Developer is fixed to OpenAI. Both remain visible and cannot be edited. User remains editable.
+ 
+ - **MODEL / THINKING EFFORT**: radio selections after the shared Developer/User row and before SETTINGS.
+ 
+-The owner-approved Runner `3.1.0` source revision (September 26, 2026) updates the standard ChatGPT Plus form using the September 25 account-interface evidence and the approved field selections. John Blattner accepted the Runner 3.1.0 source interface on September 26, 2026 after running gc_runner.py and supplying three review screenshots. The Runner 3.1.0 macOS bundle was built and validated on September 26, 2026, and the verified application was installed on September 27, 2026. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` contains these groups, in order:
++The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
++
++Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+@@ -41,9 +43,13 @@
+ 4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+ 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+ 
+-Runner 3.1.0 preserves the accepted 3.0.0 interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
++Runner 3.2.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+ 
+-All values are manually recorded. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
++Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported although it is outside the captured editor content. Screenshot selections do not replace saved selections or Runner presets.
++
++The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. This schema applies prospectively when using Runner 3.2.0; earlier session records remain unchanged. The private Draft Runner continues to follow Runner 3.1.0 until separately authorized maintenance.
++
++Session-specific values are manually recorded; Assistant and Developer are fixed. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+ 
+ Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+ 
+@@ -110,7 +116,7 @@
+ 
+ Hard reset replaces the saved state with defaults and synchronizes every visible field, option, text box, and progress indicator.
+ 
+-Runner 3.1.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, Higher Intelligence, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets.
++Runner 3.2.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, Higher Intelligence, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets.
+ 
+ Unknown settings and model aliases remain intact. The explicit English migration and recognized enum normalization described above are the only setting-value translations. Malformed JSON, invalid field types or progress, and unrecognized legacy memory values without an explicit current memory setting stop loading before autosave. Reset progress retains settings; Hard reset deliberately clears all state, including retained legacy values. The personal state path remains `~/.grand_chronology_state.json`.
+ 
+--- before/GC APPS/GC RUNNER/CHANGELOG.md
++++ after/GC APPS/GC RUNNER/CHANGELOG.md
+@@ -5,6 +5,22 @@
+ Note: During the 0.x period, labels were working iteration tags and do not always map to strict calendar ordering.
+ 
+ ## [Unreleased]
++
++## [3.2.0] - 2026-10-01
++
++Status: owner-authorized source revision; awaiting owner visual acceptance. No application build, packaging, installation, or archival accession is included in this phase.
++
++### Changed
++
++- Keep Assistant and Developer visible in their existing positions as read-only ChatGPT and OpenAI values. Prompt #35 enforces both identities independently of saved state; the selected model remains in parentheses and on the separate MODEL line.
++- Remove Enable Dictation from the active General controls and future Prompt #35 output. October 1 evidence places it on the excluded Voice settings page. Retain the separate CHATGPT VOICE toggle under Additional ChatGPT Settings.
++- Preserve the accepted radio buttons, None/Custom editors, layout, presets, canonical prompts, and copy-time timestamp behavior. Codex instructions and reference photos remain outside the standard form; More about you remains supported.
++
++### Compatibility and validation
++
++- Preserve saved assistant_name, developer_name, and enable_dictation strings exactly as inactive data, including through unrelated edits and Reset progress. Hard reset retains its deliberate full-reset behavior.
++- Update the prospective canonical metadata schema and current documentation; preserve historical records and the separate Draft Runner 3.1.0-based behavior.
++- Add synthetic identity, dictation-retirement, save/reload, read-only-widget, and three-generation metadata interoperability coverage. Synchronize source release metadata to 3.2.0 and bundle identifier com.johnblattner.grandchronology.v3_2 without building a bundle.
+ 
+ ## [3.1.0] - 2026-09-26
+ 
+--- before/GC APPS/GC RUNNER/GC RUNNER BUILDER/Grand Chronology Runner.spec
++++ after/GC APPS/GC RUNNER/GC RUNNER BUILDER/Grand Chronology Runner.spec
+@@ -47,5 +47,5 @@
+     coll,
+     name='Grand Chronology Runner.app',
+     icon='icon-windowed.icns',
+-    bundle_identifier='com.johnblattner.grandchronology.v3_1',
++    bundle_identifier='com.johnblattner.grandchronology.v3_2',
+ )
+--- before/GC_GUIDELINES.md
++++ after/GC_GUIDELINES.md
+@@ -165,9 +165,9 @@
+ 
+ CONVERSATION ID: full canonical ChatGPT conversation UUID
+ 
+-ASSISTANT: AI Name (Model Name)
+-
+-DEVELOPER: Name of organization behind AI model
++ASSISTANT: ChatGPT (Model Name)
++
++DEVELOPER: OpenAI
+ 
+ USER: User Name
+ 
+@@ -178,7 +178,6 @@
+ 
+ GENERAL
+ LANGUAGE: Actual language selection
+-ENABLE DICTATION: OFF or ON
+ 
+ PERSONALIZATION
+ 
+@@ -223,7 +222,7 @@
+ SESSION PROFILE: LOCAL_OLLAMA
+ ```
+ 
+-Existing preserved local Ollama transcripts created before the profile field was adopted may remain recognizable through their unambiguous local Ollama runtime metadata. A ChatGPT `CONVERSATION ID` does not apply to a Local Ollama session. The title exception and Conversation ID inapplicability do not waive the other required identity and timestamp metadata.
++Existing preserved local Ollama transcripts created before the profile field was adopted may remain recognizable through their unambiguous local Ollama runtime metadata. A ChatGPT `CONVERSATION ID` does not apply to a Local Ollama session. The title exception and Conversation ID inapplicability do not waive the other required identity and timestamp metadata. Historical Local Ollama records retain their actual assistant and developer identities; the fixed ChatGPT/OpenAI identities apply to the active ChatGPT Runner form.
+ 
+ ### Example Template: Big Bang
+ 
+@@ -283,7 +282,6 @@
+ 
+ GENERAL
+ LANGUAGE: ENGLISH
+-ENABLE DICTATION: OFF
+ 
+ PERSONALIZATION
+ 
+@@ -318,7 +316,9 @@
+ TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
+ ```
+ 
+-The owner-approved Runner `3.1.0` source revision (September 26, 2026) updates the standard ChatGPT Plus form using the September 25 account-interface evidence and the approved field selections. John Blattner accepted the Runner 3.1.0 source interface on September 26, 2026 after running gc_runner.py and supplying three review screenshots. The Runner 3.1.0 macOS bundle was built and validated on September 26, 2026, and the verified application was installed on September 27, 2026. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` contains these groups, in order:
++The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
++
++Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+@@ -326,9 +326,13 @@
+ 4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+ 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+ 
+-Runner 3.1.0 preserves the accepted 3.0.0 interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+-
+-All values are manually recorded. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
++Runner 3.2.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
++
++Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported although it is outside the captured editor content. Screenshot selections do not replace saved selections or Runner presets.
++
++The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. This schema applies prospectively when using Runner 3.2.0; earlier session records remain unchanged. The private Draft Runner continues to follow Runner 3.1.0 until separately authorized maintenance.
++
++Session-specific values are manually recorded; Assistant and Developer are fixed. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+ 
+ Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+ 
+--- before/README.md
++++ after/README.md
+@@ -68,7 +68,9 @@
+ 
+ For current and future ChatGPT sessions, Prompt #35 requires a quoted, non-placeholder `AI-GENERATED TITLE` followed immediately by `CONVERSATION ID`, containing the exact full canonical lowercase, hyphenated ChatGPT conversation UUID. An approved Local Ollama session may omit `AI-GENERATED TITLE` only when it declares `SESSION PROFILE: LOCAL_OLLAMA`; a ChatGPT Conversation ID does not apply to that profile. The title exception and Conversation ID inapplicability do not waive the other required identity, settings, timestamp, or summary-request metadata. Preserved Local Ollama sessions that predate the explicit profile field remain historically recognizable from their local runtime metadata.
+ 
+-The owner-approved Runner `3.1.0` source revision (September 26, 2026) updates the standard ChatGPT Plus form using the September 25 account-interface evidence and the approved field selections. John Blattner accepted the Runner 3.1.0 source interface on September 26, 2026 after running gc_runner.py and supplying three review screenshots. The Runner 3.1.0 macOS bundle was built and validated on September 26, 2026, and the verified application was installed on September 27, 2026. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` contains these groups, in order:
++The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
++
++Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+@@ -76,9 +78,13 @@
+ 4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+ 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+ 
+-Runner 3.1.0 preserves the accepted 3.0.0 interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+-
+-All values are manually recorded. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
++Runner 3.2.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
++
++Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported although it is outside the captured editor content. Screenshot selections do not replace saved selections or Runner presets.
++
++The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. This schema applies prospectively when using Runner 3.2.0; earlier session records remain unchanged. The private Draft Runner continues to follow Runner 3.1.0 until separately authorized maintenance.
++
++Session-specific values are manually recorded; Assistant and Developer are fixed. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+ 
+ Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+ 
+--- before/USER_GUIDE.md
++++ after/USER_GUIDE.md
+@@ -231,7 +231,9 @@
+ - Terminal timestamp line
+ - Closing summary request phrase
+ 
+-The owner-approved Runner `3.1.0` source revision (September 26, 2026) updates the standard ChatGPT Plus form using the September 25 account-interface evidence and the approved field selections. John Blattner accepted the Runner 3.1.0 source interface on September 26, 2026 after running gc_runner.py and supplying three review screenshots. The Runner 3.1.0 macOS bundle was built and validated on September 26, 2026, and the verified application was installed on September 27, 2026. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains `LANGUAGE` and `ENABLE DICTATION`. `PERSONALIZATION` contains these groups, in order:
++The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation and owner visual acceptance are separate checkpoints; no 3.2.0 application has been built or installed under this revision. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
++
++Assistant and Developer remain visible in their existing positions as read-only values, `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+ 
+ 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
+ 2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
+@@ -239,9 +241,13 @@
+ 4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+ 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+ 
+-Runner 3.1.0 preserves the accepted 3.0.0 interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+-
+-All values are manually recorded. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
++Runner 3.2.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
++
++Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported although it is outside the captured editor content. Screenshot selections do not replace saved selections or Runner presets.
++
++The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. This schema applies prospectively when using Runner 3.2.0; earlier session records remain unchanged. The private Draft Runner continues to follow Runner 3.1.0 until separately authorized maintenance.
++
++Session-specific values are manually recorded; Assistant and Developer are fixed. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+ 
+ Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+ 

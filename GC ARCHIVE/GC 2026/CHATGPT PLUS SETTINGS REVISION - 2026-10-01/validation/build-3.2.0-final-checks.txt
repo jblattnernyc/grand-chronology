@@ -1,0 +1,7 @@
+PASS: all five original PDFs retain exact names and bytes; original root paths absent.
+PASS: source, tests, all builder scripts, and specification match pre-build hashes.
+PASS: DMG ejected; installation not performed.
+PASS: Runner USER_GUIDE.md permissions remain 0444.
+Checking Runner documentation for stale strings...
+Runner documentation string check passed.
+[ok] Runner release metadata is synchronized: 3.2.0 (com.johnblattner.grandchronology.v3_2)

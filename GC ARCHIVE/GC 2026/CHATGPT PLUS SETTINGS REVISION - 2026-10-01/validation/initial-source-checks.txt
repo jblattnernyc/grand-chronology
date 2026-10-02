@@ -1,0 +1,33 @@
+Runner paths are present.
+Checking Runner documentation for stale strings...
+Runner documentation string check passed.
+Runner Python compile check passed.
+.......s.......F...............
+======================================================================
+FAIL: test_prompt_35_current_field_order (test_gc_runner.RunnerStatePersistenceTests.test_prompt_35_current_field_order)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/test_gc_runner.py", line 322, in test_prompt_35_current_field_order
+    self.assertEqual(lines[lines.index("GENERAL") + 1:lines.index("PERSONALIZATION")],
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                     ["LANGUAGE: ENGLISH", "ENABLE DICTATION: OFF", ""])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: ['LANGUAGE: ENGLISH', ''] != ['LANGUAGE: ENGLISH', 'ENABLE DICTATION: OFF', '']
+
+First differing element 1:
+''
+'ENABLE DICTATION: OFF'
+
+Second list contains 1 additional elements.
+First extra element 2:
+''
+
+- ['LANGUAGE: ENGLISH', '']
++ ['LANGUAGE: ENGLISH', 'ENABLE DICTATION: OFF', '']
+
+----------------------------------------------------------------------
+Ran 31 tests in 0.358s
+
+FAILED (failures=1, skipped=1)
+make[1]: *** [test] Error 1
+make: *** [runner-check] Error 2

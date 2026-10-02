@@ -1,0 +1,38 @@
+test_conversation_id_placement_placeholder_and_exact_validation (test_gc_runner.RunnerPromptTests.test_conversation_id_placement_placeholder_and_exact_validation) ... ok
+test_copy_and_mark_next_are_permissive (test_gc_runner.RunnerPromptTests.test_copy_and_mark_next_are_permissive) ... ok
+test_invalid_supplied_conversation_id_blocks_prompt_35_copy (test_gc_runner.RunnerPromptTests.test_invalid_supplied_conversation_id_blocks_prompt_35_copy) ... ok
+test_prompt_35_is_chatgpt_metadata_with_current_settings (test_gc_runner.RunnerPromptTests.test_prompt_35_is_chatgpt_metadata_with_current_settings) ... ok
+test_single_topic_drives_all_applicable_prompts (test_gc_runner.RunnerPromptTests.test_single_topic_drives_all_applicable_prompts) ... ok
+test_writing_legacy_state_and_round_trip (test_gc_runner.RunnerPromptTests.test_writing_legacy_state_and_round_trip) ... ok
+test_writing_metadata_order_and_values (test_gc_runner.RunnerPromptTests.test_writing_metadata_order_and_values) ... ok
+test_completed_button_color_preserves_geometry_and_progress (test_gc_runner.RunnerSettingsGuiTests.test_completed_button_color_preserves_geometry_and_progress) ... ok
+test_fixed_identity_survives_application_restart (test_gc_runner.RunnerSettingsGuiTests.test_fixed_identity_survives_application_restart) ... ok
+test_radio_layout_copy_reset_and_restart (test_gc_runner.RunnerSettingsGuiTests.test_radio_layout_copy_reset_and_restart) ... ok
+test_current_defaults_and_option_sets (test_gc_runner.RunnerStatePersistenceTests.test_current_defaults_and_option_sets) ... ok
+test_explicit_enable_memory_takes_precedence_over_legacy_state (test_gc_runner.RunnerStatePersistenceTests.test_explicit_enable_memory_takes_precedence_over_legacy_state) ... ok
+test_legacy_memory_state_migrates_to_consolidated_toggle (test_gc_runner.RunnerStatePersistenceTests.test_legacy_memory_state_migrates_to_consolidated_toggle) ... ok
+test_legacy_state_preserves_retired_and_unknown_fields (test_gc_runner.RunnerStatePersistenceTests.test_legacy_state_preserves_retired_and_unknown_fields) ... ok
+test_new_settings_round_trip (test_gc_runner.RunnerStatePersistenceTests.test_new_settings_round_trip) ... ok
+test_non_durable_save_skips_fsync (test_gc_runner.RunnerStatePersistenceTests.test_non_durable_save_skips_fsync) ... ok
+test_ordinary_edits_are_debounced (test_gc_runner.RunnerStatePersistenceTests.test_ordinary_edits_are_debounced) ... ok
+test_prompt_35_current_field_order (test_gc_runner.RunnerStatePersistenceTests.test_prompt_35_current_field_order) ... ok
+test_saved_gpt_55_selection_is_preserved (test_gc_runner.RunnerStatePersistenceTests.test_saved_gpt_55_selection_is_preserved) ... ok
+test_state_save_is_atomic_and_leaves_no_temporary_file (test_gc_runner.RunnerStatePersistenceTests.test_state_save_is_atomic_and_leaves_no_temporary_file) ... ok
+test_clock_failure_does_not_clear_clipboard (test_gc_runner.RunnerTimestampTests.test_clock_failure_does_not_clear_clipboard) ... ok
+test_copy_refreshes_without_mutating_preview_or_saved_state (test_gc_runner.RunnerTimestampTests.test_copy_refreshes_without_mutating_preview_or_saved_state) ... ok
+test_exact_canonical_format (test_gc_runner.RunnerTimestampTests.test_exact_canonical_format) ... ok
+test_fields_agree_across_dst_and_rollovers (test_gc_runner.RunnerTimestampTests.test_fields_agree_across_dst_and_rollovers) ... ok
+test_ordinal_suffixes (test_gc_runner.RunnerTimestampTests.test_ordinal_suffixes) ... ok
+test_other_prompts_and_preview_do_not_read_clock (test_gc_runner.RunnerTimestampTests.test_other_prompts_and_preview_do_not_read_clock) ... ok
+test_all_retired_and_unknown_values_survive_two_saves (test_gc_runner.SettingsRevisionTests.test_all_retired_and_unknown_values_survive_two_saves) ... ok
+test_fixed_identities_and_retired_dictation_preserve_saved_values (test_gc_runner.SettingsRevisionTests.test_fixed_identities_and_retired_dictation_preserve_saved_values) ... ok
+test_invalid_state_is_not_silently_replaced (test_gc_runner.SettingsRevisionTests.test_invalid_state_is_not_silently_replaced) ... ok
+test_language_migration_and_recognized_attempt_values (test_gc_runner.SettingsRevisionTests.test_language_migration_and_recognized_attempt_values) ... ok
+test_legacy_profile_is_inert_and_preserved (test_gc_runner.SettingsRevisionTests.test_legacy_profile_is_inert_and_preserved) ... ok
+test_unsupported_session_selections_block_only_prompt_35 (test_gc_runner.SettingsRevisionTests.test_unsupported_session_selections_block_only_prompt_35) ... ok
+test_verifier_accepts_old_and_revised_synthetic_sessions (test_gc_runner.SettingsRevisionTests.test_verifier_accepts_old_and_revised_synthetic_sessions) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 1.982s
+
+OK

@@ -1,0 +1,2465 @@
+{
+  "version": "3.2.0",
+  "app": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app",
+  "dmg": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/release/Grand Chronology Runner v3.2.0.dmg",
+  "bundle_entries": {
+    "Contents": {
+      "type": "directory"
+    },
+    "Contents/Frameworks": {
+      "type": "directory"
+    },
+    "Contents/Info.plist": {
+      "type": "file",
+      "bytes": 834,
+      "sha256": "defc3dd52c8f629ecdc5c37858b43cc0be4ae34baeb3c53898a7c6123e273a09",
+      "mode": 420
+    },
+    "Contents/MacOS": {
+      "type": "directory"
+    },
+    "Contents/Resources": {
+      "type": "directory"
+    },
+    "Contents/_CodeSignature": {
+      "type": "directory"
+    },
+    "Contents/_CodeSignature/CodeResources": {
+      "type": "file",
+      "bytes": 102197,
+      "sha256": "bdf35ed78abfb851e92787c50d5de1af40a76a6f41c04c91d854cf3d3a0d743d",
+      "mode": 420
+    },
+    "Contents/MacOS/Grand Chronology Runner": {
+      "type": "file",
+      "bytes": 2028384,
+      "sha256": "42b57ebd40d5e99fce641fd7ccdd0854a79714b93eacc9e0297a63832882f2f8",
+      "mode": 493
+    },
+    "Contents/Resources/_tcl_data": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tk_data": {
+      "type": "directory"
+    },
+    "Contents/Resources/base_library.zip": {
+      "type": "file",
+      "bytes": 1387972,
+      "sha256": "e50bb949b6b083c1a3eb365961615d3b313ae78240b994d25906f297b6928340",
+      "mode": 420
+    },
+    "Contents/Resources/icon-windowed.icns": {
+      "type": "file",
+      "bytes": 2354477,
+      "sha256": "b038b8697ebc110aaeddb2c41527174f1cc022bbf5690ab10dd2ae7c262b5e80",
+      "mode": 420
+    },
+    "Contents/Resources/libcrypto.3.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libcrypto.3.dylib"
+    },
+    "Contents/Resources/libintl.8.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libintl.8.dylib"
+    },
+    "Contents/Resources/liblzma.5.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/liblzma.5.dylib"
+    },
+    "Contents/Resources/libmpdec.4.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libmpdec.4.dylib"
+    },
+    "Contents/Resources/libpython3.14.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libpython3.14.dylib"
+    },
+    "Contents/Resources/libssl.3.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libssl.3.dylib"
+    },
+    "Contents/Resources/libtcl9.0.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libtcl9.0.dylib"
+    },
+    "Contents/Resources/libtcl9tk9.0.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libtcl9tk9.0.dylib"
+    },
+    "Contents/Resources/libtommath.1.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libtommath.1.dylib"
+    },
+    "Contents/Resources/libzstd.1.dylib": {
+      "type": "symlink",
+      "target": "../Frameworks/libzstd.1.dylib"
+    },
+    "Contents/Resources/python3.14": {
+      "type": "symlink",
+      "target": "../Frameworks/python3.14"
+    },
+    "Contents/Resources/tcl9": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tcl_data/auto.tcl": {
+      "type": "file",
+      "bytes": 22931,
+      "sha256": "629dc86958aa1c5f8697a638f296c706458e7a3418d2d81a2e81ce945f3828c6",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/clock.tcl": {
+      "type": "file",
+      "bytes": 60997,
+      "sha256": "6b286804649120c7c249d8c2941cee8e1da59211132d985ad97b8ab196073546",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/cookiejar0.2": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tcl_data/encoding": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tcl_data/foreachline.tcl": {
+      "type": "file",
+      "bytes": 608,
+      "sha256": "5073f9015583f00b25354a7877f55c68d93674ae11384ee042e3b094a8a900e8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/history.tcl": {
+      "type": "file",
+      "bytes": 7899,
+      "sha256": "ca38bb6652bbc562a3a82d2919f4e900cc5deedfb3582fa4503c573754ccf007",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/icu.tcl": {
+      "type": "file",
+      "bytes": 3861,
+      "sha256": "bc125ef0732af6e67367e324c0b3de87e03f04f48c72c42fbb8f77b7b5849a8d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/init.tcl": {
+      "type": "file",
+      "bytes": 23574,
+      "sha256": "8c5907793b2b8aa05e8d8cf39c0cb7f033c01ca1b8be683e7159774d1a01357a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/install.tcl": {
+      "type": "file",
+      "bytes": 7312,
+      "sha256": "5508d98832c4f3cf52b297511206c5dd020111f1dfbe358eee023ee1bff3e012",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tcl_data/opt0.4": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tcl_data/package.tcl": {
+      "type": "file",
+      "bytes": 24081,
+      "sha256": "473bf551d3156a144d6483ce730c72add640168a3ab426b3ee0b122f6d06a96e",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/parray.tcl": {
+      "type": "file",
+      "bytes": 814,
+      "sha256": "b8677236d4e687e686426718e78d3984146d2f318e5b34cbd43824206e85a40a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/readfile.tcl": {
+      "type": "file",
+      "bytes": 599,
+      "sha256": "eff41b30c70251d068e24d1500ad504404d692f8d48ab74cf8f99bb4dba64414",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/safe.tcl": {
+      "type": "file",
+      "bytes": 46995,
+      "sha256": "0d3e8ddb147d713206139b7c4c915f11d0a53aebeee3a5ca3e7aebf26854e238",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/tclAppInit.c": {
+      "type": "file",
+      "bytes": 4852,
+      "sha256": "b055dfdc5744814a27ebdce6a466d56a269776ac6d0739d6f4f39d9f2db4e4dc",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/tclIndex": {
+      "type": "file",
+      "bytes": 9866,
+      "sha256": "a44757ba1e8499c88f71ee63979980f9db851793643ee21879e9b53873461b1c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/tm.tcl": {
+      "type": "file",
+      "bytes": 11904,
+      "sha256": "7c1de0bc512b362c26d489bd332f3d883041d98c2ed1cc99b4d64cd97e646786",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/word.tcl": {
+      "type": "file",
+      "bytes": 4764,
+      "sha256": "3a481eacbcca1c611843cdc387ac51be0b8ac98a994cbe8fa43091fee35b207e",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/writefile.tcl": {
+      "type": "file",
+      "bytes": 911,
+      "sha256": "b454723873db2e587ac1323bcebff2e8929f5dc98a6fe001ed34fcaf0c2aa320",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/ascii.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "a2b03c43e2bb86bd50b022fe961bfb0e0ed632edaf838454ace8a565e827160c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/big5.enc": {
+      "type": "file",
+      "bytes": 92873,
+      "sha256": "65175eb63b96c5d5436a83bffac26d6efed0c4b90e6a95a8b66476105bbbd49a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cns11643.enc": {
+      "type": "file",
+      "bytes": 97050,
+      "sha256": "0a95f67f90b1cdd407a78ea4032af9eb996fc38864c46d74b42b3a7f7eda0c8a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1250.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "852fba18eddf59ca2d70e1398a59686fbb1c9fb473d759382935bb17c4258156",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1251.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "acac49a21371cd35adfcb969b5edffc43689fd9b3becdc7367e4b26674a25ccb",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1252.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "73bc277663125f376973065cfc3c9d834c74b1ad72c8d284978e19ea00d2de7d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1253.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "04b00244838fc509d16b395d5888db572cba8bd57ae11462940f96be39ab390c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1254.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "499fc6830e99a8087cae8cebc5777a94ba278cd0f950d206d059f68824b4fe3c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1255.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "2cf2e3f75cf30853a80282fd284297309616835bf218f200cb9a7400c5ed8173",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1256.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "bbacea81d4f7a3a7f3c036273a4534d31dbf8b6b5cca2bcc4c00cb1593cf03d8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1257.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "50d0ff658100b103805a66e381f77a5bd612ed548d94eedc97a472ddf53fbf4b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp1258.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "5515ba9a9787bb80148216f3b3d99047c1577b14db529a0d29b484a1f900685b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp165.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "644bc93a948341eb8e2ecb09ec1870d03375e5af69115b094b66dec80d1bba9c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp437.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "d707a1f03514806e714f01cbfcb7c9f9973acdc80c2d67bbd4e6f85223a50952",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp737.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "8bfca34869b3f9a3b2fc71b02cbac41512af6d1f8ab17d2564e65320f88ede10",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp775.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "44fb04b5c72b584b6283a99b34789690c627b5083c5df6e8b5b7ab2c68903c06",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp850.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "55aa2d13b789b3125f5c9d0dc5b6e3a90d79426d3b7825dcd604f56d4c6e36a2",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp852.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "5266b6f18c3144cfadbcb7b1d27f0a7eaa1c641fd3b33905e42e4549fd373770",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp855.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "e3f071c63ac43af66061506ef2c574c35f7bf48553fb5158ae41d9230c1a10df",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp857.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "e39985c6a238086b54427475519c9e0285750707db521d1820e639723c01c36f",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp860.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "6db59139627d29abd36f38ed2e0de2a6b234a7d7e681c7dbaf8b888f1cac49a5",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp861.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "a43a5b58bfc57bd723b12bbdea9f6e1a921360b36d2d52c420f37299788442d3",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp862.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "aea716d490c35439621a8f00ca7e4397ef1c70428e206c5036b7af25f1c3d82f",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp863.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "13b5cb481e0216a8fc28bfa9d0f6b060cdf5c457b3e12435ca826eb2ef52b068",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp864.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "338f9a4e70dd3d0b9be292a630db51a9090379afcc9c2c6da0332cffa7868752",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp865.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "407fc0fe06d2a057e9ba0109ea9356cab38f27756d135ef3b06a85705b616f50",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp866.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "82633643cd326543915acc5d28a634b5795274cd39974d3955e51d7330ba9338",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp869.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "a25cdbba0d29fba9cc2982456f39397797ec05de91cabe39f44974b63f186e05",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp874.enc": {
+      "type": "file",
+      "bytes": 1090,
+      "sha256": "f0ec3dcb2e20957de7e35f815d212e819ebc28c1ce4bd17e0529cee94db1ef1d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp932.enc": {
+      "type": "file",
+      "bytes": 48207,
+      "sha256": "a797d602482055705b0bc2c8e64eb72899841addd2d5ee05dcab7e077ce55ef8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp936.enc": {
+      "type": "file",
+      "bytes": 132509,
+      "sha256": "619330192984a80f93ac6f2e4e5eaa463fd3dddc75c1f65f3975f33e0dd7a0bb",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp949.enc": {
+      "type": "file",
+      "bytes": 130423,
+      "sha256": "dc9384c3d367b75f73e5ae82cbbf2e815ff98621ac26c323ea5e8580a336d193",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/cp950.enc": {
+      "type": "file",
+      "bytes": 91831,
+      "sha256": "1ef0ff7cfbd4d52059a21c0b880fd7a5b1003d6f1bb1fd490f0b2d3d9ce328c4",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/dingbats.enc": {
+      "type": "file",
+      "bytes": 1093,
+      "sha256": "909a196858cb8bccdd88c74440a878c84a0f8af7b61acafadfd6cb7bccd13139",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/ebcdic.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "b5e5c2ac0d0ae2c11c9568e97c692a2f9c1bfbfe2c92e663a48b0f2583cb873a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/euc-cn.enc": {
+      "type": "file",
+      "bytes": 85574,
+      "sha256": "579bd7804e9e387bb9ed9ba88af79d142eaf0e46e0f7273779320c64fcec3039",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/euc-jp.enc": {
+      "type": "file",
+      "bytes": 82537,
+      "sha256": "ee20bda6c47b4d0baaca43a1438256ee8c8549eb7dfae1860b2f93eead18b6ed",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/euc-kr.enc": {
+      "type": "file",
+      "bytes": 93918,
+      "sha256": "4a88667d0f6d91110f87875cd827da3f4db23b49b35db0051ce218380d8f0142",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/gb12345.enc": {
+      "type": "file",
+      "bytes": 86619,
+      "sha256": "0c0df17bfece897a1da7765c822453b09866573028cecced13e2efee02bcccc4",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/gb1988.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "ebb084b998266362c9eb1bea7b0aafe04967a6447ae6b2483a83c9cbe1da51da",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/gb2312-raw.enc": {
+      "type": "file",
+      "bytes": 84532,
+      "sha256": "ec11bfd49c715cd89fb9d387a07cf54261e0f4a1ccec1a810e02c7b38ad2f285",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/gb2312.enc": {
+      "type": "file",
+      "bytes": 85574,
+      "sha256": "546392237f47d71cee1daa1aae287d94d93216a1fabd648b50f59ddce7e8ae35",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso2022-jp.enc": {
+      "type": "file",
+      "bytes": 192,
+      "sha256": "e12928e8b5754d49d0d3e799135de2b480ba84b5dbaa0e350d9846fa67f943ec",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso2022-kr.enc": {
+      "type": "file",
+      "bytes": 115,
+      "sha256": "6ac0f1845a56a1a537b9a6d9bcb724dddf3d3a5e61879ae925931b1c0534fbb7",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso2022.enc": {
+      "type": "file",
+      "bytes": 226,
+      "sha256": "753dda518a7e9f6dc0309721b1faae58c9661f545801da9f04728391f70be2d0",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-1.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "754ef6bf3a564228ab0b56dde391521dcc1a6c83cfb95d4b761141e71d2e8e87",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-10.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "79f6470d9bebd30832b3a9ca59cd1fdca28c5be6373bd01d949eee1ba51aa7a8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-11.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "ad939139ff7140970bde3d91180f7c4d703d7fcf67a02c71392de1980dc560e4",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-13.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "33c6072a006ba4e9513d7b7fd3d08b1c745ca1079b6d796c36b2a5ae8e4ae02b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-14.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "8d737283289baf8c08ef1dd7e47a6c775dace480419c5e2a92d6c0e85bb5b381",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-15.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "c7b0377f30e42048492e4710fe5a0a54fa9865395b8a6748f7dac53b901284f9",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-16.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "c40ca014b88f97ae62ae1a816c5963b1ed432a77d84d89c3a764ba15c8a23708",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-2.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "0e0732480338a229cc3ad4cdde09021a0a81902dc6edfb5f12203e2aff44668f",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-3.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "73342c27cf55f625d3db90c5fc8e7340ffdf85a51872dbfb1d0a8cb1e43ec5da",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-4.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "17745bdd299779e91d41db0cee26cdc7132da3666907a94210b591ced5a55adb",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-5.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "bc5ed164d15321404bbdcad0d647c322ffab1659462182dbd3945439d9ecbae7",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-6.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "f502e07ae3f19ccdc31e434049cfc733dd5df85487c0160b0331e40241ad0274",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-7.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "013b3b2911c66bc1ca54e510814af4954c310da10737f9b2a2474d714be2ab39",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-8.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "e1d207917aa3483d9110e24a0cc0cd1e0e5843c8bfc901cfee7a6d872dd945a9",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/iso8859-9.enc": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "1cdcf510c38464e5284edcfaec334e3fc516236c1ca3b9ab91ca878c23866914",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/jis0201.enc": {
+      "type": "file",
+      "bytes": 1092,
+      "sha256": "867ae0cbf181b80a0e4644eeaab6332fdd3877a24ed29696c6e5060d8b790eee",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/jis0208.enc": {
+      "type": "file",
+      "bytes": 80453,
+      "sha256": "118ea160ef29e11b46dec57af2c44405934dd8a7c49d2bc8b90c94e8baa6138b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/jis0212.enc": {
+      "type": "file",
+      "bytes": 70974,
+      "sha256": "24a9d379fda39f2bcc0580ca3e0bd2e99ae279af5e2841c9e7dbe7f931d19cc0",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/koi8-r.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "7142b1120b993d6091197574090fe04be3ea64ffc3ad5a167a4b5e0b42c9f062",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/koi8-ru.enc": {
+      "type": "file",
+      "bytes": 1092,
+      "sha256": "087f597d223a0835262b0fb963924628fc7316ba2dffb28b73c1fe0db001f531",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/koi8-t.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "b54215edddcbf3c2ba13cb4ba16fa9a152a035b75a4aacfddfa46d1581f2db42",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/koi8-u.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "cbaf0e6426c8d1766815528ccf10a438b1f3e4c5b105761da3ae810a094f2a62",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/ksc5601.enc": {
+      "type": "file",
+      "bytes": 92877,
+      "sha256": "0f8b530ad0decbf8dd81da8291b8b0f976c643b5a292db84680b31ecfbe5d00a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macCentEuro.enc": {
+      "type": "file",
+      "bytes": 1096,
+      "sha256": "8f3089f4b2ca47b7ac4cb78375b2bfac01268113a7c67d020f8b5b7f2c25bbda",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macCroatian.enc": {
+      "type": "file",
+      "bytes": 1096,
+      "sha256": "8d0b6a882b742c5cce938241328606c111dda0cb83334ebedcda17605f3641ae",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macCyrillic.enc": {
+      "type": "file",
+      "bytes": 1096,
+      "sha256": "eb135a89519f2e004282ded21b11c3af7ccb2320c9772f2df7d1a4a1b674e491",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macDingbats.enc": {
+      "type": "file",
+      "bytes": 1096,
+      "sha256": "fa365a695d5610cf5c2aeb288432d4cea40ce63c99e68c447d6ac15b47102cd5",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macGreek.enc": {
+      "type": "file",
+      "bytes": 1093,
+      "sha256": "f7bff98228ded981ec9a4d1d0da62247a8d23f158926e3acbec3cce379c998c2",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macIceland.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "633f5e3e75bf1590c94ab9cbf3538d0f0a7a319db9016993908452d903d9c4fd",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macJapan.enc": {
+      "type": "file",
+      "bytes": 48028,
+      "sha256": "a8be085ab3afb537dbb4930acb693e67f736b7805cbd648b274bcf7007dead34",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macRoman.enc": {
+      "type": "file",
+      "bytes": 1093,
+      "sha256": "68f22bad30daa81b215925416c1cc83360b3bb87efc342058929731ac678ff37",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macRomania.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "71ae80adfb437b7bc88f3c76fd37074449b3526e7aa5776d2b9fd5a43c066fa8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macThai.enc": {
+      "type": "file",
+      "bytes": 1092,
+      "sha256": "cead5eb2b0b44ef4003fbcb2e49ca0503992ba1d6540d11acbbb84fdbbd6e79a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macTurkish.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "f703b7f74cc6f5faa959f51c757c94623677e27013bcae23befba01a392646d9",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/macUkraine.enc": {
+      "type": "file",
+      "bytes": 1095,
+      "sha256": "4c94e7fbe183379805056d960ab624d78879e43278262e4d6b98ab78e5fefea8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/shiftjis.enc": {
+      "type": "file",
+      "bytes": 41862,
+      "sha256": "fbf9b3ded58d966c42c463feed6363e7de774a5fb9d39c0c9dda1dd3eb26768c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/symbol.enc": {
+      "type": "file",
+      "bytes": 1091,
+      "sha256": "e05e07d65b6a073acffbda743f3860fcbc0e8cfe34a300646f4687042df0bc63",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/encoding/tis-620.enc": {
+      "type": "file",
+      "bytes": 1092,
+      "sha256": "7219d1bf862cab7a61468118ad56abe63e826186395134efd74a4acba18dd959",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/opt0.4/optparse.tcl": {
+      "type": "file",
+      "bytes": 30413,
+      "sha256": "3d14ecf300f9fdd21875e22ce348988f852c177c4bf25fb6a7f37ba4be9fca73",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/opt0.4/pkgIndex.tcl": {
+      "type": "file",
+      "bytes": 625,
+      "sha256": "9eaa82aeb3d308b655b69660380829c54a6bbc011280667ac8cf0e5882132846",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/af.msg": {
+      "type": "file",
+      "bytes": 989,
+      "sha256": "2981965bd23a93a09eb5b4a334acb15d00645d645c596a5ecadb88bfa0b6a908",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/af_za.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "3c2f5f631ed3603ef0d5bcb31c51b2353c5c27839c806a036f3b7007af7f3de8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ar.msg": {
+      "type": "file",
+      "bytes": 1340,
+      "sha256": "7a2235b7c10d81eabb477f557e2dd79b7bfddd5b1f801047f5bda9a0bcb979c3",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ar_in.msg": {
+      "type": "file",
+      "bytes": 259,
+      "sha256": "29a70eac43b1f3aa189d8ae4d92658e07783965bae417fb66ee5f69cfcb564f3",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ar_jo.msg": {
+      "type": "file",
+      "bytes": 1024,
+      "sha256": "13e3dec69c73b062b9201e2f86c6996a4d89cfc41bfb4617a2b1ab0825ae4179",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ar_lb.msg": {
+      "type": "file",
+      "bytes": 1024,
+      "sha256": "b88d73a304be4848b6b0c8c842e0eccb26dd59139e144d1b3b85219e2b98c39f",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ar_sy.msg": {
+      "type": "file",
+      "bytes": 1024,
+      "sha256": "4fc445c0588b43c1e57d56e489dbc0af1d8bd2c0681c86060438cb44ede2ff3c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/be.msg": {
+      "type": "file",
+      "bytes": 1345,
+      "sha256": "60e2e1483aa67be1b4c8f1a282660162ff8adebbcf021254e80abb6758a95069",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/bg.msg": {
+      "type": "file",
+      "bytes": 1267,
+      "sha256": "cafc6e6e252e6a66ee8917da6d03ec94924b427e3629ac1466f0ee3e7e161cee",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/bn.msg": {
+      "type": "file",
+      "bytes": 1545,
+      "sha256": "1d2a43862feaccc3dc47bfee230f62c86f64d64c7eaa17e5124f21e71daa66e2",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/bn_in.msg": {
+      "type": "file",
+      "bytes": 259,
+      "sha256": "7d3a956663c529d07c8a9610414356de717f3a2a2ce9b331b052367270acea94",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ca.msg": {
+      "type": "file",
+      "bytes": 1094,
+      "sha256": "4a4d007e01317c64908b95462a69d93039732659b51ad019226b8ee2d4fd8497",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/cs.msg": {
+      "type": "file",
+      "bytes": 1212,
+      "sha256": "1c72c48651172a0cec7aa559234caff63a2a283530a358985ebab3e2eb11ef20",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/da.msg": {
+      "type": "file",
+      "bytes": 1140,
+      "sha256": "c194d9dab774e2131bf5540d01784734ea9ca9fc4e70f384daa1a1bbeba36579",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/de.msg": {
+      "type": "file",
+      "bytes": 1218,
+      "sha256": "800f89bcffd92c3c68f5ec6787f5f466669169bfad73f7fc128ab8778eb41b71",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/de_at.msg": {
+      "type": "file",
+      "bytes": 796,
+      "sha256": "32a3870f9974ae5e9a7def990df1b5f9e7d52f374b1ff305bc9bfd8413ce0ea6",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/de_be.msg": {
+      "type": "file",
+      "bytes": 1215,
+      "sha256": "47faa5dc9554ebdce04e418ee7b18d0269500e202418fedb26431c2ecd24d968",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/el.msg": {
+      "type": "file",
+      "bytes": 1396,
+      "sha256": "e6d274f7cf4eb4ab9a6f84515f377dafbccfd48d33eef6da47ea0fbc1edf22f4",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_au.msg": {
+      "type": "file",
+      "bytes": 300,
+      "sha256": "b85c9a373ff0f036151432652dd55c182b0704bd0625ea84bed1727ec0de3dd8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_be.msg": {
+      "type": "file",
+      "bytes": 305,
+      "sha256": "596ac02204c845aa74451fc527645549f2a3318cb63051fcacb2bf948fd77351",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_bw.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "340804f73b620686ab698b2202191d69227e736b1652271c99f2cfef03d72296",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_ca.msg": {
+      "type": "file",
+      "bytes": 288,
+      "sha256": "c9fe2223c4949ac0a193f321fc0fd7c344a9e49a54b00f8a4c30404798658631",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_gb.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "ae38ad5452314b0946c5cb9d3c89cdfc2ad214e146eb683b8d0ce3fe84070fe1",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_hk.msg": {
+      "type": "file",
+      "bytes": 321,
+      "sha256": "c9be2c9ad31d516b508d01e85bcca375aaf807d6d8cd7c658085d5007069fffd",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_ie.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "e7868c80fd59d18bb15345d29f5292856f639559cffd42ee649c16c7938bf58d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_in.msg": {
+      "type": "file",
+      "bytes": 310,
+      "sha256": "71e5367fe839afc4338c50d450f111728e097538ecaccc1b17b10238001b0bb1",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_nz.msg": {
+      "type": "file",
+      "bytes": 300,
+      "sha256": "812db204e4cb8266207a4e948fba3dd1efe4d071bbb793f9743a4320a1ceebe3",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_ph.msg": {
+      "type": "file",
+      "bytes": 321,
+      "sha256": "be107f5fae1e303ea766075c52ef2146ef149eda37662776e18e93685b176cdc",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_sg.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "b8d354519bd4eb1004eb7b25f4e23fd3ee7f533a5f491a46d19fd520ed34c930",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_za.msg": {
+      "type": "file",
+      "bytes": 245,
+      "sha256": "98ce9ca4bb590ba5f922d6a196e5381e19c64e7682cdbef914f2dce6745a7332",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/en_zw.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "91088bbbf58a704185dec13dbd421296bbd271a1aebbcb3ef85a99cecd848ff8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/eo.msg": {
+      "type": "file",
+      "bytes": 1207,
+      "sha256": "40e296e98f3db3290d650d50000bb050a252bbaeeb17d927727876d00d0d9229",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es.msg": {
+      "type": "file",
+      "bytes": 1164,
+      "sha256": "a668b15b8aa70174755b8ac37d907d30f6a0ed128cb41c3d2bea1da6f656d384",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_ar.msg": {
+      "type": "file",
+      "bytes": 242,
+      "sha256": "af530acd69676678c95b803a29a44642ed2d2f2d077cf0f47b53ff24bac03b2e",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_bo.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "24b58de38cd4cb2abd08d1eda6c9454ffde7ed1a33367b457d7702434a0a55ee",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_cl.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "12ad1546eb391989105d80b41a87686d3b30626d0c42a73705f33b2d711950cc",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_co.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "1b4979874c3f025317dfcf0b06fc8cee080a28ff3e8efe1de9e899f6d4f4d21e",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_cr.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "7ac5fc35bc422a5445603e0430236e62cca3558787811de22305f72d439eb4bb",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_do.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "847c14c297dbe4d8517debaa8ed555f3daedf843d6bad1f411598631a0bd3507",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_ec.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "2086ee8d7398d5e60e5c3048843b388437bd6f2507d2293ca218936e3bf61e59",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_gt.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "1bc22af98267d635e3f07615a264a716940a2b1faa5caa3aff54d4c5a4a34370",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_hn.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "a2d25880c64309552aaced082deed1ee006482a14cab97db524e9983ee84acfc",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_mx.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "d0faa9d7997d5696bff92384144e0b9dfb2e4c38375817613f81a89c06ec6383",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_ni.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "4b28b46981bbb78cbd2b22060e2dd018c66fcff1cee52755425ad4900a90d6c3",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_pa.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "6832dc5ab9f610883784cf702691fcf16850651bc1c6a77a0efa81f43bc509ac",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_pe.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "cc826c93682ef19d29ab6304657e07802c70cf18b1e5ea99c3480df6d2383983",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_pr.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "19563225ce7875696c6aa2c156e6438292de436b58f8d7c23253e3132069f9a2",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_py.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "94ff64201c27ab04f362617dd56b7d85b223bcca0735124196e7669270c591f0",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_sv.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "e3268c95e9b7d471f5fd2436c17318d5a796220ba39cebebcd39fbb0141a49ce",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_uy.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "ba557a3c656275a0c870fb8466f2237850f5a7cf2d001919896725bb3d3eaa4b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/es_ve.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "64f796c5e3e300448a1f309a0da7d43548cc40511036ff3a3e0c917e32147d62",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/et.msg": {
+      "type": "file",
+      "bytes": 1170,
+      "sha256": "e0663fa12e3819009ef819ca234dacb9df72add6b71e2d1c2dd8a0e7809ad6e2",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/eu.msg": {
+      "type": "file",
+      "bytes": 985,
+      "sha256": "7dcc4966a5c13a52b6d1db62be200b9b5a1decbaccfcaf15045dd03a2c3e3faa",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/eu_es.msg": {
+      "type": "file",
+      "bytes": 287,
+      "sha256": "935164a2d2d14815906b438562889b31139519b3a8e8db3d2ac152a77ec591dc",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fa.msg": {
+      "type": "file",
+      "bytes": 1062,
+      "sha256": "a4f04102b2b39dff200e13fafff01cffa62bf61d05d770f7010488b21a6bc99d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fa_in.msg": {
+      "type": "file",
+      "bytes": 1331,
+      "sha256": "ccc62df3b6f43799712af83a1925bd5e67197122534598392c1cfcd5338f2505",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fa_ir.msg": {
+      "type": "file",
+      "bytes": 381,
+      "sha256": "b5e17ef86476e27d45df32519ffe9d86c98b5a13bfaa732899f07e487a0e1170",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fi.msg": {
+      "type": "file",
+      "bytes": 1129,
+      "sha256": "2fa77f55133def73c75673c6290a528ecb4de70fa5d0a70aa9783d90629270e1",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fo.msg": {
+      "type": "file",
+      "bytes": 950,
+      "sha256": "8870ecf732c598c47d5c1774752ac188827fb5e0fff02cc030d57494fb1d50c1",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fo_fo.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "7145b57ac5c074bca968580b337c04a71bbd6efb93afaf291c1361fd700dc791",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fr.msg": {
+      "type": "file",
+      "bytes": 1181,
+      "sha256": "ce17aff079c7b97b4bf180810f49e5637b79018d28fabe2f24ab6b6ccbbd40c3",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fr_be.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "980e703dfb1eede7de48c958f6b501ed4251f69cb0fbce0fca85555f5acf134a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fr_ca.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "f16e212d5d1f6e83a9fc4e56874e4c7b8f1947ee882610a73199480319efa529",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/fr_ch.msg": {
+      "type": "file",
+      "bytes": 281,
+      "sha256": "ab160bfdeb5c3adf071e01c78312a81ee4223bbf5470ab880972bbf5965291f3",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ga.msg": {
+      "type": "file",
+      "bytes": 1029,
+      "sha256": "8e18b87314fbf78534385e1a207049667e53d75b57e7ced52b923137037e43d4",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ga_ie.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "2072e48c98b480db5677188836485b4605d5a9d99870ac73b5bfe9dcc6db46f4",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/gl.msg": {
+      "type": "file",
+      "bytes": 926,
+      "sha256": "66d9cddd31f1cc98788ad889cf8d027a043ecedbb65bb2edf8679535f974a83d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/gl_es.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "bc2b0424cf27bef67f309e2b6dffef4d39c46f15d91c15e83e070c7fd4e20c9c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/gv.msg": {
+      "type": "file",
+      "bytes": 1037,
+      "sha256": "75aa686ff901c9e66e51d36e8e78e5154b57ee9045784568f6a8798ea9689207",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/gv_gb.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "823af00f4e44613e929d32770edb214132b6e210e872751624824da5f0b78448",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/he.msg": {
+      "type": "file",
+      "bytes": 1288,
+      "sha256": "2ea4d7d64a34c1a02b4ca317f7596436b00a77c46a7bbfd69a54cfc8c32fe52e",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/hi.msg": {
+      "type": "file",
+      "bytes": 1192,
+      "sha256": "3a0ff327ce78b4336b6c356a12f68f8c90af3570e4543ce26fc2ee434b418439",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/hi_in.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "29c7ca358fffcaf94753c7cc2f63b58386234b75552fa3272c2e36f253770c3f",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/hr.msg": {
+      "type": "file",
+      "bytes": 1097,
+      "sha256": "1dfff85a4dfb18d659c25bb6cc38fc0658c2cef71ca55306bdd2e7a1ce40cb41",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/hu.msg": {
+      "type": "file",
+      "bytes": 1247,
+      "sha256": "3ae93783b4b4a1792fc59a5d5bf3e4fa2e04c928b4a87df7184fbd243c8d4c74",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/id.msg": {
+      "type": "file",
+      "bytes": 914,
+      "sha256": "1f1b0f5dede0263bd81773a78e98af551f36361accb315b618c8ae70a5fe781e",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/id_id.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "db81643ba1fd115e9d547943a889a56dfc0c81b63f21b1edc1955c6884c1b2f5",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/is.msg": {
+      "type": "file",
+      "bytes": 1147,
+      "sha256": "0663969a2ff97fdb2b5356954a75709c380660e57c2cb9f135684cc707c0bd2a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/it.msg": {
+      "type": "file",
+      "bytes": 1220,
+      "sha256": "81119f461a15d4f307436cdb4010a827662a21442224ef63b164003d685a5dd2",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/it_ch.msg": {
+      "type": "file",
+      "bytes": 244,
+      "sha256": "2ee356ffa2491a5a60bdf7d7febfac426824904738615a0c1d07aef6bda3b76f",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ja.msg": {
+      "type": "file",
+      "bytes": 1426,
+      "sha256": "ca93c71005e0da4ce47adfa97a924e96581e3cbf5bd693e05eddbaa87fdfd91b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/kl.msg": {
+      "type": "file",
+      "bytes": 978,
+      "sha256": "1b00229df5a979a040339bbc72d448f39968fee5cc24f07241c9f6129a9b53dd",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/kl_gl.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "f99da45138a8aebfd92747fc28992f0c315c6c4ad97710eaf9427263bffa139c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ko.msg": {
+      "type": "file",
+      "bytes": 1368,
+      "sha256": "ede05e82d2f5fe7408ad7643d5dfd8d61b6304348f96d6534db8ccaf54d5d113",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ko_kr.msg": {
+      "type": "file",
+      "bytes": 331,
+      "sha256": "2e82479e337987e03fdf5796028948138973265b372c72ccdafd725e30a53d7b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/kok.msg": {
+      "type": "file",
+      "bytes": 1304,
+      "sha256": "fc3437b79ad32cb8d9539fd7e26fe8f5de630c5255fabe6e36a987ec8bbd0900",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/kok_in.msg": {
+      "type": "file",
+      "bytes": 254,
+      "sha256": "bee07f14c7f4fc93b62ac318f89d2ed0dd6ff30d2bf21c2874654ff0292a6c4b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/kw.msg": {
+      "type": "file",
+      "bytes": 966,
+      "sha256": "f49f4e1c7142bf7a82fc2b9fc075171ae45903fe69131478c15219d72bbaad33",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/kw_gb.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "7a8a539c8b990aeffea06188b98dc437fd2a6e89ff66483ef334994e73fd0ec9",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/lt.msg": {
+      "type": "file",
+      "bytes": 1203,
+      "sha256": "e63f4d662bfffdb48c4bd82bc6ff79f1e583af4f7b16762c05cdf4f449a4b102",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/lv.msg": {
+      "type": "file",
+      "bytes": 1175,
+      "sha256": "22cd2d6bfd1e7e46bef2a5f32be6a15ba493b0b23dca4de76ae2f0699c108f57",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/mk.msg": {
+      "type": "file",
+      "bytes": 1361,
+      "sha256": "367d05a1a944165e19a41679f599db8096a28e11865626e131b66626265fdf9e",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/mr.msg": {
+      "type": "file",
+      "bytes": 1228,
+      "sha256": "e86d14494eca14467fc2f287745367d7250289614665c425a42606797d85a601",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/mr_in.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "f75a29bb323db4354b0c759cb1c8c5a4ffc376dffd74274ca60a36994816a75c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ms.msg": {
+      "type": "file",
+      "bytes": 910,
+      "sha256": "831f611ee851a64bf1ba5f9a5441ec1d50722fa9f15b4227707fe1927f754de4",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ms_my.msg": {
+      "type": "file",
+      "bytes": 259,
+      "sha256": "d05948d75c06669addb9708bc5fb48e6b651d4e62ef1b327ef8a3f605fd5271c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/mt.msg": {
+      "type": "file",
+      "bytes": 674,
+      "sha256": "892d74e5fb8a79fc905a2f58f0f6a043172f9be79d29f0ef786676aa66f898c8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/nb.msg": {
+      "type": "file",
+      "bytes": 1141,
+      "sha256": "2a27e4709f317af2785872c13b9c3a3f8e0e7121d833837c0a51ecde2aaacb5c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/nl.msg": {
+      "type": "file",
+      "bytes": 1079,
+      "sha256": "49128b36b88e380188059c4b593c317382f32e29d1adc18d58d14d142459a2bb",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/nl_be.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "9cd54ec24cbdbec5e4fe543dda8ca95390678d432d33201fa1c32b61f8fe225a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/nn.msg": {
+      "type": "file",
+      "bytes": 1140,
+      "sha256": "c856c8b79839983a9532a7025abcbbfb71817c198e449583cce6fb12b0da40ce",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/pl.msg": {
+      "type": "file",
+      "bytes": 1167,
+      "sha256": "abf64ce55716a5f7f29fe9d7f4504917299615741391e7d8dbe953c0af5b4645",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/pt.msg": {
+      "type": "file",
+      "bytes": 1111,
+      "sha256": "d12b1bf63f26571b306d1e9bf046909489756b8fd9408a56e245a6f6cf6a807c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/pt_br.msg": {
+      "type": "file",
+      "bytes": 279,
+      "sha256": "e383b20484ee90c00054d52dd5af473b2ac9dc50c14d459a579ef5f44271d256",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ro.msg": {
+      "type": "file",
+      "bytes": 1148,
+      "sha256": "853445e4f5473d8b1efb68e306b778c16aa0f174fa8c32a5384bddb0dd9504ec",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ru.msg": {
+      "type": "file",
+      "bytes": 1323,
+      "sha256": "4539ee74f3d063adc78c048db7c7bb5998867398d857acf7537ce3970bc5d2de",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ru_ua.msg": {
+      "type": "file",
+      "bytes": 242,
+      "sha256": "ae5d3df23f019455f3edfc3262aac2b00098881f09b9a934c0d26c0ab896700c",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/sh.msg": {
+      "type": "file",
+      "bytes": 1152,
+      "sha256": "76db47ea1d45a370d70b00a3adde2e355becc746786fb3222cc2846d6c958119",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/sk.msg": {
+      "type": "file",
+      "bytes": 1151,
+      "sha256": "70c1d47aa91c3e2a2df4f8f9deece4a72e5042898b1522c707b91151343c5329",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/sl.msg": {
+      "type": "file",
+      "bytes": 1152,
+      "sha256": "7c42b25b3f28bd457e768b3ba190985caabc2c5c87b362c5340f20a141892c3a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/sq.msg": {
+      "type": "file",
+      "bytes": 1227,
+      "sha256": "f909bed9fbd05d1a939e1e98b262417da2cfb4f920ae6ee7fcc1e73f2b074a72",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/sr.msg": {
+      "type": "file",
+      "bytes": 1323,
+      "sha256": "d190e1237e1ff157d40fae816ac98c0de7d1c0ea9d3cdf3b5158c097422ed1b2",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/sv.msg": {
+      "type": "file",
+      "bytes": 1143,
+      "sha256": "ff6288a4f3f98ae4c8d3f7ae4192f27c9177c1ae0451af42ec6b87b3a601f6e8",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/sw.msg": {
+      "type": "file",
+      "bytes": 991,
+      "sha256": "6b5ab8ae265db436b15d32263a8870ec55c7c0c07415b3f9baac37f73bc704e5",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ta.msg": {
+      "type": "file",
+      "bytes": 1241,
+      "sha256": "98ac44cf1151054604671eb4e2bbe8a79c661c38b0413b0dc0ac626cd847a912",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/ta_in.msg": {
+      "type": "file",
+      "bytes": 251,
+      "sha256": "aa57d5fb5cc3f59ec6a3f99d7a5184403809aa3a3bc02ed0842507d4218b683d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/te.msg": {
+      "type": "file",
+      "bytes": 1424,
+      "sha256": "cdcbe7d7f126e7d7fe35c34b0b82d483386a3f0f06bcd4499e132c72b1756dea",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/te_in.msg": {
+      "type": "file",
+      "bytes": 363,
+      "sha256": "1195d7af1a8df77486e908b7d842af4172733e1d7d3e1b1f32047bf60f52a5aa",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/th.msg": {
+      "type": "file",
+      "bytes": 1678,
+      "sha256": "0be80b19476b546aed5258577448aa6d011f9a153b08bd3d48d8eb2d279ceb87",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/tr.msg": {
+      "type": "file",
+      "bytes": 1081,
+      "sha256": "912f3dba3981947e4c43aba6fe51df6a70fc436030c53a1773d39995e08ac83d",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/uk.msg": {
+      "type": "file",
+      "bytes": 1349,
+      "sha256": "3a2bf7cf5c68ebfdc41f07a43aec45a438fc39077abf4ad703dc49906e61bdcc",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/vi.msg": {
+      "type": "file",
+      "bytes": 1221,
+      "sha256": "fe394e6e1690b357c458e563641adcd7a2513b8565f6606bd0d59ef410f1fe38",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/zh.msg": {
+      "type": "file",
+      "bytes": 2256,
+      "sha256": "cf5891a839e852c4803dda2e2671ac2f87db949b355e8a3e9c9f798adc07d0e9",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/zh_cn.msg": {
+      "type": "file",
+      "bytes": 303,
+      "sha256": "de49ea11e51d52038f131b19827a5a6cc9012a629fd7c314100680cd73a28be9",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/zh_hk.msg": {
+      "type": "file",
+      "bytes": 677,
+      "sha256": "1f14ef5342f48362e4e3b620821d599267e025b1fddbe28fa0bc2f2957fc07ba",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/zh_sg.msg": {
+      "type": "file",
+      "bytes": 327,
+      "sha256": "8fe8f212e0acc5a08420d4d47cfd2459a9342a596d84b32a7380519a2f3bce15",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/msgs/zh_tw.msg": {
+      "type": "file",
+      "bytes": 331,
+      "sha256": "8e5efa0e05a3ca6dafcd259c06ba08e1d2e65d0fa058c5b8592f6c5e3bcff13b",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/cookiejar0.2/cookiejar.tcl": {
+      "type": "file",
+      "bytes": 21330,
+      "sha256": "9d0811415b98c15bbb5c8f86ec3b92e812dac61e3f4d564f7e0dd0b066ba632a",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/cookiejar0.2/idna.tcl": {
+      "type": "file",
+      "bytes": 7453,
+      "sha256": "fa329853cd186ea405f4bec122913f1e4286c54488d0ffd445f7f120c71583fe",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/cookiejar0.2/pkgIndex.tcl": {
+      "type": "file",
+      "bytes": 214,
+      "sha256": "7d6f5e0236fad3b60cf5b7b10fa5629effcebead382083a7d9543c9526095d1f",
+      "mode": 420
+    },
+    "Contents/Resources/_tcl_data/cookiejar0.2/public_suffix_list.dat.gz": {
+      "type": "file",
+      "bytes": 70835,
+      "sha256": "22b8b49a17178863832dbbb646946b38f0f879cb1cd5cb3e7490e62a055fc623",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/bgerror.tcl": {
+      "type": "file",
+      "bytes": 8924,
+      "sha256": "391d0b6ab287c01887db14a270fd7456caf9dea8163806d2a6910b085c1c9c64",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/button.tcl": {
+      "type": "file",
+      "bytes": 20834,
+      "sha256": "7fba8f38b382468ae412541d63ab75223822fac023febb0b46532f2fa8d7fff9",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/choosedir.tcl": {
+      "type": "file",
+      "bytes": 9681,
+      "sha256": "1536eae9e69ba05da9951a7125e836534423014700a09ec63c82d9cbbe9cb244",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/clrpick.tcl": {
+      "type": "file",
+      "bytes": 21550,
+      "sha256": "c91f2715d02624249aff12c9ed7825d65964c21bcf5c0c32b0331c9260b07dc9",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/comdlg.tcl": {
+      "type": "file",
+      "bytes": 8355,
+      "sha256": "fed47f393ff89f299d83ff482d3aa4ae61ced53dd75f3819a52c8e69b9a318cf",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/console.tcl": {
+      "type": "file",
+      "bytes": 32084,
+      "sha256": "dc90799d3fb1828944f8394a9846b3d4a9e10d280bdff5bacbf02b82f0bd284b",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/dialog.tcl": {
+      "type": "file",
+      "bytes": 5800,
+      "sha256": "463fdecfc1af0f70c8f0dba06a4865ce2a3311c2a52308df23891f0fcbc4f6ad",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/entry.tcl": {
+      "type": "file",
+      "bytes": 18659,
+      "sha256": "8904b3e1fc746afdd4e3731d80dac785d5e8cab1ad954eeec525800be8c8ed85",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/focus.tcl": {
+      "type": "file",
+      "bytes": 4856,
+      "sha256": "2b6f3cfb78c0a1d1e88dbdf9afe8eb80e5f5a0035f7d0f18981a327dd79d8377",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/fontchooser.tcl": {
+      "type": "file",
+      "bytes": 15648,
+      "sha256": "8b78e74195f9e13e82349e0472c241db3382b6c4524a936d5cfe9ad3e6aab61b",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/iconbadges.tcl": {
+      "type": "file",
+      "bytes": 13046,
+      "sha256": "e5015ee51106c53e623013ba6b6bcf17f6bec9686909bd3af44db9a58062ece2",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/iconlist.tcl": {
+      "type": "file",
+      "bytes": 16403,
+      "sha256": "0e7c03224247b03ca1db39d01f58498b0356e2e483630f79f629e0b0c50d392f",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/icons.tcl": {
+      "type": "file",
+      "bytes": 2380,
+      "sha256": "1082bdba6aeb87061d7147097b969edb8b458377078928bfdcc627778a710822",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tk_data/listbox.tcl": {
+      "type": "file",
+      "bytes": 13771,
+      "sha256": "5cb48eecb7389ad0868e42d8a5a1ef86f193d6461b32210c54e5a69705bca1bf",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/megawidget.tcl": {
+      "type": "file",
+      "bytes": 9570,
+      "sha256": "eeb4dfdc6bb2256c83c0374782cc6afe1578232b32b4cb216faccdb975f42958",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/menu.tcl": {
+      "type": "file",
+      "bytes": 38199,
+      "sha256": "4ab1819b71532aeb493c63df54b572fe7ce3f474f1e449714b25c6dadd302ab8",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/mkpsenc.tcl": {
+      "type": "file",
+      "bytes": 29352,
+      "sha256": "0ac9d11d4046ef4d8e6d219f6941bf69c6ae448c6a1c2f7fc382f84b5786f660",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgbox.tcl": {
+      "type": "file",
+      "bytes": 17249,
+      "sha256": "1da78ffbd719cc38cfbeb2aeb0a1b18e46ba4477963c2fc7a0c22f4d3254a187",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tk_data/optMenu.tcl": {
+      "type": "file",
+      "bytes": 1580,
+      "sha256": "2805d470102800d8af66fee3c030feeb45b4e969c37414838acb086e5fe14dcd",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/palette.tcl": {
+      "type": "file",
+      "bytes": 9491,
+      "sha256": "59709065d66d690b50cd8b5a6dd99fa5e92a90e94d4e9df0c107eff1198f4e01",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/panedwindow.tcl": {
+      "type": "file",
+      "bytes": 5162,
+      "sha256": "813d5da099883418818d9a9eb8dea0d38e1eebe29b903f794bedba64e7304a32",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/pkgIndex.tcl": {
+      "type": "file",
+      "bytes": 223,
+      "sha256": "2721c3193aed2e07e1e8b617876b800e988bc1cdde5c0e7f5564601fede1daad",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/print.tcl": {
+      "type": "file",
+      "bytes": 42536,
+      "sha256": "973d400c618b83956ca0ab88ec7711f03c18e9311cfe3d204fa600e2f139d01a",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/safetk.tcl": {
+      "type": "file",
+      "bytes": 7372,
+      "sha256": "318c663c2ff6e8fd2c33e8cf0918342b0431a9151c1e05d8037f4ee7bfc6add1",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/scale.tcl": {
+      "type": "file",
+      "bytes": 7928,
+      "sha256": "43b1e9c6f29e6a9fa09186fc51029a95dd4dc70a0cf0ddf92af058083fd4567c",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/scaling.tcl": {
+      "type": "file",
+      "bytes": 6496,
+      "sha256": "20c4f15b4859e029122901abdbb6b95fe744094fb982f6168e4d55135e69efe7",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/scrlbar.tcl": {
+      "type": "file",
+      "bytes": 14282,
+      "sha256": "ba1c40064864b01a25a3edd869b05b2dae745ddda8b12721db6980563a4b040f",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/spinbox.tcl": {
+      "type": "file",
+      "bytes": 16029,
+      "sha256": "7239b27458867b25ec2fde06f2ea8833d481f1cfaf5804e7977f8d5a10bbb57b",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/systray.tcl": {
+      "type": "file",
+      "bytes": 14489,
+      "sha256": "36b25a0a9cf4a9f1897aa90e145235aeb69e4146a761510d7475b16fc104b339",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/tclIndex": {
+      "type": "file",
+      "bytes": 20142,
+      "sha256": "f083821ef84fa181a8e7cb95018490d3661b17fee06897e738eeb92823da0234",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/tearoff.tcl": {
+      "type": "file",
+      "bytes": 4439,
+      "sha256": "7e0262027b3923105262ada30dcc285124397e3929eb1b198b429ddda81e73ff",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/text.tcl": {
+      "type": "file",
+      "bytes": 36150,
+      "sha256": "03448f1557595e4487d86a68b93129b81f5e256301ddcc6b3742a40adca87b66",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/tk.tcl": {
+      "type": "file",
+      "bytes": 26717,
+      "sha256": "a8a68093d26a32b78cc58b074fb4cd29b5a3312b4898be452395d7e2ce635cf1",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/tkAppInit.c": {
+      "type": "file",
+      "bytes": 5543,
+      "sha256": "620e519f26d3c1c147e4c703c2c36b39d4f8704c6d7df8d499c41350d683fcfa",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/tkfbox.tcl": {
+      "type": "file",
+      "bytes": 37326,
+      "sha256": "f4a89638d5145cb5a356a7eca38999356070e70392d74aab3e0da16470b2cfc5",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk": {
+      "type": "directory"
+    },
+    "Contents/Resources/_tk_data/xmfbox.tcl": {
+      "type": "file",
+      "bytes": 25855,
+      "sha256": "8051bca4e346a27eb1d0e361bbfa10ff5aff9a4c8c7ef14f283a050656da1624",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/altTheme.tcl": {
+      "type": "file",
+      "bytes": 5618,
+      "sha256": "a92d5585c91f1c2e4bb8e92cf874e99d61bbdbecad1c2b9a9511d5a13e20238c",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/aquaTheme.tcl": {
+      "type": "file",
+      "bytes": 8137,
+      "sha256": "25a38de6dbd4b9f8fb64635d55a5a0da4bc6b3b3d256bcb94b84303a99cf645d",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/button.tcl": {
+      "type": "file",
+      "bytes": 2916,
+      "sha256": "58c4c1ac28e7a4da35df11a40ce9d7dc69b7ff56882c69a50d2947f47449076a",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/clamTheme.tcl": {
+      "type": "file",
+      "bytes": 6792,
+      "sha256": "4d4c1a399553d4198ea822fbe73cf21c2c1fb60a4edd4069cad0ecf58dc614c3",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/classicTheme.tcl": {
+      "type": "file",
+      "bytes": 5285,
+      "sha256": "8156dadbff4efde1cf4c48286e73aa915f7d8869583660e28d4eb608fdb6ebf7",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/combobox.tcl": {
+      "type": "file",
+      "bytes": 15488,
+      "sha256": "56999ea89dd3b97f64c11de9b515fc2a71ee3dbaee927c6fd45d37be4fdee133",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/cursors.tcl": {
+      "type": "file",
+      "bytes": 4439,
+      "sha256": "685b7f1737c606841f2a797f989b0153f88bbb62e80210c00524ef8526073682",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/defaults.tcl": {
+      "type": "file",
+      "bytes": 8025,
+      "sha256": "8a2d71b2d98bc05ae8ce68fe888ebefeaee5e788734f8ea9bc0ab7aeab02bced",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/entry.tcl": {
+      "type": "file",
+      "bytes": 18034,
+      "sha256": "081ae003913a17172782a9ae48c08f7433a6e3f02e51e52ed46cc99a62f4d694",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/fonts.tcl": {
+      "type": "file",
+      "bytes": 5031,
+      "sha256": "235fbff958f5f420d86fdc40063441625ab3838f4a35d2210a9e1f43c30cdc78",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/menubutton.tcl": {
+      "type": "file",
+      "bytes": 6202,
+      "sha256": "98fdf67d20188be9074e04a1ce4d91c4dc0562bc4762598ac42520d4d0eb100f",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/notebook.tcl": {
+      "type": "file",
+      "bytes": 7464,
+      "sha256": "6aa711938fd62ff90535ab71d9091440c66f7c9ef028fe1db883acc38f0d58e4",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/panedwindow.tcl": {
+      "type": "file",
+      "bytes": 2028,
+      "sha256": "5cdd719102c4f978cbd225ff9ea81256967839c26b2460c93a94702b94b9cc80",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/progress.tcl": {
+      "type": "file",
+      "bytes": 1218,
+      "sha256": "440dfbd799945c9ee8abf275ef8715ef0663f278cc3117f6dd033fabca6c295b",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/scale.tcl": {
+      "type": "file",
+      "bytes": 2580,
+      "sha256": "419012f3c07d4ae138f324b40b2e19178d3f7d277d85078451fbf4cfbed6125a",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/scrollbar.tcl": {
+      "type": "file",
+      "bytes": 2956,
+      "sha256": "eab2c42fdd826b37b7308d4834ddef063b5f8125f21b00677746c03f66e2351e",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/sizegrip.tcl": {
+      "type": "file",
+      "bytes": 2353,
+      "sha256": "a7132288dda9b5acc5f7751ba6eec8399f60988a2bebd480982a8c0a6418a27f",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/spinbox.tcl": {
+      "type": "file",
+      "bytes": 5309,
+      "sha256": "b6522ed8a2f1bb6d999a2e010c6ec276f770ba39432615eb7fc0635c431dd956",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/treeview.tcl": {
+      "type": "file",
+      "bytes": 11898,
+      "sha256": "cdc70e8b5f49cc77daf2866a69fbe2b37a0e3f12742e405eb5c1b31fe3a9d62d",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/ttk.tcl": {
+      "type": "file",
+      "bytes": 6408,
+      "sha256": "ccfae8b866f51fdc5ce415a82300c8a85423228d99b80c61453c242989127f1c",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/utils.tcl": {
+      "type": "file",
+      "bytes": 7293,
+      "sha256": "c7886c6bcf00c33c2ae165a9cdafb9eb65ef0a1ca93e91f54d9f7783e089c038",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/vistaTheme.tcl": {
+      "type": "file",
+      "bytes": 9491,
+      "sha256": "7fb0dabbcf6044447d422ec552ba42776b8bf9c2b100c1ea62849abcca1aa13c",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/winTheme.tcl": {
+      "type": "file",
+      "bytes": 4054,
+      "sha256": "f85a87d14deab7ab5d7306be8a0b3deaad2c81e7111eefce10e14b863bf06eff",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/ttk/xpTheme.tcl": {
+      "type": "file",
+      "bytes": 3299,
+      "sha256": "6d6f529ed6055e74e9324aeeaeca1060a46180cdc561b55cc52a74cc710bff6f",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/README": {
+      "type": "file",
+      "bytes": 322,
+      "sha256": "2695adff8e900c31b4d86414d22b8a49d6dd865ca3dd99678fa355cdc46093a8",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/logo.eps": {
+      "type": "file",
+      "bytes": 32891,
+      "sha256": "0dbef0fdf9c232ea53d9676b43eda981fd13f75366bd26898394f5da5923076a",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/logo100.gif": {
+      "type": "file",
+      "bytes": 2341,
+      "sha256": "72f6b34d3c8f424ff0a290a793fcfbf34fd5630a916cd02e0a5dda0144b5957f",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/logo64.gif": {
+      "type": "file",
+      "bytes": 1670,
+      "sha256": "138c240382304f350383b02ed56c69103a9431c0544eb1ec5dcd7dec7a555dd9",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/logoLarge.gif": {
+      "type": "file",
+      "bytes": 11000,
+      "sha256": "0f404764d07a6ae2ef9e1e0e8eaac278b7d488d61cf1c084146f2f33b485f2ed",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/logoMed.gif": {
+      "type": "file",
+      "bytes": 3889,
+      "sha256": "4d0bd3228ab4cc3e5159f4337be969ec7b7334e265c99b7633e3daf3c3fcfb62",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/pwrdLogo.eps": {
+      "type": "file",
+      "bytes": 27800,
+      "sha256": "4928cb22d8fd8abd96f6803437bb8b9cb786170a840e824f5ea41810a8d02691",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/pwrdLogo100.gif": {
+      "type": "file",
+      "bytes": 1615,
+      "sha256": "bcc0e6458249433e8cba6c58122b7c0efa9557cbc8fb5f9392eed5d2579fc70b",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/pwrdLogo150.gif": {
+      "type": "file",
+      "bytes": 2489,
+      "sha256": "5fc25c30aee76477f1c4e922931cc806823df059525583ff5705705d9e913c1c",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/pwrdLogo175.gif": {
+      "type": "file",
+      "bytes": 2981,
+      "sha256": "62866e95501c436b329a15432355743c6efd64a37cfb65bcece465ab63ecf240",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/pwrdLogo200.gif": {
+      "type": "file",
+      "bytes": 3491,
+      "sha256": "bad9116386343f4a4c394bdb87146e49f674f687d52bb847bd9e8198fda382cc",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/pwrdLogo75.gif": {
+      "type": "file",
+      "bytes": 1171,
+      "sha256": "462a8ff8fd051a8100e8c6c086f497e4056ace5b20b44791f4aab964b010a448",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/images/tai-ku.gif": {
+      "type": "file",
+      "bytes": 5473,
+      "sha256": "e538f8f4934ca6e1ce29416d292171f28e67da6c72ed9d236ba42f37445ea41e",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/cs.msg": {
+      "type": "file",
+      "bytes": 4632,
+      "sha256": "3a5bf9bc934cf460852311a5bd1ef42ac20d86380270ed18438b52b6066ed27f",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/da.msg": {
+      "type": "file",
+      "bytes": 4604,
+      "sha256": "56a849c1f5968b788f02776d713b12cbac1146dca427f4c75851b29654616969",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/de.msg": {
+      "type": "file",
+      "bytes": 5495,
+      "sha256": "a0d7f1fd146d091f45fb05cfa4717242600b89c126bfa7b964e281be0a33a51a",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/el.msg": {
+      "type": "file",
+      "bytes": 6249,
+      "sha256": "8dbfdc232a427a51a511f580104074e81e25ed998bb844113df7b0f695e5d524",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/en.msg": {
+      "type": "file",
+      "bytes": 3882,
+      "sha256": "e0b8d1c9ea5420ce7cc4e386129bd243dc2de71b778e11ff27fcea87fbba3fee",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/en_gb.msg": {
+      "type": "file",
+      "bytes": 63,
+      "sha256": "fb93d455a9d9cf3f822c968dfb273ed931e433f2494d71d6b5f8d83dde7eacc2",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/eo.msg": {
+      "type": "file",
+      "bytes": 4643,
+      "sha256": "6068eed1d23e19e22e3e8af1a2cf5337f2a003a324dca59f2cacae73f15b273a",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/es.msg": {
+      "type": "file",
+      "bytes": 4611,
+      "sha256": "0a8bd0c5843cd0edbeb90ed7793678fb14c342eca00ada76bc10873c5ee6d7c9",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/fi.msg": {
+      "type": "file",
+      "bytes": 5649,
+      "sha256": "39939fc08223c662a540b17ec57110a4a22a10f8ad52c8b8e05acde0c38b26dd",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/fr.msg": {
+      "type": "file",
+      "bytes": 4491,
+      "sha256": "add818a39dc42f8ad709df14a04d6bf5dfbe33c741b917ff7baf60d0f6daa6fa",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/hu.msg": {
+      "type": "file",
+      "bytes": 4871,
+      "sha256": "8bb1a55cbeba90c2b025b478d9f9f6b6bc3d3cbc3514872947a33607e9a2b925",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/it.msg": {
+      "type": "file",
+      "bytes": 4423,
+      "sha256": "ec254eef121c9fa174b8a5cb80367c0c26edc4e1cbe02f79c76cdebf6251c876",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/nl.msg": {
+      "type": "file",
+      "bytes": 5196,
+      "sha256": "6c741bdb89fd01e09eea8795da4fb8e6ac3a00f5eead4a14a7786c70311264d4",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/pl.msg": {
+      "type": "file",
+      "bytes": 5419,
+      "sha256": "892af81e136d414e5a13cd025ba590e8697088bda41af9635352c903e505609c",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/pt.msg": {
+      "type": "file",
+      "bytes": 4578,
+      "sha256": "bcea3dd5bfd32042ea035136c9ebabd1ef0ff3eb60c933c33a48aca1d0e6a9da",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/ru.msg": {
+      "type": "file",
+      "bytes": 6260,
+      "sha256": "ba96032385c27cbaa8eccd8c0d5649b6e4fccea1d4cd2130e5fb0ec5cffbfd1b",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/sv.msg": {
+      "type": "file",
+      "bytes": 4471,
+      "sha256": "fa34264e73601073fc8af57833603b71064d2e316149b85c7cc3bf9739b695f9",
+      "mode": 420
+    },
+    "Contents/Resources/_tk_data/msgs/zh_cn.msg": {
+      "type": "file",
+      "bytes": 5920,
+      "sha256": "d025fe277c31998838921ab1433a4add21c61abd2b5b78142f981bc76482ab9e",
+      "mode": 420
+    },
+    "Contents/Resources/tcl9/9.0": {
+      "type": "directory"
+    },
+    "Contents/Resources/tcl9/9.0/http-2.10.2.tm": {
+      "type": "file",
+      "bytes": 180243,
+      "sha256": "56372f15e8f73234b7fb2b68f597d5a56a42d995416cdf65fe0c2da1c114e5a9",
+      "mode": 420
+    },
+    "Contents/Resources/tcl9/9.0/msgcat-1.7.1.tm": {
+      "type": "file",
+      "bytes": 37407,
+      "sha256": "80301481addb70362ffd4eb1c301471a41e59987d39dbbc2a6096ddfb415071e",
+      "mode": 420
+    },
+    "Contents/Resources/tcl9/9.0/platform": {
+      "type": "directory"
+    },
+    "Contents/Resources/tcl9/9.0/platform-1.1.0.tm": {
+      "type": "file",
+      "bytes": 11052,
+      "sha256": "4af798475ffe6a0af32f0202a7cbc7b07b59de5ddcd7f89fcbdd1b07ffe5f6e1",
+      "mode": 420
+    },
+    "Contents/Resources/tcl9/9.0/tcltest-2.5.11.tm": {
+      "type": "file",
+      "bytes": 105217,
+      "sha256": "03da6ebf2e314e6c931430761cc47cf586ded9210f9c5afed804858a78034e67",
+      "mode": 420
+    },
+    "Contents/Resources/tcl9/9.0/tdbc": {
+      "type": "directory"
+    },
+    "Contents/Resources/tcl9/9.0/tdbc/sqlite3-1.1.13.tm": {
+      "type": "file",
+      "bytes": 19554,
+      "sha256": "541880aedb9df472828df3c4d4ee64cb9e2747175effbf2f8aeec11e75f9b108",
+      "mode": 420
+    },
+    "Contents/Resources/tcl9/9.0/tdbc/sqlite3-1.1.13.uuid": {
+      "type": "file",
+      "bytes": 65,
+      "sha256": "7b4b58a44fbe5fccebd2903aab692a62707d5e8c4175c7580a81b045577e921f",
+      "mode": 420
+    },
+    "Contents/Resources/tcl9/9.0/platform/shell-1.1.4.tm": {
+      "type": "file",
+      "bytes": 5975,
+      "sha256": "54337e9db387e5f3c0a714ae225d3d915da83751d5be4a9e177e9b726d3f92d6",
+      "mode": 420
+    },
+    "Contents/Frameworks/_tcl_data": {
+      "type": "symlink",
+      "target": "../Resources/_tcl_data"
+    },
+    "Contents/Frameworks/_tk_data": {
+      "type": "symlink",
+      "target": "../Resources/_tk_data"
+    },
+    "Contents/Frameworks/base_library.zip": {
+      "type": "symlink",
+      "target": "../Resources/base_library.zip"
+    },
+    "Contents/Frameworks/libcrypto.3.dylib": {
+      "type": "file",
+      "bytes": 4846032,
+      "sha256": "6947c6ae1327fd75fca2049e1d243803e9f0dccf25b872d01366bb08717a2e1a",
+      "mode": 493
+    },
+    "Contents/Frameworks/libintl.8.dylib": {
+      "type": "file",
+      "bytes": 210816,
+      "sha256": "49a52bc4a7241bf82392f65eb3ae20f5414bdd8684e806f79115a03ec5940747",
+      "mode": 493
+    },
+    "Contents/Frameworks/liblzma.5.dylib": {
+      "type": "file",
+      "bytes": 166576,
+      "sha256": "f337280256637f971a31df9ea1d5aa9e025d5a501e0d65b83bd6534be310369d",
+      "mode": 493
+    },
+    "Contents/Frameworks/libmpdec.4.dylib": {
+      "type": "file",
+      "bytes": 170496,
+      "sha256": "0a00189df9a91e622012620fd736959c99d28deffb88137e9adf6c13f69485bb",
+      "mode": 493
+    },
+    "Contents/Frameworks/libpython3.14.dylib": {
+      "type": "file",
+      "bytes": 5923536,
+      "sha256": "4bc98ad2b009b23c303264e801af074cbe0b5c89ea897f739d4c3490e3b210be",
+      "mode": 493
+    },
+    "Contents/Frameworks/libssl.3.dylib": {
+      "type": "file",
+      "bytes": 885088,
+      "sha256": "d243a41d78e4740c507b41eeee5736fee6b534c05241f83f2e64cd8cbe7a0de1",
+      "mode": 493
+    },
+    "Contents/Frameworks/libtcl9.0.dylib": {
+      "type": "file",
+      "bytes": 1686224,
+      "sha256": "61fdd633b8a3f0d02120c1ef2a5d8c435f6b39a8e67ea41a9b3a14503a376ffe",
+      "mode": 493
+    },
+    "Contents/Frameworks/libtcl9tk9.0.dylib": {
+      "type": "file",
+      "bytes": 1666000,
+      "sha256": "347a70311f1fb1dc1d79af3d35c12ca5dc800d6f19049cedd4c5ffc2a2cee2ae",
+      "mode": 493
+    },
+    "Contents/Frameworks/libtommath.1.dylib": {
+      "type": "file",
+      "bytes": 110336,
+      "sha256": "5261cb71bd355cd2df3988d5edd4229ece367b9cad9bac8b0ccaa0465bb8e61b",
+      "mode": 493
+    },
+    "Contents/Frameworks/libzstd.1.dylib": {
+      "type": "file",
+      "bytes": 631664,
+      "sha256": "d320898f14cca509f42cb8075851efde8301e74085fff76597b2b849080785f9",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3.14": {
+      "type": "symlink",
+      "target": "python3__dot__14"
+    },
+    "Contents/Frameworks/python3__dot__14": {
+      "type": "directory"
+    },
+    "Contents/Frameworks/tcl9": {
+      "type": "symlink",
+      "target": "../Resources/tcl9"
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload": {
+      "type": "directory"
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_bisect.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 53952,
+      "sha256": "6c70e149cb86a53cad68fd9b6ed66177c2426785ebd684166c6969ce91913378",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_blake2.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 94752,
+      "sha256": "c247e59d43f053f1cf66954f3afb9067d2b8d4f70808eb00134cdc8e89c5f179",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_bz2.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 56560,
+      "sha256": "a5c492bd1777975b3616fb484e186f6646b2285a2374acef8b76138fe1a286d8",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_codecs_cn.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 168768,
+      "sha256": "684871194a2cfb3c9e3752dae42c7f0c0f938c76e65d021fca9212729a3f1ae2",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_codecs_hk.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 168256,
+      "sha256": "bc371ee66aff042c5922b6c1b1dc0e8742e5e8d2bcf2e7cc2b7babc7711decf7",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_codecs_iso2022.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 57184,
+      "sha256": "2681ea68de716699f36286c22879c995f4916213a079d89154ac1f41f8e10d16",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_codecs_jp.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 284800,
+      "sha256": "298c632d39406bca28bf0e4f48093f4c6b8870a8e54ef7f3178044e9f0975c28",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_codecs_kr.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 152224,
+      "sha256": "f07f3f22a1cb9eae358e73ffe5e9fe24b3b4cf6da3958163ad12b9db3ba2db7c",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_codecs_tw.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 151376,
+      "sha256": "c72fc8f501a9241802f24e1107164b474fda9118216240b29b10b0e66a838563",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_csv.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 76656,
+      "sha256": "d69a628c59ef62de6f95b97f833e94d1157f442972aed9107880f6a9b7a509cd",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_decimal.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 225760,
+      "sha256": "114cdc81c33f38188d922bef0eeb61f87eeb6ffc0ae4e9709fa55717292d9ac2",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_hashlib.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 85328,
+      "sha256": "4215927f89ebdedade0c5867398aa9c59764f98ccd8ce60f3531c8804ce25e1d",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_heapq.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 53616,
+      "sha256": "f75c0743eddfc54e06b1cb9204f8870b6a1b299721fcee5cd1b0e8ed4bb71f04",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_json.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 75072,
+      "sha256": "0eacae21391d4b15446b18983821b681c604851bc43f30f22369b41522f29386",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_lzma.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 77008,
+      "sha256": "177ef24cb287cd57bff1878c429bb92db22102efca5cb2a5055a6cb1553b4fcf",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_md5.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 56272,
+      "sha256": "a1a0d99902ce4ae2b5c1bb64bfe9ea43a7e87bfe957e9ebac9a3dce1efa62a4d",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_multibytecodec.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 82032,
+      "sha256": "a60744d7e33a216410760ab326e80b12e327ba700c52e443d92f063aa800ee20",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_pickle.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 158080,
+      "sha256": "de66bfd37070e15a7d1733602b0961ada6ccac72047a4188fdb6a6f79d0ae084",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_posixsubprocess.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 55344,
+      "sha256": "b96c715470648470a2c6dad989a8655ee2b7d60c37154b95aa673d518ebcc933",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_random.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 54864,
+      "sha256": "47df2065d78a470c6bd3d4d9b3b7b209c4086216909b3aa168cf8de64bce9e77",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_scproxy.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 53776,
+      "sha256": "a4365b60806d5821e055534e9193e77c0b8e6cfbdfe5fb256a58a2497a7a776a",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_sha1.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 56320,
+      "sha256": "1567f417332574689910839818bfee1ea793ef34bb00da710eafaa3fc1746470",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_sha2.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 95168,
+      "sha256": "d4d4b4b4111cc7e181eaa54fba0a0534cebc907e8ff11ef903735dee12bd4397",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_sha3.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 79136,
+      "sha256": "87184f1ebfe23b1674ed894da3c0f907ae96aa86dbb05895244c267660c2ff19",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_socket.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 122080,
+      "sha256": "95a229a3fd13d836ae6275b80bcfa3afe7f233a09485c442f2492b60bca93928",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_ssl.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 211728,
+      "sha256": "e1c23873aef07801568d0a4672db93f4d3c2e6c23bd905774e32aa6685b135aa",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_statistics.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 51120,
+      "sha256": "071c39538be0119686ea6b204e16a6c8325a0044b63b5a48b696ffed8f590362",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_struct.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 85552,
+      "sha256": "f82116621a90b2808d7d5afe68ff254ca47d0d2cbf757c23e2f9ceba3abf2282",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_tkinter.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 105200,
+      "sha256": "045c468bba25bedf7258c50fc8e0f29cc4e8b656805e980edd726953258de0f8",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_zoneinfo.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 77200,
+      "sha256": "92687784dcb3c1c8004971a8fb6aff3d690fcb5b0620378097946d04bb6e5735",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/_zstd.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 83456,
+      "sha256": "8d6a70af0ade989afdf104dd0a9d0e1860ae3aab4c495ed6bb2b02e499b80468",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/array.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 103344,
+      "sha256": "cfa5b431e5e5a10cc3bbe298d1086b9f6291f581fc6f68aba7948da1e5199e62",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/binascii.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 56128,
+      "sha256": "9055a70d2bd60f0fa6a15c093db76882686c102cb628dc9ff766391048e0573e",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/fcntl.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 53648,
+      "sha256": "0336a742012e157f29d9809d44b8e22cf6f2da23c66591814c0429e0873ae9d0",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/grp.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 53936,
+      "sha256": "03bcdc3c77886c3b216e54a0b1399dcda0d6a30124ec65c8e18e99e4b37c9c1d",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/math.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 99088,
+      "sha256": "9eee78c3d7a21d46e939a0a5ab3284fee4229b9ca416fe0b076fb05118253eee",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/resource.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 54304,
+      "sha256": "4f292c20e0dbf1c6bcf36d117bfcaa9cbd59ec53d199ab03b2b8b19049e6decd",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/select.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 76576,
+      "sha256": "c92e0145906b24299d81bca0cf56773ea1594c39b956dc817d56f5bd3717f83e",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/unicodedata.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 780944,
+      "sha256": "56c338b4bf0f03d0359e688e55dd74c7e88bc2db0cc2587acaca1dd8ef507399",
+      "mode": 493
+    },
+    "Contents/Frameworks/python3__dot__14/lib-dynload/zlib.cpython-314-darwin.so": {
+      "type": "file",
+      "bytes": 78560,
+      "sha256": "8b0d93294aeb313d3a3fde9da8eb69b126e8cb0407994832f95a71a8a7297f86",
+      "mode": 493
+    }
+  },
+  "dmg_sha256": "23156edaefcdfd0fcc42ba15c4bfc06bc47109c898d83a8850c8919ae6a65ac3",
+  "checks": {
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app plist": {
+      "exit_code": 0,
+      "output": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app/Contents/Info.plist: OK\n"
+    },
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app signature": {
+      "exit_code": 1,
+      "output": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app: resource fork, Finder information, or similar detritus not allowed\n"
+    },
+    "/Volumes/Grand Chronology Runner v3.2.0/Grand Chronology Runner.app plist": {
+      "exit_code": 0,
+      "output": "/Volumes/Grand Chronology Runner v3.2.0/Grand Chronology Runner.app/Contents/Info.plist: OK\n"
+    },
+    "/Volumes/Grand Chronology Runner v3.2.0/Grand Chronology Runner.app signature": {
+      "exit_code": 0,
+      "output": ""
+    }
+  },
+  "installed_3.1.0_unchanged": true,
+  "all_recovery_copies_reverified": true,
+  "build_input_files_changed": [],
+  "protected_files_verified": 8,
+  "executable_architecture": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app/Contents/MacOS/Grand Chronology Runner: Mach-O 64-bit executable arm64"
+}

@@ -1,0 +1,79 @@
+63 INFO: PyInstaller: 6.21.0, contrib hooks: 2026.6
+63 INFO: Python: 3.14.5
+86 INFO: Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O
+86 INFO: Python environment: /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv
+86 INFO: wrote /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f/GC Runner Synthetic QA.spec
+91 INFO: Module search paths (PYTHONPATH):
+['/private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f',
+ '/Users/john-blattner/.pyenv/versions/3.14.5/lib/python314.zip',
+ '/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14',
+ '/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14/lib-dynload',
+ '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER '
+ 'BUILDER/.venv/lib/python3.14/site-packages',
+ '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER']
+175 INFO: checking Analysis
+175 INFO: Building Analysis because Analysis-00.toc is non existent
+175 INFO: Looking for Python shared library...
+179 INFO: Using Python shared library: /Users/john-blattner/.pyenv/versions/3.14.5/lib/libpython3.14.dylib
+179 INFO: Running Analysis Analysis-00.toc
+179 INFO: Target bytecode optimization level: 0
+179 INFO: Initializing module dependency graph...
+179 INFO: Initializing module graph hook caches...
+184 INFO: Analyzing modules for base_library.zip ...
+810 INFO: Processing standard module hook 'hook-encodings.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+972 INFO: Processing standard module hook 'hook-math.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+1697 INFO: Processing standard module hook 'hook-difflib.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+1703 INFO: Processing standard module hook 'hook-heapq.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+1758 INFO: Processing standard module hook 'hook-pickle.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+2572 INFO: Caching module dependency graph...
+2590 INFO: Analyzing /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
+2627 INFO: Processing standard module hook 'hook-zoneinfo.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+2643 INFO: Processing standard module hook 'hook-sysconfig.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+2653 INFO: Processing standard module hook 'hook-_osx_support.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+2673 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks/pre_find_module_path'
+2673 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+2796 INFO: Processing standard module hook 'hook-_tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+2832 INFO: Processing module hooks (post-graph stage)...
+2833 INFO: Processing standard module hook 'hook-_tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+2854 INFO: Performing binary vs. data reclassification (331 entries)
+2931 INFO: Looking for ctypes DLLs
+2933 INFO: Analyzing run-time hooks ...
+2935 INFO: Including custom run-time hook '/Users/john-blattner/Documents/GRAND CHRONOLOGY/CHATGPT PLUS SETTINGS REVISION - 2026-10-01/validation/qa-3.2.0-runtime-hook.py'
+2938 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks'
+2940 INFO: Including run-time hook 'pyi_rth__tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks'
+2947 INFO: Creating base_library.zip...
+2960 INFO: Looking for dynamic libraries
+3017 INFO: Warnings written to /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f/build/GC Runner Synthetic QA/warn-GC Runner Synthetic QA.txt
+3025 INFO: Graph cross-reference written to /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f/build/GC Runner Synthetic QA/xref-GC Runner Synthetic QA.html
+3054 INFO: checking PYZ
+3054 INFO: Building PYZ because PYZ-00.toc is non existent
+3054 INFO: Building PYZ (ZlibArchive) /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f/build/GC Runner Synthetic QA/PYZ-00.pyz
+3150 INFO: Building PYZ (ZlibArchive) /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f/build/GC Runner Synthetic QA/PYZ-00.pyz completed successfully.
+3151 INFO: EXE target arch: arm64
+3151 INFO: Code signing identity: None
+3152 INFO: checking PKG
+3152 INFO: Building PKG because PKG-00.toc is non existent
+3152 INFO: Building PKG (CArchive) GC Runner Synthetic QA.pkg
+3188 INFO: Building PKG (CArchive) GC Runner Synthetic QA.pkg completed successfully.
+3189 INFO: Bootloader /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/bootloader/Darwin-64bit/runw
+3189 INFO: checking EXE
+3189 INFO: Building EXE because EXE-00.toc is non existent
+3189 INFO: Building EXE from EXE-00.toc
+3189 INFO: Copying bootloader EXE to /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f/build/GC Runner Synthetic QA/GC Runner Synthetic QA
+3190 INFO: Converting EXE to target arch (arm64)
+3397 INFO: Removing signature(s) from EXE
+3419 INFO: Modifying Mach-O image UUID(s) in EXE
+3427 INFO: Appending PKG archive to EXE
+3428 INFO: Fixing EXE headers for code signing
+3441 INFO: Re-signing the EXE
+3471 INFO: Building EXE from EXE-00.toc completed successfully.
+3474 INFO: checking COLLECT
+3474 INFO: Building COLLECT because COLLECT-00.toc is non existent
+3474 INFO: Building COLLECT COLLECT-00.toc
+5855 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+5858 INFO: checking BUNDLE
+5858 INFO: Building BUNDLE because BUNDLE-00.toc is non existent
+5858 INFO: Building BUNDLE BUNDLE-00.toc
+7362 INFO: Signing the BUNDLE...
+7582 INFO: Building BUNDLE BUNDLE-00.toc completed successfully.
+7584 INFO: Build complete! The results are available in: /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-packaged-qa-ixm7nj8f/dist

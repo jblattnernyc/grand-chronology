@@ -6,6 +6,44 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [3.2.0] - 2026-10-01
+
+Status: source phase complete; source interface, including the completed-button color, accepted by John Blattner on October 1, 2026. The source phase excluded building and installation. Under subsequent authorization, the application and DMG were built and validated across October 1–2, 2026. Runner 3.2.0 was installed and verified under separate authorization on October 2, 2026. John Blattner accepted the installed application on October 2, 2026, confirming that saved settings and the updated interface appear correctly. The completed revision folder was accessioned into GC ARCHIVE/GC 2026 on October 2, 2026, under separate authorization.
+
+### Changed
+
+- Keep Assistant and Developer visible in their existing positions as single-option, preselected ChatGPT and OpenAI radio buttons. Prompt #35 enforces both identities independently of saved state; the selected model remains in parentheses and on the separate MODEL line.
+- Remove Enable Dictation from the active General controls and future Prompt #35 output. October 1 evidence places it on the excluded Voice settings page. Retain the separate CHATGPT VOICE toggle under Additional ChatGPT Settings.
+- Preserve the accepted radio buttons, None/Custom editors, layout, presets, canonical prompts, and copy-time timestamp behavior. Codex instructions and reference photos remain outside the standard form; More about you remains supported.
+
+- Following owner visual feedback, use one preselected radio option for each fixed identity. Explanatory notes fill the available left-panel width and wrap on resize. The closing note now reads: "Before copying Prompt #35, enter the AI-generated title and Conversation ID. Copy adds the timestamp and requests a conversation summary."
+
+- Add the owner-authorized muted green completed-checklist style while preserving the existing ttk.Button widgets, six-column geometry, check marks, saved progress, and navigation. John Blattner accepted the color treatment on October 1, 2026. The exact pre-color source/test snapshot remains preserved as revision evidence.
+
+### Compatibility and validation
+
+- Preserve saved assistant_name, developer_name, and enable_dictation strings exactly as inactive data, including through unrelated edits and Reset progress. Hard reset retains its deliberate full-reset behavior.
+- Update the prospective canonical metadata schema and current documentation; preserve historical records and the separate Draft Runner 3.1.0-based behavior.
+- Add synthetic identity, dictation-retirement, save/reload, single-option-radio, and three-generation metadata interoperability coverage. Synchronize source release metadata to 3.2.0 and bundle identifier com.johnblattner.grandchronology.v3_2 without building a bundle.
+
+### Subsequent authorized build and packaging
+
+- Preserve and verify the prior dist/release outputs and installed 3.1.0 application in `/Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01` before build cleanup.
+- Run `build_all.sh` to build the 3.2.0 arm64 application and verified DMG; stop at the installation prompt. All 33 tests passed against the embedded Runner code, and a temporary packaged-process test passed using synthetic state and a mocked clipboard.
+- Verify that the DMG application matches the build contents and passes strict signature verification. The repository build copy reports the previously documented macOS metadata-related strict-signature error. The application is ad-hoc signed and is not notarized.
+- Confirm the installed 3.1.0 application is unchanged. No installation, Git operation, or archival accession occurred.
+
+### Subsequent authorized installation
+
+- Install Runner 3.2.0 from the verified DMG at `/Applications/Grand Chronology Runner.app` on October 2, 2026. Verify version, bundle identifier, complete file and symlink inventory, and strict signature at the installed path.
+- Preserve and reverify all recovery copies. The 3.1.0 recovery app developed the documented macOS extended-attribute signature issue; an identical temporary copy passed after clearing only that temporary copy's extended attributes. Preserved recovery files were not modified.
+- Retain the prior installation temporarily for rollback during replacement, then remove the temporary installation and mount directories after successful verification. Register the installed application with Launch Services without launching it. Personal state was not accessed. No Git operation or archival accession occurred.
+
+### Subsequent authorized archival placement
+
+- Move the completed revision folder once to [GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01](</Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01>) on October 2, 2026. Verify all 59 files, including the inventory, against their pre-move contents; confirm the original root path is absent.
+- Preserve the recovery copies and treat the accessioned folder as immutable historical evidence. No Git operations or filesystem immutable-flag changes were performed during placement.
+
 ## [3.1.0] - 2026-09-26
 
 Status: source interface accepted by John Blattner on September 26, 2026 after running gc_runner.py and reviewing its appearance. Three owner-supplied screenshots document the visual review. The macOS application bundle was built and validated under separate authorization, then installed and verified on September 27, 2026. No DMG was created.

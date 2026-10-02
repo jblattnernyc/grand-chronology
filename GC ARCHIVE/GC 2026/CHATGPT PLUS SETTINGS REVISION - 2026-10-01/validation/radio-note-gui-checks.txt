@@ -1,0 +1,14 @@
+........F.......................
+======================================================================
+FAIL: test_radio_layout_copy_reset_and_restart (test_gc_runner.RunnerSettingsGuiTests.test_radio_layout_copy_reset_and_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/test_gc_runner.py", line 726, in test_radio_layout_copy_reset_and_restart
+    self.assertEqual(note.cget("justify"), "left")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: <index object: 'left'> != 'left'
+
+----------------------------------------------------------------------
+Ran 32 tests in 1.404s
+
+FAILED (failures=1)

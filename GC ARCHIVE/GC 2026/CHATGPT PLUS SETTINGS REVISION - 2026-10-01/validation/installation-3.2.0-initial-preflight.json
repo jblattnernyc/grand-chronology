@@ -1,0 +1,32 @@
+{
+  "status": "FAIL",
+  "started_at": "2026-10-02T04:07:02.619968+00:00",
+  "destination": "/Applications/Grand Chronology Runner.app",
+  "checks": {
+    "/usr/bin/plutil -lint /Applications/Grand Chronology Runner.app/Contents/Info.plist": {
+      "exit_code": 0,
+      "output": "/Applications/Grand Chronology Runner.app/Contents/Info.plist: OK\n"
+    },
+    "/usr/bin/codesign --verify --deep --strict /Applications/Grand Chronology Runner.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/usr/bin/plutil -lint /Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01/installed/Grand Chronology Runner.app/Contents/Info.plist": {
+      "exit_code": 0,
+      "output": "/Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01/installed/Grand Chronology Runner.app/Contents/Info.plist: OK\n"
+    },
+    "/usr/bin/codesign --verify --deep --strict /Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01/installed/Grand Chronology Runner.app": {
+      "exit_code": 1,
+      "output": "/Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01/installed/Grand Chronology Runner.app: resource fork, Finder information, or similar detritus not allowed\n"
+    }
+  },
+  "launched": false,
+  "personal_state_accessed": false,
+  "recovery_copies_verified": true,
+  "prior_identity": {
+    "CFBundleShortVersionString": "3.1.0",
+    "CFBundleVersion": "3.1.0",
+    "CFBundleIdentifier": "com.johnblattner.grandchronology.v3_1"
+  },
+  "error": "RuntimeError(\"Command failed: ['/usr/bin/codesign', '--verify', '--deep', '--strict', '/Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01/installed/Grand Chronology Runner.app']\\n/Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01/installed/Grand Chronology Runner.app: resource fork, Finder information, or similar detritus not allowed\\n\")"
+}

@@ -1,0 +1,82 @@
+{
+  "status": "PASS",
+  "started_at": "2026-10-02T04:07:44.898281+00:00",
+  "destination": "/Applications/Grand Chronology Runner.app",
+  "checks": {
+    "/usr/bin/plutil -lint /Applications/Grand Chronology Runner.app/Contents/Info.plist": {
+      "exit_code": 0,
+      "output": "/Applications/Grand Chronology Runner.app/Contents/Info.plist: OK\n"
+    },
+    "/usr/bin/codesign --verify --deep --strict /Applications/Grand Chronology Runner.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/usr/bin/ditto --noextattr --noqtn /Users/john-blattner/Documents/Grand Chronology Runner Recovery/2026-10-01/installed/Grand Chronology Runner.app /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-recovery-signature-zvlxmfsx/Grand Chronology Runner.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/usr/bin/xattr -cr /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-recovery-signature-zvlxmfsx/Grand Chronology Runner.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/usr/bin/plutil -lint /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-recovery-signature-zvlxmfsx/Grand Chronology Runner.app/Contents/Info.plist": {
+      "exit_code": 0,
+      "output": "/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-recovery-signature-zvlxmfsx/Grand Chronology Runner.app/Contents/Info.plist: OK\n"
+    },
+    "/usr/bin/codesign --verify --deep --strict /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-recovery-signature-zvlxmfsx/Grand Chronology Runner.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/usr/bin/hdiutil attach -readonly -nobrowse -noautoopen -mountpoint /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-install-mount-t7pdjdl_/volume /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/release/Grand Chronology Runner v3.2.0.dmg": {
+      "exit_code": 0,
+      "output": "expected   CRC32 $68BA6F41\n/dev/disk4          \tGUID_partition_scheme          \t\n/dev/disk4s1        \tApple_HFS                      \t/private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-install-mount-t7pdjdl_/volume\nhdiutil: WARNING: 'hdiutil attach -readonly -nobrowse -mountpoint ...' is deprecated. Please use 'diskutil image attach --readOnly --mountOptions nobrowse --mountPoint ...' instead.\n"
+    },
+    "/usr/bin/plutil -lint /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-install-mount-t7pdjdl_/volume/Grand Chronology Runner.app/Contents/Info.plist": {
+      "exit_code": 0,
+      "output": "/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-install-mount-t7pdjdl_/volume/Grand Chronology Runner.app/Contents/Info.plist: OK\n"
+    },
+    "/usr/bin/codesign --verify --deep --strict /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-install-mount-t7pdjdl_/volume/Grand Chronology Runner.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/usr/bin/ditto --noextattr --noqtn /var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-320-install-mount-t7pdjdl_/volume/Grand Chronology Runner.app /Applications/.gc-runner-320-install-luccmdyz/new.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/usr/bin/plutil -lint /Applications/.gc-runner-320-install-luccmdyz/new.app/Contents/Info.plist": {
+      "exit_code": 0,
+      "output": "/Applications/.gc-runner-320-install-luccmdyz/new.app/Contents/Info.plist: OK\n"
+    },
+    "/usr/bin/codesign --verify --deep --strict /Applications/.gc-runner-320-install-luccmdyz/new.app": {
+      "exit_code": 0,
+      "output": ""
+    },
+    "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f /Applications/Grand Chronology Runner.app": {
+      "exit_code": 0,
+      "output": ""
+    }
+  },
+  "launched": false,
+  "personal_state_accessed": false,
+  "recovery_copies_verified": true,
+  "prior_identity": {
+    "CFBundleShortVersionString": "3.1.0",
+    "CFBundleVersion": "3.1.0",
+    "CFBundleIdentifier": "com.johnblattner.grandchronology.v3_1"
+  },
+  "clean_recovery_signature_verified": true,
+  "installed_identity": {
+    "CFBundleShortVersionString": "3.2.0",
+    "CFBundleVersion": "3.2.0",
+    "CFBundleIdentifier": "com.johnblattner.grandchronology.v3_2"
+  },
+  "installed_manifest_matches_release": true,
+  "recovery_copies_unchanged": true,
+  "finished_at": "2026-10-02T04:07:47.032336+00:00",
+  "detach": {
+    "exit_code": 0,
+    "output": "\"disk4\" ejected.\nhdiutil: WARNING: 'hdiutil detach ...' is deprecated. Please use 'diskutil eject ...' instead.\n"
+  },
+  "temporary_install_directory_removed": true,
+  "temporary_mount_directory_removed": true
+}

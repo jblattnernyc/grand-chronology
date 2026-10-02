@@ -18,8 +18,10 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "3.1.0"
+APP_VERSION = "3.2.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
+ASSISTANT_NAME = "ChatGPT"
+DEVELOPER_NAME = "OpenAI"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
 DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
 DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
@@ -155,7 +157,7 @@ VALID_PETS = {value for value, _label in PET_OPTIONS}
 
 ENUM_FIELDS = {
     **{key: TOGGLE_OPTIONS for key in (
-        "enable_dictation", "enable_memory", "reference_my_writing_style", "fast_answers",
+        "enable_memory", "reference_my_writing_style", "fast_answers",
         "suggested_prompts", "record_history", *[key for key, _ in SEARCH_VOICE_FIELDS],
     )},
     "base_style_tone": BASE_STYLE_OPTIONS,
@@ -172,18 +174,19 @@ class RunnerState:
     ai_generated_title: str = ""
     conversation_id: str = ""
     topic: str = ""
-    assistant_name: str = "ChatGPT"
+    # Legacy identities remain saved data; current UI/output use fixed constants.
+    assistant_name: str = ASSISTANT_NAME
     assistant_model: str = DEFAULT_ASSISTANT_MODEL
     # Keep the legacy key for saved-state compatibility; UI/output use Thinking effort.
     intelligence_level: str = DEFAULT_INTELLIGENCE_LEVEL
-    developer_name: str = "OpenAI"
+    developer_name: str = DEVELOPER_NAME
     user_name: str = "John Blattner"
     appearance: str = DEFAULT_APPEARANCE
     contrast: str = DEFAULT_CONTRAST
     accent_color: str = DEFAULT_ACCENT_COLOR
     language: str = "English"
     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
-    enable_dictation: str = DEFAULT_ENABLE_DICTATION
+    enable_dictation: str = DEFAULT_ENABLE_DICTATION  # Retired; preserve without normalization.
     base_style_tone: str = "DEFAULT"
     warm: str = "DEFAULT"
     enthusiastic: str = "DEFAULT"
@@ -399,12 +402,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
     assistant_model = normalize_assistant_model(state.assistant_model)
     assistant_model_metadata = format_assistant_model_metadata(assistant_model)
     intelligence_level = normalize_intelligence_level(state.intelligence_level)
-    assistant_text = (
-        f"{state.assistant_name} ({assistant_model_metadata})"
-        if (state.assistant_name and assistant_model_metadata)
-        else (state.assistant_name or "AI Name (Model Name)")
-    )
-    developer_text = state.developer_name or "Name of organization behind AI model"
+    assistant_text = f"{ASSISTANT_NAME} ({assistant_model_metadata})" if assistant_model_metadata else ASSISTANT_NAME
     user_text = state.user_name or "User Name"
 
     conversation_id = getattr(state, "conversation_id", "")
@@ -420,7 +418,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         "",
         f"ASSISTANT: {assistant_text}",
         "",
-        f"DEVELOPER: {developer_text}",
+        f"DEVELOPER: {DEVELOPER_NAME}",
         "",
         f"USER: {user_text}",
         "",
@@ -430,7 +428,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         f"MODEL: {assistant_model_metadata}",
         f"THINKING EFFORT: {intelligence_level}", "",
         "SETTINGS", "", "GENERAL",
-        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", f"ENABLE DICTATION: {format_setting(state.enable_dictation, ENUM_FIELDS['enable_dictation'])}", "",
+        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", "",
         "PERSONALIZATION", "", "CHATGPT MEMORY", f"ENABLE MEMORY: {format_setting(state.enable_memory, ENUM_FIELDS['enable_memory'])}", "",
         "CUSTOM INSTRUCTIONS",
     ])
@@ -609,7 +607,11 @@ class App(tk.Tk):
             step = -1 if event.delta > 0 else 1
         self.left_canvas.yview_scroll(step, "units")
 
-    def _on_left_configure(self, _event) -> None:
+    def _on_left_configure(self, event) -> None:
+        note_width = max(1, event.width - 20)  # Match the frame's ten-pixel padding.
+        for note in self.explanatory_notes:
+            if int(note.cget("wraplength")) != note_width:
+                note.configure(wraplength=note_width)
         self.left_canvas.configure(scrollregion=self.left_canvas.bbox("all"))
 
     def _on_left_canvas_configure(self, event) -> None:
@@ -617,6 +619,7 @@ class App(tk.Tk):
 
     # ---- Left pane (Session details) -----------------------------------------
     def _build_left(self) -> None:
+        self.explanatory_notes = []
         ttk.Label(self.left, text="Session Details", font=("TkDefaultFont", 13, "bold")).grid(row=0, column=0, sticky="w")
 
         r = 1
@@ -626,40 +629,34 @@ class App(tk.Tk):
 
         self.title_var = tk.StringVar(value=self.state_data.conversation_title)
         self._field(self.left, r, "Conversation Title [appears in brackets]", self.title_var)
-        ttk.Label(self.left, text="If left blank, the TOPIC uppercased will be used inside [ ].",
-                  foreground="#64748b", wraplength=360, justify="left").grid(row=r+1, column=0, sticky="w", pady=(2, 6))
+        self._explanatory_note(r + 1, "If left blank, the TOPIC uppercased will be used inside [ ].")
         r += 2
 
         # AI-generated Title (used in #35 metadata directly under the [TOPIC OF CONVERSATION] header)
         self.ai_title_var = tk.StringVar(value=getattr(self.state_data, "ai_generated_title", ""))
         self._field(self.left, r, "AI-Generated Title (for #35)", self.ai_title_var)
-        ttk.Label(self.left, text="This will go inside the quotes on the AI-GENERATED TITLE line in #35.",
-                  foreground="#64748b", wraplength=360, justify="left").grid(row=r+1, column=0, sticky="w", pady=(2, 6))
+        self._explanatory_note(r + 1, "This will go inside the quotes on the AI-GENERATED TITLE line in #35.")
         r += 2
 
         self.conversation_id_var = tk.StringVar(value=getattr(self.state_data, "conversation_id", ""))
         self._field(self.left, r, "Conversation ID (full ChatGPT UUID)", self.conversation_id_var)
-        self.conversation_id_status_lbl = ttk.Label(
-            self.left,
-            foreground="#64748b",
-            wraplength=360,
-            justify="left",
-        )
-        self.conversation_id_status_lbl.grid(row=r+1, column=0, sticky="w", pady=(2, 6))
+        self.conversation_id_status_lbl = self._explanatory_note(r + 1, "")
         self._update_conversation_id_status()
         r += 2
 
-        self.assistant_var = tk.StringVar(value=self.state_data.assistant_name)
-        self._field(self.left, r, "Assistant", self.assistant_var)
+        self.assistant_var = tk.StringVar(value=ASSISTANT_NAME)
+        self._radio_group(self.left, r, "Assistant", self.assistant_var, [(ASSISTANT_NAME, ASSISTANT_NAME)], per_row=1)
         r += 1
 
-        self.dev_var = tk.StringVar(value=self.state_data.developer_name)
+        self.dev_var = tk.StringVar(value=DEVELOPER_NAME)
         self.user_var = tk.StringVar(value=self.state_data.user_name)
         row2 = ttk.Frame(self.left)
         row2.grid(row=r, column=0, sticky="ew")
         row2.columnconfigure(0, weight=1)
         row2.columnconfigure(1, weight=1)
-        self._field(row2, 0, "Developer", self.dev_var, col=0)
+        developer_frame = ttk.Frame(row2)
+        developer_frame.grid(row=0, column=0, sticky="ew", padx=(0, 6))
+        self._radio_group(developer_frame, 0, "Developer", self.dev_var, [(DEVELOPER_NAME, DEVELOPER_NAME)], per_row=1)
         self._field(row2, 0, "User", self.user_var, col=1)
         r += 1
 
@@ -679,10 +676,6 @@ class App(tk.Tk):
 
         self.language_var = tk.StringVar(value=self.state_data.language)
         self._radio_group(self.left, r, "LANGUAGE", self.language_var, LANGUAGE_OPTIONS, per_row=2)
-        r += 1
-
-        self.enable_dictation_var = tk.StringVar(value=self.state_data.enable_dictation)
-        self._radio_group(self.left, r, "ENABLE DICTATION", self.enable_dictation_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
         self._section_header(self.left, r, "PERSONALIZATION")
@@ -785,22 +778,17 @@ class App(tk.Tk):
         ttk.Button(row3, text="Hard reset", command=self.hard_reset).grid(row=0, column=1)
         r += 1
 
-        ttk.Label(self.left,
-                  text="Complete #35 title and Conversation ID; Copy generates its timestamp and summary request.",
-                  foreground="#64748b", wraplength=360, justify="left").grid(row=r, column=0, sticky="w", pady=(8, 0))
+        self._explanatory_note(r, "Before copying Prompt #35, enter the AI-generated title and Conversation ID.\nCopy adds the timestamp and requests a conversation summary.", pady=(8, 0))
 
         # Bind changes
         self.topic_var.trace_add("write", lambda *_: self.on_details_changed())
         self.title_var.trace_add("write", lambda *_: self.on_details_changed())
         getattr(self, "ai_title_var", tk.StringVar()).trace_add("write", lambda *_: self.on_details_changed())
         self.conversation_id_var.trace_add("write", lambda *_: self._on_conversation_id_changed())
-        self.assistant_var.trace_add("write", lambda *_: self.on_details_changed())
         self.model_var.trace_add("write", lambda *_: self.on_details_changed())
         self.intelligence_level_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.dev_var.trace_add("write", lambda *_: self.on_details_changed())
         self.user_var.trace_add("write", lambda *_: self.on_details_changed())
         self.language_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.enable_dictation_var.trace_add("write", lambda *_: self.on_details_changed())
         self.base_style_var.trace_add("write", lambda *_: self.on_details_changed())
         self.warm_var.trace_add("write", lambda *_: self.on_details_changed())
         self.enthusiastic_var.trace_add("write", lambda *_: self.on_details_changed())
@@ -824,6 +812,12 @@ class App(tk.Tk):
         self._on_nickname_mode()
         self._on_occupation_mode()
         self._on_more_about_mode()
+
+    def _explanatory_note(self, row, text, *, pady=(2, 6)) -> ttk.Label:
+        note = ttk.Label(self.left, text=text, foreground="#64748b", wraplength=360, justify="left")
+        note.grid(row=row, column=0, sticky="ew", pady=pady)
+        self.explanatory_notes.append(note)
+        return note
 
     def _field(self, parent, row, label, var, col=0) -> ttk.Entry:
         """Builds a labeled Entry bound to a StringVar.
@@ -1022,7 +1016,47 @@ class App(tk.Tk):
         self.grid_container.grid(row=0, column=0, sticky="ew")
 
         self.grid_buttons: list[ttk.Button] = []
+        self._configure_checklist_styles()
         self._build_grid_buttons()
+
+    def _configure_checklist_styles(self) -> None:
+        """Color completed buttons without changing the application theme or geometry."""
+        style = ttk.Style(self)
+        # Aqua ignores TButton background colors. A local image element supplies
+        # only the completed face; the widget and standard button bindings remain.
+        self._asked_button_images = []
+        for fill, border in (
+            ("#d7e9dc", "#95b69f"),  # Completed.
+            ("#c8dfcf", "#86a991"),  # Hover.
+            ("#b5d2bf", "#759981"),  # Pressed.
+            ("#d7e9dc", "#3478bd"),  # Keyboard focus.
+        ):
+            face = tk.PhotoImage(master=self, width=20, height=20)
+            # Transparent margins retain the native button's visual footprint.
+            for y in range(4, 16):
+                inset = 2 if y in (4, 15) else 1 if y in (5, 14) else 0
+                face.put(border, to=(1 + inset, y, 19 - inset, y + 1))
+                if 4 < y < 15:
+                    inner = 2 if y in (5, 14) else 1
+                    face.put(fill, to=(1 + inner, y, 19 - inner, y + 1))
+            self._asked_button_images.append(face)
+        normal, hover, pressed, focus = self._asked_button_images
+        style.element_create("GCAsked.face", "image", normal,
+                             ("pressed", pressed), ("focus", focus), ("active", hover),
+                             border=(4, 7, 4, 7), sticky="nsew")
+        style.layout("GCAsked.TButton", [("GCAsked.face", {"sticky": "nsew", "children": [
+            ("Button.padding", {"sticky": "nsew", "children": [
+                ("Button.label", {"sticky": "nsew"})]})]})])
+        style.configure("GCAsked.TButton", foreground="#234b31", anchor="center")
+        style.map("GCAsked.TButton", foreground=[("pressed", "#234b31"), ("disabled", "#63766a")])
+        native = ttk.Button(self.grid_container, text="35 ✓", width=4)
+        colored = ttk.Button(self.grid_container, text="35 ✓", width=4, style="GCAsked.TButton")
+        self.update_idletasks()
+        dx = native.winfo_reqwidth() - colored.winfo_reqwidth()
+        dy = native.winfo_reqheight() - colored.winfo_reqheight()
+        style.configure("GCAsked.TButton", padding=(dx // 2, dy // 2, dx - dx // 2, dy - dy // 2))
+        native.destroy()
+        colored.destroy()
 
     def _build_grid_buttons(self) -> None:
         for b in self.grid_buttons:
@@ -1067,13 +1101,10 @@ class App(tk.Tk):
         s.conversation_title = self.title_var.get()
         s.ai_generated_title = getattr(self, 'ai_title_var', tk.StringVar()).get()
         s.conversation_id = self.conversation_id_var.get()
-        s.assistant_name = self.assistant_var.get()
         s.assistant_model = self.model_var.get()
         s.intelligence_level = self.intelligence_level_var.get()
-        s.developer_name = self.dev_var.get()
         s.user_name = self.user_var.get()
         s.language = self.language_var.get()
-        s.enable_dictation = self.enable_dictation_var.get()
         s.base_style_tone = self.base_style_var.get()
         s.warm = self.warm_var.get()
         s.enthusiastic = self.enthusiastic_var.get()
@@ -1175,13 +1206,12 @@ class App(tk.Tk):
             self.title_var.set(s.conversation_title)
             self.ai_title_var.set(s.ai_generated_title)
             self.conversation_id_var.set(s.conversation_id)
-            self.assistant_var.set(s.assistant_name)
+            self.assistant_var.set(ASSISTANT_NAME)
             self.model_var.set(normalize_assistant_model(s.assistant_model))
             self.intelligence_level_var.set(normalize_intelligence_level(s.intelligence_level))
-            self.dev_var.set(s.developer_name)
+            self.dev_var.set(DEVELOPER_NAME)
             self.user_var.set(s.user_name)
             self.language_var.set(s.language)
-            self.enable_dictation_var.set(s.enable_dictation)
             self.base_style_var.set(s.base_style_tone)
             self.warm_var.set(s.warm)
             self.enthusiastic_var.set(s.enthusiastic)
@@ -1273,7 +1303,8 @@ class App(tk.Tk):
     def render_grid(self) -> None:
         for i, btn in enumerate(self.grid_buttons):
             asked = self.state_data.asked[i]
-            btn.config(text=f"{i+1} {'✓' if asked else ''}")
+            btn.config(text=f"{i+1} {'✓' if asked else ''}",
+                       style="GCAsked.TButton" if asked else "TButton")
 
     # ---- Misc ----------------------------------------------------------------
     def toast(self, msg: str) -> None:

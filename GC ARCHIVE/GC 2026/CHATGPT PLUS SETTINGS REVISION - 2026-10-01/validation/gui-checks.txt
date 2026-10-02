@@ -1,0 +1,172 @@
+.......2026-10-01 16:23:30.604 python3[15350:254731] Error received in message reply handler: Connection invalid
+2026-10-01 16:23:30.604 python3[15350:254737] Connection Invalid error for service com.apple.hiservices-xpcservice.
+2026-10-01 16:23:30.621 python3[15350:254731] Failure on line 688 in function id scheduleApplicationNotification(LSNotificationCode, NSWorkspaceNotificationCenter *): noErr == _LSModifyNotification(notificationID, 1, &code, 0, NULL, NULL, NULL)
+EE.......................
+======================================================================
+ERROR: test_fixed_identity_survives_application_restart (test_gc_runner.RunnerSettingsGuiTests.test_fixed_identity_survives_application_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/test_gc_runner.py", line 665, in test_fixed_identity_survives_application_restart
+    app = gc_runner.App()
+  File "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py", line 475, in __init__
+    super().__init__()
+    ~~~~~~~~~~~~~~~~^^
+  File "/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14/tkinter/__init__.py", line 2484, in __init__
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
+              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: Can't find a usable tk.tcl in the following directories: 
+    //zipfs:/app/tk_library //zipfs:/lib/tk/tk_library //zipfs:/lib/tk /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0 /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tcl9.0/tk9.0 /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tcl9.0/tk9.0/Resources/Scripts /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0 /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/Resources/Scripts /Users/john-blattner/.pyenv/versions/3.14.5/lib/tk9.0 /Users/john-blattner/.pyenv/versions/3.14.5/lib/tk9.0/Resources/Scripts /opt/homebrew/lib/tk9.0 /opt/homebrew/lib/tk9.0/Resources/Scripts /Users/john-blattner/.pyenv/versions/3.14.5/lib/tk9.0 /Users/john-blattner/.pyenv/versions/lib/tk9.0 /Users/john-blattner/.pyenv/versions/3.14.5/library
+
+/opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/tk.tcl: cannot use non-numeric floating-point value "NaN" as left operand of "*"
+cannot use non-numeric floating-point value "NaN" as left operand of "*"
+    while executing
+"expr {[tk scaling] * 75}"
+    (procedure "::tk::ScalingPct" line 2)
+    invoked from within
+"::tk::ScalingPct"
+    (file "/opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/icons.tcl" line 17)
+    invoked from within
+"source /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/icons.tcl"
+    (in namespace eval "::" script line 1)
+    invoked from within
+"namespace eval :: [list source [file join $::tk_library $file.tcl]]"
+    (procedure "SourceLibFile" line 2)
+    invoked from within
+"SourceLibFile icons"
+    (in namespace eval "::tk" script line 2)
+    invoked from within
+"namespace eval ::tk {
+	SourceLibFile icons
+	SourceLibFile iconbadges
+	SourceLibFile button
+	SourceLibFile entry
+	SourceLibFile listbox
+	SourceLibFile ..."
+    (file "/opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/tk.tcl" line 505)
+    invoked from within
+"source /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/tk.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel #0 [list source $file]"
+/opt/homebrew/lib/tk9.0/tk.tcl: cannot use non-numeric floating-point value "NaN" as left operand of "*"
+cannot use non-numeric floating-point value "NaN" as left operand of "*"
+    while executing
+"expr {[tk scaling] * 75}"
+    (procedure "::tk::ScalingPct" line 2)
+    invoked from within
+"::tk::ScalingPct"
+    (file "/opt/homebrew/lib/tk9.0/icons.tcl" line 17)
+    invoked from within
+"source /opt/homebrew/lib/tk9.0/icons.tcl"
+    (in namespace eval "::" script line 1)
+    invoked from within
+"namespace eval :: [list source [file join $::tk_library $file.tcl]]"
+    (procedure "SourceLibFile" line 2)
+    invoked from within
+"SourceLibFile icons"
+    (in namespace eval "::tk" script line 2)
+    invoked from within
+"namespace eval ::tk {
+	SourceLibFile icons
+	SourceLibFile iconbadges
+	SourceLibFile button
+	SourceLibFile entry
+	SourceLibFile listbox
+	SourceLibFile ..."
+    (file "/opt/homebrew/lib/tk9.0/tk.tcl" line 505)
+    invoked from within
+"source /opt/homebrew/lib/tk9.0/tk.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel #0 [list source $file]"
+
+
+This probably means that tk wasn't installed properly.
+
+
+======================================================================
+ERROR: test_radio_layout_copy_reset_and_restart (test_gc_runner.RunnerSettingsGuiTests.test_radio_layout_copy_reset_and_restart)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/test_gc_runner.py", line 694, in test_radio_layout_copy_reset_and_restart
+    app = gc_runner.App()
+  File "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py", line 475, in __init__
+    super().__init__()
+    ~~~~~~~~~~~~~~~~^^
+  File "/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14/tkinter/__init__.py", line 2484, in __init__
+    self.tk = _tkinter.create(screenName, baseName, className, interactive, wantobjects, useTk, sync, use)
+              ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_tkinter.TclError: Can't find a usable tk.tcl in the following directories: 
+    //zipfs:/app/tk_library //zipfs:/lib/tk/tk_library //zipfs:/lib/tk /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0 /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tcl9.0/tk9.0 /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tcl9.0/tk9.0/Resources/Scripts /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0 /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/Resources/Scripts /Users/john-blattner/.pyenv/versions/3.14.5/lib/tk9.0 /Users/john-blattner/.pyenv/versions/3.14.5/lib/tk9.0/Resources/Scripts /opt/homebrew/lib/tk9.0 /opt/homebrew/lib/tk9.0/Resources/Scripts /Users/john-blattner/.pyenv/versions/3.14.5/lib/tk9.0 /Users/john-blattner/.pyenv/versions/lib/tk9.0 /Users/john-blattner/.pyenv/versions/3.14.5/library
+
+/opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/tk.tcl: cannot use non-numeric floating-point value "NaN" as left operand of "*"
+cannot use non-numeric floating-point value "NaN" as left operand of "*"
+    while executing
+"expr {[tk scaling] * 75}"
+    (procedure "::tk::ScalingPct" line 2)
+    invoked from within
+"::tk::ScalingPct"
+    (file "/opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/icons.tcl" line 17)
+    invoked from within
+"source /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/icons.tcl"
+    (in namespace eval "::" script line 1)
+    invoked from within
+"namespace eval :: [list source [file join $::tk_library $file.tcl]]"
+    (procedure "SourceLibFile" line 2)
+    invoked from within
+"SourceLibFile icons"
+    (in namespace eval "::tk" script line 2)
+    invoked from within
+"namespace eval ::tk {
+	SourceLibFile icons
+	SourceLibFile iconbadges
+	SourceLibFile button
+	SourceLibFile entry
+	SourceLibFile listbox
+	SourceLibFile ..."
+    (file "/opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/tk.tcl" line 505)
+    invoked from within
+"source /opt/homebrew/Cellar/tcl-tk/9.0.4_1/lib/tk9.0/tk.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel #0 [list source $file]"
+/opt/homebrew/lib/tk9.0/tk.tcl: cannot use non-numeric floating-point value "NaN" as left operand of "*"
+cannot use non-numeric floating-point value "NaN" as left operand of "*"
+    while executing
+"expr {[tk scaling] * 75}"
+    (procedure "::tk::ScalingPct" line 2)
+    invoked from within
+"::tk::ScalingPct"
+    (file "/opt/homebrew/lib/tk9.0/icons.tcl" line 17)
+    invoked from within
+"source /opt/homebrew/lib/tk9.0/icons.tcl"
+    (in namespace eval "::" script line 1)
+    invoked from within
+"namespace eval :: [list source [file join $::tk_library $file.tcl]]"
+    (procedure "SourceLibFile" line 2)
+    invoked from within
+"SourceLibFile icons"
+    (in namespace eval "::tk" script line 2)
+    invoked from within
+"namespace eval ::tk {
+	SourceLibFile icons
+	SourceLibFile iconbadges
+	SourceLibFile button
+	SourceLibFile entry
+	SourceLibFile listbox
+	SourceLibFile ..."
+    (file "/opt/homebrew/lib/tk9.0/tk.tcl" line 505)
+    invoked from within
+"source /opt/homebrew/lib/tk9.0/tk.tcl"
+    ("uplevel" body line 1)
+    invoked from within
+"uplevel #0 [list source $file]"
+
+
+This probably means that tk wasn't installed properly.
+
+
+----------------------------------------------------------------------
+Ran 32 tests in 0.452s
+
+FAILED (errors=2)

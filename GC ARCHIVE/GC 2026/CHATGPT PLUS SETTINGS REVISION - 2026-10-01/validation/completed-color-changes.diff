@@ -1,0 +1,103 @@
+--- before-color/gc_runner.py
++++ after-color/gc_runner.py
+@@ -1016,7 +1016,47 @@
+         self.grid_container.grid(row=0, column=0, sticky="ew")
+ 
+         self.grid_buttons: list[ttk.Button] = []
++        self._configure_checklist_styles()
+         self._build_grid_buttons()
++
++    def _configure_checklist_styles(self) -> None:
++        """Color completed buttons without changing the application theme or geometry."""
++        style = ttk.Style(self)
++        # Aqua ignores TButton background colors. A local image element supplies
++        # only the completed face; the widget and standard button bindings remain.
++        self._asked_button_images = []
++        for fill, border in (
++            ("#d7e9dc", "#95b69f"),  # Completed.
++            ("#c8dfcf", "#86a991"),  # Hover.
++            ("#b5d2bf", "#759981"),  # Pressed.
++            ("#d7e9dc", "#3478bd"),  # Keyboard focus.
++        ):
++            face = tk.PhotoImage(master=self, width=20, height=20)
++            # Transparent margins retain the native button's visual footprint.
++            for y in range(4, 16):
++                inset = 2 if y in (4, 15) else 1 if y in (5, 14) else 0
++                face.put(border, to=(1 + inset, y, 19 - inset, y + 1))
++                if 4 < y < 15:
++                    inner = 2 if y in (5, 14) else 1
++                    face.put(fill, to=(1 + inner, y, 19 - inner, y + 1))
++            self._asked_button_images.append(face)
++        normal, hover, pressed, focus = self._asked_button_images
++        style.element_create("GCAsked.face", "image", normal,
++                             ("pressed", pressed), ("focus", focus), ("active", hover),
++                             border=(4, 7, 4, 7), sticky="nsew")
++        style.layout("GCAsked.TButton", [("GCAsked.face", {"sticky": "nsew", "children": [
++            ("Button.padding", {"sticky": "nsew", "children": [
++                ("Button.label", {"sticky": "nsew"})]})]})])
++        style.configure("GCAsked.TButton", foreground="#234b31", anchor="center")
++        style.map("GCAsked.TButton", foreground=[("pressed", "#234b31"), ("disabled", "#63766a")])
++        native = ttk.Button(self.grid_container, text="35 ✓", width=4)
++        colored = ttk.Button(self.grid_container, text="35 ✓", width=4, style="GCAsked.TButton")
++        self.update_idletasks()
++        dx = native.winfo_reqwidth() - colored.winfo_reqwidth()
++        dy = native.winfo_reqheight() - colored.winfo_reqheight()
++        style.configure("GCAsked.TButton", padding=(dx // 2, dy // 2, dx - dx // 2, dy - dy // 2))
++        native.destroy()
++        colored.destroy()
+ 
+     def _build_grid_buttons(self) -> None:
+         for b in self.grid_buttons:
+@@ -1263,7 +1303,8 @@
+     def render_grid(self) -> None:
+         for i, btn in enumerate(self.grid_buttons):
+             asked = self.state_data.asked[i]
+-            btn.config(text=f"{i+1} {'✓' if asked else ''}")
++            btn.config(text=f"{i+1} {'✓' if asked else ''}",
++                       style="GCAsked.TButton" if asked else "TButton")
+ 
+     # ---- Misc ----------------------------------------------------------------
+     def toast(self, msg: str) -> None:
+--- before-color/test_gc_runner.py
++++ after-color/test_gc_runner.py
+@@ -654,6 +654,40 @@
+ 
+ @unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in Tk GUI test with isolated state")
+ class RunnerSettingsGuiTests(unittest.TestCase):
++    def test_completed_button_color_preserves_geometry_and_progress(self):
++        with tempfile.TemporaryDirectory() as directory:
++            path = Path(directory) / "synthetic-state.json"
++            with patch.object(gc_runner, "STATE_PATH", path):
++                app = gc_runner.App()
++                try:
++                    app.update()
++                    theme = gc_runner.ttk.Style(app).theme_use()
++                    geometry = [(b.winfo_x(), b.winfo_y(), b.winfo_width(), b.winfo_height())
++                                for b in app.grid_buttons]
++                    app.mark_asked_next()
++                    app.update()
++                    self.assertEqual(app.grid_buttons[0].cget("text"), "1 ✓")
++                    self.assertEqual(app.grid_buttons[0].cget("style"), "GCAsked.TButton")
++                    self.assertEqual(app.grid_buttons[1].cget("style"), "TButton")
++                    self.assertEqual(geometry, [(b.winfo_x(), b.winfo_y(), b.winfo_width(), b.winfo_height())
++                                                for b in app.grid_buttons])
++                    app.grid_buttons[0].invoke()
++                    self.assertEqual(app.state_data.current_index, 0)
++                    self.assertTrue(app.state_data.asked[0])
++                    self.assertTrue(gc_runner.RunnerState.load(path).asked[0])
++                    app.state_data = gc_runner.RunnerState.load(path)
++                    app.render_grid()
++                    self.assertEqual(app.grid_buttons[0].cget("style"), "GCAsked.TButton")
++                    app.reset_progress()
++                    app.update()
++                    self.assertTrue(all(b.cget("style") == "TButton" for b in app.grid_buttons))
++                    self.assertEqual(theme, gc_runner.ttk.Style(app).theme_use())
++                    self.assertEqual(geometry, [(b.winfo_x(), b.winfo_y(), b.winfo_width(), b.winfo_height())
++                                                for b in app.grid_buttons])
++                finally:
++                    app._cancel_scheduled_save()
++                    app.destroy()
++
+     def assert_fixed_identity_radios(self, app):
+         def descendants(widget):
+             return [item for child in widget.winfo_children() for item in [child, *descendants(child)]]
