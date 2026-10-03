@@ -462,6 +462,8 @@ Use a dedicated local, nonsynchronized Grand Chronology Chrome profile containin
 
 The browser must ask where each download should be saved. The exact staging root must be separately approved before first operational use and must be an ordinary local directory, not a symbolic link, outside the repository and `GC TEXT FILES`, and not synchronized to a cloud service.
 
+John Blattner's current export-staging folder is `/Users/john-blattner/GC EXPORT STAGER`. Its role in review, accepted transcript placement, and subsequent Excel workbook updates is described in [Current export-staging folder](USER_GUIDE.md#current-export-staging-folder). Identifying this folder grants no authority for an export, placement, workbook update, or other operational step; the existing authorization and preservation requirements remain controlling.
+
 ### Browser-operator and Computer Use boundary
 
 John Blattner or Codex may inspect or control Chrome, ChatGPT, or the exporter, place accepted new transcripts, and edit specified workbook entries when the applicable owner task authorization covers those actions. Any narrower task-specific operator assignment controls. John remains responsible for mandatory direct human source comparison.

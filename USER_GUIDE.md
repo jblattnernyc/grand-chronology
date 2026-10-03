@@ -345,6 +345,12 @@ If any required setting is unavailable, renamed, combined, or materially changed
 
 The exporter selection `Year/Month/Day` controls only the exporter's Date & Time presentation. It does not replace the Prompt #35 timestamp or the workbook Date and ISO 8601 values. Treat `{Timestamp}` as exporter-supplied filename metadata and verify its rendered form from the actual export. Preserve the complete emitted filename exactly; never reconstruct it from Prompt #35 or workbook metadata.
 
+### Current export-staging folder
+
+John Blattner uses `/Users/john-blattner/GC EXPORT STAGER` as the current holding directory for exported Grand Chronology sessions. Files remain there pending the required review, direct human source comparison, classification, and accepted placement in their respective folders under `GC TEXT FILES`. Corresponding Excel workbook updates and saved-entry validation follow accepted placement under the applicable owner authorization.
+
+The existing authorization, staging-directory, exact-filename, raw-byte preservation, failure-handling, and transcript-immutability requirements continue to apply.
+
 ### Export and staging
 
 When operation is separately authorized:
