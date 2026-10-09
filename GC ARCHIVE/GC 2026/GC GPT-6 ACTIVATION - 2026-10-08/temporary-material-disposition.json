@@ -1,0 +1,25 @@
+{
+  "date": "2026-10-08",
+  "result": "PASS",
+  "authority": "Invoked October 8 authorization: resolve temporary build and recovery material after accepted outcome; final owner acceptance received.",
+  "verified_before_removal": [
+    "Installed complete bundle inventory and strict signature",
+    "Accepted source SHA-256",
+    "Canonical 3.3.0 DMG SHA-256",
+    "Recovery copy inventories and rollback inventory",
+    "Prior 3.2.0 DMG still present"
+  ],
+  "removed": [
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC GPT-6 ACTIVATION - 2026-10-08/temporary-release-recovery",
+    "/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3",
+    "/Applications/.gc-runner-3.2.0-rollback-20261008.app",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC GPT-6 ACTIVATION - 2026-10-08/.DS_Store",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC GPT-6 ACTIVATION - 2026-10-08/CHATGPT PLUS SETTINGS REVISION - 2026-10-08/.DS_Store"
+  ],
+  "retained": [
+    "/Applications/Grand Chronology Runner.app",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/release/Grand Chronology Runner v3.3.0.dmg",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/release/Grand Chronology Runner v3.2.0.dmg"
+  ],
+  "installed_bundle_and_dmg_unchanged_after_removal": true
+}

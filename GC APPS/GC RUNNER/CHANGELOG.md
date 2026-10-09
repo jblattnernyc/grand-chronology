@@ -6,6 +6,28 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [3.3.0] - 2026-10-08
+
+Status: both source interfaces owner-accepted on October 8, 2026. Runner 3.3.0 built, packaged, installed, and technically verified. John Blattner subsequently confirmed the installed interface and saved settings and accepted the completed result; GPT-6 was activated on October 8, 2026.
+
+### Changed
+
+- Preserve the accepted October 1 interface conventions. Radio choices reflow only when needed, retaining four tone columns when space permits; long custom-instruction captions wrap without moving the editor. Correct the right-pane sizing constraint so the prompt viewer fits the window.
+
+- Offer only GPT-5.6 Sol and GPT-6, with GPT-6 preferred. Apply the approved owner presets to fresh, deliberately reset, and missing fields while preserving existing supported saved selections.
+- Add Layout and visuals (Default/Simple; Simple preset). Match the October 8 order: Memory, Writing, Characteristics, Custom Instructions, Additional ChatGPT Settings; Characteristics follows Base style and tone, Warmth, Enthusiasm, Emoji, Layout and visuals, Headers and lists.
+- Remove Nerdy from the current tone choices; preserve retired values and require supported model, effort, tone, and layout selections before Prompt #35 copying or completion. Preserve canonical prompts, UUID validation, copy-time timestamps, fixed identities, custom text, progress, and reset distinctions.
+- Synchronize prospective documentation and source-derived release identity to 3.3.0, bundle `com.johnblattner.grandchronology.v3_3`, and `Grand Chronology Runner v3.3.0.dmg`. GPT-6 became active following final owner acceptance on October 8, 2026.
+
+### Authorized build and installation
+
+- After explicit acceptance of both source interfaces, build the official application and DMG with the inspected canonical workflow in temporary staging. Reuse the existing managed environment without replacing dependencies or changing immutable flags or recursive permissions.
+- Verify normalized embedded-code correspondence to the accepted source, all 36 Runner tests against both built and installed embedded code, complete bundle contents, DMG checksum, and strict signatures for the DMG application and installed application.
+- Install version 3.3.0, bundle `com.johnblattner.grandchronology.v3_3`, at `/Applications/Grand Chronology Runner.app`. Retain verified prior outputs and a rollback copy until final owner acceptance. Preserve personal state; no normal installed-app launch was performed during technical validation.
+- The release is ad-hoc signed and not notarized. The separate installed-interface and final activation acceptance gates were completed on October 8, 2026. Draft Runner remains unpackaged.
+
+- The canonical repository dist copy exhibits the known macOS metadata-related strict-signature limitation. Its file inventory matches the installed bundle, and a temporary copy verifies after clearing only its extended attributes, without re-signing. The installed and DMG copies pass strict verification.
+
 ## [3.2.0] - 2026-10-01
 
 Status: source phase complete; source interface, including the completed-button color, accepted by John Blattner on October 1, 2026. The source phase excluded building and installation. Under subsequent authorization, the application and DMG were built and validated across October 1–2, 2026. Runner 3.2.0 was installed and verified under separate authorization on October 2, 2026. John Blattner accepted the installed application on October 2, 2026, confirming that saved settings and the updated interface appear correctly. The completed revision folder was accessioned into GC ARCHIVE/GC 2026 on October 2, 2026, under separate authorization.

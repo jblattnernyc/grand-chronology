@@ -1,4 +1,6 @@
 import json
+import os
+import sys
 import re
 import tempfile
 from datetime import datetime, timezone
@@ -117,16 +119,37 @@ class DraftSettingsMigrationTests(unittest.TestCase):
     def test_revised_prompt_order_preserves_draft_notes(self):
         block = draft.build_q35_block(draft.RunnerState()).splitlines()
         expected = [
-            "MODEL: GPT-5.6 Sol", "THINKING EFFORT: HIGH", "SETTINGS", "GENERAL",
-            "LANGUAGE: ENGLISH", "ENABLE DICTATION: OFF", "PERSONALIZATION",
-            "CHATGPT MEMORY", "ENABLE MEMORY: OFF", "CUSTOM INSTRUCTIONS",
-            "CHATGPT CUSTOM INSTRUCTIONS: NONE", "NICKNAME: NONE", "OCCUPATION: NONE",
-            "MORE ABOUT YOU: NONE", "WRITING", "REFERENCE MY WRITING STYLE: OFF",
-            "CHATGPT CHARACTERISTICS", "BASE STYLE AND TONE: DEFAULT", "WARMTH: DEFAULT",
-            "ENTHUSIASM: DEFAULT", "HEADERS AND LISTS: DEFAULT", "EMOJI: DEFAULT",
-            "ADDITIONAL CHATGPT SETTINGS", "FAST ANSWERS: OFF", "SUGGESTED PROMPTS: OFF",
-            "REFERENCE RECORD HISTORY: OFF", "WEB SEARCH: OFF", "CHATGPT VOICE: OFF",
-            "LIBRARY SEARCH: OFF", "CONNECTOR SEARCH: OFF", f"NOTES: {draft.DRAFT_NOTES}",
+            "MODEL: GPT-6",
+            "THINKING EFFORT: HIGH",
+            "SETTINGS",
+            "GENERAL",
+            "LANGUAGE: ENGLISH",
+            "PERSONALIZATION",
+            "CHATGPT MEMORY",
+            "ENABLE MEMORY: OFF",
+            "WRITING",
+            "REFERENCE MY WRITING STYLE: OFF",
+            "CHATGPT CHARACTERISTICS",
+            "BASE STYLE AND TONE: PROFESSIONAL",
+            "WARMTH: LESS",
+            "ENTHUSIASM: LESS",
+            "EMOJI: LESS",
+            "LAYOUT AND VISUALS: SIMPLE",
+            "HEADERS AND LISTS: MORE",
+            "CUSTOM INSTRUCTIONS",
+            "CHATGPT CUSTOM INSTRUCTIONS: NONE",
+            "NICKNAME: NONE",
+            "OCCUPATION: NONE",
+            "MORE ABOUT YOU: NONE",
+            "ADDITIONAL CHATGPT SETTINGS",
+            "FAST ANSWERS: OFF",
+            "SUGGESTED PROMPTS: OFF",
+            "REFERENCE RECORD HISTORY: OFF",
+            "WEB SEARCH: ON",
+            "CHATGPT VOICE: OFF",
+            "LIBRARY SEARCH: OFF",
+            "CONNECTOR SEARCH: OFF",
+            f"NOTES: {draft.DRAFT_NOTES}",
             draft.TIMESTAMP_PLACEHOLDER,
         ]
         self.assertEqual([line for line in block if line][6:], expected)
@@ -170,14 +193,14 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                         "icon_color", "future_key", "memory_saved", "custom_instructions_text"):
                 self.assertEqual(saved[key], legacy[key])
             self.assertEqual(saved["language"], "English")
-            self.assertEqual(saved["schema_version"], 7)
+            self.assertEqual(saved["schema_version"], 8)
             self.assertEqual(saved["assistant_model"], "Unlisted model")
             self.assertEqual(saved["intelligence_level"], "Custom effort")
 
     def test_earlier_personal_schemas_and_explicit_memory_precedence(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
-            for schema in range(1, 7):
+            for schema in range(1, 8):
                 with self.subTest(schema=schema):
                     payload = {
                         "schema_version": schema,
@@ -189,7 +212,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     }
                     path.write_text(json.dumps(payload))
                     loaded = draft.RunnerState.load(path)
-                    self.assertEqual(loaded.schema_version, 7)
+                    self.assertEqual(loaded.schema_version, 8)
                     self.assertEqual(loaded.language, "English")
                     self.assertEqual(loaded.enable_memory, "ON")
                     self.assertEqual(loaded.reference_my_writing_style, "OFF")
@@ -198,7 +221,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     loaded.save(path)
                     saved = json.loads(path.read_text())
                     self.assertEqual(saved["memory_browser"], "ON")
-                    self.assertEqual(saved["schema_version"], 7)
+                    self.assertEqual(saved["schema_version"], 8)
             payload["enable_memory"] = "OFF"
             path.write_text(json.dumps(payload))
             self.assertEqual(draft.RunnerState.load(path).enable_memory, "OFF")
@@ -259,6 +282,125 @@ class DraftSettingsMigrationTests(unittest.TestCase):
             self.assertEqual(path.read_text(), wrong_type)
 
 
+
+
+class GPT6ActivationTests(unittest.TestCase):
+    def test_presets_and_nondefault_layout_metadata(self):
+        state = draft.RunnerState()
+        expected = {"assistant_model": "GPT-6", "intelligence_level": "HIGH",
+                    "language": "English", "enable_memory": "OFF",
+                    "reference_my_writing_style": "OFF", "base_style_tone": "PROFESSIONAL",
+                    "warm": "LESS", "enthusiastic": "LESS", "emoji": "LESS",
+                    "layout_visuals": "SIMPLE", "headers_lists": "MORE", "adv_web_search": "ON"}
+        for key, value in expected.items():
+            self.assertEqual(getattr(state, key), value, key)
+        self.assertEqual([v for v, _ in draft.ASSISTANT_MODEL_OPTIONS], ["GPT-5.6 Sol", "GPT-6"])
+        self.assertEqual([v for v, _ in draft.LAYOUT_VISUALS_OPTIONS], ["DEFAULT", "SIMPLE"])
+        self.assertNotIn("NERDY", [v for v, _ in draft.BASE_STYLE_OPTIONS])
+        state.layout_visuals = "DEFAULT"
+        self.assertIn("LAYOUT AND VISUALS: DEFAULT", draft.build_q35_block(state))
+
+    def test_existing_preferences_and_retired_values_survive_round_trip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic.json"
+            for model in ("GPT-5.6 Sol", "GPT-5.5"):
+                original = {"assistant_model": model, "base_style_tone": "NERDY",
+                            "adv_web_search": "OFF", "warm": "MORE", "headers_lists": "LESS",
+                            "assistant_name": "Legacy assistant", "developer_name": "Legacy developer",
+                            "enable_dictation": "on", "topic": "Synthetic preserved topic",
+                            "custom_instructions_text": "Synthetic retained text", "future_key": {"x": 1}}
+                path.write_text(json.dumps(original))
+                before = path.read_bytes()
+                state = draft.RunnerState.load(path)
+                self.assertEqual(path.read_bytes(), before)
+                self.assertEqual(state.layout_visuals, "SIMPLE")
+                self.assertFalse(draft.session_selections_supported(state))
+                state.save(path)
+                saved = json.loads(path.read_text())
+                for key, value in original.items():
+                    self.assertEqual(saved[key], value, key)
+                block = draft.build_q35_block(state)
+                self.assertIn(f"ASSISTANT: ChatGPT ({model})", block)
+                self.assertIn("DEVELOPER: OpenAI", block)
+                self.assertNotIn("ENABLE DICTATION:", block)
+                state.base_style_tone = "PROFESSIONAL"
+                self.assertEqual(draft.session_selections_supported(state), model == "GPT-5.6 Sol")
+
+    def test_unsupported_tone_or_layout_blocks_copy_and_completion(self):
+        for key, value in (("base_style_tone", "NERDY"), ("layout_visuals", "Unlisted layout")):
+            state = draft.RunnerState(**{key: value}, current_index=draft.LAST_INDEX)
+            fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state))
+            with patch.object(draft.messagebox, "showwarning") as warning:
+                draft.App.copy_current(fake)
+                draft.App.mark_asked_next(fake)
+            self.assertEqual(warning.call_count, 2)
+            self.assertFalse(state.asked[draft.LAST_INDEX])
+            self.assertEqual(getattr(state, key), value)
+
+@unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in shared-interface parity check")
+class SharedInterfaceTests(unittest.TestCase):
+    def test_shared_controls_fit_and_match_at_supported_sizes(self):
+        runner_dir = str(Path(__file__).resolve().parents[2])
+        sys.path.insert(0, runner_dir)
+        try:
+            import gc_runner as official
+        finally:
+            sys.path.remove(runner_dir)
+        snapshots = []
+        with tempfile.TemporaryDirectory() as directory:
+            for component in (official, draft):
+                with patch.object(official, "STATE_PATH", Path(directory) / "official.json"):
+                    app = (official.App() if component is official else
+                           draft.App(state_path=Path(directory) / "draft.json", persist=False))
+                callback_errors = []
+                app.report_callback_exception = lambda *error: callback_errors.append(error)
+                records = []
+                try:
+                    for width, height in ((950, 620), (1100, 900), (1400, 900), (1920, 1050), (950, 620)):
+                        app.geometry(f"{width}x{height}")
+                        app.state_data.current_index = 34 if component is official else draft.LAST_INDEX
+                        app.render_all()
+                        app.update()
+                        # The viewer and all form choices/editors must fit horizontally.
+                        viewer_right = app.content_text.winfo_rootx() + app.content_text.winfo_width()
+                        self.assertLessEqual(viewer_right, app.winfo_rootx() + app.winfo_width())
+                        controls = list(draft.walk_widgets(app.left))
+                        for widget in controls:
+                            if isinstance(widget, (draft.ttk.Radiobutton, draft.ttk.Entry, draft.tk.Text, draft.ttk.Checkbutton)):
+                                self.assertLessEqual(widget.winfo_rootx() + widget.winfo_width(),
+                                                     app.left.winfo_rootx() + app.left.winfo_width(), str(widget))
+                        radios = []
+                        for widget in controls:
+                            if isinstance(widget, draft.ttk.Radiobutton):
+                                grid = widget.grid_info()
+                                radios.append((str(widget.cget("text")), int(grid["row"]), int(grid["column"]),
+                                               widget.winfo_width(), widget.winfo_height()))
+                        self.assertEqual(next(r for r in radios if r[0] == "OpenAI")[1], 0)
+                        notes = app.explanatory_notes[-4:]
+                        self.assertIn("Conversation ID.\nCopy adds", str(notes[-1].cget("text")))
+                        for note in notes:
+                            self.assertEqual(note.winfo_width(), app.left.winfo_width() - 20)
+                        navigation = [w for w in draft.walk_widgets(app.right)
+                                      if isinstance(w, draft.ttk.Button) and str(w.cget("text")) in
+                                      ("Copy", "Mark asked & Next", "◀︎ Prev", "Next ▶︎")]
+                        self.assertEqual(len(navigation), 4)
+                        for button in navigation:
+                            self.assertLessEqual(button.winfo_rooty() + button.winfo_height(),
+                                                 app.winfo_rooty() + app.winfo_height())
+                        records.append((radios, str(app.content_text.cget("font")),
+                                        [(str(n.cget("text")), n.winfo_width()) for n in notes],
+                                        [(str(b.cget("text")), b.winfo_x(), b.winfo_width()) for b in navigation]))
+                    self.assertFalse(callback_errors, callback_errors)
+                    snapshots.append(records)
+                finally:
+                    app._cancel_scheduled_save()
+                    app.destroy()
+        self.assertEqual(snapshots[0], snapshots[1])
+        # Wide windows retain four tone columns; narrow windows reflow without clipping.
+        wide = [r for r in snapshots[0][3][0] if r[0] in ("Professional", "Friendly", "Candid")]
+        self.assertTrue(all(r[1] == 0 for r in wide))
+        identity = next(r for r in snapshots[0][3][0] if r[0] == "OpenAI")
+        self.assertEqual(identity[1], 0)
 
 if __name__ == "__main__":
     unittest.main()

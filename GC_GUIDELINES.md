@@ -184,12 +184,6 @@ PERSONALIZATION
 CHATGPT MEMORY
 ENABLE MEMORY: OFF or ON
 
-CUSTOM INSTRUCTIONS
-CHATGPT CUSTOM INSTRUCTIONS: Text or NONE
-NICKNAME: Text or NONE
-OCCUPATION: Text or NONE
-MORE ABOUT YOU: Text or NONE
-
 WRITING
 REFERENCE MY WRITING STYLE: OFF or ON
 
@@ -197,8 +191,15 @@ CHATGPT CHARACTERISTICS
 BASE STYLE AND TONE: Actual selection
 WARMTH: Actual selection
 ENTHUSIASM: Actual selection
-HEADERS AND LISTS: Actual selection
 EMOJI: Actual selection
+LAYOUT AND VISUALS: Actual selection
+HEADERS AND LISTS: Actual selection
+
+CUSTOM INSTRUCTIONS
+CHATGPT CUSTOM INSTRUCTIONS: Text or NONE
+NICKNAME: Text or NONE
+OCCUPATION: Text or NONE
+MORE ABOUT YOU: Text or NONE
 
 ADDITIONAL CHATGPT SETTINGS
 FAST ANSWERS: OFF or ON
@@ -269,13 +270,13 @@ AI-GENERATED TITLE: "Big Bang Explained"
 
 CONVERSATION ID: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee
 
-ASSISTANT: ChatGPT (GPT-5.6 Sol)
+ASSISTANT: ChatGPT (GPT-6)
 
 DEVELOPER: OpenAI
 
 USER: John Blattner
 
-MODEL: GPT-5.6 Sol
+MODEL: GPT-6
 THINKING EFFORT: HIGH
 
 SETTINGS
@@ -288,12 +289,6 @@ PERSONALIZATION
 CHATGPT MEMORY
 ENABLE MEMORY: OFF
 
-CUSTOM INSTRUCTIONS
-CHATGPT CUSTOM INSTRUCTIONS: NONE
-NICKNAME: NONE
-OCCUPATION: NONE
-MORE ABOUT YOU: NONE
-
 WRITING
 REFERENCE MY WRITING STYLE: OFF
 
@@ -301,8 +296,15 @@ CHATGPT CHARACTERISTICS
 BASE STYLE AND TONE: PROFESSIONAL
 WARMTH: LESS
 ENTHUSIASM: LESS
-HEADERS AND LISTS: MORE
 EMOJI: LESS
+LAYOUT AND VISUALS: SIMPLE
+HEADERS AND LISTS: MORE
+
+CUSTOM INSTRUCTIONS
+CHATGPT CUSTOM INSTRUCTIONS: NONE
+NICKNAME: NONE
+OCCUPATION: NONE
+MORE ABOUT YOU: NONE
 
 ADDITIONAL CHATGPT SETTINGS
 FAST ANSWERS: OFF
@@ -316,27 +318,29 @@ CONNECTOR SEARCH: OFF
 TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
 ```
 
-The owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation is complete, and John Blattner accepted the source interface, including the completed-button color, on October 1, 2026. The source phase is complete. Under separate authorization, the 3.2.0 application and DMG were built and validated across October 1–2, 2026. Runner 3.2.0 was installed from the verified DMG on October 2, 2026; installed version, complete file contents, and strict signature verification passed. The application was not launched during installation. On October 2, 2026, John Blattner confirmed that the installed application displays his saved settings and updated interface correctly, completing owner acceptance. The DMG application also passes strict signature verification. The repository build copy retains the documented macOS metadata-related signature limitation. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
+GPT-6 became the active routine-workflow generation on October 8, 2026, under the owner-invoked activation authorization, with accepted Runner 3.3.0 and private Draft Runner 0.10.0-personal. John Blattner accepted both source interfaces on October 8, 2026. Runner 3.3.0 was subsequently built, packaged, installed at `/Applications/Grand Chronology Runner.app`, and verified; all 36 tests passed against its installed embedded code using synthetic state. The DMG and installed application passed strict ad-hoc signature verification; the application is not notarized. Draft Runner remains an unpackaged script. John Blattner inspected the installed Runner and updated Draft Runner, confirmed that their interfaces and saved settings appeared correct, and explicitly accepted the completed result for GPT-6 activation on October 8, 2026. The active generation tree is `GC TEXT FILES/GC GPT-6`, containing the eleven previously transitioned workbooks. GPT-5.6 closeout remains accepted and closed; retaining GPT-5.6 Sol as a selectable model does not reopen that cohort. No new-session, exporter, workbook, SQLite, Git, or archival-accession authority follows from this activation.
+
+Historical release record: the owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation is complete, and John Blattner accepted the source interface, including the completed-button color, on October 1, 2026. The source phase is complete. Under separate authorization, the 3.2.0 application and DMG were built and validated across October 1–2, 2026. Runner 3.2.0 was installed from the verified DMG on October 2, 2026; installed version, complete file contents, and strict signature verification passed. The application was not launched during installation. On October 2, 2026, John Blattner confirmed that the installed application displays his saved settings and updated interface correctly, completing owner acceptance. The DMG application also passes strict signature verification. The repository build copy retains the documented macOS metadata-related signature limitation. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
 
 The completed revision folder was moved and verified on October 2, 2026, at [GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01](</Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01>). Its contents are immutable historical evidence; continuing Runner maintenance remains in `GC APPS/GC RUNNER`.
 
 Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
 
 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
-2. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
-3. `WRITING`: `REFERENCE MY WRITING STYLE`.
-4. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `HEADERS AND LISTS`, `EMOJI`.
+2. `WRITING`: `REFERENCE MY WRITING STYLE`.
+3. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `EMOJI`, `LAYOUT AND VISUALS`, `HEADERS AND LISTS`.
+4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
 
-Runner 3.2.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+Runner 3.3.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
 
-Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported although it is outside the captured editor content. Screenshot selections do not replace saved selections or Runner presets.
+Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported and is visible in the October 8 evidence. The approved October 8 presets apply only to fresh state, Hard reset, and missing fields; existing supported selections remain unchanged. Screenshot custom instructions and profile text are not imported as defaults.
 
-The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. This schema applies prospectively when using Runner 3.2.0; earlier session records remain unchanged. The private Draft Runner continues to follow Runner 3.1.0 until separately authorized maintenance.
+The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. The revised order and LAYOUT AND VISUALS field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal; earlier session records remain unchanged. Draft Runner also adopts the fixed identity controls, inactive dictation preservation, and completed-button color introduced in Runner 3.2.0, while retaining its six-prompt profile and fixed Notes.
 
-Session-specific values are manually recorded; Assistant and Developer are fixed. The approved radio choices are Model: GPT-5.5 or GPT-5.6 Sol (preset); Thinking effort: Instant, Medium, or High (preset); Language: Auto-detect or English (preset). Base style and tone offers Default (preset), Professional, Friendly, Candid, Quirky, Efficient, Nerdy, and Cynical. Characteristics offer Default (preset), Less, and More. Supported toggles use Off (preset) or On; text inclusion uses None (preset) or Custom. These are Runner presets, not universal ChatGPT defaults or an exhaustive product catalog. The Runner does not read or change ChatGPT settings or access an external service.
+Session-specific values are manually recorded; Assistant and Developer are fixed. Runner 3.3.0 and Draft Runner 0.10.0-personal offer only GPT-5.6 Sol and GPT-6 (preset). Thinking effort offers Instant, Medium, and High (preset). Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Layout and visuals offers Default and Simple (preset). Web search defaults to On; other supported toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
 
-Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model and thinking-effort values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Unknown language values remain intact and do not become English.
+Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model, thinking-effort, base-style, and layout values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Saved GPT-5.5 and retired Nerdy selections require explicit supported replacements before copying or completing Prompt #35. The new saved field is `layout_visuals`; missing values use `SIMPLE`. Unknown language values remain intact and do not become English.
 
 The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a profile selector or local-runtime workflow to the Runner. The dated semantic-contract release remains unchanged. The September 8 semantic contract's General/Advanced ordering is a historical baseline; a separately authorized successor should incorporate this revision.
 
@@ -404,7 +408,7 @@ Adoption does not itself authorize installation, activation, browser operation, 
 
 GPT-5.6 is the exporter transition boundary. Beginning with GPT-5.6, the exact current official Chrome Web Store release of Mark Zhao is the default exporter for a separately authorized Grand Chronology preservation export. Earlier model generations retain their historical exporter and filename conventions unless a future universal conversion receives separate owner authorization. Existing Mark tests, pilots, and regression outputs are inactive historical evidence and are not official preservation exports.
 
-For an accepted GPT-5.6 Mark export, preserve the exact filename emitted by the authorized workflow from download through active placement. Do not reconstruct, normalize, retimestamp, slugify, or rename it. Record that exact filename in the applicable workbook. A filename collision, source-conversation or branch ambiguity, active-directory mismatch, incomplete direct review, or uncertain repository identity is a mandatory stop condition.
+For an accepted Mark export in GPT-5.6 or a subsequent generation, preserve the exact filename emitted by the authorized workflow from download through active placement. Do not reconstruct, normalize, retimestamp, slugify, or rename it. Record that exact filename in the applicable workbook. A filename collision, source-conversation or branch ambiguity, active-directory mismatch, incomplete direct review, or uncertain repository identity is a mandatory stop condition.
 
 ### Simplified preservation workflow
 

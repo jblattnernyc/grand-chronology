@@ -11,8 +11,9 @@ This document defines the operational standard for all AI agents and contributor
 1. The canonical project methodology is defined in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md`
 2. If any instruction in this file appears to conflict with the canonical guidelines, the canonical guidelines take precedence.
-3. The current default ChatGPT model-generation tree and destination for new template-conforming exemplars is:
-   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-5.6`
+3. GPT-6 is the active routine-workflow generation, activated with final owner acceptance on October 8, 2026. Its active generation tree is:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-6`
+   - GPT-5.6 closeout is owner-accepted and closed. The active GPT-6 tree already contains the eleven transitioned workbooks; do not repeat that transition.
 4. The project-level user guide is located at:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md`
 
@@ -47,7 +48,8 @@ The timestamp records one instant using Eastern local human-readable and RFC 282
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES`
    Existing archived transcript files in this tree, including official Markdown exports and preserved legacy text exports, must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents.
 2. Active generation directories:
-   - `GC GPT-5.6` (current standards)
+   - `GC GPT-6` (active; owner-accepted activation October 8, 2026)
+   - `GC GPT-5.6` (closed historical cohort)
    - `GC GPT-5.5`, `GC GPT-5.4`, `GC GPT-5.2`, `GC GPT-5.0`, `GC GPT-4.1`, `GC GPT-4` (historical phases)
 3. Topic-level organization must remain explicit (for example: `GC COSMOLOGY`, `GC AI`, `GC FIELDS`, `GC MUSIC GENRES`).
 4. Each active topic directory should include its associated Microsoft Excel `.xlsx` index where applicable. Legacy Apple Numbers `.numbers` files may remain as preserved originals or historical migration sources, but they should not be treated as the active working spreadsheet format.
@@ -84,7 +86,7 @@ The timestamp records one instant using Eastern local human-readable and RFC 282
 
 ## Filename Convention
 
-GPT-5.6 is the exporter and filename-policy transition boundary. For any later-authorized GPT-5.6 export made with the current official Chrome Web Store release of Mark Zhao, retain the exact filename emitted by the authorized workflow. Do not reconstruct, normalize, retimestamp, slugify, or rename it. Earlier model generations retain their historical timestamp-leading filename conventions unchanged unless a future universal conversion is separately authorized.
+GPT-5.6 is the exporter and filename-policy transition boundary. For any later-authorized export in GPT-5.6 or a subsequent generation made with the current official Chrome Web Store release of Mark Zhao, retain the exact filename emitted by the authorized workflow. Do not reconstruct, normalize, retimestamp, slugify, or rename it. Earlier model generations retain their historical timestamp-leading filename conventions unchanged unless a future universal conversion is separately authorized.
 
 Stop on any filename collision, case-only ambiguity, source or branch identity uncertainty, or mismatch between the approved active directory and the exact workflow-emitted filename.
 

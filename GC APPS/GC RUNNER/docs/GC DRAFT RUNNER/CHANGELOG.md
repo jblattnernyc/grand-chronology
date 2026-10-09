@@ -6,6 +6,17 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.10.0-personal] - 2026-10-08
+
+Status: source interface explicitly accepted by John Blattner on October 8, 2026. The owner subsequently confirmed its interface and saved settings and accepted the completed result for GPT-6 activation on the same date. Unpackaged script only.
+
+- Align independently with Runner 3.3.0 GPT-6 presets, supported choices, Layout and visuals, and settings/metadata order. Retain the canonical six-prompt profile and fixed draft Notes.
+- Incorporate Runner 3.2.0 fixed ChatGPT/OpenAI radio identities, omission of dictation from current output with exact inactive-state preservation, and completed-button color.
+- Advance personal schema to 8 for Layout and visuals; preserve old supported selections, retired values, custom text, identifiers, and progress. Loading remains read-only. Preserve separate state, official-state refusal, reset distinctions, and external-service prohibition.
+- Preserve prior release records and GPT-5.6 closeout. The owner accepted GPT-6 activation on October 8, 2026. Draft packaging and archival accession remain outside this completed revision.
+
+- After renewed owner authorization, match Runner shared panel construction, navigation and reset spacing, explanatory notes, two-sentence closing guidance, radio reflow, and completed-button styling. Retain only the six-prompt, draft-final-prompt, identity, and state/operational distinctions. Cross-application GUI regression covers shared controls at narrow, standard, and wide sizes.
+
 ## [0.9.0-personal] - 2026-09-27
 
 ### Changed

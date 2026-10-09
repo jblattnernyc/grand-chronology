@@ -18,12 +18,12 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "3.2.0"
+APP_VERSION = "3.3.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
-DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
+DEFAULT_ASSISTANT_MODEL = "GPT-6"
 DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
 TIMESTAMP_PLACEHOLDER = "(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)"
 CONVERSATION_ID_PLACEHOLDER = "(ENTER FULL CHATGPT CONVERSATION UUID HERE)"
@@ -31,8 +31,8 @@ CANONICAL_UUID_RE = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 )
 ASSISTANT_MODEL_OPTIONS = [
-    ("GPT-5.5", "GPT-5.5"),
     ("GPT-5.6 Sol", "GPT-5.6 Sol"),
+    ("GPT-6", "GPT-6"),
 ]
 INTELLIGENCE_LEVEL_OPTIONS = [
     ("INSTANT", "Instant"),
@@ -99,14 +99,14 @@ BASE_STYLE_OPTIONS = [
     ("CANDID", "Candid"),
     ("QUIRKY", "Quirky"),
     ("EFFICIENT", "Efficient"),
-    ("NERDY", "Nerdy"),
     ("CYNICAL", "Cynical"),
 ]
 LEVEL_OPTIONS = [
+    ("MORE", "More"),
     ("DEFAULT", "Default"),
     ("LESS", "Less"),
-    ("MORE", "More"),
 ]
+LAYOUT_VISUALS_OPTIONS = (("DEFAULT", "Default"), ("SIMPLE", "Simple"))
 TOGGLE_OPTIONS = [
     ("OFF", "Off"),
     ("ON", "On"),
@@ -161,6 +161,7 @@ ENUM_FIELDS = {
         "suggested_prompts", "record_history", *[key for key, _ in SEARCH_VOICE_FIELDS],
     )},
     "base_style_tone": BASE_STYLE_OPTIONS,
+    "layout_visuals": LAYOUT_VISUALS_OPTIONS,
     **{key: LEVEL_OPTIONS for key in ("warm", "enthusiastic", "headers_lists", "emoji")},
 }
 
@@ -187,11 +188,12 @@ class RunnerState:
     language: str = "English"
     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
     enable_dictation: str = DEFAULT_ENABLE_DICTATION  # Retired; preserve without normalization.
-    base_style_tone: str = "DEFAULT"
-    warm: str = "DEFAULT"
-    enthusiastic: str = "DEFAULT"
-    headers_lists: str = "DEFAULT"
-    emoji: str = "DEFAULT"
+    base_style_tone: str = "PROFESSIONAL"
+    warm: str = "LESS"
+    enthusiastic: str = "LESS"
+    headers_lists: str = "MORE"
+    emoji: str = "LESS"
+    layout_visuals: str = "SIMPLE"
     fast_answers: str = DEFAULT_TOGGLE
     suggested_prompts: str = DEFAULT_TOGGLE
     custom_instructions_mode: str = "NONE"
@@ -206,7 +208,7 @@ class RunnerState:
     enable_memory: str = DEFAULT_TOGGLE
     reference_my_writing_style: str = DEFAULT_TOGGLE
     record_history: str = "OFF"
-    adv_web_search: str = DEFAULT_TOGGLE
+    adv_web_search: str = "ON"
     adv_canvas: str = DEFAULT_TOGGLE
     adv_chatgpt_voice: str = DEFAULT_TOGGLE
     adv_library_search: str = DEFAULT_TOGGLE
@@ -342,7 +344,9 @@ def format_setting(value: str, options: list[tuple[str, str]]) -> str:
 
 def session_selections_supported(state: RunnerState) -> bool:
     return (state.assistant_model in {v for v, _ in ASSISTANT_MODEL_OPTIONS}
-            and normalize_intelligence_level(state.intelligence_level) in {v for v, _ in INTELLIGENCE_LEVEL_OPTIONS})
+            and normalize_intelligence_level(state.intelligence_level) in {v for v, _ in INTELLIGENCE_LEVEL_OPTIONS}
+            and normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS) in {v for v, _ in BASE_STYLE_OPTIONS}
+            and normalize_known_option(state.layout_visuals, LAYOUT_VISUALS_OPTIONS) in {v for v, _ in LAYOUT_VISUALS_OPTIONS})
 
 
 def is_canonical_conversation_id(value: str) -> bool:
@@ -429,7 +433,16 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         f"THINKING EFFORT: {intelligence_level}", "",
         "SETTINGS", "", "GENERAL",
         f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", "",
-        "PERSONALIZATION", "", "CHATGPT MEMORY", f"ENABLE MEMORY: {format_setting(state.enable_memory, ENUM_FIELDS['enable_memory'])}", "",
+        "PERSONALIZATION", "", "CHATGPT MEMORY",
+        f"ENABLE MEMORY: {format_setting(state.enable_memory, TOGGLE_OPTIONS)}", "",
+        "WRITING", f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, TOGGLE_OPTIONS)}", "",
+        "CHATGPT CHARACTERISTICS",
+        f"BASE STYLE AND TONE: {format_setting(state.base_style_tone, BASE_STYLE_OPTIONS)}",
+        f"WARMTH: {format_setting(state.warm, LEVEL_OPTIONS)}",
+        f"ENTHUSIASM: {format_setting(state.enthusiastic, LEVEL_OPTIONS)}",
+        f"EMOJI: {format_setting(state.emoji, LEVEL_OPTIONS)}",
+        f"LAYOUT AND VISUALS: {format_setting(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)}",
+        f"HEADERS AND LISTS: {format_setting(state.headers_lists, LEVEL_OPTIONS)}", "",
         "CUSTOM INSTRUCTIONS",
     ])
     lines += format_multiline_field("CHATGPT CUSTOM INSTRUCTIONS", pick_multi_line_value(
@@ -437,13 +450,10 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
     lines += [f"NICKNAME: {pick_single_line_value(state.nickname_mode, state.nickname_text)}",
               f"OCCUPATION: {pick_single_line_value(state.occupation_mode, state.occupation_text)}"]
     lines += format_multiline_field("MORE ABOUT YOU", pick_multi_line_value(state.more_about_mode, state.more_about_text))
-    lines += ["", "WRITING", f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, ENUM_FIELDS['reference_my_writing_style'])}", "",
-              "CHATGPT CHARACTERISTICS", f"BASE STYLE AND TONE: {format_setting(state.base_style_tone, ENUM_FIELDS['base_style_tone'])}",
-              f"WARMTH: {format_setting(state.warm, ENUM_FIELDS['warm'])}", f"ENTHUSIASM: {format_setting(state.enthusiastic, ENUM_FIELDS['enthusiastic'])}",
-              f"HEADERS AND LISTS: {format_setting(state.headers_lists, ENUM_FIELDS['headers_lists'])}", f"EMOJI: {format_setting(state.emoji, ENUM_FIELDS['emoji'])}", "",
-              "ADDITIONAL CHATGPT SETTINGS", f"FAST ANSWERS: {format_setting(state.fast_answers, ENUM_FIELDS['fast_answers'])}",
-              f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, ENUM_FIELDS['suggested_prompts'])}",
-              f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, ENUM_FIELDS['record_history'])}",
+    lines += ["", "ADDITIONAL CHATGPT SETTINGS",
+              f"FAST ANSWERS: {format_setting(state.fast_answers, TOGGLE_OPTIONS)}",
+              f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, TOGGLE_OPTIONS)}",
+              f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
               *[f"{label}: {format_setting(getattr(state, key), TOGGLE_OPTIONS)}" for key, label in SEARCH_VOICE_FIELDS],
               "", timestamp_line]
 
@@ -535,6 +545,7 @@ class App(tk.Tk):
 
         self.right = ttk.Frame(self, padding=12)
         self.right.grid(row=0, column=1, sticky="nsew")
+        self.right.columnconfigure(0, weight=1)
 
         self._build_left()
         self._build_right()
@@ -652,10 +663,11 @@ class App(tk.Tk):
         self.user_var = tk.StringVar(value=self.state_data.user_name)
         row2 = ttk.Frame(self.left)
         row2.grid(row=r, column=0, sticky="ew")
-        row2.columnconfigure(0, weight=1)
+        row2.columnconfigure(0, weight=1, minsize=145)
         row2.columnconfigure(1, weight=1)
         developer_frame = ttk.Frame(row2)
         developer_frame.grid(row=0, column=0, sticky="ew", padx=(0, 6))
+        developer_frame.columnconfigure(0, weight=1)
         self._radio_group(developer_frame, 0, "Developer", self.dev_var, [(DEVELOPER_NAME, DEVELOPER_NAME)], per_row=1)
         self._field(row2, 0, "User", self.user_var, col=1)
         r += 1
@@ -688,6 +700,40 @@ class App(tk.Tk):
         self._radio_group(self.left, r, "ENABLE MEMORY", self.enable_memory_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
+        self._section_header(self.left, r, "WRITING")
+        r += 1
+
+        self.reference_my_writing_style_var = tk.StringVar(value=self.state_data.reference_my_writing_style)
+        self._radio_group(self.left, r, "REFERENCE MY WRITING STYLE", self.reference_my_writing_style_var, TOGGLE_OPTIONS, per_row=2)
+        r += 1
+
+        self._section_header(self.left, r, "CHATGPT CHARACTERISTICS")
+        r += 1
+
+        self.base_style_var = tk.StringVar(value=self.state_data.base_style_tone)
+        self._radio_group(self.left, r, "BASE STYLE AND TONE", self.base_style_var, BASE_STYLE_OPTIONS, per_row=4)
+        r += 1
+
+        self.warm_var = tk.StringVar(value=self.state_data.warm)
+        self._radio_group(self.left, r, "WARMTH", self.warm_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
+        self.enthusiastic_var = tk.StringVar(value=self.state_data.enthusiastic)
+        self._radio_group(self.left, r, "ENTHUSIASM", self.enthusiastic_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
+        self.emoji_var = tk.StringVar(value=self.state_data.emoji)
+        self._radio_group(self.left, r, "EMOJI", self.emoji_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
+        self.layout_visuals_var = tk.StringVar(value=self.state_data.layout_visuals)
+        self._radio_group(self.left, r, "LAYOUT AND VISUALS", self.layout_visuals_var, LAYOUT_VISUALS_OPTIONS, per_row=2)
+        r += 1
+
+        self.headers_lists_var = tk.StringVar(value=self.state_data.headers_lists)
+        self._radio_group(self.left, r, "HEADERS AND LISTS", self.headers_lists_var, LEVEL_OPTIONS, per_row=3)
+        r += 1
+
         self._section_header(self.left, r, "CUSTOM INSTRUCTIONS")
         r += 1
 
@@ -711,36 +757,6 @@ class App(tk.Tk):
         self.more_about_text = self._radio_with_text(
             self.left, r, "MORE ABOUT YOU", self.more_about_mode_var, self.state_data.more_about_text,
         )
-        r += 1
-
-        self._section_header(self.left, r, "WRITING")
-        r += 1
-
-        self.reference_my_writing_style_var = tk.StringVar(value=self.state_data.reference_my_writing_style)
-        self._radio_group(self.left, r, "REFERENCE MY WRITING STYLE", self.reference_my_writing_style_var, TOGGLE_OPTIONS, per_row=2)
-        r += 1
-
-        self._section_header(self.left, r, "CHATGPT CHARACTERISTICS")
-        r += 1
-
-        self.base_style_var = tk.StringVar(value=self.state_data.base_style_tone)
-        self._radio_group(self.left, r, "BASE STYLE AND TONE", self.base_style_var, BASE_STYLE_OPTIONS, per_row=4)
-        r += 1
-
-        self.warm_var = tk.StringVar(value=self.state_data.warm)
-        self._radio_group(self.left, r, "WARMTH", self.warm_var, LEVEL_OPTIONS, per_row=3)
-        r += 1
-
-        self.enthusiastic_var = tk.StringVar(value=self.state_data.enthusiastic)
-        self._radio_group(self.left, r, "ENTHUSIASM", self.enthusiastic_var, LEVEL_OPTIONS, per_row=3)
-        r += 1
-
-        self.headers_lists_var = tk.StringVar(value=self.state_data.headers_lists)
-        self._radio_group(self.left, r, "HEADERS AND LISTS", self.headers_lists_var, LEVEL_OPTIONS, per_row=3)
-        r += 1
-
-        self.emoji_var = tk.StringVar(value=self.state_data.emoji)
-        self._radio_group(self.left, r, "EMOJI", self.emoji_var, LEVEL_OPTIONS, per_row=3)
         r += 1
 
         self._section_header(self.left, r, "ADDITIONAL CHATGPT SETTINGS")
@@ -793,6 +809,7 @@ class App(tk.Tk):
         self.warm_var.trace_add("write", lambda *_: self.on_details_changed())
         self.enthusiastic_var.trace_add("write", lambda *_: self.on_details_changed())
         self.headers_lists_var.trace_add("write", lambda *_: self.on_details_changed())
+        self.layout_visuals_var.trace_add("write", lambda *_: self.on_details_changed())
         self.emoji_var.trace_add("write", lambda *_: self.on_details_changed())
         self.fast_answers_var.trace_add("write", lambda *_: self.on_details_changed())
         self.suggested_prompts_var.trace_add("write", lambda *_: self.on_details_changed())
@@ -856,11 +873,34 @@ class App(tk.Tk):
     def _radio_group(self, parent, row, label, var, options, per_row=3) -> None:
         frame = ttk.Frame(parent)
         frame.grid(row=row, column=0, sticky="ew", pady=1)
-        ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold")).grid(row=0, column=0, sticky="w")
-        for idx, (value, text) in enumerate(options):
-            r = idx // per_row
-            c = idx % per_row
-            ttk.Radiobutton(frame, text=text, variable=var, value=value).grid(row=r, column=c + 1, sticky="w", padx=(4, 0))
+        caption = ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold"))
+        caption.grid(row=0, column=0, sticky="w")
+        buttons = [ttk.Radiobutton(frame, text=text, variable=var, value=value)
+                   for value, text in options]
+        arrangement = None
+
+        def arrange(event):
+            nonlocal arrangement
+            widths = [button.winfo_reqwidth() + 4 for button in buttons]
+            columns = min(per_row, len(buttons))
+            while columns > 1:
+                required = caption.winfo_reqwidth() + sum(
+                    max(widths[column::columns]) for column in range(columns))
+                if required <= event.width:
+                    break
+                columns -= 1
+            stacked = caption.winfo_reqwidth() + max(widths) > event.width
+            current = (columns, stacked)
+            if current == arrangement:
+                return
+            arrangement = current
+            caption.grid_configure(columnspan=columns if stacked else 1)
+            for index, button in enumerate(buttons):
+                button.grid(row=index // columns + int(stacked),
+                            column=index % columns + (0 if stacked else 1),
+                            sticky="w", padx=(4, 0))
+
+        frame.bind("<Configure>", arrange)
 
     def _radio_with_entry(self, parent, row, label, mode_var, text_var) -> ttk.Entry:
         frame = ttk.Frame(parent)
@@ -876,9 +916,15 @@ class App(tk.Tk):
     def _radio_with_text(self, parent, row, label, mode_var, text_value) -> tk.Text:
         frame = ttk.Frame(parent)
         frame.grid(row=row, column=0, sticky="ew", pady=1)
-        ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold")).grid(row=0, column=0, sticky="w")
+        caption = ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold"))
+        caption.grid(row=0, column=0, sticky="w")
         for idx, (value, text) in enumerate(CUSTOM_OPTIONS):
             ttk.Radiobutton(frame, text=text, variable=mode_var, value=value).grid(row=0, column=idx + 1, sticky="w", padx=(4, 0))
+        def wrap_caption(event):
+            option_width = sum(child.winfo_reqwidth() + 4 for child in frame.winfo_children()
+                               if isinstance(child, ttk.Radiobutton))
+            caption.configure(wraplength=max(1, event.width - option_width - 4))
+        frame.bind("<Configure>", wrap_caption)
         text = tk.Text(frame, height=2, wrap="word")
         self._style_text_widget(text)
         text.grid(row=1, column=0, columnspan=4, sticky="ew", padx=(14, 0), pady=(3, 5))
@@ -1110,6 +1156,7 @@ class App(tk.Tk):
         s.enthusiastic = self.enthusiastic_var.get()
         s.headers_lists = self.headers_lists_var.get()
         s.emoji = self.emoji_var.get()
+        s.layout_visuals = self.layout_visuals_var.get()
         s.fast_answers = self.fast_answers_var.get()
         s.suggested_prompts = self.suggested_prompts_var.get()
         s.custom_instructions_mode = self.custom_instr_mode_var.get()
@@ -1138,8 +1185,8 @@ class App(tk.Tk):
         idx = self.state_data.current_index
         if idx == 34 and not session_selections_supported(self.state_data):
             messagebox.showwarning(
-                "Select Model and Thinking Effort",
-                "Prompt #35 was not copied. Select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+                "Select supported settings",
+                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
             )
             return
         conversation_id = getattr(self.state_data, "conversation_id", "")
@@ -1164,8 +1211,8 @@ class App(tk.Tk):
         s = self.state_data
         if s.current_index == 34 and not session_selections_supported(s):
             messagebox.showwarning(
-                "Select Model and Thinking Effort",
-                "Prompt #35 cannot be marked complete until you select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+                "Select supported settings",
+                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
             )
             return
         if s.current_index == 34 and s.conversation_id and not is_canonical_conversation_id(s.conversation_id):
@@ -1217,6 +1264,7 @@ class App(tk.Tk):
             self.enthusiastic_var.set(s.enthusiastic)
             self.headers_lists_var.set(s.headers_lists)
             self.emoji_var.set(s.emoji)
+            self.layout_visuals_var.set(s.layout_visuals)
             self.fast_answers_var.set(s.fast_answers)
             self.suggested_prompts_var.set(s.suggested_prompts)
             self.custom_instr_mode_var.set(s.custom_instructions_mode)

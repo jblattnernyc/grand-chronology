@@ -65,3 +65,9 @@ A Runner change is complete only when:
 2. Prompt #35 remains structurally valid for verifier parsing.
 3. State persistence still functions without data loss.
 4. Documentation and changelog reflect behavioral changes.
+
+## October 8, 2026 prospective alignment
+
+Runner 3.3.0 and Draft Runner 0.10.0-personal implement the owner-authorized GPT-6 presets and revised metadata order, including `LAYOUT AND VISUALS`. Preserve supported saved selections and exact retired values; GPT-5.5 and Nerdy require explicit supported replacements for Prompt #35. Preserve fixed ChatGPT/OpenAI identities, inactive dictation data, and the separate state paths. Packaging follows owner visual acceptance; formal GPT-6 activation follows installation and final owner acceptance. Archival accession remains separately authorized.
+
+Shared interface policy (owner-confirmed October 8, 2026): Draft Runner must match official Runner in shared appearance and behavior. Differences are limited to the six-prompt workflow and its identification, the draft-specific final prompt, and required state and operational separation. The October 1 accepted Runner conventions remain the baseline. Radio groups retain their established maximum columns and reflow only when necessary to fit; long custom-instruction captions wrap at narrow widths. Prompt viewers fit the available right pane. The common closing guidance retains its explicit sentence break. The applications remain independently maintained; regression checks compare their shared controls without importing Runner into the Draft application at runtime.

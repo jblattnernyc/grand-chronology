@@ -1,0 +1,16 @@
+{
+  "result": "PASS",
+  "app": "/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/dist/Grand Chronology Runner.app",
+  "version": "3.3.0",
+  "source_sha256": "fd4b9ff08926515a957e3cf1a10cd69e9d6d153d62059c4a1f8d5fe74d95a53d",
+  "executable_sha256": "f8a49bf854015e61fd589c657d84d29746e9f1beec9ecd48e6785334d1f8c9fb",
+  "archive_scripts": [
+    "pyiboot01_bootstrap",
+    "pyi_rth_inspect",
+    "pyi_rth__tkinter",
+    "gc_runner"
+  ],
+  "tests_run": 36,
+  "skipped": 0,
+  "limitation": "Embedded code tested with managed Python and synthetic state; this does not launch the installed release bootloader or access personal state."
+}

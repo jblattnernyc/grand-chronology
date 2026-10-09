@@ -1,0 +1,88 @@
+[ok] Runner release metadata is synchronized: 3.3.0 (com.johnblattner.grandchronology.v3_3)
+[step] Preparing virtual environment...
+[info] Builder Python (existing managed virtual environment): /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/bin/python (cpython 3.14.5 (arm64))
+[info] Reusing existing virtual environment: /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv (cpython 3.14.5 (arm64))
+[step] Ensuring build dependencies are installed...
+[info] PyInstaller already present in /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv
+[step] Running PyInstaller...
+176 INFO: PyInstaller: 6.21.0, contrib hooks: 2026.6
+176 INFO: Python: 3.14.5
+234 INFO: Platform: macOS-27.0.1-arm64-arm-64bit-Mach-O
+234 INFO: Python environment: /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv
+234 INFO: wrote /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/Grand Chronology Runner.spec
+241 INFO: Module search paths (PYTHONPATH):
+['/Users/john-blattner/.pyenv/versions/3.14.5/lib/python314.zip',
+ '/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14',
+ '/Users/john-blattner/.pyenv/versions/3.14.5/lib/python3.14/lib-dynload',
+ '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER '
+ 'BUILDER/.venv/lib/python3.14/site-packages',
+ '/private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC '
+ 'RUNNER']
+391 INFO: checking Analysis
+391 INFO: Building Analysis because Analysis-00.toc is non existent
+391 INFO: Looking for Python shared library...
+397 INFO: Using Python shared library: /Users/john-blattner/.pyenv/versions/3.14.5/lib/libpython3.14.dylib
+397 INFO: Running Analysis Analysis-00.toc
+397 INFO: Target bytecode optimization level: 0
+397 INFO: Initializing module dependency graph...
+401 INFO: Initializing module graph hook caches...
+411 INFO: Analyzing modules for base_library.zip ...
+1126 INFO: Processing standard module hook 'hook-encodings.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+1350 INFO: Processing standard module hook 'hook-pickle.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+1489 INFO: Processing standard module hook 'hook-math.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+1568 INFO: Processing standard module hook 'hook-difflib.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+1576 INFO: Processing standard module hook 'hook-heapq.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+3267 INFO: Caching module dependency graph...
+3283 INFO: Analyzing /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/gc_runner.py
+3325 INFO: Processing standard module hook 'hook-zoneinfo.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/_pyinstaller_hooks_contrib/stdhooks'
+3342 INFO: Processing standard module hook 'hook-sysconfig.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+3354 INFO: Processing standard module hook 'hook-_osx_support.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+3376 INFO: Processing pre-find-module-path hook 'hook-tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks/pre_find_module_path'
+3379 INFO: TclTkInfo: initializing cached Tcl/Tk info...
+3592 INFO: Processing standard module hook 'hook-_tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+3621 INFO: Processing module hooks (post-graph stage)...
+3622 INFO: Processing standard module hook 'hook-_tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks'
+3644 INFO: Performing binary vs. data reclassification (336 entries)
+3849 INFO: Looking for ctypes DLLs
+3852 INFO: Analyzing run-time hooks ...
+3852 INFO: Including run-time hook 'pyi_rth_inspect.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks'
+3854 INFO: Including run-time hook 'pyi_rth__tkinter.py' from '/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/hooks/rthooks'
+3859 INFO: Creating base_library.zip...
+3868 INFO: Looking for dynamic libraries
+4529 INFO: Warnings written to /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/build/Grand Chronology Runner/warn-Grand Chronology Runner.txt
+4533 INFO: Graph cross-reference written to /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/build/Grand Chronology Runner/xref-Grand Chronology Runner.html
+4567 INFO: checking PYZ
+4567 INFO: Building PYZ because PYZ-00.toc is non existent
+4567 INFO: Building PYZ (ZlibArchive) /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/build/Grand Chronology Runner/PYZ-00.pyz
+4683 INFO: Building PYZ (ZlibArchive) /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/build/Grand Chronology Runner/PYZ-00.pyz completed successfully.
+4685 INFO: EXE target arch: arm64
+4685 INFO: Code signing identity: None
+4686 INFO: checking PKG
+4686 INFO: Building PKG because PKG-00.toc is non existent
+4686 INFO: Building PKG (CArchive) Grand Chronology Runner.pkg
+4724 INFO: Building PKG (CArchive) Grand Chronology Runner.pkg completed successfully.
+4724 INFO: Bootloader /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER BUILDER/.venv/lib/python3.14/site-packages/PyInstaller/bootloader/Darwin-64bit/runw
+4724 INFO: checking EXE
+4724 INFO: Building EXE because EXE-00.toc is non existent
+4724 INFO: Building EXE from EXE-00.toc
+4725 INFO: Copying bootloader EXE to /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/build/Grand Chronology Runner/Grand Chronology Runner
+4762 INFO: Converting EXE to target arch (arm64)
+5049 INFO: Removing signature(s) from EXE
+5068 INFO: Modifying Mach-O image UUID(s) in EXE
+5073 INFO: Appending PKG archive to EXE
+5073 INFO: Fixing EXE headers for code signing
+5081 INFO: Re-signing the EXE
+5104 INFO: Building EXE from EXE-00.toc completed successfully.
+5105 INFO: checking COLLECT
+5105 INFO: Building COLLECT because COLLECT-00.toc is non existent
+5106 INFO: Building COLLECT COLLECT-00.toc
+7005 INFO: Building COLLECT COLLECT-00.toc completed successfully.
+7009 INFO: checking BUNDLE
+7009 INFO: Building BUNDLE because BUNDLE-00.toc is non existent
+7009 INFO: Building BUNDLE BUNDLE-00.toc
+8638 INFO: Signing the BUNDLE...
+8776 INFO: Building BUNDLE BUNDLE-00.toc completed successfully.
+8779 INFO: Build complete! The results are available in: /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/dist
+Set: Entry, ":CFBundleVersion", Does Not Exist
+/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T//gc_runner_sign.u7A3ub/Grand Chronology Runner.app: replacing existing signature
+Built: dist/Grand Chronology Runner.app

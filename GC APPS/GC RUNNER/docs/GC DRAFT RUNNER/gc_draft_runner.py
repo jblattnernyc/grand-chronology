@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Aligned with Grand Chronology Runner v3.1.0 on 2026-09-27.
+Aligned with Grand Chronology Runner v3.3.0 on 2026-10-08.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  06a99452eb8e50409a22db82fc6d6accfd3c0bcf7ac1e4c70e509cf096906482
+  fd4b9ff08926515a957e3cf1a10cd69e9d6d153d62059c4a1f8d5fe74d95a53d
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -29,9 +29,11 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.9.0-personal"
+APP_VERSION = "0.10.0-personal"
+ASSISTANT_NAME = "ChatGPT"
+DEVELOPER_NAME = "OpenAI"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
-STATE_SCHEMA_VERSION = 7
+STATE_SCHEMA_VERSION = 8
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
@@ -45,7 +47,7 @@ DRAFT_NOTES = (
     "#14, #30, #31, and #35; it is not an official 35-prompt session."
 )
 
-DEFAULT_ASSISTANT_MODEL = "GPT-5.6 Sol"
+DEFAULT_ASSISTANT_MODEL = "GPT-6"
 DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
 DEFAULT_TOGGLE = "OFF"
 DEFAULT_HIGHER_INTELLIGENCE = "ON"
@@ -59,8 +61,8 @@ LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
 ChoiceOptions = tuple[tuple[str, str], ...]
 
 ASSISTANT_MODEL_OPTIONS: ChoiceOptions = (
-    ("GPT-5.5", "GPT-5.5"),
     ("GPT-5.6 Sol", "GPT-5.6 Sol"),
+    ("GPT-6", "GPT-6"),
 )
 INTELLIGENCE_LEVEL_OPTIONS: ChoiceOptions = (
     ("INSTANT", "Instant"),
@@ -97,14 +99,14 @@ BASE_STYLE_OPTIONS: ChoiceOptions = (
     ("CANDID", "Candid"),
     ("QUIRKY", "Quirky"),
     ("EFFICIENT", "Efficient"),
-    ("NERDY", "Nerdy"),
     ("CYNICAL", "Cynical"),
 )
 LEVEL_OPTIONS: ChoiceOptions = (
+    ("MORE", "More"),
     ("DEFAULT", "Default"),
     ("LESS", "Less"),
-    ("MORE", "More"),
 )
+LAYOUT_VISUALS_OPTIONS = (("DEFAULT", "Default"), ("SIMPLE", "Simple"))
 TOGGLE_OPTIONS: ChoiceOptions = (
     ("OFF", "Off"),
     ("ON", "On"),
@@ -161,6 +163,7 @@ CANONICAL_PROMPT_IDS = tuple(spec.canonical_id for spec in DRAFT_PROMPTS)
 
 RETIRED_STATE_FIELDS = {
     "appearance", "contrast", "accent_color", "higher_intelligence", "pet", "adv_canvas",
+    "assistant_name", "developer_name", "enable_dictation",
 }
 
 STATE_STRING_FIELDS = (
@@ -184,6 +187,7 @@ STATE_STRING_FIELDS = (
     "enthusiastic",
     "headers_lists",
     "emoji",
+    "layout_visuals",
     "fast_answers",
     "suggested_prompts",
     "custom_instructions_mode",
@@ -232,11 +236,12 @@ class RunnerState:
     language: str = "English"
     higher_intelligence: str = DEFAULT_HIGHER_INTELLIGENCE
     enable_dictation: str = DEFAULT_ENABLE_DICTATION
-    base_style_tone: str = "DEFAULT"
-    warm: str = "DEFAULT"
-    enthusiastic: str = "DEFAULT"
-    headers_lists: str = "DEFAULT"
-    emoji: str = "DEFAULT"
+    base_style_tone: str = "PROFESSIONAL"
+    warm: str = "LESS"
+    enthusiastic: str = "LESS"
+    headers_lists: str = "MORE"
+    emoji: str = "LESS"
+    layout_visuals: str = "SIMPLE"
     fast_answers: str = DEFAULT_TOGGLE
     suggested_prompts: str = DEFAULT_TOGGLE
     custom_instructions_mode: str = "NONE"
@@ -251,7 +256,7 @@ class RunnerState:
     enable_memory: str = DEFAULT_TOGGLE
     reference_my_writing_style: str = DEFAULT_TOGGLE
     record_history: str = "OFF"
-    adv_web_search: str = DEFAULT_TOGGLE
+    adv_web_search: str = "ON"
     adv_canvas: str = DEFAULT_TOGGLE
     adv_chatgpt_voice: str = DEFAULT_TOGGLE
     adv_library_search: str = DEFAULT_TOGGLE
@@ -355,7 +360,9 @@ def format_setting(value: str, options: ChoiceOptions) -> str:
 def session_selections_supported(state: RunnerState) -> bool:
     return (state.assistant_model in {stored for stored, _label in ASSISTANT_MODEL_OPTIONS}
             and normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
-            in {stored for stored, _label in INTELLIGENCE_LEVEL_OPTIONS})
+            in {stored for stored, _label in INTELLIGENCE_LEVEL_OPTIONS}
+            and normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS) in {v for v, _ in BASE_STYLE_OPTIONS}
+            and normalize_known_option(state.layout_visuals, LAYOUT_VISUALS_OPTIONS) in {v for v, _ in LAYOUT_VISUALS_OPTIONS})
 
 
 def is_canonical_conversation_id(value: str) -> bool:
@@ -369,7 +376,7 @@ def normalize_state(state: RunnerState) -> RunnerState:
     state.assistant_model = normalize_model(state.assistant_model)
     state.intelligence_level = normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
     state.language = normalize_language(state.language)
-    state.enable_dictation = normalize_known_option(state.enable_dictation, TOGGLE_OPTIONS)
+    state.layout_visuals = normalize_known_option(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)
     state.base_style_tone = normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS)
     for name in ("warm", "enthusiastic", "headers_lists", "emoji"):
         setattr(state, name, normalize_known_option(getattr(state, name), LEVEL_OPTIONS))
@@ -444,82 +451,61 @@ def build_timestamp_line() -> str:
 
 
 def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACEHOLDER) -> str:
-    state = normalize_state(state)
-    header = (state.conversation_title or "").strip() or to_upper_topic(state.topic) or "TOPIC OF CONVERSATION"
-    title = (state.ai_generated_title or "").strip() or "(ENTER AI-GENERATED CONVERSATION TITLE HERE)"
-    conversation_id = state.conversation_id
+    header_text = (state.conversation_title or "").strip() or to_upper_topic(state.topic) or "TOPIC OF CONVERSATION"
+    assistant_model = state.assistant_model
+    assistant_model_metadata = assistant_model
+    intelligence_level = normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
+    assistant_text = f"{ASSISTANT_NAME} ({assistant_model_metadata})" if assistant_model_metadata else ASSISTANT_NAME
+    user_text = state.user_name or "User Name"
+
+    conversation_id = getattr(state, "conversation_id", "")
     if not isinstance(conversation_id, str) or not conversation_id:
         conversation_id = CONVERSATION_ID_PLACEHOLDER
-    assistant = (
-        f"{state.assistant_name} ({state.assistant_model})"
-        if state.assistant_name and state.assistant_model
-        else (state.assistant_name or "AI Name (Model Name)")
-    )
-
-    custom_instructions = pick_multi_line_value(
-        state.custom_instructions_mode,
-        state.custom_instructions_text,
-    )
-    nickname = pick_single_line_value(state.nickname_mode, state.nickname_text)
-    occupation = pick_single_line_value(state.occupation_mode, state.occupation_text)
-    more_about = pick_multi_line_value(state.more_about_mode, state.more_about_text)
 
     lines = [
-        f"[{header}]",
+        f"[{header_text}]",
         "",
-        f'AI-GENERATED TITLE: "{title}"',
+        f'AI-GENERATED TITLE: "{(state.ai_generated_title or "").strip() or "(ENTER AI-GENERATED CONVERSATION TITLE HERE)"}"',
         "",
         f"CONVERSATION ID: {conversation_id}",
         "",
-        f"ASSISTANT: {assistant}",
+        f"ASSISTANT: {assistant_text}",
         "",
-        f"DEVELOPER: {state.developer_name or 'Name of organization behind AI model'}",
+        f"DEVELOPER: {DEVELOPER_NAME}",
         "",
-        f"USER: {state.user_name or 'User Name'}",
+        f"USER: {user_text}",
         "",
-        f"MODEL: {state.assistant_model}",
-        f"THINKING EFFORT: {state.intelligence_level}",
-        "",
-        "SETTINGS",
-        "",
-        "GENERAL",
-        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}",
-        f"ENABLE DICTATION: {format_setting(state.enable_dictation, TOGGLE_OPTIONS)}",
-        "",
-        "PERSONALIZATION",
-        "",
-        "CHATGPT MEMORY",
-        f"ENABLE MEMORY: {format_setting(state.enable_memory, TOGGLE_OPTIONS)}",
-        "",
-        "CUSTOM INSTRUCTIONS",
     ]
-    lines.extend(format_multiline_field("CHATGPT CUSTOM INSTRUCTIONS", custom_instructions))
-    lines.extend([f"NICKNAME: {nickname}", f"OCCUPATION: {occupation}"])
-    lines.extend(format_multiline_field("MORE ABOUT YOU", more_about))
-    lines.extend(
-        [
-            "",
-            "WRITING",
-            f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, TOGGLE_OPTIONS)}",
-            "",
-            "CHATGPT CHARACTERISTICS",
-            f"BASE STYLE AND TONE: {format_setting(state.base_style_tone, BASE_STYLE_OPTIONS)}",
-            f"WARMTH: {format_setting(state.warm, LEVEL_OPTIONS)}",
-            f"ENTHUSIASM: {format_setting(state.enthusiastic, LEVEL_OPTIONS)}",
-            f"HEADERS AND LISTS: {format_setting(state.headers_lists, LEVEL_OPTIONS)}",
-            f"EMOJI: {format_setting(state.emoji, LEVEL_OPTIONS)}",
-            "",
-            "ADDITIONAL CHATGPT SETTINGS",
-            f"FAST ANSWERS: {format_setting(state.fast_answers, TOGGLE_OPTIONS)}",
-            f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, TOGGLE_OPTIONS)}",
-            f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
-            *[f"{label}: {format_setting(getattr(state, name), TOGGLE_OPTIONS)}" for name, label in SEARCH_VOICE_FIELDS],
-            "",
-            f"NOTES: {DRAFT_NOTES}",
-            "",
-            timestamp_line,
-        ]
-    )
+
+    lines.extend([
+        f"MODEL: {assistant_model_metadata}",
+        f"THINKING EFFORT: {intelligence_level}", "",
+        "SETTINGS", "", "GENERAL",
+        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", "",
+        "PERSONALIZATION", "", "CHATGPT MEMORY",
+        f"ENABLE MEMORY: {format_setting(state.enable_memory, TOGGLE_OPTIONS)}", "",
+        "WRITING", f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, TOGGLE_OPTIONS)}", "",
+        "CHATGPT CHARACTERISTICS",
+        f"BASE STYLE AND TONE: {format_setting(state.base_style_tone, BASE_STYLE_OPTIONS)}",
+        f"WARMTH: {format_setting(state.warm, LEVEL_OPTIONS)}",
+        f"ENTHUSIASM: {format_setting(state.enthusiastic, LEVEL_OPTIONS)}",
+        f"EMOJI: {format_setting(state.emoji, LEVEL_OPTIONS)}",
+        f"LAYOUT AND VISUALS: {format_setting(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)}",
+        f"HEADERS AND LISTS: {format_setting(state.headers_lists, LEVEL_OPTIONS)}", "",
+        "CUSTOM INSTRUCTIONS",
+    ])
+    lines += format_multiline_field("CHATGPT CUSTOM INSTRUCTIONS", pick_multi_line_value(
+        state.custom_instructions_mode, state.custom_instructions_text))
+    lines += [f"NICKNAME: {pick_single_line_value(state.nickname_mode, state.nickname_text)}",
+              f"OCCUPATION: {pick_single_line_value(state.occupation_mode, state.occupation_text)}"]
+    lines += format_multiline_field("MORE ABOUT YOU", pick_multi_line_value(state.more_about_mode, state.more_about_text))
+    lines += ["", "ADDITIONAL CHATGPT SETTINGS",
+              f"FAST ANSWERS: {format_setting(state.fast_answers, TOGGLE_OPTIONS)}",
+              f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, TOGGLE_OPTIONS)}",
+              f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
+              *[f"{label}: {format_setting(getattr(state, key), TOGGLE_OPTIONS)}" for key, label in SEARCH_VOICE_FIELDS],
+              "", f"NOTES: {DRAFT_NOTES}", "", timestamp_line]
+
     return "\n".join(lines)
 
 
@@ -540,8 +526,8 @@ def format_for_copy(prompt: GeneratedPrompt, include_numbering: bool) -> str:
 
 def run_self_tests() -> None:
     synthetic_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
-    assert APP_VERSION == "0.9.0-personal"
-    assert STATE_SCHEMA_VERSION == 7
+    assert APP_VERSION == "0.10.0-personal"
+    assert STATE_SCHEMA_VERSION == 8
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
     assert CANONICAL_PROMPT_IDS == (1, 2, 14, 30, 31, 35)
@@ -585,28 +571,28 @@ def run_self_tests() -> None:
         "SETTINGS",
         "GENERAL",
         "LANGUAGE: ENGLISH",
-        "ENABLE DICTATION: OFF",
         "PERSONALIZATION",
         "CHATGPT MEMORY",
         "ENABLE MEMORY: OFF",
+        "WRITING",
+        "REFERENCE MY WRITING STYLE: OFF",
+        "CHATGPT CHARACTERISTICS",
+        "BASE STYLE AND TONE: PROFESSIONAL",
+        "WARMTH: LESS",
+        "ENTHUSIASM: LESS",
+        "EMOJI: LESS",
+        "LAYOUT AND VISUALS: SIMPLE",
+        "HEADERS AND LISTS: MORE",
         "CUSTOM INSTRUCTIONS",
         "CHATGPT CUSTOM INSTRUCTIONS: NONE",
         "NICKNAME: NONE",
         "OCCUPATION: NONE",
         "MORE ABOUT YOU: NONE",
-        "WRITING",
-        "REFERENCE MY WRITING STYLE: OFF",
-        "CHATGPT CHARACTERISTICS",
-        "BASE STYLE AND TONE: DEFAULT",
-        "WARMTH: DEFAULT",
-        "ENTHUSIASM: DEFAULT",
-        "HEADERS AND LISTS: DEFAULT",
-        "EMOJI: DEFAULT",
         "ADDITIONAL CHATGPT SETTINGS",
         "FAST ANSWERS: OFF",
         "SUGGESTED PROMPTS: OFF",
         "REFERENCE RECORD HISTORY: OFF",
-        "WEB SEARCH: OFF",
+        "WEB SEARCH: ON",
         "CHATGPT VOICE: OFF",
         "LIBRARY SEARCH: ON",
         "CONNECTOR SEARCH: OFF",
@@ -775,14 +761,23 @@ class App(tk.Tk):
         self.left = ttk.Frame(canvas, padding=10)
         self.left.columnconfigure(0, weight=1)
         self.left_window = canvas.create_window((0, 0), window=self.left, anchor="nw")
-        self.left.bind("<Configure>", lambda _event: canvas.configure(scrollregion=canvas.bbox("all")))
+        self.left.bind("<Configure>", self._on_left_configure)
         canvas.bind("<Configure>", lambda event: canvas.itemconfigure(self.left_window, width=event.width))
         canvas.bind("<Enter>", lambda _event: setattr(self, "_left_scroll_active", True))
         canvas.bind("<Leave>", lambda _event: setattr(self, "_left_scroll_active", False))
+        self.left.bind("<Enter>", lambda _event: setattr(self, "_left_scroll_active", True))
+        self.left.bind("<Leave>", lambda _event: setattr(self, "_left_scroll_active", False))
         self._left_scroll_active = False
         self.bind_all("<MouseWheel>", self._on_mousewheel)
 
         self._build_left()
+
+    def _on_left_configure(self, event) -> None:
+        note_width = max(1, event.width - 20)  # Match the frame's ten-pixel padding.
+        for note in self.explanatory_notes:
+            if int(note.cget("wraplength")) != note_width:
+                note.configure(wraplength=note_width)
+        self.left_canvas.configure(scrollregion=self.left_canvas.bbox("all"))
 
     def _on_mousewheel(self, event) -> None:
         if not self._left_scroll_active or not event.delta:
@@ -791,6 +786,7 @@ class App(tk.Tk):
         self.left_canvas.yview_scroll(step, "units")
 
     def _build_left(self) -> None:
+        self.explanatory_notes = []
         self.vars = {name: tk.StringVar(value=getattr(self.state_data, name)) for name in VAR_FIELDS}
         self.include_numbering_var = tk.BooleanVar(value=self.state_data.include_numbering)
 
@@ -801,13 +797,7 @@ class App(tk.Tk):
             sticky="w",
         )
         row += 1
-        ttk.Label(
-            self.left,
-            text="Personal draft profile: canonical Prompts #1, #2, #14, #30, #31, and #35.",
-            foreground="#64748b",
-            wraplength=360,
-            justify="left",
-        ).grid(row=row, column=0, sticky="w", pady=(0, 8))
+        self._explanatory_note(row, "Personal draft profile: canonical Prompts #1, #2, #14, #30, #31, and #35.", pady=(0, 8))
         row += 1
 
         self._field(self.left, row, "Topic (x)", self.vars["topic"])
@@ -819,13 +809,7 @@ class App(tk.Tk):
             "Conversation Title [appears in brackets]",
             self.vars["conversation_title"],
         )
-        ttk.Label(
-            self.left,
-            text="If left blank, the TOPIC uppercased will be used inside [ ].",
-            foreground="#64748b",
-            wraplength=360,
-            justify="left",
-        ).grid(row=row + 1, column=0, sticky="w", pady=(2, 6))
+        self._explanatory_note(row + 1, "If left blank, the TOPIC uppercased will be used inside [ ].", pady=(2, 6))
         row += 2
 
         self._field(
@@ -834,13 +818,7 @@ class App(tk.Tk):
             "AI-Generated Title (for #35)",
             self.vars["ai_generated_title"],
         )
-        ttk.Label(
-            self.left,
-            text="This will go inside the quotes on the AI-GENERATED TITLE line in #35.",
-            foreground="#64748b",
-            wraplength=360,
-            justify="left",
-        ).grid(row=row + 1, column=0, sticky="w", pady=(2, 6))
+        self._explanatory_note(row + 1, "This will go inside the quotes on the AI-GENERATED TITLE line in #35.", pady=(2, 6))
         row += 2
 
         self._field(
@@ -849,24 +827,23 @@ class App(tk.Tk):
             "Conversation ID (full ChatGPT UUID)",
             self.vars["conversation_id"],
         )
-        self.conversation_id_status_lbl = ttk.Label(
-            self.left,
-            foreground="#64748b",
-            wraplength=360,
-            justify="left",
-        )
-        self.conversation_id_status_lbl.grid(row=row + 1, column=0, sticky="w", pady=(2, 6))
+        self.conversation_id_status_lbl = self._explanatory_note(row + 1, "")
         self._update_conversation_id_status()
         row += 2
 
-        self._field(self.left, row, "Assistant", self.vars["assistant_name"])
+        self.assistant_var = tk.StringVar(value=ASSISTANT_NAME)
+        self._radio_group(self.left, row, "Assistant", self.assistant_var, ((ASSISTANT_NAME, ASSISTANT_NAME),), per_row=1)
         row += 1
 
         identity_row = ttk.Frame(self.left)
         identity_row.grid(row=row, column=0, sticky="ew")
-        identity_row.columnconfigure(0, weight=1)
+        identity_row.columnconfigure(0, weight=1, minsize=145)
         identity_row.columnconfigure(1, weight=1)
-        self._field(identity_row, 0, "Developer", self.vars["developer_name"], col=0)
+        self.developer_var = tk.StringVar(value=DEVELOPER_NAME)
+        developer_frame = ttk.Frame(identity_row)
+        developer_frame.grid(row=0, column=0, sticky="ew", padx=(0, 6))
+        developer_frame.columnconfigure(0, weight=1)
+        self._radio_group(developer_frame, 0, "Developer", self.developer_var, ((DEVELOPER_NAME, DEVELOPER_NAME),), per_row=1)
         self._field(identity_row, 0, "User", self.vars["user_name"], col=1)
         row += 1
 
@@ -881,16 +858,6 @@ class App(tk.Tk):
         row += 1
         self._radio_group(self.left, row, "LANGUAGE", self.vars["language"], LANGUAGE_OPTIONS, per_row=2)
         row += 1
-        self._radio_group(
-            self.left,
-            row,
-            "ENABLE DICTATION",
-            self.vars["enable_dictation"],
-            TOGGLE_OPTIONS,
-            per_row=2,
-        )
-        row += 1
-
         self._section_header(self.left, row, "PERSONALIZATION")
         row += 1
         self._section_header(self.left, row, "CHATGPT MEMORY")
@@ -904,6 +871,28 @@ class App(tk.Tk):
             per_row=2,
         )
         row += 1
+
+        self._section_header(self.left, row, "WRITING")
+        row += 1
+        self._radio_group(
+            self.left, row, "REFERENCE MY WRITING STYLE",
+            self.vars["reference_my_writing_style"], TOGGLE_OPTIONS, per_row=2,
+        )
+        row += 1
+
+        self._section_header(self.left, row, "CHATGPT CHARACTERISTICS")
+        row += 1
+        self._radio_group(self.left, row, "BASE STYLE AND TONE", self.vars["base_style_tone"], BASE_STYLE_OPTIONS, per_row=4)
+        row += 1
+        for field_name, label in (
+            ("warm", "WARMTH"),
+            ("enthusiastic", "ENTHUSIASM"),
+            ("emoji", "EMOJI"),
+            ("layout_visuals", "LAYOUT AND VISUALS"),
+            ("headers_lists", "HEADERS AND LISTS"),
+        ):
+            self._radio_group(self.left, row, label, self.vars[field_name], LAYOUT_VISUALS_OPTIONS if field_name == "layout_visuals" else LEVEL_OPTIONS, per_row=3)
+            row += 1
 
         self._section_header(self.left, row, "CUSTOM INSTRUCTIONS")
         row += 1
@@ -940,27 +929,6 @@ class App(tk.Tk):
         )
         row += 1
 
-        self._section_header(self.left, row, "WRITING")
-        row += 1
-        self._radio_group(
-            self.left, row, "REFERENCE MY WRITING STYLE",
-            self.vars["reference_my_writing_style"], TOGGLE_OPTIONS, per_row=2,
-        )
-        row += 1
-
-        self._section_header(self.left, row, "CHATGPT CHARACTERISTICS")
-        row += 1
-        self._radio_group(self.left, row, "BASE STYLE AND TONE", self.vars["base_style_tone"], BASE_STYLE_OPTIONS, per_row=4)
-        row += 1
-        for field_name, label in (
-            ("warm", "WARMTH"),
-            ("enthusiastic", "ENTHUSIASM"),
-            ("headers_lists", "HEADERS AND LISTS"),
-            ("emoji", "EMOJI"),
-        ):
-            self._radio_group(self.left, row, label, self.vars[field_name], LEVEL_OPTIONS, per_row=3)
-            row += 1
-
         self._section_header(self.left, row, "ADDITIONAL CHATGPT SETTINGS")
         row += 1
         for field_name, label in (
@@ -974,27 +942,18 @@ class App(tk.Tk):
 
         ttk.Checkbutton(
             self.left,
-            text="Include canonical prompt numbers when copying (1, 2, 14, 30, 31)",
+            text="Include numbering when copying",
             variable=self.include_numbering_var,
-        ).grid(row=row, column=0, sticky="w", pady=(8, 4))
+        ).grid(row=row, column=0, sticky="w", pady=(8, 0))
         row += 1
 
         reset_frame = ttk.Frame(self.left)
-        reset_frame.grid(row=row, column=0, sticky="ew", pady=(4, 8))
-        ttk.Button(reset_frame, text="⟲ Reset progress", command=self.reset_progress).grid(row=0, column=0)
-        ttk.Button(reset_frame, text="Hard reset", command=self.hard_reset).grid(row=0, column=1, padx=(6, 0))
+        reset_frame.grid(row=row, column=0, sticky="w", pady=8)
+        ttk.Button(reset_frame, text="⟲ Reset progress", command=self.reset_progress).grid(row=0, column=0, padx=(0, 6))
+        ttk.Button(reset_frame, text="Hard reset", command=self.hard_reset).grid(row=0, column=1)
         row += 1
 
-        ttk.Label(
-            self.left,
-            text=(
-                "Complete #35 title and Conversation ID; Copy generates its timestamp "
-                "and summary request. This remains an intentional draft."
-            ),
-            foreground="#64748b",
-            wraplength=360,
-            justify="left",
-        ).grid(row=row, column=0, sticky="w", pady=(8, 0))
+        self._explanatory_note(row, "Before copying Prompt #35, enter the AI-generated title and Conversation ID.\nCopy adds the timestamp and requests a conversation summary.", pady=(8, 0))
 
         for name, variable in self.vars.items():
             if name == "conversation_id":
@@ -1003,6 +962,12 @@ class App(tk.Tk):
                 variable.trace_add("write", lambda *_args: self.on_details_changed())
         self.include_numbering_var.trace_add("write", lambda *_args: self.on_details_changed())
         self._sync_enabled_fields()
+
+    def _explanatory_note(self, row, text, *, pady=(2, 6)) -> ttk.Label:
+        note = ttk.Label(self.left, text=text, foreground="#64748b", wraplength=360, justify="left")
+        note.grid(row=row, column=0, sticky="ew", pady=pady)
+        self.explanatory_notes.append(note)
+        return note
 
     def _field(self, parent, row: int, label: str, variable: tk.StringVar, col: int = 0) -> ttk.Entry:
         frame = ttk.Frame(parent)
@@ -1046,28 +1011,37 @@ class App(tk.Tk):
             pady=(8, 3),
         )
 
-    def _radio_group(
-        self,
-        parent,
-        row: int,
-        label: str,
-        variable: tk.StringVar,
-        options: ChoiceOptions,
-        *,
-        per_row: int = 3,
-    ) -> None:
+    def _radio_group(self, parent, row, label, var, options, per_row=3) -> None:
         frame = ttk.Frame(parent)
         frame.grid(row=row, column=0, sticky="ew", pady=1)
-        ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold")).grid(row=0, column=0, sticky="w")
-        for index, (option_value, option_label) in enumerate(options):
-            option_row = index // per_row
-            option_column = index % per_row
-            ttk.Radiobutton(
-                frame,
-                text=option_label,
-                variable=variable,
-                value=option_value,
-            ).grid(row=option_row, column=option_column + 1, sticky="w", padx=(4, 0))
+        caption = ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold"))
+        caption.grid(row=0, column=0, sticky="w")
+        buttons = [ttk.Radiobutton(frame, text=text, variable=var, value=value)
+                   for value, text in options]
+        arrangement = None
+
+        def arrange(event):
+            nonlocal arrangement
+            widths = [button.winfo_reqwidth() + 4 for button in buttons]
+            columns = min(per_row, len(buttons))
+            while columns > 1:
+                required = caption.winfo_reqwidth() + sum(
+                    max(widths[column::columns]) for column in range(columns))
+                if required <= event.width:
+                    break
+                columns -= 1
+            stacked = caption.winfo_reqwidth() + max(widths) > event.width
+            current = (columns, stacked)
+            if current == arrangement:
+                return
+            arrangement = current
+            caption.grid_configure(columnspan=columns if stacked else 1)
+            for index, button in enumerate(buttons):
+                button.grid(row=index // columns + int(stacked),
+                            column=index % columns + (0 if stacked else 1),
+                            sticky="w", padx=(4, 0))
+
+        frame.bind("<Configure>", arrange)
 
     def _radio_with_entry(
         self,
@@ -1102,7 +1076,8 @@ class App(tk.Tk):
     ) -> tk.Text:
         frame = ttk.Frame(parent)
         frame.grid(row=row, column=0, sticky="ew", pady=1)
-        ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold")).grid(row=0, column=0, sticky="w")
+        caption = ttk.Label(frame, text=label, font=("TkDefaultFont", 8, "bold"))
+        caption.grid(row=0, column=0, sticky="w")
         for index, (option_value, option_label) in enumerate(CUSTOM_OPTIONS):
             ttk.Radiobutton(
                 frame,
@@ -1110,6 +1085,11 @@ class App(tk.Tk):
                 variable=mode_variable,
                 value=option_value,
             ).grid(row=0, column=index + 1, sticky="w", padx=(4, 0))
+        def wrap_caption(event):
+            option_width = sum(child.winfo_reqwidth() + 4 for child in frame.winfo_children()
+                               if isinstance(child, ttk.Radiobutton))
+            caption.configure(wraplength=max(1, event.width - option_width - 4))
+        frame.bind("<Configure>", wrap_caption)
         text = tk.Text(frame, height=2, wrap="word")
         self._style_text_widget(text)
         text.grid(row=1, column=0, columnspan=4, sticky="ew", padx=(14, 0), pady=(3, 5))
@@ -1161,113 +1141,126 @@ class App(tk.Tk):
             insertbackground=self._entry_foreground if enabled else self._disabled_foreground,
         )
 
+    def _configure_checklist_styles(self) -> None:
+        """Color completed buttons without changing the application theme or geometry."""
+        style = ttk.Style(self)
+        # Aqua ignores TButton background colors. A local image element supplies
+        # only the completed face; the widget and standard button bindings remain.
+        self._asked_button_images = []
+        for fill, border in (
+            ("#d7e9dc", "#95b69f"),  # Completed.
+            ("#c8dfcf", "#86a991"),  # Hover.
+            ("#b5d2bf", "#759981"),  # Pressed.
+            ("#d7e9dc", "#3478bd"),  # Keyboard focus.
+        ):
+            face = tk.PhotoImage(master=self, width=20, height=20)
+            # Transparent margins retain the native button's visual footprint.
+            for y in range(4, 16):
+                inset = 2 if y in (4, 15) else 1 if y in (5, 14) else 0
+                face.put(border, to=(1 + inset, y, 19 - inset, y + 1))
+                if 4 < y < 15:
+                    inner = 2 if y in (5, 14) else 1
+                    face.put(fill, to=(1 + inner, y, 19 - inner, y + 1))
+            self._asked_button_images.append(face)
+        normal, hover, pressed, focus = self._asked_button_images
+        style.element_create("GCAsked.face", "image", normal,
+                             ("pressed", pressed), ("focus", focus), ("active", hover),
+                             border=(4, 7, 4, 7), sticky="nsew")
+        style.layout("GCAsked.TButton", [("GCAsked.face", {"sticky": "nsew", "children": [
+            ("Button.padding", {"sticky": "nsew", "children": [
+                ("Button.label", {"sticky": "nsew"})]})]})])
+        style.configure("GCAsked.TButton", foreground="#234b31", anchor="center")
+        style.map("GCAsked.TButton", foreground=[("pressed", "#234b31"), ("disabled", "#63766a")])
+        native = ttk.Button(self, text="35 ✓", width=4)
+        colored = ttk.Button(self, text="35 ✓", width=4, style="GCAsked.TButton")
+        self.update_idletasks()
+        dx = native.winfo_reqwidth() - colored.winfo_reqwidth()
+        dy = native.winfo_reqheight() - colored.winfo_reqheight()
+        style.configure("GCAsked.TButton", padding=(dx // 2, dy // 2, dx - dx // 2, dy - dy // 2))
+        native.destroy()
+        colored.destroy()
+
     def _build_right(self) -> None:
         self.right = ttk.Frame(self, padding=12)
         self.right.grid(row=0, column=1, sticky="nsew")
         self.right.columnconfigure(0, weight=1)
-        self.right.rowconfigure(2, weight=1)
-
-        progress_card = ttk.Frame(self.right, borderwidth=1, relief="groove", padding=8)
-        progress_card.grid(row=0, column=0, sticky="ew")
-        progress_card.columnconfigure(0, weight=1)
-        header = ttk.Frame(progress_card)
+        # Progress header
+        prog_card = ttk.Frame(self.right, borderwidth=1, relief="groove", padding=8)
+        prog_card.grid(row=0, column=0, sticky="ew")
+        prog_card.columnconfigure(0, weight=1)
+        header = ttk.Frame(prog_card)
         header.grid(row=0, column=0, sticky="ew")
-        header.columnconfigure(0, weight=1)
-        ttk.Label(header, text="Grand Chronology Draft Runner", font=("TkDefaultFont", 12, "bold")).grid(
-            row=0,
-            column=0,
-            sticky="w",
-        )
+        ttk.Label(header, text="Grand Chronology Draft Runner",
+                  font=("TkDefaultFont", 12, "bold")).grid(row=0, column=0, sticky="w")
         self.progress_text = ttk.Label(header, text=f"0/{PROMPT_COUNT} asked", foreground="#64748b")
         self.progress_text.grid(row=0, column=1, sticky="e")
-        ttk.Label(
-            progress_card,
-            text="Personal draft tool — not an official Grand Chronology application",
-            foreground="#7f1d1d",
-        ).grid(row=1, column=0, sticky="w", pady=(2, 5))
-        self.progress = ttk.Progressbar(progress_card, maximum=PROMPT_COUNT, value=0)
-        self.progress.grid(row=2, column=0, sticky="ew")
+        self.progress = ttk.Progressbar(prog_card, maximum=PROMPT_COUNT, value=0)
+        self.progress.grid(row=1, column=0, sticky="ew", pady=(6, 2))
 
-        complete_style = ttk.Style(self)
-        complete_style.configure("DraftCompleteBanner.TFrame", background="#ecfdf5")
-        self.complete_banner = ttk.Frame(self.right, padding=8, style="DraftCompleteBanner.TFrame")
+        # Completion banner
+        self.complete_banner = ttk.Frame(self.right, padding=8)
         self.complete_banner.grid(row=1, column=0, sticky="ew", pady=(8, 0))
         self.complete_banner.columnconfigure(0, weight=1)
-        self.complete_title = ttk.Label(
-            self.complete_banner,
-            text="Grand Chronology draft sequence complete 🎉",
-            font=("TkDefaultFont", 10, "bold"),
-            background="#ecfdf5",
-            foreground="#064e3b",
-        )
-        self.complete_title.grid(
-            row=0,
-            column=0,
-            sticky="w",
-        )
-        ttk.Label(
-            self.complete_banner,
-            text="All six selected canonical prompts have been marked asked.",
-            background="#ecfdf5",
-            foreground="#064e3b",
-        ).grid(row=1, column=0, sticky="w")
-        buttons = ttk.Frame(self.complete_banner, style="DraftCompleteBanner.TFrame")
-        buttons.grid(row=0, column=1, rowspan=2, sticky="e")
-        ttk.Button(buttons, text="Dismiss", command=self.dismiss_complete).grid(row=0, column=0)
-        ttk.Button(buttons, text="Start new run", command=self.start_new_run_keep_details).grid(
-            row=0,
-            column=1,
-            padx=(6, 0),
-        )
-        self.complete_banner.grid_remove()
+        self.complete_banner.configure(style="CompleteBanner.TFrame")
+        ttk.Style().configure("CompleteBanner.TFrame", background="#ecfdf5")
+        self.complete_title = ttk.Label(self.complete_banner, text="Grand Chronology draft sequence complete 🎉",
+                  font=("TkDefaultFont", 10, "bold"), background="#ecfdf5",
+                  foreground="#064e3b")
+        self.complete_title.grid(row=0, column=0, sticky="w")
+        ttk.Label(self.complete_banner, text="All six selected canonical prompts have been marked asked.",
+                  background="#ecfdf5", foreground="#064e3b").grid(row=1, column=0, sticky="w")
+        banner_buttons = ttk.Frame(self.complete_banner, style="CompleteBanner.TFrame")
+        banner_buttons.grid(row=0, column=1, rowspan=2, sticky="e")
+        ttk.Button(banner_buttons, text="Dismiss", command=self.dismiss_complete).grid(row=0, column=0, padx=(0, 6))
+        ttk.Button(banner_buttons, text="Start new run", command=self.start_new_run_keep_details).grid(row=0, column=1)
+        self.complete_banner.grid_remove()  # hidden by default
 
+        # Current item card
         current_card = ttk.Frame(self.right, borderwidth=1, relief="groove", padding=8)
         current_card.grid(row=2, column=0, sticky="nsew", pady=(8, 0))
+        self.right.rowconfigure(2, weight=1)
         current_card.columnconfigure(0, weight=1)
-        current_card.rowconfigure(1, weight=1)
+
         top = ttk.Frame(current_card)
         top.grid(row=0, column=0, sticky="ew")
-        top.columnconfigure(0, weight=1)
         self.current_title = ttk.Label(top, text="Question 1", font=("TkDefaultFont", 11, "bold"))
         self.current_title.grid(row=0, column=0, sticky="w")
         self.topic_badge = ttk.Label(top, text="Topic: (x)", foreground="#64748b")
         self.topic_badge.grid(row=0, column=1, sticky="e")
 
+        # Content viewer (read-only Text)
         content_frame = ttk.Frame(current_card)
         content_frame.grid(row=1, column=0, sticky="nsew", pady=(8, 8))
-        content_frame.columnconfigure(0, weight=1)
         content_frame.rowconfigure(0, weight=1)
-        self.content_text = tk.Text(content_frame, wrap="word", font=("TkDefaultFont", 15), state="disabled")
-        content_scroll = ttk.Scrollbar(content_frame, orient="vertical", command=self.content_text.yview)
-        self.content_text.configure(yscrollcommand=content_scroll.set)
+        content_frame.columnconfigure(0, weight=1)
+        self.content_text = tk.Text(content_frame, height=10, wrap="word", font=("TkDefaultFont", 15))
+        self.content_scroll = ttk.Scrollbar(content_frame, orient="vertical", command=self.content_text.yview)
+        self.content_text.configure(yscrollcommand=self.content_scroll.set)
         self.content_text.grid(row=0, column=0, sticky="nsew")
-        content_scroll.grid(row=0, column=1, sticky="ns")
+        self.content_scroll.grid(row=0, column=1, sticky="ns")
+        current_card.rowconfigure(1, weight=1)
+        self.content_text.configure(state="disabled")
 
+        # Controls
         controls = ttk.Frame(current_card)
         controls.grid(row=2, column=0, sticky="ew")
-        ttk.Button(controls, text="Copy", command=self.copy_current).grid(row=0, column=0)
-        ttk.Button(controls, text="Mark asked & Next", command=self.mark_asked_next).grid(
-            row=0,
-            column=1,
-            padx=(6, 0),
-        )
-        ttk.Button(controls, text="◀︎ Prev", command=lambda: self.jump_to(self.state_data.current_index - 1)).grid(
-            row=0,
-            column=2,
-            padx=(16, 0),
-        )
-        ttk.Button(controls, text="Next ▶︎", command=lambda: self.jump_to(self.state_data.current_index + 1)).grid(
-            row=0,
-            column=3,
-            padx=(6, 0),
-        )
+        ttk.Button(controls, text="Copy", command=self.copy_current).grid(row=0, column=0, padx=(0, 6))
+        ttk.Button(controls, text="Mark asked & Next", command=self.mark_asked_next).grid(row=0, column=1, padx=(0, 6))
+        ttk.Button(controls, text="◀︎ Prev", command=lambda: self.jump_to(self.state_data.current_index - 1)).grid(row=0, column=3, padx=(6, 6))
+        ttk.Button(controls, text="Next ▶︎", command=lambda: self.jump_to(self.state_data.current_index + 1)).grid(row=0, column=4)
 
-        checklist = ttk.Frame(self.right, borderwidth=1, relief="groove", padding=8)
-        checklist.grid(row=3, column=0, sticky="ew", pady=(8, 0))
+        # Checklist grid
+        checklist_card = ttk.Frame(self.right, borderwidth=1, relief="groove", padding=8)
+        checklist_card.grid(row=3, column=0, sticky="nsew", pady=(8, 0))
+        self.grid_container = ttk.Frame(checklist_card)
+        self.grid_container.grid(row=0, column=0, sticky="ew")
+
         self.grid_buttons: list[ttk.Button] = []
+        self._configure_checklist_styles()
         for index, spec in enumerate(DRAFT_PROMPTS):
-            button = ttk.Button(checklist, text=str(spec.canonical_id), width=4, command=lambda i=index: self.jump_to(i))
-            button.grid(row=0, column=index, padx=4, pady=2)
+            button = ttk.Button(self.grid_container, text=str(spec.canonical_id), width=4,
+                                command=lambda i=index: self.jump_to(i))
+            button.grid(row=0, column=index, padx=4, pady=4)
             self.grid_buttons.append(button)
 
     def _build_menu(self) -> None:
@@ -1382,8 +1375,8 @@ class App(tk.Tk):
         prompt = self.prompts_cache[self.state_data.current_index]
         if prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
-                "Select Model and Thinking Effort",
-                "Prompt #35 was not copied. Select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+                "Select supported settings",
+                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1407,8 +1400,8 @@ class App(tk.Tk):
         current_prompt = self.prompts_cache[self.state_data.current_index]
         if current_prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
-                "Select Model and Thinking Effort",
-                "Prompt #35 cannot be marked complete until you select a supported Model and Thinking Effort. The saved selections have been retained until you replace them.",
+                "Select supported settings",
+                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1437,7 +1430,11 @@ class App(tk.Tk):
         self.toast("Progress reset")
 
     def start_new_run_keep_details(self) -> None:
-        self.reset_progress()
+        self.state_data.asked = [False] * PROMPT_COUNT
+        self.state_data.current_index = 0
+        self.state_data.complete_banner_dismissed = False
+        self._save_now()
+        self.render_all()
 
     def hard_reset(self) -> None:
         self.state_data = RunnerState()
@@ -1504,7 +1501,7 @@ class App(tk.Tk):
         for index, button in enumerate(self.grid_buttons):
             canonical_id = DRAFT_PROMPTS[index].canonical_id
             marker = " ✓" if self.state_data.asked[index] else ""
-            button.configure(text=f"{canonical_id}{marker}")
+            button.configure(text=f"{canonical_id}{marker}", style="GCAsked.TButton" if self.state_data.asked[index] else "TButton")
 
     def toast(self, message: str) -> None:
         self.title(f"{APP_WINDOW_TITLE} — {message}")
@@ -1551,16 +1548,38 @@ def run_ui_smoke_checks(app: App) -> None:
     assert app.conversation_id_status_lbl.cget("text") == (
         "Required before final use; Prompt #35 will show a nonfinal placeholder."
     )
-    expected_order = (
-        "MODEL", "THINKING EFFORT", "SETTINGS", "GENERAL", "LANGUAGE",
-        "ENABLE DICTATION", "PERSONALIZATION", "CHATGPT MEMORY", "ENABLE MEMORY",
-        "CUSTOM INSTRUCTIONS", "CHATGPT CUSTOM INSTRUCTIONS", "NICKNAME", "OCCUPATION",
-        "MORE ABOUT YOU", "WRITING", "REFERENCE MY WRITING STYLE",
-        "CHATGPT CHARACTERISTICS", "BASE STYLE AND TONE", "WARMTH", "ENTHUSIASM",
-        "HEADERS AND LISTS", "EMOJI", "ADDITIONAL CHATGPT SETTINGS", "FAST ANSWERS",
-        "SUGGESTED PROMPTS", "REFERENCE RECORD HISTORY", "WEB SEARCH", "CHATGPT VOICE",
-        "LIBRARY SEARCH", "CONNECTOR SEARCH",
-    )
+    expected_order = [
+            "MODEL",
+            "THINKING EFFORT",
+            "SETTINGS",
+            "GENERAL",
+            "LANGUAGE",
+            "PERSONALIZATION",
+            "CHATGPT MEMORY",
+            "ENABLE MEMORY",
+            "WRITING",
+            "REFERENCE MY WRITING STYLE",
+            "CHATGPT CHARACTERISTICS",
+            "BASE STYLE AND TONE",
+            "WARMTH",
+            "ENTHUSIASM",
+            "EMOJI",
+            "LAYOUT AND VISUALS",
+            "HEADERS AND LISTS",
+            "CUSTOM INSTRUCTIONS",
+            "CHATGPT CUSTOM INSTRUCTIONS",
+            "NICKNAME",
+            "OCCUPATION",
+            "MORE ABOUT YOU",
+            "ADDITIONAL CHATGPT SETTINGS",
+            "FAST ANSWERS",
+            "SUGGESTED PROMPTS",
+            "REFERENCE RECORD HISTORY",
+            "WEB SEARCH",
+            "CHATGPT VOICE",
+            "LIBRARY SEARCH",
+            "CONNECTOR SEARCH",
+        ]
     assert all(label in label_texts for label in expected_order)
     assert [label_order.index(label) for label in expected_order] == sorted(
         label_order.index(label) for label in expected_order
@@ -1603,6 +1622,36 @@ def run_ui_smoke_checks(app: App) -> None:
         copy_button.invoke()
     clear.assert_not_called()
     warning.assert_called_once()
+
+    # Verify fixed identity controls and inactive state through edits and resets.
+    for variable, label in ((app.assistant_var, ASSISTANT_NAME), (app.developer_var, DEVELOPER_NAME)):
+        related = [widget for widget in widgets if isinstance(widget, ttk.Radiobutton)
+                   and str(widget.cget("variable")) == str(variable)]
+        assert len(related) == 1 and related[0].instate(("selected",))
+        assert variable.get() == label
+    assert "ENABLE DICTATION" not in label_texts
+    app.state_data.assistant_name = "Synthetic legacy assistant"
+    app.state_data.developer_name = "Synthetic legacy developer"
+    app.state_data.enable_dictation = "on"
+    app.vars["layout_visuals"].set("DEFAULT")
+    app.reset_progress()
+    assert app.state_data.layout_visuals == "DEFAULT"
+    assert app.state_data.assistant_name == "Synthetic legacy assistant"
+    assert app.state_data.developer_name == "Synthetic legacy developer"
+    assert app.state_data.enable_dictation == "on"
+    app.mark_asked_next()
+    assert app.grid_buttons[0].cget("text") == "1 ✓"
+    assert app.grid_buttons[0].cget("style") == "GCAsked.TButton"
+    app.reset_progress()
+    assert app.grid_buttons[0].cget("style") == "TButton"
+    app.hard_reset()
+    assert app.vars["layout_visuals"].get() == "SIMPLE"
+    assert app.vars["assistant_model"].get() == "GPT-6"
+    assert app.vars["base_style_tone"].get() == "PROFESSIONAL"
+    assert app.vars["adv_web_search"].get() == "ON"
+    assert app.state_data.assistant_name == ASSISTANT_NAME
+    assert app.state_data.developer_name == DEVELOPER_NAME
+    assert app.state_data.enable_dictation == "OFF"
 
 
 def parse_args(argv: list[str]) -> argparse.Namespace:

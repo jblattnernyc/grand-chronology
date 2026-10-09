@@ -1,0 +1,7 @@
+[ok] Runner release metadata is synchronized: 3.3.0 (com.johnblattner.grandchronology.v3_3)
+hdiutil: WARNING: 'hdiutil create -volname -format ...' is deprecated. Please use 'diskutil image create from/blank --volumeName --format ...' instead.
+hdiutil: WARNING: 'hdiutil attach ...' is deprecated. Please use 'diskutil image attach ...' instead.
+
+hdiutil: WARNING: 'hdiutil convert -format ...' is deprecated. Please use 'diskutil image create from --format ...' instead.
+hdiutil: verify: checksum of "/private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/release/Grand Chronology Runner v3.3.0.dmg" is VALID
+[done] DMG created: /private/var/folders/q9/5qjrvd516d7db1rvcsz8tvmw0000gn/T/gc-runner-3.3.0-build-5v0g88v3/GC RUNNER/GC RUNNER BUILDER/release/Grand Chronology Runner v3.3.0.dmg
