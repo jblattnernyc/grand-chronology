@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 
+import re
 import unittest
 
 from check_committed_credentials import (
     APPROVED_FALSE_POSITIVE_SHA256,
+    CREDENTIAL_PATTERN,
     Match,
     evaluate_matches,
     match_sha256,
@@ -53,7 +55,7 @@ class CommittedCredentialGuardTests(unittest.TestCase):
         )
 
     def test_production_allowlist_contains_only_reviewed_digests(self):
-        self.assertEqual(len(APPROVED_FALSE_POSITIVE_SHA256), 5)
+        self.assertEqual(len(APPROVED_FALSE_POSITIVE_SHA256), 6)
         self.assertTrue(
             all(
                 len(value) == 64
@@ -61,6 +63,32 @@ class CommittedCredentialGuardTests(unittest.TestCase):
                 for value in APPROVED_FALSE_POSITIVE_SHA256
             )
         )
+
+    def test_reviewed_nist_resources_path_is_accepted(self):
+        fragment = "sk-" + "management-framework-resources"
+        self.assertEqual(
+            match_sha256(fragment),
+            "1445c62b3f9a20b022e5ffc2a21ede9235165d1653bbd781398909407822f773",
+        )
+        url = "https://www.nist.gov/itl/ai-ri" + fragment
+        values = [match.group(0) for match in re.finditer(CREDENTIAL_PATTERN, url)]
+        self.assertEqual(values, [fragment])
+        self.assertEqual(
+            evaluate_matches([Match("preserved.md", value) for value in values]),
+            ([], 1),
+        )
+
+    def test_nist_resources_exception_does_not_accept_other_values(self):
+        fragment = "sk-" + "management-framework-resources"
+        for value in (fragment + "x", fragment[:-1], "sk-" + "unreviewed-example-value"):
+            with self.subTest(digest=match_sha256(value)):
+                url = "https://www.nist.gov/itl/ai-ri" + value
+                values = [match.group(0) for match in re.finditer(CREDENTIAL_PATTERN, url)]
+                self.assertEqual(values, [value])
+                self.assertEqual(
+                    evaluate_matches([Match("preserved.md", match) for match in values]),
+                    (["preserved.md"], 0),
+                )
 
 
 if __name__ == "__main__":

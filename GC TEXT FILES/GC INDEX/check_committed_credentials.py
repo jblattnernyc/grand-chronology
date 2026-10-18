@@ -20,7 +20,7 @@ CREDENTIAL_PATTERN = (
     r"|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"
 )
 
-# SHA-256 values identify five reviewed, non-secret URL-path fragments in
+# SHA-256 values identify six reviewed, non-secret URL-path fragments in
 # preserved public-source links from Medium, NIST, Reuters, and the Library of
 # Congress. The literal strings are not duplicated here. Any changed or new
 # credential-shaped value remains blocked.
@@ -30,6 +30,8 @@ APPROVED_FALSE_POSITIVE_SHA256 = {
     "a3479d4a6e6bb53bd93402665b3a4abe414bbbd1cd57924376fbc3803ac326b4",
     "497983977c835ac1795d7556641886d9ffc2462bb4f45c26405748ba35e34b45",
     "83cc4561ecf26ea02d55c41ea9eef2df8e8c07824ac56eb6a4214bdf25313d2e",
+    # Reviewed NIST AI Risk Management Framework resources-page path fragment.
+    "1445c62b3f9a20b022e5ffc2a21ede9235165d1653bbd781398909407822f773",
 }
 
 
