@@ -72,7 +72,9 @@ Alternatively, use the local Makefile from the repository root:
 make -C "GC TEXT FILES/GC INDEX" rebuild
 ```
 
-The rebuild process recreates `gc_text_files.sqlite` from the source files and the schema. The source session files remain the immutable archival record.
+The rebuild prepares and validates a temporary sibling catalog before atomically replacing `gc_text_files.sqlite`. It checks SQLite integrity, foreign keys, all parsed paths and checksums, and full-text index consistency. A failed build preserves the previous catalog, or leaves the catalog absent if none existed. Source session files remain the immutable archival record.
+
+Close all other catalog users before rebuilding. Overlapping builders are refused through an exclusive rebuild lock. Existing WAL, shared-memory, or journal sidecars cause refusal without deletion. Independent SQLite clients do not participate in the builder lock. The builder also refuses affected symbolic links, case-only catalog/source collisions, and a destination changed during preparation. Normal failures clean this attempt's temporary files and lock; abrupt termination may leave artifacts that require investigation before separately authorized cleanup.
 
 ## Makefile Workflow
 
@@ -189,7 +191,7 @@ Important fields:
 
 Use `schema_version` to track structural changes to the database tables. Use `extraction_rules_version` to track changes in how metadata is parsed from source files.
 
-Schema version `5` adds nullable `sessions.conversation_id`. Extraction rules version `2026-08-03.1` reads one canonical value from a recognized user Prompt #35 block and falls back to the directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent. A present blank, placeholder, malformed, or duplicated field remains null and suppresses fallback. The index does not infer, reconstruct, normalize, or source identifiers from spreadsheets.
+Schema version `5` adds nullable `sessions.conversation_id`. Current extraction rules version `2026-10-18.1` retains the Conversation ID behavior introduced in `2026-08-03.1`: it reads one canonical value from a recognized user Prompt #35 block and falls back to the directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent. A present blank, placeholder, malformed, or duplicated field remains null and suppresses fallback. The index does not infer, reconstruct, normalize, or source identifiers from spreadsheets.
 
 ## Validation After Rebuild
 
@@ -260,6 +262,8 @@ The `user_turns` and `assistant_turns` fields record deterministic active-path c
 For Markdown exports, the indexer recognizes role headings from `##` through `######`, including `USER`, `YOU`, `ASSISTANT`, `CHATGPT`, and `THOUGHTS`.
 
 It also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata header and timestamped `## Prompt:` / `## Response:` exchanges. A Mark file must contain one unambiguous header conversation URL and UUID. Legitimate consecutive response fragments stay associated with one prompt; thoughts and closed inactive alternatives are excluded; open active branches remain included. Mixed, malformed, orphaned, incomplete, or identity-ambiguous structures fail explicitly instead of shifting exchanges.
+
+Historical bare message timestamps remain supported. The exact optional suffix ` · gpt-6-thinking` is accepted with a case-sensitive label and the displayed spaces and middle dot; unrelated suffixes remain errors. The exporter label remains supplementary content in `body_text`. It does not replace assistant metadata or supply a missing final archival timestamp. Invalid timestamp diagnostics identify the source filename and both heading and timestamp lines.
 
 Turn-count normalization rules:
 
@@ -466,7 +470,7 @@ When changing the schema:
 
 ## Troubleshooting
 
-If the rebuild fails, confirm that the command is being run from the repository root and that Python 3 is available.
+If a rebuild fails, inspect the diagnostic before retrying. The previous catalog remains available when failure occurs before replacement, but it has not been refreshed. A parsing failure is not authority to edit a preserved transcript. For a sidecar or lock refusal, investigate whether another client or builder is active; do not delete files merely to bypass the refusal. After abrupt termination, temporary files and a stale lock may require separately authorized cleanup. Atomic replacement does not guarantee recovery from every filesystem or power failure.
 
 If an inspection target reports that the SQLite catalog does not exist, confirm the configured `DB` path. The inspection target will not create or rebuild the catalog; use the documented rebuild workflow only when a rebuild is separately intended.
 

@@ -98,6 +98,8 @@ A null `conversation_id` alone does not distinguish an absent field from a rejec
 
 Mixed legacy/Mark role structures, orphan responses, missing Mark message timestamps, final prompts without responses, and ambiguous Mark conversation identities fail explicitly. Visible citations, links, Markdown, Unicode, and exact source bytes remain in `body_text`. Parser acceptance does not establish official status, factual correctness, or fidelity to the visible source conversation.
 
+Mark message timestamps retain the historical month/day/year and 12-hour clock syntax, with optional seconds and case-insensitive AM/PM. They now also accept the exact optional suffix ` · gpt-6-thinking`: one ASCII space, U+00B7 middle dot, one ASCII space, and the case-sensitive literal model label. Existing surrounding whitespace remains accepted. Other labels, separators, and trailing text are rejected. This is a bounded exporter-envelope rule, not model authentication or additional calendar validation. The complete line remains in `body_text`; neither the message timestamp nor its label supplies missing archival timestamp or assistant metadata. Existing final-metadata extraction and Conversation ID precedence remain unchanged. Parsing errors include the source path; invalid message timestamps identify both the heading and timestamp line, including after inactive alternatives and intervening blank lines.
+
 ## Timestamp Classification Scope
 
 The index uses detailed timestamp vocabulary shared with the Grand Chronology Verifier while preserving the older broad `timestamp_convention` field for simple grouping. These are saved extraction classifications, not Verifier results, and shared labels do not imply identical checks.
@@ -125,7 +127,7 @@ Detailed `timestamp_convention_status` values:
 
 The `timestamp_consistency_status` field compares parsed RFC, ISO, and Unix values. The index's `current_convention_status` criteria also check the presence of human-readable text, Eastern abbreviation and offset indicators, a numeric RFC offset, second-level UTC ISO format, and the closing request. They do not validate the human-readable calendar value or compare it with the structured values. The Verifier additionally checks that value's calendar date, weekday, ordinal suffix, and time-zone details and includes it in the consistency comparison. Index and Verifier classifications can therefore differ even for unchanged source bytes.
 
-An index `current` result is not a complete Prompt #35 or session verdict. A historical `not_current` result is not automatically a protocol defect or authority to alter a preserved transcript. Newly prepared official sessions must still use the current canonical timestamp convention, independently of catalog classifications or an optional advisory Verifier result. MCP catalog tools expose the saved index fields; separately requested Verifier diagnostics do not update them. Schema version `5` and extraction rules `2026-08-03.1` remain unchanged.
+An index `current` result is not a complete Prompt #35 or session verdict. A historical `not_current` result is not automatically a protocol defect or authority to alter a preserved transcript. Newly prepared official sessions must still use the current canonical timestamp convention, independently of catalog classifications or an optional advisory Verifier result. MCP catalog tools expose the saved index fields; separately requested Verifier diagnostics do not update them. Schema version `5` is unchanged; current extraction rules are `2026-10-18.1`.
 
 ## Rebuilding the Index
 
@@ -139,6 +141,10 @@ python3 "GC TEXT FILES/GC INDEX/build_gc_text_index.py"
 ```
 
 The builder scans `.md` and `.txt` session files under `GC TEXT FILES`, extracts metadata conservatively, computes checksums, populates the `sessions` table, and refreshes the full-text search table.
+
+The builder prepares a uniquely named temporary sibling catalog, commits it, checks SQLite integrity and foreign keys, compares its complete path/checksum inventory with the parsed records, and validates FTS against the external content table. Only after validation, connection closure, and file synchronization does it atomically replace the destination. Build metadata records the final catalog name. A failure before replacement preserves the previous catalog; a failed first build leaves the destination absent. Ordinary exception cleanup removes only this attempt's temporary catalog, sidecars, and rebuild lock.
+
+Close other catalog users before rebuilding. An exclusive sibling directory named `.gc_text_files.sqlite.rebuild-lock` refuses overlapping builders. Existing destination `-wal`, `-shm`, or `-journal` files cause refusal and are never deleted by the builder. Symbolic links affecting the build, case-only catalog/source collisions, and a destination changed during preparation also cause refusal. The lock coordinates this builder only; it does not lock independent SQLite clients. Do not rebuild while another process is using or changing the catalog. Abrupt termination can leave a lock or temporary files requiring inspection and separately authorized cleanup; the builder never automatically clears a pre-existing lock. Atomic replacement does not promise recovery from every filesystem or power failure.
 
 The same rebuild can be run with the local Makefile:
 
@@ -160,7 +166,7 @@ Current build metadata:
 | Field | Current value |
 |---|---|
 | `schema_version` | `5` |
-| `extraction_rules_version` | `2026-08-03.1` |
+| `extraction_rules_version` | `2026-10-18.1` |
 
 ## Makefile Shortcuts
 

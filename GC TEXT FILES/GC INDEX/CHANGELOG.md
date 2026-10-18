@@ -6,6 +6,13 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### GPT-6 Export Timestamp Compatibility and Failure-Safe Rebuilds
+
+- 2026-10-18: Advanced extraction rules to `2026-10-18.1`, retaining schema version `5`. Accepted the exact optional ` · gpt-6-thinking` message-timestamp suffix while preserving historical bare timestamps and rejecting unrelated trailing content. Preserved source text, archival timestamp extraction, assistant metadata, and Conversation ID precedence.
+- Added source-path and accurate heading/timestamp-line diagnostics, preserving line positions when inactive alternative branches are excluded.
+- Replaced destructive rebuild ordering with a validated temporary sibling catalog and atomic replacement. Added SQLite integrity, foreign-key, path/checksum, and external-content FTS validation before replacement, exclusive builder locking, sidecar refusal without deletion, symbolic-link and case-collision checks, destination-change detection, and attempt-local cleanup.
+- Added focused synthetic regression coverage for compatibility, malformed suffixes, metadata separation, source locations, role/branch behavior, successful replacement, failure preservation, cleanup, FTS inconsistency, and rebuild refusal conditions. Documented the requirement to close other catalog users and the limitations of builder locking and abrupt-termination cleanup.
+
 ### Fixed P-03 Historical File Size Exception
 
 - 2026-09-16: Added the owner-approved seven-file path, byte-count, and SHA-256 exception to the active Git scope safeguard. Each indexed exception requires independently matching working-tree and staged-blob content; missing, changed, symbolic-link, conflicted, or unverifiable inputs fail closed. The ordinary 25 MiB default and all other safeguards remain in force.

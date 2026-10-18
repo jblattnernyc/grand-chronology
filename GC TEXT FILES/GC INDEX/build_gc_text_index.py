@@ -5,9 +5,11 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import os
 import re
 import sqlite3
 import sys
+import tempfile
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
@@ -20,15 +22,16 @@ DEFAULT_TEXT_ROOT = SCRIPT_DIR.parent
 DEFAULT_DB_PATH = SCRIPT_DIR / "gc_text_files.sqlite"
 DEFAULT_SCHEMA_PATH = SCRIPT_DIR / "gc_schema.sql"
 SCHEMA_VERSION = "5"
-EXTRACTION_RULES_VERSION = "2026-08-03.1"
+EXTRACTION_RULES_VERSION = "2026-10-18.1"
 
 MARKDOWN_ROLE_HEADING_RE = re.compile(r"(?im)^\s*#{2,6}\s+(USER|YOU|ASSISTANT|CHATGPT|THOUGHTS)\s*$")
-MARK_ZHAO_ROLE_HEADING_RE = re.compile(r"(?im)^\s*#{2,6}\s*(PROMPT|RESPONSE|THOUGHTS?)\s*:\s*$")
+MARK_ZHAO_ROLE_HEADING_RE = re.compile(r"(?im)^[ \t]*#{2,6}[ \t]*(PROMPT|RESPONSE|THOUGHTS?)[ \t]*:[ \t]*\r?$")
 DETAILS_BLOCK_RE = re.compile(
     r"(?is)<details\b(?P<attrs>[^>]*)>\s*<summary\b[^>]*>(?P<summary>.*?)</summary>.*?</details>"
 )
 MARK_MESSAGE_TIMESTAMP_RE = re.compile(
-    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M\s*$",
+    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M"
+    r"(?: (?-i:· gpt-6-thinking))?\s*$",
     re.IGNORECASE,
 )
 CHATGPT_HEADER_LINK_RE = re.compile(
@@ -808,7 +811,7 @@ def strip_inactive_alternative_branch_details(text: str) -> str:
             re.IGNORECASE,
         ):
             return match.group(0)
-        return "\n" * max(1, match.group(0).count("\n"))
+        return "\n" * match.group(0).count("\n")
 
     return DETAILS_BLOCK_RE.sub(replace, text)
 
@@ -820,7 +823,8 @@ def _strip_mark_timestamp(block: str, line_number: int) -> str:
         raise ValueError(f"line {line_number}: Mark Zhao message block is empty")
     if not MARK_MESSAGE_TIMESTAMP_RE.fullmatch(lines[first_content_index]):
         raise ValueError(
-            f"line {line_number}: Mark Zhao message heading is not followed by a recognized timestamp"
+            f"heading line {line_number}, timestamp line {line_number + first_content_index}: "
+            "Mark Zhao message heading is not followed by a recognized timestamp"
         )
     content = "\n".join(lines[first_content_index + 1 :]).strip()
     if not content:
@@ -895,24 +899,28 @@ def count_mark_zhao_turns(text: str) -> tuple[int, int]:
     user_turns = 0
     assistant_turns = 0
     previous_role: str | None = None
+    last_role_line = 0
     for index, match in enumerate(matches):
         label = match.group(1).lower()
+        line_number = active_text.count("\n", 0, match.start()) + 1
+        location = f"heading line {line_number}"
         end = matches[index + 1].start() if index + 1 < len(matches) else len(active_text)
-        _strip_mark_timestamp(active_text[match.end() : end], active_text.count("\n", 0, match.start()) + 1)
+        _strip_mark_timestamp(active_text[match.end() : end], line_number)
         if label.startswith("thought"):
             continue
         role = "user" if label == "prompt" else "assistant"
         if role == "user":
             if previous_role == "user":
-                raise ValueError("Mark Zhao Prompt appeared before the prior prompt received a Response")
+                raise ValueError(f"{location}: Mark Zhao Prompt appeared before the prior prompt received a Response")
             user_turns += 1
         elif previous_role is None:
-            raise ValueError("Mark Zhao Response has no preceding Prompt")
+            raise ValueError(f"{location}: Mark Zhao Response has no preceding Prompt")
         elif previous_role != "assistant":
             assistant_turns += 1
         previous_role = role
+        last_role_line = line_number
     if previous_role == "user":
-        raise ValueError("Mark Zhao transcript ends with a Prompt that has no Response")
+        raise ValueError(f"heading line {last_role_line}: Mark Zhao transcript ends with a Prompt that has no Response")
     return user_turns, assistant_turns
 
 
@@ -969,6 +977,13 @@ def metadata_quality_and_notes(record_fields: dict[str, object], source_format: 
 
 
 def build_record(path: Path, text_root: Path, indexed_at: str) -> SessionRecord:
+    try:
+        return _build_record(path, text_root, indexed_at)
+    except ValueError as exc:
+        raise ValueError(f"{path}: {exc}") from exc
+
+
+def _build_record(path: Path, text_root: Path, indexed_at: str) -> SessionRecord:
     data = path.read_bytes()
     text = data.decode("utf-8", errors="replace")
     rel = path.relative_to(text_root).as_posix()
@@ -1155,7 +1170,46 @@ def write_metadata(conn: sqlite3.Connection, text_root: Path, db_path: Path, sch
     )
 
 
+def reject_symlink_path(path: Path) -> None:
+    for component in (path, *path.parents):
+        if component.is_symlink():
+            raise ValueError(f"Symbolic link is not permitted for rebuilding: {component}")
+
+
+def catalog_state(db_path: Path) -> tuple[int, int, int, str] | None:
+    """Refuse sidecars and detect a changed destination without opening SQLite."""
+    reject_symlink_path(db_path)
+    for suffix in ("-wal", "-shm", "-journal"):
+        sidecar = Path(str(db_path) + suffix)
+        if sidecar.exists() or sidecar.is_symlink():
+            raise ValueError(f"Catalog sidecar exists; close catalog users and investigate: {sidecar}")
+    for sibling in db_path.parent.iterdir():
+        if sibling.name.casefold() == db_path.name.casefold() and sibling.name != db_path.name:
+            raise ValueError(f"Case-only catalog collision: {sibling}")
+    if not db_path.exists():
+        return None
+    stat = db_path.stat()
+    with db_path.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    return stat.st_ino, stat.st_size, stat.st_mtime_ns, digest
+
+
+def validate_replacement(conn: sqlite3.Connection, records: list[SessionRecord]) -> None:
+    if conn.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
+        raise ValueError("Replacement catalog failed SQLite integrity check")
+    if conn.execute("PRAGMA foreign_key_check").fetchall():
+        raise ValueError("Replacement catalog failed foreign-key check")
+    expected = sorted((record.relative_path, record.sha256) for record in records)
+    actual = conn.execute("SELECT relative_path, sha256 FROM sessions ORDER BY relative_path").fetchall()
+    if actual != expected:
+        raise ValueError("Replacement catalog paths/checksums do not match parsed sources")
+    # rank=1 checks the external-content FTS index against the sessions table.
+    conn.execute("INSERT INTO sessions_fts(sessions_fts, rank) VALUES ('integrity-check', 1)")
+
+
 def build_database(text_root: Path, db_path: Path, schema_path: Path) -> int:
+    for path in (text_root, db_path, schema_path):
+        reject_symlink_path(path.absolute())
     text_root = text_root.resolve()
     db_path = db_path.resolve()
     schema_path = schema_path.resolve()
@@ -1165,26 +1219,53 @@ def build_database(text_root: Path, db_path: Path, schema_path: Path) -> int:
         raise FileNotFoundError(f"Schema file does not exist: {schema_path}")
 
     db_path.parent.mkdir(parents=True, exist_ok=True)
-    if db_path.exists():
-        db_path.unlink()
-    for suffix in ("-wal", "-shm"):
-        sidecar = Path(str(db_path) + suffix)
-        if sidecar.exists():
-            sidecar.unlink()
-
-    indexed_at = utc_now()
-    records = [build_record(path, text_root, indexed_at) for path in iter_session_files(text_root)]
-
-    conn = sqlite3.connect(db_path)
+    lock_path = db_path.with_name(f".{db_path.name}.rebuild-lock")
+    # Exclusive directory creation coordinates builders without touching the catalog.
     try:
-        conn.executescript(schema_path.read_text(encoding="utf-8"))
-        write_metadata(conn, text_root, db_path, schema_path, indexed_at, len(records))
-        insert_records(conn, records)
-        conn.execute("PRAGMA optimize")
-        conn.commit()
+        lock_path.mkdir()
+    except FileExistsError as exc:
+        raise ValueError(f"Rebuild lock exists; another build or interrupted build requires review: {lock_path}") from exc
+    temporary: Path | None = None
+    try:
+        original_state = catalog_state(db_path)
+        # rglob can skip directory symlinks; inspect them explicitly before enumeration.
+        for current, directories, files in os.walk(text_root, followlinks=False):
+            if Path(current) == text_root / "GC INDEX":
+                directories[:] = []
+                continue
+            for name in directories + files:
+                reject_symlink_path(Path(current) / name)
+        indexed_at = utc_now()
+        paths = list(iter_session_files(text_root))
+        if len({str(path).casefold() for path in paths}) != len(paths):
+            raise ValueError("Case-only source-path collision")
+        if db_path in paths or db_path == schema_path:
+            raise ValueError("Catalog destination overlaps a source transcript or schema")
+        records = [build_record(path, text_root, indexed_at) for path in paths]
+        descriptor, name = tempfile.mkstemp(prefix=f".{db_path.name}.", suffix=".tmp", dir=db_path.parent)
+        os.close(descriptor)
+        temporary = Path(name)
+        conn = sqlite3.connect(temporary)
+        try:
+            conn.executescript(schema_path.read_text(encoding="utf-8"))
+            write_metadata(conn, text_root, db_path, schema_path, indexed_at, len(records))
+            insert_records(conn, records)
+            conn.execute("PRAGMA optimize")
+            conn.commit()
+            validate_replacement(conn, records)
+            conn.commit()
+        finally:
+            conn.close()
+        with temporary.open("rb") as stream:
+            os.fsync(stream.fileno())
+        if catalog_state(db_path) != original_state:
+            raise ValueError("Catalog changed during rebuild; replacement refused")
+        os.replace(temporary, db_path)
     finally:
-        conn.close()
-
+        if temporary is not None:
+            for suffix in ("", "-wal", "-shm", "-journal"):
+                Path(str(temporary) + suffix).unlink(missing_ok=True)
+        lock_path.rmdir()
     return len(records)
 
 

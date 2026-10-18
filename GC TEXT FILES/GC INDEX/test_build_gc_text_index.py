@@ -1,4 +1,8 @@
 from pathlib import Path
+from dataclasses import asdict
+from contextlib import closing
+import sqlite3
+from unittest import mock
 import tempfile
 import unittest
 
@@ -236,6 +240,219 @@ Summary.
         self.assertIsNone(record.notes)
         self.assertIsNone(record.ai_generated_title)
         self.assertEqual(record.assistant, "gpt-oss:20b via Ollama")
+
+
+class ExportTimestampTests(unittest.TestCase):
+    def record(self, text):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve()
+            path = root / "GC GPT-6" / "GC SUPPLEMENTARY MATERIALS" / "GC DRAFTS" / "synthetic.md"
+            path.parent.mkdir(parents=True)
+            path.write_text(text, encoding="utf-8")
+            return build_gc_text_index.build_record(path, root, "2026-10-18T00:00:00Z")
+
+    def test_bare_timestamp_compatibility_and_exact_suffix(self):
+        for stamp in ("8/3/2026, 9:00 AM", "08/03/2026, 09:00:01 pm", " 8/3/2026, 9:00:01 AM  "):
+            with self.subTest(stamp=stamp):
+                self.assertIsNotNone(build_gc_text_index.MARK_MESSAGE_TIMESTAMP_RE.fullmatch(stamp))
+        for stamp in ("8/3/2026, 9:00 AM · gpt-6-thinking", "8/3/2026, 9:00:01 PM · gpt-6-thinking"):
+            with self.subTest(stamp=stamp):
+                self.assertIsNotNone(build_gc_text_index.MARK_MESSAGE_TIMESTAMP_RE.fullmatch(stamp))
+
+    def test_unrelated_and_malformed_suffixes_are_rejected(self):
+        for suffix in (" · ", " · GPT-6-thinking", " · gpt-6", " · arbitrary", " - gpt-6-thinking",
+                       "· gpt-6-thinking", " ·gpt-6-thinking", " · gpt-6-thinking trailing",
+                       " · gpt-6-thinking · gpt-6-thinking"):
+            with self.subTest(suffix=suffix):
+                text = build_mark_zhao_sample(None).replace("9:00:01 AM", "9:00:01 AM" + suffix)
+                with self.assertRaisesRegex(ValueError, "synthetic.md: heading line .*timestamp line"):
+                    self.record(text)
+
+    def test_source_locations_with_blank_lines_crlf_and_inactive_branches(self):
+        for newline in ("\n", "\r\n"):
+            for branch in ("", "<details><summary>Alternative branch: unused</summary>x</details>\n",
+                           "<details>\n<summary>Alternative branch: unused</summary>\nignored\n</details>\n"):
+                text = build_mark_zhao_sample(None).replace("## Response:", branch + "\n\n## Response:\n\n")
+                text = text.replace("8/3/2026, 9:00:01 AM", "bad timestamp")
+                lines = text.splitlines()
+                heading = lines.index("## Response:") + 1
+                timestamp = lines.index("bad timestamp") + 1
+                with self.subTest(newline=newline, branch=branch):
+                    with self.assertRaisesRegex(ValueError, f"synthetic.md: heading line {heading}, timestamp line {timestamp}:"):
+                        self.record(text.replace("\n", newline))
+
+    def test_suffix_preserves_metadata_and_body(self):
+        bare = build_mark_zhao_sample(f"CONVERSATION ID: {PROMPT_UUID}")
+        labeled = bare.replace("9:00:01 AM", "9:00:01 AM · gpt-6-thinking")
+        before, after = self.record(bare), self.record(labeled)
+        for key in ("assistant", "developer", "user_name", "conversation_id", "timestamp_text",
+                    "timestamp_rfc2822", "timestamp_iso8601", "unix_timestamp", "session_date",
+                    "timestamp_convention_status", "metadata_quality", "notes", "archive_status",
+                    "user_turns", "assistant_turns"):
+            self.assertEqual(asdict(before)[key], asdict(after)[key], key)
+        self.assertEqual(after.assistant, "ChatGPT (GPT-5.6 Sol)")
+        self.assertEqual(after.body_text, labeled)
+        self.assertEqual(after.sha256, build_gc_text_index.sha256_hex(labeled.encode()))
+        self.assertEqual(after.archive_status, "draft")
+
+    def test_message_timestamp_and_label_do_not_fill_missing_metadata(self):
+        text = build_mark_zhao_sample(None).replace("9:00:01 AM", "9:00:01 AM · gpt-6-thinking")
+        text = text.replace(TIMESTAMP_LINE, "").replace("ASSISTANT: ChatGPT (GPT-5.6 Sol)", "")
+        record = self.record(text)
+        self.assertIsNone(record.assistant)
+        self.assertIsNone(record.timestamp_iso8601)
+        self.assertIsNone(record.unix_timestamp)
+        self.assertEqual(record.timestamp_convention_status, "missing_timestamp")
+        self.assertIn("assistant", record.notes)
+        self.assertIn("timestamp_iso8601", record.notes)
+
+    def test_suffixed_fragments_thoughts_and_open_branch_preserve_roles(self):
+        text = build_mark_zhao_sample(None)
+        fragment = "\n## Response:\n8/3/2026, 9:00:02 AM · gpt-6-thinking\nMore.\n"
+        thoughts = "\n## Thoughts:\n8/3/2026, 9:00:03 AM · gpt-6-thinking\nThought.\n"
+        text += fragment + thoughts + "<details open>\n<summary>Alternative branch: active</summary>" + fragment + "</details>"
+        self.assertEqual(build_gc_text_index.count_markdown_role_turns(text), (1, 1))
+
+
+class RebuildSafetyTests(unittest.TestCase):
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory()
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name).resolve()
+        self.text_root = self.root / "texts"
+        self.source = self.text_root / "GC GPT-6" / "GC DRAFTS" / "synthetic.md"
+        self.source.parent.mkdir(parents=True)
+        self.source.write_text(build_mark_zhao_sample(None), encoding="utf-8")
+        self.db = self.root / "catalog.sqlite"
+        self.schema = build_gc_text_index.DEFAULT_SCHEMA_PATH
+
+    def rebuild(self):
+        return build_gc_text_index.build_database(self.text_root, self.db, self.schema)
+
+    def assert_clean(self):
+        self.assertEqual(sorted(p.name for p in self.root.iterdir()), ["catalog.sqlite", "texts"])
+
+    def test_successful_creation_replacement_metadata_and_fts(self):
+        self.assertEqual(self.rebuild(), 1)
+        old = self.db.read_bytes()
+        self.source.write_text(build_mark_zhao_sample(None).replace("Synthetic summary.", "Distinctive replacement."))
+        self.assertEqual(self.rebuild(), 1)
+        self.assertNotEqual(old, self.db.read_bytes())
+        with closing(sqlite3.connect(f"{self.db.as_uri()}?mode=ro", uri=True)) as conn:
+            self.assertEqual(conn.execute("PRAGMA integrity_check").fetchall(), [("ok",)])
+            self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], 5)
+            metadata = dict(conn.execute("SELECT key, value FROM index_metadata"))
+            self.assertEqual(metadata["database_name"], self.db.name)
+            self.assertEqual(metadata["extraction_rules_version"], "2026-10-18.1")
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM sessions_fts WHERE sessions_fts MATCH 'Distinctive'").fetchone()[0], 1)
+        self.assert_clean()
+
+    def test_parse_failure_preserves_existing_catalog(self):
+        self.rebuild()
+        old = self.db.read_bytes()
+        self.source.write_text(build_mark_zhao_sample(None).replace("9:00:01 AM", "broken"))
+        with self.assertRaisesRegex(ValueError, "synthetic.md: heading line"):
+            self.rebuild()
+        self.assertEqual(old, self.db.read_bytes())
+        self.assert_clean()
+
+    def test_failure_without_prior_catalog_leaves_it_absent(self):
+        self.source.write_text(build_mark_zhao_sample(None).replace("9:00:01 AM", "broken"))
+        with self.assertRaises(ValueError):
+            self.rebuild()
+        self.assertEqual(list(self.root.iterdir()), [self.text_root])
+
+    def test_late_failures_preserve_catalog_and_clean_temporary_artifacts(self):
+        self.rebuild()
+        old = self.db.read_bytes()
+        for target in ("insert_records", "validate_replacement", "os.replace"):
+            with self.subTest(target=target):
+                with mock.patch("build_gc_text_index." + target, side_effect=RuntimeError("injected failure")):
+                    with self.assertRaisesRegex(RuntimeError, "injected failure"):
+                        self.rebuild()
+                self.assertEqual(old, self.db.read_bytes())
+                self.assert_clean()
+
+    def test_bad_schema_preserves_catalog(self):
+        self.rebuild()
+        old = self.db.read_bytes()
+        schema = self.root / "bad.sql"
+        schema.write_text("not valid SQL")
+        with self.assertRaises(sqlite3.DatabaseError):
+            build_gc_text_index.build_database(self.text_root, self.db, schema)
+        self.assertEqual(old, self.db.read_bytes())
+        schema.unlink()
+        self.assert_clean()
+
+    def test_validation_rejects_missing_rows_and_inconsistent_fts(self):
+        self.rebuild()
+        old = self.db.read_bytes()
+        original = build_gc_text_index.insert_records
+        def incomplete(conn, records):
+            original(conn, [])
+        def broken_fts(conn, records):
+            original(conn, records)
+            conn.execute("INSERT INTO sessions_fts(sessions_fts) VALUES ('delete-all')")
+        for insert in (incomplete, broken_fts):
+            with self.subTest(insert=insert.__name__):
+                with mock.patch.object(build_gc_text_index, "insert_records", side_effect=insert):
+                    with self.assertRaises((ValueError, sqlite3.DatabaseError)):
+                        self.rebuild()
+                self.assertEqual(old, self.db.read_bytes())
+                self.assert_clean()
+
+    def test_sidecars_are_refused_and_preserved(self):
+        self.rebuild()
+        old = self.db.read_bytes()
+        for suffix in ("-wal", "-shm", "-journal"):
+            sidecar = Path(str(self.db) + suffix)
+            sidecar.write_bytes(b"preserve this sidecar")
+            with self.assertRaisesRegex(ValueError, "sidecar exists"):
+                self.rebuild()
+            self.assertEqual(sidecar.read_bytes(), b"preserve this sidecar")
+            self.assertEqual(old, self.db.read_bytes())
+            sidecar.unlink()
+        self.assert_clean()
+
+    def test_concurrent_rebuild_is_refused(self):
+        original = build_gc_text_index.insert_records
+        def nested(conn, records):
+            with self.assertRaisesRegex(ValueError, "Rebuild lock exists"):
+                self.rebuild()
+            original(conn, records)
+        with mock.patch.object(build_gc_text_index, "insert_records", side_effect=nested):
+            self.rebuild()
+        self.assert_clean()
+
+    def test_changed_destination_is_not_overwritten(self):
+        self.rebuild()
+        original = build_gc_text_index.validate_replacement
+        def changed(conn, records):
+            original(conn, records)
+            self.db.write_bytes(b"external change")
+        with mock.patch.object(build_gc_text_index, "validate_replacement", side_effect=changed):
+            with self.assertRaisesRegex(ValueError, "Catalog changed"):
+                self.rebuild()
+        self.assertEqual(self.db.read_bytes(), b"external change")
+        self.assert_clean()
+
+    def test_symlink_and_case_collision_are_refused(self):
+        self.rebuild()
+        old = self.db.read_bytes()
+        alias = self.root / "alias.sqlite"
+        alias.symlink_to(self.db)
+        with self.assertRaisesRegex(ValueError, "Symbolic link"):
+            build_gc_text_index.build_database(self.text_root, alias, self.schema)
+        alias.unlink()
+        link = self.source.parent / "linked.md"
+        link.symlink_to(self.source)
+        with self.assertRaisesRegex(ValueError, "Symbolic link"):
+            self.rebuild()
+        link.unlink()
+        with self.assertRaisesRegex(ValueError, "Case-only catalog collision"):
+            build_gc_text_index.build_database(self.text_root, self.root / "CATALOG.sqlite", self.schema)
+        self.assertEqual(old, self.db.read_bytes())
+        self.assert_clean()
 
 
 if __name__ == "__main__":
