@@ -282,7 +282,7 @@ For new official sessions, the current timestamp convention remains the expected
 
 ## 7. Exporting a Session
 
-Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary individual-conversation Markdown exporter under a rolling-current-version policy. Version `6.10.0` is current.
+Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary individual-conversation Markdown exporter under a rolling-current-version policy. Version `6.10.0` was documented as current on August 25, 2026. Use the current official release supplied through Chrome's update process; older versions are historical references, not available operating alternatives. Routine updates do not require separate requalification. Availability does not establish preservation fidelity or acceptance of an export.
 
 **Status: ADOPTED — EACH OPERATION REQUIRES SEPARATE OWNER AUTHORIZATION**
 
@@ -299,7 +299,7 @@ Before any separately authorized operation:
 3. Record the conversation title, full conversation ID, intended classification, expected user and assistant counts, and intended active path.
 4. Use a dedicated local, nonsynchronized Grand Chronology Chrome profile containing no unrelated extensions.
 5. Confirm that the extension is Mark Zhao / ChatGPTExporter.com, extension ID `ilmdofdhpnhffldihboadndccenlnfll`, installed only from the official authorized Chrome Web Store distribution.
-6. Confirm and record the exact current installed version. Version `6.10.0` is current as of August 25, 2026; a later routine version number does not alone require suspension.
+6. Confirm and record the exact installed version for the authorized operation. This provides traceability, not a requirement to investigate every update. Routine updates alone require no separate audit, regression export, decision record, version approval, or suspension.
 7. Confirm that identity, official distribution, permissions, disclosures, account and payment requirements, relevant interface and network behavior, output and filename behavior, and visible-content fidelity remain within the approved boundary. Stop on a material difference.
 8. Confirm that no exporter account, payment, trial, OAuth grant, synchronization, cloud, upload, remote-conversion, or public-sharing function is enabled.
 9. Confirm that the exact staging root was separately approved and is an ordinary local, nonsymbolic, nonsynchronized directory outside the repository and `GC TEXT FILES`.
@@ -309,7 +309,7 @@ You may perform browser inspection or control, export, accepted-new-transcript p
 
 ### Required settings
 
-Use this exact default profile:
+Use the following current preferred configuration as an evolving baseline. Preserve its intended functions as the extension evolves; update the active guidance when substantive changes warrant it. Cosmetic interface changes do not require a new settings decision.
 
 | Setting | Required value |
 | --- | --- |
@@ -322,6 +322,9 @@ Use this exact default profile:
 | Output format | Markdown only |
 | Visible user and assistant messages | Include all |
 | Explicit role labels | On when configurable |
+| User role label | `Prompt` |
+| Assistant role label | `Response` |
+| Model name | On |
 | Content Title | On |
 | Conversation Link | On |
 | Message Timestamps | On |
@@ -335,6 +338,8 @@ Use this exact default profile:
 | Thought Process, reasoning, analysis, and hidden process | Off |
 | Copy to Clipboard | Off |
 
+Effective October 13, 2026, Model name: On and the exact role labels `Prompt` (User) and `Response` (Assistant) are part of the preferred configuration. The model name is supplementary exporter metadata, not independent model verification or a replacement for Prompt #35. All other settings and the unresolved export-fidelity disposition of the affected 6.13.0 staged exports remain unchanged.
+
 Disable or do not use:
 
 - selected-message and assistant-only modes;
@@ -343,7 +348,7 @@ Disable or do not use:
 - PDF, text, CSV, JSON, image, or other parallel formats; and
 - cloud, synchronization, upload, Drive, remote conversion, and public sharing.
 
-If any required setting is unavailable, renamed, combined, or materially changed, stop rather than infer equivalence.
+Review unavailable, renamed, moved, combined, or new controls according to their substantive effects on preservation, attribution, privacy, and output. Use a clear equivalent within the authorized operation without stopping solely for a label or location change. Investigate uncertain effects before relying on the control; stop the affected operation if a material uncertainty remains unresolved or preservation requirements cannot be met. Required source comparison and restrictions on external transmission remain in force; this flexibility does not accept defective output.
 
 The exporter selection `Year/Month/Day` controls only the exporter's Date & Time presentation. It does not replace the Prompt #35 timestamp or the workbook Date and ISO 8601 values. Treat `{Timestamp}` as exporter-supplied filename metadata and verify its rendered form from the actual export. Preserve the complete emitted filename exactly; never reconstruct it from Prompt #35 or workbook metadata.
 

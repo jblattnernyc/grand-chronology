@@ -393,7 +393,7 @@ Keyboard Shortcuts: Time Stamper
 
 ## HOW TO ARCHIVE CHATGPT CONVERSATIONS
 
-Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary Grand Chronology individual-conversation Markdown exporter under a rolling-current-version policy. The current adopted version is `6.10.0`.
+Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary Grand Chronology individual-conversation Markdown exporter under a rolling-current-version policy. Version `6.10.0` was documented as current on August 25, 2026. Grand Chronology uses the current official release supplied through Chrome's update process; older versions are historical references, not available operating alternatives. Routine updates do not require separate requalification. Availability of a release does not establish preservation fidelity or acceptance of its output.
 
 **Status: ADOPTED — EACH OPERATION REQUIRES SEPARATE OWNER AUTHORIZATION**
 
@@ -452,13 +452,13 @@ The exceptional Git validator remains fail-closed and is reserved for auditing t
 
 For any later authorized operation:
 
-1. Use only the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com. Version `6.10.0` is current as of August 25, 2026.
+1. Use only the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com. Older versions are not available operating alternatives.
 2. Install only from the official authorized Chrome Web Store distribution with extension ID `ilmdofdhpnhffldihboadndccenlnfll`.
 3. Do not sideload, load unpacked source, use an unofficial mirror, or substitute a similarly named extension.
 4. Confirm before every operation the exact installed version, identity, official distribution, permissions, disclosures, account and payment requirements, relevant interface state, required settings, output behavior, and filename behavior. Ordinary confirmation in the private Codex task is sufficient unless a later authorization requires a more elaborate record.
 5. Stop if identity or official-distribution verification fails, or if permissions, disclosures, account requirements, payment requirements, cloud or remote-processing behavior, relevant interface behavior, network behavior, output format, filename behavior, or visible-conversation fidelity differs materially from the approved operating boundary.
 6. Do not create an exporter account, accept a trial, subscribe, pay, grant OAuth, or enable synchronization.
-7. A routine version-number change by itself does not suspend the rolling-current policy and does not require a new version-specific regression program. The exact version must nevertheless be confirmed for every export.
+7. Routine updates do not require a separate audit, regression export, decision record, or version approval, and do not by themselves suspend the rolling-current policy. Confirming the installed version during an authorized export provides traceability; it does not require an independent verification exercise for each update. Evaluate substantive changes when they affect the intended workflow or output, and retain the required source comparison before acceptance.
 
 ### Dedicated browser environment
 
@@ -478,6 +478,8 @@ These current operator assignments govern where earlier archived assignments dif
 
 ### Exact exporter settings
 
+The table records the current preferred configuration as an evolving baseline. Preserve its intended functions as the extension evolves, and update the active guidance when substantive changes warrant it. Cosmetic interface changes do not require a new settings decision.
+
 | Setting or function | Required value |
 |---|---|
 | Show / Hide Export Buttons | On |
@@ -493,6 +495,9 @@ These current operator assignments govern where earlier archived assignments dif
 | Assistant-only mode | Off / not used |
 | Folder, project, date-range, bulk, or export-all mode | Off / not used |
 | Explicit role labels | On when configurable |
+| User role label | `Prompt` |
+| Assistant role label | `Response` |
+| Model name | On |
 | Content Title | On |
 | User Info — Name | On; `John Blattner` |
 | User Info — Email | Off |
@@ -510,7 +515,9 @@ These current operator assignments govern where earlier archived assignments dif
 | External link opening | Prohibited |
 | Conversations per operation | Exactly one |
 
-If a required setting is missing, renamed, combined, or materially changed, stop rather than infer equivalence.
+Effective October 13, 2026, the preferred configuration explicitly includes Model name: On, User role label: `Prompt`, and Assistant role label: `Response`. Exporter-generated model names are supplementary metadata; they do not independently authenticate the model or replace the actual settings recorded in Prompt #35. These additions preserve all other settings and do not establish export fidelity or change the unresolved disposition of the affected 6.13.0 staged exports.
+
+Review missing, renamed, moved, combined, or new controls in proportion to their substantive effects on preservation, attribution, privacy, and output. A clear equivalent control may be used within the authorized operation without stopping solely because its label or location changed. Investigate uncertain effects before relying on the control; stop the affected operation when a material uncertainty remains unresolved or the intended preservation requirements cannot be met. This flexibility does not waive source comparison, authorize new external transmission, or accept defective output.
 
 The exporter setting `Year/Month/Day` governs the exporter-generated Date & Time presentation. It does not replace the canonical Prompt #35 timestamp, the workbook Date value in `YYYY-MM-DD` format, or the workbook ISO 8601 value. The `{Timestamp}` filename component must be treated as exporter-supplied metadata whose exact semantics and rendered form are confirmed from the actual output. Preserve the complete workflow-emitted filename exactly; do not reconstruct it from Prompt #35, workbook metadata, or an assumed date separator.
 
