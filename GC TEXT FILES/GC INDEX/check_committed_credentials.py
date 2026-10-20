@@ -20,9 +20,9 @@ CREDENTIAL_PATTERN = (
     r"|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----"
 )
 
-# SHA-256 values identify six reviewed, non-secret URL-path fragments in
+# SHA-256 values identify seven reviewed, non-secret URL-path fragments in
 # preserved public-source links from Medium, NIST, Reuters, and the Library of
-# Congress. The literal strings are not duplicated here. Any changed or new
+# Congress, and the Smithsonian. The literal strings are not duplicated here. Any changed or new
 # credential-shaped value remains blocked.
 APPROVED_FALSE_POSITIVE_SHA256 = {
     "4a4d303e4f29ca33b784b5178c262d19a0e19ad829a1fada6b4a95009cb24ab1",
@@ -32,6 +32,8 @@ APPROVED_FALSE_POSITIVE_SHA256 = {
     "83cc4561ecf26ea02d55c41ea9eef2df8e8c07824ac56eb6a4214bdf25313d2e",
     # Reviewed NIST AI Risk Management Framework resources-page path fragment.
     "1445c62b3f9a20b022e5ffc2a21ede9235165d1653bbd781398909407822f773",
+    # Reviewed Smithsonian Lost Delta Found bibliographic URL-path fragment.
+    "ffd40f91f2cd7e501b305170a8a35d6501c09d89587a5ecfd4b09d7170791992",
 }
 
 

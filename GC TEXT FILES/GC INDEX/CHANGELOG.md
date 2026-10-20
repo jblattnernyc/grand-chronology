@@ -6,6 +6,10 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### Reviewed Smithsonian Citation Exception
+
+- 2026-10-20: Added the owner-reviewed exact SHA-256 exception for the Smithsonian Lost Delta Found citation URL fragment. The credential matching rule and all existing exceptions remain unchanged; transcripts retain their exact bytes. Added focused coverage proving that the reviewed fragment passes while altered and unreviewed values remain blocked.
+
 ### GPT-6 Export Timestamp Compatibility and Failure-Safe Rebuilds
 
 - 2026-10-18: Advanced extraction rules to `2026-10-18.1`, retaining schema version `5`. Accepted the exact optional ` · gpt-6-thinking` message-timestamp suffix while preserving historical bare timestamps and rejecting unrelated trailing content. Preserved source text, archival timestamp extraction, assistant metadata, and Conversation ID precedence.

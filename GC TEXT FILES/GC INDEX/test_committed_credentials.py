@@ -55,7 +55,7 @@ class CommittedCredentialGuardTests(unittest.TestCase):
         )
 
     def test_production_allowlist_contains_only_reviewed_digests(self):
-        self.assertEqual(len(APPROVED_FALSE_POSITIVE_SHA256), 6)
+        self.assertEqual(len(APPROVED_FALSE_POSITIVE_SHA256), 7)
         self.assertTrue(
             all(
                 len(value) == 64
@@ -88,6 +88,28 @@ class CommittedCredentialGuardTests(unittest.TestCase):
                 self.assertEqual(
                     evaluate_matches([Match("preserved.md", match) for match in values]),
                     (["preserved.md"], 0),
+                )
+
+    def test_smithsonian_exception_is_exact(self):
+        fragment = "sk-" + "university-library-congress-coahoma-county-study-1941-1942-john"
+        self.assertEqual(
+            match_sha256(fragment),
+            "ffd40f91f2cd7e501b305170a8a35d6501c09d89587a5ecfd4b09d7170791992",
+        )
+        for value, expected in (
+            (fragment, ([], 1)),
+            (fragment + "x", (["preserved.md"], 0)),
+            (fragment[:-1], (["preserved.md"], 0)),
+            ("sk-" + "unreviewed-example-value", (["preserved.md"], 0)),
+        ):
+            with self.subTest(digest=match_sha256(value)):
+                url = "https://www.si.edu/object/lost-delta-found-rediscovering-fi" + value
+                url += "%3Asiris_sil_772530?utm_source=chatgpt.com"
+                matches = [m.group(0) for m in re.finditer(CREDENTIAL_PATTERN, url)]
+                self.assertEqual(matches, [value])
+                self.assertEqual(
+                    evaluate_matches([Match("preserved.md", match) for match in matches]),
+                    expected,
                 )
 
 
