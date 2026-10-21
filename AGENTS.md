@@ -66,6 +66,7 @@ The timestamp records one instant using Eastern local human-readable and RFC 282
 12. `GC PUBLIC EDITION` is a curated public-release tree with its own publication boundary and may contain customized application behavior; do not assume it is a direct synchronization source for the private working archive.
 13. An explicitly owner-authorized Active GC Project Workspace may be created as a top-level `GC <PROJECT NAME>` directory outside `GC ARCHIVE` for one finite undertaking. It is mutable while active, must remain within its exact authorized scope, and must not be staged, committed, or pushed at its development path.
 14. After closeout, owner acceptance, and separate accession authority, move the complete accepted workspace once into `GC ARCHIVE/GC <accession year>`. After verified placement it is immutable historical evidence. Continuing work requires a new successor workspace or the applicable canonical active-source directory.
+15. Do not create a repository-root `PLANS.md`. Future `PLANS.md` files belong within their respective authorized individual projects. The closed six-project program roadmap was retired from the root on October 20, 2026, and preserved unchanged at [GC SIX-PROJECT IMPROVEMENT PROGRAM ROADMAP - 2026-09-25.md](<GC ARCHIVE/GC 2026/GC SIX-PROJECT IMPROVEMENT PROGRAM ROADMAP - 2026-09-25.md>). Its filename records its final revision date; its provisional plans and dated status statements are historical context, not continuing authority.
 
 ## Private Git Repository Policy
 
