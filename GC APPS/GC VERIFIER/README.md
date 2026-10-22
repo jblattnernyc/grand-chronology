@@ -71,7 +71,7 @@ chmod +x build_all.sh
 Outputs:
 
 - `dist/Grand Chronology Verifier.app`
-- `dist/Grand Chronology Verifier 2.6.0.dmg`
+- `dist/Grand Chronology Verifier 3.0.0.dmg`
 
 The full build verifies synchronized release metadata before cleanup, then opens only the completed, verified DMG and waits for you to drag the app into Applications. Press Enter in Terminal after the drag-and-drop step is complete.
 
@@ -123,9 +123,15 @@ The following scripts are located in `GC VERIFIER BUILDER`:
 
 The selected export folder must be outside `GC TEXT FILES`. This boundary is enforced in both source and packaged-app execution by checking the standard archive location, the source tree when available, and the archive ancestor of selected transcripts. Symlinked destinations into the archive are also rejected. Existing report names are never silently overwritten; the Verifier adds a numeric suffix such as ` (1)`.
 
-## Modern Superpower ChatGPT exports
+## ChatGPT Exporter (Mark Zhao) compatibility
 
-Current Superpower ChatGPT Markdown exports may include `## Thoughts` blocks and may split a single assistant response across consecutive `## ASSISTANT` blocks. The Verifier preserves the source file unchanged, normalizes that export structure internally, and reports both raw and normalized counts.
+ChatGPT Exporter by Mark Zhao / ChatGPTExporter.com is the primary contemporary input format. The Verifier recognizes the established structure: a metadata header with one conservative ChatGPT conversation link, followed by timestamped `## Prompt:` and `## Response:` exchanges. Consecutive response fragments remain attached to the same prompt; `## Thoughts:` material and closed inactive `Alternative branch:` details are excluded, while open active branches remain included. The source URL and UUID are extracted only when the header identity is unambiguous. When Prompt #35 and the Mark header both contain an ID, a mismatch is reported as an advisory warning rather than a document-level failure.
+
+Mixed legacy and Mark role structures, orphan responses, missing exchange timestamps, incomplete final prompts, and ambiguous header identities cause an explicit parser failure. Parsing is read-only: visible citations, links, Markdown, Unicode, and transcript bytes are preserved. Parser acceptance and Verifier `PASS` remain advisory structural results; neither proves official status, factual correctness, or fidelity to the visible source conversation.
+
+## Historical Superpower ChatGPT compatibility
+
+Historical Superpower ChatGPT Markdown exports may include `## Thoughts` blocks and may split a single assistant response across consecutive `## ASSISTANT` blocks. The Verifier preserves the source file unchanged, normalizes that export structure internally, and reports both raw and normalized counts.
 
 Normalization behavior:
 
@@ -137,11 +143,17 @@ Normalization behavior:
 - Reports and exports include raw USER, ASSISTANT, and THOUGHTS block counts, ignored inactive alternative-branch counts, and assistant merge counts.
 - All active `<details open>` material remains part of the analyzed sequence.
 
-## Mark Zhao 6.8.1 exports
+## Version 3.0.0 compatibility boundary
 
-The Verifier also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` structure: a metadata header with one conservative ChatGPT conversation link, followed by timestamped `## Prompt:` and `## Response:` exchanges. Consecutive response fragments remain attached to the same prompt; `## Thoughts:` material and closed inactive `Alternative branch:` details are excluded, while open active branches remain included. The source URL and UUID are extracted only when the header identity is unambiguous. When Prompt #35 and the Mark header both contain an ID, a mismatch is reported as an advisory warning rather than a document-level failure.
+Version 3.0.0 is the current source release; building and installing it are separate operations. An existing installed application retains its previous behavior until replaced through an authorized installation.
 
-Mixed legacy and Mark role structures, orphan responses, missing exchange timestamps, incomplete final prompts, and ambiguous header identities cause an explicit parser failure. Parsing is read-only: visible citations, links, Markdown, Unicode, and transcript bytes are preserved. Parser acceptance and Verifier `PASS` remain advisory structural results; neither proves official status, factual correctness, or fidelity to the visible source conversation.
+ChatGPT Exporter is supported by observed Markdown structure, not an inferred extension version. Message timestamps accept the historical month/day/year, 12-hour AM/PM form (with optional seconds), plus the exact optional suffix ` · gpt-6-thinking`. Unrelated or malformed trailing text remains a parser error. This supplementary exporter label is removed only from the internal message-header view; it does not replace or authenticate Prompt #35 model metadata. All source bytes and filenames remain unchanged. Other date formats or model suffixes are not claimed supported merely because the extension updates.
+
+Backtick and tilde code fences indented by up to three spaces protect literal role headings, conversation-link examples, and alternative-branch examples from structural interpretation. Closers must use the same character and at least the opening length. An unclosed fence protects the remaining content; it does not justify inventing missing exchanges. Code content remains in the analyzed message. This is bounded fence handling, not a complete Markdown renderer or support for every nested container syntax.
+
+Text, Protocol, HTML, and PDF reports use **Export normalization** without attributing every format to Superpower. Existing JSON/CSV contracts remain unchanged. The retained `source_format` value `mark_zhao_6.8.1` is a historical compatibility identifier, not a measurement of the exporter version. `superpower_export_normalized` remains a legacy-specific machine field. Parser revision `2026-10-21.1` identifies the updated reader.
+
+The official 35-prompt PASS/FAIL rules and historical metadata exceptions are unchanged. Six-prompt drafts can parse successfully while failing the official protocol. Current GPT-6 settings remain captured as extras; the update adds no stricter settings-completeness policy. Visible Worked prose is retained; the application cannot reconstruct attribution absent from an export. Verifier success does not certify source fidelity, official status, or compatibility with all future exporter releases.
 
 ## Output artifacts
 
@@ -225,7 +237,7 @@ VENV_PYTHON="/Users/john-blattner/.pyenv/versions/3.14.5/bin/python3" RECREATE_V
 DMG does not open:
 
 ```bash
-open "dist/Grand Chronology Verifier 2.6.0.dmg"
+open "dist/Grand Chronology Verifier 3.0.0.dmg"
 ```
 
 Running from source shows `AttributeError: 'NoneType' object has no attribute 'Tk'`:

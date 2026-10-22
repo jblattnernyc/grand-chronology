@@ -4,6 +4,23 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 
 ## [Unreleased]
 
+## [3.0.0] - 2026-10-21
+
+### Changed
+
+- Made ChatGPT Exporter (Mark Zhao) the primary contemporary format in active documentation while retaining historical Superpower parsing and normalization.
+- Accepted the exact observed optional ` · gpt-6-thinking` message-timestamp suffix alongside historical bare timestamps; unsupported trailing content remains a parser failure.
+- Added offset-preserving fenced-code masking for role detection, counts, source-link examples, and alternative-branch handling. Literal fenced examples remain message content, including backtick and tilde fences; unclosed fences protect the remainder.
+- Replaced generic Superpower labels with exporter-neutral `Export normalization` wording in text, Protocol, HTML, and PDF reports.
+- Advanced the parser revision to `2026-10-21.1` and source release identity to `3.0.0`.
+
+### Compatibility and validation
+
+- Preserved the existing JSON/CSV schema, legacy `mark_zhao_6.8.1` format identifier, and `superpower_export_normalized` field. The format identifier does not establish installed exporter version.
+- Preserved canonical prompt, binary PASS/FAIL, timestamp, Conversation ID, Local Ollama, historical metadata, and source-preservation rules; no new settings-validation profile was introduced.
+- Added regression coverage for GPT-6 metadata and timestamps, malformed suffixes, fenced roles and branch/link examples, fence termination, and neutral reports with unchanged machine fields.
+- Source implementation only; no build or installation is implied by this release entry.
+
 ## [2.6.0] - 2026-08-03
 
 ### Added

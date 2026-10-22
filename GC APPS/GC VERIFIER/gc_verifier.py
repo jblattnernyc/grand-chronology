@@ -39,8 +39,8 @@ except Exception:
 
 ALLOWED_SUFFIXES = {".md", ".markdown"}
 APP_NAME = "Grand Chronology Verifier"
-APP_VERSION = "2.6.0"
-TRANSCRIPT_PARSER_VERSION = "2026-08-03.1"
+APP_VERSION = "3.0.0"
+TRANSCRIPT_PARSER_VERSION = "2026-10-21.1"
 
 CANON_STEMS = [
     "What is x?",
@@ -148,7 +148,7 @@ ABBREVIATIONS = {
 ROLE_SPLIT_RE = re.compile(r"(?im)^\s*#{2,6}\s*(you|user|assistant|chatgpt|thoughts)\s*$")
 MARK_ROLE_SPLIT_RE = re.compile(r"(?im)^\s*#{2,6}\s*(prompt|response|thoughts?)\s*:\s*$")
 MARK_MESSAGE_TIMESTAMP_RE = re.compile(
-    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M\s*$",
+    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M(?: (?-i:· gpt-6-thinking))?\s*$",
     re.IGNORECASE,
 )
 MARK_FOOTER_RE = re.compile(
@@ -1021,9 +1021,39 @@ def _sentence_lengths(text: str) -> List[int]:
     return lengths
 
 
+def _mask_fenced_code(text: str) -> str:
+    """Mask fenced code for structural scans, preserving offsets and newlines.
+
+    Recognize backtick and tilde fences indented by up to three spaces.
+    A closing fence must use the same character and at least the opening
+    length. Unclosed fences protect the remainder, rather than inventing turns.
+    The mask is never used as message content or written to a source file.
+    """
+    fence_char = ""
+    fence_length = 0
+    masked: List[str] = []
+    for line in text.splitlines(keepends=True):
+        body = line.rstrip("\r\n")
+        if fence_char:
+            closing = re.fullmatch(r" {0,3}(" + re.escape(fence_char) + r"{3,})[ \t]*", body)
+            masked.append(re.sub(r"[^\r\n]", "\x00", line))
+            if closing and len(closing.group(1)) >= fence_length:
+                fence_char = ""
+                fence_length = 0
+            continue
+        opening = re.fullmatch(r" {0,3}(`{3,}|~{3,})(.*)", body)
+        if opening and not (opening.group(1)[0] == "`" and "`" in opening.group(2)):
+            fence_char = opening.group(1)[0]
+            fence_length = len(opening.group(1))
+            masked.append(re.sub(r"[^\r\n]", "\x00", line))
+        else:
+            masked.append(line)
+    return "".join(masked)
+
+
 def _markdown_role_counts(text: str) -> Dict[str, int]:
     counts = {"user": 0, "assistant": 0, "thoughts": 0}
-    for match in re.finditer(ROLE_SPLIT_RE, text):
+    for match in re.finditer(ROLE_SPLIT_RE, _mask_fenced_code(text)):
         role = match.group(1).strip().lower()
         if role in ("user", "you"):
             counts["user"] += 1
@@ -1036,6 +1066,7 @@ def _markdown_role_counts(text: str) -> Dict[str, int]:
 
 def extract_chatgpt_identity(text: str) -> Tuple[Optional[str], Optional[str], Optional[str]]:
     """Extract one conservative source URL and UUID without following the link."""
+    text = _mask_fenced_code(text)
     header_urls = [match.group(1) for match in CHATGPT_HEADER_LINK_RE.finditer(text)]
     urls = header_urls or [match.group(1) for match in CHATGPT_STANDALONE_URL_RE.finditer(text)]
     unique_urls = list(dict.fromkeys(urls))
@@ -1056,7 +1087,7 @@ def extract_chatgpt_identity(text: str) -> Tuple[Optional[str], Optional[str], O
 
 def _mark_role_counts(text: str) -> Dict[str, int]:
     counts = {"user": 0, "assistant": 0, "thoughts": 0}
-    for match in MARK_ROLE_SPLIT_RE.finditer(text):
+    for match in MARK_ROLE_SPLIT_RE.finditer(_mask_fenced_code(text)):
         role = match.group(1).strip().lower()
         if role == "prompt":
             counts["user"] += 1
@@ -1080,7 +1111,7 @@ def _strip_inactive_alternative_branch_details(
     }
 
     def _replace(match: re.Match[str]) -> str:
-        block = match.group(0)
+        block = text[match.start() : match.end()]
         attrs = match.group("attrs") or ""
         summary = re.sub(r"<[^>]+>", "", match.group("summary") or "").strip()
         is_alternative = summary.casefold().startswith("alternative branch:")
@@ -1099,7 +1130,13 @@ def _strip_inactive_alternative_branch_details(
         stats["ignored_alternative_branch_thoughts_count"] += counts["thoughts"]
         return "\n"
 
-    return re.sub(DETAILS_BLOCK_RE, _replace, text), stats
+    pieces: List[str] = []
+    end = 0
+    for match in DETAILS_BLOCK_RE.finditer(_mask_fenced_code(text)):
+        pieces.extend((text[end : match.start()], _replace(match)))
+        end = match.end()
+    pieces.append(text[end:])
+    return "".join(pieces), stats
 
 
 def _strip_mark_message_timestamp(block: str) -> Tuple[str, Optional[str]]:
@@ -1115,7 +1152,7 @@ def _strip_mark_message_timestamp(block: str) -> Tuple[str, Optional[str]]:
 def _parse_mark_zhao_markdown(text: str) -> Tuple[List[Dict[str, str]], Dict[str, Any]]:
     source_counts = _mark_role_counts(text)
     active_text, branch_stats = _strip_inactive_alternative_branch_details(text, _mark_role_counts)
-    matches = list(MARK_ROLE_SPLIT_RE.finditer(active_text))
+    matches = list(MARK_ROLE_SPLIT_RE.finditer(_mask_fenced_code(active_text)))
     messages: List[Dict[str, str]] = []
     parse_errors: List[str] = []
     assistant_merge_count = 0
@@ -1197,8 +1234,9 @@ def _parse_mark_zhao_markdown(text: str) -> Tuple[List[Dict[str, str]], Dict[str
 
 
 def parse_transcript_markdown_with_stats(text: str) -> Tuple[List[Dict[str, str]], Dict[str, Any]]:
-    has_mark_roles = bool(MARK_ROLE_SPLIT_RE.search(text))
-    has_legacy_markdown_roles = bool(ROLE_SPLIT_RE.search(text))
+    structure = _mask_fenced_code(text)
+    has_mark_roles = bool(MARK_ROLE_SPLIT_RE.search(structure))
+    has_legacy_markdown_roles = bool(ROLE_SPLIT_RE.search(structure))
     if has_mark_roles and has_legacy_markdown_roles:
         return [], {
             "source_format": "ambiguous_markdown",
@@ -1227,7 +1265,7 @@ def parse_transcript_markdown_with_stats(text: str) -> Tuple[List[Dict[str, str]
 
     source_counts = _markdown_role_counts(text)
     active_text, branch_stats = _strip_inactive_alternative_branch_details(text)
-    parts = re.split(ROLE_SPLIT_RE, active_text)
+    matches = list(ROLE_SPLIT_RE.finditer(_mask_fenced_code(active_text)))
     messages: List[Dict[str, str]] = []
     stats: Dict[str, Any] = {
         "source_format": "superpower_markdown" if has_legacy_markdown_roles else "unrecognized_markdown",
@@ -1247,14 +1285,13 @@ def parse_transcript_markdown_with_stats(text: str) -> Tuple[List[Dict[str, str]
         "superpower_export_normalized": False,
         **branch_stats,
     }
-    i = 1
-    while i < len(parts) - 1:
-        role_tag = parts[i].strip().lower().replace("#", "").strip()
-        block = parts[i + 1]
+    for index, match in enumerate(matches):
+        role_tag = match.group(1).strip().lower()
+        end = matches[index + 1].start() if index + 1 < len(matches) else len(active_text)
+        block = active_text[match.end() : end]
         if role_tag == "thoughts":
             stats["active_raw_thoughts_count"] += 1
             stats["thoughts_ignored"] += 1
-            i += 2
             continue
         if role_tag in ("user", "you"):
             role = "user"
@@ -1263,7 +1300,6 @@ def parse_transcript_markdown_with_stats(text: str) -> Tuple[List[Dict[str, str]
             role = "assistant"
             stats["active_raw_assistant_count"] += 1
         else:
-            i += 2
             continue
         content = _strip_citation_tokens(block.strip())
         if content:
@@ -1272,7 +1308,6 @@ def parse_transcript_markdown_with_stats(text: str) -> Tuple[List[Dict[str, str]
                 stats["assistant_merge_count"] += 1
             else:
                 messages.append({"role": role, "content": content})
-        i += 2
     stats["thoughts_ignored"] += stats["ignored_alternative_branch_thoughts_count"]
     stats["normalized_user_count"] = sum(1 for m in messages if m.get("role") == "user")
     stats["normalized_assistant_count"] = sum(1 for m in messages if m.get("role") == "assistant")
@@ -1762,7 +1797,7 @@ def format_file_report(fr: FileReport) -> List[str]:
     lines.append(divider)
     lines.append("EXPORT NORMALIZATION")
     lines.append(divider)
-    lines.append(f"  - Superpower export normalization applied: {'Y' if norm.get('normalization_applied') else 'N'}")
+    lines.append(f"  - Export normalization applied: {'Y' if norm.get('normalization_applied') else 'N'}")
     lines.append(f"  - Raw USER blocks: {norm.get('raw_user_count', fr.user_count)}")
     lines.append(f"  - Raw ASSISTANT blocks: {norm.get('raw_assistant_count', fr.assistant_count)}")
     lines.append(f"  - Raw THOUGHTS blocks ignored: {norm.get('raw_thoughts_count', 0)}")
@@ -1929,7 +1964,7 @@ def format_protocol_report(fr: FileReport) -> str:
         divider,
     ]
     lines.append(
-        "Superpower export normalization: "
+        "Export normalization: "
         + ("applied" if norm.get("normalization_applied") else "not required")
     )
     lines.append(
@@ -2254,7 +2289,7 @@ def _export_html(reports: List[FileReport], path: str) -> None:
         ts_diag = fr.timestamp_diagnostic or {}
         parts.append(f"<hr><h2>{_esc_html(badge)} - {_esc_html(fr.filename)}</h2>")
         parts.append("<h3>Export Normalization</h3><ul>")
-        parts.append(f"<li><b>Superpower export normalization</b>: {'applied' if norm.get('normalization_applied') else 'not required'}</li>")
+        parts.append(f"<li><b>Export normalization</b>: {'applied' if norm.get('normalization_applied') else 'not required'}</li>")
         parts.append(f"<li><b>Raw USER blocks</b>: {norm.get('raw_user_count', fr.user_count)}</li>")
         parts.append(f"<li><b>Raw ASSISTANT blocks</b>: {norm.get('raw_assistant_count', fr.assistant_count)}</li>")
         parts.append(f"<li><b>Raw THOUGHTS blocks ignored</b>: {norm.get('raw_thoughts_count', 0)}</li>")
@@ -2404,7 +2439,7 @@ def _export_pdf(reports: List[FileReport], path: str) -> None:
         flow.append(Spacer(1, 6))
         norm_rows = [
             ["Field", "Value"],
-            ["Superpower export normalization", "applied" if norm.get("normalization_applied") else "not required"],
+            ["Export normalization", "applied" if norm.get("normalization_applied") else "not required"],
             ["Raw USER blocks", str(norm.get("raw_user_count", fr.user_count))],
             ["Raw ASSISTANT blocks", str(norm.get("raw_assistant_count", fr.assistant_count))],
             ["Raw THOUGHTS blocks ignored", str(norm.get("raw_thoughts_count", 0))],

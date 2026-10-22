@@ -16,7 +16,7 @@ Use of the application is entirely optional. Its results describe how a selected
 
 ## Install (DMG)
 
-1. Open the DMG file (e.g., Grand Chronology Verifier 2.6.0.dmg).
+1. Open the DMG file (e.g., Grand Chronology Verifier 3.0.0.dmg).
 2. Drag **Grand Chronology Verifier.app** to **Applications**.
 3. Eject the DMG and launch the app from Applications.
 
@@ -38,7 +38,7 @@ When you choose to use the optional application:
 3. Review results in **Overview**, **Report**, **Protocol**, and **Insights** tabs.
 4. Use **Exports** to choose outputs and select a destination folder.
 
-The Verifier supports legacy text behavior, Superpower Markdown, local GPT-OSS/Ollama metadata profiles, and the verified Mark Zhao `6.8.1` `## Prompt:` / `## Response:` structure. For Mark files, it conservatively validates the header conversation URL and UUID, message timestamps, prompt-response adjacency, response fragments, thoughts, and active versus inactive alternative branches. Malformed, mixed, or ambiguous structures fail explicitly. Visible Markdown, links, citations, Unicode, and source bytes are not rewritten. A parser success or Verifier `PASS` does not prove official status, factual correctness, source fidelity, or authorization for archival placement.
+The Verifier supports legacy text behavior, Superpower Markdown, local GPT-OSS/Ollama metadata profiles, and the ChatGPT Exporter (Mark Zhao) `## Prompt:` / `## Response:` structure, including the observed GPT-6 message timestamp suffix. For Mark files, it conservatively validates the header conversation URL and UUID, message timestamps, prompt-response adjacency, response fragments, thoughts, and active versus inactive alternative branches. Malformed, mixed, or ambiguous structures fail explicitly. Visible Markdown, links, citations, Unicode, and source bytes are not rewritten. A parser success or Verifier `PASS` does not prove official status, factual correctness, source fidelity, or authorization for archival placement.
 
 ## The interface
 
@@ -108,6 +108,18 @@ Steps:
 
 The destination must be outside `GC TEXT FILES`. The packaged application recognizes the standard archive location and can also infer a relocated archive from the selected transcript paths; symlinked destinations into the archive are rejected. If an output name already exists, the Verifier creates a suffixed name such as `audit_summary (1).json`; it does not silently overwrite the earlier report.
 
+## Version 3.0.0 compatibility boundary
+
+Version 3.0.0 is the current source release; building and installing it are separate operations. An existing installed application retains its previous behavior until replaced through an authorized installation.
+
+ChatGPT Exporter is supported by observed Markdown structure, not an inferred extension version. Message timestamps accept the historical month/day/year, 12-hour AM/PM form (with optional seconds), plus the exact optional suffix ` · gpt-6-thinking`. Unrelated or malformed trailing text remains a parser error. This supplementary exporter label is removed only from the internal message-header view; it does not replace or authenticate Prompt #35 model metadata. All source bytes and filenames remain unchanged. Other date formats or model suffixes are not claimed supported merely because the extension updates.
+
+Backtick and tilde code fences indented by up to three spaces protect literal role headings, conversation-link examples, and alternative-branch examples from structural interpretation. Closers must use the same character and at least the opening length. An unclosed fence protects the remaining content; it does not justify inventing missing exchanges. Code content remains in the analyzed message. This is bounded fence handling, not a complete Markdown renderer or support for every nested container syntax.
+
+Text, Protocol, HTML, and PDF reports use **Export normalization** without attributing every format to Superpower. Existing JSON/CSV contracts remain unchanged. The retained `source_format` value `mark_zhao_6.8.1` is a historical compatibility identifier, not a measurement of the exporter version. `superpower_export_normalized` remains a legacy-specific machine field. Parser revision `2026-10-21.1` identifies the updated reader.
+
+The official 35-prompt PASS/FAIL rules and historical metadata exceptions are unchanged. Six-prompt drafts can parse successfully while failing the official protocol. Current GPT-6 settings remain captured as extras; the update adds no stricter settings-completeness policy. Visible Worked prose is retained; the application cannot reconstruct attribution absent from an export. Verifier success does not certify source fidelity, official status, or compatibility with all future exporter releases.
+
 ## Output artifacts
 
 Summary (all files):
@@ -164,9 +176,9 @@ Timestamp diagnostics validate the human-readable calendar value, English ordina
 
 Recognized former timestamp conventions remain convention classifications rather than automatic document-level failures. A known older pattern in which an unlabeled human/RFC/ISO wall time agrees but the UNIX value differs by an Eastern offset remains nonfatal; the diagnostic sets `recognized_historical_offset_pattern` while preserving the existing `unrecognized_timestamp` convention label. Other malformed or inconsistent timestamps fail. The Verifier does not rewrite the transcript.
 
-## Superpower ChatGPT export normalization
+## Historical Superpower ChatGPT compatibility
 
-Current Superpower ChatGPT Markdown exports may contain `## Thoughts` blocks and may split one assistant answer into multiple consecutive `## ASSISTANT` blocks.
+Historical Superpower ChatGPT Markdown exports may contain `## Thoughts` blocks and may split one assistant answer into multiple consecutive `## ASSISTANT` blocks.
 
 The Verifier preserves the exported file unchanged and validates an internal normalized sequence:
 - `## Thoughts` blocks are ignored for protocol counting.

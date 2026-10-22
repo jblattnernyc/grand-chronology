@@ -660,5 +660,144 @@ class ExportSafetyTests(unittest.TestCase):
             )
 
 
+class CurrentExporterCompatibilityTests(unittest.TestCase):
+    def test_observed_model_suffix_preserves_messages_and_metadata(self):
+        prompt = build_chatgpt_prompt_35().replace("GPT-5.5", "GPT-6").replace(
+            TIMESTAMP_LINE,
+            "MODEL: GPT-6\nTHINKING EFFORT: HIGH\nLAYOUT AND VISUALS: SIMPLE\n" + TIMESTAMP_LINE,
+        )
+        original = build_messages(prompt)
+        text = build_mark_zhao(original)
+        import re
+        text = re.sub(r"(## Response:\s*\n[^\n]+AM)", r"\1 · gpt-6-thinking", text)
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+        self.assertEqual(messages, [{**message, "content": message["content"].strip()} for message in original])
+        self.assertEqual(stats["parse_errors"], [])
+        report = gc_verifier.analyze_messages(messages, stats)
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.meta_35_extras["LAYOUT AND VISUALS"], "SIMPLE")
+        self.assertEqual(report.meta_35_extras["MODEL"], "GPT-6")
+        self.assertEqual(report.timestamp_diagnostic["current_convention_status"], "current")
+
+    def test_timestamp_suffix_is_bounded(self):
+        for line in ("7/31/2026, 9:03 AM", "7/31/2026, 9:03:00 pm",
+                     "7/31/2026, 9:03:00 PM · gpt-6-thinking"):
+            with self.subTest(line=line):
+                content, error = gc_verifier._strip_mark_message_timestamp(line + "\nBody.")
+                self.assertIsNone(error)
+                self.assertEqual(content, "Body.")
+        for suffix in (" · gpt-6", " · GPT-6-thinking", " - gpt-6-thinking",
+                       " · gpt-6-thinking extra", " commentary", " · "):
+            with self.subTest(suffix=suffix):
+                line = "7/31/2026, 9:03:00 PM" + suffix
+                text = build_mark_zhao(build_messages(build_chatgpt_prompt_35())).replace(
+                    "7/31/2026, 9:02:00 AM", line, 1)
+                messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+                self.assertTrue(stats["parse_errors"])
+                self.assertFalse(gc_verifier.analyze_messages(messages, stats).pass_status)
+        self.assertIsNotNone(gc_verifier._strip_mark_message_timestamp("Body without timestamp.")[1])
+
+    def test_fenced_roles_and_branch_examples_preserve_content_in_both_formats(self):
+        sample = (
+            "## Prompt:\n7/31/2026, 9:00:00 AM\nLiteral prompt.\n"
+            "## USER\n## ASSISTANT\n## Response:\n## Thoughts:\n"
+            "<details>\n<summary>Alternative branch: example</summary>\n"
+            "## USER\nExample only.\n</details>\n"
+            f"**Link:** [https://chatgpt.com/c/{OTHER_SYNTHETIC_CONVERSATION_ID}]"
+            f"(https://chatgpt.com/c/{OTHER_SYNTHETIC_CONVERSATION_ID})\n"
+        )
+        for builder in (build_mark_zhao, build_markdown):
+            for opening, closing in (("```markdown", "```"), ("~~~text", "~~~~"),
+                                     ("   ````python", "   `````")):
+                for newline in ("\n", "\r\n"):
+                    with self.subTest(builder=builder.__name__, opening=opening, newline=newline):
+                        original = build_messages(build_chatgpt_prompt_35())
+                        original[1]["content"] = "Visible Worked preface.\n" + opening + "\n" + sample + closing + "\nVisible answer."
+                        text = builder(original).replace("\n", newline)
+                        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+                        self.assertEqual(len(messages), 70)
+                        self.assertEqual(messages[1]["content"].replace("\r\n", "\n"), original[1]["content"])
+                        self.assertEqual(stats["raw_user_count"], 35)
+                        self.assertEqual(stats["raw_assistant_count"], 35)
+                        self.assertEqual(stats["raw_thoughts_count"], 0)
+                        self.assertEqual(stats["ignored_alternative_branch_count"], 0)
+                        self.assertEqual(stats["parse_errors"], [])
+                        self.assertTrue(gc_verifier.analyze_messages(messages, stats).pass_status)
+
+    def test_fence_closing_rules_and_unclosed_fence(self):
+        for opening, invalid_close, valid_close in (("````", "```", "````"),
+                                                   ("~~~", "```", "~~~"),
+                                                   ("```", "``` text", "```")):
+            with self.subTest(opening=opening, invalid_close=invalid_close):
+                text = f"{opening}\n{invalid_close}\n## USER\n{valid_close}\n## USER\nReal."
+                self.assertEqual(gc_verifier._markdown_role_counts(text)["user"], 1)
+        text = "## USER\nReal.\n```\n## ASSISTANT\nNot a turn.\n"
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+        self.assertEqual(len(messages), 1)
+        self.assertIn("## ASSISTANT", messages[0]["content"])
+        self.assertFalse(gc_verifier.analyze_messages(messages, stats).pass_status)
+        # A backtick in a backtick fence's info string prevents an opening fence.
+        self.assertEqual(gc_verifier._markdown_role_counts("```bad`info\n## USER\n")["user"], 1)
+
+    def test_real_branch_retains_fenced_examples_without_counting_them(self):
+        for builder, role in ((build_mark_zhao, "## Prompt:"), (build_markdown, "## USER")):
+            original = build_messages(build_chatgpt_prompt_35())
+            original[1]["content"] += "\n<details open>\n<summary>Alternative branch: active</summary>\n```\n" + role + "\n```\n</details>"
+            messages, stats = gc_verifier.parse_transcript_markdown_with_stats(builder(original))
+            self.assertEqual(stats["open_alternative_branch_count"], 1)
+            self.assertEqual(stats["raw_user_count"], 35)
+            self.assertIn(role, messages[1]["content"])
+            self.assertTrue(gc_verifier.analyze_messages(messages, stats).pass_status)
+
+    def test_generic_reports_use_neutral_label_and_preserve_machine_fields(self):
+        import json
+        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(
+            build_mark_zhao(build_messages(build_chatgpt_prompt_35())))
+        report = gc_verifier.analyze_messages(messages, stats)
+        report.filename = "synthetic.md"
+        for text in ("\n".join(gc_verifier.format_file_report(report)),
+                     gc_verifier.format_protocol_report(report)):
+            self.assertIn("Export normalization", text)
+            self.assertNotIn("Superpower export normalization", text)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            created = gc_verifier.export_selected_artifacts(
+                [report], tmpdir, {"summary_html", "summary_json", "summary_csv", "file_json", "file_csv"})
+            html = Path(created["summary_html"]).read_text()
+            self.assertIn("Export normalization", html)
+            self.assertNotIn("Superpower export normalization", html)
+            data = json.loads(Path(created["summary_json"]).read_text())
+            self.assertIn("mark_zhao_6.8.1", json.dumps(data))
+            self.assertIn("superpower_export_normalized", json.dumps(data))
+            self.assertTrue(Path(created["summary_csv"]).stat().st_size)
+
+
+    @unittest.skipUnless(gc_verifier.HAVE_RL, "ReportLab is optional")
+    def test_pdf_generation_uses_neutral_normalization_label(self):
+        report = gc_verifier.analyze_messages(build_messages(build_chatgpt_prompt_35()))
+        report.filename = "synthetic.md"
+        rows = []
+        real_table = gc_verifier.RLTable
+
+        def capture_table(data, *args, **kwargs):
+            rows.extend(str(row) for row in data)
+            return real_table(data, *args, **kwargs)
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with mock.patch.object(gc_verifier, "RLTable", side_effect=capture_table):
+                created = gc_verifier.export_selected_artifacts([report], tmpdir, {"summary_pdf"})
+            self.assertNotIn("summary_pdf_error", created)
+            self.assertTrue(Path(created["summary_pdf"]).read_bytes().startswith(b"%PDF-"))
+        self.assertTrue(any("Export normalization" in row for row in rows))
+        self.assertFalse(any("Superpower export normalization" in row for row in rows))
+
+    def test_pdf_unavailable_keeps_html_fallback(self):
+        report = gc_verifier.analyze_messages(build_messages(build_chatgpt_prompt_35()))
+        with tempfile.TemporaryDirectory() as tmpdir:
+            with mock.patch.object(gc_verifier, "HAVE_RL", False):
+                created = gc_verifier.export_selected_artifacts([report], tmpdir, {"summary_pdf"})
+            self.assertIn("reportlab not available", created["summary_pdf_error"])
+            self.assertIn("Export normalization", Path(created["summary_html"]).read_text())
+
+
 if __name__ == "__main__":
     unittest.main()
