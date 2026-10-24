@@ -13,9 +13,9 @@ Read the complete ACTIVE GC PROJECT WORKSPACES AND ARCHIVAL ACCESSION section of
 
 ### Accession a completed project workspace
 
-- Require separate authority for archival movement. Workspace creation or development authority does not authorize accession, filesystem flags, Git staging, a commit, or a push.
+- Require separate authority for archival movement. Workspace creation or development authority does not authorize accession or Git operations. Applying and verifying `uchg` on eligible preserved files is covered by the canonical standing owner authorization after verified placement.
 - Use the year of closeout and accession for the exact destination `GC ARCHIVE/GC YYYY/GC <PROJECT NAME>`. Confirm the accepted source, destination, inventory, terminal status, owner acceptance, and absence of exact or case-only collisions before moving anything.
 - Move the complete accepted folder once. Do not leave competing active and archival copies. Stop on ambiguity, an existing destination, a symbolic link, an ineligible artifact, an inventory mismatch, or a destination outside the approved year directory.
-- After verified placement, treat the folder as immutable immediately. If separately authorized, apply filesystem protections, stage only the intended new archive addition, run `make git-check`, commit, push, and verify the exact result.
+- After verified placement, treat the folder as immutable immediately. Apply and verify `uchg` on eligible preserved files under the standing owner authorization, preserving bytes and other flags. Keep shared directories available for additions and preserve existing directory protections. If separately authorized, stage only the intended new archive addition, run `make git-check`, commit, push, and verify the exact result.
 - Never revise an accessioned folder. Handle later work through a separately authorized successor workspace, additive erratum or addendum, revised assessment, or canonical active-source maintenance.
 

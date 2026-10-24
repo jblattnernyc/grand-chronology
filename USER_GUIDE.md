@@ -140,9 +140,15 @@ GC <PROJECT NAME>/
 GC ARCHIVE/GC <ACCESSION YEAR>/GC <PROJECT NAME>/
 ```
 
-Do not leave competing active and archival copies. Verify that the source path is absent and that the destination contains the complete accepted inventory. After verified placement, treat the folder as immutable immediately. Apply immutable flags, stage, run `make git-check`, commit, and push only when those operations are expressly authorized.
+Do not leave competing active and archival copies. Verify that the source path is absent and that the destination contains the complete accepted inventory. After verified placement, treat the folder as immutable immediately. Apply and verify `uchg` on the preserved files as a mandatory step covered by the standing owner authorization. Stage, run `make git-check`, commit, and push only when those Git operations are expressly authorized.
 
 The Git scope safeguard rejects tracked noncanonical root-level `GC ` folders, so an active workspace cannot be committed accidentally at its development path. It permits a new archive addition at a valid `GC ARCHIVE/GC YYYY` destination while continuing to reject every modification, deletion, rename, or move of an existing archive record. It also rejects case-only tracked-path collisions, archive symbolic links, and ineligible dependencies, caches, bytecode, and application build products.
+
+### Filesystem protection
+
+The owner-confirmed rule of October 23, 2026 covers existing preserved records and future placements. After accepted placement and content verification, the operator applies and verifies macOS `uchg` flags on preserved transcript files and finalized archive files without another flag-specific approval. Preserve all other flags and file bytes. Working indexes, active applications and workspaces, live documentation, disposable files, and the separate public edition are excluded. Leave shared directories available for additions and preserve existing directory flags. See [Filesystem protection of preserved records](GC_GUIDELINES.md#filesystem-protection-of-preserved-records) for exact scope, failure handling, and recovery requirements.
+
+This is a mandatory archival-workflow step, not a background service. Git does not retain these flags; reapply them after validating a retained clone or restoration. Do not apply them to disposable recovery-test clones. A protection failure must be reported, and preserved records must never be unlocked for editing.
 
 ### Later work
 

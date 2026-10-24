@@ -83,7 +83,7 @@ The timestamp records one instant using Eastern local human-readable and RFC 282
 11. A recovery test must use only its program-created temporary directory, remove that directory afterward, and never infer authorization to commit, push, create tags, or modify GitHub settings.
 12. Do not track a noncanonical top-level `GC ` project workspace. The Git scope safeguard reserves tracked top-level `GC ` trees for the established canonical roots and rejects an active workspace if it is staged or committed at its development path.
 13. A new project-folder accession is eligible for Git only at its approved `GC ARCHIVE/GC YYYY` destination after closeout and verified placement. Stop on exact or case-only collisions, symbolic links, credentials, dependencies, caches, bytecode, application bundles, disk images, or disposable build products.
-14. Workspace authorization, archival accession, filesystem immutable flags, Git staging, committing, and pushing are distinct operations. Do not infer authority for a later operation from an earlier one.
+14. Workspace authorization, archival accession, filesystem immutable flags, Git staging, committing, and pushing are distinct operations. Applying and verifying `uchg` on existing preserved files and accepted new placements is covered by the standing owner authorization in `GC_GUIDELINES.md`, FILESYSTEM PROTECTION OF PRESERVED RECORDS. Other operations retain their separate authorization boundaries.
 
 ## Filename Convention
 
@@ -98,7 +98,7 @@ Stop on any filename collision, case-only ambiguity, source or branch identity u
 4. Export the chat as Markdown to the approved staging directory through the adopted exporter policy and only when separate owner authorization permits operational use.
 5. Before placement, confirm from the staged export and session record that the applicable protocol requirements are satisfied, complete John Blattner's mandatory direct human source comparison, and confirm the classification, exact filename, destination, and absence of collisions under `GC_GUIDELINES.md`. The Grand Chronology Verifier is optional and is never a completion requirement. Keep failed, questionable, or exporter-damaged output outside `GC TEXT FILES`.
 6. Under applicable placement authorization, move only an accepted new official transcript into the correct topic directory under `GC TEXT FILES`, preserving its exact workflow-emitted filename and bytes. Classify accepted faithful exports of incomplete or protocol-error sessions for the applicable supplementary destination instead. Treat every placed transcript as immutable immediately after placement.
-7. Confirm the placed file and destination read-only.
+7. Confirm the placed file and destination read-only, then apply and verify `uchg` under the canonical standing filesystem-protection rule and confirm unchanged bytes. Do not request repeated flag-specific authorization.
 8. Under applicable workbook authorization, record metadata in the corresponding `.xlsx` spreadsheet and validate the saved entry read-only:
    - Conversation title
    - Date in `YYYY-MM-DD` format
@@ -230,6 +230,7 @@ A session is complete only when all conditions are met:
 4. Corresponding `.xlsx` spreadsheet record updated.
 5. The session record satisfies the required structural protocol.
 6. The timestamp uses the current convention for newly created official sessions.
+7. The preserved transcript carries a verified `uchg` flag under the canonical filesystem-protection rule; any unavailable protection is reported explicitly.
 
 ## Definition of Done (Project-Workspace Accession)
 
@@ -241,7 +242,7 @@ A project-workspace accession is complete only when all applicable conditions ar
 4. The exact `GC ARCHIVE/GC YYYY` destination used the accession year and had no exact or case-only collision.
 5. The complete accepted folder was moved once, the source path no longer existed, and the destination contents were verified against the accepted inventory.
 6. The accessioned folder was treated as immutable immediately after verified placement.
-7. Filesystem flags, Git staging, `make git-check`, commit, and push were performed only when separately authorized, and their exact results were verified.
+7. Eligible preserved files received verified `uchg` protection under the standing owner authorization; Git staging, `make git-check`, commit, and push were performed only when separately authorized, and their exact results were verified.
 8. No existing transcript or tracked historical-archive record was changed.
 
 ## Change Control
