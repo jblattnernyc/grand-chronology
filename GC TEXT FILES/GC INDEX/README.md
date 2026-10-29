@@ -350,3 +350,14 @@ When the session-file archive structure changes, review `build_gc_text_index.py`
 Use `gc_queries.sql` for recurring searches and audits. Add new saved queries there when a question becomes useful enough to repeat.
 
 The `sha256` column supports file-change detection across builds. A changed checksum indicates that the corresponding source file contents differ from the version indexed in the current database and should be reviewed as a preservation concern.
+
+
+### Reviewed historical credential metadata
+
+Owner-authorized October 29, 2026: the credential guard retains its detection pattern and adds six exact ordinary URL-path digests (Atlantic, Guardian, and four NIST fragments), bringing the reviewed false-positive set to thirteen. Changed fragments remain blocked.
+
+A separate `HISTORICAL_EXCEPTIONS` entry describes one AWS identifier in an expired presigned URL retained in the accepted response-version audit. It is not classified as a textual false positive. The exception requires the exact repository-relative `GC ARCHIVE/GC 2026/GC GPT-6 RESPONSE VERSION AUDIT - 2026-10-24/ACCOUNT EXPORT BRANCH EXAMINATION - 2026-10-26/targets.json` path, file-content SHA-256 `b3b856b40d3ef9aec3f74a2eb4fb2105e3d286e764ee2fead57b15692491634b`, and matched-identifier digest `49c1dfd2687d4324487d996f59063cc7c4fc98f4d4a1bdccf47c9ba6a8f34b9b`. No raw identifier or signed URL is duplicated in code or documentation. The saved request's nominal expiration was June 10, 2026; this approval does not certify credential ownership, activity, or general safety of exported metadata.
+
+Each match is evaluated independently. The exception never exempts the whole file or another path. Staged scans capture indexed blob IDs and verify the index entries remain unchanged through evaluation; evidence reads use those blobs. Tree scans resolve the requested revision to an immutable tree ID and read from that tree. Missing or unreadable evidence, unresolved merges, and index changes fail closed. Error output omits credential values and raw Git stderr. Successful output counts ordinary false positives separately from historical-evidence matches.
+
+Focused tests use synthetic identifiers and mocked Git reads; they cover exact acceptance, changed bytes, other paths and identifiers, additional unapproved credentials, index/tree source selection, inconsistent staging, read failures, and non-disclosing diagnostics. Run `python3 -B -m unittest discover -s "GC TEXT FILES/GC INDEX" -p test_committed_credentials.py -v` from the repository root, followed by `make git-check`. No database generation is required for these checks. This source change does not authorize staging, committing, pushing, or editing archived evidence.

@@ -6,6 +6,12 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### Exact historical-evidence credential exception
+
+- 2026-10-29: Added six owner-approved exact URL-path false-positive digests and one separate AWS historical-metadata exception constrained by archived path, complete file-content SHA-256, and identifier digest. The detection pattern and existing exceptions remain unchanged; archived evidence is not modified.
+- Staged scans read indexed blobs and reject changes to staging during evaluation; committed-tree scans resolve an immutable tree ID. Unreadable evidence fails closed, individual matches remain independently checked, and diagnostics omit credential values. Ordinary and historical approvals are counted separately.
+- Added focused synthetic tests for exact and near-match cases, changed file bytes, different paths and identifiers, additional credentials, source selection, staging inconsistency, read failures, and safe diagnostics. This maintenance does not change schema, extraction rules, or SQLite, and does not authorize staging or publication.
+
 ### Reviewed Smithsonian Citation Exception
 
 - 2026-10-20: Added the owner-reviewed exact SHA-256 exception for the Smithsonian Lost Delta Found citation URL fragment. The credential matching rule and all existing exceptions remain unchanged; transcripts retain their exact bytes. Added focused coverage proving that the reviewed fragment passes while altered and unreviewed values remain blocked.

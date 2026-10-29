@@ -486,3 +486,10 @@ If a file does not appear in the database, confirm that it is under `GC TEXT FIL
 If metadata appears incomplete, inspect the source file and compare its metadata block to the parser-supported forms documented in `README.md`.
 
 If timestamp data appears incomplete, inspect the source file for ISO 8601, RFC 2822, and Unix timestamp fields. Legacy files may have parseable timestamps while still being classified under a non-current `timestamp_convention_status`.
+
+
+### Credential checks for historical evidence
+
+The credential scanner distinguishes thirteen exact reviewed URL-text false positives from one separately approved historical-evidence exception. The latter covers an identifier in a saved expired signed URL only when its archived path, complete Git-blob SHA-256, and identifier digest all match the reviewed configuration. It does not approve other identifiers, files, or changed evidence. The scanner checks staged or selected-tree bytes rather than the working copy and reports the two approval categories separately.
+
+Do not alter immutable source evidence or bypass the scanner to resolve a failure. A different finding needs its own review. The focused credential tests and `make git-check` do not operate SQLite; publishing through the existing pre-push hook remains a separate operation with its own validation requirements. See the README section “Reviewed historical credential metadata” for the exact scope.
