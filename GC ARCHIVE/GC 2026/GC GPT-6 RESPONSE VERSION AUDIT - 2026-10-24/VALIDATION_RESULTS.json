@@ -1,0 +1,42 @@
+{
+  "coverage": {
+    "all_regular_files": 37,
+    "eligible": 22,
+    "examined": 22,
+    "unsupported": 0,
+    "unique_conversations": 22,
+    "assistant_positions": 219,
+    "evidence_rows": 771,
+    "candidate_rows": 592,
+    "literal_matches": 138,
+    "extended_matches": 2,
+    "unresolved_candidates": 0,
+    "exact_location_checks": "PASS"
+  },
+  "historical_register": {
+    "sources": 76,
+    "path_hash_checks": "PASS"
+  },
+  "prior_cohort_hashes": "14/14 match historical PLANS acceptance baseline",
+  "source_preservation": {
+    "baseline_records": 5132,
+    "changed_fields": [],
+    "added_source_paths": [],
+    "scope": "all GC 2026 files; entire GPT-6 tree; index package; root governing documents; preexisting assignment. atime, ACLs, xattrs and unrelated repository paths not certified."
+  },
+  "workspace_cleanup": {
+    "ineligible_paths": []
+  },
+  "document_review": {
+    "numbered_report_sections": 18,
+    "explicit_research_answers": 20,
+    "existing_local_link_targets_checked": 39
+  },
+  "capture_comparisons": {
+    "pairs": 21,
+    "same_prompts": 21,
+    "same_responses": 5,
+    "differing_responses": 16
+  },
+  "status": "PASS"
+}

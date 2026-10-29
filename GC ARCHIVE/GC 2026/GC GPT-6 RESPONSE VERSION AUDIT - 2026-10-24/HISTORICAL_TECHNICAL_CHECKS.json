@@ -1,0 +1,236 @@
+{
+  "controlled_reference_manifests": [
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/REFERENCE_MANIFESTS/battle_of_bunker_hill.reference.json",
+      "conversation": {
+        "title": "Battle of Bunker Hill",
+        "conversation_id": "6a5fb132-a034-83ea-ba7e-5dd245f14940",
+        "classification": "GC_DRAFTS_ABBREVIATED_6_PROMPT_CONTROL",
+        "create_time": 1784656183.280035,
+        "update_time": 1784658377.387081,
+        "current_node": "039dd07a-88c6-404e-9106-7627dde47772",
+        "default_model_slug": "gpt-5-6-thinking",
+        "is_archived": true,
+        "is_starred": null,
+        "is_read_only": null
+      },
+      "active_path": {
+        "node_count": 32,
+        "mapping_node_count": 32,
+        "nodes_outside_active_path_count": 0,
+        "visible_user_assistant_text_fragment_count": 15,
+        "excluded_active_path_node_counts": {
+          "content_type:reasoning_recap": 6,
+          "content_type:thoughts": 10,
+          "nonmessage_node": 1
+        },
+        "active_path_complete": true
+      },
+      "counts": {
+        "user_turns": 6,
+        "assistant_turns": 6,
+        "total_turns": 12
+      }
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/REFERENCE_MANIFESTS/battles_of_lexington_and_concord.reference.json",
+      "conversation": {
+        "title": "Battles of Lexington and Concord",
+        "conversation_id": "6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908",
+        "classification": "GC_DRAFTS_ABBREVIATED_6_PROMPT_CONTROL",
+        "create_time": 1784483308.978386,
+        "update_time": 1784658373.904145,
+        "current_node": "9ac581a8-5902-4573-b1b4-b3f6b994d906",
+        "default_model_slug": "gpt-5-6-thinking",
+        "is_archived": true,
+        "is_starred": null,
+        "is_read_only": null
+      },
+      "active_path": {
+        "node_count": 26,
+        "mapping_node_count": 26,
+        "nodes_outside_active_path_count": 0,
+        "visible_user_assistant_text_fragment_count": 15,
+        "excluded_active_path_node_counts": {
+          "content_type:reasoning_recap": 6,
+          "content_type:thoughts": 4,
+          "nonmessage_node": 1
+        },
+        "active_path_complete": true
+      },
+      "counts": {
+        "user_turns": 6,
+        "assistant_turns": 6,
+        "total_turns": 12
+      }
+    },
+    {
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/REFERENCE_MANIFESTS/musical_protolanguage_theory.reference.json",
+      "conversation": {
+        "title": "Musical Protolanguage Theory",
+        "conversation_id": "6a5ae2cb-6884-83ea-963a-30f9786df86b",
+        "classification": "OFFICIAL_35_PROMPT_CONTROL",
+        "create_time": 1784341204.973372,
+        "update_time": 1784393605.789671,
+        "current_node": "cdbd232e-5bbc-4a45-a818-f3b44cf25a5c",
+        "default_model_slug": "gpt-5-6-thinking",
+        "is_archived": true,
+        "is_starred": null,
+        "is_read_only": null
+      },
+      "active_path": {
+        "node_count": 164,
+        "mapping_node_count": 164,
+        "nodes_outside_active_path_count": 0,
+        "visible_user_assistant_text_fragment_count": 86,
+        "excluded_active_path_node_counts": {
+          "content_type:reasoning_recap": 35,
+          "content_type:thoughts": 42,
+          "nonmessage_node": 1
+        },
+        "active_path_complete": true
+      },
+      "counts": {
+        "user_turns": 35,
+        "assistant_turns": 35,
+        "total_turns": 70
+      }
+    }
+  ],
+  "matrix_checksum_checks": [
+    {
+      "run_id": "MZ-MPT-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/MARK_ZHAO/mark_zhao__musical_protolanguage_theory__primary__2026-07-28T14-10-48-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "MZ-MPT-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/MARK_ZHAO/mark_zhao__musical_protolanguage_theory__repeat__2026-07-28T14-23-42-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "MZ-LEX-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/MARK_ZHAO/mark_zhao__battles_of_lexington_and_concord__primary__2026-07-28T14-17-40-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "MZ-LEX-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/MARK_ZHAO/mark_zhao__battles_of_lexington_and_concord__repeat__2026-07-28T14-22-34-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "MZ-BH-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/MARK_ZHAO/mark_zhao__battle_of_bunker_hill__primary__2026-07-28T14-18-43-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "MZ-BH-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/MARK_ZHAO/mark_zhao__battle_of_bunker_hill__repeat__2026-07-28T14-21-38-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "PX-MPT-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/PIONXZH/pionxzh__musical_protolanguage_theory__primary__2026-07-28T14-30-46-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "PX-MPT-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/PIONXZH/pionxzh__musical_protolanguage_theory__repeat__2026-07-28T14-45-48-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "PX-LEX-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/PIONXZH/pionxzh__battles_of_lexington_and_concord__primary__2026-07-28T14-40-03-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "PX-LEX-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/PIONXZH/pionxzh__battles_of_lexington_and_concord__repeat__2026-07-28T14-44-10-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "PX-BH-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/PIONXZH/pionxzh__battle_of_bunker_hill__primary__2026-07-28T14-41-04-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "PX-BH-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/PIONXZH/pionxzh__battle_of_bunker_hill__repeat__2026-07-28T14-43-05-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "SP-MPT-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/SUPERPOWER/superpower__musical_protolanguage_theory__primary__2026-07-28T14-54-32-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "SP-MPT-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/SUPERPOWER/superpower__musical_protolanguage_theory__repeat__2026-07-28T15-04-08-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "SP-LEX-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/SUPERPOWER/superpower__battles_of_lexington_and_concord__primary__2026-07-28T14-57-36-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "SP-LEX-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/SUPERPOWER/superpower__battles_of_lexington_and_concord__repeat__2026-07-28T15-03-07-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "SP-BH-P",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/SUPERPOWER/superpower__battle_of_bunker_hill__primary__2026-07-28T14-58-39-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    },
+    {
+      "run_id": "SP-BH-R",
+      "path": "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC CHATGPT CONVERSATION EXPORTER CONTROLLED FIDELITY TEST - 2026-07-28/RAW_EXPORTS/SUPERPOWER/superpower__battle_of_bunker_hill__repeat__2026-07-28T15-02-13-0400.md",
+      "checksum_matches_matrix": true,
+      "branch_result_reported": "PASS_ACTIVE_PATH_ONLY"
+    }
+  ],
+  "E4_zip_members": [
+    {
+      "member": "2026-10-9 12-57-19-New_Jersey_Rock_Music_Definition.md",
+      "bytes": 145845,
+      "sha256": "f7407e505a8554d58090927883f90bb77811150017b3df33477248bb08cee4ac",
+      "role_counts": {
+        "USER": 6,
+        "ASSISTANT": 10
+      },
+      "alternative_branch_markup": false
+    },
+    {
+      "member": "manifest.json",
+      "bytes": 346,
+      "sha256": "fdc82b7f614452f3e7a0b4d97485546bb8492aeac22110d5da56932986f29066",
+      "role_counts": {},
+      "alternative_branch_markup": false
+    },
+    {
+      "member": "manifest.csv",
+      "bytes": 261,
+      "sha256": "33f4e7c02f722489e183b75d520aff1ffb10ff23ea1aa1cf16ebde50f819c3cb",
+      "role_counts": {},
+      "alternative_branch_markup": false
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+RUN 1: audit.py; exit=0
+{
+  "files": 22,
+  "all_regular_files": 37,
+  "unique_recorded_ids": 22,
+  "classes": {
+    "official_topic": 3,
+    "draft": 19
+  },
+  "counts": {
+    "(35, 35)": 3,
+    "(6, 6)": 19
+  },
+  "candidate_kinds": {
+    "number": 592
+  },
+  "assistant_positions": 219,
+  "suggested_prompts": {
+    "OFF": 22
+  },
+  "repeated_groups": 0
+}
+
+RUN 1: history.py; exit=0
+Historical file records 5059 Counter({'complete text content screened': 3525, 'nontext inventory only': 1533, "unreadable text: 'utf-8' codec can't decode byte 0xff in position 61: invalid start byte": 1}) capture comparisons 21
+
+RUN 1: finalize.py; exit=0
+{
+  "primary_statuses": {
+    "F": 8,
+    "D": 14
+  },
+  "alternative_response_statuses": {
+    "F": 22
+  },
+  "candidate_dispositions": {
+    "unrelated: timestamp": 504,
+    "unrelated: URL path or identifier": 69,
+    "unrelated: prehistoric date-range notation": 3,
+    "unrelated: date in citation label": 8,
+    "unrelated: musical meter": 2,
+    "unrelated: bibliography installment number": 2,
+    "unrelated: book-dimension fraction": 4
+  },
+  "evidence_rows": 771,
+  "literal_numeric_matches": 138,
+  "repeated_passages": 3,
+  "planning_prose_lines": 104,
+  "source_bytes": 3942043,
+  "terminal_day": {
+    "2026-10-18": 2,
+    "2026-10-19": 1,
+    "2026-10-20": 2,
+    "2026-10-09": 1,
+    "2026-10-10": 2,
+    "2026-10-11": 8,
+    "2026-10-12": 2,
+    "2026-10-15": 1,
+    "2026-10-17": 3
+  },
+  "export_header": {
+    "2026/10/19": 5,
+    "2026/10/20": 3,
+    "2026/10/16": 14
+  }
+}
+
+RUN 1: historical_review.py; exit=0
+Registered historical sources 76 substantive documents 38
+
+RUN 1: write_report.py; exit=0
+
+RUN 2: audit.py; exit=0
+{
+  "files": 22,
+  "all_regular_files": 37,
+  "unique_recorded_ids": 22,
+  "classes": {
+    "official_topic": 3,
+    "draft": 19
+  },
+  "counts": {
+    "(35, 35)": 3,
+    "(6, 6)": 19
+  },
+  "candidate_kinds": {
+    "number": 592
+  },
+  "assistant_positions": 219,
+  "suggested_prompts": {
+    "OFF": 22
+  },
+  "repeated_groups": 0
+}
+
+RUN 2: history.py; exit=0
+Historical file records 5059 Counter({'complete text content screened': 3525, 'nontext inventory only': 1533, "unreadable text: 'utf-8' codec can't decode byte 0xff in position 61: invalid start byte": 1}) capture comparisons 21
+
+RUN 2: finalize.py; exit=0
+{
+  "primary_statuses": {
+    "F": 8,
+    "D": 14
+  },
+  "alternative_response_statuses": {
+    "F": 22
+  },
+  "candidate_dispositions": {
+    "unrelated: timestamp": 504,
+    "unrelated: URL path or identifier": 69,
+    "unrelated: prehistoric date-range notation": 3,
+    "unrelated: date in citation label": 8,
+    "unrelated: musical meter": 2,
+    "unrelated: bibliography installment number": 2,
+    "unrelated: book-dimension fraction": 4
+  },
+  "evidence_rows": 771,
+  "literal_numeric_matches": 138,
+  "repeated_passages": 3,
+  "planning_prose_lines": 104,
+  "source_bytes": 3942043,
+  "terminal_day": {
+    "2026-10-18": 2,
+    "2026-10-19": 1,
+    "2026-10-20": 2,
+    "2026-10-09": 1,
+    "2026-10-10": 2,
+    "2026-10-11": 8,
+    "2026-10-12": 2,
+    "2026-10-15": 1,
+    "2026-10-17": 3
+  },
+  "export_header": {
+    "2026/10/19": 5,
+    "2026/10/20": 3,
+    "2026/10/16": 14
+  }
+}
+
+RUN 2: historical_review.py; exit=0
+Registered historical sources 76 substantive documents 38
+
+RUN 2: write_report.py; exit=0
