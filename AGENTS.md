@@ -18,13 +18,7 @@ This document defines the operational standard for all AI agents and contributor
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md`
 
 ## Mission and Scope
-The Grand Chronology is an archival and historiographic framework designed to periodize and synthesize:
-1. Cosmological time
-2. Geological and biological time
-3. Human prehistory and history
-4. Topical historical domains (for example: AI, technology, music, industry, media)
-
-The project must preserve methodological consistency across sessions while supporting long-term scholarly reuse.
+Grand Chronology periodizes and synthesizes cosmological, geological, biological and human history, including topical domains, while preserving methodological consistency and long-term scholarly reuse.
 
 ## Non-Negotiable Standards
 1. Use the fixed 35-prompt protocol for official chronology sessions.
@@ -32,14 +26,14 @@ The project must preserve methodological consistency across sessions while suppo
 3. Preserve historical and scientific accuracy.
 4. Use formal, professional, textbook-level American English.
 5. Do not use slang, casual internet vernacular, or speculative claims presented as fact.
-6. Preserve archival traceability: each session must remain uniquely identifiable by timestamp and filename.
+6. Preserve archival traceability: retain each session’s timestamp, applicable conversation identity and exact filename; second-level timestamps alone do not guarantee uniqueness.
 7. Treat existing archived transcript files under `GC TEXT FILES` as immutable preservation records.
 
 ## Canonical Session Contract
 
-Before preparing or reviewing an official session, read the complete CHAT FORMAT, UNIVERSAL APPLICATION OF THE GRAND CHRONOLOGY TEMPLATE, OFFICIAL 35-PROMPT GRAND CHRONOLOGY TEMPLATE, and HOW TO CREATE LIVE TIMESTAMPS sections of [GC_GUIDELINES.md](GC_GUIDELINES.md). Those sections retain the exact prompt sequence, complete Prompt #35 schema and example, current Runner field and state conventions, Local Ollama historical exceptions, and timestamp requirements.
+Before preparing or reviewing an official session, read the complete CHAT FORMAT, UNIVERSAL APPLICATION OF THE GRAND CHRONOLOGY TEMPLATE, OFFICIAL 35-PROMPT GRAND CHRONOLOGY TEMPLATE, and HOW TO CREATE LIVE TIMESTAMPS sections of [GC_GUIDELINES.md](GC_GUIDELINES.md). Those sections retain the exact prompt sequence, complete Prompt #35 schema and example, current metadata conventions and references to Runner state rules, Local Ollama historical exceptions, and timestamp requirements.
 
-Official sessions require 35 USER prompts and 35 ASSISTANT responses in order. Prompt #1 uses `What is <nonempty subject>?` and may include the permitted contextual qualifier. Prompts #2 through #34 retain exact canonical wording and order. Prompt #35 includes the required identity and settings metadata, the exact canonical ChatGPT conversation UUID immediately after the quoted non-placeholder AI-generated title for current ChatGPT sessions, and the terminal timestamp and summary request. Apply the documented Local Ollama exception only within its approved scope; it does not add an active Local Ollama interface to Runner.
+Official sessions require 35 USER prompts and 35 ASSISTANT responses in order. Prompt #1 uses `What is <nonempty subject>?` and may include the permitted contextual qualifier. Prompts #2 through #34 retain exact canonical wording and order. Prompt #35 includes the required identity and settings metadata, the exact canonical ChatGPT conversation UUID immediately after the quoted non-placeholder AI-generated title for current ChatGPT sessions, the required `USER` field with an actual user name, and the terminal timestamp and summary request. Apply the documented Local Ollama exception only within its approved scope; it does not add an active Local Ollama interface to Runner.
 
 The timestamp records one instant using Eastern local human-readable and RFC 2822 forms, UTC ISO 8601 with `Z` at second precision, and Unix seconds. Preserve the archival marker and exact closing summary request. Record actual settings; Runner presets are not product defaults. Preserve unsupported and historical state as specified by the canonical contract. Accepted source behavior does not itself authorize building or installation.
 
@@ -66,7 +60,7 @@ The timestamp records one instant using Eastern local human-readable and RFC 282
 12. `GC PUBLIC EDITION` is a curated public-release tree with its own publication boundary and may contain customized application behavior; do not assume it is a direct synchronization source for the private working archive.
 13. An explicitly owner-authorized Active GC Project Workspace may be created as a top-level `GC <PROJECT NAME>` directory outside `GC ARCHIVE` for one finite undertaking. It is mutable while active, must remain within its exact authorized scope, and must not be staged, committed, or pushed at its development path.
 14. After closeout, owner acceptance, and separate accession authority, move the complete accepted workspace once into `GC ARCHIVE/GC <accession year>`. After verified placement it is immutable historical evidence. Continuing work requires a new successor workspace or the applicable canonical active-source directory.
-15. Do not create a repository-root `PLANS.md`. Future `PLANS.md` files belong within their respective authorized individual projects. The closed six-project program roadmap was retired from the root on October 20, 2026, and preserved unchanged at [GC SIX-PROJECT IMPROVEMENT PROGRAM ROADMAP - 2026-09-25.md](<GC ARCHIVE/GC 2026/GC SIX-PROJECT IMPROVEMENT PROGRAM ROADMAP - 2026-09-25.md>). Its filename records its final revision date; its provisional plans and dated status statements are historical context, not continuing authority.
+15. Do not create a repository-root `PLANS.md`. Future `PLANS.md` files belong within their respective authorized individual projects. The closed six-project program roadmap was retired from the root on October 20, 2026, and preserved unchanged at [GC SIX-PROJECT IMPROVEMENT PROGRAM ROADMAP - 2026-09-25.md](<GC ARCHIVE/GC 2026/GC SIX-PROJECT IMPROVEMENT PROGRAM ROADMAP - 2026-09-25.md>). Its filename records its final revision date; it grants no continuing authority.
 
 ## Supplementary Response Companion Records
 
@@ -122,6 +116,8 @@ Before any authorized exporter inspection or operation, transcript acceptance, o
 
 GPT-5.6 remains the exporter and filename transition boundary. Earlier generations and existing historical exporter evidence retain their documented status. The current adopted version and its dated evidence are maintained in the canonical chapter; confirm the actual installed official version for every authorized operation. A version change alone is not a suspension trigger; material differences are governed by the canonical suspension rules.
 
+Visible Worked content is accepted under the [canonical distinction](GC_GUIDELINES.md#visible-worked-content-and-hidden-content-boundary); hidden system/tool/process material remains prohibited, and Thought Process remains Off.
+
 ### Completed-workflow boundaries
 
 The August 25 six-source workflow is complete and closed, with no continuing operational authority. The August 2 four-record replacement exception is also complete and closed. Read the canonical chapter's completed-workflow, staging-closure, and source-specific disposition sections when the task touches those records. Do not resume either authorization, repeat accepted exports, recreate retired staging, reuse archived staging, expand the exception, or alter its evidence. Future operations require separate authority and a separately approved ordinary local staging directory outside the repository and `GC TEXT FILES`.
@@ -130,11 +126,7 @@ Pionxzh is only an approved fallback candidate; failure of Mark Zhao does not au
 
 ## Archived OpenAI Export Stager Status
 
-1. Active development and operational use of Grand Chronology OpenAI Export Stager version `1.0.1-phase5` ceased by owner decision on July 28, 2026.
-2. Its controlling statuses are `development_status: CEASED` and `operational_status: INACTIVE`.
-3. Its complete application directory is preserved at `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`.
-4. Preserve the archived directory and the existing development, testing, validation, adoption, and operational-use records as historical evidence.
-5. Do not treat the archived source, a preserved package, or a historical technical outcome as an active workflow or as authority for transcript placement, spreadsheet work, index work, factual approval, publication, or external transmission.
+OpenAI Export Stager `1.0.1-phase5` has been `development_status: CEASED` and `operational_status: INACTIVE` since July 28, 2026. Do not operate it as a current export method. See [the canonical status and preserved location](GC_GUIDELINES.md#archived-openai-export-stager). Its historical records grant no current operational authority.
 
 ## Application Stack Responsibilities
 1. Runner:
@@ -175,17 +167,12 @@ GC NLP development remains paused by owner direction. Its existing functionality
 5. Do not make routine checks or recovery tests create or alter personal Codex configuration under `~/.codex`; local skill activation remains an explicit user setup operation.
 
 ## Quality Assurance Gates
-Before finalizing a session, review the session record and confirm:
-1. Exactly 35 USER prompts and 35 ASSISTANT responses.
-2. Correct USER/ASSISTANT alternation.
-3. Prompt #1 uses the canonical `What is <nonempty subject>?` frame, and prompt stems 2 to 34 match the canonical sequence. A contextual qualifier in Prompt #1 is permitted.
-4. Prompt #35 metadata fields are present and parseable, including the canonical ChatGPT Conversation ID for a newly prepared ChatGPT session.
-5. Timestamp includes local human-readable, RFC 2822, UTC ISO 8601, and UNIX timestamp fields.
-6. Summary request phrase is present in Prompt #35.
-7. Transcript is stored in the correct topic directory.
-8. Spreadsheet metadata is updated.
 
-No particular application is required to complete this review. If the optional Verifier is used, its document-level status remains binary (`PASS` or `FAIL`). A `PASS` is advisory: it indicates structural validity under the Verifier's current rules, does not determine official status, and does not by itself prove that the file uses the newest timestamp convention. For newly created official sessions, the timestamp in the session record must use the current convention independently of whether the Verifier is used.
+Use the Canonical Session Contract for protocol review: confirm exactly 35 USER prompts and 35 ASSISTANT responses, correct alternation, the permitted Prompt #1 frame and canonical wording/order for Prompts #2–#34, complete parseable Prompt #35 identity and settings metadata (including the required current ChatGPT UUID and actual user name), all four timestamp representations of one instant, and the exact closing summary request. Historical timestamp and Local Ollama exceptions remain governed by `GC_GUIDELINES.md`; new official sessions require the current timestamp convention.
+
+A Verifier run is optional and advisory. Its document-level status remains binary (`PASS` or `FAIL`); PASS indicates structural validity under its current rules, not official status, complete visible-content preservation or necessarily the newest timestamp convention.
+
+Complete the Required Session Workflow and the Official Session Definition of Done before reporting completion. Those requirements include mandatory human source comparison, correct accepted placement, saved workbook validation and verified filesystem protection. No application run substitutes for these requirements.
 
 ## Writing and Content Standards
 All AI-generated analytical content for this project must:

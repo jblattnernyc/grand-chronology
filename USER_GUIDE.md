@@ -59,6 +59,14 @@ The hook protects `main` against deletion and non-fast-forward pushes, scans for
 
 The current private repository does not have server-side `main` protection under its present GitHub plan. Every new clone must therefore run `make git-hooks-install` before it is permitted to push `main`.
 
+Under explicit applicable authorization, run the deterministic clean-clone recovery test from a clean, synchronized `main` checkout:
+
+```bash
+make recovery-test
+```
+
+The command validates the private remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript and historical-archive SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
+
 ### Codex Skill Activation After Cloning
 
 A clone restores the repository-owned skill source at `skills/grand-chronology`, but it does not recreate the local Codex discovery link in the user's home directory. From the Grand Chronology repository root, activate the skill with:
@@ -80,14 +88,6 @@ test -f "$HOME/.codex/skills/grand-chronology/SKILL.md"
 ```
 
 The repository copy is the version-controlled source of truth. The path under `~/.codex/skills` should remain a symbolic link rather than an independently edited duplicate. A new Codex task or application reload may be required before a newly activated skill appears in the available-skills catalog.
-
-Run the deterministic clean-clone recovery test from a clean, synchronized `main` checkout:
-
-```bash
-make recovery-test
-```
-
-The command validates the private remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript and historical-archive SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
 
 ## 2A. Active GC Project Workspaces and Archival Accession
 
@@ -142,7 +142,7 @@ GC ARCHIVE/GC <ACCESSION YEAR>/GC <PROJECT NAME>/
 
 Do not leave competing active and archival copies. Verify that the source path is absent and that the destination contains the complete accepted inventory. After verified placement, treat the folder as immutable immediately. Apply and verify `uchg` on the preserved files as a mandatory step covered by the standing owner authorization. Stage, run `make git-check`, commit, and push only when those Git operations are expressly authorized.
 
-The Git scope safeguard rejects tracked noncanonical root-level `GC ` folders, so an active workspace cannot be committed accidentally at its development path. It permits a new archive addition at a valid `GC ARCHIVE/GC YYYY` destination while continuing to reject every modification, deletion, rename, or move of an existing archive record. It also rejects case-only tracked-path collisions, archive symbolic links, and ineligible dependencies, caches, bytecode, and application build products.
+The Git scope safeguard enforces the active-workspace and archive boundaries; see [Active GC Project Workspaces and Archival Accession](GC_GUIDELINES.md#active-gc-project-workspaces-and-archival-accession) for its exact scope. It does not grant accession or Git authority.
 
 ### Filesystem protection
 
@@ -177,7 +177,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Version `0.10.0-personal` presents canonical Prompts #1, #2, #14, #30, #31, and #35 without renumbering. Its settings and Prompt #35 follow Runner 3.3.0, including Layout and visuals and the October 8 presets, with fixed draft Notes before the copy-time timestamp. It incorporates Runner 3.2.0 fixed identities, inactive dictation preservation, and completed-button color. Personal state schema 8 reads earlier states without changing files on load and preserves session information, retired values, and unfamiliar keys. It remains a separate, unpackaged, draft-only script with no external-service operation. The owner accepted its source interface on October 8, 2026; he subsequently confirmed its interface and saved settings and accepted the completed result for GPT-6 activation on the same date. See the [Draft Runner README](GC%20APPS/GC%20RUNNER/docs/GC%20DRAFT%20RUNNER/README.md) for details.
+Draft Runner `0.10.0-personal` presents canonical Prompts #1, #2, #14, #30, #31 and #35 without renumbering. Its final prompt includes the fixed draft Notes before the copy-time timestamp. Accepted for GPT-6 activation on October 8, 2026, it remains an unpackaged, independently maintained, draft-only script with no external-service operation. Its separate personal state file cannot be the official Runner state path. Maintenance requires explicit owner authorization. See the [Draft Runner README](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>) for current controls, metadata, state compatibility and release history.
 
 Launch it with the managed Python runtime:
 
@@ -232,36 +232,18 @@ Prompt #35 must include the required metadata block. At minimum, it must preserv
 - `CONVERSATION ID: ...` immediately after `AI-GENERATED TITLE`, containing the full canonical lowercase, hyphenated ChatGPT conversation UUID for current and future ChatGPT sessions
 - `ASSISTANT: ...`
 - `DEVELOPER: ...`
-- `USER: ...`
-- Composer Model and Thinking effort, followed by General and Personalization settings as specified below
+- `USER: ...` containing an actual user name (required; owner clarification October 30, 2026)
+- Composer Model and Thinking effort, followed by General and Personalization settings in the [canonical schema](GC_GUIDELINES.md#official-35-prompt-grand-chronology-template)
 - Terminal timestamp line
 - Closing summary request phrase
 
-GPT-6 became the active routine-workflow generation on October 8, 2026, under the owner-invoked activation authorization, with accepted Runner 3.3.0 and private Draft Runner 0.10.0-personal. John Blattner accepted both source interfaces on October 8, 2026. Runner 3.3.0 was subsequently built, packaged, installed at `/Applications/Grand Chronology Runner.app`, and verified; all 36 tests passed against its installed embedded code using synthetic state. The DMG and installed application passed strict ad-hoc signature verification; the application is not notarized. Draft Runner remains an unpackaged script. John Blattner inspected the installed Runner and updated Draft Runner, confirmed that their interfaces and saved settings appeared correct, and explicitly accepted the completed result for GPT-6 activation on October 8, 2026. The active generation tree is `GC TEXT FILES/GC GPT-6`, containing the eleven previously transitioned workbooks. GPT-5.6 closeout remains accepted and closed; retaining GPT-5.6 Sol as a selectable model does not reopen that cohort. No new-session, exporter, workbook, SQLite, Git, or archival-accession authority follows from this activation.
+For accepted activation and release history, see the [canonical application references](GC_GUIDELINES.md#grand-chronology-runner). The full [Prompt #35 schema](GC_GUIDELINES.md#official-35-prompt-grand-chronology-template) controls field labels and order. Assistant and Developer are fixed to ChatGPT and OpenAI; User remains editable and must record an actual user name. The Assistant model agrees with `MODEL`. Record actual composer Model and Thinking effort, app UI Language, and the specified Personalization settings. Omitted controls are not recorded as OFF. Application presets are owner preferences, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses external services.
 
-Historical release record: the owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation is complete, and John Blattner accepted the source interface, including the completed-button color, on October 1, 2026. The source phase is complete. Under separate authorization, the 3.2.0 application and DMG were built and validated across October 1–2, 2026. Runner 3.2.0 was installed from the verified DMG on October 2, 2026; installed version, complete file contents, and strict signature verification passed. The application was not launched during installation. On October 2, 2026, John Blattner confirmed that the installed application displays his saved settings and updated interface correctly, completing owner acceptance. The DMG application also passes strict signature verification. The repository build copy retains the documented macOS metadata-related signature limitation. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
+Existing supported settings remain selected. New presets apply only to fresh state, missing fields, or deliberate Hard reset. Reset progress retains settings; Hard reset clears retained state and restores defaults. Do not use Hard reset merely to clear session progress.
 
-The completed revision folder was moved and verified on October 2, 2026, at [GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01](</Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01>). Its contents are immutable historical evidence; continuing Runner maintenance remains in `GC APPS/GC RUNNER`.
+If Prompt #35 reports an unsupported model, thinking effort, tone or layout value, select a supported value explicitly. Saved GPT-5.5 and Nerdy values are retained until that choice; they are not silently replaced. Other prompts and navigation remain available. Historical assistant, developer and dictation values may remain in the state file but do not change current identities or emit dictation metadata.
 
-Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
-
-1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
-2. `WRITING`: `REFERENCE MY WRITING STYLE`.
-3. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `EMOJI`, `LAYOUT AND VISUALS`, `HEADERS AND LISTS`.
-4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
-5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
-
-Runner 3.3.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
-
-Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported and is visible in the October 8 evidence. The approved October 8 presets apply only to fresh state, Hard reset, and missing fields; existing supported selections remain unchanged. Screenshot custom instructions and profile text are not imported as defaults.
-
-The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. The revised order and LAYOUT AND VISUALS field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal; earlier session records remain unchanged. Draft Runner also adopts the fixed identity controls, inactive dictation preservation, and completed-button color introduced in Runner 3.2.0, while retaining its six-prompt profile and fixed Notes.
-
-Session-specific values are manually recorded; Assistant and Developer are fixed. Runner 3.3.0 and Draft Runner 0.10.0-personal offer only GPT-5.6 Sol and GPT-6 (preset). Thinking effort offers Instant, Medium, and High (preset). Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Layout and visuals offers Default and Simple (preset). Web search defaults to On; other supported toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
-
-Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model, thinking-effort, base-style, and layout values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Saved GPT-5.5 and retired Nerdy selections require explicit supported replacements before copying or completing Prompt #35. The new saved field is `layout_visuals`; missing values use `SIMPLE`. Unknown language values remain intact and do not become English.
-
-The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a profile selector or local-runtime workflow to the Runner. The dated semantic-contract release remains unchanged. The September 8 semantic contract's General/Advanced ordering is a historical baseline; a separately authorized successor should incorporate this revision.
+Consult [Runner current behavior and saved-state compatibility](<GC APPS/GC RUNNER/README.md#current-session-behavior>) for supported controls, exact retained keys, English migration, normalization, legacy memory precedence and invalid-state handling. [Draft Runner's State section](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md#state>) governs its separate personal file. Historical state must not be cleaned up as part of documentation maintenance. The current Runner is ChatGPT-only; inert legacy profile/runtime keys do not create a Local Ollama interface. The October 8 settings revision is prospective; preserved session records remain unchanged.
 
 An approved local Ollama session may omit `AI-GENERATED TITLE` only when the metadata block includes `SESSION PROFILE: LOCAL_OLLAMA`. A ChatGPT `CONVERSATION ID` does not apply to Local Ollama. This exception does not waive any other identity, settings, timestamp, or summary-request requirement. Existing preserved local Ollama sessions created before the explicit profile field may remain recognizable through their unambiguous local runtime metadata.
 
@@ -315,7 +297,7 @@ You may perform browser inspection or control, export, accepted-new-transcript p
 
 ### Required settings
 
-Use the following current preferred configuration as an evolving baseline. Preserve its intended functions as the extension evolves; update the active guidance when substantive changes warrant it. Cosmetic interface changes do not require a new settings decision.
+Use the following current preferred configuration as an evolving baseline, synchronized with the [canonical exporter settings](GC_GUIDELINES.md#exact-exporter-settings). Preserve its intended functions as the extension evolves; update the active guidance when substantive changes warrant it. Cosmetic interface changes do not require a new settings decision.
 
 | Setting | Required value |
 | --- | --- |
@@ -362,7 +344,7 @@ The exporter selection `Year/Month/Day` controls only the exporter's Date & Time
 
 John Blattner uses `/Users/john-blattner/GC EXPORT STAGER` as the current holding directory for exported Grand Chronology sessions. Files remain there pending the required review, direct human source comparison, classification, and accepted placement in their respective folders under `GC TEXT FILES`. Corresponding Excel workbook updates and saved-entry validation follow accepted placement under the applicable owner authorization.
 
-The existing authorization, staging-directory, exact-filename, raw-byte preservation, failure-handling, and transcript-immutability requirements continue to apply.
+This holding folder is distinct from the [archived OpenAI Export Stager application](#7a-archived-openai-export-stager); its name does not identify a program. Identifying the folder grants no operational authority. The existing authorization, staging-directory, exact-filename, raw-byte preservation, failure-handling, and transcript-immutability requirements continue to apply.
 
 ### Export and staging
 
@@ -397,6 +379,8 @@ Compare the staged Markdown directly with the visible source while the exporter 
 
 Any anomaly or reviewer uncertainty requires complete review of the affected response. Grand Chronology Verifier remains optional and advisory; it is not a substitute for direct review.
 
+Visible content from ChatGPT’s expandable **Worked** sections is acceptable, including the assessed export’s presentation of that content as ordinary prose. Keep Thought Process **Off** and reject hidden system/tool/reasoning/process material. This distinction does not waive direct source comparison, citation requirements, raw-byte preservation or earlier defective-output dispositions. Follow the [canonical visible-content clarification](GC_GUIDELINES.md#visible-worked-content-and-hidden-content-boundary); unresolved visibility or identity remains a stop condition.
+
 ### Acceptance and placement
 
 Only a file that passes every applicable gate may proceed to a separately authorized placement step. Before placement:
@@ -409,13 +393,15 @@ Only a file that passes every applicable gate may proceed to a separately author
 
 John Blattner or Codex, as authorized, moves the accepted new file into the exact final directory without editing or renaming it. Codex then confirms the destination, classification, exact filename, expected structure, absence of overwrite, and absence of an exact or case-only duplicate. After a transcript has been placed under `GC TEXT FILES`, do not modify, overwrite, rename, move, delete, unlock, normalize, repair, or replace it.
 
+After read-only placement verification, apply and verify `uchg` under the [standing filesystem-protection rule](GC_GUIDELINES.md#filesystem-protection-of-preserved-records), preserving bytes and other flags. No additional flag-specific approval is required unless a later explicit task restriction controls. Report unavailable or failed protection as outstanding; do not claim completion while required protection remains unresolved. The transcript is immutable from placement and must never be unlocked for editing.
+
 After accepted placement, Codex identifies the `.xlsx` workbook, sheet, row, schema, formatting convention, and exact transcript-supported values. John Blattner or Codex, as authorized, edits and saves only the approved entries. Codex validates the saved workbook read-only, including sequence, title, conversation ID, Date, ISO timestamp, exact filename, Notes, formatting consistency, and absence of unrelated logical changes. Perform SQLite-index work only under a later separate index authorization.
 
 The exact workflow-emitted filename is both the recorded exporter filename and, after separately authorized acceptance and placement, the placed transcript filename in GPT-5.6 or a subsequent generation. Earlier model generations retain their historical timestamp-leading filenames.
 
 The four-record GPT-5.6 replacement exception completed on August 2, 2026, and is closed. Its exact records, classifications, and evidence-preservation requirements are in `GC_GUIDELINES.md`. Do not reuse or expand the exception, replace any other transcript, or treat it as authority for future operations. Preserve the completed evidence and ordinary transcript immutability.
 
-After the exported transcript has been placed under `GC TEXT FILES`, do not modify, overwrite, rename, move, or delete that archived transcript file. Corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation.
+Corrections use additive errata, annotations, revised sessions, index metadata or supplementary documentation; see [Preservation Rules](#15-preservation-rules).
 
 ### Completed-workflow boundaries
 
@@ -425,24 +411,15 @@ Do not recreate the former external staging location, reuse the archived staging
 
 ## 7A. Archived OpenAI Export Stager
 
-Active development and operational use of Grand Chronology OpenAI Export Stager version `1.0.1-phase5` ceased by owner decision on July 28, 2026.
+OpenAI Export Stager `1.0.1-phase5` has been `development_status: CEASED` and `operational_status: INACTIVE` since July 28, 2026. Do not operate it as a current export method. See [the canonical status and preserved location](GC_GUIDELINES.md#archived-openai-export-stager). Its historical records grant no current operational authority.
 
-- `development_status: CEASED`
-- `operational_status: INACTIVE`
-
-The complete application directory is preserved at:
-
-```text
-GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER
-```
-
-Its preserved development, testing, validation, adoption, and operational-use records remain part of the historical record. The archived application is not an active export method and should not be run as part of the current session workflow.
+The application is distinct from the current external holding folder `/Users/john-blattner/GC EXPORT STAGER`.
 
 ## 8. Storing Files Correctly
 
 Official topic folders are reserved for protocol-compliant sessions. Their status depends on the session record and does not require a Verifier run or report.
 
-Use this classification:
+Use this classification for accepted new placements; it does not authorize relocating or altering preserved files:
 
 | Folder | Use |
 | --- | --- |
@@ -472,17 +449,15 @@ Use the coordinated GPT-6 Markdown templates in the corresponding category direc
 
 For these records, John Blattner copies and pastes the complete responses directly from ChatGPT. Codex may prepare metadata and blank response sections when authorized; it must not fill them from audit evidence, account exports, or other transcripts without explicit authorization. Keep the working file outside preserved-record category directories until you have completed, reviewed, and accepted it.
 
-Use **ChatGPT Copy response → ordinary Paste (`⌘V`) in Visual Studio Code’s Markdown source editor** as the accepted default preparation method. Paste and Match Style (`⌥⇧⌘V` in many Mac applications) changes presentation to match surrounding text; it is not a guarantee of Markdown fidelity. The commands may be equivalent in plain-text mode, while visual editors may handle them differently. Use the latter only after verifying equivalent preservation of content and structure.
+Adopted October 27, 2026: use **ChatGPT Copy response → ordinary Paste (`⌘V`) in Visual Studio Code’s Markdown source editor** as the accepted default preparation method. Paste and Match Style (`⌥⇧⌘V` in many Mac applications) changes presentation to match surrounding text; it is not a guarantee of Markdown fidelity. The commands may be equivalent in plain-text mode, while visual editors may handle them differently. Use the latter only after verifying equivalent preservation of content and structure.
 
-Compare the complete pasted answer against ChatGPT, including headings, emphasis, lists, table cells, citations and actual link destinations, code, mathematics, and the final paragraph. Inspect source text and a preview when available. Neither command can restore a URL or structure missing from the clipboard. Check for automatic text substitutions; keep incomplete or altered copies unfinished until resolved. Save UTF-8 Markdown, not renamed rich text. See [Copying and pasting response content](GC_GUIDELINES.md#copying-and-pasting-response-content) for the controlling procedure and its application-specific limitations.
+Compare the complete pasted answer against ChatGPT, including headings, emphasis, lists, table cells, citations and actual link destinations, code, mathematics, and the final paragraph. Inspect source text and a preview when available; in Visual Studio Code, use **Markdown: Open Preview to the Side**. Neither command can restore a URL or structure missing from the clipboard. Check for automatic text substitutions; keep incomplete or altered copies unfinished until resolved. Save UTF-8 Markdown, not renamed rich text. See [Copying and pasting response content](GC_GUIDELINES.md#copying-and-pasting-response-content) for the controlling procedure and its application-specific limitations.
 
 Before copying an alternative response, verify the conversation UUID, exact question, and response identity against the preserved transcript and available accepted evidence. If the interface offers See versions, inspect the existing versions; a displayed version number alone does not establish chronological order or inclusion in the preserved transcript. Use the response-specific Copy control only when it is actually available for the identified response. Do not confuse Copy message for the user question with copying the assistant answer. If the versions view offers no response-copy control, stop and establish a separately tested copying procedure or an explicitly authorized source-retrieval fallback with the owner; do not assume that the main conversation’s Copy button copies the version displayed in a separate view. Do not regenerate, retry, edit the prompt, or create a new branch merely to obtain a copy. Viewing versions is not a preference vote or record acceptance.
 
-The owner-accepted preparation method, adopted October 27, 2026, is **ChatGPT Copy response → ordinary Paste (`Command-V`) in Visual Studio Code**. Open the working `.md` file in the text editor, paste the complete response into its designated section, inspect the source, and use **Markdown: Open Preview to the Side** for comparison with ChatGPT. John Blattner performs the copying and pasting. Acceptance of this preparation method does not accept an individual record or waive complete source comparison and explicit resolution of discrepancies before placement.
+The [VS Code comparison](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/VS CODE PASTE COMPARISON/RESULTS.md>) and [TextEdit comparison](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/TEXTEDIT PASTE COMPARISON - 2026-10-27/RESULTS.md>) found no additional source information from the alternative paste commands in the tested response. Neither sample was accepted as a completed companion, and these results do not certify other responses, clipboard contents, applications or versions. The [October 27 workflow acceptance](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/PASTE WORKFLOW ACCEPTANCE - 2026-10-27.md>) adopted the preparation method subject to complete comparison and resolution of discrepancies.
 
-The proto-music tests found identical text from ordinary Paste and the named Paste as Text command in VS Code. In TextEdit, ordinary Paste and Paste and Match Style also produced identical text and stored formatting, apart from saved window dimensions; their extracted text matched the VS Code Copy-response samples. Paste and Match Style added no source information, and RTF did not restore rendered tables, mathematics, or rich-text hyperlinks. The Copy-response samples retained Markdown structure and the final DOI URL but had recorded citation, emphasis, and mathematical-formatting deficiencies. Selecting displayed text for the VS Code tests lost additional structure and all URL destinations. These findings are specific to the tested response and do not certify other clipboard content, applications, or versions. Neither test sample was accepted as a completed companion record.
-
-Invoke alternate commands by name when shortcuts are ambiguous: in the VS Code test, `Shift-Command-V` opened Markdown Preview even though the palette displayed that shortcut beside Paste as Text. Inspect actual results for paste transformations, formatting extensions, and automatic substitutions. This procedure does not authorize application-setting changes or source-conversation operation.
+Invoke commands by name when shortcuts are ambiguous. Inspect actual results for paste transformations, formatting extensions and automatic substitutions. This guidance does not authorize application-setting changes or source-conversation operation.
 
 ### Preparing a verified Markdown derivative
 
@@ -498,7 +473,7 @@ Use this checklist:
 6. **Disclose limitations.** Keep unresolved citation markers visible and explain them outside the reproduced response. A separate final DOI does not establish an inline citation destination. Obtain explicit owner acceptance of any retained citation limitation and its disclosure. Missing substantive content or uncertain identity prevents finalization.
 7. **Separate acceptance from placement.** Approval of a source, disclosure, or review copy does not by itself authorize incorporating it into a companion draft or establish a completed, placed, or accessioned record. Respect instructions to keep drafts unchanged. Technical evidence need not become routine companion metadata.
 
-On October 28, 2026, the owner accepted both export-derived proto-music response review copies and their citation disclosures, separately authorized their incorporation, and subsequently accepted the completed companion and authorized its placement. The companion is now preserved in the GPT-6 GC RESPONSE ALTERNATIVES directory. Source approval, assembly authorization, completed-record acceptance, and placement authorization remain distinct decisions. The disclosed inline citation destinations remain unresolved. The trials do not establish that exports are always more complete than the interface or that one successful preview certifies other applications.
+The proto-music companion `RESPONSE ALTERNATIVES - PROTO-MUSIC - 2026-10-20.md` was accepted and placed on October 28, 2026, following separate preparation acceptance, assembly authorization and completed-record acceptance. Its disclosed inline citation destinations remain unresolved. See the [canonical case summary and final decision references](GC_GUIDELINES.md#source-preservation-and-verified-markdown-preparation). Earlier pending labels remain historical evidence; they do not reopen the accepted record. This outcome does not establish universal export or rendering fidelity or authorize another record’s assembly or placement.
 
 These rules apply to supplementary companions only. Official transcript exports retain their raw-byte, exact-filename, unresolved-token rejection, and acceptance rules. Existing preserved records remain immutable. See [Source preservation and verified Markdown preparation](GC_GUIDELINES.md#source-preservation-and-verified-markdown-preparation) for the controlling procedure.
 
@@ -518,7 +493,7 @@ The index package is located at:
 GC TEXT FILES/GC INDEX
 ```
 
-Rebuild the index after adding new session files or after an approved archival reorganization has occurred outside application workflows:
+Under separate applicable SQLite authorization, rebuild the local index when newly accepted session files have been added or authorized index maintenance requires regeneration. This instruction does not authorize moving, renaming, modifying or deleting preserved transcripts or historical archive records:
 
 ```bash
 make index-rebuild
@@ -611,7 +586,7 @@ Pionxzh version `2.32.3` remains the approved fallback candidate, but it and Tam
 
 Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preservation exports. Existing Superpower records and Verifier compatibility remain preserved historical evidence.
 
-Suspend operation if the ChatGPT interface materially changes, a required setting disappears, identity or official distribution fails verification, permissions or disclosures change materially, a new account or payment requirement appears, embedded conversation identity is lost, unexpected cloud, network, format, filename, or remote behavior appears, source state is uncertain, or a mandatory review gate fails. A routine change in the current official version number alone is not a suspension trigger. Leave all staged and archived files unchanged and request owner direction.
+Apply the canonical failure and suspension rules. A missing, renamed, relocated or combined control requires review of its substantive effect. A clear equivalent may be used within the authorized operation; stop the affected operation if material uncertainty remains or preservation requirements cannot be met. Suspend for material ChatGPT-interface, permission or disclosure changes; identity or official-distribution failure; new account or payment requirements; lost or uncertain source identity; unexpected cloud, network, output, filename or remote-conversion behavior; or mandatory review failure. A routine official version-number change alone does not require suspension. Preserve staged and archived files unchanged, keep unresolved output outside `GC TEXT FILES`, document the trigger additively and obtain owner direction. Do not activate a fallback automatically.
 
 ## 12. Using GC NLP
 
@@ -713,12 +688,11 @@ Use this checklist after major documentation or application changes:
 6. Check for incorrect variants of `GC SUPPLEMENTARY MATERIALS`.
 7. Confirm active Verifier references use `gc_verifier.py`.
 8. Remove disposable files such as `.DS_Store` or `__pycache__` when appropriate.
-9. Preserve existing tracked historical material under `GC ARCHIVE` unchanged; corrections use additive records under the governing archival policy.
-10. Treat tracked `GC ARCHIVE` files as append-only preservation records; add new evidence instead of revising existing files.
-11. Confirm that no noncanonical top-level `GC ` project workspace is staged or tracked at its active path.
-12. Confirm that every new project-folder accession is under the correct `GC ARCHIVE/GC YYYY` year, contains no ineligible artifacts or symbolic links, and has no exact or case-only collision.
-13. Run `make git-check` before committing repository changes.
-14. After substantive Git recovery or safeguard changes, run the network `make recovery-test` only under explicit applicable authorization and its documented prerequisites; confirm that its program-created temporary clone was removed. Without that authority, report the network test as pending rather than performing it.
+9. Preserve existing tracked historical material under `GC ARCHIVE` as append-only evidence; corrections use additive records rather than revisions.
+10. Confirm that no noncanonical top-level `GC ` project workspace is staged or tracked at its active path.
+11. Confirm that every new project-folder accession is under the correct `GC ARCHIVE/GC YYYY` year, contains no ineligible artifacts or symbolic links, and has no exact or case-only collision.
+12. Run `make git-check` before committing repository changes.
+13. After substantive Git recovery or safeguard changes, run the network `make recovery-test` only under explicit applicable authorization and its documented prerequisites; confirm that its program-created temporary clone was removed. Without that authority, report the network test as pending rather than performing it.
 
 The root Makefile provides an aggregate project check, whose dependencies must fit the authorized scope:
 

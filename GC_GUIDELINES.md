@@ -24,7 +24,7 @@ The Grand Chronology will follow a framework that outlines the entirety of the p
 
 ## DIRECTORIES
 
-There will be multiple directories, each devoted to a particular topic. These folders will contain the `.md` files that make up the current Grand Chronology archive, as well as a spreadsheet listing each conversation’s title, date, ISO 8601 timestamp (serving as a unique identifier), the auto-generated title of the ChatGPT conversation, Conversation ID when applicable, and the file name. As of July 4, 2026, active human-facing spreadsheet indexes should use Microsoft Excel `.xlsx`; legacy Apple Numbers `.numbers` files are preservation originals or historical migration sources rather than the active spreadsheet format. Preserved legacy `.txt` session files remain part of the historical archive. Directories will be grouped based on topic, theme, era, or geographic location.
+There will be multiple directories, each devoted to a particular topic. These folders will contain the `.md` files that make up the current Grand Chronology archive, as well as a spreadsheet listing each conversation’s title, date, ISO 8601 timestamp as an archival time reference, the auto-generated title of the ChatGPT conversation, Conversation ID when applicable, and the file name. As of July 4, 2026, active human-facing spreadsheet indexes should use Microsoft Excel `.xlsx`; legacy Apple Numbers `.numbers` files are preservation originals or historical migration sources rather than the active spreadsheet format. Preserved legacy `.txt` session files remain part of the historical archive. Directories will be grouped based on topic, theme, era, or geographic location.
 
 Topic-only placeholder rows may be retained only in spreadsheet indexes for the project's current default ChatGPT model generation. The current default ChatGPT model generation is the current model-generation tree identified in `AGENTS.md`. Every placeholder row must contain a nonempty Topic field. Spreadsheet indexes for previous ChatGPT model generations must contain only completed session records and must not retain unused placeholder rows. Rows without a Topic field must not be retained as placeholders in any model generation.
 
@@ -84,7 +84,7 @@ For an authorized new record, copy the appropriate blank template into a separat
 
 John Blattner copies and pastes the complete responses directly from ChatGPT. Codex may prepare identification fields and blank response sections when authorized, but must not substitute text reconstructed or extracted from audit evidence, account exports, or another transcript for this owner-performed copying without explicit authorization. Keep an unfinished working record outside the preserved-record category directories. Owner completion and acceptance precede final placement and immutable-file protection; creating a draft does not establish acceptance.
 
-The accepted default for these Markdown records is **ChatGPT Copy response followed by ordinary Paste (`Command-V`) in Visual Studio Code’s Markdown source editor**. Markdown structure is represented by literal text, such as heading markers, link destinations, table separators, and mathematics delimiters. A plain-text destination avoids importing rich-text appearance, but cannot recover information absent from the copied text. A `.md` filename alone does not establish that the editor is using source mode.
+Adopted October 27, 2026, the accepted default for these Markdown records is **ChatGPT Copy response followed by ordinary Paste (`Command-V`) in Visual Studio Code’s Markdown source editor**. Markdown structure is represented by literal text, such as heading markers, link destinations, table separators, and mathematics delimiters. A plain-text destination avoids importing rich-text appearance, but cannot recover information absent from the copied text. A `.md` filename alone does not establish that the editor is using source mode.
 
 **Paste and Match Style** (commonly `Option-Shift-Command-V` on macOS) adapts pasted material to surrounding styles. It is not the default preservation method and does not guarantee faithful Markdown conversion. In a plain-text destination the two commands may produce identical text; in a rich-text or visual editor their treatment of links and structure depends on the application and clipboard content. Use Paste and Match Style only when inspection confirms that it preserves the complete response content and structure. Do not select a method merely because its visual appearance is cleaner.
 
@@ -92,11 +92,9 @@ Before acceptance, compare the complete pasted response with ChatGPT, including 
 
 Before copying an alternative response, verify the conversation UUID, exact question, and response identity against the preserved transcript and available accepted evidence. If the interface offers See versions, inspect the existing versions; a displayed version number alone does not establish chronological order or inclusion in the preserved transcript. Use the response-specific Copy control only when it is actually available for the identified response. Do not confuse Copy message for the user question with copying the assistant answer. If the versions view offers no response-copy control, stop and establish a separately tested copying procedure or an explicitly authorized source-retrieval fallback with the owner; do not assume that the main conversation’s Copy button copies the version displayed in a separate view. Do not regenerate, retry, edit the prompt, or create a new branch merely to obtain a copy. Viewing versions is not a preference vote or record acceptance.
 
-The owner-accepted preparation method, adopted October 27, 2026, is **ChatGPT Copy response → ordinary Paste (`Command-V`) in Visual Studio Code**. Open the working `.md` file in the text editor, paste the complete response into its designated section, inspect the source, and use **Markdown: Open Preview to the Side** for comparison with ChatGPT. John Blattner performs the copying and pasting. Acceptance of this preparation method does not accept an individual record or waive complete source comparison and explicit resolution of discrepancies before placement.
+The [VS Code comparison](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/VS CODE PASTE COMPARISON/RESULTS.md>) and [TextEdit comparison](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/TEXTEDIT PASTE COMPARISON - 2026-10-27/RESULTS.md>) found no additional source information from the alternative paste commands in the tested response. Neither sample was accepted as a completed companion, and these results do not certify other responses, clipboard contents, applications or versions. The [October 27 workflow acceptance](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/PASTE WORKFLOW ACCEPTANCE - 2026-10-27.md>) adopted the preparation method subject to complete comparison and resolution of discrepancies.
 
-The proto-music tests found identical text from ordinary Paste and the named Paste as Text command in VS Code. In TextEdit, ordinary Paste and Paste and Match Style also produced identical text and stored formatting, apart from saved window dimensions; their extracted text matched the VS Code Copy-response samples. Paste and Match Style added no source information, and RTF did not restore rendered tables, mathematics, or rich-text hyperlinks. The Copy-response samples retained Markdown structure and the final DOI URL but had recorded citation, emphasis, and mathematical-formatting deficiencies. Selecting displayed text for the VS Code tests lost additional structure and all URL destinations. These findings are specific to the tested response and do not certify other clipboard content, applications, or versions. Neither test sample was accepted as a completed companion record.
-
-Invoke alternate commands by name when shortcuts are ambiguous: in the VS Code test, `Shift-Command-V` opened Markdown Preview even though the palette displayed that shortcut beside Paste as Text. Inspect actual results for paste transformations, formatting extensions, and automatic substitutions. This procedure does not authorize application-setting changes or source-conversation operation.
+Invoke commands by name when shortcuts are ambiguous. Inspect actual results for paste transformations, formatting extensions and automatic substitutions. This guidance does not authorize application-setting changes or source-conversation operation.
 
 This owner-accepted preparation method is supported by the recorded comparison tests, not a general certification of clipboard fidelity. The macOS distinction is documented in [Apple's copy-and-paste guidance](https://support.apple.com/en-ie/102553); [TextEdit settings](https://support.apple.com/guide/textedit/change-textedit-settings-txted1063/mac) distinguish plain and rich text and identify automatic text substitutions. No browser or editor operation is authorized by this guidance alone.
 
@@ -115,7 +113,7 @@ For an authorized derivative:
 5. Preserve unresolved references visibly and disclose the limitation in a clearly labeled editorial note outside the reproduced response. Do not infer an inline citation destination from a separate bibliography or final link. A visible label does not prove a URL. An unresolved citation may be retained in a supplementary companion only under explicit owner acceptance of that limitation and its disclosure; this does not establish complete citation recovery. Missing substantive content or uncertain response identity remains a stop condition.
 6. Distinguish acceptance of the preparation source, disclosure, and review copy from completion of the companion record, authorized incorporation into its draft, final placement and protection, and formal archival accession. Apply any owner instruction to leave a companion draft unchanged until further authorization.
 
-For the examined proto-music case, the owner accepted both export-derived response review copies and their citation disclosures, adopted this preparation approach, separately authorized assembly, and subsequently accepted the completed companion and authorized its placement on October 28, 2026. The companion was placed in the GPT-6 GC RESPONSE ALTERNATIVES directory with its exact filename and bytes preserved. Its disclosed inline citation destinations remain unresolved. Approval of a preparation source or review copy alone does not authorize assembly or placement; those steps require their applicable owner authority. Supporting trial records preserve their historical status statements unchanged, with subsequent decisions recorded additively.
+On October 28, 2026, John Blattner separately accepted both proto-music response preparations and citation disclosures, authorized assembly, accepted the completed companion and authorized placement. `RESPONSE ALTERNATIVES - PROTO-MUSIC - 2026-10-20.md` is an accepted immutable companion in the GPT-6 GC RESPONSE ALTERNATIVES directory, placed with its exact filename and bytes preserved; its disclosed inline citation destinations remain unresolved. The [acceptance and placement record](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/COMPANION ACCEPTANCE AND PLACEMENT - 2026-10-28.md>) establishes its status despite retained preparation-stage wording. The [closeout clarification](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/CLOSEOUT CLARIFICATION AND GUIDANCE UPDATE - 2026-10-28.md>) and [owner acceptance](<GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/OWNER ACCEPTANCE - 2026-10-28.md>) resolve earlier pending project-status statements without revising historical evidence. This case does not establish universal export superiority, citation recovery or renderer fidelity. Approval of a preparation source or review copy does not authorize assembly or placement for another record; those steps require applicable owner authority.
 
 These provisions apply only to supplementary response companion preparation. They do not amend the official transcript export workflow, its raw-byte and exact-filename requirements, its rejection of unresolved internal reference tokens, or the immutability of existing transcripts and accepted companions. They do not authorize retrospective conversion, template restructuring, source-conversation changes, application changes, workbook or SQLite work, Git operations, or archival accession.
 
@@ -185,7 +183,7 @@ The initial query retains “What is” despite grammatical conventions around p
 
 The fixed template includes a total of 35 prompts: 33 questions, an outline, and a timestamp.
 
-Chats will conclude with a timestamp in a specific format that preserves metadata about the ChatGPT session for future reference. This metadata includes the auto-generated chat title, the full canonical ChatGPT conversation UUID, an optional custom title or name for the conversation, an optional user name, the AI chatbot and model in use, the developer behind the AI assistant, and multiple live timestamps that serve as archival reference points and unique identifiers.
+Chats will conclude with a timestamp in a specific format that preserves metadata about the ChatGPT session for future reference. This metadata includes the auto-generated chat title, the full canonical ChatGPT conversation UUID, an optional custom title or name for the conversation, a required actual user name, the AI chatbot and model in use, the developer behind the AI assistant, and multiple timestamp representations of the same instant. A timestamp at second precision is not guaranteed to distinguish two sessions; retain the applicable conversation identity and exact filename and perform the required collision checks.
 
 ## UNIVERSAL APPLICATION OF THE GRAND CHRONOLOGY TEMPLATE
 
@@ -302,6 +300,8 @@ CONNECTOR SEARCH: OFF or ON
 TIMESTAMP: [Full textual representation of the day of the week, Full textual representation of a month Day of the month with an English ordinal suffix, A four-digit representation of a year at Time in 24-hour format with leading zeros, local time zone abbreviation, and UTC offset] - RFC 2822: [RFC 2822 formatted local date-time with numeric UTC offset] - ISO 8601: [ISO 8601 Extended Format converted to UTC (Zulu) Time at second-level precision] - UNIX TIMESTAMP: [Seconds since the Unix Epoch] - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
 ```
 
+Owner clarification, October 30, 2026: Prompt #35 requires the `USER` field and an actual user name. This clarification applies to newly prepared sessions; it does not authorize retrofitting preserved records or changing application behavior.
+
 For standard ChatGPT sessions, `AI-GENERATED TITLE` is required, must contain a non-placeholder value, and must enclose that value in quotation marks. `CONVERSATION ID` is also required for current and future ChatGPT sessions. It must appear immediately after `AI-GENERATED TITLE` and contain the exact full canonical lowercase, hyphenated ChatGPT conversation UUID. The identifier must be transcribed from the session; it must not be retrieved, inferred, generated, normalized, reconstructed, or fabricated by the Runner or another project application.
 
 An approved local Ollama session replaces the `AI-GENERATED TITLE` line with the following explicit profile line immediately after the bracketed topic:
@@ -405,13 +405,9 @@ CONNECTOR SEARCH: OFF
 TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
 ```
 
-GPT-6 became the active routine-workflow generation on October 8, 2026, under the owner-invoked activation authorization, with accepted Runner 3.3.0 and private Draft Runner 0.10.0-personal. John Blattner accepted both source interfaces on October 8, 2026. Runner 3.3.0 was subsequently built, packaged, installed at `/Applications/Grand Chronology Runner.app`, and verified; all 36 tests passed against its installed embedded code using synthetic state. The DMG and installed application passed strict ad-hoc signature verification; the application is not notarized. Draft Runner remains an unpackaged script. John Blattner inspected the installed Runner and updated Draft Runner, confirmed that their interfaces and saved settings appeared correct, and explicitly accepted the completed result for GPT-6 activation on October 8, 2026. The active generation tree is `GC TEXT FILES/GC GPT-6`, containing the eleven previously transitioned workbooks. GPT-5.6 closeout remains accepted and closed; retaining GPT-5.6 Sol as a selectable model does not reopen that cohort. No new-session, exporter, workbook, SQLite, Git, or archival-accession authority follows from this activation.
+The example above illustrates the current schema; its values are illustrative, not a preserved historical transcript or a declaration of product defaults.
 
-Historical release record: the owner-authorized Runner `3.2.0` source revision (October 1, 2026) uses the supplied October 1 settings screenshots and the approved design. Source validation is complete, and John Blattner accepted the source interface, including the completed-button color, on October 1, 2026. The source phase is complete. Under separate authorization, the 3.2.0 application and DMG were built and validated across October 1–2, 2026. Runner 3.2.0 was installed from the verified DMG on October 2, 2026; installed version, complete file contents, and strict signature verification passed. The application was not launched during installation. On October 2, 2026, John Blattner confirmed that the installed application displays his saved settings and updated interface correctly, completing owner acceptance. The DMG application also passes strict signature verification. The repository build copy retains the documented macOS metadata-related signature limitation. The previously accepted 3.1.0 application was built on September 26 and installed on September 27, 2026.
-
-The completed revision folder was moved and verified on October 2, 2026, at [GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01](</Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01>). Its contents are immutable historical evidence; continuing Runner maintenance remains in `GC APPS/GC RUNNER`.
-
-Assistant and Developer remain visible in their existing positions as single-option, preselected radio buttons for `ChatGPT` and `OpenAI`. Prompt #35 enforces those identities independently of saved legacy values. The Assistant line retains the selected model in parentheses, matching the separate `MODEL` line. User remains editable. `MODEL` and `THINKING EFFORT` appear after the identity fields and before `SETTINGS`; they describe composer selections. `GENERAL` contains only `LANGUAGE`, which records the app UI language. `PERSONALIZATION` contains these groups, in order:
+For the active ChatGPT form, Assistant and Developer are fixed to ChatGPT and OpenAI independently of saved legacy values. The Assistant line includes the selected model in parentheses and agrees with `MODEL`; User remains editable and must record an actual user name. `MODEL` and `THINKING EFFORT` record composer selections after the identity fields and before `SETTINGS`. `GENERAL` contains only `LANGUAGE`, recording the app UI language. `PERSONALIZATION` contains these groups, in order:
 
 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
 2. `WRITING`: `REFERENCE MY WRITING STYLE`.
@@ -419,19 +415,17 @@ Assistant and Developer remain visible in their existing positions as single-opt
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
 
-Runner 3.3.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Record actual session settings. Owner-selected application presets are not universal ChatGPT defaults and do not establish the settings of a particular session. Presets apply only to fresh state, missing fields and deliberate Hard reset; existing supported selections remain unchanged, and screenshot custom instructions and profile text are not imported as defaults.
 
-Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported and is visible in the October 8 evidence. The approved October 8 presets apply only to fresh state, Hard reset, and missing fields; existing supported selections remain unchanged. Screenshot custom instructions and profile text are not imported as defaults.
+The revised order and `LAYOUT AND VISUALS` field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal following the October 8, 2026 revision. Earlier session records remain unchanged. Omitted controls must not be recorded as `OFF`: Higher Intelligence and Canvas are absent from the observed settings; Appearance, Pets, Account, the separate Voice page, Codex custom instructions and reference-photo controls are outside this form's scope. `CHATGPT VOICE` under Additional ChatGPT Settings and `MORE ABOUT YOU` remain included. Memory summary / Manage is an action, not a toggle. The former INTELLIGENCE, ABOUT YOU, RECORD MODE and ADVANCED groupings are retired from the standard form.
 
-The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. The revised order and LAYOUT AND VISUALS field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal; earlier session records remain unchanged. Draft Runner also adopts the fixed identity controls, inactive dictation preservation, and completed-button color introduced in Runner 3.2.0, while retaining its six-prompt profile and fixed Notes.
+Preserve supported selections, unsupported values and inactive compatibility data under the existing [Runner saved-state rules](<GC APPS/GC RUNNER/README.md#saved-state-compatibility>) and [Draft Runner state rules](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md#state>). Reset progress retains settings; Hard reset deliberately clears retained state and restores defaults. Unsupported model, thinking-effort, tone and layout values require an explicit supported choice before copying or completing Prompt #35; no model alias silently becomes a newer model. Exact migration rules, option catalogs, presets and interface conventions remain documented with the applications.
 
-Session-specific values are manually recorded; Assistant and Developer are fixed. Runner 3.3.0 and Draft Runner 0.10.0-personal offer only GPT-5.6 Sol and GPT-6 (preset). Thinking effort offers Instant, Medium, and High (preset). Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Layout and visuals offers Default and Simple (preset). Web search defaults to On; other supported toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
+The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a local-runtime workflow to Runner. Neither application reads or changes ChatGPT settings or accesses an external service. Draft Runner retains its six-prompt profile, fixed Notes and separate state path. The dated September 8 semantic contract remains historical; its successor requires separate authorization.
 
-Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model, thinking-effort, base-style, and layout values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Saved GPT-5.5 and retired Nerdy selections require explicit supported replacements before copying or completing Prompt #35. The new saved field is `layout_visuals`; missing values use `SIMPLE`. Unknown language values remain intact and do not become English.
+GPT-6 became the active routine-workflow generation on October 8, 2026, following John Blattner's final acceptance of Runner 3.3.0 and private Draft Runner 0.10.0-personal. The active tree is `GC TEXT FILES/GC GPT-6`; its eleven transitioned workbooks are already present. GPT-5.6 remains closed. A selectable historical model does not reopen its cohort, and activation does not authorize new sessions, exports, placement, workbook or SQLite work, Git operations, or archival accession.
 
-The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a profile selector or local-runtime workflow to the Runner. The dated semantic-contract release remains unchanged. The September 8 semantic contract's General/Advanced ordering is a historical baseline; a separately authorized successor should incorporate this revision.
-
-The example above illustrates the current schema; its values are illustrative, not a preserved historical transcript or a declaration of product defaults.
+[The October 8 activation closeout](<GC ARCHIVE/GC 2026/GC GPT-6 ACTIVATION - 2026-10-08/CLOSEOUT.md>) records final acceptance and release-validation limitations. [The October 2 closeout](<GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01/CLOSEOUT.md>) records the earlier Runner 3.2.0 outcome. These are historical evidence, not current installation instructions. Current behavior and release details remain in the [Runner documentation](<GC APPS/GC RUNNER/README.md>), [Runner changelog](<GC APPS/GC RUNNER/CHANGELOG.md>) and [Draft Runner documentation](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>).
 
 This first session about the Big Bang will serve as the initial entry in the Grand Chronology, acting as the foundation of the entire project by marking the origin of the universe. This will be followed by entries on the Planck Epoch, Grand Unification Epoch, Inflationary Epoch, Electroweak Epoch, Quark Epoch, and so on.
 
@@ -503,38 +497,6 @@ Routine preservation uses ordinary human-readable validation rather than a per-e
 
 Distinguish owner attestations from Codex's independent observations. Apply the operator-authority requirements below.
 
-### August 25, 2026, six-source workflow — completed
-
-Status: `COMPLETE — CLOSED AUGUST 27, 2026; NO CONTINUING OPERATIONAL AUTHORITY`.
-
-Authorization `GC-MZ610-OWNER-OPERATED-PRESERVATION-WORKFLOW-AUTHORIZATION-2026-08-25-01` completed all six exports, John Blattner's direct source comparisons and placements, and Codex's read-only transcript and workbook confirmations. The preserved sources, in completed workflow order, are:
-
-| Source | Conversation ID | Preserved classification and counts |
-|---|---|---|
-| Battle of Cowpens Overview | `6a80b9de-d564-83ea-9c2a-c638c52aeea4` | Draft; 7 user prompts / 7 assistant responses |
-| Battle of Guilford Court House | `6a80bd28-9cac-83ea-898d-4aaa9ff42b15` | Draft; 6 / 6 |
-| Battle of the Chesapeake | `6a80c107-7f44-83ea-889e-19c8ab05f1f1` | Draft; 6 / 6 |
-| Siege of Yorktown | `6a80c4c6-f560-83ea-acb4-3f9987bf5493` | Draft; 6 / 6 |
-| Musilanguage Explanation | `6a808e29-ea7c-83ea-9ef6-c5e925634792` | Protocol-conforming official music session; 35 / 35 |
-| Proto-music Explanation | `6a830f9d-d004-83ea-826b-381a92cd02dd` | Protocol-conforming official music session; 35 / 35 |
-
-The four drafts are preserved in `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS`; the two music sessions are preserved in `GC TEXT FILES/GC GPT-5.6/GC MUSIC`. Their raw Markdown and exact exporter-emitted filenames are immutable. The confirmed workbook records are rows 14–17 of `GC DRAFTS.xlsx`, sheet `Sheet 1 - GRAND CHRONOLOGY - DR`, and rows 4–5 of `GC MUSIC.xlsx`, sheet `Sheet 1 - GRAND CHRONOLOGY - MU`, in their respective directories. These are completed records, not placeholders.
-
-The archived workflow decision is `GC ARCHIVE/GC 2026/GC MARK ZHAO OWNER-OPERATED STAGING PRESERVATION WORKFLOW DECISION - 2026-08-25.md`. The staging closure and source-specific disposition below remain binding; this completed authorization cannot be resumed.
-
-### Completed four-record GPT-5.6 transition
-
-The exact four-record, manifest-bound exception to ordinary transcript immutability completed on August 2, 2026, under Authorization ID `GC-GPT56-MZ681-CONSOLIDATED-COMPLETION-2026-08-02-PHASE4D`. Its central evidence is `GC ARCHIVE/GC 2026/GC GPT-5.6 MARK ZHAO TRANSITION EVENT MANIFEST - 2026-08-02.json`, and its consolidated transition commit is `bf24be85734c7bfa437348d6609c83e95f35ef6b`. The exception is closed, must not be reused or expanded, and does not authorize replacement of any other transcript or any future exporter, workbook, placement, or SQLite operation. Ordinary transcript immutability remains controlling.
-
-| Order | Replaced Superpower source path | Conversation ID | Superpower archive path | Active Mark successor directory | Classification |
-|---:|---|---|---|---|---|
-| 1 | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/2026-7-11 15-15-47-Big_Bang_Explanation.md` | `6a529656-9908-83ea-9cc3-b15ee3efdb05` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC COSMOLOGY/2026-7-11 15-15-47-Big_Bang_Explanation.md` | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY` | Official |
-| 2 | `GC TEXT FILES/GC GPT-5.6/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md` | `6a5ae2cb-6884-83ea-963a-30f9786df86b` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC MUSIC/2026-7-17 22-20-4-Musical_Protolanguage_Theory.md` | `GC TEXT FILES/GC GPT-5.6/GC MUSIC` | Official |
-| 3 | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY/2026-7-16 14-53-4-Planck_Epoch_Explanation.md` | `6a592882-c6d4-83ea-8f4e-9676cbe94212` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC COSMOLOGY/2026-7-16 14-53-4-Planck_Epoch_Explanation.md` | `GC TEXT FILES/GC GPT-5.6/GC COSMOLOGY` | Official |
-| 4 | `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md` | `6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908` | `GC ARCHIVE/GC 2026/GC GPT-5.6 SUPERPOWER CHATGPT ORIGINALS/GC SUPPLEMENTARY MATERIALS/GC DRAFTS/2026-7-19 13-48-28-Battles_of_Lexington_and_Concord.md` | `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS` | Draft |
-
-The exceptional Git validator remains fail-closed and is reserved for auditing the completed transition. It consumed the separately authorized central four-entry manifest and proved the exact base revision and `main` target, owner authorization, the listed source and destination relationships, byte counts and SHA-256 values, byte-identical archived originals, exact workflow-emitted Mark filenames, source conversation and branch identity, the owner-authored changes to the four fixed pre-existing filename cells, completed direct fidelity review, one consolidated four-entry transition commit, complete events, and a valid local SQLite catalog. John Blattner performed the four filename edits in one manual Excel session using ordinary Excel saves; Codex validated but did not author any workbook change. Validation compares workbook semantics rather than raw ZIP packaging, XML serialization, shared-string indexes, relationship identifiers, or numeric style identifiers. The four filename values were the only permitted logical cell changes. Effective styles, formulas, Notes headers, Notes cells, Notes values, schemas, sheet identities and structure, relationships, and all unrelated logical workbook content remained unchanged; no Notes field was added. Whole-file before and after workbook SHA-256 values remain manifest evidence but need not match. SQLite acceptance depended on `PRAGMA integrity_check`, an active-session population of exactly 432, and complete path/checksum agreement with the source transcripts rather than a whole-file database SHA-256. Any collision, unlisted or escaping path, symlink, case-only ambiguity, mode-only change, checksum mismatch, unrelated change, incomplete event, semantic workbook discrepancy, SQLite disagreement, additional transition commit, or missing proof fails an audit. Ordinary immutability remains controlling for every current and future transcript operation.
-
 ### Exporter identity and rolling-current version boundary
 
 For any later authorized operation:
@@ -553,7 +515,7 @@ Use a dedicated local, nonsynchronized Grand Chronology Chrome profile containin
 
 The browser must ask where each download should be saved. The exact staging root must be separately approved before first operational use and must be an ordinary local directory, not a symbolic link, outside the repository and `GC TEXT FILES`, and not synchronized to a cloud service.
 
-John Blattner's current export-staging folder is `/Users/john-blattner/GC EXPORT STAGER`. Its role in review, accepted transcript placement, and subsequent Excel workbook updates is described in [Current export-staging folder](USER_GUIDE.md#current-export-staging-folder). Identifying this folder grants no authority for an export, placement, workbook update, or other operational step; the existing authorization and preservation requirements remain controlling.
+John Blattner's current export-staging folder is `/Users/john-blattner/GC EXPORT STAGER`. This ordinary holding folder is distinct from the [archived OpenAI Export Stager application](#archived-openai-export-stager); its name does not identify a program. Its role in review, accepted transcript placement, and subsequent Excel workbook updates is described in [Current export-staging folder](USER_GUIDE.md#current-export-staging-folder). Identifying this folder grants no authority for an export, placement, workbook update, or other operational step; the existing authorization and preservation requirements remain controlling.
 
 ### Browser-operator and Computer Use boundary
 
@@ -650,6 +612,12 @@ For every export:
 
 Any anomaly or reviewer uncertainty requires expanded review of every paragraph and complex element in the affected response. The Grand Chronology Verifier remains entirely optional and advisory; it is not required and does not prove visible-content completeness or official status.
 
+### Visible Worked content and hidden-content boundary
+
+Owner clarification, October 30, 2026: visible content in ChatGPT's expandable **Worked** sections is acceptable in Grand Chronology exports. Inclusion of that visible source content, including its appearance as ordinary response prose in the assessed export, is not by itself hidden-reasoning exposure or a reason to reject the export. The [October 16 exporter assessment closeout](<GC ARCHIVE/GC 2026/GC CHATGPT EXPORTER ISSUES - 2026-10-10/ChatGPT Exporter Official Closeout Report - 2026-10-16.md>) records the underlying owner acceptance and the tested 6.13.1 attribution limitation.
+
+Keep the Thought Process setting **Off**. Hidden system, tool, reasoning, analysis or other hidden-process material remains prohibited. Confirm content against the visible source during the required review; unresolved uncertainty about source visibility or identity remains a stop condition. This clarification does not certify exporter fidelity, waive comparison or citation requirements, accept earlier defective artifacts, authorize manual repair, or change raw-byte and exact-filename preservation. The current official-release policy remains controlling; 6.13.1 identifies the historical assessed improvement, not a version pin.
+
 ### Failure, repeat, fallback, and suspension rules
 
 Keep every failed, questionable, incomplete, or unresolved exporter output outside `GC TEXT FILES`. Do not correct raw output in place, update a spreadsheet or SQLite index for it, overwrite it with a repeat, or use it to replace an existing transcript.
@@ -662,6 +630,42 @@ Superpower ChatGPT version `8.3.0` must not be used for Grand Chronology preserv
 
 Suspend Mark Zhao operation after a material ChatGPT-interface change, permission or disclosure change, identity or official-distribution mismatch, new account or payment requirement, unexpected cloud, network, output, filename, or remote-conversion behavior, source uncertainty, or mandatory review failure. A routine version-number change alone is not a suspension trigger. Leave staged and archived files unchanged, keep unresolved output outside transcript folders, document the trigger additively, and do not activate a fallback automatically.
 
+### August 25, 2026, six-source workflow — completed
+
+Status: `COMPLETE — CLOSED AUGUST 27, 2026; NO CONTINUING OPERATIONAL AUTHORITY`.
+
+Authorization `GC-MZ610-OWNER-OPERATED-PRESERVATION-WORKFLOW-AUTHORIZATION-2026-08-25-01` completed all six exports, John Blattner's direct source comparisons and placements, and Codex's read-only transcript and workbook confirmations. The preserved sources, in completed workflow order, are:
+
+| Source | Conversation ID | Preserved classification and counts |
+|---|---|---|
+| Battle of Cowpens Overview | `6a80b9de-d564-83ea-9c2a-c638c52aeea4` | Draft; 7 user prompts / 7 assistant responses |
+| Battle of Guilford Court House | `6a80bd28-9cac-83ea-898d-4aaa9ff42b15` | Draft; 6 / 6 |
+| Battle of the Chesapeake | `6a80c107-7f44-83ea-889e-19c8ab05f1f1` | Draft; 6 / 6 |
+| Siege of Yorktown | `6a80c4c6-f560-83ea-acb4-3f9987bf5493` | Draft; 6 / 6 |
+| Musilanguage Explanation | `6a808e29-ea7c-83ea-9ef6-c5e925634792` | Protocol-conforming official music session; 35 / 35 |
+| Proto-music Explanation | `6a830f9d-d004-83ea-826b-381a92cd02dd` | Protocol-conforming official music session; 35 / 35 |
+
+The four drafts are preserved in `GC TEXT FILES/GC GPT-5.6/GC SUPPLEMENTARY MATERIALS/GC DRAFTS`; the two music sessions are preserved in `GC TEXT FILES/GC GPT-5.6/GC MUSIC`. Their raw Markdown and exact exporter-emitted filenames are immutable. The confirmed workbook records are rows 14–17 of `GC DRAFTS.xlsx`, sheet `Sheet 1 - GRAND CHRONOLOGY - DR`, and rows 4–5 of `GC MUSIC.xlsx`, sheet `Sheet 1 - GRAND CHRONOLOGY - MU`, in their respective directories. These are completed records, not placeholders.
+
+The archived workflow decision is `GC ARCHIVE/GC 2026/GC MARK ZHAO OWNER-OPERATED STAGING PRESERVATION WORKFLOW DECISION - 2026-08-25.md`. The staging closure and source-specific disposition below remain binding; this completed authorization cannot be resumed. The original authorization records the bounded workflow, not new operational authority. Its generalized operator exclusivity was subsequently withdrawn by the [August 30 operator-policy decision](<GC ARCHIVE/GC 2026/GC STOP-009 OPERATIONAL RESTRICTIONS WITHDRAWAL OWNER DECISION - 2026-08-30.md>); that decision did not revive the completed workflow or withdraw Cowpens’s source-specific restrictions.
+
+### Completed four-record GPT-5.6 transition
+
+The exact four-record, manifest-bound exception to ordinary transcript immutability completed on August 2, 2026, under Authorization ID `GC-GPT56-MZ681-CONSOLIDATED-COMPLETION-2026-08-02-PHASE4D`. Its central evidence is `GC ARCHIVE/GC 2026/GC GPT-5.6 MARK ZHAO TRANSITION EVENT MANIFEST - 2026-08-02.json`, and its consolidated transition commit is `bf24be85734c7bfa437348d6609c83e95f35ef6b`. The exception is closed, must not be reused or expanded, and does not authorize replacement of any other transcript or any future exporter, workbook, placement, or SQLite operation. Ordinary transcript immutability remains controlling.
+
+The [central four-entry manifest](<GC ARCHIVE/GC 2026/GC GPT-5.6 MARK ZHAO TRANSITION EVENT MANIFEST - 2026-08-02.json>) records exact original, preserved-original and Mark-successor paths, source identities and evidence for these four records:
+
+| Source | Conversation ID | Classification |
+|---|---|---|
+| Big Bang | `6a529656-9908-83ea-9cc3-b15ee3efdb05` | Official |
+| Musical Protolanguage | `6a5ae2cb-6884-83ea-963a-30f9786df86b` | Official |
+| Planck Epoch | `6a592882-c6d4-83ea-8f4e-9676cbe94212` | Official |
+| Battles of Lexington and Concord | `6a5d0dd7-9a68-83ea-bf7b-c03aeffb1908` | Draft |
+
+Preserve all records unchanged. The manifest's historical authorization fields grant no future operational authority. The audit conditions below describe this completed exception, not routine preservation requirements; its historical 432-session acceptance threshold is not a current database target.
+
+The exceptional Git validator remains fail-closed and is reserved for auditing the completed transition. It consumed the separately authorized central four-entry manifest and proved the exact base revision and `main` target, owner authorization, the listed source and destination relationships, byte counts and SHA-256 values, byte-identical archived originals, exact workflow-emitted Mark filenames, source conversation and branch identity, the owner-authored changes to the four fixed pre-existing filename cells, completed direct fidelity review, one consolidated four-entry transition commit, complete events, and a valid local SQLite catalog. John Blattner performed the four filename edits in one manual Excel session using ordinary Excel saves; Codex validated but did not author any workbook change. Validation compares workbook semantics rather than raw ZIP packaging, XML serialization, shared-string indexes, relationship identifiers, or numeric style identifiers. The four filename values were the only permitted logical cell changes. Effective styles, formulas, Notes headers, Notes cells, Notes values, schemas, sheet identities and structure, relationships, and all unrelated logical workbook content remained unchanged; no Notes field was added. Whole-file before and after workbook SHA-256 values remain manifest evidence but need not match. SQLite acceptance depended on `PRAGMA integrity_check`, an active-session population of exactly 432, and complete path/checksum agreement with the source transcripts rather than a whole-file database SHA-256. Any collision, unlisted or escaping path, symlink, case-only ambiguity, mode-only change, checksum mismatch, unrelated change, incomplete event, semantic workbook discrepancy, SQLite disagreement, additional transition commit, or missing proof fails an audit. Ordinary immutability remains controlling for every current and future transcript operation.
+
 ### Completed staging-root archival movement
 
 The former staging root is preserved at `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC MARK ZHAO PRODUCTION STAGING` as immutable historical evidence, not an active staging directory. Its contents, filenames, and relative structure remain unchanged; directory modification times changed during relocation and were not restored. The retired root `PLANS.md` is preserved at `GC ARCHIVE/GC 2026/GC MARK ZHAO 6.10.0 REGRESSION AND SOURCE-QUALIFICATION ROADMAP - 2026-08-25.md`; no replacement root roadmap was created.
@@ -670,22 +674,15 @@ The former external location `/Users/john-blattner/GC MARK ZHAO PRODUCTION STAGI
 
 ### Preserved source-specific disposition
 
-`Battle of Cowpens Overview` is the 7/7 GPT-5.6 draft identified in the completed six-source table. Preserve its conversation without further modification and retain its accepted transcript in the originally intended `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` slot. It is not a canonical six-prompt exemplar, an official 35-prompt session, or an exporter failure.
+`Battle of Cowpens Overview` (`6a80b9de-d564-83ea-9c2a-c638c52aeea4`) is the 7/7 GPT-5.6 draft identified in the completed six-source table. Preserve its conversation without further modification and retain its accepted transcript in the originally intended `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` slot. It is not a canonical six-prompt exemplar, an official 35-prompt session, or an exporter failure.
 
-Its workbook entry and complete approved note are confirmed. Preserve the note's original Prompt #35 wording, chronological account, separately identified timestamps at supported precision, and paragraph structure. The archival note supplement and original disposition record remain unchanged; completed note work grants no authority to revise those records or the preserved transcript.
+Its workbook entry and complete approved note are confirmed. Preserve the note's original Prompt #35 wording, chronological account, separately identified timestamps at supported precision, and paragraph structure. The [archival note supplement](<GC ARCHIVE/GC 2026/GC COWPENS DRAFT WORKBOOK NOTE SUPPLEMENT TO STOP-009 - 2026-08-25.md>) and original disposition record remain unchanged; completed note work grants no authority to revise those records or the preserved transcript.
 
 ## ARCHIVED OPENAI EXPORT STAGER
 
-Effective July 28, 2026, active development and operational use of Grand Chronology OpenAI Export Stager version `1.0.1-phase5` ceased by owner decision.
+Grand Chronology OpenAI Export Stager `1.0.1-phase5` ceased development and operational use by owner decision on July 28, 2026. Its statuses remain `development_status: CEASED` and `operational_status: INACTIVE`. Its unchanged historical snapshot is at `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`.
 
-- `development_status: CEASED`
-- `operational_status: INACTIVE`
-
-The complete application directory is preserved as an unchanged historical snapshot at:
-
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`
-
-The cessation decision does not invalidate or alter the preserved development, testing, validation, adoption, or operational-use records. Those records document the Stager's historical development and bounded use; they do not make the archived program an active Grand Chronology workflow or authorize its execution. The archived Stager is not used for current session export, archival placement, spreadsheet work, or index work.
+Do not execute it as a current workflow. Its preserved development, testing, validation, adoption and operational-use records remain historical evidence; they grant no authority for export, placement, workbook or index work, factual approval, publication or external transmission. See the [cessation report](<GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER CESSATION AND ARCHIVAL RELOCATION REPORT - 2026-07-28.md>) for the historical operation; current exporter and backup policies remain controlling.
 
 ## GRAND CHRONOLOGY APPLICATIONS
 
@@ -709,7 +706,7 @@ Status: historical/reference helper. The active session workflow is handled by t
 
 ### Grand Chronology Runner
 
-Purpose: generate and guide the canonical 35-prompt workflow for official Grand Chronology sessions, including the required prompt sequence and Prompt #35 timestamp/metadata preparation.
+Purpose: generate and guide the canonical 35-prompt workflow for official Grand Chronology sessions, including the required prompt sequence and Prompt #35 timestamp/metadata preparation. See the [current contract and activation references](#official-35-prompt-grand-chronology-template) and component documentation below for accepted behavior and historical release evidence.
 
 Canonical source:
 
@@ -755,19 +752,7 @@ Recommended launch command:
 
 ### Archived Grand Chronology OpenAI Export Stager
 
-Historical purpose: locally inspect an explicitly supplied official OpenAI export ZIP, select exactly one conversation by exact conversation ID across all shards, and create a deterministic technical-fidelity evidence package for later human review.
-
-Status:
-
-- Version: `1.0.1-phase5`
-- Development: `CEASED`
-- Operations: `INACTIVE`
-
-Preserved source and documentation:
-
-- `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`
-
-The archived directory preserves the application source, tests, schemas, release identity, and internal documentation as they existed when development and operational use ceased. It is historical evidence rather than an active application or current export method.
+Historical purpose: local inspection of an explicitly supplied OpenAI export ZIP and preparation of a single-conversation technical-fidelity evidence package. The application is ceased and inactive; see [Archived OpenAI Export Stager](#archived-openai-export-stager) for its preserved location and controlling status.
 
 ### Grand Chronology Verifier
 
@@ -817,18 +802,7 @@ Supporting documentation:
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC NLP/CHANGELOG.md`
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC NLP/USER_GUIDE.md`
 
-Environment setup from repository root:
-
-```bash
-mamba env create -f "GC APPS/GC NLP/environment.yml"
-mamba activate gc-nlp
-```
-
-Recommended command from repository root:
-
-```bash
-python3 "GC APPS/GC NLP/gc_nlp.py"
-```
+For setup and usage, see the [User Guide](USER_GUIDE.md#12-using-gc-nlp) and the component documentation above. GC NLP development remains paused; existing use and routine validation may continue within applicable authority. See [Paused Development](AGENTS.md#paused-development).
 
 ### Grand Chronology MCP Server
 
@@ -845,11 +819,7 @@ Supporting documentation:
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/CHANGELOG.md`
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC MCP SERVER/USER_GUIDE.md`
 
-Recommended command from repository root:
-
-```bash
-python3 "GC APPS/GC MCP SERVER/run_gc_mcp_server.py" --help
-```
+For setup and usage, see the [User Guide](USER_GUIDE.md#13-using-gc-mcp-server) and the component documentation above. The server remains read-only; its use does not authorize changes to archived transcripts.
 
 ### Source-Code Policy
 
