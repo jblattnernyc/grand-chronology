@@ -1,0 +1,64 @@
+{
+  "date": "2026-10-28",
+  "zip_path": "/Users/john-blattner/Documents/AI/OPENAI/CHATGPT/47b972e93ddd3f83555f69b70393662283bc3bbe42bc3f06fc3a84f6ad0c110a-2026-10-25-03-59-46-b8947178714b4f87972c94fc0f264573.zip",
+  "zip_member": "conversations-019.json",
+  "member_sha256": "371e37b129b716ecedbb4d23df2d38b688946fb24b51eb47f24db7ea8a9ba892",
+  "conversation_id": "6ad6e886-e5e4-83ea-90c2-61b7b101350a",
+  "title": "Define proto music",
+  "response_message_id": "1b6374f7-7cd7-490c-b666-d6390cbe1e47",
+  "ancestor_chain_to_question": [
+    {
+      "node": "44e6492e-c2e1-4cf5-a117-663b3d08e1a0",
+      "role": "assistant",
+      "content_type": "reasoning_recap"
+    },
+    {
+      "node": "80824b58-9ae0-49fc-a90a-f42e1030600a",
+      "role": "user",
+      "content_type": "text"
+    }
+  ],
+  "question": "What was the duration of proto-music?",
+  "content_location": "mapping[response_message_id].message.content.parts[0]",
+  "raw_preservation": "Exact decoded response string encoded as UTF-8; no trailing newline added. This is not a byte-for-byte copy of the JSON serialization. Original ZIP retained unchanged.",
+  "response_metadata": {
+    "content_references": [
+      {
+        "type": "hidden"
+      }
+    ],
+    "model_slug": "gpt-6-thinking",
+    "parent_id": "44e6492e-c2e1-4cf5-a117-663b3d08e1a0",
+    "view_state": {}
+  },
+  "outputs": {
+    "01 EXPORTED RESPONSE UNCHANGED.txt": {
+      "bytes": 1758,
+      "sha256": "3a2fe7beb26fbb01459d5d59011151f515c9f464efd9ea65841dafa79f7c19e7"
+    },
+    "02 MARKDOWN COMPARISON.md": {
+      "bytes": 1741,
+      "sha256": "49c4d843a50baf24198906b4d837573a981b7f95dc302955a2bb646fd8610857"
+    },
+    "03 CONVERSION.diff": {
+      "bytes": 1465,
+      "sha256": "42ade9cac9113cd3ede94916a2571df08a0d9f0d51af03de251897b7adf76cb2"
+    },
+    "04 COMPARISON WITH RESTORATION.diff": {
+      "bytes": 2094,
+      "sha256": "5c0f6505c4b316593eaee3392be0e2a07aefbf517a7e35d080687cc077b2f45c"
+    }
+  },
+  "unchanged_files_sha256": {
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/VERSIONS VIEW SELECTION TEST - 2026-10-27.md": "e64450aae7b884138f77bf74b6c57dd2649ba56bef429d0fa063e00d5a48e4b3",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/ALTERNATIVE RESTORATION TRIAL - 2026-10-27.md": "3404182887d431d4b4c1aae53fd112403a0ca5e1ff5e70cb8391186a4c97cf03",
+    "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/RESPONSE ALTERNATIVES - PROTO-MUSIC - 2026-10-20.md": "af02db240b73d7d15176310896c9721a0e9494cb1a1ff3b19de93c1a6f839076"
+  },
+  "validation": {
+    "exact_response_string": true,
+    "reversible_conversions": true,
+    "normalized_restoration_equivalence": true,
+    "protected_files_unchanged": true,
+    "zip_size_mtime_unchanged": true
+  }
+}

@@ -1,0 +1,110 @@
+--- GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC PAIRWISE COMPARISONS/GC PAIRWISE COMPARISON TEMPLATE.md (before)
++++ GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC PAIRWISE COMPARISONS/GC PAIRWISE COMPARISON TEMPLATE.md (after)
+@@ -1,6 +1,6 @@
+ CHATGPT MODEL: [Model]
+ 
+-TOPIC: [Topic]
++TOPIC: [TOPIC]
+ 
+ INTERACTION DATE: [YYYY-MM-DD]
+ 
+@@ -8,9 +8,9 @@
+ 
+ CATEGORY: PAIRWISE COMPARISON
+ 
+-QUESTION NUMBER: [Number]
++QUESTION NUMBER: #_/35
+ 
+-EXACT QUESTION: [Paste the complete question.]
++QUESTION: [Paste the complete question.]
+ 
+ ## PREFERENCE-COMPARISON NOTICE
+ 
+--- GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC ITERATIVE REFINEMENTS/GC ITERATIVE REFINEMENT TEMPLATE.md (before)
++++ GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC ITERATIVE REFINEMENTS/GC ITERATIVE REFINEMENT TEMPLATE.md (after)
+@@ -1,6 +1,6 @@
+ CHATGPT MODEL: [Model]
+ 
+-TOPIC: [Topic]
++TOPIC: [TOPIC]
+ 
+ INTERACTION DATE: [YYYY-MM-DD]
+ 
+@@ -8,9 +8,9 @@
+ 
+ CATEGORY: ITERATIVE REFINEMENT
+ 
+-QUESTION NUMBER: [Number]
++QUESTION NUMBER: #_/35
+ 
+-EXACT QUESTION: [Paste the complete question.]
++QUESTION: [Paste the complete question.]
+ 
+ ## ORIGINAL RESPONSE
+ 
+--- GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC RESPONSE ALTERNATIVES/GC RESPONSE ALTERNATIVES TEMPLATE.md (before)
++++ GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC RESPONSE ALTERNATIVES/GC RESPONSE ALTERNATIVES TEMPLATE.md (after)
+@@ -1,6 +1,6 @@
+ CHATGPT MODEL: [Model]
+ 
+-TOPIC: [Topic]
++TOPIC: [TOPIC]
+ 
+ INTERACTION DATE: [YYYY-MM-DD]
+ 
+@@ -8,9 +8,9 @@
+ 
+ CATEGORY: RESPONSE ALTERNATIVES
+ 
+-QUESTION NUMBER: [Number]
++QUESTION NUMBER: #_/35
+ 
+-EXACT QUESTION: [Paste the complete question.]
++QUESTION: [Paste the complete question.]
+ 
+ No retry was requested. The occurrence was not presented as an explicit pairwise preference comparison.
+ 
+--- GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/RESPONSE ALTERNATIVES - PROTO-MUSIC - 2026-10-20.md (before)
++++ GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/RESPONSE ALTERNATIVES - PROTO-MUSIC - 2026-10-20.md (after)
+@@ -1,6 +1,6 @@
+ CHATGPT MODEL: GPT-6
+ 
+-TOPIC: Proto-music
++TOPIC: PROTO-MUSIC
+ 
+ INTERACTION DATE: 2026-10-20
+ 
+@@ -8,9 +8,9 @@
+ 
+ CATEGORY: RESPONSE ALTERNATIVES
+ 
+-QUESTION NUMBER: 13
++QUESTION NUMBER: #13/35
+ 
+-EXACT QUESTION: What was the duration of proto-music?
++QUESTION: What was the duration of proto-music?
+ 
+ No retry was requested. The occurrence was not presented as an explicit pairwise preference comparison.
+ 
+--- GC_GUIDELINES.md (before)
++++ GC_GUIDELINES.md (after)
+@@ -67,6 +67,8 @@
+ The designations “included in the preserved session transcript” and “not included in the preserved session transcript” describe only the contents of that archival record. They do not establish the availability or deletion of other response versions in ChatGPT. Preliminary plans, progress messages, reasoning recaps, and formatting-only differences are not alternative substantive answers. A technical explanation of the generation trigger is not required to document the owner's observed occurrence. Distinguish owner reports from independently established facts without requiring technical incident metadata or evidence scoring.
+ 
+ Every newly prepared companion record must identify the ChatGPT model, topic, underlying interaction date, category, question number, exact question, and `CONVERSATION ID: [UUID]`, replacing the placeholder with the exact source ChatGPT conversation UUID copied from a verified source identifier. Never infer it from the topic, title, date, or filename; never substitute a response/message ID. If it is unavailable or uncertain, resolve it with John Blattner before finalizing the record. This requirement is prospective and does not authorize retrofitting preserved records.
++
++For all three categories, use an uppercase topic value (`TOPIC: PROTO-MUSIC`), the question-number form `QUESTION NUMBER: #n/35` with the actual canonical question number in place of `n` (for example, `#13/35`), and the label `QUESTION:` followed by the complete question exactly as asked. Blank templates use `TOPIC: [TOPIC]` and `QUESTION NUMBER: #_/35`; replace the placeholders when preparing a record. Uppercasing the topic field does not authorize changing the question or reproduced responses. These identification conventions were owner-directed on October 28, 2026; they apply to maintainable templates and newly prepared working records, not retroactively to preserved records.
+ 
+ Use these filename patterns, with the underlying interaction date in `YYYY-MM-DD` form in both the document and filename, never the preparation date:
+ 
+--- USER_GUIDE.md (before)
++++ USER_GUIDE.md (after)
+@@ -463,7 +463,7 @@
+ 
+ Use the coordinated GPT-6 Markdown templates in the corresponding category directories under `GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS`. These records accompany a session; they do not replace its transcript or count as additional official sessions.
+ 
+-1. Copy the appropriate blank template into a separate working record. Identify the ChatGPT model, topic, interaction date, category, question number, and exact question.
++1. Copy the appropriate blank template into a separate working record. Identify the ChatGPT model, interaction date, and category. Enter the topic in uppercase, such as `TOPIC: PROTO-MUSIC`. Replace `QUESTION NUMBER: #_/35` with the actual question number, such as `QUESTION NUMBER: #13/35`. Use `QUESTION:` for the complete question exactly as asked; do not uppercase or rewrite the question merely because the topic field is uppercase. These conventions apply to all three supplementary response categories and do not authorize retrofitting preserved records.
+ 2. Fill `CONVERSATION ID: [UUID]` with the exact source ChatGPT conversation UUID copied from a verified source identifier. Do not infer it from a title, topic, date, or filename, and do not use a response/message ID. Resolve an unavailable or uncertain identifier with John Blattner before finalizing. This prospective requirement does not authorize changes to preserved records.
+ 3. Paste complete responses faithfully. Pairwise records contain the actual preference-comparison notice, response not chosen, and response chosen. Refinements contain the original response, actual feedback or intervention, and resulting response. Alternatives contain a no-retry statement, response not included in the preserved session transcript, and response included in the preserved session transcript.
+ 4. Preserve factual claims, wording, citations, links, and structured content without silent correction. Keep editorial notes clearly labeled outside reproduced responses. Compare the complete copied content and identification with the available source before acceptance; resolve missing content or uncertain attribution with the owner.

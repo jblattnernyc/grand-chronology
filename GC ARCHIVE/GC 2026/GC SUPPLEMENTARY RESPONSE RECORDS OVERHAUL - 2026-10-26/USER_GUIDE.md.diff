@@ -1,0 +1,43 @@
+--- before/USER_GUIDE.md
++++ after/USER_GUIDE.md
+@@ -146,7 +146,7 @@
+ 
+ ### Filesystem protection
+ 
+-The owner-confirmed rule of October 23, 2026 covers existing preserved records and future placements. After accepted placement and content verification, the operator applies and verifies macOS `uchg` flags on preserved transcript files and finalized archive files without another flag-specific approval. Preserve all other flags and file bytes. Working indexes, active applications and workspaces, live documentation, disposable files, and the separate public edition are excluded. Leave shared directories available for additions and preserve existing directory flags. See [Filesystem protection of preserved records](GC_GUIDELINES.md#filesystem-protection-of-preserved-records) for exact scope, failure handling, and recovery requirements.
++The owner-confirmed rule of October 23, 2026 covers existing preserved records and future placements. After accepted placement and content verification, the operator applies and verifies macOS `uchg` flags on preserved transcript files and finalized archive files without another flag-specific approval. Preserve all other flags and file bytes. Accepted completed supplementary response companion records, including preserved RTF originals and new Markdown records, receive the same protection. Maintainable blank templates, working indexes, active applications and workspaces, live documentation, disposable files, and the separate public edition are excluded. Leave shared directories available for additions and preserve existing directory flags. See [Filesystem protection of preserved records](GC_GUIDELINES.md#filesystem-protection-of-preserved-records) for exact scope, failure handling, and recovery requirements.
+ 
+ This is a mandatory archival-workflow step, not a background service. Git does not retain these flags; reapply them after validating a retained clone or restoration. Do not apply them to disposable recovery-test clones. A protection failure must be reported, and preserved records must never be unlocked for editing.
+ 
+@@ -450,11 +450,31 @@
+ | `GC EXTRA CHATS` | Legitimate duplicate or test session using the complete 35-prompt sequence. |
+ | `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` | Incomplete drafts, partial exports, unfinished runs, or experimental material not completed as an official 35-prompt session. |
+ | `GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS` | Completed authentic sessions intended to be official but invalidated by an omitted prompt, malformed Prompt #35 metadata, or significant prompt wording error. |
++| `GC SUPPLEMENTARY MATERIALS/GC PAIRWISE COMPARISONS` | Companion records of explicit preference comparisons and actual choices. |
++| `GC SUPPLEMENTARY MATERIALS/GC ITERATIVE REFINEMENTS` | Companion records of an original response, actual feedback or intervention, and resulting response. |
++| `GC SUPPLEMENTARY MATERIALS/GC RESPONSE ALTERNATIVES` | Companion records of substantive alternatives generated without a user-requested retry and not presented as an explicit pairwise preference comparison. |
+ | Controlled staging or separately authorized evidence location outside transcript folders | Exporter-damaged, questionable, failed, or unresolved output. |
+ 
+ Do not use `GC EXTRA CHATS` for protocol-error sessions. Reserve it for complete duplicate or test conversations.
+ 
+ Existing archived transcript files in all of these folders remain immutable preservation records. A corrected session should be added as a new transcript; the flawed original should remain preserved in its appropriate location.
++
++### Preparing supplementary response records
++
++Use the coordinated GPT-6 Markdown templates in the corresponding category directories under `GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS`. The October 26 overhaul review copies remain in its project workspace until owner acceptance; operational placement and RTF retirement follow that review. These records accompany a session; they do not replace its transcript or count as additional official sessions.
++
++1. Copy the appropriate blank template into a separate working record. Identify the ChatGPT model, topic, interaction date, category, question number, and exact question.
++2. Fill `CONVERSATION ID: [UUID]` with the exact source ChatGPT conversation UUID copied from a verified source identifier. Do not infer it from a title, topic, date, or filename, and do not use a response/message ID. Resolve an unavailable or uncertain identifier with John Blattner before finalizing. This prospective requirement does not authorize changes to preserved records.
++3. Paste complete responses faithfully. Pairwise records contain the actual preference-comparison notice, response not chosen, and response chosen. Refinements contain the original response, actual feedback or intervention, and resulting response. Alternatives contain a no-retry statement, response not retained in the session, and response retained in the session.
++4. Preserve factual claims, wording, citations, links, and structured content without silent correction. Keep editorial notes clearly labeled outside reproduced responses. Compare the complete copied content and identification with the available source before acceptance; resolve missing content or uncertain attribution with the owner.
++5. Use the underlying interaction date in both the document and filename, not the preparation date. Use `PAIRWISE COMPARISON - [TOPIC] - YYYY-MM-DD.md`, `ITERATIVE REFINEMENT - [TOPIC] - YYYY-MM-DD.md`, or `RESPONSE ALTERNATIVES - [TOPIC] - YYYY-MM-DD.md`. The UUID does not alter naming. Stop on exact or case-only collisions; never overwrite a record.
++6. Under applicable acceptance and placement authority, place the completed record in its category, verify it read-only, and apply and verify `uchg` without changing bytes or other flags. Report protection failures. Accepted records are immutable; corrections are additive.
++
++“Retained in the session” means represented in the preserved session transcript, not deletion of another ChatGPT version. Continuation from an answer is not a preference vote. Alternatives may be documented from the owner's reported occurrence without a verified technical generation trigger; distinguish reported and independently established facts. Preliminary plans, progress messages, reasoning recaps, and formatting-only differences do not qualify.
++
++Record only feedback and actions that occurred. Do not require ratings or presume a resulting answer is superior. Different-session dates distinguish refinements; no repeated-same-day refinement structure or mixed-case workflow is needed. Apart from the required Conversation ID, routine records do not require response/message IDs, hashes, technical incident metadata, elaborate provenance fields, or evidence scoring.
++
++Blank templates remain maintainable and are excluded from immutable-file protection. Preserve pre-GPT-6 RTF originals in place; no retrospective conversion is authorized. Only verified unused GPT-6 templates may be retired under applicable authority after accepted Markdown replacements are available. Preserve their exact filenames and bytes. See [Supplementary response companion records](GC_GUIDELINES.md#supplementary-response-companion-records) for the controlling definitions and procedures.
+ 
+ ## 9. Using the SQLite Text Files Index
+ 

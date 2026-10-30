@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "baseline_files_verified": 678,
+  "unchanged_at_original_paths": 676,
+  "authorized_moves": [
+    {
+      "original": "GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC PAIRWISE COMPARISONS/GC PAIRWISE COMPARISON TEMPLATE.rtf",
+      "destination": "GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/SUPERSEDED GPT-6 RTF TEMPLATES/GC PAIRWISE COMPARISON TEMPLATE.rtf",
+      "sha256": "df3f37d52f4d9f344ac72c11c1623abbe51831ebce56445ecde4c5d94d588b67",
+      "bytes": 1006,
+      "mtime_ns": 1747002589000000000,
+      "mode": 33024,
+      "flags": 64
+    },
+    {
+      "original": "GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC ITERATIVE REFINEMENTS/GC ITERATIVE REFINEMENT TEMPLATE.rtf",
+      "destination": "GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/SUPERSEDED GPT-6 RTF TEMPLATES/GC ITERATIVE REFINEMENT TEMPLATE.rtf",
+      "sha256": "d9b7b9109341bd68065036dcc397cebfc34699d6eacfc4703c35c87299e5939e",
+      "bytes": 4525,
+      "mtime_ns": 1747933070000000000,
+      "mode": 33024,
+      "flags": 64
+    }
+  ],
+  "operational_templates": [
+    {
+      "path": "GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC PAIRWISE COMPARISONS/GC PAIRWISE COMPARISON TEMPLATE.md",
+      "review_source": "GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/TEMPLATE REVIEW COPIES/GC PAIRWISE COMPARISON TEMPLATE.md",
+      "sha256": "f9cd3be5ff47d9c72dae0b974087719ade582af0f73c27bb569adb28bb1f955f",
+      "bytes": 421,
+      "mtime_ns": 1793052386628321293,
+      "mode": 33188,
+      "flags": 0,
+      "byte_identical_to_accepted_review": true,
+      "maintainable": true
+    },
+    {
+      "path": "GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC ITERATIVE REFINEMENTS/GC ITERATIVE REFINEMENT TEMPLATE.md",
+      "review_source": "GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/TEMPLATE REVIEW COPIES/GC ITERATIVE REFINEMENT TEMPLATE.md",
+      "sha256": "5b6d9c89bb17d27bf09a18dc2bd168584ce47439c0e57a08f9f85e8dc81c97c8",
+      "bytes": 440,
+      "mtime_ns": 1793052386647863209,
+      "mode": 33188,
+      "flags": 0,
+      "byte_identical_to_accepted_review": true,
+      "maintainable": true
+    },
+    {
+      "path": "GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC RESPONSE ALTERNATIVES/GC RESPONSE ALTERNATIVES TEMPLATE.md",
+      "review_source": "GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/TEMPLATE REVIEW COPIES/GC RESPONSE ALTERNATIVES TEMPLATE.md",
+      "sha256": "8a47d652bc8c34aa2d55b3385ab08d1ddc30b0d0031620bf75288a9ad238c8f1",
+      "bytes": 767,
+      "mtime_ns": 1793052386665286861,
+      "mode": 33188,
+      "flags": 0,
+      "byte_identical_to_accepted_review": true,
+      "maintainable": true
+    }
+  ],
+  "preexisting_workspace_files_verified": 14,
+  "limitations": "SHA-256, size, mtime_ns, mode and flags; excludes access times, directory metadata, ACLs and extended attributes. Baseline scope is recorded in REVIEW STAGE VALIDATION.json. No archive-wide certification."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "preexisting_files_checked": 678,
+  "preservation_failures": [],
+  "checks": {
+    "GC_GUIDELINES.md existing text retained": true,
+    "## CHAT FORMAT unchanged": true,
+    "## HOW TO ARCHIVE CHATGPT CONVERSATIONS unchanged": true,
+    "USER_GUIDE.md existing text retained": true,
+    "AGENTS.md existing text retained": true,
+    "GC ITERATIVE REFINEMENT TEMPLATE.md identity fields": true,
+    "GC PAIRWISE COMPARISON TEMPLATE.md identity fields": true,
+    "GC RESPONSE ALTERNATIVES TEMPLATE.md identity fields": true
+  },
+  "scope": "All non-Finder-metadata regular files in GC TEXT FILES excluding GC INDEX, completed audit workspace, preexisting overhaul workspace files, and RTF files under GC ARCHIVE. SHA-256, size, mtime_ns, mode, and flags checked; not access times, directory metadata, ACLs, or extended attributes. No archive-wide certification."
+}
