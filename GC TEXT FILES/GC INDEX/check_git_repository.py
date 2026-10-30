@@ -54,6 +54,21 @@ PRESERVATION_DIFF_PATHS = (
     DRAFT_RUNNER_ACTIVE_ROOT.rstrip("/"),
 )
 GENERATED_DATABASE = "GC TEXT FILES/GC INDEX/gc_text_files.sqlite"
+RTF_ACCESSION_ROOT = (
+    "GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/"
+    "SUPERSEDED GPT-6 RTF TEMPLATES/"
+)
+# Closed, owner-approved unused-template population; never a general RTF exemption.
+AUTHORIZED_RTF_RELOCATIONS = {
+    "GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC ITERATIVE REFINEMENTS/GC ITERATIVE REFINEMENT TEMPLATE.rtf": (
+        RTF_ACCESSION_ROOT + "GC ITERATIVE REFINEMENT TEMPLATE.rtf",
+        "d9b7b9109341bd68065036dcc397cebfc34699d6eacfc4703c35c87299e5939e",
+    ),
+    "GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS/GC PAIRWISE COMPARISONS/GC PAIRWISE COMPARISON TEMPLATE.rtf": (
+        RTF_ACCESSION_ROOT + "GC PAIRWISE COMPARISON TEMPLATE.rtf",
+        "df3f37d52f4d9f344ac72c11c1623abbe51831ebce56445ecde4c5d94d588b67",
+    ),
+}
 DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
 
 # Owner-approved fixed historical evidence; no directory-wide size exemption.
@@ -304,7 +319,73 @@ def preservation_violations(
     return violations, transcript_additions, archive_additions, draft_runner_relocations
 
 
+def relocation_entries(revision: str | None) -> dict[str, tuple[str, str]]:
+    """Read regularity and blob identity from Git, never from working files."""
+    paths = list(AUTHORIZED_RTF_RELOCATIONS)
+    paths.extend(destination for destination, _ in AUTHORIZED_RTF_RELOCATIONS.values())
+    if revision is None:
+        records = split_nul(run_git(["ls-files", "--stage", "-z", "--", *paths]))
+    else:
+        records = split_nul(run_git(["ls-tree", "-rz", revision, "--", *paths]))
+    entries = {}
+    for record in records:
+        metadata, path = record.split("\t", 1)
+        fields = metadata.split()
+        if revision is None:
+            mode, oid, stage = fields
+            if stage != "0" or path in entries:
+                raise RuntimeError("RTF relocation requires unambiguous stage-0 entries")
+        else:
+            mode, kind, oid = fields
+            if kind != "blob":
+                raise RuntimeError("RTF relocation requires Git blobs")
+        entries[path] = (mode, oid)
+    return entries
+
+
+def validate_rtf_relocations(changes, before, after):
+    """Represent only proved exact relocations as permitted archive additions.
+
+    Also reject invalid deletion/addition pairs: RTF source deletions alone
+    would otherwise fall outside the ordinary Markdown/text transcript guard.
+    """
+    result = list(changes)
+    for source, (destination, digest) in AUTHORIZED_RTF_RELOCATIONS.items():
+        related = [c for c in result if source in (c.old_path, c.new_path)
+                   or destination in (c.old_path, c.new_path)]
+        if not related:
+            continue
+        if source not in before:
+            if destination not in before:
+                # A new fixed destination needs proof of its approved source.
+                result.append(Change("M", None, destination))
+            continue  # Later changes to archive records retain ordinary protection.
+        rename = [Change("R100", source, destination)]
+        pair = [Change("D", source, None), Change("A", None, destination)]
+        shape = related == rename or (len(related) == 2 and all(c in related for c in pair))
+        valid = (shape and destination not in before and source not in after
+                 and destination in after)
+        if valid:
+            old_mode, old_oid = before[source]
+            new_mode, new_oid = after[destination]
+            valid = old_mode in {"100644", "100755"} and new_mode == old_mode
+            if valid:
+                valid = all(hashlib.sha256(run_git(["cat-file", "blob", oid])).hexdigest()
+                            == digest for oid in (old_oid, new_oid))
+        if valid:
+            result = [c for c in result if c not in related]
+            result.append(Change("A", None, destination))
+        else:
+            # Fail closed even when rename detection yields only a source deletion.
+            result.append(Change("M", None, destination))
+    return result
+
+
 def staged_changes() -> list[Change]:
+    base = run_git(["rev-parse", "HEAD^{tree}"]).decode().strip()
+    index_before = run_git(["ls-files", "--stage", "-z"])
+    before = relocation_entries(base)
+    after = relocation_entries(None)
     data = run_git(
         [
             "diff",
@@ -316,10 +397,17 @@ def staged_changes() -> list[Change]:
             *PRESERVATION_DIFF_PATHS,
         ]
     )
-    return parse_name_status(data)
+    changes = validate_rtf_relocations(parse_name_status(data), before, after)
+    if index_before != run_git(["ls-files", "--stage", "-z"]) or base != run_git(
+        ["rev-parse", "HEAD^{tree}"]
+    ).decode().strip():
+        raise RuntimeError("Git inputs changed during RTF relocation validation")
+    return changes
 
 
 def ranged_changes(base: str, head: str) -> list[Change]:
+    base = run_git(["rev-parse", f"{base}^{{tree}}"]).decode().strip()
+    head = run_git(["rev-parse", f"{head}^{{tree}}"]).decode().strip()
     data = run_git(
         [
             "diff",
@@ -332,7 +420,9 @@ def ranged_changes(base: str, head: str) -> list[Change]:
             *PRESERVATION_DIFF_PATHS,
         ]
     )
-    return parse_name_status(data)
+    return validate_rtf_relocations(
+        parse_name_status(data), relocation_entries(base), relocation_entries(head)
+    )
 
 
 def check_immutability(base: str | None, head: str) -> int:

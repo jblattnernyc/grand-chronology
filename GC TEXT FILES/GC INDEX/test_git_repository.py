@@ -5,6 +5,7 @@ import contextlib
 import hashlib
 import io
 import tempfile
+import subprocess
 from pathlib import Path
 from unittest.mock import patch
 
@@ -21,6 +22,139 @@ from check_git_repository import (
     scope_violation,
     special_stage_entries,
 )
+
+
+class RtfRelocationTests(unittest.TestCase):
+    def setUp(self):
+        self.source, (self.destination, _) = next(iter(guard.AUTHORIZED_RTF_RELOCATIONS.items()))
+        self.content = b"synthetic unused template"
+        self.digest = hashlib.sha256(self.content).hexdigest()
+        self.before = {self.source: ("100644", "old")}
+        self.after = {self.destination: ("100644", "new")}
+        self.rename = [Change("R100", self.source, self.destination)]
+        self.pair = [Change("D", self.source, None), Change("A", None, self.destination)]
+
+    def evaluate(self, changes=None, before=None, after=None, blob=None):
+        with patch.object(guard, "AUTHORIZED_RTF_RELOCATIONS", {
+            self.source: (self.destination, self.digest)
+        }), patch.object(guard, "run_git", return_value=self.content if blob is None else blob):
+            return preservation_violations(guard.validate_rtf_relocations(
+                self.rename if changes is None else changes,
+                self.before if before is None else before,
+                self.after if after is None else after,
+            ))[0]
+
+    def test_exact_rename_and_delete_add_pass(self):
+        self.assertEqual(self.evaluate(), [])
+        self.assertEqual(self.evaluate(self.pair), [])
+
+    def test_changed_bytes_at_both_endpoints_fail(self):
+        self.assertTrue(self.evaluate(blob=b"changed identically"))
+
+    def test_each_endpoint_digest_is_checked(self):
+        for changed_oid in ("old", "new"):
+            with self.subTest(changed_oid=changed_oid), patch.object(
+                guard, "AUTHORIZED_RTF_RELOCATIONS",
+                {self.source: (self.destination, self.digest)}
+            ), patch.object(guard, "run_git", side_effect=lambda args:
+                            b"changed" if args[-1] == changed_oid else self.content):
+                result = guard.validate_rtf_relocations(self.rename, self.before, self.after)
+                self.assertTrue(preservation_violations(result)[0])
+
+    def test_changed_index_or_head_fails_closed(self):
+        for index_changed in (True, False):
+            with self.subTest(index_changed=index_changed):
+                values = ([b"tree", b"index", b"", b"changed"] if index_changed
+                          else [b"tree", b"index", b"", b"index", b"newtree"])
+                with patch.object(guard, "run_git", side_effect=values), \
+                     patch.object(guard, "relocation_entries", return_value={}):
+                    with self.assertRaisesRegex(RuntimeError, "inputs changed"):
+                        guard.staged_changes()
+
+    def test_unmerged_index_entry_fails_closed(self):
+        record = f"100644 {'a' * 40} 2\t{self.source}\0".encode()
+        with patch.object(guard, "run_git", return_value=record):
+            with self.assertRaisesRegex(RuntimeError, "stage-0"):
+                guard.relocation_entries(None)
+
+    def test_modes_and_symlinks_fail(self):
+        for old, new in [("100644", "100755"), ("120000", "120000"), ("100644", "120000")]:
+            with self.subTest(old=old, new=new):
+                self.assertTrue(self.evaluate(before={self.source: (old, "old")},
+                                             after={self.destination: (new, "new")}))
+
+    def test_missing_destination_retained_source_existing_destination_fail(self):
+        self.assertTrue(self.evaluate(after={}))
+        self.assertTrue(self.evaluate(after=self.before | self.after))
+        self.assertTrue(self.evaluate(before=self.before | self.after))
+        self.assertTrue(self.evaluate([self.pair[0]], after={}))
+        self.assertTrue(self.evaluate(self.pair, before={}))
+        self.assertTrue(self.evaluate([Change("D", self.source + ".other", None),
+                                      self.pair[1]], before={}))
+
+    def test_other_paths_case_copy_and_partial_rename_fail(self):
+        cases = [Change("R100", self.source, self.destination + ".other"),
+                 Change("R100", self.source + ".other", self.destination),
+                 Change("R100", self.source.lower(), self.destination),
+                 Change("R100", self.source, self.destination.lower()),
+                 Change("C100", self.source, self.destination),
+                 Change("R099", self.source, self.destination)]
+        for change in cases:
+            with self.subTest(change=change):
+                self.assertTrue(self.evaluate([change]))
+
+    def test_later_archive_changes_and_other_records_remain_blocked(self):
+        for change in [Change("M", None, self.destination),
+                       Change("D", self.destination, None),
+                       Change("R100", self.destination, self.destination + ".moved"),
+                       Change("M", None, "GC TEXT FILES/GC GPT-6/session.md"),
+                       Change("M", None, "GC ARCHIVE/GC 2026/other.md")]:
+            with self.subTest(change=change):
+                self.assertTrue(self.evaluate([change], before=self.after))
+
+    def test_unreadable_blob_fails_closed(self):
+        with patch.object(guard, "run_git", side_effect=RuntimeError("unreadable")):
+            with self.assertRaises(RuntimeError):
+                guard.validate_rtf_relocations(self.rename, self.before, self.after)
+
+    def test_both_production_mappings_are_fixed(self):
+        self.assertEqual(len(guard.AUTHORIZED_RTF_RELOCATIONS), 2)
+        self.assertEqual({h for _, h in guard.AUTHORIZED_RTF_RELOCATIONS.values()}, {
+            "d9b7b9109341bd68065036dcc397cebfc34699d6eacfc4703c35c87299e5939e",
+            "df3f37d52f4d9f344ac72c11c1623abbe51831ebce56445ecde4c5d94d588b67"})
+
+    def test_real_staged_and_range_checks_for_both_mappings(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
+            git("init", "-q")
+            git("config", "user.name", "Synthetic Test")
+            git("config", "user.email", "test@example.invalid")
+            mapping = {}
+            for source, (destination, _) in guard.AUTHORIZED_RTF_RELOCATIONS.items():
+                content = self.content + source.encode()
+                mapping[source] = (destination, hashlib.sha256(content).hexdigest())
+                path = root / source
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(content)
+            git("add", ".")
+            git("commit", "-qm", "before")
+            base = git("rev-parse", "HEAD").decode().strip()
+            for source, (destination, _) in mapping.items():
+                target = root / destination
+                target.parent.mkdir(parents=True, exist_ok=True)
+                (root / source).rename(target)
+            git("add", "-A")
+            with patch.object(guard, "repository_root", return_value=root), \
+                 patch.object(guard, "AUTHORIZED_RTF_RELOCATIONS", mapping):
+                self.assertEqual(preservation_violations(guard.staged_changes())[0], [])
+                git("commit", "-qm", "after")
+                self.assertEqual(preservation_violations(guard.ranged_changes(base, "HEAD"))[0], [])
+                for _, (destination, _) in mapping.items():
+                    (root / destination).write_bytes(b"changed")
+                git("add", "-A")
+                self.assertEqual(len(preservation_violations(guard.staged_changes())[0]), 2)
 
 
 class HistoricalSizeExceptionTests(unittest.TestCase):

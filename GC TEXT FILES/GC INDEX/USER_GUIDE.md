@@ -278,7 +278,7 @@ Visible citations, links, Markdown, Unicode, and exact source bytes remain in th
 
 ## Draft Runner Relocation Git Safeguard
 
-The active private Draft Runner is maintained at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`. The ordinary Git guard recognizes only the exact owner-authorized relocation of `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` from the former archive path to that active path. It continues to reject every other archive modification, deletion, renaming, movement, transcript modification, and unrelated archive change. This narrow safeguard does not affect SQLite extraction, schema, transcript classification, or metadata-quality behavior.
+The active private Draft Runner is maintained at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`. The ordinary Git guard recognizes the exact owner-authorized relocation of `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` from the former archive path to that active path. Apart from the fixed GPT-6 RTF template accession exception below, it continues to reject every other archive modification, deletion, renaming, movement, transcript modification, and unrelated archive change. This narrow safeguard does not affect SQLite extraction, schema, transcript classification, or metadata-quality behavior.
 
 ## Exceptional GPT-5.6 Git Safeguard
 
@@ -493,3 +493,11 @@ If timestamp data appears incomplete, inspect the source file for ISO 8601, RFC 
 The credential scanner distinguishes thirteen exact reviewed URL-text false positives from one separately approved historical-evidence exception. The latter covers an identifier in a saved expired signed URL only when its archived path, complete Git-blob SHA-256, and identifier digest all match the reviewed configuration. It does not approve other identifiers, files, or changed evidence. The scanner checks staged or selected-tree bytes rather than the working copy and reports the two approval categories separately.
 
 Do not alter immutable source evidence or bypass the scanner to resolve a failure. A different finding needs its own review. The focused credential tests and `make git-check` do not operate SQLite; publishing through the existing pre-push hook remains a separate operation with its own validation requirements. See the README section “Reviewed historical credential metadata” for the exact scope.
+
+### Fixed GPT-6 RTF template accession exception
+
+Owner-authorized October 29, 2026: the Git safeguard recognizes only the two unused GPT-6 RTF templates named in `AUTHORIZED_RTF_RELOCATIONS` in `check_git_repository.py`. Their exact category source paths may relocate only into `GC ARCHIVE/GC 2026/GC SUPPLEMENTARY RESPONSE RECORDS OVERHAUL - 2026-10-26/SUPERSEDED GPT-6 RTF TEMPLATES/`, retaining the filenames. The iterative-refinement SHA-256 is `d9b7b9109341bd68065036dcc397cebfc34699d6eacfc4703c35c87299e5939e`; the pairwise-comparison SHA-256 is `df3f37d52f4d9f344ac72c11c1623abbe51831ebce56445ecde4c5d94d588b67`.
+
+Both endpoint blobs must match the approved digest, use the same regular-file Git mode, and prove that the destination was absent before and the source absent afterward. The check accepts either an exact rename or its deletion/addition representation; no generic RTF, template, directory, or rename exception exists. Staged checks validate HEAD and indexed blobs and reject changed Git inputs during evaluation. Range checks resolve immutable tree IDs and use the same validation, including through the pre-push/CI ordinary-preservation path. Missing or unreadable proof fails closed. Git modes do not establish macOS immutable protection; verify `uchg` separately under canonical policy.
+
+The exception does not permit subsequent modification, deletion, or relocation of these archive records. Other preservation rules, the Draft Runner exception, and the closed GPT-5.6 transition remain unchanged. This source-maintenance change does not alter extraction or schema and requires no SQLite operation. Passing checks does not authorize staging, committing, or pushing.

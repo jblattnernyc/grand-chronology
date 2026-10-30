@@ -6,6 +6,11 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### Fixed GPT-6 RTF template accession exception
+
+- 2026-10-29: Added the owner-authorized two-template relocation exception with exact source/destination paths, approved SHA-256 values for both Git blobs, unchanged regular-file modes, and before/after absence checks. Supports exact renames and deletion/addition representations in staged and immutable-tree range checks; changed staged inputs fail closed.
+- Added synthetic tests for the approved cases, changed bytes, paths, modes, symlinks, missing destinations, retained sources, existing destinations, later archive changes, unreadable proof, and staged/range behavior. Existing exceptions remain unchanged. No archive contents, staging, extraction rules, schema, or SQLite catalog are changed by this implementation.
+
 ### Exact historical-evidence credential exception
 
 - 2026-10-29: Added six owner-approved exact URL-path false-positive digests and one separate AWS historical-metadata exception constrained by archived path, complete file-content SHA-256, and identifier digest. The detection pattern and existing exceptions remain unchanged; archived evidence is not modified.
