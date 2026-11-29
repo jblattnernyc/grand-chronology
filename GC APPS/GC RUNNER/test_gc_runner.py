@@ -9,7 +9,7 @@ from pathlib import Path
 import tempfile
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import gc_runner
 
@@ -82,7 +82,7 @@ class RunnerPromptTests(unittest.TestCase):
 
         self.assertIn('AI-GENERATED TITLE: "The Big Bang"', block)
         self.assertIn(f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}", block)
-        self.assertIn("ASSISTANT: ChatGPT (GPT-6)", block)
+        self.assertIn("ASSISTANT: ChatGPT (GPT-6.2)", block)
         self.assertIn("GENERAL", block)
         self.assertNotIn("APPEARANCE: SYSTEM", block)
         self.assertNotIn("CONTRAST: SYSTEM", block)
@@ -91,7 +91,7 @@ class RunnerPromptTests(unittest.TestCase):
         self.assertNotIn("HIGHER INTELLIGENCE: ON", block)
         self.assertNotIn("ENABLE DICTATION:", block)
         self.assertNotIn("INTELLIGENCE", block)
-        self.assertIn("MODEL: GPT-6", block)
+        self.assertIn("MODEL: GPT-6.2", block)
         self.assertIn("THINKING EFFORT: HIGH", block)
         self.assertNotIn("PET: DEFAULT", block)
         self.assertNotIn("ADVANCED VOICE:", block)
@@ -112,7 +112,7 @@ class RunnerPromptTests(unittest.TestCase):
             nonempty[title_index + 1],
             f"CONVERSATION ID: {SYNTHETIC_CONVERSATION_ID}",
         )
-        self.assertEqual(nonempty[title_index + 2], "ASSISTANT: ChatGPT (GPT-6)")
+        self.assertEqual(nonempty[title_index + 2], "ASSISTANT: ChatGPT (GPT-6.2)")
 
         placeholder = gc_runner.build_q35_block(gc_runner.RunnerState())
         self.assertIn(
@@ -272,7 +272,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
     def test_current_defaults_and_option_sets(self):
         state = gc_runner.RunnerState()
 
-        self.assertEqual(state.assistant_model, "GPT-6")
+        self.assertEqual(state.assistant_model, "GPT-6.2")
         self.assertEqual(state.intelligence_level, "HIGH")
         self.assertEqual(state.appearance, "SYSTEM")
         self.assertEqual(state.contrast, "SYSTEM")
@@ -283,7 +283,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
         self.assertEqual(state.adv_library_search, "OFF")
         self.assertEqual(
             [label for _value, label in gc_runner.ASSISTANT_MODEL_OPTIONS],
-            ["GPT-5.6 Sol", "GPT-6"],
+            ["GPT-6", "GPT-6.2"],
         )
         self.assertEqual(
             [label for _value, label in gc_runner.INTELLIGENCE_LEVEL_OPTIONS],
@@ -335,7 +335,7 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             "WARMTH: LESS",
             "ENTHUSIASM: LESS",
             "EMOJI: LESS",
-            "LAYOUT AND VISUALS: SIMPLE",
+            "VISUAL ANSWERS: SIMPLE",
             "HEADERS AND LISTS: MORE",
             "",
             "CUSTOM INSTRUCTIONS",
@@ -350,13 +350,13 @@ class RunnerStatePersistenceTests(unittest.TestCase):
             "REFERENCE RECORD HISTORY: OFF",
             "WEB SEARCH: ON",
             "CHATGPT VOICE: OFF",
-            "LIBRARY SEARCH: OFF",
+            "SPACE SEARCH: OFF",
             "CONNECTOR SEARCH: OFF",
             "",
         ]
         self.assertEqual(lines[lines.index("PERSONALIZATION"):-1], expected)
-        self.assertLess(lines.index("MODEL: GPT-6"), lines.index("SETTINGS"))
-        self.assertEqual(lines[lines.index("MODEL: GPT-6") + 1], "THINKING EFFORT: HIGH")
+        self.assertLess(lines.index("MODEL: GPT-6.2"), lines.index("SETTINGS"))
+        self.assertEqual(lines[lines.index("MODEL: GPT-6.2") + 1], "THINKING EFFORT: HIGH")
 
     def test_state_save_is_atomic_and_leaves_no_temporary_file(self):
         state = gc_runner.RunnerState(topic="the Big Bang")
@@ -644,7 +644,7 @@ class SettingsRevisionTests(unittest.TestCase):
                     self.assertFalse(state.asked[34])
                     self.assertEqual(len(copied), 1)
                     self.assertEqual((state.assistant_model, state.intelligence_level), (model, effort))
-                    state.assistant_model, state.intelligence_level = "GPT-5.6 Sol", "HIGH"
+                    state.assistant_model, state.intelligence_level = "GPT-6", "HIGH"
                     gc_runner.App.copy_current(fake)
                     gc_runner.App.mark_asked_next(fake)
                     self.assertEqual(len(copied), 2)
@@ -673,7 +673,7 @@ class SettingsRevisionTests(unittest.TestCase):
                 meta, extras, summary = verifier.parse_prompt_35_meta(block)
                 self.assertTrue(summary)
                 if name == "revised":
-                    for key in ("THINKING EFFORT", "WARMTH", "ENTHUSIASM", "HEADERS AND LISTS", "LAYOUT AND VISUALS", "CHATGPT CUSTOM INSTRUCTIONS"):
+                    for key in ("THINKING EFFORT", "WARMTH", "ENTHUSIASM", "HEADERS AND LISTS", "VISUAL ANSWERS", "CHATGPT CUSTOM INSTRUCTIONS"):
                         self.assertIn(key, extras)
 
 
@@ -819,7 +819,7 @@ class RunnerSettingsGuiTests(unittest.TestCase):
             "WARMTH",
             "ENTHUSIASM",
             "EMOJI",
-            "LAYOUT AND VISUALS",
+            "VISUAL ANSWERS",
             "HEADERS AND LISTS",
             "CUSTOM INSTRUCTIONS",
             "CHATGPT CUSTOM INSTRUCTIONS",
@@ -832,14 +832,14 @@ class RunnerSettingsGuiTests(unittest.TestCase):
             "REFERENCE RECORD HISTORY",
             "WEB SEARCH",
             "CHATGPT VOICE",
-            "LIBRARY SEARCH",
+            "SPACE SEARCH",
             "CONNECTOR SEARCH",
         ]
                     self.assertEqual([label for label in labels if label in expected], expected)
                     radios = [w for w in widgets if isinstance(w, gc_runner.ttk.Radiobutton)]
                     model_radios = [w for w in radios if str(w.cget("variable")) == str(app.model_var)]
                     effort_radios = [w for w in radios if str(w.cget("variable")) == str(app.intelligence_level_var)]
-                    self.assertEqual([str(w.cget("text")) for w in model_radios], ["GPT-5.6 Sol", "GPT-6"])
+                    self.assertEqual([str(w.cget("text")) for w in model_radios], ["GPT-6", "GPT-6.2"])
                     self.assertFalse(any(w.instate(["selected"]) for w in model_radios + effort_radios))
                     app.jump_to(34)
                     with patch.object(gc_runner.messagebox, "showwarning") as warning, patch.object(app, "clipboard_clear") as cleared:
@@ -850,7 +850,7 @@ class RunnerSettingsGuiTests(unittest.TestCase):
                         self.assertFalse(app.state_data.asked[34])
                     model_radios[1].invoke()
                     effort_radios[2].invoke()
-                    self.assertEqual(app.state_data.assistant_model, "GPT-6")
+                    self.assertEqual(app.state_data.assistant_model, "GPT-6.2")
                     self.assertEqual(app.state_data.intelligence_level, "HIGH")
                     # Original 3.0.0 text and entry geometry is retained.
                     parent = app.custom_instr_text.master
@@ -868,14 +868,14 @@ class RunnerSettingsGuiTests(unittest.TestCase):
                         app.copy_current()
                         self.assertIn("THINKING EFFORT: HIGH", copied.call_args.args[0])
                         self.assertIn("Second line", copied.call_args.args[0])
-                        self.assertIn("ASSISTANT: ChatGPT (GPT-6)", copied.call_args.args[0])
+                        self.assertIn("ASSISTANT: ChatGPT (GPT-6.2)", copied.call_args.args[0])
                         self.assertIn("DEVELOPER: OpenAI", copied.call_args.args[0])
                         self.assertNotIn("ENABLE DICTATION:", copied.call_args.args[0])
                     app.layout_visuals_var.set("DEFAULT")
                     self.assertEqual(app.state_data.layout_visuals, "DEFAULT")
                     app.reset_progress()
                     self.assertEqual(app.layout_visuals_var.get(), "DEFAULT")
-                    self.assertEqual(app.model_var.get(), "GPT-6")
+                    self.assertEqual(app.model_var.get(), "GPT-6.2")
                     app._save_now()
                     saved = json.loads(path.read_text())
                     self.assertEqual(saved["adv_canvas"], "ON")
@@ -913,26 +913,75 @@ class RunnerSettingsGuiTests(unittest.TestCase):
 
 
 
+class GPT62CompatibilityTests(unittest.TestCase):
+    def test_missing_model_requires_identification_only_for_started_sessions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            defaults = gc_runner.RunnerState()
+            for field in ("topic", "conversation_title", "ai_generated_title", "conversation_id",
+                          "asked", "current_index", None):
+                with self.subTest(field=field):
+                    defaults.save(path)
+                    payload = json.loads(path.read_text())
+                    del payload["assistant_model"]
+                    payload["adv_library_search"] = "ON"
+                    del payload["adv_space_search"]
+                    if field == "asked":
+                        payload[field][0] = True
+                    elif field == "current_index":
+                        payload[field] = 1
+                    elif field:
+                        payload[field] = "Sample"
+                    path.write_text(json.dumps(payload))
+                    state = gc_runner.RunnerState.load(path)
+                    self.assertEqual(state.assistant_model, "" if field else "GPT-6.2")
+                    self.assertEqual(gc_runner.session_selections_supported(state), field is None)
+                    self.assertEqual(state.adv_space_search, "OFF")
+                    state.save(path)
+                    self.assertEqual(gc_runner.RunnerState.load(path).assistant_model, state.assistant_model)
+                    self.assertEqual(json.loads(path.read_text())["adv_library_search"], "ON")
+
+    def test_model_effort_pairs_reach_final_actions(self):
+        for model in ("GPT-6", "GPT-6.2"):
+            for effort in ("INSTANT", "MEDIUM", "HIGH"):
+                with self.subTest(model=model, effort=effort):
+                    state = gc_runner.RunnerState(assistant_model=model, intelligence_level=effort,
+                                               topic="Example", ai_generated_title="Example",
+                                               conversation_id=SYNTHETIC_CONVERSATION_ID,
+                                               adv_space_search="ON")
+                    state.current_index = len(state.asked) - 1
+                    app = Mock(state_data=state)
+                    gc_runner.App.copy_current(app)
+                    block = app.clipboard_append.call_args.args[0]
+                    self.assertIn(f"ASSISTANT: ChatGPT ({model})", block)
+                    self.assertIn(f"MODEL: {model}\nTHINKING EFFORT: {effort}\n", block)
+                    self.assertIn("VISUAL ANSWERS: SIMPLE", block)
+                    self.assertIn("SPACE SEARCH: ON", block)
+                    self.assertNotIn("LIBRARY SEARCH:", block)
+                    gc_runner.App.mark_asked_next(app)
+                    self.assertTrue(state.asked[-1])
+
+
 class GPT6ActivationTests(unittest.TestCase):
     def test_presets_and_nondefault_layout_metadata(self):
         state = gc_runner.RunnerState()
-        expected = {"assistant_model": "GPT-6", "intelligence_level": "HIGH",
+        expected = {"assistant_model": "GPT-6.2", "intelligence_level": "HIGH",
                     "language": "English", "enable_memory": "OFF",
                     "reference_my_writing_style": "OFF", "base_style_tone": "PROFESSIONAL",
                     "warm": "LESS", "enthusiastic": "LESS", "emoji": "LESS",
                     "layout_visuals": "SIMPLE", "headers_lists": "MORE", "adv_web_search": "ON"}
         for key, value in expected.items():
             self.assertEqual(getattr(state, key), value, key)
-        self.assertEqual([v for v, _ in gc_runner.ASSISTANT_MODEL_OPTIONS], ["GPT-5.6 Sol", "GPT-6"])
+        self.assertEqual([v for v, _ in gc_runner.ASSISTANT_MODEL_OPTIONS], ["GPT-6", "GPT-6.2"])
         self.assertEqual([v for v, _ in gc_runner.LAYOUT_VISUALS_OPTIONS], ["DEFAULT", "SIMPLE"])
         self.assertNotIn("NERDY", [v for v, _ in gc_runner.BASE_STYLE_OPTIONS])
         state.layout_visuals = "DEFAULT"
-        self.assertIn("LAYOUT AND VISUALS: DEFAULT", gc_runner.build_q35_block(state))
+        self.assertIn("VISUAL ANSWERS: DEFAULT", gc_runner.build_q35_block(state))
 
     def test_existing_preferences_and_retired_values_survive_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "synthetic.json"
-            for model in ("GPT-5.6 Sol", "GPT-5.5"):
+            for model in ("GPT-6", "GPT-5.6 Sol", "GPT-5.5"):
                 original = {"assistant_model": model, "base_style_tone": "NERDY",
                             "adv_web_search": "OFF", "warm": "MORE", "headers_lists": "LESS",
                             "assistant_name": "Legacy assistant", "developer_name": "Legacy developer",
@@ -953,7 +1002,7 @@ class GPT6ActivationTests(unittest.TestCase):
                 self.assertIn("DEVELOPER: OpenAI", block)
                 self.assertNotIn("ENABLE DICTATION:", block)
                 state.base_style_tone = "PROFESSIONAL"
-                self.assertEqual(gc_runner.session_selections_supported(state), model == "GPT-5.6 Sol")
+                self.assertEqual(gc_runner.session_selections_supported(state), model == "GPT-6")
 
     def test_unsupported_tone_or_layout_blocks_copy_and_completion(self):
         for key, value in (("base_style_tone", "NERDY"), ("layout_visuals", "Unlisted layout")):

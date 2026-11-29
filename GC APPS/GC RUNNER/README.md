@@ -1,6 +1,6 @@
-# Grand Chronology Runner (v3.3.0)
+# Grand Chronology Runner (v3.4.0)
 
-Build and package the Grand Chronology Runner v3.3.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
+Build and package the Grand Chronology Runner v3.4.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
 
 ## Prompt #35 timestamp workflow
 
@@ -57,17 +57,19 @@ Assistant and Developer remain visible in their existing positions as single-opt
 
 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
 2. `WRITING`: `REFERENCE MY WRITING STYLE`.
-3. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `EMOJI`, `LAYOUT AND VISUALS`, `HEADERS AND LISTS`.
+3. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `EMOJI`, `VISUAL ANSWERS`, `HEADERS AND LISTS`.
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
-5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
 
-Runner 3.3.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+Runner 3.4.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Higher Intelligence and Canvas are absent from the observed Plus settings and are omitted, not recorded as OFF. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
 
 Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported and is visible in the October 8 evidence. The approved October 8 presets apply only to fresh state, Hard reset, and missing fields; existing supported selections remain unchanged. Screenshot custom instructions and profile text are not imported as defaults.
 
-The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. The revised order and LAYOUT AND VISUALS field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal; earlier session records remain unchanged. Draft Runner also adopts the fixed identity controls, inactive dictation preservation, and completed-button color introduced in Runner 3.2.0, while retaining its six-prompt profile and fixed Notes.
+The saved `assistant_name`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. The revised order and VISUAL ANSWERS field apply prospectively to Runner 3.4.0 and Draft Runner 0.11.0-personal; earlier session records remain unchanged. Draft Runner also adopts the fixed identity controls, inactive dictation preservation, and completed-button color introduced in Runner 3.2.0, while retaining its six-prompt profile and fixed Notes.
 
-Session-specific values are manually recorded; Assistant and Developer are fixed. Runner 3.3.0 and Draft Runner 0.10.0-personal offer only GPT-5.6 Sol and GPT-6 (preset). Thinking effort offers Instant, Medium, and High (preset). Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Layout and visuals offers Default and Simple (preset). Web search defaults to On; other supported toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
+Session-specific values are manually recorded; Assistant and Developer are fixed. Runner 3.4.0 and Draft Runner 0.11.0-personal offer only GPT-6 and GPT-6.2 (preset). Thinking effort offers Instant, Medium, and High (preset). Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Visual answers offers Default and Simple (preset). Web search defaults to On; other supported toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
+
+An existing session with a topic, title, conversation ID, or prompt progress and no recorded model opens with the model unselected. Select a supported model before copying or marking Prompt #35 complete. An explicit GPT-6 remains selected. A retired GPT-5.6 Sol is retained until explicitly replaced. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection.
 
 Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLISH`. Recognized setting spellings normalize to their radio values. Unsupported model, thinking-effort, base-style, and layout values are retained exactly, with no selected radio; Copy and Mark asked for Prompt #35 show a warning until the owner selects supported values. Other prompts and navigation remain available. No model alias silently becomes a newer model. Saved GPT-5.5 and retired Nerdy selections require explicit supported replacements before copying or completing Prompt #35. The new saved field is `layout_visuals`; missing values use `SIMPLE`. Unknown language values remain intact and do not become English.
 
@@ -75,7 +77,7 @@ The active Runner provides only the ChatGPT session form. Legacy profile/runtime
 
 ### Saved-state compatibility
 
-Runner 3.3.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, Higher Intelligence, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets.
+Runner 3.4.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, Higher Intelligence, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets, subject to the missing-model rule above.
 
 Unknown settings and model aliases remain intact. The explicit English migration and recognized enum normalization described above are the only setting-value translations. Malformed JSON, invalid field types or progress, and unrecognized legacy memory values without an explicit current memory setting stop loading before autosave. Reset progress retains settings; Hard reset deliberately clears all state, including retained legacy values. The personal state path remains `~/.grand_chronology_state.json`.
 
@@ -117,8 +119,8 @@ Output:
 - `dist/Grand Chronology Runner.app`
 
 Bundle metadata defaults:
-- Version: `3.3.0`
-- Bundle ID: `com.johnblattner.grandchronology.v3_3`
+- Version: `3.4.0`
+- Bundle ID: `com.johnblattner.grandchronology.v3_4`
 
 ## Recommended: Build Everything
 ```bash
@@ -130,7 +132,7 @@ This workflow:
 1. Verifies synchronized release metadata before any cleanup occurs.
 2. Cleans old build artifacts (with confirmation).
 3. Builds, signs, and verifies the `.app`.
-4. Builds and verifies `release/Grand Chronology Runner v3.3.0.dmg`.
+4. Builds and verifies `release/Grand Chronology Runner v3.4.0.dmg`.
 5. Opens only the completed DMG.
 6. Waits for the user to drag the app into Applications and press Enter before the workflow finishes.
 
@@ -147,7 +149,7 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 ```
 
 Output:
-- `release/Grand Chronology Runner v3.3.0.dmg`
+- `release/Grand Chronology Runner v3.4.0.dmg`
 
 ## Release Metadata and Customization
 
@@ -166,7 +168,7 @@ Non-version build settings such as the entry point and icon remain in `build_mac
   ```
 
 ## Archival Note
-Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v3.3.0 build pipeline.
+Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v3.4.0 build pipeline.
 
 ## Completed checklist buttons
 

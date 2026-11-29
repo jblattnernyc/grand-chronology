@@ -6,6 +6,12 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.11.0-personal] - 2026-11-29
+
+- Offer GPT-6 and GPT-6.2 with GPT-6.2 / High as the fresh and Hard reset preset.
+- Emit VISUAL ANSWERS and independent default-off SPACE SEARCH in Prompt #35.
+- Require explicit model selection for a populated saved session missing its model. Preserve retired models and Library search state.
+
 ## [0.10.0-personal] - 2026-10-08
 
 Status: source interface explicitly accepted by John Blattner on October 8, 2026. The owner subsequently confirmed its interface and saved settings and accepted the completed result for GPT-6 activation on the same date. Unpackaged script only.

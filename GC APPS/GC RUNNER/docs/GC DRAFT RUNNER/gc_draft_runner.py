@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Aligned with Grand Chronology Runner v3.3.0 on 2026-10-08.
+Aligned with Grand Chronology Runner v3.4.0 on 2026-11-29.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  fd4b9ff08926515a957e3cf1a10cd69e9d6d153d62059c4a1f8d5fe74d95a53d
+  4514f19b9c1753ead7c2965d1e0e040e1d1c1c8d9c0d46c29b6ddc411c1da7fe
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -29,11 +29,11 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.10.0-personal"
+APP_VERSION = "0.11.0-personal"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
-STATE_SCHEMA_VERSION = 8
+STATE_SCHEMA_VERSION = 9
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
@@ -47,7 +47,7 @@ DRAFT_NOTES = (
     "#14, #30, #31, and #35; it is not an official 35-prompt session."
 )
 
-DEFAULT_ASSISTANT_MODEL = "GPT-6"
+DEFAULT_ASSISTANT_MODEL = "GPT-6.2"
 DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
 DEFAULT_TOGGLE = "OFF"
 DEFAULT_HIGHER_INTELLIGENCE = "ON"
@@ -61,8 +61,8 @@ LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
 ChoiceOptions = tuple[tuple[str, str], ...]
 
 ASSISTANT_MODEL_OPTIONS: ChoiceOptions = (
-    ("GPT-5.6 Sol", "GPT-5.6 Sol"),
     ("GPT-6", "GPT-6"),
+    ("GPT-6.2", "GPT-6.2"),
 )
 INTELLIGENCE_LEVEL_OPTIONS: ChoiceOptions = (
     ("INSTANT", "Instant"),
@@ -130,7 +130,7 @@ PET_OPTIONS: ChoiceOptions = (
 SEARCH_VOICE_FIELDS: tuple[tuple[str, str], ...] = (
     ("adv_web_search", "WEB SEARCH"),
     ("adv_chatgpt_voice", "CHATGPT VOICE"),
-    ("adv_library_search", "LIBRARY SEARCH"),
+    ("adv_space_search", "SPACE SEARCH"),
     ("adv_connector_search", "CONNECTOR SEARCH"),
 )
 
@@ -205,7 +205,7 @@ STATE_STRING_FIELDS = (
     "adv_web_search",
     "adv_canvas",
     "adv_chatgpt_voice",
-    "adv_library_search",
+    "adv_space_search",
     "adv_connector_search",
 )
 
@@ -259,7 +259,8 @@ class RunnerState:
     adv_web_search: str = "ON"
     adv_canvas: str = DEFAULT_TOGGLE
     adv_chatgpt_voice: str = DEFAULT_TOGGLE
-    adv_library_search: str = DEFAULT_TOGGLE
+    adv_library_search: str = DEFAULT_TOGGLE  # Retained for historical state only.
+    adv_space_search: str = DEFAULT_TOGGLE
     adv_connector_search: str = DEFAULT_TOGGLE
     include_numbering: bool = False
     asked: list[bool] = field(default_factory=lambda: [False] * PROMPT_COUNT)
@@ -291,6 +292,14 @@ class RunnerState:
             raise ValueError("Invalid saved draft progress; the file was not changed.")
         if profile_matches and "current_index" in values and not 0 <= values["current_index"] <= LAST_INDEX:
             raise ValueError("Invalid saved draft prompt index; the file was not changed.")
+        # A missing model in a started session requires explicit identification.
+        session_fields = ("topic", "conversation_title", "ai_generated_title", "conversation_id")
+        if "assistant_model" not in data and (
+            any(values.get(key, "").strip() for key in session_fields)
+            or values.get("current_index", 0)
+            or any(values.get("asked", []))
+        ):
+            values["assistant_model"] = ""
         if "enable_memory" not in data:
             legacy = [data[name] for name in LEGACY_MEMORY_FIELDS if name in data]
             if any(not isinstance(value, str) or value.upper() not in {"ON", "OFF"} for value in legacy):
@@ -390,7 +399,7 @@ def normalize_state(state: RunnerState) -> RunnerState:
         "record_history",
         "adv_web_search",
         "adv_chatgpt_voice",
-        "adv_library_search",
+        "adv_space_search",
         "adv_connector_search",
     ):
         setattr(state, name, normalize_known_option(getattr(state, name), TOGGLE_OPTIONS))
@@ -490,7 +499,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         f"WARMTH: {format_setting(state.warm, LEVEL_OPTIONS)}",
         f"ENTHUSIASM: {format_setting(state.enthusiastic, LEVEL_OPTIONS)}",
         f"EMOJI: {format_setting(state.emoji, LEVEL_OPTIONS)}",
-        f"LAYOUT AND VISUALS: {format_setting(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)}",
+        f"VISUAL ANSWERS: {format_setting(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)}",
         f"HEADERS AND LISTS: {format_setting(state.headers_lists, LEVEL_OPTIONS)}", "",
         "CUSTOM INSTRUCTIONS",
     ])
@@ -526,8 +535,8 @@ def format_for_copy(prompt: GeneratedPrompt, include_numbering: bool) -> str:
 
 def run_self_tests() -> None:
     synthetic_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
-    assert APP_VERSION == "0.10.0-personal"
-    assert STATE_SCHEMA_VERSION == 8
+    assert APP_VERSION == "0.11.0-personal"
+    assert STATE_SCHEMA_VERSION == 9
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
     assert CANONICAL_PROMPT_IDS == (1, 2, 14, 30, 31, 35)
@@ -547,7 +556,7 @@ def run_self_tests() -> None:
         conversation_title="BIG BANG",
         ai_generated_title="Big Bang Explained",
         conversation_id=synthetic_id,
-        adv_library_search="ON",
+        adv_space_search="ON",
     )
     prompts = build_prompts(state)
     assert len(prompts) == PROMPT_COUNT
@@ -581,7 +590,7 @@ def run_self_tests() -> None:
         "WARMTH: LESS",
         "ENTHUSIASM: LESS",
         "EMOJI: LESS",
-        "LAYOUT AND VISUALS: SIMPLE",
+        "VISUAL ANSWERS: SIMPLE",
         "HEADERS AND LISTS: MORE",
         "CUSTOM INSTRUCTIONS",
         "CHATGPT CUSTOM INSTRUCTIONS: NONE",
@@ -594,7 +603,7 @@ def run_self_tests() -> None:
         "REFERENCE RECORD HISTORY: OFF",
         "WEB SEARCH: ON",
         "CHATGPT VOICE: OFF",
-        "LIBRARY SEARCH: ON",
+        "SPACE SEARCH: ON",
         "CONNECTOR SEARCH: OFF",
         f"NOTES: {DRAFT_NOTES}",
         TIMESTAMP_PLACEHOLDER,
@@ -888,7 +897,7 @@ class App(tk.Tk):
             ("warm", "WARMTH"),
             ("enthusiastic", "ENTHUSIASM"),
             ("emoji", "EMOJI"),
-            ("layout_visuals", "LAYOUT AND VISUALS"),
+            ("layout_visuals", "VISUAL ANSWERS"),
             ("headers_lists", "HEADERS AND LISTS"),
         ):
             self._radio_group(self.left, row, label, self.vars[field_name], LAYOUT_VISUALS_OPTIONS if field_name == "layout_visuals" else LEVEL_OPTIONS, per_row=3)
@@ -1376,7 +1385,7 @@ class App(tk.Tk):
         if prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
+                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1401,7 +1410,7 @@ class App(tk.Tk):
         if current_prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
+                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1564,7 +1573,7 @@ def run_ui_smoke_checks(app: App) -> None:
             "WARMTH",
             "ENTHUSIASM",
             "EMOJI",
-            "LAYOUT AND VISUALS",
+            "VISUAL ANSWERS",
             "HEADERS AND LISTS",
             "CUSTOM INSTRUCTIONS",
             "CHATGPT CUSTOM INSTRUCTIONS",
@@ -1577,7 +1586,7 @@ def run_ui_smoke_checks(app: App) -> None:
             "REFERENCE RECORD HISTORY",
             "WEB SEARCH",
             "CHATGPT VOICE",
-            "LIBRARY SEARCH",
+            "SPACE SEARCH",
             "CONNECTOR SEARCH",
         ]
     assert all(label in label_texts for label in expected_order)
@@ -1646,7 +1655,7 @@ def run_ui_smoke_checks(app: App) -> None:
     assert app.grid_buttons[0].cget("style") == "TButton"
     app.hard_reset()
     assert app.vars["layout_visuals"].get() == "SIMPLE"
-    assert app.vars["assistant_model"].get() == "GPT-6"
+    assert app.vars["assistant_model"].get() == "GPT-6.2"
     assert app.vars["base_style_tone"].get() == "PROFESSIONAL"
     assert app.vars["adv_web_search"].get() == "ON"
     assert app.state_data.assistant_name == ASSISTANT_NAME

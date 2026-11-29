@@ -277,7 +277,7 @@ BASE STYLE AND TONE: Actual selection
 WARMTH: Actual selection
 ENTHUSIASM: Actual selection
 EMOJI: Actual selection
-LAYOUT AND VISUALS: Actual selection
+VISUAL ANSWERS: Actual selection
 HEADERS AND LISTS: Actual selection
 
 CUSTOM INSTRUCTIONS
@@ -292,7 +292,7 @@ SUGGESTED PROMPTS: OFF or ON
 REFERENCE RECORD HISTORY: OFF or ON
 WEB SEARCH: OFF or ON
 CHATGPT VOICE: OFF or ON
-LIBRARY SEARCH: OFF or ON
+SPACE SEARCH: OFF or ON
 CONNECTOR SEARCH: OFF or ON
 
 [OPTIONAL AND EXTRA INFORMATION MAY BE PLACED HERE WHEN APPLICABLE]
@@ -357,13 +357,13 @@ AI-GENERATED TITLE: "Big Bang Explained"
 
 CONVERSATION ID: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee
 
-ASSISTANT: ChatGPT (GPT-6)
+ASSISTANT: ChatGPT (GPT-6.2)
 
 DEVELOPER: OpenAI
 
 USER: John Blattner
 
-MODEL: GPT-6
+MODEL: GPT-6.2
 THINKING EFFORT: HIGH
 
 SETTINGS
@@ -384,7 +384,7 @@ BASE STYLE AND TONE: PROFESSIONAL
 WARMTH: LESS
 ENTHUSIASM: LESS
 EMOJI: LESS
-LAYOUT AND VISUALS: SIMPLE
+VISUAL ANSWERS: SIMPLE
 HEADERS AND LISTS: MORE
 
 CUSTOM INSTRUCTIONS
@@ -399,7 +399,7 @@ SUGGESTED PROMPTS: OFF
 REFERENCE RECORD HISTORY: OFF
 WEB SEARCH: ON
 CHATGPT VOICE: OFF
-LIBRARY SEARCH: OFF
+SPACE SEARCH: OFF
 CONNECTOR SEARCH: OFF
 
 TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu, 01 Jan 2026 04:12:29 -0500 - ISO 8601: 2026-01-01T09:12:29Z - UNIX TIMESTAMP: 1767258749 - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
@@ -411,11 +411,13 @@ For the active ChatGPT form, Assistant and Developer are fixed to ChatGPT and Op
 
 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
 2. `WRITING`: `REFERENCE MY WRITING STYLE`.
-3. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `EMOJI`, `LAYOUT AND VISUALS`, `HEADERS AND LISTS`.
+3. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `EMOJI`, `VISUAL ANSWERS`, `HEADERS AND LISTS`.
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
-5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `LIBRARY SEARCH`, `CONNECTOR SEARCH`.
+5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
 
 Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Record actual session settings. Owner-selected application presets are not universal ChatGPT defaults and do not establish the settings of a particular session. Presets apply only to fresh state, missing fields and deliberate Hard reset; existing supported selections remain unchanged, and screenshot custom instructions and profile text are not imported as defaults.
+
+Effective with Runner 3.4.0 and Draft Runner 0.11.0-personal, the model choices are GPT-6 and GPT-6.2. Fresh state and Hard reset use GPT-6.2 / High. An existing session with a topic, title, conversation ID, or prompt progress and no recorded model opens with the model unselected. Select a supported model before copying or marking Prompt #35 complete. An explicit GPT-6 remains selected. A retired GPT-5.6 Sol is retained until explicitly replaced. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection. Archived records retain their original labels.
 
 The revised order and `LAYOUT AND VISUALS` field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal following the October 8, 2026 revision. Earlier session records remain unchanged. Omitted controls must not be recorded as `OFF`: Higher Intelligence and Canvas are absent from the observed settings; Appearance, Pets, Account, the separate Voice page, Codex custom instructions and reference-photo controls are outside this form's scope. `CHATGPT VOICE` under Additional ChatGPT Settings and `MORE ABOUT YOU` remain included. Memory summary / Manage is an action, not a toggle. The former INTELLIGENCE, ABOUT YOU, RECORD MODE and ADVANCED groupings are retired from the standard form.
 

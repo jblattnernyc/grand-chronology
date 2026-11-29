@@ -6,6 +6,12 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [3.4.0] - 2026-11-29
+
+- Offer GPT-6 and GPT-6.2 with GPT-6.2 / High as the fresh and Hard reset preset.
+- Emit VISUAL ANSWERS and independent default-off SPACE SEARCH in Prompt #35.
+- Require explicit model selection for a populated saved session missing its model. Preserve retired models and Library search state.
+
 ## [3.3.0] - 2026-10-08
 
 Status: both source interfaces owner-accepted on October 8, 2026. Runner 3.3.0 built, packaged, installed, and technically verified. John Blattner subsequently confirmed the installed interface and saved settings and accepted the completed result; GPT-6 was activated on October 8, 2026.

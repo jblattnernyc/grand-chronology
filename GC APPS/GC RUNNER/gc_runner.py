@@ -18,12 +18,12 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "3.3.0"
+APP_VERSION = "3.4.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
 STATE_PATH = Path.home() / ".grand_chronology_state.json"
-DEFAULT_ASSISTANT_MODEL = "GPT-6"
+DEFAULT_ASSISTANT_MODEL = "GPT-6.2"
 DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
 TIMESTAMP_PLACEHOLDER = "(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)"
 CONVERSATION_ID_PLACEHOLDER = "(ENTER FULL CHATGPT CONVERSATION UUID HERE)"
@@ -31,8 +31,8 @@ CANONICAL_UUID_RE = re.compile(
     r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
 )
 ASSISTANT_MODEL_OPTIONS = [
-    ("GPT-5.6 Sol", "GPT-5.6 Sol"),
     ("GPT-6", "GPT-6"),
+    ("GPT-6.2", "GPT-6.2"),
 ]
 INTELLIGENCE_LEVEL_OPTIONS = [
     ("INSTANT", "Instant"),
@@ -50,7 +50,7 @@ LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
 SEARCH_VOICE_FIELDS: list[tuple[str, str]] = [
     ("adv_web_search", "WEB SEARCH"),
     ("adv_chatgpt_voice", "CHATGPT VOICE"),
-    ("adv_library_search", "LIBRARY SEARCH"),
+    ("adv_space_search", "SPACE SEARCH"),
     ("adv_connector_search", "CONNECTOR SEARCH"),
 ]
 
@@ -211,7 +211,8 @@ class RunnerState:
     adv_web_search: str = "ON"
     adv_canvas: str = DEFAULT_TOGGLE
     adv_chatgpt_voice: str = DEFAULT_TOGGLE
-    adv_library_search: str = DEFAULT_TOGGLE
+    adv_library_search: str = DEFAULT_TOGGLE  # Retained for historical state only.
+    adv_space_search: str = DEFAULT_TOGGLE
     adv_connector_search: str = DEFAULT_TOGGLE
     include_numbering: bool = False
     asked: list[bool] = field(default_factory=lambda: [False] * 35)
@@ -242,6 +243,14 @@ class RunnerState:
             raise ValueError("Invalid saved progress; the file was not changed.")
         if not 0 <= values.get("current_index", 0) <= 34:
             raise ValueError("Invalid saved prompt index; the file was not changed.")
+        # A missing model in a started session requires explicit identification.
+        session_fields = ("topic", "conversation_title", "ai_generated_title", "conversation_id")
+        if "assistant_model" not in data and (
+            any(values.get(key, "").strip() for key in session_fields)
+            or values.get("current_index", 0)
+            or any(values.get("asked", []))
+        ):
+            values["assistant_model"] = ""
         if "enable_memory" not in data:
             legacy = [data[key] for key in LEGACY_MEMORY_FIELDS if key in data]
             if any(not isinstance(v, str) or v.upper() not in {"ON", "OFF"} for v in legacy):
@@ -441,7 +450,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         f"WARMTH: {format_setting(state.warm, LEVEL_OPTIONS)}",
         f"ENTHUSIASM: {format_setting(state.enthusiastic, LEVEL_OPTIONS)}",
         f"EMOJI: {format_setting(state.emoji, LEVEL_OPTIONS)}",
-        f"LAYOUT AND VISUALS: {format_setting(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)}",
+        f"VISUAL ANSWERS: {format_setting(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)}",
         f"HEADERS AND LISTS: {format_setting(state.headers_lists, LEVEL_OPTIONS)}", "",
         "CUSTOM INSTRUCTIONS",
     ])
@@ -727,7 +736,7 @@ class App(tk.Tk):
         r += 1
 
         self.layout_visuals_var = tk.StringVar(value=self.state_data.layout_visuals)
-        self._radio_group(self.left, r, "LAYOUT AND VISUALS", self.layout_visuals_var, LAYOUT_VISUALS_OPTIONS, per_row=2)
+        self._radio_group(self.left, r, "VISUAL ANSWERS", self.layout_visuals_var, LAYOUT_VISUALS_OPTIONS, per_row=2)
         r += 1
 
         self.headers_lists_var = tk.StringVar(value=self.state_data.headers_lists)
@@ -1186,7 +1195,7 @@ class App(tk.Tk):
         if idx == 34 and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
+                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
             )
             return
         conversation_id = getattr(self.state_data, "conversation_id", "")
@@ -1212,7 +1221,7 @@ class App(tk.Tk):
         if s.current_index == 34 and not session_selections_supported(s):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Layout and Visuals. The saved selections have been retained until you replace them.",
+                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
             )
             return
         if s.current_index == 34 and s.conversation_id and not is_canonical_conversation_id(s.conversation_id):

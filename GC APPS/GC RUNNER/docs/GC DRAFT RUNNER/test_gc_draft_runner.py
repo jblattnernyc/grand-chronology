@@ -8,7 +8,7 @@ from email.utils import parsedate_to_datetime
 from pathlib import Path
 from types import SimpleNamespace
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 import gc_draft_runner as draft
 
 SYNTHETIC_CONVERSATION_ID = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
@@ -119,7 +119,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
     def test_revised_prompt_order_preserves_draft_notes(self):
         block = draft.build_q35_block(draft.RunnerState()).splitlines()
         expected = [
-            "MODEL: GPT-6",
+            "MODEL: GPT-6.2",
             "THINKING EFFORT: HIGH",
             "SETTINGS",
             "GENERAL",
@@ -134,7 +134,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
             "WARMTH: LESS",
             "ENTHUSIASM: LESS",
             "EMOJI: LESS",
-            "LAYOUT AND VISUALS: SIMPLE",
+            "VISUAL ANSWERS: SIMPLE",
             "HEADERS AND LISTS: MORE",
             "CUSTOM INSTRUCTIONS",
             "CHATGPT CUSTOM INSTRUCTIONS: NONE",
@@ -147,7 +147,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
             "REFERENCE RECORD HISTORY: OFF",
             "WEB SEARCH: ON",
             "CHATGPT VOICE: OFF",
-            "LIBRARY SEARCH: OFF",
+            "SPACE SEARCH: OFF",
             "CONNECTOR SEARCH: OFF",
             f"NOTES: {draft.DRAFT_NOTES}",
             draft.TIMESTAMP_PLACEHOLDER,
@@ -193,7 +193,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                         "icon_color", "future_key", "memory_saved", "custom_instructions_text"):
                 self.assertEqual(saved[key], legacy[key])
             self.assertEqual(saved["language"], "English")
-            self.assertEqual(saved["schema_version"], 8)
+            self.assertEqual(saved["schema_version"], 9)
             self.assertEqual(saved["assistant_model"], "Unlisted model")
             self.assertEqual(saved["intelligence_level"], "Custom effort")
 
@@ -212,7 +212,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     }
                     path.write_text(json.dumps(payload))
                     loaded = draft.RunnerState.load(path)
-                    self.assertEqual(loaded.schema_version, 8)
+                    self.assertEqual(loaded.schema_version, 9)
                     self.assertEqual(loaded.language, "English")
                     self.assertEqual(loaded.enable_memory, "ON")
                     self.assertEqual(loaded.reference_my_writing_style, "OFF")
@@ -221,7 +221,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     loaded.save(path)
                     saved = json.loads(path.read_text())
                     self.assertEqual(saved["memory_browser"], "ON")
-                    self.assertEqual(saved["schema_version"], 8)
+                    self.assertEqual(saved["schema_version"], 9)
             payload["enable_memory"] = "OFF"
             path.write_text(json.dumps(payload))
             self.assertEqual(draft.RunnerState.load(path).enable_memory, "OFF")
@@ -284,26 +284,76 @@ class DraftSettingsMigrationTests(unittest.TestCase):
 
 
 
+class GPT62CompatibilityTests(unittest.TestCase):
+    def test_missing_model_requires_identification_only_for_started_sessions(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "state.json"
+            defaults = draft.RunnerState()
+            for field in ("topic", "conversation_title", "ai_generated_title", "conversation_id",
+                          "asked", "current_index", None):
+                with self.subTest(field=field):
+                    defaults.save(path)
+                    payload = json.loads(path.read_text())
+                    del payload["assistant_model"]
+                    payload["adv_library_search"] = "ON"
+                    del payload["adv_space_search"]
+                    if field == "asked":
+                        payload[field][0] = True
+                    elif field == "current_index":
+                        payload[field] = 1
+                    elif field:
+                        payload[field] = "Sample"
+                    path.write_text(json.dumps(payload))
+                    state = draft.RunnerState.load(path)
+                    self.assertEqual(state.assistant_model, "" if field else "GPT-6.2")
+                    self.assertEqual(draft.session_selections_supported(state), field is None)
+                    self.assertEqual(state.adv_space_search, "OFF")
+                    state.save(path)
+                    self.assertEqual(draft.RunnerState.load(path).assistant_model, state.assistant_model)
+                    self.assertEqual(json.loads(path.read_text())["adv_library_search"], "ON")
+
+    def test_model_effort_pairs_reach_final_actions(self):
+        for model in ("GPT-6", "GPT-6.2"):
+            for effort in ("INSTANT", "MEDIUM", "HIGH"):
+                with self.subTest(model=model, effort=effort):
+                    state = draft.RunnerState(assistant_model=model, intelligence_level=effort,
+                                               topic="Example", ai_generated_title="Example",
+                                               conversation_id=SYNTHETIC_CONVERSATION_ID,
+                                               adv_space_search="ON")
+                    state.current_index = len(state.asked) - 1
+                    app = Mock(state_data=state)
+                    app.prompts_cache = draft.build_prompts(state)
+                    draft.App.copy_current(app)
+                    block = app.clipboard_append.call_args.args[0]
+                    self.assertIn(f"ASSISTANT: ChatGPT ({model})", block)
+                    self.assertIn(f"MODEL: {model}\nTHINKING EFFORT: {effort}\n", block)
+                    self.assertIn("VISUAL ANSWERS: SIMPLE", block)
+                    self.assertIn("SPACE SEARCH: ON", block)
+                    self.assertNotIn("LIBRARY SEARCH:", block)
+                    draft.App.mark_asked_next(app)
+                    self.assertTrue(state.asked[-1])
+
+
 class GPT6ActivationTests(unittest.TestCase):
     def test_presets_and_nondefault_layout_metadata(self):
         state = draft.RunnerState()
-        expected = {"assistant_model": "GPT-6", "intelligence_level": "HIGH",
+        expected = {"assistant_model": "GPT-6.2", "intelligence_level": "HIGH",
                     "language": "English", "enable_memory": "OFF",
                     "reference_my_writing_style": "OFF", "base_style_tone": "PROFESSIONAL",
                     "warm": "LESS", "enthusiastic": "LESS", "emoji": "LESS",
                     "layout_visuals": "SIMPLE", "headers_lists": "MORE", "adv_web_search": "ON"}
         for key, value in expected.items():
             self.assertEqual(getattr(state, key), value, key)
-        self.assertEqual([v for v, _ in draft.ASSISTANT_MODEL_OPTIONS], ["GPT-5.6 Sol", "GPT-6"])
+        self.assertEqual([v for v, _ in draft.ASSISTANT_MODEL_OPTIONS], ["GPT-6", "GPT-6.2"])
         self.assertEqual([v for v, _ in draft.LAYOUT_VISUALS_OPTIONS], ["DEFAULT", "SIMPLE"])
         self.assertNotIn("NERDY", [v for v, _ in draft.BASE_STYLE_OPTIONS])
         state.layout_visuals = "DEFAULT"
-        self.assertIn("LAYOUT AND VISUALS: DEFAULT", draft.build_q35_block(state))
+        self.assertIn("VISUAL ANSWERS: DEFAULT", draft.build_q35_block(state))
 
     def test_existing_preferences_and_retired_values_survive_round_trip(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "synthetic.json"
-            for model in ("GPT-5.6 Sol", "GPT-5.5"):
+            for model in ("GPT-6", "GPT-5.6 Sol", "GPT-5.5"):
                 original = {"assistant_model": model, "base_style_tone": "NERDY",
                             "adv_web_search": "OFF", "warm": "MORE", "headers_lists": "LESS",
                             "assistant_name": "Legacy assistant", "developer_name": "Legacy developer",
@@ -324,7 +374,7 @@ class GPT6ActivationTests(unittest.TestCase):
                 self.assertIn("DEVELOPER: OpenAI", block)
                 self.assertNotIn("ENABLE DICTATION:", block)
                 state.base_style_tone = "PROFESSIONAL"
-                self.assertEqual(draft.session_selections_supported(state), model == "GPT-5.6 Sol")
+                self.assertEqual(draft.session_selections_supported(state), model == "GPT-6")
 
     def test_unsupported_tone_or_layout_blocks_copy_and_completion(self):
         for key, value in (("base_style_tone", "NERDY"), ("layout_visuals", "Unlisted layout")):
