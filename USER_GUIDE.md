@@ -177,7 +177,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Draft Runner `0.10.0-personal` presents canonical Prompts #1, #2, #14, #30, #31 and #35 without renumbering. Its final prompt includes the fixed draft Notes before the copy-time timestamp. Accepted for GPT-6 activation on October 8, 2026, it remains an unpackaged, independently maintained, draft-only script with no external-service operation. Its separate personal state file cannot be the official Runner state path. Maintenance requires explicit owner authorization. See the [Draft Runner README](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>) for current controls, metadata, state compatibility and release history.
+Draft Runner `0.11.0-personal` presents canonical Prompts #1, #2, #14, #30, #31 and #35 without renumbering. Its final prompt includes the fixed draft Notes before the copy-time timestamp. Accepted alongside official Runner 3.4.0 on November 29, 2026, it remains an unpackaged, independently maintained, draft-only script with no external-service operation. Its separate personal state file cannot be the official Runner state path. Maintenance requires explicit owner authorization. See the [Draft Runner README](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>) for current controls, metadata, state compatibility and release history.
 
 Launch it with the managed Python runtime:
 
@@ -200,10 +200,10 @@ Before creating a new official session:
 7. The Runner uses one topic for all applicable prompts. If an approved contextual Prompt #1 exception is required, prepare that first prompt manually outside the Runner.
 8. If a preserved or separately conducted session uses the approved Local Ollama title exception, record `SESSION PROFILE: LOCAL_OLLAMA` outside the ChatGPT-only Runner workflow.
 
-The active GPT-6 generation tree, activated with owner acceptance on October 8, 2026, is:
+Use the following generation tree for routine work effective November 29, 2026.
 
 ```text
-GC TEXT FILES/GC GPT-6
+GC TEXT FILES/GC GPT-6.2
 ```
 
 ## 5. Running an Official Session
@@ -438,7 +438,7 @@ Existing archived transcript files in all of these folders remain immutable pres
 
 ### Preparing supplementary response records
 
-Use the coordinated GPT-6 Markdown templates in the corresponding category directories under `GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS`. These records accompany a session; they do not replace its transcript or count as additional official sessions.
+Use the three GPT-6.2 Markdown templates in the corresponding category directories under `GC TEXT FILES/GC GPT-6.2/GC SUPPLEMENTARY MATERIALS`. These records accompany a session; they do not replace its transcript or count as additional official sessions.
 
 1. Copy the appropriate blank template into a separate working record. Identify the ChatGPT model, interaction date, and category. Enter the topic in uppercase, such as `TOPIC: PROTO-MUSIC`. Replace `QUESTION NUMBER: #_/35` with the actual question number, such as `QUESTION NUMBER: #13/35`. Use `QUESTION:` for the complete question exactly as asked; do not uppercase or rewrite the question merely because the topic field is uppercase. These conventions apply to all three supplementary response categories and do not authorize retrofitting preserved records.
 2. Fill `CONVERSATION ID: [UUID]` with the exact source ChatGPT conversation UUID copied from a verified source identifier. Do not infer it from a title, topic, date, or filename, and do not use a response/message ID. Resolve an unavailable or uncertain identifier with John Blattner before finalizing. This prospective requirement does not authorize changes to preserved records.
@@ -746,8 +746,8 @@ USER_GUIDE.md
 AGENTS.md
 ```
 
-Active generation tree (owner-accepted activation: October 8, 2026):
+John Blattner closed GPT-6 and activated the following routine-workflow tree effective November 29, 2026.
 
 ```text
-GC TEXT FILES/GC GPT-6
+GC TEXT FILES/GC GPT-6.2
 ```

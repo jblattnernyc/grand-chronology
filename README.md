@@ -16,7 +16,7 @@ Grand Chronology was subsequently selected for inclusion in the official [CS50x 
 - `USER_GUIDE.md` explains the day-to-day workflow for creating, exporting, storing, validating, and preserving sessions.
 - `GIT_RECOVERY.md` defines the private-repository recovery boundary and deterministic temporary-clone validation procedure.
 - `AGENTS.md` defines operational standards for AI agents and contributors working in this repository.
-- `GC TEXT FILES/GC GPT-6` is the active routine-workflow generation, activated with owner acceptance on October 8, 2026. GPT-5.6 is closed.
+- `GC TEXT FILES/GC GPT-6.2` is the active routine-workflow tree effective November 29, 2026. GPT-6 and GPT-5.6 are closed.
 
 If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`.
 
@@ -70,7 +70,7 @@ The complete prompt sequence and metadata contract are defined in `GC_GUIDELINES
 
 For current and future ChatGPT sessions, Prompt #35 requires a quoted, non-placeholder `AI-GENERATED TITLE` followed immediately by `CONVERSATION ID`, containing the exact full canonical lowercase, hyphenated ChatGPT conversation UUID. An approved Local Ollama session may omit `AI-GENERATED TITLE` only when it declares `SESSION PROFILE: LOCAL_OLLAMA`; a ChatGPT Conversation ID does not apply to that profile. The title exception and Conversation ID inapplicability do not waive the other required identity, settings, timestamp, or summary-request metadata. Preserved Local Ollama sessions that predate the explicit profile field remain historically recognizable from their local runtime metadata.
 
-GPT-6 became the active routine-workflow generation on October 8, 2026, following John Blattner's final acceptance of Runner 3.3.0 and private Draft Runner 0.10.0-personal. The active tree is `GC TEXT FILES/GC GPT-6`; its eleven transitioned workbooks are already present. GPT-5.6 remains closed. A selectable historical model does not reopen its cohort, and activation does not authorize new sessions, exports, placement, workbook or SQLite work, Git operations, or archival accession.
+John Blattner accepted formal closeout of GPT-6 and activated GPT-6.2 as the routine-workflow generation effective November 29, 2026. The final GPT-6 cohort contains 44 preserved sessions with none pending. At activation, `GC TEXT FILES/GC GPT-6.2` contained twelve workbooks with 266 planned topics and zero filed sessions. GPT-6 previously became active on October 8, 2026, with eleven transitioned workbooks. GPT-5.6 remains closed. Session creation, export, placement, workbook and SQLite operations, Git operations, and archival accession retain their separate authorization requirements. The accepted releases are installed Runner 3.4.0 and private source-only Draft Runner 0.11.0-personal. [November 29 compatibility closeout](<GC ARCHIVE/GC 2026/GC GPT-6.2 COMPATIBILITY REVIEW - 2026-11-29/CLOSEOUT.md>)
 
 [The October 8 activation closeout](<GC ARCHIVE/GC 2026/GC GPT-6 ACTIVATION - 2026-10-08/CLOSEOUT.md>) records final acceptance and release-validation limitations. [The October 2 closeout](<GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01/CLOSEOUT.md>) records the earlier Runner 3.2.0 outcome. These are historical evidence, not current installation instructions. Current behavior and release details remain in the [Runner documentation](<GC APPS/GC RUNNER/README.md>), [Runner changelog](<GC APPS/GC RUNNER/CHANGELOG.md>) and [Draft Runner documentation](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>).
 
@@ -202,10 +202,10 @@ The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`,
 
 ## Current Standard
 
-The active GPT-6 generation tree, activated with owner acceptance on October 8, 2026, is:
+Use the following generation tree for routine work effective November 29, 2026.
 
 ```text
-GC TEXT FILES/GC GPT-6
+GC TEXT FILES/GC GPT-6.2
 ```
 
 The canonical methodology remains:

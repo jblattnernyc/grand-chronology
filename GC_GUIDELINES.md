@@ -28,6 +28,10 @@ There will be multiple directories, each devoted to a particular topic. These fo
 
 Topic-only placeholder rows may be retained only in spreadsheet indexes for the project's current default ChatGPT model generation. The current default ChatGPT model generation is the current model-generation tree identified in `AGENTS.md`. Every placeholder row must contain a nonempty Topic field. Spreadsheet indexes for previous ChatGPT model generations must contain only completed session records and must not retain unused placeholder rows. Rows without a Topic field must not be retained as placeholders in any model generation.
 
+For the November 29, 2026 GPT-6 closeout and subsequent model-generation transitions, remove source folders left unused by an authorized move of workbooks or other files to the successor generation. Verify the moved files at their approved destinations, then inspect the affected source folders, including hidden entries. Remove empty folders from the deepest affected subfolder upward within the outgoing generation tree, using an empty-directory operation such as `rmdir`. Retain folders that still contain records, workbooks, templates, or other files. Record the removed paths and any residual entries in the transition results.
+
+For the November 29, 2026 GPT-6 closeout and subsequent model-generation transitions, treat recovery copies as temporary working files. If a transition uses recovery copies, remove those copies and their empty recovery directories once the transition results have been verified. Keep the verification record and document the cleanup. Exclude recovery copies from the completed closeout workspace and its archival accession.
+
 Existing archived Grand Chronology transcript files under `GC TEXT FILES`, including official Markdown exports and preserved legacy text exports, are immutable preservation records. They must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents. Corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation.
 
 Examples:
@@ -56,7 +60,7 @@ The supplementary response categories `GC PAIRWISE COMPARISONS`, `GC ITERATIVE R
 
 ## SUPPLEMENTARY RESPONSE COMPANION RECORDS
 
-Effective October 26, 2026, GPT-6 supplementary response records use minimalist Markdown templates in the corresponding category directories under `GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS`. They are companion records, not replacement official transcripts or additional official sessions; they do not change the fixed 35-prompt methodology.
+For GPT-6.2, use the three editable Markdown templates in their respective category directories under `GC TEXT FILES/GC GPT-6.2/GC SUPPLEMENTARY MATERIALS`. On October 26, 2026, GPT-6 adopted minimalist Markdown templates in the corresponding category directories under `GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS`. They are companion records, not replacement official transcripts or additional official sessions; they do not change the fixed 35-prompt methodology.
 
 | Category | Meaning and record order after identification |
 |---|---|
@@ -425,7 +429,9 @@ Preserve supported selections, unsupported values and inactive compatibility dat
 
 The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a local-runtime workflow to Runner. Neither application reads or changes ChatGPT settings or accesses an external service. Draft Runner retains its six-prompt profile, fixed Notes and separate state path. The dated September 8 semantic contract remains historical; its successor requires separate authorization.
 
-GPT-6 became the active routine-workflow generation on October 8, 2026, following John Blattner's final acceptance of Runner 3.3.0 and private Draft Runner 0.10.0-personal. The active tree is `GC TEXT FILES/GC GPT-6`; its eleven transitioned workbooks are already present. GPT-5.6 remains closed. A selectable historical model does not reopen its cohort, and activation does not authorize new sessions, exports, placement, workbook or SQLite work, Git operations, or archival accession.
+John Blattner accepted formal closeout of GPT-6 and activated GPT-6.2 as the routine-workflow generation effective November 29, 2026. The final GPT-6 cohort contains 44 preserved sessions with none pending. At activation, `GC TEXT FILES/GC GPT-6.2` contained twelve workbooks with 266 planned topics and zero filed sessions. GPT-6 previously became active on October 8, 2026, with eleven transitioned workbooks. GPT-5.6 remains closed. Session creation, export, placement, workbook and SQLite operations, Git operations, and archival accession retain their separate authorization requirements. The accepted releases are installed Runner 3.4.0 and private source-only Draft Runner 0.11.0-personal. [November 29 compatibility closeout](<GC ARCHIVE/GC 2026/GC GPT-6.2 COMPATIBILITY REVIEW - 2026-11-29/CLOSEOUT.md>)
+
+The owner’s decision and workbook verification are filed together in the 2026 archive. [Owner acceptance and transition record](<GC ARCHIVE/GC 2026/GC GPT-6.0 CLOSEOUT - 2026-11-29/CLOSEOUT.md>)
 
 [The October 8 activation closeout](<GC ARCHIVE/GC 2026/GC GPT-6 ACTIVATION - 2026-10-08/CLOSEOUT.md>) records final acceptance and release-validation limitations. [The October 2 closeout](<GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01/CLOSEOUT.md>) records the earlier Runner 3.2.0 outcome. These are historical evidence, not current installation instructions. Current behavior and release details remain in the [Runner documentation](<GC APPS/GC RUNNER/README.md>), [Runner changelog](<GC APPS/GC RUNNER/CHANGELOG.md>) and [Draft Runner documentation](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>).
 

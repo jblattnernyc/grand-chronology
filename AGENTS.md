@@ -11,9 +11,9 @@ This document defines the operational standard for all AI agents and contributor
 1. The canonical project methodology is defined in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC_GUIDELINES.md`
 2. If any instruction in this file appears to conflict with the canonical guidelines, the canonical guidelines take precedence.
-3. GPT-6 is the active routine-workflow generation, activated with final owner acceptance on October 8, 2026. Its active generation tree is:
-   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-6`
-   - GPT-5.6 closeout is owner-accepted and closed. The active GPT-6 tree already contains the eleven transitioned workbooks; do not repeat that transition.
+3. GPT-6.2 is the active routine-workflow generation, effective November 29, 2026, with final acceptance by John Blattner. Its active generation tree is:
+   - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES/GC GPT-6.2`
+   - GPT-6 closed with 44 preserved sessions and none pending. GPT-5.6 remains closed. The accepted GPT-6.2 transition placed twelve workbooks in the active tree.
 4. The project-level user guide is located at:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/USER_GUIDE.md`
 
@@ -42,11 +42,13 @@ The timestamp records one instant using Eastern local human-readable and RFC 282
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC TEXT FILES`
    Existing archived transcript files in this tree, including official Markdown exports and preserved legacy text exports, must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents.
 2. Active generation directories:
-   - `GC GPT-6` (active; owner-accepted activation October 8, 2026)
+   - `GC GPT-6.2` (active effective November 29, 2026)
+   - `GC GPT-6` (activated October 8, 2026, closed November 29, 2026)
    - `GC GPT-5.6` (closed historical cohort)
    - `GC GPT-5.5`, `GC GPT-5.4`, `GC GPT-5.2`, `GC GPT-5.0`, `GC GPT-4.1`, `GC GPT-4` (historical phases)
 3. Topic-level organization must remain explicit (for example: `GC COSMOLOGY`, `GC AI`, `GC FIELDS`, `GC MUSIC GENRES`).
 4. Each active topic directory should include its associated Microsoft Excel `.xlsx` index where applicable. Legacy Apple Numbers `.numbers` files may remain as preserved originals or historical migration sources, but they should not be treated as the active working spreadsheet format.
+   For future generation closeouts, verify successor files, remove source folders emptied by the approved moves, and remove any temporary recovery copies after successful verification. Follow the [canonical directory policy](GC_GUIDELINES.md#directories).
 5. Archived historical material and superseded documentation snapshots remain in:
    - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE`
    This tree is tracked in the private repository as append-only historical evidence. Existing tracked files must not be modified, renamed, moved, or deleted; new historical records may be added. Active application source is maintained outside `GC ARCHIVE`.
