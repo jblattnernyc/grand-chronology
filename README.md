@@ -1,8 +1,24 @@
 # Grand Chronology
 
-Grand Chronology is an archival and historiographic project created by John Blattner. It uses a fixed 35-prompt ChatGPT session protocol to build a structured archive of AI-assisted research conversations across cosmology, natural history, prehistory, history, topical human developments, and speculative futures.
+Grand Chronology is John Blattner’s collection of AI-assisted research conversations on cosmology, natural history, prehistory, history, and other subjects studied over time. Each official session uses the same sequence of 35 prompts. Readers can follow one subject from its opening definition through its chronology and historiography, or compare how different sessions address the same question.
 
-The project is designed for long-term scholarly reuse. Its core priorities are chronological clarity, methodological consistency, metadata integrity, and preservation of the original exported conversation record.
+## Find a session
+
+Open the session collection, choose a model-generation folder, then browse its topic folders. For example, open `GC GPT-6`, then `GC MUSIC`, to find sessions on medieval, Renaissance, and other periods of music. Open a Markdown (`.md`) or older plain-text (`.txt`) file to read the conversation. Topic workbooks list titles and filenames for archived sessions. Active workbooks may also list subjects under consideration for future sessions. Look for a transcript filename to find a conversation you can read. [Browse the collection](<GC TEXT FILES/>) · [Explore the music sessions](<GC TEXT FILES/GC GPT-6/GC MUSIC/>)
+
+Official topic folders contain full 35-prompt sessions. In the GPT-6 collection, the intentional drafts use six prompts. Extra chats are separately classified conversations, and a response-alternatives companion preserves additional wording from an existing session. The transcripts document what the assistant said. When using a historical or scientific claim, consult the underlying evidence cited in the response. [Project methodology](GC_GUIDELINES.md)
+
+## Cite the collection or a session
+
+For the collection as a whole, cite John Blattner, *Grand Chronology*, and include the repository URL and the revision you consulted. The citation file supplies the project title and creator in machine-readable form. [Project citation metadata](CITATION.cff)
+
+For an individual session, give its recorded title, model generation, and collection name. Link to the exact file at a specific commit so another reader can retrieve the same text. When quoting a response, also identify the prompt by number or opening words. If you quote a work reproduced in a response, credit its original author and source as well.
+
+**Example citation**
+
+“Medieval Music Explained.” GPT-6 session in *Grand Chronology*, collected by John Blattner, response to “What is medieval music?” [Transcript at the cited revision](https://github.com/jblattnernyc/grand-chronology-private/blob/497e92e8ff7ba0cb7b10f9c44069a0b73df911d3/GC%20TEXT%20FILES/GC%20GPT-6/GC%20MUSIC/20261102-1247-ChatGPT-Medieval%20Music%20Explained.md)
+
+For reuse permissions by material type, see the [attribution notice](NOTICE.md) and [licensing terms](LICENSE).
 
 ## Project History and Recognition
 
