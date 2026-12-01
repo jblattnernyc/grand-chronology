@@ -33,6 +33,7 @@ INDEX_TRANSITION_VALIDATOR := $(INDEX_DIR)/validate_gpt56_transition.py
 INDEX_CREDENTIAL_GUARD := $(INDEX_DIR)/check_committed_credentials.py
 INDEX_GIT_RECOVERY := $(INDEX_DIR)/run_git_recovery_test.py
 RECOVERY_ALLOW_SOURCE_CHANGES ?= 0
+export RECOVERY_EXPECTED_VISIBILITY ?= private
 
 SKILL_DIR := $(ROOT)/skills/grand-chronology
 SKILL := $(SKILL_DIR)/SKILL.md
@@ -168,11 +169,11 @@ git-hooks-install: ## Activate the tracked local Git hooks for this clone.
 	@printf "Grand Chronology local Git hooks activated.\n"
 
 .PHONY: recovery-test
-recovery-test: ## Clone, fully validate, and remove a temporary copy of the private repository.
+recovery-test: ## Verify expected visibility, validate a temporary recovery clone, and remove it.
 	@if [[ "$(RECOVERY_ALLOW_SOURCE_CHANGES)" == "1" ]]; then \
-		$(PYTHON) "$(INDEX_GIT_RECOVERY)" --allow-source-changes; \
+		$(PYTHON) "$(INDEX_GIT_RECOVERY)" --expected-visibility "$$RECOVERY_EXPECTED_VISIBILITY" --allow-source-changes; \
 	else \
-		$(PYTHON) "$(INDEX_GIT_RECOVERY)"; \
+		$(PYTHON) "$(INDEX_GIT_RECOVERY)" --expected-visibility "$$RECOVERY_EXPECTED_VISIBILITY"; \
 	fi
 
 .PHONY: index-metadata

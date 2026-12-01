@@ -6,6 +6,10 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### Recovery visibility verification
+
+- December 1, 2026. The recovery utility and root Make target accept an explicit public visibility expectation for use after conversion. Existing invocations require private visibility. Both GitHub visibility fields must agree with the expectation before cloning.
+
 ### Fixed GPT-6 RTF template accession exception
 
 - 2026-10-29: Added the owner-authorized two-template relocation exception with exact source/destination paths, approved SHA-256 values for both Git blobs, unchanged regular-file modes, and before/after absence checks. Supports exact renames and deletion/addition representations in staged and immutable-tree range checks; changed staged inputs fail closed.

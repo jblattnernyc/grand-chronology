@@ -203,7 +203,7 @@ The twelve inspection targets—`integrity`, `metadata`, `count`, `formats`, `qu
 
 Read-only database access prohibits these commands from changing the opened database. It does not promise that every SQLite configuration produces no filesystem activity: a catalog using write-ahead logging may depend on associated WAL or shared-memory files. The inspection targets do not change journal mode or remove sidecar files.
 
-The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. See the root `GIT_RECOVERY.md` for the complete procedure.
+The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. The default expected visibility is private. For a separately authorized post-conversion test, set `RECOVERY_EXPECTED_VISIBILITY=public`. See the root `GIT_RECOVERY.md` for the complete procedure.
 
 ## Active Workspace and Archive-Accession Safeguards
 

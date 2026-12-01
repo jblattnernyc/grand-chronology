@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 
+import json
 import sqlite3
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from run_git_recovery_test import (
     RecoveryError,
+    build_parser,
     changed_historical_archive_paths,
     changed_transcript_paths,
     compare_manifests,
@@ -18,10 +21,42 @@ from run_git_recovery_test import (
     transcript_manifest,
     validate_database,
     validate_repository_url,
+    verify_github_state,
 )
 
 
 class GitRecoveryTests(unittest.TestCase):
+    def test_visibility_defaults_to_private_and_accepts_public(self):
+        parser = build_parser()
+        self.assertEqual(parser.parse_args([]).expected_visibility, "private")
+        options = parser.parse_args(["--expected-visibility", "public", "--allow-source-changes"])
+        self.assertEqual(options.expected_visibility, "public")
+        self.assertTrue(options.allow_source_changes)
+
+    def test_visibility_fields_must_match_expected_state(self):
+        run = {"headSha": "abc", "status": "completed", "conclusion": "success", "url": "run-url"}
+        for expected in ("private", "public"):
+            for actual in ("PRIVATE", "PUBLIC", "INTERNAL", None):
+                for private_flag in (True, False, None, "false"):
+                    with self.subTest(expected=expected, actual=actual, private_flag=private_flag):
+                        repo = {"defaultBranchRef": {"name": "main"}}
+                        if actual is not None:
+                            repo["visibility"] = actual
+                        if private_flag is not None:
+                            repo["isPrivate"] = private_flag
+                        responses = [
+                            subprocess.CompletedProcess([], 0, stdout=json.dumps(data))
+                            for data in (None, repo, [run])
+                        ]
+                        with patch("run_git_recovery_test.run_command", side_effect=responses) as command:
+                            if actual == expected.upper() and private_flag is (expected == "private"):
+                                result = verify_github_state("owner/repo", "abc", "check.yml", expected)
+                                self.assertEqual(result, (actual, "run-url"))
+                            else:
+                                with self.assertRaisesRegex(RecoveryError, "visibility"):
+                                    verify_github_state("owner/repo", "abc", "check.yml", expected)
+                                self.assertEqual(command.call_count, 2)
+
     def test_recovery_workspace_is_removed_after_success(self):
         with tempfile.TemporaryDirectory() as parent:
             marker = Path(parent) / "preserve-parent.txt"

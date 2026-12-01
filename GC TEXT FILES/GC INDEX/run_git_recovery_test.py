@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run an isolated recovery-clone validation of the private Git repository."""
+"""Run an isolated recovery-clone validation of the canonical Git repository."""
 
 from __future__ import annotations
 
@@ -110,7 +110,7 @@ def validate_repository_url(url: str, repository_slug: str) -> None:
     if path_slug.endswith(".git"):
         path_slug = path_slug[:-4]
     if path_slug != repository_slug:
-        raise RecoveryError("The recovery URL does not identify the configured private repository.")
+        raise RecoveryError("The recovery URL does not identify the configured canonical repository.")
 
 
 def locate_repository_root(start: Path) -> Path:
@@ -254,7 +254,9 @@ def recovery_workspace(*, parent: Path | None = None) -> Iterator[Path]:
         yield Path(temporary_root)
 
 
-def verify_github_state(repository_slug: str, head: str, workflow: str) -> tuple[str, str]:
+def verify_github_state(
+    repository_slug: str, head: str, workflow: str, expected_visibility: str = "private"
+) -> tuple[str, str]:
     run_command(["gh", "auth", "status"])
     repository_data = json.loads(
         run_command(
@@ -270,8 +272,11 @@ def verify_github_state(repository_slug: str, head: str, workflow: str) -> tuple
     )
     visibility = str(repository_data.get("visibility", "")).upper()
     default_branch = (repository_data.get("defaultBranchRef") or {}).get("name")
-    if visibility != "PRIVATE" or not repository_data.get("isPrivate"):
-        raise RecoveryError("The configured GitHub repository is not private.")
+    if expected_visibility not in ("private", "public"):
+        raise RecoveryError("Expected repository visibility must be private or public.")
+    expected_private = expected_visibility == "private"
+    if visibility != expected_visibility.upper() or repository_data.get("isPrivate") is not expected_private:
+        raise RecoveryError(f"GitHub did not confirm the expected {expected_visibility} repository visibility.")
     if default_branch != DEFAULT_BRANCH:
         raise RecoveryError("The GitHub default branch is not main.")
 
@@ -348,7 +353,7 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
     ).stdout.strip()
     remote_head = remote_line.split()[0] if remote_line else ""
     if remote_head != source_head:
-        raise RecoveryError("The source HEAD does not match the private remote main branch.")
+        raise RecoveryError("The source HEAD does not match the canonical remote main branch.")
 
     source_clean = working_tree_clean(source_root)
     if not source_clean and not args.allow_source_changes:
@@ -373,7 +378,7 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
     if not source_archive_manifest_before:
         raise RecoveryError("The tracked historical archive is empty.")
     visibility, workflow_url = verify_github_state(
-        DEFAULT_GITHUB_REPOSITORY, source_head, DEFAULT_WORKFLOW
+        DEFAULT_GITHUB_REPOSITORY, source_head, DEFAULT_WORKFLOW, args.expected_visibility
     )
 
     temporary_path: Path | None = None
@@ -395,7 +400,7 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
         )
         clone_head = git_output(clone, "rev-parse", "HEAD")
         if clone_head != source_head or git_output(clone, "rev-parse", "origin/main") != source_head:
-            raise RecoveryError("The recovery clone does not match the private remote main commit.")
+            raise RecoveryError("The recovery clone does not match the canonical remote main commit.")
         if git_output(clone, "branch", "--show-current") != DEFAULT_BRANCH:
             raise RecoveryError("The recovery clone did not check out main.")
         run_command(["git", "fsck", "--full", "--strict"], cwd=clone)
@@ -479,6 +484,12 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--expected-visibility",
+        choices=("private", "public"),
+        default="private",
+        help="Required GitHub repository visibility (default: private).",
+    )
     parser.add_argument(
         "--allow-source-changes",
         action="store_true",

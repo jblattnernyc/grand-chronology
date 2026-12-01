@@ -2,9 +2,9 @@
 
 ## Purpose
 
-This guide defines the deterministic procedure for testing whether the private Grand Chronology Git repository can restore its tracked scholarly core. It covers Git and GitHub recovery validation only. It does not configure, schedule, or test storage for material outside the private Git repository.
+This guide defines the deterministic procedure for testing whether the canonical Grand Chronology Git repository can restore its tracked scholarly core. It covers Git and GitHub recovery validation only. It does not configure, schedule, or test storage for material outside the private Git repository.
 
-The canonical private remote is:
+The canonical remote is:
 
 ```text
 https://github.com/jblattnernyc/grand-chronology-private.git
@@ -49,19 +49,27 @@ Run the complete recovery test from a clean, synchronized `main` checkout:
 make recovery-test
 ```
 
+The default expectation is `private`. Use it during preparation for the conversion selected on December 1, 2026. After an authorized change to public visibility, use the following command for an authorized recovery test against the same canonical remote:
+
+```bash
+make recovery-test RECOVERY_EXPECTED_VISIBILITY=public
+```
+
+The direct Python option is `--expected-visibility private|public`. A mismatch or missing visibility field stops validation before cloning. The option defines the required state for that run. Only a separate GitHub operation can change the actual visibility.
+
 Prerequisites:
 
 - Git
 - Python 3
 - GNU Make
-- GitHub CLI authenticated for the private repository
+- GitHub CLI authenticated with read access to the canonical repository and its workflow runs
 - The project validation dependencies already required by `make check` and `make index-rebuild-check`
 - Network access to GitHub
 
 The command performs the following operations:
 
-1. Confirms that the source checkout is on `main` and that `HEAD`, the local `origin/main` reference, and the private remote `main` commit agree.
-2. Confirms through GitHub that the repository is private, that `main` is the default branch, and that the workflow result for the exact recovery commit succeeded.
+1. Confirms that the source checkout is on `main` and that `HEAD`, the local `origin/main` reference, and the live remote `main` commit agree.
+2. Confirms that GitHub’s visibility and private-status fields both match the expected visibility, that `main` is the default branch, and that the workflow result for the exact recovery commit succeeded.
 3. Verifies that the source checkout contains no archived-transcript or tracked historical-archive changes.
 4. Creates a uniquely named, program-owned temporary directory through Python's `TemporaryDirectory` interface.
 5. Clones only `main`, without tags, into that temporary directory.
@@ -108,7 +116,7 @@ The final Git status must be clean. The locally generated `gc_text_files.sqlite`
 
 A successful automated test reports:
 
-- Private repository visibility
+- Verified repository visibility matching the expected value
 - Exact tested commit
 - Dynamically discovered tracked-file and transcript counts
 - Identical transcript SHA-256 manifests

@@ -119,7 +119,7 @@ These regression tests include recovery safety and validation logic without cont
 make recovery-test
 ```
 
-The full target requires authenticated GitHub access, creates and removes a program-owned temporary clone, compares both transcript and `GC ARCHIVE` SHA-256 manifests, and is not part of ordinary `make check`. Consult the root `GIT_RECOVERY.md` before using the authorized implementation mode for a source checkout with non-preservation source changes.
+Use the default private expectation during conversion preparation. After an authorized visibility change, use `make recovery-test RECOVERY_EXPECTED_VISIBILITY=public` for a separately authorized public recovery check. The full target requires authenticated GitHub access, creates and removes a program-owned temporary clone, compares both transcript and `GC ARCHIVE` SHA-256 manifests, and is not part of ordinary `make check`. Consult the root `GIT_RECOVERY.md` before using the authorized implementation mode for a source checkout with non-preservation source changes.
 
 ### Active project workspaces and archive accessions
 
