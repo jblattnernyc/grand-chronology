@@ -6,6 +6,10 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### GPT-6.2 message timestamps
+
+- December 2, 2026. Extraction rules `2026-12-02.1` recognize the exact ` · gpt-6-2-thinking` suffix observed in the modernist music export. Assistant identity and archival timestamps continue to come from session metadata.
+
 ### Recovery visibility verification
 
 - December 1, 2026. The recovery utility and root Make target accept an explicit public visibility expectation for use after conversion. Existing invocations require private visibility. Both GitHub visibility fields must agree with the expectation before cloning.

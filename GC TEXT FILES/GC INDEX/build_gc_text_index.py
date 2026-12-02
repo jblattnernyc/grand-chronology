@@ -22,7 +22,7 @@ DEFAULT_TEXT_ROOT = SCRIPT_DIR.parent
 DEFAULT_DB_PATH = SCRIPT_DIR / "gc_text_files.sqlite"
 DEFAULT_SCHEMA_PATH = SCRIPT_DIR / "gc_schema.sql"
 SCHEMA_VERSION = "5"
-EXTRACTION_RULES_VERSION = "2026-10-18.1"
+EXTRACTION_RULES_VERSION = "2026-12-02.1"
 
 MARKDOWN_ROLE_HEADING_RE = re.compile(r"(?im)^\s*#{2,6}\s+(USER|YOU|ASSISTANT|CHATGPT|THOUGHTS)\s*$")
 MARK_ZHAO_ROLE_HEADING_RE = re.compile(r"(?im)^[ \t]*#{2,6}[ \t]*(PROMPT|RESPONSE|THOUGHTS?)[ \t]*:[ \t]*\r?$")
@@ -31,7 +31,7 @@ DETAILS_BLOCK_RE = re.compile(
 )
 MARK_MESSAGE_TIMESTAMP_RE = re.compile(
     r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M"
-    r"(?: (?-i:· gpt-6-thinking))?\s*$",
+    r"(?: (?-i:· gpt-6(?:-2)?-thinking))?\s*$",
     re.IGNORECASE,
 )
 CHATGPT_HEADER_LINK_RE = re.compile(

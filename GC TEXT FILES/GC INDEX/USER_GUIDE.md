@@ -191,7 +191,7 @@ Important fields:
 
 Use `schema_version` to track structural changes to the database tables. Use `extraction_rules_version` to track changes in how metadata is parsed from source files.
 
-Schema version `5` adds nullable `sessions.conversation_id`. Current extraction rules version `2026-10-18.1` retains the Conversation ID behavior introduced in `2026-08-03.1`: it reads one canonical value from a recognized user Prompt #35 block and falls back to the directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent. A present blank, placeholder, malformed, or duplicated field remains null and suppresses fallback. The index does not infer, reconstruct, normalize, or source identifiers from spreadsheets.
+Schema version `5` adds nullable `sessions.conversation_id`. Current extraction rules version `2026-12-02.1` retains the Conversation ID behavior introduced in `2026-08-03.1`: it reads one canonical value from a recognized user Prompt #35 block and falls back to the directly parsed Mark Zhao header UUID only when the Prompt #35 field is absent. A present blank, placeholder, malformed, or duplicated field remains null and suppresses fallback. The index does not infer, reconstruct, normalize, or source identifiers from spreadsheets.
 
 ## Validation After Rebuild
 
@@ -263,7 +263,7 @@ For Markdown exports, the indexer recognizes role headings from `##` through `##
 
 It also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata header and timestamped `## Prompt:` / `## Response:` exchanges. A Mark file must contain one unambiguous header conversation URL and UUID. Legitimate consecutive response fragments stay associated with one prompt; thoughts and closed inactive alternatives are excluded; open active branches remain included. Mixed, malformed, orphaned, incomplete, or identity-ambiguous structures fail explicitly instead of shifting exchanges.
 
-Historical bare message timestamps remain supported. The exact optional suffix ` · gpt-6-thinking` is accepted with a case-sensitive label and the displayed spaces and middle dot; unrelated suffixes remain errors. The exporter label remains supplementary content in `body_text`. It does not replace assistant metadata or supply a missing final archival timestamp. Invalid timestamp diagnostics identify the source filename and both heading and timestamp lines.
+Historical bare message timestamps remain supported. The indexer also accepts the exact suffixes ` · gpt-6-thinking` and ` · gpt-6-2-thinking`, including the displayed capitalization, spaces, and middle dot. The exporter label remains supplementary content in `body_text`. It does not replace assistant metadata or supply a missing final archival timestamp. Invalid timestamp diagnostics identify the source filename and both heading and timestamp lines.
 
 Turn-count normalization rules:
 

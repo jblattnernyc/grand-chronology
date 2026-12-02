@@ -681,13 +681,15 @@ class CurrentExporterCompatibilityTests(unittest.TestCase):
 
     def test_timestamp_suffix_is_bounded(self):
         for line in ("7/31/2026, 9:03 AM", "7/31/2026, 9:03:00 pm",
-                     "7/31/2026, 9:03:00 PM · gpt-6-thinking"):
+                     "7/31/2026, 9:03:00 PM · gpt-6-thinking",
+                     "12/1/2026, 10:43:10 PM · gpt-6-2-thinking"):
             with self.subTest(line=line):
                 content, error = gc_verifier._strip_mark_message_timestamp(line + "\nBody.")
                 self.assertIsNone(error)
                 self.assertEqual(content, "Body.")
         for suffix in (" · gpt-6", " · GPT-6-thinking", " - gpt-6-thinking",
-                       " · gpt-6-thinking extra", " commentary", " · "):
+                       " · gpt-6-thinking extra", " commentary", " · ", " · GPT-6-2-thinking",
+                       " · gpt-6.2-thinking", " · gpt-6-2-thinking extra"):
             with self.subTest(suffix=suffix):
                 line = "7/31/2026, 9:03:00 PM" + suffix
                 text = build_mark_zhao(build_messages(build_chatgpt_prompt_35())).replace(

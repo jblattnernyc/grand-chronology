@@ -255,14 +255,15 @@ class ExportTimestampTests(unittest.TestCase):
         for stamp in ("8/3/2026, 9:00 AM", "08/03/2026, 09:00:01 pm", " 8/3/2026, 9:00:01 AM  "):
             with self.subTest(stamp=stamp):
                 self.assertIsNotNone(build_gc_text_index.MARK_MESSAGE_TIMESTAMP_RE.fullmatch(stamp))
-        for stamp in ("8/3/2026, 9:00 AM · gpt-6-thinking", "8/3/2026, 9:00:01 PM · gpt-6-thinking"):
+        for stamp in ("8/3/2026, 9:00 AM · gpt-6-thinking", "8/3/2026, 9:00:01 PM · gpt-6-thinking",
+                      "12/1/2026, 10:43:10 PM · gpt-6-2-thinking"):
             with self.subTest(stamp=stamp):
                 self.assertIsNotNone(build_gc_text_index.MARK_MESSAGE_TIMESTAMP_RE.fullmatch(stamp))
 
     def test_unrelated_and_malformed_suffixes_are_rejected(self):
         for suffix in (" · ", " · GPT-6-thinking", " · gpt-6", " · arbitrary", " - gpt-6-thinking",
                        "· gpt-6-thinking", " ·gpt-6-thinking", " · gpt-6-thinking trailing",
-                       " · gpt-6-thinking · gpt-6-thinking"):
+                       " · gpt-6-thinking · gpt-6-thinking", " · gpt-6.2-thinking", " · gpt-6-3-thinking"):
             with self.subTest(suffix=suffix):
                 text = build_mark_zhao_sample(None).replace("9:00:01 AM", "9:00:01 AM" + suffix)
                 with self.assertRaisesRegex(ValueError, "synthetic.md: heading line .*timestamp line"):
@@ -343,7 +344,7 @@ class RebuildSafetyTests(unittest.TestCase):
             self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], 5)
             metadata = dict(conn.execute("SELECT key, value FROM index_metadata"))
             self.assertEqual(metadata["database_name"], self.db.name)
-            self.assertEqual(metadata["extraction_rules_version"], "2026-10-18.1")
+            self.assertEqual(metadata["extraction_rules_version"], "2026-12-02.1")
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM sessions_fts WHERE sessions_fts MATCH 'Distinctive'").fetchone()[0], 1)
         self.assert_clean()
 

@@ -18,6 +18,8 @@ The server opens the SQLite index in read-only mode and does not expose arbitrar
 
 Prompt-level retrieval preserves legacy text, Superpower Markdown, and local GPT-OSS/Ollama behavior and also recognizes the verified Mark Zhao / ChatGPTExporter.com `6.8.1` metadata header and timestamped `## Prompt:` / `## Response:` exchanges. For Mark files, one unambiguous source conversation URL and UUID are required. Legitimate response fragments remain attached to the preceding prompt; thoughts and closed inactive alternatives are excluded; open active branches remain included.
 
+For numbered excerpts, message timestamps may be bare or end in the exact suffix ` · gpt-6-thinking` or ` · gpt-6-2-thinking`. The parser checks the capitalization, spaces, and middle dot and removes the timestamp line from the returned message.
+
 Malformed, mixed, orphaned, incomplete, or identity-ambiguous Mark structures fail explicitly instead of shifting prompt-response associations. Parsing is read-only and preserves visible links, citations, Markdown, Unicode, and source bytes. Parser acceptance does not establish official status, factual correctness, source fidelity, or archival authorization.
 
 ## Optional Verifier-Backed Analysis

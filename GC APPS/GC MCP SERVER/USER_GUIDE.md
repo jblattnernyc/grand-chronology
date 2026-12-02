@@ -10,6 +10,8 @@ It is not a replacement for the canonical methodology, the Runner, the optional 
 
 The server's prompt-level parser supports legacy text, Superpower Markdown, local GPT-OSS/Ollama behavior, and the verified Mark Zhao `6.8.1` timestamped Prompt/Response structure. Mark parsing requires one unambiguous source conversation URL and UUID, keeps consecutive response fragments with their prompt, excludes thoughts and closed inactive branches, and preserves open active branches. Malformed or ambiguous structures fail explicitly. Visible links, citations, Markdown, Unicode, and transcript bytes are not rewritten. Parser acceptance does not prove official status, factual correctness, source fidelity, or archival authority.
 
+For numbered excerpts, message timestamps may be bare or end in the exact suffix ` · gpt-6-thinking` or ` · gpt-6-2-thinking`. The parser checks the capitalization, spaces, and middle dot and removes the timestamp line from the returned message.
+
 ## Basic Setup
 
 Install the MCP Python package:

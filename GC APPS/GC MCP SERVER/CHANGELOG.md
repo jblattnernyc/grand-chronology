@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- December 2, 2026. Numbered transcript excerpts now support the exact exporter timestamp suffixes ` · gpt-6-thinking` and ` · gpt-6-2-thinking` alongside bare timestamps. Malformed suffixes still produce a transcript parsing error.
+
 ## 2026-09-16 — P-04 wording-only clarification
 
 - Clarified server instructions and user documentation to distinguish saved index timestamp classifications from optional Verifier diagnostics and to preserve historical applicability and advisory status.

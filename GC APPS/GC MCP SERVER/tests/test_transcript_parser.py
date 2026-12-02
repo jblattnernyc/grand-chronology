@@ -164,6 +164,23 @@ Powered by [ChatGPT Exporter](https://www.chatgptexporter.com)
         identity = extract_chatgpt_identity(text)
         self.assertEqual(identity.conversation_uuid, "11111111-2222-4333-8444-555555555555")
 
+    def test_mark_zhao_response_timestamp_suffixes(self) -> None:
+        url = "https://chatgpt.com/c/11111111-2222-4333-8444-555555555555"
+        text = (
+            f"**Link:** [{url}]({url})\n"
+            "## Prompt:\n12/1/2026, 10:43 PM\nQuestion.\n"
+            "## Response:\n12/1/2026, 10:43:10 pm{suffix}\nAnswer."
+        )
+        for suffix in ("", " · gpt-6-thinking", " · gpt-6-2-thinking"):
+            with self.subTest(suffix=suffix):
+                messages = parse_transcript_messages(text.format(suffix=suffix))
+                self.assertEqual([m.content for m in messages], ["Question.", "Answer."])
+        for suffix in (" · GPT-6-2-thinking", " · gpt-6.2-thinking", " - gpt-6-thinking",
+                       " ·gpt-6-2-thinking", " · gpt-6-thinking extra", " · "):
+            with self.subTest(suffix=suffix):
+                with self.assertRaisesRegex(TranscriptParseError, "recognized timestamp"):
+                    parse_transcript_messages(text.format(suffix=suffix))
+
     def test_mark_zhao_thoughts_are_excluded(self) -> None:
         text = """# Synthetic Session
 **Link:** [https://chatgpt.com/c/11111111-2222-4333-8444-555555555555](https://chatgpt.com/c/11111111-2222-4333-8444-555555555555)

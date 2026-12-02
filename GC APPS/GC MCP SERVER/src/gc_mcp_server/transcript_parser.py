@@ -18,7 +18,7 @@ _MARK_ROLE_HEADING_RE = re.compile(
 )
 _LEGACY_ROLE_RE = re.compile(r"(?im)^\s*>>\s*(USER|ASSISTANT):\s*")
 _MARK_MESSAGE_TIMESTAMP_RE = re.compile(
-    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M\s*$",
+    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M(?: (?-i:· gpt-6(?:-2)?-thinking))?\s*$",
     re.IGNORECASE,
 )
 _DETAILS_BLOCK_RE = re.compile(

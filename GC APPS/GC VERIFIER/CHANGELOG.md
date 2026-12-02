@@ -4,6 +4,10 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-02
+
+- December 2, 2026. Parser revision `2026-12-02.1` accepts the exact GPT-6.2 exporter timestamp suffix ` · gpt-6-2-thinking` alongside bare timestamps and ` · gpt-6-thinking`.
+
 ## [3.0.0] - 2026-10-21
 
 ### Changed

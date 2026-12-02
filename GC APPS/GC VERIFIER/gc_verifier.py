@@ -39,8 +39,8 @@ except Exception:
 
 ALLOWED_SUFFIXES = {".md", ".markdown"}
 APP_NAME = "Grand Chronology Verifier"
-APP_VERSION = "3.0.0"
-TRANSCRIPT_PARSER_VERSION = "2026-10-21.1"
+APP_VERSION = "3.0.1"
+TRANSCRIPT_PARSER_VERSION = "2026-12-02.1"
 
 CANON_STEMS = [
     "What is x?",
@@ -148,7 +148,7 @@ ABBREVIATIONS = {
 ROLE_SPLIT_RE = re.compile(r"(?im)^\s*#{2,6}\s*(you|user|assistant|chatgpt|thoughts)\s*$")
 MARK_ROLE_SPLIT_RE = re.compile(r"(?im)^\s*#{2,6}\s*(prompt|response|thoughts?)\s*:\s*$")
 MARK_MESSAGE_TIMESTAMP_RE = re.compile(
-    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M(?: (?-i:· gpt-6-thinking))?\s*$",
+    r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M(?: (?-i:· gpt-6(?:-2)?-thinking))?\s*$",
     re.IGNORECASE,
 )
 MARK_FOOTER_RE = re.compile(
