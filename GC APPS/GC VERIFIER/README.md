@@ -20,7 +20,7 @@ Older builders, prior build logs, and the former `gc_verify_v2.py` launcher are 
 
 - `docs/Old Builds and Builders`
 
-That historical tree remains local and is excluded from the private Git repository. The current builder scripts, PyInstaller specification, icons, and DMG artwork are version-controlled; its `.venv`, `build`, `dist`, and `release` products are generated locally and excluded.
+That historical tree remains local and is excluded from the public Git repository. The current builder scripts, PyInstaller specification, icons, and DMG artwork are version-controlled; its `.venv`, `build`, `dist`, and `release` products are generated locally and excluded.
 
 The abandoned Verifier-side GC AI experiment is preserved under:
 

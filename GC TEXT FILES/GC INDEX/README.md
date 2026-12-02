@@ -26,13 +26,13 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_queries.sql` | Saved companion queries for inventory, audit, search, and export-style review. |
 | `build_gc_text_index.py` | Rebuild script that scans `GC TEXT FILES` and recreates the database. |
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
-| `check_git_repository.py` | Enforces the private repository boundary, excludes active root-level GC project workspaces from tracking, validates archive-accession scope, and preserves append-only transcripts and `GC ARCHIVE`, with the narrow exact owner-authorized Draft Runner relocation safeguard. |
+| `check_git_repository.py` | Enforces the canonical repository boundary, excludes active root-level GC project workspaces from tracking, validates archive-accession scope, and preserves append-only transcripts and `GC ARCHIVE`, with the narrow exact owner-authorized Draft Runner relocation safeguard. |
 | `validate_gpt56_transition.py` | Fail-closed validator for the single later-authorized, central-manifest-bound four-record GPT-5.6 transition. It is not an operational manifest or migration tool. |
 | `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with exact reviewed false-positive digests. |
 | `test_git_repository.py` | Focused regression tests for Git scope and preservation safeguards. |
 | `test_validate_gpt56_transition.py` | Synthetic passing and refusal tests for the closed exceptional validator. |
 | `test_committed_credentials.py` | Focused regression tests for credential detection and allowlist precision. |
-| `run_git_recovery_test.py` | Runs the explicit private-repository temporary recovery-clone validation. |
+| `run_git_recovery_test.py` | Runs the explicit temporary recovery-clone validation for the public repository. |
 | `test_git_recovery.py` | Network-independent regression tests for recovery safety and validation logic. |
 | `USER_GUIDE.md` | Practical guide for rebuilding, validating, searching, and maintaining the index. |
 | `CHANGELOG.md` | Chronological record of notable index, parser, database, query, and documentation changes. |
@@ -203,7 +203,7 @@ The twelve inspection targets—`integrity`, `metadata`, `count`, `formats`, `qu
 
 Read-only database access prohibits these commands from changing the opened database. It does not promise that every SQLite configuration produces no filesystem activity: a catalog using write-ahead logging may depend on associated WAL or shared-memory files. The inspection targets do not change journal mode or remove sidecar files.
 
-The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. The default expected visibility is private. For a separately authorized post-conversion test, set `RECOVERY_EXPECTED_VISIBILITY=public`. See the root `GIT_RECOVERY.md` for the complete procedure.
+The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. The recovery test expects public visibility by default. See the root `GIT_RECOVERY.md` for the complete procedure.
 
 ## Active Workspace and Archive-Accession Safeguards
 

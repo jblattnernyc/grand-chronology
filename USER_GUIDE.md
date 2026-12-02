@@ -27,7 +27,7 @@ Use the following files and folders as the main orientation points.
 | `README.md` | Top-level overview of the repository. |
 | `GC_GUIDELINES.md` | Canonical Grand Chronology methodology. |
 | `USER_GUIDE.md` | Day-to-day workflow for operating the project archive. |
-| `GIT_RECOVERY.md` | Private-repository recovery boundary and temporary-clone validation procedure. |
+| `GIT_RECOVERY.md` | Git recovery boundary and temporary-clone validation procedure. |
 | `AGENTS.md` | Repository-level instructions for AI agents and contributors. |
 | `skills/grand-chronology/` | Repository-owned Codex skill source and interface metadata. |
 | `GC TEXT FILES/` | Session-file archive containing current Markdown exports and preserved legacy text exports. |
@@ -37,17 +37,17 @@ Use the following files and folders as the main orientation points.
 
 ### Git Repository and Backup Boundary
 
-The private Git repository includes the root methodology and documentation, the repository-owned Grand Chronology Codex skill, `GC APPS` source and active builder files, append-only historical evidence under `GC ARCHIVE`, archived transcripts and spreadsheet indexes under `GC TEXT FILES`, and reproducible index source under `GC TEXT FILES/GC INDEX`.
+The public Git repository includes the root methodology and documentation, the repository-owned Grand Chronology Codex skill, `GC APPS` source and active builder files, append-only historical evidence under `GC ARCHIVE`, archived transcripts and spreadsheet indexes under `GC TEXT FILES`, and reproducible index source under `GC TEXT FILES/GC INDEX`.
 
-The following remain local and are not restored by cloning the private repository:
+The following remain local and are not restored by cloning the canonical repository:
 
-- `GC PUBLIC EDITION`, which is maintained as an independent public repository
+- `GC PUBLIC EDITION`, the preserved local checkout of the May edition
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`, which is rebuilt locally
 - Downloaded NLP models, virtual environments, build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
-Maintain independent backups of excluded material that cannot be reconstructed from tracked sources, except Active GC Project Workspaces, which follow the risk-based policy below. `GC PUBLIC EDITION` retains its separate backup coverage. Committed and pushed `GC ARCHIVE` file contents and paths are recoverable from the private Git remote; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, so a clone cannot restore those properties. Archive additions are not protected by the remote until pushed. After cloning the private repository, obtain `GC PUBLIC EDITION` separately and run `make index-rebuild-check` to create and validate the local SQLite database.
+Maintain independent backups of excluded material that cannot be reconstructed from tracked sources, except Active GC Project Workspaces, which follow the risk-based policy below. `GC PUBLIC EDITION` retains its separate backup coverage. Committed and pushed `GC ARCHIVE` file contents and paths are recoverable from the canonical Git remote; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, so a clone cannot restore those properties. Archive additions are not protected by the remote until pushed. After cloning, run `make index-rebuild-check` to create and validate the local SQLite database.
 
-Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. Active application source is maintained outside `GC ARCHIVE`.
+Pushing commits to public `main` publishes their tracked files and commit history. Review the intended changes before pushing. Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. Active application source is maintained outside `GC ARCHIVE`.
 
 After cloning, activate the tracked local pre-push hook once:
 
@@ -57,7 +57,7 @@ make git-hooks-install
 
 The hook protects `main` against deletion and non-fast-forward pushes, scans for high-confidence credential patterns, checks transcript and historical-archive immutability against the remote branch, and runs the full project and SQLite validation. This local protection applies only to clones in which the hook has been activated.
 
-The current private repository does not have server-side `main` protection under its present GitHub plan. Every new clone must therefore run `make git-hooks-install` before it is permitted to push `main`.
+As of December 1, 2026, GitHub reports that `main` is unprotected. Every new clone must run `make git-hooks-install` before it is permitted to push `main`.
 
 Under explicit applicable authorization, run the deterministic clean-clone recovery test from a clean, synchronized `main` checkout:
 
@@ -65,7 +65,7 @@ Under explicit applicable authorization, run the deterministic clean-clone recov
 make recovery-test
 ```
 
-The command validates the private remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript and historical-archive SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
+The command verifies the public remote and its exact GitHub Actions result, creates an isolated temporary clone, activates and simulates the hook guards, runs the complete project and SQLite checks, compares archived-transcript and historical-archive SHA-256 manifests, confirms that the clone remains clean, and removes the temporary clone. See `GIT_RECOVERY.md` for prerequisites, safety guarantees, failure interpretation, and the explicitly authorized implementation-testing mode.
 
 ### Codex Skill Activation After Cloning
 
@@ -113,7 +113,7 @@ While active, the workspace:
 - must not be staged, committed, or pushed at its root-level development path; and
 - does not authorize changes to transcripts, existing archive records, unrelated application source, spreadsheets, the SQLite index, exporter staging, or `GC PUBLIC EDITION`.
 
-The private Git remote does not protect an untracked workspace before authorized accession and push. Independent backup is recommended when the work will remain active for an extended period or would be difficult to recreate, but neither backup availability nor backup verification is a prerequisite for authorized workspace creation, development, or closeout. The owner may accept temporary loss risk or use shorter phases to limit the amount of unbacked work.
+The canonical Git remote does not protect an untracked workspace before authorized accession and push. Independent backup is recommended when the work will remain active for an extended period or would be difficult to recreate, but neither backup availability nor backup verification is a prerequisite for authorized workspace creation, development, or closeout. The owner may accept temporary loss risk or use shorter phases to limit the amount of unbacked work.
 
 ### Closeout state
 

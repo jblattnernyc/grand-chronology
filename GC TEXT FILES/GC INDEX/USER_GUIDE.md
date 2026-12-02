@@ -38,11 +38,11 @@ It contains:
 | `test_build_gc_text_index.py` | Focused regression tests for parser and metadata extraction behavior. |
 | `validate_gpt56_transition.py` | Closed, fail-closed validator for the separately authorized future four-record GPT-5.6 transition; not a migration tool or operational manifest. |
 | `test_validate_gpt56_transition.py` | Synthetic passing and refusal coverage for the exceptional validator. |
-| `check_git_repository.py` | Private-repository scope, active-workspace exclusion, archive-accession eligibility, and append-only preservation safeguard. |
+| `check_git_repository.py` | Repository scope, active-workspace exclusion, archive-accession eligibility, and append-only preservation safeguard. |
 | `check_committed_credentials.py` | High-confidence committed and staged credential scanner. |
 | `test_git_repository.py` | Regression tests for Git scope and preservation safeguards. |
 | `test_committed_credentials.py` | Regression tests for credential scanning and exact false-positive handling. |
-| `run_git_recovery_test.py` | Explicit private-repository temporary recovery-clone validation. |
+| `run_git_recovery_test.py` | Validates recovery from a temporary clone of the public repository. |
 | `test_git_recovery.py` | Network-independent recovery-safety regression tests. |
 | `README.md` | Technical reference for the database structure and common commands. |
 | `USER_GUIDE.md` | Practical usage guide for maintaining and querying the index. |
@@ -119,11 +119,11 @@ These regression tests include recovery safety and validation logic without cont
 make recovery-test
 ```
 
-Use the default private expectation during conversion preparation. After an authorized visibility change, use `make recovery-test RECOVERY_EXPECTED_VISIBILITY=public` for a separately authorized public recovery check. The full target requires authenticated GitHub access, creates and removes a program-owned temporary clone, compares both transcript and `GC ARCHIVE` SHA-256 manifests, and is not part of ordinary `make check`. Consult the root `GIT_RECOVERY.md` before using the authorized implementation mode for a source checkout with non-preservation source changes.
+Run this check under separate authorization. It expects public visibility by default. The full target requires authenticated GitHub access, creates and removes a program-owned temporary clone, compares both transcript and `GC ARCHIVE` SHA-256 manifests, and is not part of ordinary `make check`. Consult the root `GIT_RECOVERY.md` before using the authorized implementation mode for a source checkout with non-preservation source changes.
 
 ### Active project workspaces and archive accessions
 
-The Git scope safeguard reserves tracked top-level `GC ` directories for the canonical private-repository roots `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`. An owner-authorized Active GC Project Workspace remains untracked at its root-level development path; staging or committing it there causes the scope check to fail. `GC PUBLIC EDITION` remains excluded because it has its own Git history.
+The Git scope safeguard reserves tracked top-level `GC ` directories for the canonical repository roots `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`. An owner-authorized Active GC Project Workspace remains untracked at its root-level development path; staging or committing it there causes the scope check to fail. `GC PUBLIC EDITION` remains excluded because it has its own Git history.
 
 After separate closeout and archival-movement authorization, a completed project folder may be added under `GC ARCHIVE/GC YYYY`, using the accession year. The scope check rejects archive paths outside a four-digit `GC YYYY` directory, case-only tracked-path collisions, archive symbolic links, dependency or cache directories, bytecode, application bundles, disk images, and packages. The separate archive immutability check permits new additions but rejects changes to every existing tracked archive record.
 

@@ -58,13 +58,13 @@ Archived `.md` and legacy `.txt` transcript files under `GC TEXT FILES` are immu
 | `gc_text_files.sqlite` | Generated database catalog. |
 | `Makefile` | Provides local maintenance, validation, and cleanup commands. |
 | `.gitignore` | Excludes the reproducible generated catalog and transient local artifacts while keeping canonical source visible. |
-| `check_git_repository.py` | Enforces private-repository scope, active-workspace exclusion, archive-accession eligibility, and append-only preservation for archived transcripts and `GC ARCHIVE`, including the narrow exact Draft Runner relocation safeguard. |
+| `check_git_repository.py` | Enforces repository scope, active-workspace exclusion, archive-accession eligibility, and append-only preservation for archived transcripts and `GC ARCHIVE`, including the narrow exact Draft Runner relocation safeguard. |
 | `validate_gpt56_transition.py` | Enforces the closed, later-authorized central-manifest exception for exactly four GPT-5.6 records; it does not perform migration. |
 | `check_committed_credentials.py` | Scans committed or staged content for high-confidence credential patterns with a narrow digest allowlist for reviewed false positives. |
 | `test_git_repository.py` | Tests Git scope and transcript safeguards. |
 | `test_validate_gpt56_transition.py` | Uses synthetic records to prove the exact transition pass and every refusal class. |
 | `test_committed_credentials.py` | Tests credential detection and exact false-positive handling. |
-| `run_git_recovery_test.py` | Creates, validates, and removes an isolated recovery clone of the private repository. |
+| `run_git_recovery_test.py` | Creates, validates, and removes an isolated recovery clone of the canonical repository. |
 | `test_git_recovery.py` | Tests recovery safety and validation logic without using the network. |
 | `README.md` | Technical reference for the index package. |
 | `USER_GUIDE.md` | Practical user-facing guide for common index operations. |

@@ -16,7 +16,7 @@ For an individual session, give its recorded title, model generation, and collec
 
 **Example citation**
 
-“Medieval Music Explained.” GPT-6 session in *Grand Chronology*, collected by John Blattner, response to “What is medieval music?” [Transcript at the cited revision](https://github.com/jblattnernyc/grand-chronology-private/blob/497e92e8ff7ba0cb7b10f9c44069a0b73df911d3/GC%20TEXT%20FILES/GC%20GPT-6/GC%20MUSIC/20261102-1247-ChatGPT-Medieval%20Music%20Explained.md)
+“Medieval Music Explained.” GPT-6 session in *Grand Chronology*, collected by John Blattner, response to “What is medieval music?” [Transcript at the cited revision](https://github.com/jblattnernyc/grand-chronology/blob/497e92e8ff7ba0cb7b10f9c44069a0b73df911d3/GC%20TEXT%20FILES/GC%20GPT-6/GC%20MUSIC/20261102-1247-ChatGPT-Medieval%20Music%20Explained.md)
 
 For reuse permissions by material type, see the [attribution notice](NOTICE.md) and [licensing terms](LICENSE).
 
@@ -30,7 +30,7 @@ Grand Chronology was subsequently selected for inclusion in the official [CS50x 
 
 - `GC_GUIDELINES.md` is the canonical methodology for Grand Chronology sessions, metadata, folder taxonomy, and application responsibilities.
 - `USER_GUIDE.md` explains the day-to-day workflow for creating, exporting, storing, validating, and preserving sessions.
-- `GIT_RECOVERY.md` defines the private-repository recovery boundary and deterministic temporary-clone validation procedure.
+- `GIT_RECOVERY.md` describes what a clone restores and how to verify recovery.
 - `AGENTS.md` defines operational standards for AI agents and contributors working in this repository.
 - `GC TEXT FILES/GC GPT-6.2` is the active routine-workflow tree effective November 29, 2026. GPT-6 and GPT-5.6 are closed.
 
@@ -48,21 +48,13 @@ If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`
 - `USER_GUIDE.md` defines the day-to-day operating workflow.
 - `AGENTS.md` defines repository-level agent and contributor rules.
 
-### Private Git Repository Boundary
+### What the repository contains
 
-The private Grand Chronology Git repository tracks the canonical methodology, project documentation, repository-owned Codex skill, application source and active builders, append-only historical evidence under `GC ARCHIVE`, archived transcripts, spreadsheet indexes, and reproducible SQLite index source. The following local workspace tree is intentionally excluded from the private repository and requires separate backup coverage:
+Readers can clone the published Git history, including archived session transcripts, spreadsheet indexes, historical project records, methodology, application source, and the tools for rebuilding the SQLite search index. Run `make index-rebuild-check` to build and validate the index locally.
 
-- `GC PUBLIC EDITION/`, which retains its own independent public Git history
+Pushing commits to `main` makes those commits and their tracked files public. Untracked workspaces, downloaded models, and local build products stay on the contributor’s machine. See the [Git recovery guide](GIT_RECOVERY.md) for backup coverage, recovery checks, and filesystem metadata that requires separate handling.
 
-The generated `GC TEXT FILES/GC INDEX/gc_text_files.sqlite` database is also excluded because it can be rebuilt from tracked transcripts, schema, queries, and builder source. Downloaded models, virtual environments, active build products, generated audit reports outside `GC ARCHIVE`, Autorunner `outputs/runs` directories, and Active GC Project Workspaces at their root-level development paths remain untracked. Historical snapshots and reports deliberately preserved under `GC ARCHIVE` are tracked as fixed evidence.
-
-A clone of the private repository restores committed and pushed scholarly transcripts, historical project archive contents and paths, and reproducible project source. Project policy does not require a separate external backup of `GC ARCHIVE`. A clone does not restore untracked Active GC Project Workspaces or macOS extended attributes, Finder metadata, immutable flags, or creation timestamps. Independent backup of an Active GC Project Workspace is recommended according to the duration and replaceability of its work, but is not a prerequisite for authorized work; `GC PUBLIC EDITION` retains its separate backup coverage. Existing transcript files and tracked `GC ARCHIVE` records remain immutable; repository safeguards permit new additions while rejecting modifications, deletions, renames, or moves of existing preservation records. The scope guard rejects active project workspaces staged at their development paths, invalid year-based archive accession paths or artifacts, case-only collisions, and archive symbolic links. Active application source is maintained outside the historical archive.
-
-After validating a retained clone or restoration, reapply and verify macOS `uchg` on eligible preserved files under the standing [filesystem-protection rule](GC_GUIDELINES.md#filesystem-protection-of-preserved-records). Disposable recovery-test clones are excluded so their authorized cleanup remains possible. Never clear protections on existing preserved records to facilitate edits.
-
-Run `make git-hooks-install` once after cloning to activate the tracked local pre-push protection. The hook blocks deletion and non-fast-forward updates of `main`, rejects changes to existing archived transcripts and `GC ARCHIVE` records, checks for high-confidence credential patterns, and runs the full project and SQLite validation before a `main` push. The current private repository has no server-side `main` protection under its present GitHub plan, so every clone must activate the hook before it is permitted to push `main`.
-
-Run `make recovery-test` from a clean, synchronized `main` checkout to clone the private repository into a program-owned temporary directory, validate the recovered project and rebuilt SQLite index, compare archived-transcript and historical-archive checksums, and remove the temporary clone. See `GIT_RECOVERY.md` for the complete procedure and safety model.
+Before pushing `main` from a new clone, run `make git-hooks-install` to activate the project’s preservation and validation checks.
 
 ## Transcript Immutability
 
