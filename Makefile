@@ -33,7 +33,7 @@ INDEX_TRANSITION_VALIDATOR := $(INDEX_DIR)/validate_gpt56_transition.py
 INDEX_CREDENTIAL_GUARD := $(INDEX_DIR)/check_committed_credentials.py
 INDEX_GIT_RECOVERY := $(INDEX_DIR)/run_git_recovery_test.py
 RECOVERY_ALLOW_SOURCE_CHANGES ?= 0
-export RECOVERY_EXPECTED_VISIBILITY ?= private
+export RECOVERY_EXPECTED_VISIBILITY ?= public
 
 SKILL_DIR := $(ROOT)/skills/grand-chronology
 SKILL := $(SKILL_DIR)/SKILL.md

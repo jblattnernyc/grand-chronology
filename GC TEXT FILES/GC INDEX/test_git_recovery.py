@@ -26,11 +26,11 @@ from run_git_recovery_test import (
 
 
 class GitRecoveryTests(unittest.TestCase):
-    def test_visibility_defaults_to_private_and_accepts_public(self):
+    def test_visibility_defaults_to_public_and_accepts_private(self):
         parser = build_parser()
-        self.assertEqual(parser.parse_args([]).expected_visibility, "private")
-        options = parser.parse_args(["--expected-visibility", "public", "--allow-source-changes"])
-        self.assertEqual(options.expected_visibility, "public")
+        self.assertEqual(parser.parse_args([]).expected_visibility, "public")
+        options = parser.parse_args(["--expected-visibility", "private", "--allow-source-changes"])
+        self.assertEqual(options.expected_visibility, "private")
         self.assertTrue(options.allow_source_changes)
 
     def test_visibility_fields_must_match_expected_state(self):
@@ -81,20 +81,20 @@ class GitRecoveryTests(unittest.TestCase):
 
     def test_repository_url_accepts_only_configured_canonical_https(self):
         validate_repository_url(
-            "https://github.com/jblattnernyc/grand-chronology-private.git",
-            "jblattnernyc/grand-chronology-private",
+            "https://github.com/jblattnernyc/grand-chronology.git",
+            "jblattnernyc/grand-chronology",
         )
         with self.assertRaises(RecoveryError):
             validate_repository_url(
-                "https://example.com/jblattnernyc/grand-chronology-private.git",
-                "jblattnernyc/grand-chronology-private",
+                "https://example.com/jblattnernyc/grand-chronology.git",
+                "jblattnernyc/grand-chronology",
             )
 
     def test_repository_url_rejects_embedded_credentials(self):
         with self.assertRaises(RecoveryError):
             validate_repository_url(
-                "https://token@github.com/jblattnernyc/grand-chronology-private.git",
-                "jblattnernyc/grand-chronology-private",
+                "https://token@github.com/jblattnernyc/grand-chronology.git",
+                "jblattnernyc/grand-chronology",
             )
 
     def test_diagnostics_redact_embedded_credentials(self):

@@ -2,19 +2,19 @@
 
 ## Purpose
 
-This guide defines the deterministic procedure for testing whether the canonical Grand Chronology Git repository can restore its tracked scholarly core. It covers Git and GitHub recovery validation only. It does not configure, schedule, or test storage for material outside the private Git repository.
+This guide defines the deterministic procedure for testing whether the canonical Grand Chronology Git repository can restore its tracked scholarly core. It covers Git and GitHub recovery validation only. It does not configure, schedule, or test storage for material outside the canonical Git repository.
 
 The canonical remote is:
 
 ```text
-https://github.com/jblattnernyc/grand-chronology-private.git
+https://github.com/jblattnernyc/grand-chronology.git
 ```
 
 The default and protected-by-procedure branch is `main`.
 
 ## Recovery Boundary
 
-A successful clone restores the canonical methodology, project documentation, repository-owned Codex skill source, application and active-builder source, append-only historical evidence under `GC ARCHIVE`, the owner-designated active private Draft Runner source, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the private repository.
+A successful clone restores the canonical methodology, project documentation, repository-owned Codex skill source, application and active-builder source, append-only historical evidence under `GC ARCHIVE`, the owner-designated active private Draft Runner source, archived transcripts, spreadsheet indexes, and reproducible SQLite index source tracked by the canonical repository.
 
 The following paths are deliberately absent from a recovery clone:
 
@@ -23,7 +23,7 @@ The following paths are deliberately absent from a recovery clone:
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`
 - Downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
-The excluded local trees remain outside this Git recovery procedure. `GC PUBLIC EDITION` also retains its own independent Git history. The generated SQLite database is reconstructed from tracked transcripts, schema, builder source, and extraction rules.
+The excluded local trees remain outside this Git recovery procedure. The local May checkout in `GC PUBLIC EDITION` retains its Git history and has separate backup coverage. Recovery of the primary repository does not require that checkout. The generated SQLite database is reconstructed from tracked transcripts, schema, builder source, and extraction rules.
 
 Committed and pushed `GC ARCHIVE` files are restored by a clone and verified through a separate SHA-256 manifest comparison. A separate external backup of `GC ARCHIVE` is not required by project policy. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, and no metadata-preserving backup of this tree is required; a successful Git recovery proves tracked content recovery, not metadata-complete restoration. Unpushed archive additions are outside the remote recovery boundary. Under the owner-confirmed standing rule of October 23, 2026, apply and verify `uchg` on eligible preserved files after validating a retained clone or restoration; see `GC_GUIDELINES.md`, FILESYSTEM PROTECTION OF PRESERVED RECORDS. Disposable recovery-test clones are excluded so their authorized temporary lifecycle remains intact. This does not authorize clearing protections on existing preserved records.
 
@@ -31,9 +31,9 @@ The clone restores `skills/grand-chronology`, including `SKILL.md` and `agents/o
 
 ## Current Protection Model
 
-The private repository's current GitHub plan does not provide the planned server-side protection for `main`. GitHub Actions validates pushes after they occur, but it cannot prevent an unauthorized or defective update from reaching an unprotected branch.
+GitHub Actions validates pushes after they occur. The recovery test checks the local safeguards described below; it does not verify server-side branch protection.
 
-The tracked `.githooks/pre-push` hook therefore provides the local fallback. Git does not activate a tracked hook automatically after cloning. Every clone must run the following command before it is permitted to push `main`:
+The tracked `.githooks/pre-push` hook enforces the local checks. Git does not activate a tracked hook automatically after cloning. Every clone must run the following command before it is permitted to push `main`:
 
 ```bash
 make git-hooks-install
@@ -49,11 +49,7 @@ Run the complete recovery test from a clean, synchronized `main` checkout:
 make recovery-test
 ```
 
-The default expectation is `private`. Use it during preparation for the conversion selected on December 1, 2026. After an authorized change to public visibility, use the following command for an authorized recovery test against the same canonical remote:
-
-```bash
-make recovery-test RECOVERY_EXPECTED_VISIBILITY=public
-```
+The default expectation is `public`, matching the canonical repository.
 
 The direct Python option is `--expected-visibility private|public`. A mismatch or missing visibility field stops validation before cloning. The option defines the required state for that run. Only a separate GitHub operation can change the actual visibility.
 
@@ -100,9 +96,9 @@ If the automated utility cannot be used, perform the core recovery procedure man
 
 ```bash
 git clone --branch main --single-branch --no-tags \
-  https://github.com/jblattnernyc/grand-chronology-private.git \
-  grand-chronology-private
-cd grand-chronology-private
+  https://github.com/jblattnernyc/grand-chronology.git \
+  grand-chronology
+cd grand-chronology
 make git-hooks-install
 make check
 make index-rebuild-check

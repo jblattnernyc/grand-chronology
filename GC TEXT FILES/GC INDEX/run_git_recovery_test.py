@@ -20,8 +20,8 @@ from urllib.parse import urlsplit
 from check_git_repository import is_transcript_path
 
 
-DEFAULT_REPOSITORY_URL = "https://github.com/jblattnernyc/grand-chronology-private.git"
-DEFAULT_GITHUB_REPOSITORY = "jblattnernyc/grand-chronology-private"
+DEFAULT_REPOSITORY_URL = "https://github.com/jblattnernyc/grand-chronology.git"
+DEFAULT_GITHUB_REPOSITORY = "jblattnernyc/grand-chronology"
 DEFAULT_BRANCH = "main"
 DEFAULT_WORKFLOW = "check.yml"
 DATABASE_PATH = Path("GC TEXT FILES/GC INDEX/gc_text_files.sqlite")
@@ -255,7 +255,7 @@ def recovery_workspace(*, parent: Path | None = None) -> Iterator[Path]:
 
 
 def verify_github_state(
-    repository_slug: str, head: str, workflow: str, expected_visibility: str = "private"
+    repository_slug: str, head: str, workflow: str, expected_visibility: str = "public"
 ) -> tuple[str, str]:
     run_command(["gh", "auth", "status"])
     repository_data = json.loads(
@@ -385,7 +385,7 @@ def run_recovery(args: argparse.Namespace) -> RecoveryResult:
     result: RecoveryResult | None = None
     with recovery_workspace(parent=args.temporary_parent) as temporary_root:
         temporary_path = temporary_root
-        clone = temporary_root / "grand-chronology-private"
+        clone = temporary_root / "grand-chronology"
         run_command(
             [
                 "git",
@@ -487,8 +487,8 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--expected-visibility",
         choices=("private", "public"),
-        default="private",
-        help="Required GitHub repository visibility (default: private).",
+        default="public",
+        help="Required GitHub repository visibility (default: public).",
     )
     parser.add_argument(
         "--allow-source-changes",
