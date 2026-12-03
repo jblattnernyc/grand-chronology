@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Aligned with Grand Chronology Runner v3.4.0 on 2026-11-29.
+Aligned with Grand Chronology Runner v3.5.0 on 2026-12-02.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  4514f19b9c1753ead7c2965d1e0e040e1d1c1c8d9c0d46c29b6ddc411c1da7fe
+  513d3af06a8eb759b936e0ccda5e55bee75cd3dbfc75b13cb4df7d1013b8c2b5
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -29,11 +29,11 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.11.0-personal"
+APP_VERSION = "0.12.0-personal"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
-STATE_SCHEMA_VERSION = 9
+STATE_SCHEMA_VERSION = 10
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
@@ -163,7 +163,7 @@ CANONICAL_PROMPT_IDS = tuple(spec.canonical_id for spec in DRAFT_PROMPTS)
 
 RETIRED_STATE_FIELDS = {
     "appearance", "contrast", "accent_color", "higher_intelligence", "pet", "adv_canvas",
-    "assistant_name", "developer_name", "enable_dictation",
+    "assistant_name", "developer_name", "enable_dictation", "suggested_prompts",
 }
 
 STATE_STRING_FIELDS = (
@@ -181,6 +181,8 @@ STATE_STRING_FIELDS = (
     "accent_color",
     "language",
     "higher_intelligence",
+    "observed_higher_intelligence",
+    "personalized_suggestions",
     "enable_dictation",
     "base_style_tone",
     "warm",
@@ -243,6 +245,9 @@ class RunnerState:
     emoji: str = "LESS"
     layout_visuals: str = "SIMPLE"
     fast_answers: str = DEFAULT_TOGGLE
+    # December observations are independent of the historical settings.
+    observed_higher_intelligence: str = "ON"
+    personalized_suggestions: str = "OFF"
     suggested_prompts: str = DEFAULT_TOGGLE
     custom_instructions_mode: str = "NONE"
     custom_instructions_text: str = ""
@@ -280,6 +285,10 @@ class RunnerState:
         defaults = cls()
         known = {item.name for item in fields(cls)} - {"extra_state"}
         values = {name: value for name, value in data.items() if name in known}
+        # Earlier review versions could save an unselected or unavailable control.
+        for field_name in ("observed_higher_intelligence", "personalized_suggestions"):
+            if values.get(field_name) in ("", "UNAVAILABLE"):
+                del values[field_name]
         for name, value in values.items():
             if type(value) is not type(getattr(defaults, name)):
                 raise ValueError(f"Invalid Draft Runner state field type: {name}; the file was not changed.")
@@ -366,11 +375,19 @@ def format_setting(value: str, options: ChoiceOptions) -> str:
     return normalized.upper() if normalized in {stored for stored, _label in options} else value
 
 
+def observed_setting_lines(label: str, value: str) -> list[str]:
+    if value in {"OFF", "ON"}:
+        return [f"{label}: {value}"]
+    return []
+
+
 def session_selections_supported(state: RunnerState) -> bool:
     return (state.assistant_model in {stored for stored, _label in ASSISTANT_MODEL_OPTIONS}
             and normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
             in {stored for stored, _label in INTELLIGENCE_LEVEL_OPTIONS}
             and normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS) in {v for v, _ in BASE_STYLE_OPTIONS}
+            and state.observed_higher_intelligence in {"OFF", "ON"}
+            and state.personalized_suggestions in {"OFF", "ON"}
             and normalize_known_option(state.layout_visuals, LAYOUT_VISUALS_OPTIONS) in {v for v, _ in LAYOUT_VISUALS_OPTIONS})
 
 
@@ -395,7 +412,6 @@ def normalize_state(state: RunnerState) -> RunnerState:
         "enable_memory",
         "reference_my_writing_style",
         "fast_answers",
-        "suggested_prompts",
         "record_history",
         "adv_web_search",
         "adv_chatgpt_voice",
@@ -490,7 +506,8 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         f"MODEL: {assistant_model_metadata}",
         f"THINKING EFFORT: {intelligence_level}", "",
         "SETTINGS", "", "GENERAL",
-        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", "",
+        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}",
+        *observed_setting_lines("HIGHER INTELLIGENCE", state.observed_higher_intelligence), "",
         "PERSONALIZATION", "", "CHATGPT MEMORY",
         f"ENABLE MEMORY: {format_setting(state.enable_memory, TOGGLE_OPTIONS)}", "",
         "WRITING", f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, TOGGLE_OPTIONS)}", "",
@@ -510,7 +527,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
     lines += format_multiline_field("MORE ABOUT YOU", pick_multi_line_value(state.more_about_mode, state.more_about_text))
     lines += ["", "ADDITIONAL CHATGPT SETTINGS",
               f"FAST ANSWERS: {format_setting(state.fast_answers, TOGGLE_OPTIONS)}",
-              f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, TOGGLE_OPTIONS)}",
+              *observed_setting_lines("PERSONALIZED SUGGESTIONS", state.personalized_suggestions),
               f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
               *[f"{label}: {format_setting(getattr(state, key), TOGGLE_OPTIONS)}" for key, label in SEARCH_VOICE_FIELDS],
               "", f"NOTES: {DRAFT_NOTES}", "", timestamp_line]
@@ -535,8 +552,8 @@ def format_for_copy(prompt: GeneratedPrompt, include_numbering: bool) -> str:
 
 def run_self_tests() -> None:
     synthetic_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
-    assert APP_VERSION == "0.11.0-personal"
-    assert STATE_SCHEMA_VERSION == 9
+    assert APP_VERSION == "0.12.0-personal"
+    assert STATE_SCHEMA_VERSION == 10
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
     assert CANONICAL_PROMPT_IDS == (1, 2, 14, 30, 31, 35)
@@ -557,6 +574,7 @@ def run_self_tests() -> None:
         ai_generated_title="Big Bang Explained",
         conversation_id=synthetic_id,
         adv_space_search="ON",
+        observed_higher_intelligence="ON", personalized_suggestions="OFF",
     )
     prompts = build_prompts(state)
     assert len(prompts) == PROMPT_COUNT
@@ -580,6 +598,7 @@ def run_self_tests() -> None:
         "SETTINGS",
         "GENERAL",
         "LANGUAGE: ENGLISH",
+        "HIGHER INTELLIGENCE: ON",
         "PERSONALIZATION",
         "CHATGPT MEMORY",
         "ENABLE MEMORY: OFF",
@@ -599,7 +618,7 @@ def run_self_tests() -> None:
         "MORE ABOUT YOU: NONE",
         "ADDITIONAL CHATGPT SETTINGS",
         "FAST ANSWERS: OFF",
-        "SUGGESTED PROMPTS: OFF",
+        "PERSONALIZED SUGGESTIONS: OFF",
         "REFERENCE RECORD HISTORY: OFF",
         "WEB SEARCH: ON",
         "CHATGPT VOICE: OFF",
@@ -608,7 +627,7 @@ def run_self_tests() -> None:
         f"NOTES: {DRAFT_NOTES}",
         TIMESTAMP_PLACEHOLDER,
     ]
-    for obsolete in ("HIGHER INTELLIGENCE:", "CANVAS:", "INTELLIGENCE\n", "ADVANCED\n",
+    for obsolete in ("SUGGESTED PROMPTS:", "CANVAS:", "INTELLIGENCE\n", "ADVANCED\n",
                      "APPEARANCE:", "PET:", "HEADERS & LISTS:", "ENGLISH (US)"):
         assert obsolete not in prompts[-1].text
     assert build_q35_block(RunnerState()).find(CONVERSATION_ID_PLACEHOLDER) >= 0
@@ -867,6 +886,9 @@ class App(tk.Tk):
         row += 1
         self._radio_group(self.left, row, "LANGUAGE", self.vars["language"], LANGUAGE_OPTIONS, per_row=2)
         row += 1
+        self._radio_group(self.left, row, "HIGHER INTELLIGENCE", self.vars["observed_higher_intelligence"],
+                          TOGGLE_OPTIONS, per_row=2)
+        row += 1
         self._section_header(self.left, row, "PERSONALIZATION")
         row += 1
         self._section_header(self.left, row, "CHATGPT MEMORY")
@@ -940,9 +962,12 @@ class App(tk.Tk):
 
         self._section_header(self.left, row, "ADDITIONAL CHATGPT SETTINGS")
         row += 1
+        self._radio_group(self.left, row, "FAST ANSWERS", self.vars["fast_answers"], TOGGLE_OPTIONS, per_row=2)
+        row += 1
+        self._radio_group(self.left, row, "PERSONALIZED SUGGESTIONS", self.vars["personalized_suggestions"],
+                          TOGGLE_OPTIONS, per_row=2)
+        row += 1
         for field_name, label in (
-            ("fast_answers", "FAST ANSWERS"),
-            ("suggested_prompts", "SUGGESTED PROMPTS"),
             ("record_history", "REFERENCE RECORD HISTORY"),
             *SEARCH_VOICE_FIELDS,
         ):
@@ -1385,7 +1410,7 @@ class App(tk.Tk):
         if prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
+                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. For Higher Intelligence and Personalized Suggestions, choose Off or On.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1410,7 +1435,7 @@ class App(tk.Tk):
         if current_prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
+                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. For Higher Intelligence and Personalized Suggestions, choose Off or On.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1563,6 +1588,7 @@ def run_ui_smoke_checks(app: App) -> None:
             "SETTINGS",
             "GENERAL",
             "LANGUAGE",
+            "HIGHER INTELLIGENCE",
             "PERSONALIZATION",
             "CHATGPT MEMORY",
             "ENABLE MEMORY",
@@ -1582,7 +1608,7 @@ def run_ui_smoke_checks(app: App) -> None:
             "MORE ABOUT YOU",
             "ADDITIONAL CHATGPT SETTINGS",
             "FAST ANSWERS",
-            "SUGGESTED PROMPTS",
+            "PERSONALIZED SUGGESTIONS",
             "REFERENCE RECORD HISTORY",
             "WEB SEARCH",
             "CHATGPT VOICE",
@@ -1593,9 +1619,13 @@ def run_ui_smoke_checks(app: App) -> None:
     assert [label_order.index(label) for label in expected_order] == sorted(
         label_order.index(label) for label in expected_order
     )
+    for field in ("observed_higher_intelligence", "personalized_suggestions"):
+        labels = [w.cget("text") for w in widgets if isinstance(w, ttk.Radiobutton)
+                  and str(w.cget("variable")) == str(app.vars[field])]
+        assert labels == ["Off", "On"]
     assert app.vars["language"].get() == "English"
     assert app.vars["reference_my_writing_style"].get() == "OFF"
-    assert not ({"ICON COLOR", "APPEARANCE", "PET", "HIGHER INTELLIGENCE", "INTELLIGENCE",
+    assert not ({"ICON COLOR", "APPEARANCE", "PET", "SUGGESTED PROMPTS", "INTELLIGENCE",
                  "LEVEL", "CHARACTERISTICS", "MEMORY", "RECORD MODE", "ADVANCED", "CANVAS"}
                 & label_texts)
     assert "REFERENCE SAVED MEMORIES" not in label_texts
@@ -1605,6 +1635,8 @@ def run_ui_smoke_checks(app: App) -> None:
 
     from unittest.mock import patch
     app.state_data.current_index = LAST_INDEX
+    app.vars["observed_higher_intelligence"].set("ON")
+    app.vars["personalized_suggestions"].set("OFF")
     app.prompts_cache = build_prompts(app.state_data)
     app.render_current()
     preview = app.content_text.get("1.0", "end-1c")
@@ -1644,6 +1676,8 @@ def run_ui_smoke_checks(app: App) -> None:
     app.state_data.enable_dictation = "on"
     app.vars["layout_visuals"].set("DEFAULT")
     app.reset_progress()
+    assert app.vars["observed_higher_intelligence"].get() == "ON"
+    assert app.vars["personalized_suggestions"].get() == "OFF"
     assert app.state_data.layout_visuals == "DEFAULT"
     assert app.state_data.assistant_name == "Synthetic legacy assistant"
     assert app.state_data.developer_name == "Synthetic legacy developer"
@@ -1654,6 +1688,8 @@ def run_ui_smoke_checks(app: App) -> None:
     app.reset_progress()
     assert app.grid_buttons[0].cget("style") == "TButton"
     app.hard_reset()
+    assert app.vars["observed_higher_intelligence"].get() == "ON"
+    assert app.vars["personalized_suggestions"].get() == "OFF"
     assert app.vars["layout_visuals"].get() == "SIMPLE"
     assert app.vars["assistant_model"].get() == "GPT-6.2"
     assert app.vars["base_style_tone"].get() == "PROFESSIONAL"

@@ -6,6 +6,12 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.12.0-personal] - 2026-12-02
+
+John Blattner accepted the Draft Runner source interface. This version remains source-only.
+
+- December 2, 2026. Prompt #35 records observed Higher intelligence and Personalized suggestions. Each toggle offers only Off and On. Higher intelligence defaults to On and Personalized suggestions defaults to Off. Explicit current selections persist across ordinary saves.
+
 ## [0.11.0-personal] - 2026-11-29
 
 - Offer GPT-6 and GPT-6.2 with GPT-6.2 / High as the fresh and Hard reset preset.

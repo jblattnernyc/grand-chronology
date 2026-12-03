@@ -267,6 +267,7 @@ SETTINGS
 
 GENERAL
 LANGUAGE: Actual language selection
+HIGHER INTELLIGENCE: OFF or ON
 
 PERSONALIZATION
 
@@ -292,7 +293,7 @@ MORE ABOUT YOU: Text or NONE
 
 ADDITIONAL CHATGPT SETTINGS
 FAST ANSWERS: OFF or ON
-SUGGESTED PROMPTS: OFF or ON
+PERSONALIZED SUGGESTIONS: OFF or ON
 REFERENCE RECORD HISTORY: OFF or ON
 WEB SEARCH: OFF or ON
 CHATGPT VOICE: OFF or ON
@@ -374,6 +375,7 @@ SETTINGS
 
 GENERAL
 LANGUAGE: ENGLISH
+HIGHER INTELLIGENCE: ON
 
 PERSONALIZATION
 
@@ -399,7 +401,7 @@ MORE ABOUT YOU: NONE
 
 ADDITIONAL CHATGPT SETTINGS
 FAST ANSWERS: OFF
-SUGGESTED PROMPTS: OFF
+PERSONALIZED SUGGESTIONS: OFF
 REFERENCE RECORD HISTORY: OFF
 WEB SEARCH: ON
 CHATGPT VOICE: OFF
@@ -411,19 +413,23 @@ TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu,
 
 The example above illustrates the current schema; its values are illustrative, not a preserved historical transcript or a declaration of product defaults.
 
-For the active ChatGPT form, Assistant and Developer are fixed to ChatGPT and OpenAI independently of saved legacy values. The Assistant line includes the selected model in parentheses and agrees with `MODEL`; User remains editable and must record an actual user name. `MODEL` and `THINKING EFFORT` record composer selections after the identity fields and before `SETTINGS`. `GENERAL` contains only `LANGUAGE`, recording the app UI language. `PERSONALIZATION` contains these groups, in order:
+For the active ChatGPT form, Assistant and Developer are fixed to ChatGPT and OpenAI independently of saved legacy values. The Assistant line includes the selected model in parentheses and agrees with `MODEL`; User remains editable and must record an actual user name. `MODEL` and `THINKING EFFORT` record composer selections after the identity fields and before `SETTINGS`. `GENERAL` records the app UI language followed by Higher intelligence when available. `PERSONALIZATION` contains these groups, in order:
 
 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
 2. `WRITING`: `REFERENCE MY WRITING STYLE`.
 3. `CHATGPT CHARACTERISTICS`: `BASE STYLE AND TONE`, `WARMTH`, `ENTHUSIASM`, `EMOJI`, `VISUAL ANSWERS`, `HEADERS AND LISTS`.
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
-5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `SUGGESTED PROMPTS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
+5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `PERSONALIZED SUGGESTIONS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
+
+Grand Chronology applications that present ChatGPT settings prioritize the current verified interface. Retired controls belong in historical interpretation and saved-state compatibility.
+
+For the December 2, 2026 revision, record Higher intelligence under General and Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Higher intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
 
 Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Record actual session settings. Owner-selected application presets are not universal ChatGPT defaults and do not establish the settings of a particular session. Presets apply only to fresh state, missing fields and deliberate Hard reset; existing supported selections remain unchanged, and screenshot custom instructions and profile text are not imported as defaults.
 
 Effective with Runner 3.4.0 and Draft Runner 0.11.0-personal, the model choices are GPT-6 and GPT-6.2. Fresh state and Hard reset use GPT-6.2 / High. An existing session with a topic, title, conversation ID, or prompt progress and no recorded model opens with the model unselected. Select a supported model before copying or marking Prompt #35 complete. An explicit GPT-6 remains selected. A retired GPT-5.6 Sol is retained until explicitly replaced. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection. Archived records retain their original labels.
 
-The revised order and `LAYOUT AND VISUALS` field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal following the October 8, 2026 revision. Earlier session records remain unchanged. Omitted controls must not be recorded as `OFF`: Higher Intelligence and Canvas are absent from the observed settings; Appearance, Pets, Account, the separate Voice page, Codex custom instructions and reference-photo controls are outside this form's scope. `CHATGPT VOICE` under Additional ChatGPT Settings and `MORE ABOUT YOU` remain included. Memory summary / Manage is an action, not a toggle. The former INTELLIGENCE, ABOUT YOU, RECORD MODE and ADVANCED groupings are retired from the standard form.
+The revised order and `LAYOUT AND VISUALS` field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal following the October 8, 2026 revision. Earlier session records remain unchanged. Omitted controls must not be recorded as `OFF`: Canvas is absent from the observed settings; Appearance, Pets, Account, the separate Voice page, Codex custom instructions and reference-photo controls are outside this form's scope. `CHATGPT VOICE` under Additional ChatGPT Settings and `MORE ABOUT YOU` remain included. Memory summary / Manage is an action, not a toggle. The former INTELLIGENCE, ABOUT YOU, RECORD MODE and ADVANCED groupings are retired from the standard form.
 
 Preserve supported selections, unsupported values and inactive compatibility data under the existing [Runner saved-state rules](<GC APPS/GC RUNNER/README.md#saved-state-compatibility>) and [Draft Runner state rules](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md#state>). Reset progress retains settings; Hard reset deliberately clears retained state and restores defaults. Unsupported model, thinking-effort, tone and layout values require an explicit supported choice before copying or completing Prompt #35; no model alias silently becomes a newer model. Exact migration rules, option catalogs, presets and interface conventions remain documented with the applications.
 

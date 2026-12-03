@@ -18,7 +18,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "3.4.0"
+APP_VERSION = "3.5.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
@@ -158,7 +158,7 @@ VALID_PETS = {value for value, _label in PET_OPTIONS}
 ENUM_FIELDS = {
     **{key: TOGGLE_OPTIONS for key in (
         "enable_memory", "reference_my_writing_style", "fast_answers",
-        "suggested_prompts", "record_history", *[key for key, _ in SEARCH_VOICE_FIELDS],
+        "record_history", *[key for key, _ in SEARCH_VOICE_FIELDS],
     )},
     "base_style_tone": BASE_STYLE_OPTIONS,
     "layout_visuals": LAYOUT_VISUALS_OPTIONS,
@@ -195,6 +195,9 @@ class RunnerState:
     emoji: str = "LESS"
     layout_visuals: str = "SIMPLE"
     fast_answers: str = DEFAULT_TOGGLE
+    # December observations are independent of the historical settings.
+    observed_higher_intelligence: str = "ON"
+    personalized_suggestions: str = "OFF"
     suggested_prompts: str = DEFAULT_TOGGLE
     custom_instructions_mode: str = "NONE"
     custom_instructions_text: str = ""
@@ -231,6 +234,10 @@ class RunnerState:
         defaults = RunnerState()
         known = {item.name for item in fields(RunnerState)} - {"extra_state"}
         values = {key: value for key, value in data.items() if key in known}
+        # Earlier review versions could save an unselected or unavailable control.
+        for field_name in ("observed_higher_intelligence", "personalized_suggestions"):
+            if values.get(field_name) in ("", "UNAVAILABLE"):
+                del values[field_name]
         for key, value in values.items():
             expected = getattr(defaults, key)
             if type(value) is not type(expected):
@@ -351,10 +358,18 @@ def format_setting(value: str, options: list[tuple[str, str]]) -> str:
     return normalized.upper() if normalized in {v for v, _ in options} else value
 
 
+def observed_setting_lines(label: str, value: str) -> list[str]:
+    if value in {"OFF", "ON"}:
+        return [f"{label}: {value}"]
+    return []
+
+
 def session_selections_supported(state: RunnerState) -> bool:
     return (state.assistant_model in {v for v, _ in ASSISTANT_MODEL_OPTIONS}
             and normalize_intelligence_level(state.intelligence_level) in {v for v, _ in INTELLIGENCE_LEVEL_OPTIONS}
             and normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS) in {v for v, _ in BASE_STYLE_OPTIONS}
+            and state.observed_higher_intelligence in {"OFF", "ON"}
+            and state.personalized_suggestions in {"OFF", "ON"}
             and normalize_known_option(state.layout_visuals, LAYOUT_VISUALS_OPTIONS) in {v for v, _ in LAYOUT_VISUALS_OPTIONS})
 
 
@@ -441,7 +456,8 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         f"MODEL: {assistant_model_metadata}",
         f"THINKING EFFORT: {intelligence_level}", "",
         "SETTINGS", "", "GENERAL",
-        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}", "",
+        f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}",
+        *observed_setting_lines("HIGHER INTELLIGENCE", state.observed_higher_intelligence), "",
         "PERSONALIZATION", "", "CHATGPT MEMORY",
         f"ENABLE MEMORY: {format_setting(state.enable_memory, TOGGLE_OPTIONS)}", "",
         "WRITING", f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, TOGGLE_OPTIONS)}", "",
@@ -461,7 +477,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
     lines += format_multiline_field("MORE ABOUT YOU", pick_multi_line_value(state.more_about_mode, state.more_about_text))
     lines += ["", "ADDITIONAL CHATGPT SETTINGS",
               f"FAST ANSWERS: {format_setting(state.fast_answers, TOGGLE_OPTIONS)}",
-              f"SUGGESTED PROMPTS: {format_setting(state.suggested_prompts, TOGGLE_OPTIONS)}",
+              *observed_setting_lines("PERSONALIZED SUGGESTIONS", state.personalized_suggestions),
               f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
               *[f"{label}: {format_setting(getattr(state, key), TOGGLE_OPTIONS)}" for key, label in SEARCH_VOICE_FIELDS],
               "", timestamp_line]
@@ -483,7 +499,7 @@ def run_self_tests() -> None:
     assert len(build_questions(RunnerState())) == 35
     block = build_q35_block(RunnerState(assistant_model="Unlisted model", intelligence_level="Custom effort"))
     assert "MODEL: Unlisted model" in block and "THINKING EFFORT: Custom effort" in block
-    assert "HIGHER INTELLIGENCE:" not in block and "CANVAS:" not in block
+    assert "HIGHER INTELLIGENCE: ON" in block and "CANVAS:" not in block
     assert block.endswith(TIMESTAMP_PLACEHOLDER)
     print("[GC] Self-tests passed")
 
@@ -699,6 +715,11 @@ class App(tk.Tk):
         self._radio_group(self.left, r, "LANGUAGE", self.language_var, LANGUAGE_OPTIONS, per_row=2)
         r += 1
 
+        self.observed_higher_intelligence_var = tk.StringVar(value=self.state_data.observed_higher_intelligence)
+        self._radio_group(self.left, r, "HIGHER INTELLIGENCE", self.observed_higher_intelligence_var,
+                          TOGGLE_OPTIONS, per_row=2)
+        r += 1
+
         self._section_header(self.left, r, "PERSONALIZATION")
         r += 1
 
@@ -775,8 +796,8 @@ class App(tk.Tk):
         self._radio_group(self.left, r, "FAST ANSWERS", self.fast_answers_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
-        self.suggested_prompts_var = tk.StringVar(value=self.state_data.suggested_prompts)
-        self._radio_group(self.left, r, "SUGGESTED PROMPTS", self.suggested_prompts_var, TOGGLE_OPTIONS, per_row=2)
+        self.personalized_suggestions_var = tk.StringVar(value=self.state_data.personalized_suggestions)
+        self._radio_group(self.left, r, "PERSONALIZED SUGGESTIONS", self.personalized_suggestions_var, TOGGLE_OPTIONS, per_row=2)
         r += 1
 
         self.record_history_var = tk.StringVar(value=self.state_data.record_history)
@@ -814,6 +835,7 @@ class App(tk.Tk):
         self.intelligence_level_var.trace_add("write", lambda *_: self.on_details_changed())
         self.user_var.trace_add("write", lambda *_: self.on_details_changed())
         self.language_var.trace_add("write", lambda *_: self.on_details_changed())
+        self.observed_higher_intelligence_var.trace_add("write", lambda *_: self.on_details_changed())
         self.base_style_var.trace_add("write", lambda *_: self.on_details_changed())
         self.warm_var.trace_add("write", lambda *_: self.on_details_changed())
         self.enthusiastic_var.trace_add("write", lambda *_: self.on_details_changed())
@@ -821,7 +843,7 @@ class App(tk.Tk):
         self.layout_visuals_var.trace_add("write", lambda *_: self.on_details_changed())
         self.emoji_var.trace_add("write", lambda *_: self.on_details_changed())
         self.fast_answers_var.trace_add("write", lambda *_: self.on_details_changed())
-        self.suggested_prompts_var.trace_add("write", lambda *_: self.on_details_changed())
+        self.personalized_suggestions_var.trace_add("write", lambda *_: self.on_details_changed())
         self.custom_instr_mode_var.trace_add("write", lambda *_: self._on_custom_instr_mode())
         self.nickname_mode_var.trace_add("write", lambda *_: self._on_nickname_mode())
         self.occupation_mode_var.trace_add("write", lambda *_: self._on_occupation_mode())
@@ -1160,6 +1182,7 @@ class App(tk.Tk):
         s.intelligence_level = self.intelligence_level_var.get()
         s.user_name = self.user_var.get()
         s.language = self.language_var.get()
+        s.observed_higher_intelligence = self.observed_higher_intelligence_var.get()
         s.base_style_tone = self.base_style_var.get()
         s.warm = self.warm_var.get()
         s.enthusiastic = self.enthusiastic_var.get()
@@ -1167,7 +1190,7 @@ class App(tk.Tk):
         s.emoji = self.emoji_var.get()
         s.layout_visuals = self.layout_visuals_var.get()
         s.fast_answers = self.fast_answers_var.get()
-        s.suggested_prompts = self.suggested_prompts_var.get()
+        s.personalized_suggestions = self.personalized_suggestions_var.get()
         s.custom_instructions_mode = self.custom_instr_mode_var.get()
         s.custom_instructions_text = self.custom_instr_text.get("1.0", "end-1c")
         s.nickname_mode = self.nickname_mode_var.get()
@@ -1195,7 +1218,7 @@ class App(tk.Tk):
         if idx == 34 and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
+                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. For Higher Intelligence and Personalized Suggestions, choose Off or On.",
             )
             return
         conversation_id = getattr(self.state_data, "conversation_id", "")
@@ -1221,7 +1244,7 @@ class App(tk.Tk):
         if s.current_index == 34 and not session_selections_supported(s):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. The saved selections have been retained until you replace them.",
+                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. For Higher Intelligence and Personalized Suggestions, choose Off or On.",
             )
             return
         if s.current_index == 34 and s.conversation_id and not is_canonical_conversation_id(s.conversation_id):
@@ -1268,6 +1291,7 @@ class App(tk.Tk):
             self.dev_var.set(DEVELOPER_NAME)
             self.user_var.set(s.user_name)
             self.language_var.set(s.language)
+            self.observed_higher_intelligence_var.set(s.observed_higher_intelligence)
             self.base_style_var.set(s.base_style_tone)
             self.warm_var.set(s.warm)
             self.enthusiastic_var.set(s.enthusiastic)
@@ -1275,7 +1299,7 @@ class App(tk.Tk):
             self.emoji_var.set(s.emoji)
             self.layout_visuals_var.set(s.layout_visuals)
             self.fast_answers_var.set(s.fast_answers)
-            self.suggested_prompts_var.set(s.suggested_prompts)
+            self.personalized_suggestions_var.set(s.personalized_suggestions)
             self.custom_instr_mode_var.set(s.custom_instructions_mode)
             self.nickname_mode_var.set(s.nickname_mode)
             self.nickname_text_var.set(s.nickname_text)

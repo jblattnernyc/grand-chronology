@@ -67,7 +67,7 @@ class RunnerTimestampTests(unittest.TestCase):
                     datetime(2026, 1, day, 12, tzinfo=timezone.utc)))
 
     def test_copy_refreshes_without_mutating_preview_or_saved_state(self):
-        state = draft.RunnerState(current_index=draft.LAST_INDEX, conversation_id=SYNTHETIC_CONVERSATION_ID)
+        state = draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF", current_index=draft.LAST_INDEX, conversation_id=SYNTHETIC_CONVERSATION_ID)
         copied = []
         fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state),
                                clipboard_clear=lambda: None, clipboard_append=copied.append,
@@ -107,7 +107,7 @@ class RunnerTimestampTests(unittest.TestCase):
         self.assertEqual(copied, [f"{prompt.canonical_id}. {prompt.text}" for prompt in fake.prompts_cache[:-1]])
 
     def test_clock_failure_does_not_clear_clipboard(self):
-        state = draft.RunnerState(current_index=draft.LAST_INDEX)
+        state = draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF", current_index=draft.LAST_INDEX)
         fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state))
         with patch.object(draft, "build_timestamp_line", side_effect=RuntimeError("clock unavailable")), \
              patch.object(draft.messagebox, "showwarning") as warning:
@@ -117,13 +117,14 @@ class RunnerTimestampTests(unittest.TestCase):
 
 class DraftSettingsMigrationTests(unittest.TestCase):
     def test_revised_prompt_order_preserves_draft_notes(self):
-        block = draft.build_q35_block(draft.RunnerState()).splitlines()
+        block = draft.build_q35_block(draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF")).splitlines()
         expected = [
             "MODEL: GPT-6.2",
             "THINKING EFFORT: HIGH",
             "SETTINGS",
             "GENERAL",
             "LANGUAGE: ENGLISH",
+            "HIGHER INTELLIGENCE: ON",
             "PERSONALIZATION",
             "CHATGPT MEMORY",
             "ENABLE MEMORY: OFF",
@@ -143,7 +144,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
             "MORE ABOUT YOU: NONE",
             "ADDITIONAL CHATGPT SETTINGS",
             "FAST ANSWERS: OFF",
-            "SUGGESTED PROMPTS: OFF",
+            "PERSONALIZED SUGGESTIONS: OFF",
             "REFERENCE RECORD HISTORY: OFF",
             "WEB SEARCH: ON",
             "CHATGPT VOICE: OFF",
@@ -193,14 +194,14 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                         "icon_color", "future_key", "memory_saved", "custom_instructions_text"):
                 self.assertEqual(saved[key], legacy[key])
             self.assertEqual(saved["language"], "English")
-            self.assertEqual(saved["schema_version"], 9)
+            self.assertEqual(saved["schema_version"], 10)
             self.assertEqual(saved["assistant_model"], "Unlisted model")
             self.assertEqual(saved["intelligence_level"], "Custom effort")
 
     def test_earlier_personal_schemas_and_explicit_memory_precedence(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
-            for schema in range(1, 8):
+            for schema in range(1, draft.STATE_SCHEMA_VERSION):
                 with self.subTest(schema=schema):
                     payload = {
                         "schema_version": schema,
@@ -212,7 +213,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     }
                     path.write_text(json.dumps(payload))
                     loaded = draft.RunnerState.load(path)
-                    self.assertEqual(loaded.schema_version, 9)
+                    self.assertEqual(loaded.schema_version, 10)
                     self.assertEqual(loaded.language, "English")
                     self.assertEqual(loaded.enable_memory, "ON")
                     self.assertEqual(loaded.reference_my_writing_style, "OFF")
@@ -221,7 +222,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     loaded.save(path)
                     saved = json.loads(path.read_text())
                     self.assertEqual(saved["memory_browser"], "ON")
-                    self.assertEqual(saved["schema_version"], 9)
+                    self.assertEqual(saved["schema_version"], 10)
             payload["enable_memory"] = "OFF"
             path.write_text(json.dumps(payload))
             self.assertEqual(draft.RunnerState.load(path).enable_memory, "OFF")
@@ -257,7 +258,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
         self.assertEqual(fake.prompts_cache[0].text, "What is x?")
 
     def test_invalid_conversation_id_still_blocks_prompt_35(self):
-        state = draft.RunnerState(conversation_id="NOT-A-UUID", current_index=draft.LAST_INDEX)
+        state = draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF", conversation_id="NOT-A-UUID", current_index=draft.LAST_INDEX)
         fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state))
         with patch.object(draft.messagebox, "showwarning") as warning:
             draft.App.copy_current(fake)
@@ -285,10 +286,51 @@ class DraftSettingsMigrationTests(unittest.TestCase):
 
 
 class GPT62CompatibilityTests(unittest.TestCase):
+    def test_december_observations_are_independent_of_historical_state(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "synthetic.json"
+            original = {"assistant_model": "GPT-6", "topic": "Synthetic topic",
+                        "higher_intelligence": "OFF", "suggested_prompts": "on"}
+            path.write_text(json.dumps(original))
+            state = draft.RunnerState.load(path)
+            self.assertEqual(state.observed_higher_intelligence, "ON")
+            self.assertEqual(state.personalized_suggestions, "OFF")
+            state.current_index = len(state.asked) - 1
+            app = Mock(state_data=state)
+            app.prompts_cache = draft.build_prompts(state)
+            for field, label in (("observed_higher_intelligence", "HIGHER INTELLIGENCE"),
+                                 ("personalized_suggestions", "PERSONALIZED SUGGESTIONS")):
+                state.observed_higher_intelligence = state.personalized_suggestions = "ON"
+                for value in ("", "Future value", "UNAVAILABLE", "OFF", "ON"):
+                    with self.subTest(field=field, value=value):
+                        setattr(state, field, value)
+                        state.save(path)
+                        reopened = draft.RunnerState.load(path)
+                        preset = "ON" if field == "observed_higher_intelligence" else "OFF"
+                        stored = preset if value in ("", "UNAVAILABLE") else value
+                        self.assertEqual(getattr(reopened, field), stored)
+                        self.assertEqual(reopened.higher_intelligence, "OFF")
+                        self.assertEqual(reopened.suggested_prompts, "on")
+                        block = draft.build_q35_block(reopened)
+                        self.assertNotIn("SUGGESTED PROMPTS:", block)
+                        if stored in {"OFF", "ON"}:
+                            self.assertIn(f"{label}: {stored}\n", block)
+                        else:
+                            self.assertNotIn(f"{label}:", block)
+                        app.reset_mock()
+                        state.asked[-1] = False
+                        with patch.object(draft.messagebox, "showwarning") as warning:
+                            draft.App.copy_current(app)
+                            draft.App.mark_asked_next(app)
+                        confirmed = value in {"OFF", "ON"}
+                        self.assertEqual(app.clipboard_append.called, confirmed)
+                        self.assertEqual(state.asked[-1], confirmed)
+                        self.assertEqual(warning.call_count, 0 if confirmed else 2)
+
     def test_missing_model_requires_identification_only_for_started_sessions(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "state.json"
-            defaults = draft.RunnerState()
+            defaults = draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF")
             for field in ("topic", "conversation_title", "ai_generated_title", "conversation_id",
                           "asked", "current_index", None):
                 with self.subTest(field=field):
@@ -316,7 +358,8 @@ class GPT62CompatibilityTests(unittest.TestCase):
         for model in ("GPT-6", "GPT-6.2"):
             for effort in ("INSTANT", "MEDIUM", "HIGH"):
                 with self.subTest(model=model, effort=effort):
-                    state = draft.RunnerState(assistant_model=model, intelligence_level=effort,
+                    state = draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF",
+                                               assistant_model=model, intelligence_level=effort,
                                                topic="Example", ai_generated_title="Example",
                                                conversation_id=SYNTHETIC_CONVERSATION_ID,
                                                adv_space_search="ON")
@@ -374,11 +417,13 @@ class GPT6ActivationTests(unittest.TestCase):
                 self.assertIn("DEVELOPER: OpenAI", block)
                 self.assertNotIn("ENABLE DICTATION:", block)
                 state.base_style_tone = "PROFESSIONAL"
+                state.observed_higher_intelligence = "ON"
+                state.personalized_suggestions = "OFF"
                 self.assertEqual(draft.session_selections_supported(state), model == "GPT-6")
 
     def test_unsupported_tone_or_layout_blocks_copy_and_completion(self):
         for key, value in (("base_style_tone", "NERDY"), ("layout_visuals", "Unlisted layout")):
-            state = draft.RunnerState(**{key: value}, current_index=draft.LAST_INDEX)
+            state = draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF", **{key: value}, current_index=draft.LAST_INDEX)
             fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state))
             with patch.object(draft.messagebox, "showwarning") as warning:
                 draft.App.copy_current(fake)

@@ -6,6 +6,12 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [3.5.0] - 2026-12-02
+
+John Blattner accepted the source interface. Runner 3.5.0 was built and installed at `/Applications/Grand Chronology Runner.app`. Both the packaged and installed copies passed strict signature verification and all 39 Runner regression tests. The installed executable displayed the 3.5.0 window.
+
+- December 2, 2026. Prompt #35 records observed Higher intelligence and Personalized suggestions. Each toggle offers only Off and On. Higher intelligence defaults to On and Personalized suggestions defaults to Off. Explicit current selections persist across ordinary saves.
+
 ## [3.4.0] - 2026-11-29
 
 - Offer GPT-6 and GPT-6.2 with GPT-6.2 / High as the fresh and Hard reset preset.
