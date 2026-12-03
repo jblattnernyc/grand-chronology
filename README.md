@@ -1,223 +1,143 @@
 # Grand Chronology
 
-Grand Chronology is John Blattner’s collection of AI-assisted research conversations on cosmology, natural history, prehistory, history, and other subjects studied over time. Each official session uses the same sequence of 35 prompts. Readers can follow one subject from its opening definition through its chronology and historiography, or compare how different sessions address the same question.
+The Grand Chronology is a research archive created and maintained by John Blattner. It preserves AI-assisted conversations on cosmology, natural history, human prehistory, recorded history, and the development of fields such as music and technology. Its scope extends from the Big Bang to possible futures. Each official session examines one subject through the same 35 prompts. Readers can trace how an account develops over a conversation or compare how models answer the same question across subjects. The transcripts also preserve a historical record of how Blattner has used generative AI to investigate these subjects.
 
-## Find a session
+[Browse the collection](<GC TEXT FILES/>) · [Read a session on medieval music](<GC TEXT FILES/GC GPT-6/GC MUSIC/20261102-1247-ChatGPT-Medieval Music Explained.md>) · [View the 35 prompts](#the-35-prompt-protocol)
 
-Open the session collection, choose a model-generation folder, then browse its topic folders. For example, open `GC GPT-6`, then `GC MUSIC`, to find sessions on medieval, Renaissance, and other periods of music. Open a Markdown (`.md`) or older plain-text (`.txt`) file to read the conversation. Topic workbooks list titles and filenames for archived sessions. Active workbooks may also list subjects under consideration for future sessions. Look for a transcript filename to find a conversation you can read. [Browse the collection](<GC TEXT FILES/>) · [Explore the music sessions](<GC TEXT FILES/GC GPT-6/GC MUSIC/>)
+## Project history and recognition
 
-Official topic folders contain full 35-prompt sessions. In the GPT-6 collection, the intentional drafts use six prompts. Extra chats are separately classified conversations, and a response-alternatives companion preserves additional wording from an existing session. The transcripts document what the assistant said. When using a historical or scientific claim, consult the underlying evidence cited in the response. [Project methodology](GC_GUIDELINES.md)
+In March 2023, Blattner was exploring how a single chronology might connect cosmic evolution, natural history, and human history. The name “grand chronology” emerged in a conversation on March 31, and Blattner had adopted it by April 1. In May 2024, he identified a 25-prompt conversation about the Big Bang as the first entry in the collection. A completed session from August 2024 contains 35 prompts and 35 responses. A complete written 35-item template is documented by September 15, 2024, and its wording continued to evolve. [Project history and evidence](<GC ARCHIVE/GC 2026/GC HISTORY/2026-7-12 16-0-2-Grand_Chronology_Historical_Supplement.md>)
+
+On October 2, 2025, Blattner submitted three Python programs, the Grand Chronology Template Generator, Runner, and Verifier, as his final project for CS50x, Harvard University’s online *Introduction to Computer Science*. The Grand Chronology was subsequently selected for inclusion in the official CS50x Gallery of Final Projects. In 2026, the project added tools for searching across transcripts and providing read-only programmatic access to the collection. [CS50x Gallery of Final Projects](https://cs50.harvard.edu/x/gallery/) · [Preserved gallery evidence](<GC ARCHIVE/GC 2026/GC HISTORY/2026-09-03-CS50x_Gallery_Local_Evidence_Addendum.md>) · [Project timeline](<GC ARCHIVE/GC 2026/GC HISTORY/2026-7-12 16-8-6-A_History_of_the_Grand_Chronology_Project.md>)
+
+## Reading the collection
+
+Within the session collection, choose a model generation and then a topic folder. Open a Markdown or legacy plain-text transcript to read the conversation. Topic workbooks identify sessions by title and filename. Active workbooks can also contain planned topics, so use the filename to locate a completed record. Official topic folders contain sessions that follow the applicable protocol. Extra chats include full-length duplicate or test conversations. Supplementary materials include drafts, sessions with protocol errors, and companion records that document alternative responses or revisions. [Collection directory](<GC TEXT FILES/>) · [Guide to record types](GC_GUIDELINES.md#directories)
+
+For a comparison, open the medieval and Renaissance music sessions and find Prompt #21 in each. Asked what forms our understanding of the subject, the medieval music response discusses surviving manuscripts and liturgical evidence. The Renaissance music response also examines the role of printed music. Later prompts ask how musical practices developed, when scholars began grouping them under a particular name, and how scholarly interpretations changed over time. This last inquiry concerns *historiography*. [Medieval music session](<GC TEXT FILES/GC GPT-6/GC MUSIC/20261102-1247-ChatGPT-Medieval Music Explained.md>) · [Renaissance music session](<GC TEXT FILES/GC GPT-6/GC MUSIC/20261102-1247-ChatGPT-Explain Renaissance Music.md>)
+
+A transcript is primary evidence of what the assistant said in a particular interaction. Historical or scientific claims in a response require independent evaluation against relevant evidence. The project preserves original transcripts intact and records corrections separately so readers can examine the wording, uncertainties, and errors that appeared in the conversation. [Transcript preservation policy](GC_GUIDELINES.md#archival-immutability-of-transcripts)
+
+## The 35-prompt protocol
+
+In the template, `x` represents the subject of the session. Prompt #1 may qualify the subject to clarify its meaning while retaining the “What is …?” frame. Prompts #2 through #34 follow the canonical wording and order. Applying the same questions to an event, a field of study, or an ongoing phenomenon preserves the model’s response even when a question has no straightforward answer. [Canonical template and metadata requirements](GC_GUIDELINES.md#official-35-prompt-grand-chronology-template)
+
+1. What is x?
+2. Could you please explain x in depth?
+3. Are there any other terms for x?
+4. Why is it known as x?
+5. What is the history of x?
+6. Could you please provide a timeline of the history of x?
+7. Where did x occur?
+8. Why did x occur?
+9. How did x occur?
+10. When did x occur?
+11. When did x begin?
+12. When did x end?
+13. What was the duration of x?
+14. Could you please provide a timeline of x?
+15. What occurred before x?
+16. What occurred during x?
+17. What occurred after x?
+18. What were the causes of x?
+19. What were the main events of x?
+20. What were the effects of x?
+21. What forms our understanding of x?
+22. What are the main concepts of x?
+23. What are the main theories of x?
+24. When was x proposed?
+25. Who proposed x?
+26. When was x named?
+27. What developments contributed to the naming of x?
+28. What is the history of the concept of x?
+29. Could you please provide a timeline of the history of the concept of x?
+30. What is the historiography of x?
+31. Could you please provide a timeline of the historiography of x?
+32. What is the significance of x?
+33. What is the importance of x?
+34. Could you please provide a detailed alphanumeric outline of the topics of this conversation?
+35. [TIMESTAMP]
+
+Prompt #35 identifies the conversation, user, assistant, model, and settings. Its closing line records one instant in four forms and requests a summary. For a current ChatGPT session, enter the actual user name, quoted AI-generated title, exact conversation identifier, and observed settings. The guidelines document historical conventions and the Local Ollama exception.
+
+<details>
+<summary>Complete Prompt #35 metadata form for a current ChatGPT session</summary>
+
+```text
+[TOPIC OF CONVERSATION]
+
+AI-GENERATED TITLE: "Auto-Generated Chat Title"
+
+CONVERSATION ID: full canonical ChatGPT conversation UUID
+
+ASSISTANT: ChatGPT (Model Name)
+
+DEVELOPER: OpenAI
+
+USER: User Name
+
+MODEL: Actual composer model selection
+THINKING EFFORT: Actual composer effort selection
+
+SETTINGS
+
+GENERAL
+LANGUAGE: Actual language selection
+HIGHER INTELLIGENCE: OFF or ON
+
+PERSONALIZATION
+
+CHATGPT MEMORY
+ENABLE MEMORY: OFF or ON
+
+WRITING
+REFERENCE MY WRITING STYLE: OFF or ON
+
+CHATGPT CHARACTERISTICS
+BASE STYLE AND TONE: Actual selection
+WARMTH: Actual selection
+ENTHUSIASM: Actual selection
+EMOJI: Actual selection
+VISUAL ANSWERS: Actual selection
+HEADERS AND LISTS: Actual selection
+
+CUSTOM INSTRUCTIONS
+CHATGPT CUSTOM INSTRUCTIONS: Text or NONE
+NICKNAME: Text or NONE
+OCCUPATION: Text or NONE
+MORE ABOUT YOU: Text or NONE
+
+ADDITIONAL CHATGPT SETTINGS
+FAST ANSWERS: OFF or ON
+PERSONALIZED SUGGESTIONS: OFF or ON
+REFERENCE RECORD HISTORY: OFF or ON
+WEB SEARCH: OFF or ON
+CHATGPT VOICE: OFF or ON
+SPACE SEARCH: OFF or ON
+CONNECTOR SEARCH: OFF or ON
+
+[OPTIONAL AND EXTRA INFORMATION MAY BE PLACED HERE WHEN APPLICABLE]
+
+TIMESTAMP: [Full textual representation of the day of the week, Full textual representation of a month Day of the month with an English ordinal suffix, A four-digit representation of a year at Time in 24-hour format with leading zeros, local time zone abbreviation, and UTC offset] - RFC 2822: [RFC 2822 formatted local date-time with numeric UTC offset] - ISO 8601: [ISO 8601 Extended Format converted to UTC (Zulu) Time at second-level precision] - UNIX TIMESTAMP: [Seconds since the Unix Epoch] - [TIMESTAMP AND CHAT DETAILS RECORDED FOR ARCHIVAL REFERENCE] - Could you please provide a summary of this conversation?
+```
+
+</details>
+
+## Repository guide
+
+| Resource | Purpose |
+| --- | --- |
+| [Session collection](<GC TEXT FILES/>) | Read transcripts and consult topic workbooks organized by model generation. |
+| [Historical project archive](<GC ARCHIVE/>) | Trace the development of the project through earlier guidelines, decision records, and preserved evidence. |
+| [Search index](<GC TEXT FILES/GC INDEX/README.md>) | Build the local SQLite catalog and search transcript text and metadata across the collection. |
+| [Applications](<GC APPS/>) | The Runner guides sessions, the optional Verifier checks transcript structure, GC NLP retrieves passages, and the MCP server provides read-only programmatic access. |
+| [Project guidelines](GC_GUIDELINES.md) and [user guide](USER_GUIDE.md) | Consult the guidelines for the authoritative methodology and the user guide for the practical workflow. |
+| [Contributor and agent instructions](AGENTS.md) and [Git recovery guide](GIT_RECOVERY.md) | Find repository rules, current working locations, preservation safeguards, and instructions for a new clone. |
 
 ## Cite the collection or a session
 
-For the collection as a whole, cite John Blattner, *Grand Chronology*, and include the repository URL and the revision you consulted. The citation file supplies the project title and creator in machine-readable form. [Project citation metadata](CITATION.cff)
-
-For an individual session, give its recorded title, model generation, and collection name. Link to the exact file at a specific commit so another reader can retrieve the same text. When quoting a response, also identify the prompt by number or opening words. If you quote a work reproduced in a response, credit its original author and source as well.
-
-**Example citation**
+For the collection, cite John Blattner as its creator, give the title *Grand Chronology*, and identify the repository URL and revision consulted. For a session, include its recorded title, model generation, and a link to the transcript at a specific commit. When quoting a response, identify the prompt by number or opening words. Credit the original author and source of any third-party work quoted within a response. [Collection citation metadata](CITATION.cff)
 
 “Medieval Music Explained.” GPT-6 session in *Grand Chronology*, collected by John Blattner, response to “What is medieval music?” [Transcript at the cited revision](https://github.com/jblattnernyc/grand-chronology/blob/497e92e8ff7ba0cb7b10f9c44069a0b73df911d3/GC%20TEXT%20FILES/GC%20GPT-6/GC%20MUSIC/20261102-1247-ChatGPT-Medieval%20Music%20Explained.md)
 
-For reuse permissions by material type, see the [attribution notice](NOTICE.md) and [licensing terms](LICENSE).
-
-## Project History and Recognition
-
-The Grand Chronology methodology originated in 2023 and developed through a sequence of increasingly standardized AI-assisted research workflows. In 2025, John Blattner developed and submitted a Python software toolchain comprising the Grand Chronology Template Generator, Runner, and Verifier as his Final Project for CS50x, Harvard University's online offering of *CS50: Introduction to Computer Science*.
-
-Grand Chronology was subsequently selected for inclusion in the official [CS50x Gallery of Final Projects](https://cs50.harvard.edu/x/gallery/). The CS50x submission represents a major software-productization and institutional-recognition milestone within the project's longer history; it does not represent the conceptual origin of the Grand Chronology methodology.
-
-## Authoritative Documents
-
-- `GC_GUIDELINES.md` is the canonical methodology for Grand Chronology sessions, metadata, folder taxonomy, and application responsibilities.
-- `USER_GUIDE.md` explains the day-to-day workflow for creating, exporting, storing, validating, and preserving sessions.
-- `GIT_RECOVERY.md` describes what a clone restores and how to verify recovery.
-- `AGENTS.md` defines operational standards for AI agents and contributors working in this repository.
-- `GC TEXT FILES/GC GPT-6.2` is the active routine-workflow tree effective November 29, 2026. GPT-6 and GPT-5.6 are closed.
-
-If another document conflicts with `GC_GUIDELINES.md`, follow `GC_GUIDELINES.md`.
-
-## Repository Layout
-
-- `GC TEXT FILES/` stores official and supplementary Grand Chronology session files, including current Markdown exports and preserved legacy text exports.
-- `GC TEXT FILES/GC INDEX/` contains the official local SQLite index package for searching, auditing, and reviewing archived session files.
-- `GC APPS/` stores working Grand Chronology applications.
-- `skills/grand-chronology/` stores the repository-owned Grand Chronology Codex skill and its interface metadata.
-- `GC ARCHIVE/` preserves historical project material and superseded documentation snapshots.
-- An explicitly owner-authorized root-level `GC <PROJECT NAME>/` may serve as a mutable, untracked workspace for one finite undertaking before separately authorized archival accession.
-- `GC_GUIDELINES.md` defines the canonical project methodology.
-- `USER_GUIDE.md` defines the day-to-day operating workflow.
-- `AGENTS.md` defines repository-level agent and contributor rules.
-
-### What the repository contains
-
-Readers can clone the published Git history, including archived session transcripts, spreadsheet indexes, historical project records, methodology, application source, and the tools for rebuilding the SQLite search index. Run `make index-rebuild-check` to build and validate the index locally.
-
-Pushing commits to `main` makes those commits and their tracked files public. Untracked workspaces, downloaded models, and local build products stay on the contributor’s machine. See the [Git recovery guide](GIT_RECOVERY.md) for backup coverage, recovery checks, and filesystem metadata that requires separate handling.
-
-Before pushing `main` from a new clone, run `make git-hooks-install` to activate the project’s preservation and validation checks.
-
-## Transcript Immutability
-
-Existing archived Grand Chronology transcript files under `GC TEXT FILES`, including official Markdown exports and preserved legacy text exports, are immutable preservation records. They must not be modified, overwritten, renamed, moved, or deleted by applications, scripts, Makefile targets, or agents.
-
-Corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation. New transcript files may be added through the normal archival workflow, and the SQLite index package may rebuild its own index artifacts inside `GC TEXT FILES/GC INDEX`; these activities do not authorize alteration of existing transcript records.
-
-## Session Standard
-
-Official Grand Chronology sessions must follow the fixed 35-prompt protocol:
-
-1. Prompt 1 must use the canonical `What is <nonempty subject>?` frame and may include a contextual qualifier needed to disambiguate the initial query; prompts 2 through 34 must follow the canonical sequence exactly.
-2. Prompt 35 must contain the required metadata block, including `USER` with an actual user name, and live timestamp.
-3. The terminal timestamp line must include human-readable local Eastern Time (America/New_York) with abbreviation and offset, RFC 2822 with numeric offset, ISO 8601 converted to UTC `Z` at second-level precision, `UNIX TIMESTAMP`, the archival marker, and the closing summary request.
-4. The exported conversation must be saved as Markdown.
-5. The transcript must be stored in the correct topic directory.
-6. The corresponding Microsoft Excel `.xlsx` spreadsheet record should be updated.
-7. The session record must satisfy the canonical protocol; no Verifier run or result is required.
-
-The complete prompt sequence and metadata contract are defined in `GC_GUIDELINES.md`.
-
-For current and future ChatGPT sessions, Prompt #35 requires a quoted, non-placeholder `AI-GENERATED TITLE` followed immediately by `CONVERSATION ID`, containing the exact full canonical lowercase, hyphenated ChatGPT conversation UUID. An approved Local Ollama session may omit `AI-GENERATED TITLE` only when it declares `SESSION PROFILE: LOCAL_OLLAMA`; a ChatGPT Conversation ID does not apply to that profile. The title exception and Conversation ID inapplicability do not waive the other required identity, settings, timestamp, or summary-request metadata. Preserved Local Ollama sessions that predate the explicit profile field remain historically recognizable from their local runtime metadata.
-
-John Blattner accepted formal closeout of GPT-6 and activated GPT-6.2 as the routine-workflow generation effective November 29, 2026. The final GPT-6 cohort contains 44 preserved sessions with none pending. At activation, `GC TEXT FILES/GC GPT-6.2` contained twelve workbooks with 266 planned topics and zero filed sessions. GPT-6 previously became active on October 8, 2026, with eleven transitioned workbooks. GPT-5.6 remains closed. Session creation, export, placement, workbook and SQLite operations, Git operations, and archival accession retain their separate authorization requirements. The accepted releases are installed Runner 3.4.0 and private source-only Draft Runner 0.11.0-personal. [November 29 compatibility closeout](<GC ARCHIVE/GC 2026/GC GPT-6.2 COMPATIBILITY REVIEW - 2026-11-29/CLOSEOUT.md>)
-
-[The October 8 activation closeout](<GC ARCHIVE/GC 2026/GC GPT-6 ACTIVATION - 2026-10-08/CLOSEOUT.md>) records final acceptance and release-validation limitations. [The October 2 closeout](<GC ARCHIVE/GC 2026/CHATGPT PLUS SETTINGS REVISION - 2026-10-01/CLOSEOUT.md>) records the earlier Runner 3.2.0 outcome. These are historical evidence, not current installation instructions. Current behavior and release details remain in the [Runner documentation](<GC APPS/GC RUNNER/README.md>), [Runner changelog](<GC APPS/GC RUNNER/CHANGELOG.md>) and [Draft Runner documentation](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>).
-
-Use the [canonical Prompt #35 contract](GC_GUIDELINES.md#official-35-prompt-grand-chronology-template) for exact metadata and the [user guide](USER_GUIDE.md#6-prompt-35-requirements) for practical preparation. Interface controls, presets and saved-state compatibility are maintained in the component documentation linked above. Application presets do not establish actual ChatGPT settings; preserved sessions and historical Local Ollama exceptions remain unchanged.
-
-### Optional Verifier Results and Timestamp Conventions
-
-The Grand Chronology Verifier is an entirely optional advisory application. If used, it reports a binary document-level status of `PASS` or `FAIL`. `PASS` means that the file is structurally valid under the Verifier's current rules; it does not determine official status or by itself mean that the file uses the newest timestamp convention. Running the application, obtaining `PASS`, or generating a report is never required for a Grand Chronology session.
-
-For new official sessions, the current Prompt #35 timestamp convention remains required. If the Verifier is used, it can also identify recognized former timestamp conventions as timestamp convention statuses, so older or transitional files can remain historically classifiable without being automatically treated as whole-document failures.
-
-## Folder Taxonomy
-
-Official topic folders are reserved for protocol-compliant sessions. Their status depends on the session record, not on a Verifier run.
-
-- `GC EXTRA CHATS` is reserved for legitimate duplicate or test conversations that use the complete 35-prompt sequence.
-- `GC SUPPLEMENTARY MATERIALS/GC DRAFTS` is reserved for incomplete drafts, partial exports, and unfinished experimental runs.
-- `GC SUPPLEMENTARY MATERIALS/GC PROTOCOL ERRORS` is reserved for completed authentic sessions that were intended to be official but failed the protocol because of a prompt omission, malformed Prompt #35 metadata, or a significant prompt wording error.
-
-Protocol-error transcripts should be preserved as exported. They must not be corrected in place.
-
-## Archive Index
-
-The session-file archive can be searched and audited through the official local SQLite index package:
-
-```text
-GC TEXT FILES/GC INDEX
-```
-
-The index catalogs current `.md` exports and preserved legacy `.txt` session files. It records paths, source formats, extracted metadata, timestamps, detailed timestamp convention statuses, checksums, transcript statistics, turn counts, and full-text searchable content. Its nullable `conversation_id` field is extracted conservatively from Prompt #35, with fallback to a directly parsed Mark Zhao conversation-header UUID only when the Prompt #35 field is absent. Missing identifiers remain null and do not alter historical classifications or metadata-quality behavior. The index is the official Grand Chronology suite component for archive cataloging and review.
-
-Common commands:
-
-```bash
-make index-source-check
-make index-check
-make index-quality
-make index-gaps
-make index-timestamps
-make git-check
-```
-
-The index package has its own `README.md`, `USER_GUIDE.md`, `AGENTS.md`, `CHANGELOG.md`, and `Makefile`.
-
-## Application Stack
-
-The working Grand Chronology applications are:
-
-| Application | Path | Purpose |
-| --- | --- | --- |
-| Grand Chronology Runner | `GC APPS/GC RUNNER/gc_runner.py` | Generates and guides the canonical 35-prompt workflow. |
-| Grand Chronology Verifier | `GC APPS/GC VERIFIER/gc_verifier.py` | Optionally analyzes exported Markdown transcripts for protocol and metadata indicators. |
-| GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Provides retrieval and grounded question answering over archived transcripts. |
-| GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Exposes read-only MCP tools and resources over the SQLite index, archive metadata, and optional Verifier summaries. |
-
-Relevant index metadata, list, and search results exposed by the read-only MCP server include nullable `conversation_id`. Session listing and search support an optional bounded exact-match filter for a canonical Conversation ID; they do not infer, normalize, partially match, or write identifiers.
-
-Each working application has its own local `AGENTS.md`, `README.md`, and `CHANGELOG.md`.
-
-The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces for source-level maintenance. Those Makefiles provide `help`, `run`, `check`, `python-check`, `docs-check`, `clean-preview`, and `clean` targets. The Runner and Verifier Makefiles also delegate to their tracked macOS builder scripts through `build`, `build-app`, and `build-dmg`; both expose version-related maintenance where applicable. The GC NLP Makefile includes `env-check` for validating its environment definition files. The GC MCP Server Makefile includes `test` and `run-http` targets.
-
-### Private Draft Runner
-
-Grand Chronology Draft Runner is an owner-designated active private program stored at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py`. It presents canonical Prompts #1, #2, #14, #30, #31, and #35, uses a separate personal state file, performs no ChatGPT or external-service operation, and produces intentional drafts rather than official 35-prompt sessions. It remains outside the official application stack and is maintained only with explicit owner authorization. See the [Grand Chronology User Guide](USER_GUIDE.md) for the current Draft Runner metadata and copy-time timestamp workflow.
-
-### Archived OpenAI Export Stager
-
-Active development and operational use of Grand Chronology OpenAI Export Stager version `1.0.1-phase5` ceased by owner decision on July 28, 2026. Its statuses are `development_status: CEASED` and `operational_status: INACTIVE`. The complete application directory is preserved as historical evidence at `GC ARCHIVE/GC 2026/GC OPENAI EXPORT STAGER`; its preserved development, testing, validation, adoption, and operational-use records remain valid historical records but do not define an active export workflow.
-
-## Grand Chronology Codex Skill
-
-The repository-owned Codex skill is located at `skills/grand-chronology`. Its main file states essential safeguards and routes relevant tasks to maintained project documents and focused references for session review, spreadsheet metadata, maintenance, and workspaces. It preserves the distinction between archival integrity, protocol conformance, and scholarly validation. GC NLP development remains paused, while its existing functionality and routine validation, including pre-push checks, may continue within the applicable task authorization. All GC Autorunner development remains paused; shared component descriptions do not authorize Autorunner maintenance, execution, testing, or reactivation.
-
-The skill does not replace `GC_GUIDELINES.md`, the root `AGENTS.md`, or an applicable nested `AGENTS.md`. Those documents retain their established authority. The repository stores the skill source, while a local symbolic link under `~/.codex/skills/grand-chronology` makes the same source discoverable to Codex. See `USER_GUIDE.md` for post-clone activation instructions.
-
-## Quick Commands
-
-Run from the repository root:
-
-```bash
-make help
-make check
-make docs
-```
-
-Project-wide application commands delegate to the local app Makefiles:
-
-```bash
-make runner-check
-make verifier-check
-make nlp-check
-make mcp-check
-make runner-run
-make verifier-run
-make nlp-run
-make mcp-run
-make verifier-build
-make verifier-version
-```
-
-GC NLP may require its environment before full functionality is available:
-
-```bash
-mamba env create -f "GC APPS/GC NLP/environment.yml"
-mamba activate gc-nlp
-```
-
-The earlier root aliases `make run-runner`, `make run-verifier`, `make run-nlp`, `make build-runner`, and `make build-verifier` remain available for compatibility.
-
-## Standard Workflow
-
-1. Select a topic from the current research plan or established scholarly priorities.
-2. Use Grand Chronology Runner to guide the fixed 35-prompt sequence.
-3. In Runner 3.0.0 or later, complete the Prompt #35 metadata and use Copy to generate the complete block with its terminal timestamp line. Paste promptly; if delayed before submission, copy again and replace the unsent block. Time Stamper is no longer required for this workflow.
-4. Under applicable owner authorization, export the conversation as Markdown to the approved staging directory through the adopted exporter workflow in `GC_GUIDELINES.md`.
-5. Before placement, review the staged export and session record, complete John Blattner's mandatory direct human source comparison, and determine the appropriate classification and destination under `GC_GUIDELINES.md`. The Grand Chronology Verifier may assist protocol review but is optional and advisory.
-6. Keep failed, questionable, or exporter-damaged output outside `GC TEXT FILES`. Classify accepted faithful exports of incomplete or protocol-error sessions for the appropriate supplementary folder.
-7. Under applicable placement authorization, move only the accepted new file into its confirmed destination, preserving its exact workflow-emitted filename and bytes. Treat the transcript as immutable immediately after placement.
-8. Confirm the placed file and destination read-only, then apply and verify `uchg` under the canonical standing filesystem-protection rule, preserving bytes and other flags. Report any protection failure as outstanding; later explicit task restrictions remain controlling.
-9. Under applicable workbook authorization, update the corresponding Microsoft Excel `.xlsx` spreadsheet index and validate the saved entry read-only.
-
-## Contributor Rules
-
-- Do not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`.
-- Prefer additive corrections, errata, annotations, revised sessions, index metadata, or supplementary documentation over retroactive alteration.
-- Do not place generated reports, build artifacts, cache files, or temporary files in official transcript folders.
-- Keep the 35-prompt protocol stable.
-- Document substantive workflow, application, or index-package changes in the relevant README, AGENTS file, changelog, or project notes.
-
-## Current Standard
-
-Use the following generation tree for routine work effective November 29, 2026.
-
-```text
-GC TEXT FILES/GC GPT-6.2
-```
-
-The canonical methodology remains:
-
-```text
-GC_GUIDELINES.md
-```
+Project-authored software is available under the MIT License. Project-authored documentation, methodology, and blank templates are available under Creative Commons Attribution 4.0 International. Applicable rights in exact transcripts, completed companion records, and workbook indexes are reserved unless otherwise stated. Historical packages carry component-specific terms, and third-party material retains its applicable terms. [Attribution and reuse](NOTICE.md) · [Licensing terms](LICENSE)
