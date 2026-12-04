@@ -46,6 +46,8 @@ The Runner generates and guides prompt workflows; it must not modify, overwrite,
 3. Modifying, overwriting, renaming, moving, or deleting existing archived transcript files under `GC TEXT FILES`.
 
 ## Edit Discipline
+Apply the [canonical Runner and Verifier release versioning rule](../../GC_GUIDELINES.md#runner-and-verifier-release-versioning) to each future Runner release. Record the increment rationale and any owner-designated exception in the [Runner changelog](CHANGELOG.md).
+
 When changing Runner logic:
 1. Keep the prompt template and #35 schema deterministic.
 2. Preserve backward compatibility where practical.

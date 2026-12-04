@@ -708,6 +708,20 @@ A source-code-heavy snapshot of this guidelines file is archived for historical 
 
 - `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC ARCHIVE/GC 2026/GC_GUIDELINES_WITH_EMBEDDED_APP_SOURCE_2026-04-27.md`
 
+### Runner and Verifier release versioning
+
+Effective December 4, 2026, John Blattner adopted independent `MAJOR.MINOR.PATCH` numbering for future releases of the official Runner and Verifier. The adoption baselines are Runner `3.5.0` and Verifier `3.0.1`. For each application, start from its last accepted version. Write each position as a nonnegative integer without leading zeros. Classify the entire release at the highest applicable level, increment that position by one, and reset each position to its right to zero.
+
+| Increment | When to use it | Example |
+|---|---|---|
+| Major | A release breaks a supported workflow, input, interface, or output contract, or the owner designates a replacement for a defining workflow. | Removing a promised Verifier report field requires consuming programs to change. |
+| Minor | A release adds a backward-compatible capability or announces deprecation of a capability that is still supported. | Runner adds an approved model choice while preserving existing selections, prompt structure, and finalization behavior. |
+| Patch | A release corrects existing behavior while preserving the supported contract, including a user-facing packaging correction. | Verifier corrects a false rejection within an already supported export format. |
+
+For Runner, assess copied prompts, Prompt #35 field names and ordering, saved-state migration, and the operator’s ability to complete a session accurately. For Verifier, assess historically supported exports, verdict meanings, callable interfaces, and report fields. A new OpenAI model prompts a compatibility review of each application. An application whose supported behavior already covers the transition can retain its version. Track parser revisions, model generations, build identities, and deployment status separately. Documentation, tests, or research evidence alone may be dated under *Unreleased* or in the relevant evidence record.
+
+For every future increment, record the date, previous and new versions, affected behavior, compatibility or migration consequences, and the reason for the chosen increment in the affected application’s changelog. For an owner-designated exception, identify the version the ordinary rule would yield, the version John selected, his reason, and the compatibility consequences. [Runner changelog](<GC APPS/GC RUNNER/CHANGELOG.md>) · [Verifier changelog](<GC APPS/GC VERIFIER/CHANGELOG.md>)
+
 ### Grand Chronology Template Generator
 
 Purpose: reference helper for generating the fixed 35-prompt list and Prompt #35 metadata template.

@@ -52,6 +52,8 @@ The Verifier treats transcript files under `GC TEXT FILES` as read-only source r
 3. Editing, overwriting, renaming, moving, or deleting official archived transcripts in `GC TEXT FILES`.
 
 ## Edit Discipline
+Apply the [canonical Runner and Verifier release versioning rule](../../GC_GUIDELINES.md#runner-and-verifier-release-versioning) to each future Verifier release. Record the increment rationale and any owner-designated exception in the [Verifier changelog](CHANGELOG.md).
+
 When changing verifier behavior:
 1. Keep rule intent transparent and explicitly encoded.
 2. Prefer additive diagnostics over opaque heuristics.
