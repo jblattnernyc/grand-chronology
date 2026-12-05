@@ -4,6 +4,7 @@ import unittest
 import contextlib
 import hashlib
 import io
+import os
 import tempfile
 import subprocess
 from pathlib import Path
@@ -22,6 +23,90 @@ from check_git_repository import (
     scope_violation,
     special_stage_entries,
 )
+
+
+class IndexTestEnvironmentTests(unittest.TestCase):
+    def _assert_suite_blocked(self, git_response):
+        makefile = Path(__file__).resolve().with_name("Makefile")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            git = root / "git"
+            git.write_text(
+                '#!/bin/sh\n'
+                'printf "%s\\n" "$@" > "$HOME/git-args"\n'
+                f'{git_response}\n',
+                encoding="utf-8",
+            )
+            git.chmod(0o700)
+            probe = root / "probe"
+            probe.write_text('#!/bin/sh\n: > "$HOME/launched"\n', encoding="utf-8")
+            probe.chmod(0o700)
+            result = subprocess.run(
+                ["make", "-f", str(makefile), "test", f"PYTHON={probe}"],
+                cwd=root, capture_output=True, text=True,
+                env={"HOME": str(root), "PATH": f"{root}{os.pathsep}{os.environ['PATH']}"},
+            )
+            self.assertEqual(
+                (root / "git-args").read_text().splitlines(),
+                ["rev-parse", "--local-env-vars"],
+            )
+            self.assertGreater(result.returncode, 0, result.stderr)
+            self.assertFalse((root / "launched").exists(), "Test suite was launched")
+
+    def test_failed_git_variable_discovery_blocks_suite(self):
+        # Partial output must not mask a failed command.
+        self._assert_suite_blocked("echo GIT_DIR\nexit 1")
+
+    def test_empty_git_variable_list_blocks_suite(self):
+        self._assert_suite_blocked("exit 0")
+
+    def test_failed_variable_removal_blocks_suite(self):
+        # PPID is read-only in the Makefile's zsh shell.
+        self._assert_suite_blocked("echo PPID")
+
+    def test_linked_worktree_settings_do_not_reach_git_fixtures(self):
+        makefile = Path(__file__).resolve().with_name("Makefile")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            repo, linked, fixture = (root / name for name in ("repo", "linked", "fixture"))
+            env = {"PATH": os.environ["PATH"], "HOME": str(root), "GIT_CONFIG_NOSYSTEM": "1"}
+
+            def git(cwd, *args):
+                return subprocess.check_output(
+                    ["git", *args], cwd=cwd, env=env, text=True
+                ).strip()
+
+            git(root, "init", "-q", str(repo))
+            git(root, "init", "-q", str(fixture))
+            git(repo, "config", "user.name", "Owner")
+            git(repo, "config", "user.email", "owner@example.invalid")
+            git(repo, "commit", "-q", "--allow-empty", "-m", "Baseline")
+            git(repo, "worktree", "add", "-q", "--detach", str(linked))
+            admin = Path(git(linked, "rev-parse", "--absolute-git-dir"))
+            paths = [repo / ".git" / "config", admin / "HEAD", admin / "index"]
+            before = {p: p.read_bytes() for p in paths}
+            commit = git(linked, "rev-parse", "HEAD")
+
+            # Exercise the real recipe without recursively launching unittest.
+            probe = root / "probe"
+            probe.write_text(
+                '#!/bin/sh\nset -eu\n'
+                'git -C "$FIXTURE" config --local user.name Fixture\n'
+                'test -z "${GIT_DIR+x}${GIT_INDEX_FILE+x}${GIT_PREFIX+x}"\n',
+                encoding="utf-8",
+            )
+            probe.chmod(0o700)
+            result = subprocess.run(
+                ["make", "-f", str(makefile), "test", f"PYTHON={probe}"],
+                cwd=linked, capture_output=True, text=True,
+                env=dict(env, FIXTURE=str(fixture), GIT_DIR=str(admin),
+                         GIT_INDEX_FILE=str(admin / "index"), GIT_PREFIX=""),
+            )
+            for path, original in before.items():
+                self.assertEqual(path.read_bytes(), original, str(path))
+            self.assertEqual(git(linked, "rev-parse", "HEAD"), commit)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(git(fixture, "config", "--local", "user.name"), "Fixture")
 
 
 class RtfRelocationTests(unittest.TestCase):

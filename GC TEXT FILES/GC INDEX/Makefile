@@ -74,7 +74,10 @@ python-check: ## Compile-check the index builder.
 
 .PHONY: test
 test: ## Run focused index-package regression tests.
-	@"$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_validate_gpt56_transition.py test_committed_credentials.py test_git_recovery.py test_sqlite_readonly.py
+	@# Hook settings can redirect fixture writes into the pushing worktree.
+	@repo_vars=$$(git rev-parse --local-env-vars) && [[ -n "$$repo_vars" ]] && \
+	  unset -- $$=repo_vars && \
+	  "$(PYTHON)" -m unittest test_build_gc_text_index.py test_git_repository.py test_validate_gpt56_transition.py test_committed_credentials.py test_git_recovery.py test_sqlite_readonly.py
 
 .PHONY: git-scope-check
 git-scope-check: ## Reject active workspaces, invalid accessions, collisions, and forbidden tracked files.

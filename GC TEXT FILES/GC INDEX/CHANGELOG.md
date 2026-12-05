@@ -6,6 +6,10 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### Git isolation for index tests
+
+- December 4, 2026. A linked worktree's pre-push environment could redirect test fixture writes into the shared Git configuration and the pushing worktree. The index `make test` target clears Git's repository-specific variables before launching the suite and stops if discovery or removal fails. Direct `unittest` runs bypass this safeguard.
+
 ### GPT-6.2 message timestamps
 
 - December 2, 2026. Extraction rules `2026-12-02.1` recognize the exact ` · gpt-6-2-thinking` suffix observed in the modernist music export. Assistant identity and archival timestamps continue to come from session metadata.
