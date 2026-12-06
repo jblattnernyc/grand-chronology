@@ -157,11 +157,21 @@ class HistoricalEvidenceTests(unittest.TestCase):
                                 exceptions=(self.exception,))
 
     def test_production_historical_configuration_is_exact(self):
-        self.assertEqual(len(guard.HISTORICAL_EXCEPTIONS), 1)
+        self.assertEqual(len(guard.HISTORICAL_EXCEPTIONS), 2)
         entry = guard.HISTORICAL_EXCEPTIONS[0]
         self.assertEqual(entry.path, "GC ARCHIVE/GC 2026/GC GPT-6 RESPONSE VERSION AUDIT - 2026-10-24/ACCOUNT EXPORT BRANCH EXAMINATION - 2026-10-26/targets.json")
         self.assertEqual(entry.file_sha256, "b3b856b40d3ef9aec3f74a2eb4fb2105e3d286e764ee2fead57b15692491634b")
         self.assertEqual(entry.identifier_sha256, "49c1dfd2687d4324487d996f59063cc7c4fc98f4d4a1bdccf47c9ba6a8f34b9b")
+        self.assertNotIn(entry.identifier_sha256, APPROVED_FALSE_POSITIVE_SHA256)
+
+    def test_postmodern_music_exception_is_exact(self):
+        entry = guard.HISTORICAL_EXCEPTIONS[1]
+        self.assertEqual(entry.path, (
+            "GC TEXT FILES/GC GPT-6.2/GC MUSIC - GENRES/"
+            "20261206-0016-ChatGPT-Postmodern Music Explained.md"
+        ))
+        self.assertEqual(entry.file_sha256, "87f03ba76843ac96262d41c545e90629f3a7f92eb06e3c709d32717569e836cf")
+        self.assertEqual(entry.identifier_sha256, "f9ffba75644722ce79123f83e594d09361955a6dae88c3fc47eb5c5e6b61cdfa")
         self.assertNotIn(entry.identifier_sha256, APPROVED_FALSE_POSITIVE_SHA256)
 
     def test_tree_scan_uses_resolved_tree_blob(self):

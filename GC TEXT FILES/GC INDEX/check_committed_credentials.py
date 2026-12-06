@@ -50,14 +50,18 @@ class HistoricalException:
 
 
 # Owner-approved historical metadata, not a false positive or secret-key approval.
-# The saved presigned request nominally expired on 2026-06-10. Preserve the
-# archived bytes; permit only this identifier in this exact path AND blob.
 HISTORICAL_EXCEPTIONS = (
     HistoricalException(
         "GC ARCHIVE/GC 2026/GC GPT-6 RESPONSE VERSION AUDIT - 2026-10-24/"
         "ACCOUNT EXPORT BRANCH EXAMINATION - 2026-10-26/targets.json",
         "b3b856b40d3ef9aec3f74a2eb4fb2105e3d286e764ee2fead57b15692491634b",
         "49c1dfd2687d4324487d996f59063cc7c4fc98f4d4a1bdccf47c9ba6a8f34b9b",
+    ),
+    HistoricalException(
+        "GC TEXT FILES/GC GPT-6.2/GC MUSIC - GENRES/"
+        "20261206-0016-ChatGPT-Postmodern Music Explained.md",
+        "87f03ba76843ac96262d41c545e90629f3a7f92eb06e3c709d32717569e836cf",
+        "f9ffba75644722ce79123f83e594d09361955a6dae88c3fc47eb5c5e6b61cdfa",
     ),
 )
 

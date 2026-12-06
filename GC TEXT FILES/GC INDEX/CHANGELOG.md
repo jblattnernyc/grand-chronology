@@ -6,6 +6,8 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+- December 6, 2026. Added an owner-approved credential-scan exception for expired signed-request metadata in the accepted Postmodern Music transcript. The scanner verifies the path, file bytes, and matched identifier against the reviewed entry.
+
 ### GPT-6.2 Modernist Music relocation
 
 - December 5, 2026. The staged and range preservation checks recognize the exact, SHA-256-verified Modernist Music folder relocation. Regression coverage includes both diff representations, changed endpoints, wrong destination, and unpaired deletion.
