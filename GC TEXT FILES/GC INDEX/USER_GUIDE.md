@@ -278,7 +278,7 @@ Visible citations, links, Markdown, Unicode, and exact source bytes remain in th
 
 ## Draft Runner Relocation Git Safeguard
 
-The active private Draft Runner is maintained at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`. The ordinary Git guard recognizes the exact owner-authorized relocation of `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` from the former archive path to that active path. Apart from the fixed GPT-6 RTF template accession exception below, it continues to reject every other archive modification, deletion, renaming, movement, transcript modification, and unrelated archive change. This narrow safeguard does not affect SQLite extraction, schema, transcript classification, or metadata-quality behavior.
+The active private Draft Runner is maintained at `GC APPS/GC RUNNER/docs/GC DRAFT RUNNER`. The ordinary Git guard recognizes the exact owner-authorized relocation of `gc_draft_runner.py`, `README.md`, and `CHANGELOG.md` from the former archive path to that active path. The ordinary safeguard also recognizes the [GPT-6 RTF template accessions](#fixed-gpt-6-rtf-template-accession-exception) and the [GPT-6.2 Modernist Music relocation](#fixed-gpt-62-modernist-music-relocation) under their documented path and content checks.
 
 ## Exceptional GPT-5.6 Git Safeguard
 
@@ -493,6 +493,10 @@ If timestamp data appears incomplete, inspect the source file for ISO 8601, RFC 
 The credential scanner distinguishes thirteen exact reviewed URL-text false positives from one separately approved historical-evidence exception. The latter covers an identifier in a saved expired signed URL only when its archived path, complete Git-blob SHA-256, and identifier digest all match the reviewed configuration. It does not approve other identifiers, files, or changed evidence. The scanner checks staged or selected-tree bytes rather than the working copy and reports the two approval categories separately.
 
 Do not alter immutable source evidence or bypass the scanner to resolve a failure. A different finding needs its own review. The focused credential tests and `make git-check` do not operate SQLite; publishing through the existing pre-push hook remains a separate operation with its own validation requirements. See the README section “Reviewed historical credential metadata” for the exact scope.
+
+### Fixed GPT-6.2 Modernist Music relocation
+
+The GPT-6.2 music-folder exception covers only `20261202-0031-ChatGPT-Modernist Music Explained.md` from `GC MUSIC` to `GC MUSIC - GENRES` in the same generation. Both Git blobs must match SHA-256 `c0fccdf44c3ef4930a54116d418c036bc43a3fde80511db99331e8ab19bd25c4`, retain the same regular-file mode, and satisfy the exact rename or paired deletion/addition checks.
 
 ### Fixed GPT-6 RTF template accession exception
 

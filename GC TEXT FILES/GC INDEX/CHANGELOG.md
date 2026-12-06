@@ -6,6 +6,10 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### GPT-6.2 Modernist Music relocation
+
+- December 5, 2026. The staged and range preservation checks recognize the exact, SHA-256-verified Modernist Music folder relocation. Regression coverage includes both diff representations, changed endpoints, wrong destination, and unpaired deletion.
+
 ### Git isolation for index tests
 
 - December 4, 2026. A linked worktree's pre-push environment could redirect test fixture writes into the shared Git configuration and the pushing worktree. The index `make test` target clears Git's repository-specific variables before launching the suite and stops if discovery or removal fails. Direct `unittest` runs bypass this safeguard.

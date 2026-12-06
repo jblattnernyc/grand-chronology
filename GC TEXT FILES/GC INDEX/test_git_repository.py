@@ -123,7 +123,7 @@ class RtfRelocationTests(unittest.TestCase):
         with patch.object(guard, "AUTHORIZED_RTF_RELOCATIONS", {
             self.source: (self.destination, self.digest)
         }), patch.object(guard, "run_git", return_value=self.content if blob is None else blob):
-            return preservation_violations(guard.validate_rtf_relocations(
+            return preservation_violations(guard.validate_relocations(
                 self.rename if changes is None else changes,
                 self.before if before is None else before,
                 self.after if after is None else after,
@@ -143,7 +143,7 @@ class RtfRelocationTests(unittest.TestCase):
                 {self.source: (self.destination, self.digest)}
             ), patch.object(guard, "run_git", side_effect=lambda args:
                             b"changed" if args[-1] == changed_oid else self.content):
-                result = guard.validate_rtf_relocations(self.rename, self.before, self.after)
+                result = guard.validate_relocations(self.rename, self.before, self.after)
                 self.assertTrue(preservation_violations(result)[0])
 
     def test_changed_index_or_head_fails_closed(self):
@@ -200,7 +200,7 @@ class RtfRelocationTests(unittest.TestCase):
     def test_unreadable_blob_fails_closed(self):
         with patch.object(guard, "run_git", side_effect=RuntimeError("unreadable")):
             with self.assertRaises(RuntimeError):
-                guard.validate_rtf_relocations(self.rename, self.before, self.after)
+                guard.validate_relocations(self.rename, self.before, self.after)
 
     def test_both_production_mappings_are_fixed(self):
         self.assertEqual(len(guard.AUTHORIZED_RTF_RELOCATIONS), 2)
@@ -240,6 +240,41 @@ class RtfRelocationTests(unittest.TestCase):
                     (root / destination).write_bytes(b"changed")
                 git("add", "-A")
                 self.assertEqual(len(preservation_violations(guard.staged_changes())[0]), 2)
+
+
+class ModernistRelocationTests(unittest.TestCase):
+    def test_exact_paths_and_contents(self):
+        name = "20261202-0031-ChatGPT-Modernist Music Explained.md"
+        source = "GC TEXT FILES/GC GPT-6.2/GC MUSIC/" + name
+        dest = "GC TEXT FILES/GC GPT-6.2/GC MUSIC - GENRES/" + name
+        self.assertEqual(guard.authorized_relocations()[source], (
+            dest, "c0fccdf44c3ef4930a54116d418c036bc43a3fde80511db99331e8ab19bd25c4"))
+        before = {source: ("100644", "original")}
+        after = {dest: ("100644", "relocated")}
+        rename = [Change("R100", source, dest)]
+        delete = Change("D", source, None)
+        add = Change("A", None, dest)
+        content = b"approved fixture"
+        cases = [
+            ("rename", rename, before, after, {}, True),
+            ("delete/add", [delete, add], before, after, {}, True),
+            ("add/delete", [add, delete], before, after, {}, True),
+            ("altered source", rename, before, after, {"original": b"changed"}, False),
+            ("altered destination", [delete, add], before, after, {"relocated": b"changed"}, False),
+            ("different destination", [Change("R100", source, dest + ".other")],
+             before, {dest + ".other": after[dest]}, {}, False),
+            ("deletion alone", [delete], before, {}, {}, False),
+            ("destination already existed", rename, before | after, after, {}, False),
+            ("mode change", rename, before, {dest: ("100755", "relocated")}, {}, False),
+            ("later edit", [Change("M", None, dest)], after, after, {}, False),
+            ("original accession", [Change("A", None, source)], {}, before, {}, True),
+        ]
+        for label, changes, old, new, overrides, allowed in cases:
+            with self.subTest(label=label), patch.object(
+                guard, "MODERNIST_SHA256", hashlib.sha256(content).hexdigest()
+            ), patch.object(guard, "run_git", side_effect=lambda args: overrides.get(args[-1], content)):
+                checked = guard.validate_relocations(changes, old, new)
+                self.assertEqual(not preservation_violations(checked)[0], allowed)
 
 
 class HistoricalSizeExceptionTests(unittest.TestCase):

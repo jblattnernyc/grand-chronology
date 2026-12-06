@@ -40,7 +40,15 @@ Examples:
 - `GC ASTRONOMY`
 - `GC GEOLOGY`
 - `GC PREHISTORY`
-- `GC MUSIC`
+- `GC MUSIC - GENRES`
+
+Effective December 5, 2026, the GPT-6.2 music collection uses three sibling topic folders. Each contains a matching Excel workbook. File a session according to the primary subject of its opening question.
+
+- `GC MUSIC - GENRES` covers named kinds of music defined by style, period, place, community, practice, function, or historical classification. Modern music, indigenous music, global music, psalmody, and work songs qualify under this project convention.
+- `GC MUSIC - MOVEMENTS` covers musical movements, named schools, and historically associated groups of musicians studied collectively. The Better Music Movement and the New England schools belong here. A session expressly about a period or era, such as the Disco Era, is a distinct historical inquiry.
+- `GC MUSIC - RADIO` covers music broadcasting and its programming practices, including radio countdowns. Rock music belongs in Genres, while rock radio countdowns belong in Music Radio.
+
+The owner-authorized GPT-6.2 reorganization renamed the existing Music directory as a unit and retained the two archived transcripts’ filenames, contents, and protection flags. Earlier generations retain their historical folder names.
 
 Official topic folders are reserved for protocol-compliant Grand Chronology sessions. A transcript should remain in a topic folder only when the session record satisfies the fixed 35-prompt protocol, includes the required Prompt #35 metadata block, and uses the applicable timestamp convention. Protocol compliance is determined from the session record itself and does not depend on the use of any particular application. The Grand Chronology Verifier is an entirely optional advisory tool. Running it, obtaining `PASS`, or generating a Verifier report is never required to complete, classify, archive, index, retain, or recognize a session as official. For new official sessions, the current Prompt #35 timestamp convention remains required independently of whether the Verifier is used.
 

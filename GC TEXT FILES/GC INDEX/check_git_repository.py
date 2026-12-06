@@ -69,6 +69,11 @@ AUTHORIZED_RTF_RELOCATIONS = {
         "df3f37d52f4d9f344ac72c11c1623abbe51831ebce56445ecde4c5d94d588b67",
     ),
 }
+MODERNIST_FILENAME = "20261202-0031-ChatGPT-Modernist Music Explained.md"
+MODERNIST_SOURCE = f"GC TEXT FILES/GC GPT-6.2/GC MUSIC/{MODERNIST_FILENAME}"
+MODERNIST_DESTINATION = f"GC TEXT FILES/GC GPT-6.2/GC MUSIC - GENRES/{MODERNIST_FILENAME}"
+MODERNIST_SHA256 = "c0fccdf44c3ef4930a54116d418c036bc43a3fde80511db99331e8ab19bd25c4"
+
 DEFAULT_MAX_FILE_BYTES = 25 * 1024 * 1024
 
 # Owner-approved fixed historical evidence; no directory-wide size exemption.
@@ -319,10 +324,18 @@ def preservation_violations(
     return violations, transcript_additions, archive_additions, draft_runner_relocations
 
 
+def authorized_relocations():
+    return {
+        **AUTHORIZED_RTF_RELOCATIONS,
+        MODERNIST_SOURCE: (MODERNIST_DESTINATION, MODERNIST_SHA256),
+    }
+
+
 def relocation_entries(revision: str | None) -> dict[str, tuple[str, str]]:
     """Read regularity and blob identity from Git, never from working files."""
-    paths = list(AUTHORIZED_RTF_RELOCATIONS)
-    paths.extend(destination for destination, _ in AUTHORIZED_RTF_RELOCATIONS.values())
+    relocations = authorized_relocations()
+    paths = list(relocations)
+    paths.extend(destination for destination, _ in relocations.values())
     if revision is None:
         records = split_nul(run_git(["ls-files", "--stage", "-z", "--", *paths]))
     else:
@@ -334,28 +347,30 @@ def relocation_entries(revision: str | None) -> dict[str, tuple[str, str]]:
         if revision is None:
             mode, oid, stage = fields
             if stage != "0" or path in entries:
-                raise RuntimeError("RTF relocation requires unambiguous stage-0 entries")
+                raise RuntimeError("Preservation relocation requires unambiguous stage-0 entries")
         else:
             mode, kind, oid = fields
             if kind != "blob":
-                raise RuntimeError("RTF relocation requires Git blobs")
+                raise RuntimeError("Preservation relocation requires Git blobs")
         entries[path] = (mode, oid)
     return entries
 
 
-def validate_rtf_relocations(changes, before, after):
-    """Represent only proved exact relocations as permitted archive additions.
+def validate_relocations(changes, before, after):
+    """Represent only proved exact relocations as permitted destination additions.
 
     Also reject invalid deletion/addition pairs: RTF source deletions alone
     would otherwise fall outside the ordinary Markdown/text transcript guard.
     """
     result = list(changes)
-    for source, (destination, digest) in AUTHORIZED_RTF_RELOCATIONS.items():
+    for source, (destination, digest) in authorized_relocations().items():
         related = [c for c in result if source in (c.old_path, c.new_path)
                    or destination in (c.old_path, c.new_path)]
         if not related:
             continue
         if source not in before:
+            if source == MODERNIST_SOURCE and related == [Change("A", None, source)]:
+                continue  # Original transcript accession predates the relocation.
             if destination not in before:
                 # A new fixed destination needs proof of its approved source.
                 result.append(Change("M", None, destination))
@@ -397,11 +412,11 @@ def staged_changes() -> list[Change]:
             *PRESERVATION_DIFF_PATHS,
         ]
     )
-    changes = validate_rtf_relocations(parse_name_status(data), before, after)
+    changes = validate_relocations(parse_name_status(data), before, after)
     if index_before != run_git(["ls-files", "--stage", "-z"]) or base != run_git(
         ["rev-parse", "HEAD^{tree}"]
     ).decode().strip():
-        raise RuntimeError("Git inputs changed during RTF relocation validation")
+        raise RuntimeError("Git inputs changed during preservation relocation validation")
     return changes
 
 
@@ -420,7 +435,7 @@ def ranged_changes(base: str, head: str) -> list[Change]:
             *PRESERVATION_DIFF_PATHS,
         ]
     )
-    return validate_rtf_relocations(
+    return validate_relocations(
         parse_name_status(data), relocation_entries(base), relocation_entries(head)
     )
 
