@@ -5,7 +5,7 @@ Read the complete ACTIVE GC PROJECT WORKSPACES AND ARCHIVAL ACCESSION section of
 ### Work in an Active GC Project Workspace
 
 - Require the owner to identify the exact root-level `GC <PROJECT NAME>` path and the finite scope before creating or changing the workspace. The `GC ` prefix does not itself provide authority.
-- Distinguish the workspace from the permanent roots `GC APPS`, `GC ARCHIVE`, `GC TEXT FILES`, and `GC PUBLIC EDITION`.
+- Distinguish the workspace from the permanent roots `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`.
 - Keep the active workspace outside `GC ARCHIVE`, mutable only within scope, and ordinarily untracked. Never stage, commit, or push it at the development path. Preserve all unrelated repository and archival boundaries.
 - Explain that the canonical Git remote does not back up the untracked workspace. Recommend an owner-approved independent backup or shorter phases when loss would be material, but do not make backup availability or verification a prerequisite for authorized workspace work. Do not create a nested repository or commit unfinished work into `GC ARCHIVE` as a workaround.
 - Before closeout, identify the terminal disposition, outcome, limitations, preservation purpose, test results, and any continuing active-source location. Remove credentials, dependencies, caches, bytecode, application bundles, disk images, disposable build products, temporary files, and symbolic links.

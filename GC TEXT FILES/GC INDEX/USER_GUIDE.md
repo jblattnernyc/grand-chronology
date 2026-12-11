@@ -123,7 +123,7 @@ Run this check under separate authorization. It expects public visibility by def
 
 ### Active project workspaces and archive accessions
 
-The Git scope safeguard reserves tracked top-level `GC ` directories for the canonical repository roots `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`. An owner-authorized Active GC Project Workspace remains untracked at its root-level development path; staging or committing it there causes the scope check to fail. `GC PUBLIC EDITION` remains excluded because it has its own Git history.
+The Git scope safeguard reserves tracked top-level `GC ` directories for the canonical repository roots `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`. An owner-authorized Active GC Project Workspace remains untracked at its root-level development path; staging or committing it there causes the scope check to fail.
 
 After separate closeout and archival-movement authorization, a completed project folder may be added under `GC ARCHIVE/GC YYYY`, using the accession year. The scope check rejects archive paths outside a four-digit `GC YYYY` directory, case-only tracked-path collisions, archive symbolic links, dependency or cache directories, bytecode, application bundles, disk images, and packages. The separate archive immutability check permits new additions but rejects changes to every existing tracked archive record.
 

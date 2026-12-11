@@ -41,11 +41,10 @@ The public Git repository includes the root methodology and documentation, the r
 
 The following remain local and are not restored by cloning the canonical repository:
 
-- `GC PUBLIC EDITION`, the preserved local checkout of the May edition
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`, which is rebuilt locally
 - Downloaded NLP models, virtual environments, build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
-Maintain independent backups of excluded material that cannot be reconstructed from tracked sources, except Active GC Project Workspaces, which follow the risk-based policy below. `GC PUBLIC EDITION` retains its separate backup coverage. Committed and pushed `GC ARCHIVE` file contents and paths are recoverable from the canonical Git remote; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, so a clone cannot restore those properties. Archive additions are not protected by the remote until pushed. After cloning, run `make index-rebuild-check` to create and validate the local SQLite database.
+Maintain independent backups of excluded material that cannot be reconstructed from tracked sources, except Active GC Project Workspaces, which follow the risk-based policy below. The retired May checkout is preserved outside the project root and requires separate backup coverage. Committed and pushed `GC ARCHIVE` file contents and paths are recoverable from the canonical Git remote; project policy does not require a separate external or metadata-preserving backup of that tree. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, so a clone cannot restore those properties. Archive additions are not protected by the remote until pushed. After cloning, run `make index-rebuild-check` to create and validate the local SQLite database.
 
 Pushing commits to public `main` publishes their tracked files and commit history. Review the intended changes before pushing. Use `make git-check` before committing. The repository safeguards reject forbidden tracked paths and prevent modifications, deletions, renames, or moves of existing archived transcripts and tracked `GC ARCHIVE` records while allowing new preservation additions. Active application source is maintained outside `GC ARCHIVE`.
 
@@ -101,7 +100,7 @@ GC VERIFIER REMEDIATION PHASE 1/
 GC GPT-5.6 PROTOCOL REVIEW/
 ```
 
-These are temporary project workspaces, not new permanent repository roots. The established roots `GC APPS`, `GC ARCHIVE`, `GC TEXT FILES`, and `GC PUBLIC EDITION` retain their existing roles.
+These are temporary project workspaces, not new permanent repository roots. The established roots `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES` retain their existing roles.
 
 ### Development state
 
@@ -111,7 +110,7 @@ While active, the workspace:
 - is mutable within its exact authorized scope;
 - is ordinarily untracked;
 - must not be staged, committed, or pushed at its root-level development path; and
-- does not authorize changes to transcripts, existing archive records, unrelated application source, spreadsheets, the SQLite index, exporter staging, or `GC PUBLIC EDITION`.
+- does not authorize changes to transcripts, existing archive records, unrelated application source, spreadsheets, the SQLite index, exporter staging, or the separately retained May checkout.
 
 The canonical Git remote does not protect an untracked workspace before authorized accession and push. Independent backup is recommended when the work will remain active for an extended period or would be difficult to recreate, but neither backup availability nor backup verification is a prerequisite for authorized workspace creation, development, or closeout. The owner may accept temporary loss risk or use shorter phases to limit the amount of unbacked work.
 
@@ -146,7 +145,7 @@ The Git scope safeguard enforces the active-workspace and archive boundaries; se
 
 ### Filesystem protection
 
-The owner-confirmed rule of October 23, 2026 covers existing preserved records and future placements. After accepted placement and content verification, the operator applies and verifies macOS `uchg` flags on preserved transcript files and finalized archive files without another flag-specific approval. Preserve all other flags and file bytes. Accepted completed supplementary response companion records, including preserved RTF originals and new Markdown records, receive the same protection. Maintainable blank templates, working indexes, active applications and workspaces, live documentation, disposable files, and the separate public edition are excluded. Leave shared directories available for additions and preserve existing directory flags. See [Filesystem protection of preserved records](GC_GUIDELINES.md#filesystem-protection-of-preserved-records) for exact scope, failure handling, and recovery requirements.
+The owner-confirmed rule of October 23, 2026 covers existing preserved records and future placements. After accepted placement and content verification, the operator applies and verifies macOS `uchg` flags on preserved transcript files and finalized archive files without another flag-specific approval. Preserve all other flags and file bytes. Accepted completed supplementary response companion records, including preserved RTF originals and new Markdown records, receive the same protection. Maintainable blank templates, working indexes, active applications and workspaces, live documentation, disposable files, and the retired May checkout are excluded. Leave shared directories available for additions and preserve existing directory flags. See [Filesystem protection of preserved records](GC_GUIDELINES.md#filesystem-protection-of-preserved-records) for exact scope, failure handling, and recovery requirements.
 
 This is a mandatory archival-workflow step, not a background service. Git does not retain these flags; reapply them after validating a retained clone or restoration. Do not apply them to disposable recovery-test clones. A protection failure must be reported, and preserved records must never be unlocked for editing.
 

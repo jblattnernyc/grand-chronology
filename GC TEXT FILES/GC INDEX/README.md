@@ -207,7 +207,7 @@ The root `make recovery-test` target invokes `run_git_recovery_test.py` as an ex
 
 ## Active Workspace and Archive-Accession Safeguards
 
-An owner-authorized Active GC Project Workspace is a noncanonical top-level `GC ` directory that remains mutable and untracked at its development path. The scope guard reserves tracked top-level `GC ` trees for `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`; `GC PUBLIC EDITION` remains excluded under its independent-repository policy. If an active workspace is staged or committed at its root path, `scope` fails.
+An owner-authorized Active GC Project Workspace is a noncanonical top-level `GC ` directory that remains mutable and untracked at its development path. The scope guard reserves tracked top-level `GC ` trees for `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`. If an active workspace is staged or committed at its root path, `scope` fails.
 
 After separately authorized closeout and archival movement, the completed folder is eligible as new content under `GC ARCHIVE/GC YYYY`. The scope guard requires archive content to remain within a four-digit `GC YYYY` year directory and rejects archive symbolic links, dependency and cache directories, bytecode, application bundles, disk images, packages, and case-only tracked-path collisions. The immutability guard independently permits new archive additions while continuing to reject modification, deletion, renaming, or movement of existing tracked archive records.
 

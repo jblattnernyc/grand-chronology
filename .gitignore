@@ -4,11 +4,9 @@
 # Preserve source files, Markdown transcripts, documentation, spreadsheets,
 # images, icons, and historical material unless they are explicitly disposable.
 
-# Private repository boundary
-#
-# GC ARCHIVE is part of the private scholarly-core Git repository as an
-# append-only historical-preservation tree. GC PUBLIC EDITION retains its own
-# independent Git history.
+# Repository boundary
+# GC ARCHIVE is tracked as append-only historical evidence. Keep the former
+# root path of the independent May checkout excluded.
 /GC QUEUES/
 /GC PUBLIC EDITION/
 

@@ -18,12 +18,11 @@ A successful clone restores the canonical methodology, project documentation, re
 
 The following paths are deliberately absent from a recovery clone:
 
-- `GC PUBLIC EDITION/`
 - Active GC Project Workspaces, which remain untracked at their root-level development paths
 - `GC TEXT FILES/GC INDEX/gc_text_files.sqlite`
 - Downloaded models, dependency folders, application build products, historical builder snapshots, generated reports, and Autorunner `outputs/runs` directories
 
-The excluded local trees remain outside this Git recovery procedure. The local May checkout in `GC PUBLIC EDITION` retains its Git history and has separate backup coverage. Recovery of the primary repository does not require that checkout. The generated SQLite database is reconstructed from tracked transcripts, schema, builder source, and extraction rules.
+The excluded local trees remain outside this Git recovery procedure. The retired May edition is held outside the project root as an independent Git checkout with its own backup coverage. The generated SQLite database is reconstructed from tracked transcripts, schema, builder source, and extraction rules.
 
 Committed and pushed `GC ARCHIVE` files are restored by a clone and verified through a separate SHA-256 manifest comparison. A separate external backup of `GC ARCHIVE` is not required by project policy. Git does not preserve all macOS extended attributes, Finder metadata, immutable flags, or creation timestamps, and no metadata-preserving backup of this tree is required; a successful Git recovery proves tracked content recovery, not metadata-complete restoration. Unpushed archive additions are outside the remote recovery boundary. Under the owner-confirmed standing rule of October 23, 2026, apply and verify `uchg` on eligible preserved files after validating a retained clone or restoration; see `GC_GUIDELINES.md`, FILESYSTEM PROTECTION OF PRESERVED RECORDS. Disposable recovery-test clones are excluded so their authorized temporary lifecycle remains intact. This does not authorize clearing protections on existing preserved records.
 
