@@ -267,6 +267,16 @@ Use `GC_GUIDELINES.md` for the exact template.
 
 For new official sessions, the current timestamp convention remains the expected standard. Older or transitional timestamp conventions may be identified through review of the session record or, optionally, by the Verifier. Those classifications do not replace the current requirement for newly created sessions.
 
+### Maintaining and verifying Custom Instructions
+
+Under the [unified Custom Instructions policy](GC_GUIDELINES.md#unified-chatgpt-custom-instructions), use the owner’s ChatGPT Web settings as the reference for both official sessions and private drafts. Runner and Draft Runner save their settings independently. Neither synchronizes with ChatGPT or the other application.
+
+1. **After an account change**, update both applications before starting the next session or draft. When instructions are in effect, select **Custom** in both applications and verify that the complete wording matches ChatGPT Web, including capitalization and punctuation. Select **None** only when no instructions are in effect.
+2. **After a reset or restoration**, check the retained settings against ChatGPT Web. **Reset progress** retains the mode and wording. **Hard reset** restores **None** and clears the text in that application. Restore the current account settings after a Hard reset or whenever an older saved state differs from the account.
+3. **Before submitting Prompt #35**, inspect the generated `CHATGPT CUSTOM INSTRUCTIONS` field. Verify the complete wording used for the session or `NONE`, as applicable. Both applications output `NONE` when **None** is selected, even if text remains stored, or when **Custom** is selected with an empty or whitespace-only field.
+
+Whenever practical, revise instructions between conversations. If they change during a conversation, establish which settings applied before completing the metadata. Do not assume the latest wording applied throughout the session. Leave previously archived metadata unchanged.
+
 ## 7. Exporting a Session
 
 Effective August 25, 2026, the current official Chrome Web Store release of Mark Zhao / ChatGPTExporter.com is the adopted primary individual-conversation Markdown exporter under a rolling-current-version policy. Version `6.10.0` was documented as current on August 25, 2026. Use the current official release supplied through Chrome's update process; older versions are historical references, not available operating alternatives. Routine updates do not require separate requalification. Availability does not establish preservation fidelity or acceptance of an export.

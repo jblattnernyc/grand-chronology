@@ -451,6 +451,14 @@ The owner’s decision and workbook verification are filed together in the 2026 
 
 This first session about the Big Bang will serve as the initial entry in the Grand Chronology, acting as the foundation of the entire project by marking the origin of the universe. This will be followed by entries on the Planck Epoch, Grand Unification Epoch, Inflationary Epoch, Electroweak Epoch, Quark Epoch, and so on.
 
+### Unified ChatGPT Custom Instructions
+
+On December 11, 2026, John Blattner confirmed that official Grand Chronology ChatGPT sessions and private Draft Runner conversations use the same Custom Instructions as his ChatGPT account. This date records confirmation of the policy. It does not establish when the practice began.
+
+The complete wording in Grand Chronology Runner and Grand Chronology Draft Runner must match the account wording exactly. After any account revision, update both applications before beginning the next official session or draft. Application presets and illustrative metadata examples do not establish the current account configuration.
+
+In Prompt #35, record the complete wording in effect for the session in `CHATGPT CUSTOM INSTRUCTIONS`, or `NONE` if no instructions were in effect. A version identifier, abbreviation, or document reference cannot replace the wording. Apply this policy prospectively and preserve historical records unchanged. See the [maintenance and verification procedure](USER_GUIDE.md#maintaining-and-verifying-custom-instructions).
+
 ## HOW TO CREATE LIVE TIMESTAMPS
 
 Beginning with Runner `3.0.0`, each Copy action for Prompt #35 generates the complete terminal timestamp line from one system-clock reading. Eastern Time is derived through `America/New_York`, including automatic daylight saving transitions. The human-readable, RFC 2822, UTC ISO 8601, and Unix fields represent the same instant at second-level precision. The existing archival marker and closing summary request remain on the final line.
