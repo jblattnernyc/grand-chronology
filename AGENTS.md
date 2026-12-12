@@ -112,6 +112,8 @@ Stop on any filename collision, case-only ambiguity, source or branch identity u
    - Filename
    - Notes, when applicable
 
+For authorized Excel index work, follow the [Microsoft Excel workbook formatting standard](GC_GUIDELINES.md#microsoft-excel-workbook-formatting-standard). Apply native Excel AutoFit Row Height to affected body rows, check text visibility and validate the saved workbook read-only. Preserve unrelated formatting and records. For formatting-only work, verify that every value and formula is unchanged. Report any unverified visual result.
+
 ## Adopted ChatGPT Exporter Policy
 
 Before any authorized exporter inspection or operation, transcript acceptance, or placement, read the complete HOW TO ARCHIVE CHATGPT CONVERSATIONS chapter of [GC_GUIDELINES.md](GC_GUIDELINES.md) and the applicable task authorization. That chapter governs exporter identity and official distribution, the rolling-current version policy, exact settings, dedicated browser profile, approved external staging, complete visible-content capture, exact filenames and bytes, required direct human comparison, classification, placement, workbook validation, failure disposition, repetition, fallback, and suspension.

@@ -66,6 +66,43 @@ The supplementary response categories `GC PAIRWISE COMPARISONS`, `GC ITERATIVE R
 
 `GC TEXT FILES/GC INDEX` contains the official local SQLite index package for searching, auditing, and reviewing archived Grand Chronology session files. The index accounts for current `.md` exports and preserved legacy `.txt` session files, including detailed timestamp convention classifications. Its nullable `conversation_id` field is extracted conservatively from Prompt #35; only when that field is absent may a directly parsed Mark Zhao conversation-header UUID supply the value. Missing, blank, placeholder, or malformed identifiers are never inferred or reconstructed, and absence does not change historical metadata-quality behavior. Its implementation and maintenance instructions are documented locally in that directory. The canonical transcripts, schema, queries, builder, tests, and documentation are version-controlled; the reproducible `gc_text_files.sqlite` catalog is generated locally and excluded from Git. The index package may rebuild generated index artifacts inside `GC TEXT FILES/GC INDEX`; this exception does not authorize changes to archived transcript files elsewhere under `GC TEXT FILES`.
 
+## MICROSOFT EXCEL WORKBOOK FORMATTING STANDARD
+
+This section governs the formatting of working Excel indexes. Apply it within the authorized workbook and range. Preserve each workbook’s schema, column order, sheet identity, existing records and planned topics. Keep the six-column layout or the seven-column layout with `NOTES` as applicable. Preserve historical schemas and documented exceptions. Formatting alone never authorizes adding a column, changing a value or revising an archived record.
+
+### Column widths
+
+Match each field by its header. The widths below are in points. Excel’s Column Width dialog uses character units, so preserve the widths of a conforming workbook when entering records.
+
+| Field | Width in points |
+|---|---:|
+| TOPIC | 180 |
+| DATE | 70 |
+| TIMESTAMP (ISO 8601) | 150 |
+| AUTO-GENERATED TITLE | 180 |
+| CONVERSATION ID | 240 |
+| FILE NAME | 260 |
+| NOTES, when present | 360 |
+
+### Rows and typography
+
+| Range | Formatting |
+|---|---|
+| Title in row 1 | 24 points high. Merge across the index columns and center horizontally and vertically. Use 12-point Helvetica Neue and identify the subject and generation. |
+| Headers in row 2 | 30 points high. Use bold 10-point Helvetica Neue, top alignment and wrapped text. |
+| Topics from row 3 onward | Use bold 10-point Helvetica Neue Medium on yellow for every populated topic, including planned topics. |
+| Other body cells | Use 10-point Helvetica Neue on white. Display dates as `YYYY-MM-DD`. Preserve the session’s exact ISO 8601 timestamp, including the terminal `Z` for current UTC records. |
+
+Keep body cells top-aligned with wrapping enabled throughout the populated and intentionally reserved index range. Preserve the existing horizontal alignment, title and header fills, borders, number formats, panes and worksheet objects. Retain exact text, including identifiers, filenames and paragraph breaks in Notes.
+
+### Entry and validation
+
+After adding or updating a record, apply Microsoft Excel **AutoFit Row Height** to the affected body rows across the full index width. Let the longest wrapped cell determine each row’s height. Exclude the title and headers. A header-only sheet needs no body adjustment. Never shorten a value, shrink the font or widen a column to make a record fit.
+
+Check the complete text in Excel at normal zoom, especially long topics, titles, filenames and Notes. Validate the saved entries read-only against the transcript and confirm that unrelated data, formatting and structure are unchanged. For formatting-only work, compare all values and formulas with the pre-edit workbook. Report any unresolved clipping or unavailable visual check.
+
+The [August 9 rollout](<GC ARCHIVE/GC 2026/GC WORKBOOK FORMATTING ROLLOUT - 2026-08-09/README.md>), [August 10 reference adoption](<GC ARCHIVE/GC 2026/GC GPT-5.6 REFERENCE WORKBOOK FORMATTING ADOPTION - 2026-08-10/README.md>) and [August 24 completion report](<GC ARCHIVE/GC 2026/GC EXCEL CONFORMITY SIMPLIFIED DIRECT ROLLOUT COMPLETION REPORT - 2026-08-24.md>) document the development of this standard. The later Topic width supersedes the original rollout width.
+
 ## SUPPLEMENTARY RESPONSE COMPANION RECORDS
 
 For GPT-6.2, use the three editable Markdown templates in their respective category directories under `GC TEXT FILES/GC GPT-6.2/GC SUPPLEMENTARY MATERIALS`. On October 26, 2026, GPT-6 adopted minimalist Markdown templates in the corresponding category directories under `GC TEXT FILES/GC GPT-6/GC SUPPLEMENTARY MATERIALS`. They are companion records, not replacement official transcripts or additional official sessions; they do not change the fixed 35-prompt methodology.

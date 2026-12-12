@@ -412,6 +412,16 @@ The four-record GPT-5.6 replacement exception completed on August 2, 2026, and i
 
 Corrections use additive errata, annotations, revised sessions, index metadata or supplementary documentation; see [Preservation Rules](#15-preservation-rules).
 
+### Maintaining Excel index rows
+
+Follow the [Microsoft Excel workbook formatting standard](GC_GUIDELINES.md#microsoft-excel-workbook-formatting-standard) when entering or updating a record.
+
+1. Confirm the workbook, worksheet and destination row. Compare the topic, date, timestamp, generated title, conversation ID when applicable, exact filename and any Notes with the accepted source. Keep the title and filename in their respective fields even when their punctuation differs.
+2. Enter only the approved values. When pasting, keep the destination formatting and check for automatic conversions. Preserve existing Notes and leave unrelated planned rows alone.
+3. Select the affected body rows by their row numbers. In Excel, choose **Home → Format → AutoFit Row Height**. Leave the column widths, merged title and header row unchanged.
+4. At normal zoom, read the last line of each wrapped cell. Check that the full filename and any Notes are visible and that dates display correctly. If text is clipped, verify Wrap Text and repeat AutoFit on the affected rows.
+5. Save and reopen for a read-only check. Compare the saved fields with the source and confirm that other rows and formatting are intact. Report unresolved discrepancies before treating the entry as complete.
+
 ### Completed-workflow boundaries
 
 The August 25 six-source workflow is `COMPLETE — CLOSED AUGUST 27, 2026; NO CONTINUING OPERATIONAL AUTHORITY`. All six transcript placements and workbook records are complete. `GC_GUIDELINES.md` records their classifications, source-specific disposition, archived staging location, and retired roadmap.

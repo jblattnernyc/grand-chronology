@@ -8,10 +8,16 @@ Use this reference only for spreadsheet metadata, workbook, or TSV tasks. Apply 
 - Determine the current default ChatGPT model generation from the current model-generation tree identified in the root `AGENTS.md`.
 - Retain topic-only placeholder rows only in spreadsheet indexes for the current default ChatGPT model generation, and require every placeholder row to contain a nonempty Topic field.
 - Require spreadsheet indexes for previous ChatGPT model generations to contain only completed session records; do not retain rows without a Topic field as placeholders in any model generation.
-- Reconcile topic, Date in `YYYY-MM-DD` format, ISO timestamp, generated title, and filename against the transcript and SQLite catalog, and preserve applicable Notes fields.
+- Reconcile topic, Date in `YYYY-MM-DD` format, ISO timestamp, generated title, applicable conversation ID and exact filename against the transcript. Preserve applicable Notes. Compare with the SQLite catalog only under separate index authority.
 - Preserve existing workbook style and schema unless the user requests a redesign.
 - Recognize documented legacy schemas that predate the filename column; report them as historical limitations rather than inventing values.
 - Do not edit a workbook when the user requested only analysis.
+
+#### Validate authorized workbook edits
+
+Follow the [canonical formatting standard](../../../GC_GUIDELINES.md#microsoft-excel-workbook-formatting-standard) and “Maintaining Excel index rows” in `USER_GUIDE.md`. Identify the sheet, headers, affected rows and existing styles before editing. Preserve a comparison baseline that includes any uncommitted local changes.
+
+Use native Microsoft Excel AutoFit Row Height on the affected body rows only. Check wrapped text visually across all columns. Verify the saved workbook read-only against the baseline and approved changes, including values, formulas, formats, widths and sheet structure. For a height-only edit, preserve all cell contents and styles. Distinguish saved dimensions from observed legibility and report any unverified check.
 
 #### Prepare tab-separated metadata on request
 
