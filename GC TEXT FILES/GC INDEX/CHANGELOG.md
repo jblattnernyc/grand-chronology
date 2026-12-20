@@ -6,6 +6,11 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### GPT-6.2 exporter timestamp compatibility
+
+- December 20, 2026. Extraction rules `2026-12-20.1` accept the exact additional Mark Zhao message labels `gpt-6-2-thinking-wm` and `gpt-6-2`. Schema version 5 is unchanged.
+- Added regression coverage for both labels, response counts, source text, checksums, conversation identity, assistant attribution and archival timestamps. Near matches and unsupported labels remain invalid.
+
 - December 6, 2026. Added an owner-approved credential-scan exception for expired signed-request metadata in the accepted Postmodern Music transcript. The scanner verifies the path, file bytes, and matched identifier against the reviewed entry.
 
 ### GPT-6.2 Modernist Music relocation

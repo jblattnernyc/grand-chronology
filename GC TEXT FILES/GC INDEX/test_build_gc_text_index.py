@@ -260,10 +260,27 @@ class ExportTimestampTests(unittest.TestCase):
             with self.subTest(stamp=stamp):
                 self.assertIsNotNone(build_gc_text_index.MARK_MESSAGE_TIMESTAMP_RE.fullmatch(stamp))
 
+    def test_gpt62_export_labels_preserve_response_and_archival_metadata(self):
+        bare = build_mark_zhao_sample(f"CONVERSATION ID: {PROMPT_UUID}")
+        original = self.record(bare)
+        for label in ("gpt-6-2-thinking-wm", "gpt-6-2"):
+            with self.subTest(label=label):
+                text = bare.replace("9:00:01 AM", f"9:00:01 AM · {label}")
+                record = self.record(text)
+                self.assertEqual((record.user_turns, record.assistant_turns), (1, 1))
+                self.assertEqual(record.body_text, text)
+                self.assertEqual(record.sha256, build_gc_text_index.sha256_hex(text.encode()))
+                self.assertEqual(record.conversation_id, PROMPT_UUID)
+                self.assertEqual(record.assistant, original.assistant)
+                self.assertEqual(record.timestamp_iso8601, original.timestamp_iso8601)
+                self.assertEqual(record.timestamp_consistency_status, original.timestamp_consistency_status)
+
     def test_unrelated_and_malformed_suffixes_are_rejected(self):
         for suffix in (" · ", " · GPT-6-thinking", " · gpt-6", " · arbitrary", " - gpt-6-thinking",
                        "· gpt-6-thinking", " ·gpt-6-thinking", " · gpt-6-thinking trailing",
-                       " · gpt-6-thinking · gpt-6-thinking", " · gpt-6.2-thinking", " · gpt-6-3-thinking"):
+                       " · gpt-6-thinking · gpt-6-thinking", " · gpt-6.2-thinking", " · gpt-6-3-thinking",
+                       " · gpt-6-thinking-wm", " · gpt-6-2-wm", " · gpt-6-2-thinking-WM",
+                       " · gpt-6-2-thinking-wm-extra", " · gpt-6-20", " · gpt-6-2 trailing"):
             with self.subTest(suffix=suffix):
                 text = build_mark_zhao_sample(None).replace("9:00:01 AM", "9:00:01 AM" + suffix)
                 with self.assertRaisesRegex(ValueError, "synthetic.md: heading line .*timestamp line"):
@@ -344,7 +361,7 @@ class RebuildSafetyTests(unittest.TestCase):
             self.assertEqual(conn.execute("PRAGMA user_version").fetchone()[0], 5)
             metadata = dict(conn.execute("SELECT key, value FROM index_metadata"))
             self.assertEqual(metadata["database_name"], self.db.name)
-            self.assertEqual(metadata["extraction_rules_version"], "2026-12-02.1")
+            self.assertEqual(metadata["extraction_rules_version"], "2026-12-20.1")
             self.assertEqual(conn.execute("SELECT COUNT(*) FROM sessions_fts WHERE sessions_fts MATCH 'Distinctive'").fetchone()[0], 1)
         self.assert_clean()
 
