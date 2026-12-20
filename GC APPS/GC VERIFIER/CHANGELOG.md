@@ -4,6 +4,12 @@ This changelog is compiled from the archived source, build scripts, logs, and do
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-19
+
+John Blattner confirmed satisfactory operation and formally accepted this release on December 19, 2026, at the close of Phase 3B.1.
+
+Patch from 3.0.1. Parser 2026-12-19.1 corrects false rejection of three observed Response timestamp identifiers within the existing format. Accept `gpt-6-2-thinking-wm`, `gpt-6-2` and `gpt-6.3-astra-wm` only in that position. Regression tests confirm both automatic preference labels remain readable through existing extras. No schema, verdict or historical migration change. The application on the disk image and the installed copy passed strict code signature checks. Verifier 3.0.2 replaced 3.0.1 in `/Applications` and passed launch, parser and PDF generation checks.
+
 ## [3.0.1] - 2026-12-02
 
 - December 2, 2026. Parser revision `2026-12-02.1` accepts the exact GPT-6.2 exporter timestamp suffix ` · gpt-6-2-thinking` alongside bare timestamps and ` · gpt-6-thinking`.

@@ -1,4 +1,5 @@
 import hashlib
+import re
 from pathlib import Path
 import tempfile
 import unittest
@@ -661,6 +662,60 @@ class ExportSafetyTests(unittest.TestCase):
 
 
 class CurrentExporterCompatibilityTests(unittest.TestCase):
+    def test_response_headers_and_both_automatic_preference_labels(self):
+        suffixes = ("", "gpt-6-thinking", "gpt-6-2-thinking", "gpt-6-2-thinking-wm",
+                    "gpt-6-2", "gpt-6.3-astra-wm")
+        for label in ("HIGHER INTELLIGENCE", "AUTOMATIC HIGHER INTELLIGENCE"):
+            for value in ("ON", "OFF"):
+                model = "GPT-6.2 Sol" if value == "ON" else "GPT-6.3 Astra"
+                effort = "EXTRA HIGH" if value == "ON" else "LIGHT"
+                extras = {"MODEL": model, "THINKING EFFORT": effort, label: value,
+                          "EXPERIMENT": "Synthetic validation",
+                          "EXPERIMENT DESCRIPTION": "Inspect all response interiors."}
+                fields = "\n".join(f"{key}: {item}" for key, item in extras.items())
+                prompt = build_chatgpt_prompt_35().strip().replace("GPT-5.5", model).replace(
+                    TIMESTAMP_LINE, fields + "\n\n" + TIMESTAMP_LINE)
+                original = build_messages(prompt)
+                original[1]["content"] += "\n\nWorked\n\n```text\n## Response:\n```\n\n7/31/2026, 9:03 AM · gpt-6-2"
+                for token in suffixes:
+                    with self.subTest(label=label, value=value, token=token):
+                        suffix = " · " + token if token else ""
+                        text = re.sub(r"(## Response:\n\n[^\n]+AM)", lambda m: m[1] + suffix,
+                                      build_mark_zhao(original))
+                        messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+                        self.assertEqual(stats["parse_errors"], [])
+                        self.assertEqual(messages, original)
+                        report = gc_verifier.analyze_messages(messages, stats)
+                        self.assertTrue(report.pass_status, report.fail_reasons)
+                        self.assertEqual(report.prompt_35_raw_block, prompt)
+                        self.assertEqual(report.meta_35_extras, extras)
+
+    def test_new_suffixes_are_response_only_and_exact(self):
+        source = build_mark_zhao(build_messages(build_chatgpt_prompt_35()))
+        for role, suffix in [("Prompt", " · gpt-6-2"), ("Thought", " · gpt-6-2-thinking-wm"),
+                             ("Response", " · gpt-6x3-astra-wm"), ("Response", " · GPT-6-2"),
+                             ("Response", " · gpt-6-2 comment"), ("Response", " · gpt-6-2-wm"),
+                             ("Response", "  · gpt-6-2"), ("Response", " · gpt-6-2 · gpt-6-2")]:
+            with self.subTest(role=role, suffix=suffix):
+                time = "7/31/2026, 9:02:00 AM"
+                if role == "Thought":
+                    text = source.replace("## Response:", f"## Thought:\n\n{time}{suffix}\n\nText\n\n## Response:", 1)
+                else:
+                    if role == "Prompt":
+                        time = time.replace("9:02", "9:01")
+                    text = source.replace(time, time + suffix, 1)
+                messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
+                self.assertEqual(len(stats["parse_errors"]), 1)
+                self.assertFalse(gc_verifier.analyze_messages(messages, stats).pass_status)
+
+    def test_both_preference_spellings_preserve_conflicting_observations(self):
+        prompt = build_chatgpt_prompt_35().replace(
+            TIMESTAMP_LINE, "HIGHER INTELLIGENCE: OFF\nAUTOMATIC HIGHER INTELLIGENCE: ON\n" + TIMESTAMP_LINE)
+        report = gc_verifier.analyze_messages(build_messages(prompt))
+        self.assertTrue(report.pass_status)
+        self.assertEqual(report.meta_35_extras["HIGHER INTELLIGENCE"], "OFF")
+        self.assertEqual(report.meta_35_extras["AUTOMATIC HIGHER INTELLIGENCE"], "ON")
+
     def test_observed_model_suffix_preserves_messages_and_metadata(self):
         prompt = build_chatgpt_prompt_35().replace("GPT-5.5", "GPT-6").replace(
             TIMESTAMP_LINE,
@@ -668,7 +723,6 @@ class CurrentExporterCompatibilityTests(unittest.TestCase):
         )
         original = build_messages(prompt)
         text = build_mark_zhao(original)
-        import re
         text = re.sub(r"(## Response:\s*\n[^\n]+AM)", r"\1 · gpt-6-thinking", text)
         messages, stats = gc_verifier.parse_transcript_markdown_with_stats(text)
         self.assertEqual(messages, [{**message, "content": message["content"].strip()} for message in original])

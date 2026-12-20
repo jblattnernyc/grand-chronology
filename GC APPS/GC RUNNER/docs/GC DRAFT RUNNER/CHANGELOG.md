@@ -6,6 +6,14 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.13.0-personal] - 2026-12-19
+
+John Blattner confirmed satisfactory operation and formally accepted this release on December 19, 2026, at the close of Phase 3B.1.
+
+Private feature revision from 0.12.0-personal for Runner 4.0.0 parity. Replace GPT-6 and GPT-6.2 choices with GPT-6.2 Sol, offer four efforts in two rows and default to Extra High. Rename HIGHER INTELLIGENCE to AUTOMATIC HIGHER INTELLIGENCE, preset On. Preserve historical values as inactive data, validate effort independently, and retain schema 10, independent state, fixed note and six prompts. John approved the interface. Source-only regression, self-tests and UI smoke testing passed.
+
+December 19 visual review revision. The owner approved permanent GPT-6.2 Sol selection for fresh, resumed and reset sessions. Remove the saved-model warning and model validation gate. Always use Sol in both Prompt #35 identity lines. Keep supported efforts and other settings. The operator verifies any unfinished session before finalization. This supersedes the earlier unselected-model design within this release.
+
 ## [0.12.0-personal] - 2026-12-02
 
 John Blattner accepted the Draft Runner source interface. This version remains source-only.

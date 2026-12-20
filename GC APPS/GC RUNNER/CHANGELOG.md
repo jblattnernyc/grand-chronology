@@ -6,6 +6,14 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-19
+
+John Blattner confirmed satisfactory operation and formally accepted this release on December 19, 2026, at the close of Phase 3B.1.
+
+Major change from 3.5.0. GPT-6 and GPT-6.2 lose finalization support and the required HIGHER INTELLIGENCE label becomes AUTOMATIC HIGHER INTELLIGENCE. Retain old model strings as inactive data. Use one GPT-6.2 Sol radio and two effort rows, default Extra High and automatic On. Retain copy-time timestamps and all 21 settings. The new bundle family is v4_0. John approved the revised interface. The application on the disk image and installed application passed strict code signature checks. Runner 4.0.0 replaced 3.5.0 in `/Applications` and passed launch and regression checks.
+
+December 19 visual review revision. The owner approved permanent GPT-6.2 Sol selection for fresh, resumed and reset sessions. Remove the saved-model warning and model validation gate. Always use Sol in both Prompt #35 identity lines. Keep supported efforts and other settings. The operator verifies any unfinished session before finalization. This supersedes the earlier unselected-model design within this release.
+
 ## [3.5.0] - 2026-12-02
 
 John Blattner accepted the source interface. Runner 3.5.0 was built and installed at `/Applications/Grand Chronology Runner.app`. Both the packaged and installed copies passed strict signature verification and all 39 Runner regression tests. The installed executable displayed the 3.5.0 window.

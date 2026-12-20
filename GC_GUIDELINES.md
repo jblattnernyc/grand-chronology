@@ -312,7 +312,7 @@ SETTINGS
 
 GENERAL
 LANGUAGE: Actual language selection
-HIGHER INTELLIGENCE: OFF or ON
+AUTOMATIC HIGHER INTELLIGENCE: OFF or ON
 
 PERSONALIZATION
 
@@ -407,20 +407,20 @@ AI-GENERATED TITLE: "Big Bang Explained"
 
 CONVERSATION ID: aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee
 
-ASSISTANT: ChatGPT (GPT-6.2)
+ASSISTANT: ChatGPT (GPT-6.2 Sol)
 
 DEVELOPER: OpenAI
 
 USER: John Blattner
 
-MODEL: GPT-6.2
-THINKING EFFORT: HIGH
+MODEL: GPT-6.2 Sol
+THINKING EFFORT: EXTRA HIGH
 
 SETTINGS
 
 GENERAL
 LANGUAGE: ENGLISH
-HIGHER INTELLIGENCE: ON
+AUTOMATIC HIGHER INTELLIGENCE: ON
 
 PERSONALIZATION
 
@@ -458,7 +458,7 @@ TIMESTAMP: Thursday, January 1st, 2026 at 04:12:29 EST (-05:00) - RFC 2822: Thu,
 
 The example above illustrates the current schema; its values are illustrative, not a preserved historical transcript or a declaration of product defaults.
 
-For the active ChatGPT form, Assistant and Developer are fixed to ChatGPT and OpenAI independently of saved legacy values. The Assistant line includes the selected model in parentheses and agrees with `MODEL`; User remains editable and must record an actual user name. `MODEL` and `THINKING EFFORT` record composer selections after the identity fields and before `SETTINGS`. `GENERAL` records the app UI language followed by Higher intelligence when available. `PERSONALIZATION` contains these groups, in order:
+For the active ChatGPT form, Assistant and Developer are fixed to ChatGPT and OpenAI independently of saved legacy values. The Assistant line includes the selected model in parentheses and agrees with `MODEL`; User remains editable and must record an actual user name. `MODEL` and `THINKING EFFORT` record composer selections after the identity fields and before `SETTINGS`. `GENERAL` records the app UI language followed by Automatic Higher Intelligence. `PERSONALIZATION` contains these groups, in order:
 
 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
 2. `WRITING`: `REFERENCE MY WRITING STYLE`.
@@ -468,15 +468,17 @@ For the active ChatGPT form, Assistant and Developer are fixed to ChatGPT and Op
 
 Grand Chronology applications that present ChatGPT settings prioritize the current verified interface. Retired controls belong in historical interpretation and saved-state compatibility.
 
-For the December 2, 2026 revision, record Higher intelligence under General and Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Higher intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
+Beginning December 19, 2026, the source forms and Prompt #35 use `AUTOMATIC HIGHER INTELLIGENCE` in place of `HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. This renames one of the 21 settings. Preserve historical labels. Record Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
 
 Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Record actual session settings. Owner-selected application presets are not universal ChatGPT defaults and do not establish the settings of a particular session. Presets apply only to fresh state, missing fields and deliberate Hard reset; existing supported selections remain unchanged, and screenshot custom instructions and profile text are not imported as defaults.
 
-Effective with Runner 3.4.0 and Draft Runner 0.11.0-personal, the model choices are GPT-6 and GPT-6.2. Fresh state and Hard reset use GPT-6.2 / High. An existing session with a topic, title, conversation ID, or prompt progress and no recorded model opens with the model unselected. Select a supported model before copying or marking Prompt #35 complete. An explicit GPT-6 remains selected. A retired GPT-5.6 Sol is retained until explicitly replaced. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection. Archived records retain their original labels.
+Runner 4.0.0 and Draft Runner 0.13.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response. GPT-6.2 Sol is always selected alongside the fixed ChatGPT and OpenAI controls. Both ASSISTANT and MODEL in Prompt #35 always identify GPT-6.2 Sol. A previous `assistant_model` string remains inactive saved data. It cannot change the radio button, display a model warning or block Copy or Mark asked. This does not establish which model an earlier conversation used. Before finalizing an unfinished session, verify that the actual selection matches the fixed identity. Stop if it differs or cannot be confirmed.
+
+Supported efforts, progress, Custom Instructions and other settings survive reload. A settings-only file with no effort uses Extra High. A started session with no recorded effort opens with no effort selected. Missing or unsupported efforts require a valid choice before final Copy or Mark asked. Reset progress retains settings. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection. Archived records retain their original labels.
 
 The revised order and `LAYOUT AND VISUALS` field apply prospectively to Runner 3.3.0 and Draft Runner 0.10.0-personal following the October 8, 2026 revision. Earlier session records remain unchanged. Omitted controls must not be recorded as `OFF`: Canvas is absent from the observed settings; Appearance, Pets, Account, the separate Voice page, Codex custom instructions and reference-photo controls are outside this form's scope. `CHATGPT VOICE` under Additional ChatGPT Settings and `MORE ABOUT YOU` remain included. Memory summary / Manage is an action, not a toggle. The former INTELLIGENCE, ABOUT YOU, RECORD MODE and ADVANCED groupings are retired from the standard form.
 
-Preserve supported selections, unsupported values and inactive compatibility data under the existing [Runner saved-state rules](<GC APPS/GC RUNNER/README.md#saved-state-compatibility>) and [Draft Runner state rules](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md#state>). Reset progress retains settings; Hard reset deliberately clears retained state and restores defaults. Unsupported model, thinking-effort, tone and layout values require an explicit supported choice before copying or completing Prompt #35; no model alias silently becomes a newer model. Exact migration rules, option catalogs, presets and interface conventions remain documented with the applications.
+Preserve supported selections, unsupported values and inactive compatibility data under the existing [Runner saved-state rules](<GC APPS/GC RUNNER/README.md#saved-state-compatibility>) and [Draft Runner state rules](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md#state>). Reset progress retains settings; Hard reset deliberately clears retained state and restores defaults. Unsupported thinking-effort, tone and layout values require an explicit supported choice before copying or completing Prompt #35; the model is fixed independently of saved history. Exact migration rules, option catalogs, presets and interface conventions remain documented with the applications.
 
 The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a local-runtime workflow to Runner. Neither application reads or changes ChatGPT settings or accesses an external service. Draft Runner retains its six-prompt profile, fixed Notes and separate state path. The dated September 8 semantic contract remains historical; its successor requires separate authorization.
 
@@ -507,6 +509,8 @@ The preview retains an explicit copy-time placeholder. Selecting and copying pre
 This prospective change was authorized on September 24, 2026. It preserves the canonical 35-prompt protocol, metadata contract, timestamp format, historical records, and adopted ChatGPT exporter policy.
 
 The terminal timestamp line records local Eastern Time (America/New_York) for the human-readable and RFC 2822 fields, while the ISO 8601 field records the same instant converted to UTC with a terminal `Z` at second-level precision. The `UNIX TIMESTAMP` field records seconds since the Unix Epoch.
+
+For the Chat–Work merger experiments only, Codex prepares the verified text preceding the final line, including the experiment paragraphs, with one final placeholder. John replaces the entire placeholder with the complete fresh Time Stamper line. Verify all four forms of one instant, the archival marker and the exact closing request. Replace the line again if delayed. Never append it to an existing timestamp. This exception adds no editable notes field and leaves ordinary automatic Copy unchanged.
 
 ### Historical Time Stamper configuration
 
@@ -763,6 +767,8 @@ A source-code-heavy snapshot of this guidelines file is archived for historical 
 
 ### Runner and Verifier release versioning
 
+**Accepted releases · December 19, 2026.** John Blattner accepted Runner `4.0.0` and Verifier `3.0.2` after installation and verification in `/Applications` on the project Mac. These are the baselines for the next independent release decisions. John also accepted private Draft Runner `0.13.0-personal`, which remains source-only under its separate versioning convention.
+
 Effective December 4, 2026, John Blattner adopted independent `MAJOR.MINOR.PATCH` numbering for future releases of the official Runner and Verifier. The adoption baselines are Runner `3.5.0` and Verifier `3.0.1`. For each application, start from its last accepted version. Write each position as a nonnegative integer without leading zeros. Classify the entire release at the highest applicable level, increment that position by one, and reset each position to its right to zero.
 
 | Increment | When to use it | Example |
@@ -836,6 +842,8 @@ Recommended launch command:
 Historical purpose: local inspection of an explicitly supplied OpenAI export ZIP and preparation of a single-conversation technical-fidelity evidence package. The application is ceased and inactive; see [Archived OpenAI Export Stager](#archived-openai-export-stager) for its preserved location and controlling status.
 
 ### Grand Chronology Verifier
+
+Verifier 3.0.2 reads both automatic preference labels and accepts the additional exact response suffixes ` · gpt-6-2-thinking-wm`, ` · gpt-6-2` and ` · gpt-6.3-astra-wm`. Historical forms and advisory verdicts remain supported. Source revisions do not establish deployment.
 
 Optional purpose: analyze Grand Chronology Markdown exports for required structure, prompt/response alternation, canonical prompt stems, Prompt #35 identity metadata, timestamp convention status, timestamp consistency, and protocol indicators. A present `CONVERSATION ID` is validated as a canonical UUID. When a Mark Zhao header UUID and Prompt #35 value are both directly available, a mismatch is reported as an advisory discrepancy. Absence of the newer field in an immutable historical transcript does not by itself alter classification, metadata quality, or document-level status.
 

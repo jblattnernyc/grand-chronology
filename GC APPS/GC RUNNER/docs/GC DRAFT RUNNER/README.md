@@ -1,5 +1,7 @@
 # Grand Chronology Draft Runner
 
+**December 19, 2026 · Draft Runner 0.13.0-personal accepted.** John Blattner approved the interface and confirmed operation. Draft Runner remains private and source-only.
+
 ## Status
 
 Grand Chronology Draft Runner is a personal, nonofficial Python/Tkinter tool for conducting an intentionally abbreviated Grand Chronology draft sequence. It is not part of the official Grand Chronology application stack and does not alter the canonical 35-prompt protocol.
@@ -8,11 +10,11 @@ The owner designates this directory as an active private application within `GC 
 
 ## Provenance
 
-- Personal tool version: `0.12.0-personal`
-- Current derivation and interface-parity revision date: `2026-12-02`
-- Current parity source: `Grand Chronology Runner v3.5.0`
+- Personal tool version: `0.13.0-personal`
+- Current derivation and interface-parity revision date: `2026-12-19`
+- Current parity source: `Grand Chronology Runner v4.0.0`
 - Official source: `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
-- Official source SHA-256 at derivation: `513d3af06a8eb759b936e0ccda5e55bee75cd3dbfc75b13cb4df7d1013b8c2b5`
+- Official source SHA-256 at derivation: `f1ef0cbd8084d2a1d034e0f20c1774afd7617743123bcc2457e6cdb23195908c`
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 The personal script is self-contained and does not import the official Runner at runtime.
@@ -23,9 +25,13 @@ On September 27, 2026, John Blattner ran `gc_draft_runner.py` and accepted the `
 
 GPT-6 became the active routine-workflow generation on October 8, 2026, under the owner-invoked activation authorization, with accepted Runner 3.3.0 and private Draft Runner 0.10.0-personal. John Blattner accepted both source interfaces on October 8, 2026. Runner 3.3.0 was subsequently built, packaged, installed at `/Applications/Grand Chronology Runner.app`, and verified; all 36 tests passed against its installed embedded code using synthetic state. The DMG and installed application passed strict ad-hoc signature verification; the application is not notarized. Draft Runner remains an unpackaged script. John Blattner inspected the installed Runner and updated Draft Runner, confirmed that their interfaces and saved settings appeared correct, and explicitly accepted the completed result for GPT-6 activation on October 8, 2026. The active generation tree is `GC TEXT FILES/GC GPT-6`, containing the eleven previously transitioned workbooks. GPT-5.6 closeout remains accepted and closed; retaining GPT-5.6 Sol as a selectable model does not reopen that cohort. No new-session, exporter, workbook, SQLite, Git, or archival-accession authority follows from this activation.
 
-Session-specific values are manually recorded; Assistant and Developer are fixed. Runner 3.5.0 and Draft Runner 0.12.0-personal offer only GPT-6 and GPT-6.2 (preset). Thinking effort offers Instant, Medium, and High (preset). Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Visual answers offers Default and Simple (preset). Web search defaults to On. Higher intelligence defaults to On and Personalized suggestions defaults to Off. The remaining toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
+Runner 4.0.0 and Draft Runner 0.13.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
 
-An existing session with a topic, title, conversation ID, or prompt progress and no recorded model opens with the model unselected. Select a supported model before copying or marking Prompt #35 complete. An explicit GPT-6 remains selected. A retired GPT-5.6 Sol is retained until explicitly replaced. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection.
+Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Visual answers offers Default and Simple (preset). Web search defaults to On. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. The remaining toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
+
+GPT-6.2 Sol is always selected alongside the fixed ChatGPT and OpenAI controls. Both ASSISTANT and MODEL in Prompt #35 always identify GPT-6.2 Sol. A previous `assistant_model` string remains inactive saved data. It cannot change the radio button, display a model warning or block Copy or Mark asked. This does not establish which model an earlier conversation used. Before finalizing an unfinished session, verify that the actual selection matches the fixed identity. Stop if it differs or cannot be confirmed.
+
+Supported efforts, progress, Custom Instructions and other settings survive reload. A settings-only file with no effort uses Extra High. A started session with no recorded effort opens with no effort selected. Missing or unsupported efforts require a valid choice before final Copy or Mark asked. Reset progress retains settings. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection.
 
 ## Interface
 
@@ -68,7 +74,7 @@ Prompt #35 retains the current identity and canonical timestamp format. `CONVERS
 
 `MODEL` and `THINKING EFFORT` follow the identity fields, before `SETTINGS`. The current form uses this order:
 
-`GENERAL` records Language followed by Higher intelligence when available. Under `PERSONALIZATION`:
+`GENERAL` records Language followed by Automatic Higher Intelligence. Under `PERSONALIZATION`:
 
 1. `CHATGPT MEMORY`: `ENABLE MEMORY`.
 2. `WRITING`: `REFERENCE MY WRITING STYLE`.
@@ -76,7 +82,9 @@ Prompt #35 retains the current identity and canonical timestamp format. `CONVERS
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `PERSONALIZED SUGGESTIONS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
 
-For the December 2, 2026 revision, record Higher intelligence under General and Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Higher intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
+For the Chat–Work merger experiments only, Codex prepares the verified text preceding the final line, including the experiment paragraphs, with one final placeholder. John replaces the entire placeholder with the complete fresh Time Stamper line. Verify all four forms of one instant, the archival marker and the exact closing request. Replace the line again if delayed. Never append it to an existing timestamp. This exception adds no editable notes field and leaves ordinary automatic Copy unchanged.
+
+Beginning December 19, 2026, the source forms and Prompt #35 use `AUTOMATIC HIGHER INTELLIGENCE` in place of `HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. This renames one of the 21 settings. Preserve historical labels. Record Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
 
 The fixed draft Notes line follows those settings and precedes the timestamp. Appearance and Pets are omitted from this Prompt #35 form by scope; Canvas is absent from the observed Plus interface. Retired controls and headings are not emitted as `OFF`. All settings are manually selected metadata; the Draft Runner does not read or change ChatGPT settings, use a browser or external service, or access ChatGPT Library or account data.
 
@@ -118,7 +126,7 @@ Run the Tkinter construction smoke test without saving personal state:
 /Users/john-blattner/.pyenv/versions/3.14.5/bin/python3 "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py" --ui-smoke-test
 ```
 
-The embedded tests verify all six canonical identifiers and prompt texts, exact revised Prompt #35 field order and Notes placement, Conversation ID handling, synthetic schema-6 migration, retention of retired and unfamiliar values, English (US) migration, and unsupported model/effort refusal. The graphical-interface smoke test verifies radio groups, all six navigation buttons, the current label order, absence of retired controls, conditional text fields, copy-time timestamps, and unselected radios for unsupported saved session values. It never loads or saves personal state.
+The embedded tests verify all six canonical identifiers and prompt texts, exact revised Prompt #35 field order and Notes placement, Conversation ID handling, synthetic schema-6 migration, retention of retired and unfamiliar values, English (US) migration, and fixed model output and unsupported effort refusal. The graphical-interface smoke test verifies radio groups, all six navigation buttons, the current label order, absence of retired controls, conditional text fields, copy-time timestamps, and a selected Sol radio with unsupported saved efforts left unselected. It never loads or saves personal state.
 
 Run the focused timestamp regressions from this directory:
 
@@ -148,7 +156,7 @@ The tool refuses to use the official Runner state file:
 
 If the personal state cannot be saved because of a filesystem error, the interface displays a controlled warning and leaves the official Runner state untouched. The personal and official state files are never shared automatically.
 
-Version `0.12.0-personal` uses personal state schema 10 and reads earlier personal schemas. Existing topic, six-prompt progress, navigation position, custom-field modes, and saved custom text remain. Saved `English (US)` becomes `English`, emitted as `ENGLISH`; unknown language values remain unchanged. Unsupported saved model, thinking-effort, base-style, and layout values remain exact, show no selected radio, and block copying or marking Prompt #35 until a supported value is chosen. Other prompts and navigation remain available. Retired settings such as Appearance, Pets, legacy Higher Intelligence, Suggested prompts, and Canvas, as well as unfamiliar keys, are retained in saved state but omitted from the current form and Prompt #35. Legacy memory fields are retained; if `enable_memory` is absent, any legacy memory value of `ON` migrates the current setting to `ON`, while an explicit `enable_memory` value takes precedence. Missing current fields retain their defined presets; the program does not treat those presets as universal product defaults. Invalid state stops startup without replacing the file. Reset progress retains settings; Hard reset intentionally restores personal defaults.
+Version `0.13.0-personal` uses personal state schema 10 and reads earlier personal schemas. Existing topic, six-prompt progress, navigation position, custom-field modes, and saved custom text remain. Saved `English (US)` becomes `English`, emitted as `ENGLISH`; unknown language values remain unchanged. Unsupported saved thinking-effort, base-style, and layout values remain exact, show no selected radio, and block copying or marking Prompt #35 until a supported value is chosen. Other prompts and navigation remain available. Retired settings such as Appearance, Pets, legacy Higher Intelligence, Suggested prompts, and Canvas, as well as unfamiliar keys, are retained in saved state but omitted from the current form and Prompt #35. Legacy memory fields are retained; if `enable_memory` is absent, any legacy memory value of `ON` migrates the current setting to `ON`, while an explicit `enable_memory` value takes precedence. Except for the model and effort rules above, missing current fields retain their defined presets; the program does not treat those presets as universal product defaults. Invalid state stops startup without replacing the file. Reset progress retains settings; Hard reset intentionally restores personal defaults.
 
 ## Archival Classification
 

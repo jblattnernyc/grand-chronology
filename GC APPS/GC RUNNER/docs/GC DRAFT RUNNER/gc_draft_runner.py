@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Aligned with Grand Chronology Runner v3.5.0 on 2026-12-02.
+Aligned with Grand Chronology Runner v4.0.0 on 2026-12-19.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  513d3af06a8eb759b936e0ccda5e55bee75cd3dbfc75b13cb4df7d1013b8c2b5
+  f1ef0cbd8084d2a1d034e0f20c1774afd7617743123bcc2457e6cdb23195908c
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -29,7 +29,7 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.12.0-personal"
+APP_VERSION = "0.13.0-personal"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
@@ -47,8 +47,8 @@ DRAFT_NOTES = (
     "#14, #30, #31, and #35; it is not an official 35-prompt session."
 )
 
-DEFAULT_ASSISTANT_MODEL = "GPT-6.2"
-DEFAULT_INTELLIGENCE_LEVEL = "HIGH"
+DEFAULT_ASSISTANT_MODEL = "GPT-6.2 Sol"
+DEFAULT_INTELLIGENCE_LEVEL = "EXTRA HIGH"
 DEFAULT_TOGGLE = "OFF"
 DEFAULT_HIGHER_INTELLIGENCE = "ON"
 DEFAULT_ENABLE_DICTATION = "OFF"
@@ -61,13 +61,13 @@ LEGACY_MEMORY_FIELDS = ("memory_saved", "memory_browser", "memory_chat")
 ChoiceOptions = tuple[tuple[str, str], ...]
 
 ASSISTANT_MODEL_OPTIONS: ChoiceOptions = (
-    ("GPT-6", "GPT-6"),
-    ("GPT-6.2", "GPT-6.2"),
+    (DEFAULT_ASSISTANT_MODEL, DEFAULT_ASSISTANT_MODEL),
 )
 INTELLIGENCE_LEVEL_OPTIONS: ChoiceOptions = (
     ("INSTANT", "Instant"),
     ("MEDIUM", "Medium"),
     ("HIGH", "High"),
+    ("EXTRA HIGH", "Extra High"),
 )
 APPEARANCE_OPTIONS: ChoiceOptions = (
     ("SYSTEM", "System"),
@@ -163,7 +163,7 @@ CANONICAL_PROMPT_IDS = tuple(spec.canonical_id for spec in DRAFT_PROMPTS)
 
 RETIRED_STATE_FIELDS = {
     "appearance", "contrast", "accent_color", "higher_intelligence", "pet", "adv_canvas",
-    "assistant_name", "developer_name", "enable_dictation", "suggested_prompts",
+    "assistant_name", "assistant_model", "developer_name", "enable_dictation", "suggested_prompts",
 }
 
 STATE_STRING_FIELDS = (
@@ -228,6 +228,7 @@ class RunnerState:
     conversation_id: str = ""
     topic: str = ""
     assistant_name: str = "ChatGPT"
+    # Inactive saved data, like assistant_name and developer_name.
     assistant_model: str = DEFAULT_ASSISTANT_MODEL
     intelligence_level: str = DEFAULT_INTELLIGENCE_LEVEL
     developer_name: str = "OpenAI"
@@ -301,14 +302,11 @@ class RunnerState:
             raise ValueError("Invalid saved draft progress; the file was not changed.")
         if profile_matches and "current_index" in values and not 0 <= values["current_index"] <= LAST_INDEX:
             raise ValueError("Invalid saved draft prompt index; the file was not changed.")
-        # A missing model in a started session requires explicit identification.
+        # An existing session must not inherit an unrecorded effort.
         session_fields = ("topic", "conversation_title", "ai_generated_title", "conversation_id")
-        if "assistant_model" not in data and (
-            any(values.get(key, "").strip() for key in session_fields)
-            or values.get("current_index", 0)
-            or any(values.get("asked", []))
-        ):
-            values["assistant_model"] = ""
+        if (any(values.get(key, "").strip() for key in session_fields)
+                or values.get("current_index") or any(values.get("asked", []))):
+            values.setdefault("intelligence_level", "")
         if "enable_memory" not in data:
             legacy = [data[name] for name in LEGACY_MEMORY_FIELDS if name in data]
             if any(not isinstance(value, str) or value.upper() not in {"ON", "OFF"} for value in legacy):
@@ -367,7 +365,8 @@ def normalize_language(value: str) -> str:
 
 
 def normalize_model(value: str) -> str:
-    return value
+    """Return the fixed active model regardless of inactive saved data."""
+    return DEFAULT_ASSISTANT_MODEL
 
 
 def format_setting(value: str, options: ChoiceOptions) -> str:
@@ -382,8 +381,7 @@ def observed_setting_lines(label: str, value: str) -> list[str]:
 
 
 def session_selections_supported(state: RunnerState) -> bool:
-    return (state.assistant_model in {stored for stored, _label in ASSISTANT_MODEL_OPTIONS}
-            and normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
+    return (normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
             in {stored for stored, _label in INTELLIGENCE_LEVEL_OPTIONS}
             and normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS) in {v for v, _ in BASE_STYLE_OPTIONS}
             and state.observed_higher_intelligence in {"OFF", "ON"}
@@ -399,7 +397,6 @@ def is_canonical_conversation_id(value: str) -> bool:
 def normalize_state(state: RunnerState) -> RunnerState:
     state.schema_version = STATE_SCHEMA_VERSION
     state.profile_id = PROFILE_ID
-    state.assistant_model = normalize_model(state.assistant_model)
     state.intelligence_level = normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
     state.language = normalize_language(state.language)
     state.layout_visuals = normalize_known_option(state.layout_visuals, LAYOUT_VISUALS_OPTIONS)
@@ -477,10 +474,7 @@ def build_timestamp_line() -> str:
 
 def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACEHOLDER) -> str:
     header_text = (state.conversation_title or "").strip() or to_upper_topic(state.topic) or "TOPIC OF CONVERSATION"
-    assistant_model = state.assistant_model
-    assistant_model_metadata = assistant_model
     intelligence_level = normalize_known_option(state.intelligence_level, INTELLIGENCE_LEVEL_OPTIONS)
-    assistant_text = f"{ASSISTANT_NAME} ({assistant_model_metadata})" if assistant_model_metadata else ASSISTANT_NAME
     user_text = state.user_name or "User Name"
 
     conversation_id = getattr(state, "conversation_id", "")
@@ -494,7 +488,7 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
         "",
         f"CONVERSATION ID: {conversation_id}",
         "",
-        f"ASSISTANT: {assistant_text}",
+        f"ASSISTANT: {ASSISTANT_NAME} ({DEFAULT_ASSISTANT_MODEL})",
         "",
         f"DEVELOPER: {DEVELOPER_NAME}",
         "",
@@ -503,11 +497,11 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
     ]
 
     lines.extend([
-        f"MODEL: {assistant_model_metadata}",
+        f"MODEL: {DEFAULT_ASSISTANT_MODEL}",
         f"THINKING EFFORT: {intelligence_level}", "",
         "SETTINGS", "", "GENERAL",
         f"LANGUAGE: {format_setting(normalize_language(state.language), LANGUAGE_OPTIONS)}",
-        *observed_setting_lines("HIGHER INTELLIGENCE", state.observed_higher_intelligence), "",
+        *observed_setting_lines("AUTOMATIC HIGHER INTELLIGENCE", state.observed_higher_intelligence), "",
         "PERSONALIZATION", "", "CHATGPT MEMORY",
         f"ENABLE MEMORY: {format_setting(state.enable_memory, TOGGLE_OPTIONS)}", "",
         "WRITING", f"REFERENCE MY WRITING STYLE: {format_setting(state.reference_my_writing_style, TOGGLE_OPTIONS)}", "",
@@ -552,7 +546,7 @@ def format_for_copy(prompt: GeneratedPrompt, include_numbering: bool) -> str:
 
 def run_self_tests() -> None:
     synthetic_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
-    assert APP_VERSION == "0.12.0-personal"
+    assert APP_VERSION == "0.13.0-personal"
     assert STATE_SCHEMA_VERSION == 10
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
@@ -594,11 +588,11 @@ def run_self_tests() -> None:
         "DEVELOPER: OpenAI",
         "USER: John Blattner",
         f"MODEL: {DEFAULT_ASSISTANT_MODEL}",
-        "THINKING EFFORT: HIGH",
+        "THINKING EFFORT: EXTRA HIGH",
         "SETTINGS",
         "GENERAL",
         "LANGUAGE: ENGLISH",
-        "HIGHER INTELLIGENCE: ON",
+        "AUTOMATIC HIGHER INTELLIGENCE: ON",
         "PERSONALIZATION",
         "CHATGPT MEMORY",
         "ENABLE MEMORY: OFF",
@@ -875,9 +869,13 @@ class App(tk.Tk):
         self._field(identity_row, 0, "User", self.vars["user_name"], col=1)
         row += 1
 
-        self._radio_group(self.left, row, "MODEL", self.vars["assistant_model"], ASSISTANT_MODEL_OPTIONS, per_row=2)
+        self.model_var = tk.StringVar(value=DEFAULT_ASSISTANT_MODEL)
+        self._radio_group(self.left, row, "MODEL", self.model_var, ASSISTANT_MODEL_OPTIONS, per_row=1)
         row += 1
-        self._radio_group(self.left, row, "THINKING EFFORT", self.vars["intelligence_level"], INTELLIGENCE_LEVEL_OPTIONS, per_row=3)
+        self._radio_group(self.left, row, "THINKING EFFORT", self.vars["intelligence_level"], INTELLIGENCE_LEVEL_OPTIONS, per_row=2)
+        row += 1
+        self.selection_notice = ttk.Label(self.left, wraplength=280, justify="left")
+        self.selection_notice.grid(row=row, column=0, sticky="w", pady=(0, 3))
         row += 1
 
         self._section_header(self.left, row, "SETTINGS")
@@ -886,7 +884,7 @@ class App(tk.Tk):
         row += 1
         self._radio_group(self.left, row, "LANGUAGE", self.vars["language"], LANGUAGE_OPTIONS, per_row=2)
         row += 1
-        self._radio_group(self.left, row, "HIGHER INTELLIGENCE", self.vars["observed_higher_intelligence"],
+        self._radio_group(self.left, row, "AUTOMATIC HIGHER INTELLIGENCE", self.vars["observed_higher_intelligence"],
                           TOGGLE_OPTIONS, per_row=2)
         row += 1
         self._section_header(self.left, row, "PERSONALIZATION")
@@ -1058,13 +1056,14 @@ class App(tk.Tk):
             nonlocal arrangement
             widths = [button.winfo_reqwidth() + 4 for button in buttons]
             columns = min(per_row, len(buttons))
-            while columns > 1:
+            # Keep the two effort rows, moving the caption above them when narrow.
+            while True:
                 required = caption.winfo_reqwidth() + sum(
                     max(widths[column::columns]) for column in range(columns))
-                if required <= event.width:
+                if required <= event.width or columns == 1 or options is INTELLIGENCE_LEVEL_OPTIONS:
                     break
                 columns -= 1
-            stacked = caption.winfo_reqwidth() + max(widths) > event.width
+            stacked = required > event.width
             current = (columns, stacked)
             if current == arrangement:
                 return
@@ -1410,7 +1409,7 @@ class App(tk.Tk):
         if prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 was not copied. Select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. For Higher Intelligence and Personalized Suggestions, choose Off or On.",
+                "Prompt #35 was not copied. Select supported Thinking Effort, Base Style and Tone, and Visual Answers. For Automatic Higher Intelligence and Personalized Suggestions, choose Off or On.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1435,7 +1434,7 @@ class App(tk.Tk):
         if current_prompt.is_metadata and not session_selections_supported(self.state_data):
             messagebox.showwarning(
                 "Select supported settings",
-                "Prompt #35 cannot be marked complete until you select supported Model, Thinking Effort, Base Style and Tone, and Visual Answers. For Higher Intelligence and Personalized Suggestions, choose Off or On.",
+                "Prompt #35 cannot be marked complete until you select supported Thinking Effort, Base Style and Tone, and Visual Answers. For Automatic Higher Intelligence and Personalized Suggestions, choose Off or On.",
             )
             return
         conversation_id = self.state_data.conversation_id
@@ -1482,6 +1481,7 @@ class App(tk.Tk):
         prior_ready = self._ui_ready
         self._ui_ready = False
         try:
+            self.model_var.set(DEFAULT_ASSISTANT_MODEL)
             for name in VAR_FIELDS:
                 self.vars[name].set(getattr(self.state_data, name))
             self.include_numbering_var.set(self.state_data.include_numbering)
@@ -1503,7 +1503,17 @@ class App(tk.Tk):
         self._save_now()
         self.render_complete_banner()
 
+    def _show_unresolved_effort(self) -> None:
+        effort = self.state_data.intelligence_level
+        if any(effort == key for key, _ in INTELLIGENCE_LEVEL_OPTIONS):
+            self.selection_notice.grid_remove()
+            return
+        message = f"Saved effort: {effort} (unsupported)" if effort else "Select an effort."
+        self.selection_notice.configure(text=message)
+        self.selection_notice.grid()
+
     def render_all(self) -> None:
+        self._show_unresolved_effort()
         self.render_progress()
         self.render_complete_banner()
         self.render_current()
@@ -1588,7 +1598,7 @@ def run_ui_smoke_checks(app: App) -> None:
             "SETTINGS",
             "GENERAL",
             "LANGUAGE",
-            "HIGHER INTELLIGENCE",
+            "AUTOMATIC HIGHER INTELLIGENCE",
             "PERSONALIZATION",
             "CHATGPT MEMORY",
             "ENABLE MEMORY",
@@ -1651,21 +1661,19 @@ def run_ui_smoke_checks(app: App) -> None:
     assert all("\nTIMESTAMP: " in text and f"NOTES: {DRAFT_NOTES}" in text for text in copied)
     assert app.content_text.get("1.0", "end-1c") == preview
 
-    app.vars["assistant_model"].set("Unlisted model")
     app.vars["intelligence_level"].set("Custom effort")
-    assert app.state_data.assistant_model == "Unlisted model"
+    assert app.model_var.get() == DEFAULT_ASSISTANT_MODEL
     assert app.state_data.intelligence_level == "Custom effort"
-    for variable in (app.vars["assistant_model"], app.vars["intelligence_level"]):
-        related = [widget for widget in widgets if isinstance(widget, ttk.Radiobutton)
-                   and str(widget.cget("variable")) == str(variable)]
-        assert related and not any(widget.instate(("selected",)) for widget in related)
+    efforts = [widget for widget in widgets if isinstance(widget, ttk.Radiobutton)
+               and str(widget.cget("variable")) == str(app.vars["intelligence_level"])]
+    assert efforts and not any(widget.instate(("selected",)) for widget in efforts)
     with patch.object(app, "clipboard_clear") as clear, patch.object(messagebox, "showwarning") as warning:
         copy_button.invoke()
     clear.assert_not_called()
     warning.assert_called_once()
 
     # Verify fixed identity controls and inactive state through edits and resets.
-    for variable, label in ((app.assistant_var, ASSISTANT_NAME), (app.developer_var, DEVELOPER_NAME)):
+    for variable, label in ((app.assistant_var, ASSISTANT_NAME), (app.model_var, DEFAULT_ASSISTANT_MODEL), (app.developer_var, DEVELOPER_NAME)):
         related = [widget for widget in widgets if isinstance(widget, ttk.Radiobutton)
                    and str(widget.cget("variable")) == str(variable)]
         assert len(related) == 1 and related[0].instate(("selected",))
@@ -1691,7 +1699,8 @@ def run_ui_smoke_checks(app: App) -> None:
     assert app.vars["observed_higher_intelligence"].get() == "ON"
     assert app.vars["personalized_suggestions"].get() == "OFF"
     assert app.vars["layout_visuals"].get() == "SIMPLE"
-    assert app.vars["assistant_model"].get() == "GPT-6.2"
+    assert app.model_var.get() == "GPT-6.2 Sol"
+    assert app.vars["intelligence_level"].get() == "EXTRA HIGH"
     assert app.vars["base_style_tone"].get() == "PROFESSIONAL"
     assert app.vars["adv_web_search"].get() == "ON"
     assert app.state_data.assistant_name == ASSISTANT_NAME

@@ -39,8 +39,8 @@ except Exception:
 
 ALLOWED_SUFFIXES = {".md", ".markdown"}
 APP_NAME = "Grand Chronology Verifier"
-APP_VERSION = "3.0.1"
-TRANSCRIPT_PARSER_VERSION = "2026-12-02.1"
+APP_VERSION = "3.0.2"
+TRANSCRIPT_PARSER_VERSION = "2026-12-19.1"
 
 CANON_STEMS = [
     "What is x?",
@@ -151,6 +151,8 @@ MARK_MESSAGE_TIMESTAMP_RE = re.compile(
     r"^\s*\d{1,2}/\d{1,2}/\d{4},\s+\d{1,2}:\d{2}(?::\d{2})?\s+[AP]M(?: (?-i:· gpt-6(?:-2)?-thinking))?\s*$",
     re.IGNORECASE,
 )
+# These additional identifiers have been observed only on Response headers.
+MARK_RESPONSE_IDENTIFIERS = frozenset({"gpt-6-2-thinking-wm", "gpt-6-2", "gpt-6.3-astra-wm"})
 MARK_FOOTER_RE = re.compile(
     r"(?s)\n*---\s*\nPowered by \[ChatGPT Exporter\]\(https://(?:www\.)?chatgptexporter\.com/?\)\s*$"
 )
@@ -1139,12 +1141,17 @@ def _strip_inactive_alternative_branch_details(
     return "".join(pieces), stats
 
 
-def _strip_mark_message_timestamp(block: str) -> Tuple[str, Optional[str]]:
+def _strip_mark_message_timestamp(block: str, *, response: bool = False) -> Tuple[str, Optional[str]]:
     lines = block.splitlines()
     first_content_index = next((index for index, line in enumerate(lines) if line.strip()), None)
     if first_content_index is None:
         return "", "message block is empty"
-    if not MARK_MESSAGE_TIMESTAMP_RE.fullmatch(lines[first_content_index]):
+    header = lines[first_content_index].rstrip()
+    if response:
+        timestamp, separator, identifier = header.partition(" · ")
+        if separator and identifier in MARK_RESPONSE_IDENTIFIERS and timestamp == timestamp.rstrip():
+            header = timestamp
+    if not MARK_MESSAGE_TIMESTAMP_RE.fullmatch(header):
         return block.strip(), "message heading is not followed by a recognized Mark Zhao timestamp"
     return "\n".join(lines[first_content_index + 1 :]).strip(), None
 
@@ -1168,7 +1175,9 @@ def _parse_mark_zhao_markdown(text: str) -> Tuple[List[Dict[str, str]], Dict[str
     for index, match in enumerate(matches):
         role_tag = match.group(1).strip().lower()
         end = matches[index + 1].start() if index + 1 < len(matches) else len(active_text)
-        block, timestamp_error = _strip_mark_message_timestamp(active_text[match.end() : end])
+        block, timestamp_error = _strip_mark_message_timestamp(
+            active_text[match.end() : end], response=role_tag == "response"
+        )
         if timestamp_error:
             parse_errors.append(f"line {_line_number(active_text, match.start())}: {timestamp_error}")
         if role_tag.startswith("thought"):

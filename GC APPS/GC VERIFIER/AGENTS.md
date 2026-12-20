@@ -73,3 +73,7 @@ A Verifier change is complete only when:
 2. Prompt #35 metadata parsing remains reliable.
 3. Exports are generated correctly when export behavior is within the change scope.
 4. User-facing documentation and changelog reflect any behavior or schema changes.
+
+## December 19, 2026 compatibility update
+
+Keep the new Mark Zhao suffixes limited to Response headers. Preserve both preference labels in raw metadata and extras. Never impose current model choices retrospectively.
