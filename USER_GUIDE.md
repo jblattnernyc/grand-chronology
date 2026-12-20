@@ -190,6 +190,12 @@ Use it only for intentionally abbreviated sessions destined for `GC SUPPLEMENTAR
 
 ## 4. Before Starting a Session
 
+Routine research, transcript exports, archival placement and Excel indexing resumed December 20, 2026. Follow the [routine Sol model policy](GC_GUIDELINES.md#routine-sol-model-policy) and the [authorized preservation sequence](GC_GUIDELINES.md#authorized-preservation-sequence). Confirm the scope of authorization before each operation.
+
+Select the most advanced conversational Sol available through ChatGPT Plus at its highest manual effort. For the active GPT-6.2 generation, select **GPT-6.2 Sol** explicitly and choose **Extra High**. Check Automatic Higher Intelligence separately. The tested configuration used Automatic Higher Intelligence On, Persistent mode Off and Fast Answers Off. Verify the actual controls before starting and again before #35. Record actual values in the applicable fields and use Runner Copy for the automatic timestamp.
+
+If a new Sol generation appears, review compatibility and archival arrangements with the owner before switching. Stop if the selected identity differs from the fixed Runner model or attribution is uncertain.
+
 Before creating a new official session:
 
 1. Select a topic from the current research plan or established scholarly priorities.
@@ -431,6 +437,8 @@ Follow the [Microsoft Excel workbook formatting standard](GC_GUIDELINES.md#micro
 3. Select the affected body rows by their row numbers. In Excel, choose **Home → Format → AutoFit Row Height**. Leave the column widths, merged title and header row unchanged.
 4. At normal zoom, read the last line of each wrapped cell. Check that the full filename and any Notes are visible and that dates display correctly. If text is clipped, verify Wrap Text and repeat AutoFit on the affected rows.
 5. Save and reopen for a read-only check. Compare the saved fields with the source and confirm that other rows and formatting are intact. Report unresolved discrepancies before treating the entry as complete.
+
+**If a cell appears empty**, select it and check the formula bar before re-entering any data. If the value is present, check the font color against the fill. A custom workbook palette can make text nearly invisible. For an authorized formatting correction, set the affected text to black, retain yellow for topics and white for other body cells, then repeat steps 3–5. Confirm that every value and formula is unchanged.
 
 ### Completed-workflow boundaries
 

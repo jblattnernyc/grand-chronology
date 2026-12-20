@@ -16,7 +16,7 @@ If the optional Verifier is used, do not equate `PASS` with official status or f
 
 ### Create an official session
 
-1. Select the current model-generation tree and intended topic folder.
+1. Select the current model-generation tree and intended topic folder. Follow the [routine Sol model policy](../../../GC_GUIDELINES.md#routine-sol-model-policy). Confirm explicit GPT-6.2 Sol Extra High for the current generation, check Automatic Higher Intelligence separately and verify the actual settings before #35. Stop if attribution is unclear or Runner cannot represent the selection. Use automatic copy-time generation for routine timestamps.
 2. Use the exact canonical 35-prompt protocol from `GC_GUIDELINES.md`.
 3. Preserve the controlled Prompt #1 rule: `What is <nonempty subject>?` may contain a contextual qualifier.
 4. Preserve prompts #2 through #34 exactly and in order, substituting only the primary topic.

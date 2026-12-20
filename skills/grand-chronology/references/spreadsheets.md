@@ -17,7 +17,9 @@ Use this reference only for spreadsheet metadata, workbook, or TSV tasks. Apply 
 
 Follow the [canonical formatting standard](../../../GC_GUIDELINES.md#microsoft-excel-workbook-formatting-standard) and “Maintaining Excel index rows” in `USER_GUIDE.md`. Identify the sheet, headers, affected rows and existing styles before editing. Preserve a comparison baseline that includes any uncommitted local changes.
 
-Use native Microsoft Excel AutoFit Row Height on the affected body rows only. Check wrapped text visually across all columns. Verify the saved workbook read-only against the baseline and approved changes, including values, formulas, formats, widths and sheet structure. For a height-only edit, preserve all cell contents and styles. Distinguish saved dimensions from observed legibility and report any unverified check.
+Verify the effective font and fill colors of affected cells. Resolve indexed colors against the workbook’s own palette. Check for black text on yellow in topic cells and black text on white in other body cells. If a populated cell appears empty, compare the formula bar with the worksheet before considering any data change.
+
+Use native Microsoft Excel AutoFit Row Height on the affected body rows only. Inspect every affected row in Excel at normal zoom, including the last line of each wrapped note. Verify the saved workbook read-only against the baseline and approved changes, including values, formulas, formats, widths and sheet structure. For any formatting-only edit, verify that every value and formula is unchanged. For a height-only edit, preserve all cell contents and styles. Distinguish saved dimensions from observed legibility and report any unverified check.
 
 #### Prepare tab-separated metadata on request
 

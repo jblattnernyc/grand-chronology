@@ -90,10 +90,12 @@ Match each field by its header. The widths below are in points. Excel’s Column
 |---|---|
 | Title in row 1 | 24 points high. Merge across the index columns and center horizontally and vertically. Use 12-point Helvetica Neue and identify the subject and generation. |
 | Headers in row 2 | 30 points high. Use bold 10-point Helvetica Neue, top alignment and wrapped text. |
-| Topics from row 3 onward | Use bold 10-point Helvetica Neue Medium on yellow for every populated topic, including planned topics. |
-| Other body cells | Use 10-point Helvetica Neue on white. Display dates as `YYYY-MM-DD`. Preserve the session’s exact ISO 8601 timestamp, including the terminal `Z` for current UTC records. |
+| Topics from row 3 onward | Use bold 10-point Helvetica Neue Medium in black on yellow for every populated topic, including planned topics. |
+| Other body cells | Use 10-point Helvetica Neue in black on white. Display dates as `YYYY-MM-DD`. Preserve the session’s exact ISO 8601 timestamp, including the terminal `Z` for current UTC records. |
 
 Keep body cells top-aligned with wrapping enabled throughout the populated and intentionally reserved index range. Preserve the existing horizontal alignment, title and header fills, borders, number formats, panes and worksheet objects. Retain exact text, including identifiers, filenames and paragraph breaks in Notes.
+
+Verify the effective font and fill colors in the workbook. An indexed color can resolve differently under a custom workbook palette. If an index produces nearly invisible text, use explicit black (`#000000`) for the affected font and preserve the prescribed fill.
 
 ### Entry and validation
 
@@ -219,6 +221,14 @@ Git preserves tracked contents and paths, not immutable flags. After an authoriz
 The archived transcript file is the primary evidentiary record of a Grand Chronology session. After a transcript has been placed under `GC TEXT FILES`, it must remain unchanged. Do not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`.
 
 Permitted preservation-safe actions include adding a new transcript through the official archival workflow, adding external errata or annotations, creating a revised session as a separate transcript, updating spreadsheet or index metadata, rebuilding generated SQLite index artifacts inside `GC TEXT FILES/GC INDEX`, and writing supplementary documentation outside the transcript record itself.
+
+## ROUTINE SOL MODEL POLICY
+
+Effective December 20, 2026, the default for Grand Chronology research is the most advanced conversational Sol version available through the owner’s ChatGPT Plus subscription, at its highest manually selectable reasoning effort. When a newer Sol generation becomes available, review application compatibility, accurate Prompt #35 attribution and the archival transition before adopting it. The owner approves any generation change and the associated folder and workbook arrangements separately.
+
+GPT-6.2 remains active. The tested configuration is explicit GPT-6.2 Sol Extra High with Automatic Higher Intelligence On, Persistent mode Off and Fast Answers Off. Automatic Higher Intelligence is independent of manual effort. Verify the actual selection and settings for each session. Preserve historical designations. If the selected model cannot be represented accurately or attribution is mixed or uncertain, stop the affected work for owner review.
+
+The owner resumed routine research, transcript exports, archival placement and Excel indexing on December 20. The [preservation workflow](#how-to-archive-chatgpt-conversations) continues to require authorization for the operations involved, direct human source comparison and record-specific acceptance. Routine sessions retain automatic Runner timestamps.
 
 ## CHAT FORMAT
 

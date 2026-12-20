@@ -35,7 +35,11 @@ Before preparing or reviewing an official session, read the complete CHAT FORMAT
 
 Official sessions require 35 USER prompts and 35 ASSISTANT responses in order. Prompt #1 uses `What is <nonempty subject>?` and may include the permitted contextual qualifier. Prompts #2 through #34 retain exact canonical wording and order. Prompt #35 includes the required identity and settings metadata, the exact canonical ChatGPT conversation UUID immediately after the quoted non-placeholder AI-generated title for current ChatGPT sessions, the required `USER` field with an actual user name, and the terminal timestamp and summary request. Apply the documented Local Ollama exception only within its approved scope; it does not add an active Local Ollama interface to Runner.
 
-For the December 19, 2026 source update, record `AUTOMATIC HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. Preserve earlier labels in historical records. Apply the manual timestamp exception only for the authorized merger experiments. Both Runners retain automatic copy-time generation.
+Follow the [routine Sol model policy](GC_GUIDELINES.md#routine-sol-model-policy). Use the most advanced conversational Sol available on ChatGPT Plus at maximum manually selectable effort. Verify explicit GPT-6.2 Sol Extra High for the current generation. Review compatibility and archival transition before adopting a successor. Stop on a mismatch with Runner’s fixed identity or unresolved attribution.
+
+Routine research, exports, placement and Excel indexing resumed December 20, 2026. Apply the existing authorization and acceptance requirements for each activity.
+
+Record `AUTOMATIC HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. Preserve earlier labels in historical records. The manual timestamp exception was confined to the completed merger experiments. Both Runners retain automatic copy-time generation.
 
 The timestamp records one instant using Eastern local human-readable and RFC 2822 forms, UTC ISO 8601 with `Z` at second precision, and Unix seconds. Preserve the archival marker and exact closing summary request. Record actual settings; Runner presets are not product defaults. Preserve unsupported and historical state as specified by the canonical contract. Accepted source behavior does not itself authorize building or installation.
 

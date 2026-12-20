@@ -18,6 +18,8 @@ For a comparison, open the medieval and Renaissance music sessions and find Prom
 
 A transcript is primary evidence of what the assistant said in a particular interaction. Historical or scientific claims in a response require independent evaluation against relevant evidence. The project preserves original transcripts intact and records corrections separately so readers can examine the wording, uncertainties, and errors that appeared in the conversation. [Transcript preservation policy](GC_GUIDELINES.md#archival-immutability-of-transcripts)
 
+Since December 20, 2026, the project’s [routine model policy](GC_GUIDELINES.md#routine-sol-model-policy) has favored the most advanced conversational Sol available through ChatGPT Plus at the highest manually selectable effort. GPT-6.2 remains the active generation. Each transcript retains its original model designation and settings.
+
 ## The 35-prompt protocol
 
 In the template, `x` represents the subject of the session. Prompt #1 may qualify the subject to clarify its meaning while retaining the “What is …?” frame. Prompts #2 through #34 follow the canonical wording and order. Applying the same questions to an event, a field of study, or an ongoing phenomenon preserves the model’s response even when a question has no straightforward answer. [Canonical template and metadata requirements](GC_GUIDELINES.md#official-35-prompt-grand-chronology-template)
