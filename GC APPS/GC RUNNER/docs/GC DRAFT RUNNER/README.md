@@ -1,5 +1,7 @@
 # Grand Chronology Draft Runner
 
+**January 1, 2027 · Draft Runner 0.14.0-personal accepted.** John Blattner tested the revised source and accepted its appearance and operation, including the final blank line between the declaration and supplementary text. This private release remains source-only.
+
 **December 19, 2026 · Draft Runner 0.13.0-personal accepted.** John Blattner approved the interface and confirmed operation. Draft Runner remains private and source-only.
 
 ## Status
@@ -10,11 +12,11 @@ The owner designates this directory as an active private application within `GC 
 
 ## Provenance
 
-- Personal tool version: `0.13.0-personal`
-- Current derivation and interface-parity revision date: `2026-12-19`
-- Current parity source: `Grand Chronology Runner v4.0.0`
+- Personal tool version: `0.14.0-personal`
+- Current derivation and interface-parity revision date: `2027-01-01`
+- Current parity source: `Grand Chronology Runner v4.1.0`
 - Official source: `/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py`
-- Official source SHA-256 at derivation: `f1ef0cbd8084d2a1d034e0f20c1774afd7617743123bcc2457e6cdb23195908c`
+- Official source SHA-256 at derivation: `89563060b685dd797f07a184998467a6efd47fbfe93d1dc60847a349a751fcd5`
 - Changelog: [`CHANGELOG.md`](CHANGELOG.md)
 
 The personal script is self-contained and does not import the official Runner at runtime.
@@ -25,7 +27,7 @@ On September 27, 2026, John Blattner ran `gc_draft_runner.py` and accepted the `
 
 GPT-6 became the active routine-workflow generation on October 8, 2026, under the owner-invoked activation authorization, with accepted Runner 3.3.0 and private Draft Runner 0.10.0-personal. John Blattner accepted both source interfaces on October 8, 2026. Runner 3.3.0 was subsequently built, packaged, installed at `/Applications/Grand Chronology Runner.app`, and verified; all 36 tests passed against its installed embedded code using synthetic state. The DMG and installed application passed strict ad-hoc signature verification; the application is not notarized. Draft Runner remains an unpackaged script. John Blattner inspected the installed Runner and updated Draft Runner, confirmed that their interfaces and saved settings appeared correct, and explicitly accepted the completed result for GPT-6 activation on October 8, 2026. The active generation tree is `GC TEXT FILES/GC GPT-6`, containing the eleven previously transitioned workbooks. GPT-5.6 closeout remains accepted and closed; retaining GPT-5.6 Sol as a selectable model does not reopen that cohort. No new-session, exporter, workbook, SQLite, Git, or archival-accession authority follows from this activation.
 
-Runner 4.0.0 and Draft Runner 0.13.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
+Runner 4.1.0 and Draft Runner 0.14.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
 
 Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Visual answers offers Default and Simple (preset). Web search defaults to On. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. The remaining toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
 
@@ -82,21 +84,27 @@ Prompt #35 retains the current identity and canonical timestamp format. `CONVERS
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `PERSONALIZED SUGGESTIONS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
 
-For the Chat–Work merger experiments only, Codex prepares the verified text preceding the final line, including the experiment paragraphs, with one final placeholder. John replaces the entire placeholder with the complete fresh Time Stamper line. Verify all four forms of one instant, the archival marker and the exact closing request. Replace the line again if delayed. Never append it to an existing timestamp. This exception adds no editable notes field and leaves ordinary automatic Copy unchanged.
+The manual timestamp exception ended with the Chat–Work merger experiments. Copy generates the timestamp automatically.
 
 Beginning December 19, 2026, the source forms and Prompt #35 use `AUTOMATIC HIGHER INTELLIGENCE` in place of `HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. This renames one of the 21 settings. Preserve historical labels. Record Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
 
-The fixed draft Notes line follows those settings and precedes the timestamp. Appearance and Pets are omitted from this Prompt #35 form by scope; Canvas is absent from the observed Plus interface. Retired controls and headings are not emitted as `OFF`. All settings are manually selected metadata; the Draft Runner does not read or change ChatGPT settings, use a browser or external service, or access ChatGPT Library or account data.
+The draft Notes field follows those settings and precedes the timestamp. Appearance and Pets are omitted from this Prompt #35 form by scope; Canvas is absent from the observed Plus interface. Retired controls and headings are not emitted as `OFF`. All settings are manually selected metadata; the Draft Runner does not read or change ChatGPT settings, use a browser or external service, or access ChatGPT Library or account data.
 
-Prompt #35 automatically adds one fixed Notes field:
+### Draft notes
+
+The permanent **NOTES** editor follows **CONNECTOR SEARCH** and precedes the numbering option. Prompt #35 always includes this declaration, even after Hard reset.
 
 ```text
 NOTES: This intentional Grand Chronology draft uses canonical Prompts #1, #2, #14, #30, #31, and #35; it is not an official 35-prompt session.
 ```
 
-The Notes field is not editable. The tool does not add the specialized status and runtime fields used by noncanonical Ollama incomplete-draft finalization.
+Select **Custom** and enter only the supplementary text. Draft Runner inserts exactly one blank line between the declaration and the supplementary text under the same heading. Leave the spacing to the application. The application trims outer whitespace and preserves internal paragraph breaks. **None** retains the text in gray and excludes it from the prompt. Empty or whitespace-only Custom text also leaves the original declaration and spacing intact.
 
-Use **Copy** (or the copy-current-prompt shortcut outside text fields) to generate the complete terminal timestamp line from one clock reading. All four fields represent the same instant: Eastern human-readable time with abbreviation and offset, RFC 2822 with numeric offset, UTC ISO 8601 ending in `Z` at second precision, and Unix seconds. Eastern daylight saving time is resolved through `America/New_York`. The existing archival marker and closing summary request remain on the terminal line, after the fixed draft Notes field.
+All five None/Custom controls retain their mode and text through completion, Reset progress, Start new run, conversation ID changes and restart. Hard reset clears all five and selects None. Review retained text before copying. Avoid repeated headings, private reminders and timestamp fragments. No separate confirmation or Notes validation occurs.
+
+The declaration cannot be edited. The tool does not add the specialized status and runtime fields used by noncanonical Ollama incomplete-draft finalization.
+
+Use **Copy** (or the copy-current-prompt shortcut outside text fields) to generate the complete terminal timestamp line from one clock reading. All four fields represent the same instant: Eastern human-readable time with abbreviation and offset, RFC 2822 with numeric offset, UTC ISO 8601 ending in `Z` at second precision, and Unix seconds. Eastern daylight saving time is resolved through `America/New_York`. The existing archival marker and closing summary request remain on the terminal line, after the complete draft Notes field.
 
 The preview retains `(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)` and never presents an earlier timestamp as live. Generated timestamps are not persisted. Paste promptly; if delayed before submission, copy again and replace the unsent block. Copies within one second may agree. The timestamp records copying time, not submission time, and depends on the computer clock. Time Stamper is no longer required when using Draft Runner `0.8.0-personal`; directly selecting preview text does not generate a timestamp.
 
@@ -156,7 +164,7 @@ The tool refuses to use the official Runner state file:
 
 If the personal state cannot be saved because of a filesystem error, the interface displays a controlled warning and leaves the official Runner state untouched. The personal and official state files are never shared automatically.
 
-Version `0.13.0-personal` uses personal state schema 10 and reads earlier personal schemas. Existing topic, six-prompt progress, navigation position, custom-field modes, and saved custom text remain. Saved `English (US)` becomes `English`, emitted as `ENGLISH`; unknown language values remain unchanged. Unsupported saved thinking-effort, base-style, and layout values remain exact, show no selected radio, and block copying or marking Prompt #35 until a supported value is chosen. Other prompts and navigation remain available. Retired settings such as Appearance, Pets, legacy Higher Intelligence, Suggested prompts, and Canvas, as well as unfamiliar keys, are retained in saved state but omitted from the current form and Prompt #35. Legacy memory fields are retained; if `enable_memory` is absent, any legacy memory value of `ON` migrates the current setting to `ON`, while an explicit `enable_memory` value takes precedence. Except for the model and effort rules above, missing current fields retain their defined presets; the program does not treat those presets as universal product defaults. Invalid state stops startup without replacing the file. Reset progress retains settings; Hard reset intentionally restores personal defaults.
+Version `0.14.0-personal` uses personal state schema 11 and reads earlier personal schemas. Missing `notes_mode` and `notes_text` default to `NONE` and empty text. Existing topic, six-prompt progress, navigation position, custom-field modes, and saved custom text remain. Saved `English (US)` becomes `English`, emitted as `ENGLISH`; unknown language values remain unchanged. Unsupported saved thinking-effort, base-style, and layout values remain exact, show no selected radio, and block copying or marking Prompt #35 until a supported value is chosen. Other prompts and navigation remain available. Retired settings such as Appearance, Pets, legacy Higher Intelligence, Suggested prompts, and Canvas, as well as unfamiliar keys, are retained in saved state but omitted from the current form and Prompt #35. Legacy memory fields are retained; if `enable_memory` is absent, any legacy memory value of `ON` migrates the current setting to `ON`, while an explicit `enable_memory` value takes precedence. Except for the model and effort rules above, missing current fields retain their defined presets; the program does not treat those presets as universal product defaults. Invalid state stops startup without replacing the file. Reset progress retains settings; Hard reset intentionally restores personal defaults.
 
 ## Archival Classification
 

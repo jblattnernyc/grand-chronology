@@ -6,6 +6,14 @@ The format follows the established Grand Chronology Runner changelog structure. 
 
 ## [Unreleased]
 
+## [0.14.0-personal] - 2027-01-01
+
+John Blattner tested and accepted the final source after visual and functional review. The private application remains unpackaged. All 29 tests passed, including three GUI tests. Of 384 comparisons against the initial 0.14.0-personal source, 256 preserved the original output and 128 added exactly one blank line for populated Custom notes.
+
+- Added the Runner 4.1.0 NOTES editor after CONNECTOR SEARCH. The fixed draft declaration remains first in every Prompt #35. Following the January 1 spacing review, exactly one blank line separates the declaration from populated Custom text within the same field. None and blank Custom preserve the previous output.
+- Added private schema 11 with retained Notes mode and text. Hard reset restores None and clears the editor. Multiline editors now track changes including paste without waiting for a key release.
+- Added tests for exact prompt formatting, migration, copy-time timestamps, persistence, reset behavior and interface compatibility. The six-prompt profile and operational restrictions remain unchanged.
+
 ## [0.13.0-personal] - 2026-12-19
 
 John Blattner confirmed satisfactory operation and formally accepted this release on December 19, 2026, at the close of Phase 3B.1.

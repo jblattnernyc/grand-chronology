@@ -16,13 +16,17 @@ Grand Chronology Draft Runner is an owner-authorized, private, nonofficial Pytho
 
 ## Non-Negotiable Boundaries
 
-1. Preserve the six selected prompt identifiers, wording, relative order, fixed draft Notes field, and draft-only classification.
+1. Preserve the six selected prompt identifiers, wording, relative order, fixed draft declaration, and draft-only classification.
 2. Preserve the separate state file `~/.grand_chronology_draft_runner_state.json` and refuse use of `~/.grand_chronology_state.json`.
 3. Do not submit prompts, control ChatGPT or a browser, access ChatGPT Library, account data, files, or external services, export conversations, update spreadsheets, rebuild the SQLite index, or run the Verifier.
 4. Do not write to, modify, rename, move, or delete archived transcripts under `GC TEXT FILES`.
 5. Do not modify or replace the official `gc_runner.py`; the Draft Runner remains self-contained and independently maintained.
-6. Preserve Runner v3 timestamp behavior: generate all four fields from one clock reading on each Prompt #35 copy; retain only a placeholder in previews and never save generated timestamps as reusable state. Preserve the fixed draft Notes before the timestamp line.
+6. Preserve Runner v3 timestamp behavior: generate all four fields from one clock reading on each Prompt #35 copy; retain only a placeholder in previews and never save generated timestamps as reusable state. Keep one NOTES heading and the fixed declaration before the automatic timestamp. Separate populated Custom text from the declaration with exactly one blank line. Preserve internal paragraphs. None or blank Custom must leave the original output intact. Match Runner 4.1.0 placement, retention and Hard reset behavior using private state only.
 7. Do not package, sign, build, or distribute the Draft Runner unless a later owner authorization establishes a separate packaging workflow.
+
+## Accepted Notes behavior · January 1, 2027
+
+John Blattner accepted Draft Runner 0.14.0-personal from source after visual and functional review. Preserve the single blank line specified above, private schema 11 and the separate source-only maintenance process.
 
 ## Authorized Maintenance
 

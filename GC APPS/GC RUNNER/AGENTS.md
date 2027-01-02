@@ -31,6 +31,16 @@ Verifier compatibility is a technical interoperability requirement for Runner ou
 ## Read-Only Archive Policy
 The Runner generates and guides prompt workflows; it must not modify, overwrite, rename, move, or delete existing archived transcript files under `GC TEXT FILES`. Once a transcript has been archived, corrections must be handled through additive errata, annotations, revised sessions, index metadata, or supplementary documentation rather than by altering the preserved transcript record.
 
+## Accepted Notes behavior · January 1, 2027
+
+John Blattner accepted Runner 4.1.0 from source and after installation. Preserve the [canonical optional section](../../GC_GUIDELINES.md#optional-session-notes-in-prompt-35) and the following official Runner behavior.
+
+- Keep NOTES permanently below CONNECTOR SEARCH and above the numbering control. Match MORE ABOUT YOU in appearance, wrapping and None/Custom interaction.
+- Default to None. Retain disabled text in gray. Omit the entire section and its spacing for None and blank Custom input. Place one populated section immediately before the automatic timestamp. The four profile fields retain their existing NONE output.
+- Preserve text and mode for all five controls through navigation, completion, Reset progress, Start new run, ID changes and restart. Hard reset clears all five and selects None. Missing `notes_mode` defaults to `NONE`. Keep retired experimental keys inert.
+- Preserve general final-action checks without adding Notes-specific confirmation, ID binding or content validation. Verify omission, multiline output, saved state, reset behavior and Verifier compatibility when changing this behavior.
+- Both Runners have the editor. Private Draft Runner 0.14.0-personal keeps separate state and always emits its declaration. Exactly one blank line separates it from populated Custom text within the same field. Preserve existing records without retrofitting notes or transferring them automatically to workbook entries.
+
 ## Allowed Work
 1. UI/UX improvements that do not alter canonical protocol semantics.
 2. Reliability, accessibility, and quality-of-life improvements.

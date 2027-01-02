@@ -372,6 +372,30 @@ SESSION PROFILE: LOCAL_OLLAMA
 
 Existing preserved local Ollama transcripts created before the profile field was adopted may remain recognizable through their unambiguous local Ollama runtime metadata. A ChatGPT `CONVERSATION ID` does not apply to a Local Ollama session. The title exception and Conversation ID inapplicability do not waive the other required identity and timestamp metadata. Historical Local Ollama records retain their actual assistant and developer identities; the fixed ChatGPT/OpenAI identities apply to the active ChatGPT Runner form.
 
+### Optional session notes in Prompt #35
+
+The optional information position may contain one `NOTES:` section after Additional ChatGPT Settings and immediately before the terminal timestamp. Omit the section entirely when unused. It is session metadata, separate from the 21 settings. The ordinary example below remains valid without it.
+
+Use concise factual context known before submission, such as the reason for an intentional repeat. The first line begins with `NOTES: ` followed by substantive text. Additional paragraphs may follow. Preserve capitalization and paragraph breaks. Leave one blank line before and after the section. Avoid duplicate metadata, role headings, timestamp fragments and additional requests. Leave the required identity, settings, timestamp, archival marker and summary request intact.
+
+The model receives this text and may address it in the summary. Keep private reminders, undisclosed evaluation criteria and subsequent corrections outside the message. A note cannot resolve uncertain attribution, supply a missing required field, change a session’s classification or establish an archival exception. Preserve historical notes, source lists and experimental fields as recorded. Workbook notes and later editorial annotations remain separate.
+
+The [Runner 4.1.0 user guide](<GC APPS/GC RUNNER/USER_GUIDE.md#optional-session-notes>) describes the permanent NOTES editor following CONNECTOR SEARCH. Select None to omit the section while retaining the text. Custom with empty or whitespace-only text also omits the section, including its spacing. Populated Custom text supplies the note body. The four personal fields retain their existing `NONE` convention.
+
+The five None/Custom selections and their text persist through completion, Reset progress, Start new run, changes of conversation ID and restart. Hard reset clears them and selects None. Review retained notes before every submission. The operator remains responsible for checking the exact ID and avoiding misleading content. There is no separate Notes confirmation or content validation. The automatic timestamp, official prompt sequence, private Draft Runner declaration and historical merger dispositions remain unchanged.
+
+**Illustrative excerpt with Notes.** In an authorized comparison, the end of the Runner preview could read
+
+```text
+CONNECTOR SEARCH: OFF
+
+NOTES: This conversation intentionally repeats an earlier session to compare responses under different reasoning configurations.
+
+(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)
+```
+
+Copy replaces the preview placeholder with the complete terminal line. The example below illustrates the ordinary case with Notes omitted.
+
 ### Example Template: Big Bang
 
 1. What is the Big Bang?
@@ -482,7 +506,7 @@ Beginning December 19, 2026, the source forms and Prompt #35 use `AUTOMATIC HIGH
 
 Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Record actual session settings. Owner-selected application presets are not universal ChatGPT defaults and do not establish the settings of a particular session. Presets apply only to fresh state, missing fields and deliberate Hard reset; existing supported selections remain unchanged, and screenshot custom instructions and profile text are not imported as defaults.
 
-Runner 4.0.0 and Draft Runner 0.13.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response. GPT-6.2 Sol is always selected alongside the fixed ChatGPT and OpenAI controls. Both ASSISTANT and MODEL in Prompt #35 always identify GPT-6.2 Sol. A previous `assistant_model` string remains inactive saved data. It cannot change the radio button, display a model warning or block Copy or Mark asked. This does not establish which model an earlier conversation used. Before finalizing an unfinished session, verify that the actual selection matches the fixed identity. Stop if it differs or cannot be confirmed.
+Runner 4.1.0 and Draft Runner 0.14.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response. GPT-6.2 Sol is always selected alongside the fixed ChatGPT and OpenAI controls. Both ASSISTANT and MODEL in Prompt #35 always identify GPT-6.2 Sol. A previous `assistant_model` string remains inactive saved data. It cannot change the radio button, display a model warning or block Copy or Mark asked. This does not establish which model an earlier conversation used. Before finalizing an unfinished session, verify that the actual selection matches the fixed identity. Stop if it differs or cannot be confirmed.
 
 Supported efforts, progress, Custom Instructions and other settings survive reload. A settings-only file with no effort uses Extra High. A started session with no recorded effort opens with no effort selected. Missing or unsupported efforts require a valid choice before final Copy or Mark asked. Reset progress retains settings. Space search uses its own saved key, `adv_space_search`, preset to Off independently of the historical `adv_library_search` value. Visual answers retains the `layout_visuals` key and its saved selection. Archived records retain their original labels.
 
@@ -490,7 +514,7 @@ The revised order and `LAYOUT AND VISUALS` field apply prospectively to Runner 3
 
 Preserve supported selections, unsupported values and inactive compatibility data under the existing [Runner saved-state rules](<GC APPS/GC RUNNER/README.md#saved-state-compatibility>) and [Draft Runner state rules](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md#state>). Reset progress retains settings; Hard reset deliberately clears retained state and restores defaults. Unsupported thinking-effort, tone and layout values require an explicit supported choice before copying or completing Prompt #35; the model is fixed independently of saved history. Exact migration rules, option catalogs, presets and interface conventions remain documented with the applications.
 
-The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a local-runtime workflow to Runner. Neither application reads or changes ChatGPT settings or accesses an external service. Draft Runner retains its six-prompt profile, fixed Notes and separate state path. The dated September 8 semantic contract remains historical; its successor requires separate authorization.
+The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a local-runtime workflow to Runner. Neither application reads or changes ChatGPT settings or accesses an external service. Draft Runner retains its six-prompt profile, fixed draft declaration and separate state path. The dated September 8 semantic contract remains historical; its successor requires separate authorization.
 
 John Blattner accepted formal closeout of GPT-6 and activated GPT-6.2 as the routine-workflow generation effective November 29, 2026. The final GPT-6 cohort contains 44 preserved sessions with none pending. At activation, `GC TEXT FILES/GC GPT-6.2` contained twelve workbooks with 266 planned topics and zero filed sessions. GPT-6 previously became active on October 8, 2026, with eleven transitioned workbooks. GPT-5.6 remains closed. Session creation, export, placement, workbook and SQLite operations, Git operations, and archival accession retain their separate authorization requirements. The releases accepted on November 29, 2026, were installed Runner 3.4.0 and private source-only Draft Runner 0.11.0-personal. [November 29 compatibility closeout](<GC ARCHIVE/GC 2026/GC GPT-6.2 COMPATIBILITY REVIEW - 2026-11-29/CLOSEOUT.md>)
 
@@ -775,7 +799,9 @@ A source-code-heavy snapshot of this guidelines file is archived for historical 
 
 ### Runner and Verifier release versioning
 
-**Accepted releases · December 19, 2026.** John Blattner accepted Runner `4.0.0` and Verifier `3.0.2` after installation and verification in `/Applications` on the project Mac. These are the baselines for the next independent release decisions. John also accepted private Draft Runner `0.13.0-personal`, which remains source-only under its separate versioning convention.
+**Current release baselines · January 1, 2027.** John Blattner accepted the source interface and subsequently tested and accepted the installed Grand Chronology Runner `4.1.0` in `/Applications`. It supersedes `4.0.0` and adds [optional session notes](#optional-session-notes-in-prompt-35). The Verifier baseline remains `3.0.2`. John Blattner also tested and accepted [Draft Runner `0.14.0-personal`](#grand-chronology-draft-runner) from source. It supersedes `0.13.0-personal` and remains private and unpackaged.
+
+**Release history · December 19, 2026.** John Blattner accepted Runner `4.0.0` and Verifier `3.0.2` after installation and verification in `/Applications` on the project Mac. John also accepted private Draft Runner `0.13.0-personal`, which remains source-only under its separate versioning convention.
 
 Effective December 4, 2026, John Blattner adopted independent `MAJOR.MINOR.PATCH` numbering for future releases of the official Runner and Verifier. The adoption baselines are Runner `3.5.0` and Verifier `3.0.1`. For each application, start from its last accepted version. Write each position as a nonnegative integer without leading zeros. Classify the entire release at the highest applicable level, increment that position by one, and reset each position to its right to zero.
 
@@ -826,6 +852,8 @@ python3 "GC APPS/GC RUNNER/gc_runner.py"
 ### Grand Chronology Draft Runner
 
 Private purpose: guide an intentionally abbreviated draft sequence containing canonical Prompts #1, #2, #14, #30, #31, and #35. It remains a personal, nonofficial tool, does not amend the canonical 35-prompt protocol, and produces only intentional drafts.
+
+**Draft notes · January 1, 2027.** Draft Runner `0.14.0-personal` uses the same NOTES controls and retention rules as [Runner 4.1.0](#optional-session-notes-in-prompt-35). The draft declaration is mandatory. None or blank Custom preserves the entire prior output. Separate the declaration from populated Custom text with exactly one blank line under the single `NOTES:` heading. Preserve internal paragraphs and one blank line before the automatic timestamp. Supplementary text cannot change the draft classification.
 
 Owner-designated active private source:
 

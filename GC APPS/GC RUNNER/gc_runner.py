@@ -18,7 +18,7 @@ import tkinter as tk
 from tkinter import ttk, messagebox
 
 APP_TITLE = "Grand Chronology Runner"
-APP_VERSION = "4.0.0"
+APP_VERSION = "4.1.0"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
@@ -209,6 +209,8 @@ class RunnerState:
     occupation_text: str = ""
     more_about_mode: str = "NONE"
     more_about_text: str = ""
+    notes_mode: str = "NONE"
+    notes_text: str = ""
     enable_memory: str = DEFAULT_TOGGLE
     reference_my_writing_style: str = DEFAULT_TOGGLE
     record_history: str = "OFF"
@@ -243,7 +245,7 @@ class RunnerState:
             expected = getattr(defaults, key)
             if type(value) is not type(expected):
                 raise ValueError(f"Invalid state field type: {key}; the file was not changed.")
-        for key in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode"):
+        for key in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode", "notes_mode"):
             if values.get(key, "NONE") not in {"NONE", "CUSTOM"}:
                 raise ValueError(f"Unrecognized inclusion mode: {key}; the file was not changed.")
         if "asked" in values and (len(values["asked"]) != 35 or
@@ -474,7 +476,13 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
               *observed_setting_lines("PERSONALIZED SUGGESTIONS", state.personalized_suggestions),
               f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
               *[f"{label}: {format_setting(getattr(state, key), TOGGLE_OPTIONS)}" for key, label in SEARCH_VOICE_FIELDS],
-              "", timestamp_line]
+              ""]
+    # Notes is optional. The four profile fields still emit NONE when unused.
+    notes = state.notes_text.strip() if state.notes_mode == "CUSTOM" else ""
+    if notes:
+        lines += format_multiline_field("NOTES", notes)
+        lines.append("")
+    lines.append(timestamp_line)
 
     return "\n".join(lines)
 
@@ -808,6 +816,12 @@ class App(tk.Tk):
             self._radio_group(self.left, r, label, var, TOGGLE_OPTIONS, per_row=2)
             r += 1
 
+        self.notes_mode_var = tk.StringVar(value=self.state_data.notes_mode)
+        self.notes_text = self._radio_with_text(
+            self.left, r, "NOTES", self.notes_mode_var, self.state_data.notes_text,
+        )
+        r += 1
+
         self.include_num_var = tk.BooleanVar(value=self.state_data.include_numbering)
         cb = ttk.Checkbutton(self.left, text="Include numbering when copying (1–34)",
                              variable=self.include_num_var, command=self.on_include_toggle)
@@ -844,6 +858,7 @@ class App(tk.Tk):
         self.nickname_mode_var.trace_add("write", lambda *_: self._on_nickname_mode())
         self.occupation_mode_var.trace_add("write", lambda *_: self._on_occupation_mode())
         self.more_about_mode_var.trace_add("write", lambda *_: self._on_more_about_mode())
+        self.notes_mode_var.trace_add("write", lambda *_: self._on_notes_mode())
         self.nickname_text_var.trace_add("write", lambda *_: self.on_details_changed())
         self.occupation_text_var.trace_add("write", lambda *_: self.on_details_changed())
         self.enable_memory_var.trace_add("write", lambda *_: self.on_details_changed())
@@ -856,6 +871,7 @@ class App(tk.Tk):
         self._on_nickname_mode()
         self._on_occupation_mode()
         self._on_more_about_mode()
+        self._on_notes_mode()
 
     def _explanatory_note(self, row, text, *, pady=(2, 6)) -> ttk.Label:
         note = ttk.Label(self.left, text=text, foreground="#64748b", wraplength=360, justify="left")
@@ -958,10 +974,17 @@ class App(tk.Tk):
         text.grid(row=1, column=0, columnspan=4, sticky="ew", padx=(14, 0), pady=(3, 5))
         if text_value:
             text.insert("1.0", text_value)
-        text.bind("<KeyRelease>", lambda _e: self.on_details_changed())
+        # Menu paste and cut must refresh the preview even without a key release.
+        text.edit_modified(False)
+        text.bind("<<Modified>>", self._multiline_changed)
         text.bind("<FocusOut>", lambda _e: self.on_details_changed())
         frame.columnconfigure(3, weight=1)
         return text
+
+    def _multiline_changed(self, event) -> None:
+        if event.widget.edit_modified():
+            event.widget.edit_modified(False)
+            self.on_details_changed()
 
     def _set_entry_state(self, entry: ttk.Entry, enabled: bool) -> None:
         entry.configure(state="normal" if enabled else "disabled")
@@ -1008,6 +1031,11 @@ class App(tk.Tk):
     def _on_occupation_mode(self) -> None:
         enabled = self.occupation_mode_var.get() == "CUSTOM"
         self._set_entry_state(self.occupation_entry, enabled)
+        if self._ui_ready:
+            self.on_details_changed()
+
+    def _on_notes_mode(self) -> None:
+        self._set_text_state(self.notes_text, self.notes_mode_var.get() == "CUSTOM")
         if self._ui_ready:
             self.on_details_changed()
 
@@ -1195,6 +1223,8 @@ class App(tk.Tk):
         s.occupation_text = self.occupation_text_var.get()
         s.more_about_mode = self.more_about_mode_var.get()
         s.more_about_text = self.more_about_text.get("1.0", "end-1c")
+        s.notes_mode = self.notes_mode_var.get()
+        s.notes_text = self.notes_text.get("1.0", "end-1c")
         s.enable_memory = self.enable_memory_var.get()
         s.reference_my_writing_style = self.reference_my_writing_style_var.get()
         s.record_history = self.record_history_var.get()
@@ -1302,6 +1332,7 @@ class App(tk.Tk):
             self.occupation_mode_var.set(s.occupation_mode)
             self.occupation_text_var.set(s.occupation_text)
             self.more_about_mode_var.set(s.more_about_mode)
+            self.notes_mode_var.set(s.notes_mode)
             self.enable_memory_var.set(s.enable_memory)
             self.reference_my_writing_style_var.set(s.reference_my_writing_style)
             self.record_history_var.set(s.record_history)
@@ -1312,15 +1343,18 @@ class App(tk.Tk):
             for widget, value in (
                 (self.custom_instr_text, s.custom_instructions_text),
                 (self.more_about_text, s.more_about_text),
+                (self.notes_text, s.notes_text),
             ):
                 widget.configure(state="normal")
                 widget.delete("1.0", "end")
                 if value:
                     widget.insert("1.0", value)
+                widget.edit_modified(False)
             self._on_custom_instr_mode()
             self._on_nickname_mode()
             self._on_occupation_mode()
             self._on_more_about_mode()
+            self._on_notes_mode()
             self._update_conversation_id_status()
         finally:
             self._ui_ready = prior_ready

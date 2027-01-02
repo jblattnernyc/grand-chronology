@@ -68,6 +68,8 @@ class RunnerTimestampTests(unittest.TestCase):
 
     def test_copy_refreshes_without_mutating_preview_or_saved_state(self):
         state = draft.RunnerState(observed_higher_intelligence="ON", personalized_suggestions="OFF", current_index=draft.LAST_INDEX, conversation_id=SYNTHETIC_CONVERSATION_ID)
+        state.notes_mode = "CUSTOM"
+        state.notes_text = "First paragraph.\n\nSecond paragraph."
         copied = []
         fake = SimpleNamespace(state_data=state, prompts_cache=draft.build_prompts(state),
                                clipboard_clear=lambda: None, clipboard_append=copied.append,
@@ -83,6 +85,7 @@ class RunnerTimestampTests(unittest.TestCase):
         self.assertNotEqual(copied[0], copied[1])
         self.assertEqual(copied[1], copied[2])  # Fresh readings in one second legitimately agree.
         for text, instant in zip(copied, instants):
+            self.assertIn(draft.DRAFT_NOTES + "\n\n" + state.notes_text + "\n\nTIMESTAMP:", text)
             self.assertEqual(text, draft.build_q35_block(state, timestamp_line=self.line_at(instant)))
         self.assertEqual(fake.prompts_cache, cache)
         self.assertEqual(draft.asdict(state), original)
@@ -194,7 +197,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                         "icon_color", "future_key", "memory_saved", "custom_instructions_text"):
                 self.assertEqual(saved[key], legacy[key])
             self.assertEqual(saved["language"], "English")
-            self.assertEqual(saved["schema_version"], 10)
+            self.assertEqual(saved["schema_version"], 11)
             self.assertEqual(saved["assistant_model"], "Unlisted model")
             self.assertEqual(saved["intelligence_level"], "Custom effort")
 
@@ -213,7 +216,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     }
                     path.write_text(json.dumps(payload))
                     loaded = draft.RunnerState.load(path)
-                    self.assertEqual(loaded.schema_version, 10)
+                    self.assertEqual(loaded.schema_version, 11)
                     self.assertEqual(loaded.language, "English")
                     self.assertEqual(loaded.enable_memory, "ON")
                     self.assertEqual(loaded.reference_my_writing_style, "OFF")
@@ -222,7 +225,7 @@ class DraftSettingsMigrationTests(unittest.TestCase):
                     loaded.save(path)
                     saved = json.loads(path.read_text())
                     self.assertEqual(saved["memory_browser"], "ON")
-                    self.assertEqual(saved["schema_version"], 10)
+                    self.assertEqual(saved["schema_version"], 11)
             payload["enable_memory"] = "OFF"
             path.write_text(json.dumps(payload))
             self.assertEqual(draft.RunnerState.load(path).enable_memory, "OFF")
@@ -507,8 +510,114 @@ class GPT6ActivationTests(unittest.TestCase):
             self.assertFalse(state.asked[draft.LAST_INDEX])
             self.assertEqual(getattr(state, key), value)
 
+
+class DraftNotesTests(unittest.TestCase):
+    def test_declaration_and_optional_paragraphs(self):
+        state = draft.RunnerState()
+        baseline = draft.build_prompts(state)
+        self.assertEqual([p.canonical_id for p in baseline], [1, 2, 14, 30, 31, 35])
+        declaration = ("NOTES: This intentional Grand Chronology draft uses canonical Prompts #1, #2, "
+                       "#14, #30, #31, and #35; it is not an official 35-prompt session.")
+        self.assertTrue(baseline[-1].text.endswith(declaration + "\n\n" + draft.TIMESTAMP_PLACEHOLDER))
+        body = "Résumé — α\nContinuation\n\n  Indented paragraph."
+        for mode, value in (("NONE", body), ("CUSTOM", ""), ("CUSTOM", " \t\n")):
+            state.notes_mode, state.notes_text = mode, value
+            self.assertEqual(draft.build_prompts(state), baseline)
+        state.notes_text = "\n " + body + "\n\n"
+        prompts = draft.build_prompts(state)
+        self.assertEqual(prompts[:-1], baseline[:-1])
+        self.assertEqual(prompts[-1].text.count("NOTES:"), 1)
+        self.assertEqual(prompts[-1].text, baseline[-1].text.replace(declaration, declaration + "\n\n" + body))
+
+    def test_one_blank_line_around_experiment_notes(self):
+        body = "EXPERIMENT: Trial A.\n\nEXPERIMENT DESCRIPTION: First line.\nSecond line."
+        for padding in ("", "  ", "\n\n", "\r\n \t\r\n"):
+            with self.subTest(padding=padding):
+                state = draft.RunnerState(notes_mode="CUSTOM", notes_text=padding + body + padding)
+                block = draft.build_q35_block(state)
+                self.assertEqual(block.count("NOTES:"), 1)
+                expected = f"NOTES: {draft.DRAFT_NOTES}\n\n{body}\n\n{draft.TIMESTAMP_PLACEHOLDER}"
+                self.assertTrue(block.endswith(expected))
+                self.assertEqual(state.notes_text, padding + body + padding)
+
+    def test_upgrade_and_private_round_trip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.json"
+            path.write_text(json.dumps({"schema_version": 10, "future": 17}))
+            state = draft.RunnerState.load(path)
+            self.assertEqual((state.notes_mode, state.notes_text), ("NONE", ""))
+            state.notes_text = "A\n\nB"
+            for mode in ("CUSTOM", "NONE"):
+                state.notes_mode = mode
+                state.save(path)
+                saved = json.loads(path.read_text())
+                self.assertEqual((saved["schema_version"], saved["future"]), (11, 17))
+                state = draft.RunnerState.load(path)
+                self.assertEqual((state.notes_mode, state.notes_text), (mode, "A\n\nB"))
+
+
 @unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in shared-interface parity check")
 class SharedInterfaceTests(unittest.TestCase):
+    def test_notes_edit_disable_reopen_and_reset(self):
+        body = "A\n\nB"
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "draft.json"
+            for phase in ("edit", "restore", "clear"):
+                app = draft.App(state_path=path)
+                errors = []
+                app.report_callback_exception = lambda *error: errors.append(error)
+                try:
+                    app.update()
+                    buttons = {str(w.cget("text")): w for w in app.notes_text.master.winfo_children()
+                               if isinstance(w, draft.ttk.Radiobutton)}
+                    self.assertEqual(set(buttons), {"None", "Custom"})
+                    if phase == "edit":
+                        app.jump_to(draft.LAST_INDEX)
+                        buttons["Custom"].invoke()
+                        app.update()
+                        self.assertEqual(str(app.notes_text["state"]), "normal")
+                        app.notes_text.insert("1.0", body)
+                        app.update()
+                        self.assertIn(draft.DRAFT_NOTES + "\n\n" + body, app.content_text.get("1.0", "end-1c"))
+                        buttons["None"].invoke()
+                    elif phase == "restore":
+                        self.assertTrue(buttons["None"].instate(["selected"]))
+                        self.assertEqual(app.notes_text.get("1.0", "end-1c"), body)
+                        buttons["Custom"].invoke()
+                        app.vars["conversation_id"].set(SYNTHETIC_CONVERSATION_ID)
+                        app.update()
+                        app.jump_to(0)
+                        for _ in range(draft.PROMPT_COUNT):
+                            app.mark_asked_next()
+                        self.assertTrue(all(app.state_data.asked))
+                        self.assertEqual(draft.RunnerState.load(path).notes_text, body)
+                        for action in (app.reset_progress, app.start_new_run_keep_details):
+                            action()
+                            self.assertIn(draft.DRAFT_NOTES + "\n\n" + body, app.prompts_cache[-1].text)
+                    else:
+                        self.assertTrue(buttons["Custom"].instate(["selected"]))
+                        self.assertIn(body, app.prompts_cache[-1].text)
+                        app.hard_reset()
+                    app.update()
+                    if phase != "restore":
+                        self.assertEqual(str(app.notes_text["state"]), "disabled")
+                        self.assertEqual(app.notes_text["foreground"], app.more_about_text["foreground"])
+                        self.assertNotIn(body, app.prompts_cache[-1].text)
+                        self.assertIn(draft.DRAFT_NOTES, app.prompts_cache[-1].text)
+                    if phase == "edit":
+                        saved = draft.tk.BooleanVar(app, False)
+                        app.after(550, saved.set, True)
+                        app.wait_variable(saved)
+                        self.assertEqual(draft.RunnerState.load(path).notes_mode, "NONE")
+                    self.assertFalse(errors, errors)
+                finally:
+                    app._cancel_scheduled_save()
+                    for timer in app.tk.splitlist(app.tk.call("after", "info")):
+                        app.after_cancel(timer)
+                    app.destroy()
+            saved = draft.RunnerState.load(path)
+            self.assertEqual((saved.notes_mode, saved.notes_text), ("NONE", ""))
+
     def test_legacy_model_does_not_create_a_warning_or_unchecked_radio(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "draft.json"
@@ -586,7 +695,16 @@ class SharedInterfaceTests(unittest.TestCase):
                         for button in navigation:
                             self.assertLessEqual(button.winfo_rooty() + button.winfo_height(),
                                                  app.winfo_rooty() + app.winfo_height())
-                        records.append((radios, str(app.content_text.cget("font")),
+                        editor = app.notes_text
+                        # Draft has an extra profile notice at the top of the form.
+                        numbering = next(w for w in app.left.winfo_children()
+                                         if isinstance(w, draft.ttk.Checkbutton)
+                                         and str(w["text"]).startswith("Include numbering"))
+                        self.assertEqual(editor.master.grid_info()["row"] + 1, numbering.grid_info()["row"])
+                        appearance = (editor.winfo_x(), editor.winfo_width(), editor.winfo_height(),
+                                      tuple(str(editor[key]) for key in
+                                            ("foreground", "background", "state", "font", "wrap", "height")))
+                        records.append((radios, appearance, str(app.content_text.cget("font")),
                                         [(str(n.cget("text")), n.winfo_width()) for n in notes],
                                         [(str(b.cget("text")), b.winfo_x(), b.winfo_width()) for b in navigation]))
                     self.assertFalse(callback_errors, callback_errors)

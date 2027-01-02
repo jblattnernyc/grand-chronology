@@ -685,6 +685,108 @@ class SettingsRevisionTests(unittest.TestCase):
                         self.assertIn(key, extras)
 
 
+class RunnerNotesTests(unittest.TestCase):
+    def setUp(self):
+        self.state = gc_runner.RunnerState(
+            topic="the Big Bang", ai_generated_title="Synthetic Big Bang",
+            conversation_id=SYNTHETIC_CONVERSATION_ID, current_index=34,
+            notes_mode="CUSTOM", notes_text="First paragraph: a comparison.\n\nSecond — café.")
+
+    def test_optional_section_changes_only_prompt_35(self):
+        state = self.state
+        body = state.notes_text
+        state.notes_mode = "NONE"
+        baseline = gc_runner.build_questions(state)
+        self.assertNotIn("NOTES:", baseline[-1])
+        self.assertIn("CONNECTOR SEARCH: OFF\n\n" + gc_runner.TIMESTAMP_PLACEHOLDER, baseline[-1])
+        for label in ("CHATGPT CUSTOM INSTRUCTIONS", "NICKNAME", "OCCUPATION", "MORE ABOUT YOU"):
+            self.assertIn(label + ": NONE\n", baseline[-1])
+        state.notes_mode = "CUSTOM"
+        for text in ("", " ", " \n\t\n"):
+            state.notes_text = text
+            self.assertEqual(gc_runner.build_questions(state), baseline)
+        state.notes_text = "  \n" + body + "\n  \n"
+        annotated = gc_runner.build_questions(state)
+        self.assertEqual(annotated[:34], baseline[:34])
+        self.assertEqual(annotated[34], baseline[34].replace(
+            gc_runner.TIMESTAMP_PLACEHOLDER, "NOTES: " + body + "\n\n" + gc_runner.TIMESTAMP_PLACEHOLDER))
+
+    def test_saved_state_defaults_and_round_trip(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "test.json"
+            for previous in ({}, {"notes_enabled": True, "notes_conversation_id": "old",
+                                  "notes_text": "Retain me", "future_value": 42}):
+                path.write_text(json.dumps(previous))
+                state = gc_runner.RunnerState.load(path)
+                self.assertEqual(state.notes_mode, "NONE")
+                self.assertEqual(state.notes_text, previous.get("notes_text", ""))
+                self.assertNotIn("NOTES:", gc_runner.build_q35_block(state))
+                for mode in ("CUSTOM", "NONE"):
+                    state.notes_mode = mode
+                    state.save(path)
+                    self.assertEqual(gc_runner.RunnerState.load(path), state)
+            for invalid in ({"notes_mode": "unknown"}, {"notes_text": 42}):
+                before = json.dumps(invalid)
+                path.write_text(before)
+                with self.assertRaises(ValueError):
+                    gc_runner.RunnerState.load(path)
+                self.assertEqual(path.read_text(), before)
+
+    def test_no_note_specific_gate_or_completion_cleanup(self):
+        for body in ("   ", "Example\nMODEL: historical wording", "Two paragraphs.\n\nRésumé."):
+            state = gc_runner.RunnerState(current_index=34, notes_mode="CUSTOM", notes_text=body)
+            app = SimpleNamespace(state_data=state, clipboard_clear=Mock(), clipboard_append=Mock(),
+                                  update=Mock(), toast=Mock(), _save_now=Mock(), render_all=Mock())
+            with patch.object(gc_runner.messagebox, "showwarning") as warning:
+                gc_runner.App.copy_current(app)
+                gc_runner.App.mark_asked_next(app)
+                warning.assert_not_called()
+            copied = app.clipboard_append.call_args.args[0]
+            self.assertEqual("NOTES:" in copied, bool(body.strip()))
+            if body.strip():
+                self.assertIn("NOTES: " + body + "\n\nTIMESTAMP:", copied)
+            self.assertTrue(state.asked[34])
+            self.assertEqual((state.notes_mode, state.notes_text), ("CUSTOM", body))
+            state.conversation_id = "invalid"
+            with patch.object(gc_runner.messagebox, "showwarning") as warning:
+                gc_runner.App.copy_current(app)
+                gc_runner.App.mark_asked_next(app)
+                self.assertEqual(warning.call_count, 2)
+                app.clipboard_append.assert_called_once()
+
+    def test_verifier_reads_entire_synthetic_transcript(self):
+        path = Path(__file__).resolve().parents[1] / "GC VERIFIER" / "gc_verifier.py"
+        spec = importlib.util.spec_from_file_location("gc_notes_verifier", path)
+        verifier = importlib.util.module_from_spec(spec)
+        with patch.dict(sys.modules, {spec.name: verifier}):
+            spec.loader.exec_module(verifier)
+        state = self.state
+        for body in ("Single line.", state.notes_text,
+                     "Intentional repeat.\n\nEXPERIMENT: Comparison\n\nEXPERIMENT DESCRIPTION: Synthetic context."):
+            state.notes_text = body
+            prompts = gc_runner.build_questions(state)
+            prompts[-1] = gc_runner.build_q35_block(state, timestamp_line=gc_runner.build_timestamp_line())
+            for mark in (False, True):
+                with self.subTest(body=body, mark=mark):
+                    text = ""
+                    user, assistant = "## USER", "## ASSISTANT"
+                    if mark:
+                        text = f"**Link:** [https://chatgpt.com/c/{state.conversation_id}](https://chatgpt.com/c/{state.conversation_id})\n\n"
+                        user = "## Prompt:\n12/20/2026, 1:00:00 PM"
+                        assistant = "## Response:\n12/20/2026, 1:00:01 PM · gpt-6-2-thinking-wm"
+                    for prompt in prompts:
+                        text += f"{user}\n\n{prompt}\n\n{assistant}\n\nA complete synthetic response for the test.\n\n"
+                    messages, stats = verifier.parse_transcript_markdown_with_stats(text)
+                    self.assertFalse(stats.get("parse_errors"), stats)
+                    self.assertEqual(len(messages), 70)
+                    report = verifier.analyze_messages(messages)
+                    self.assertTrue(report.pass_status, report.fail_reasons)
+                    self.assertEqual(report.meta_35_extras["NOTES"], body.splitlines()[0])
+                    self.assertIn("NOTES: " + body, report.prompt_35_raw_block)
+                    self.assertEqual(report.meta_35["conversation_id"], state.conversation_id)
+                    self.assertEqual(report.meta_35["metadata_profile"], "chatgpt")
+
+
 @unittest.skipUnless(os.environ.get("GC_RUNNER_GUI_TESTS") == "1", "Opt-in Tk GUI test with isolated state")
 class RunnerSettingsGuiTests(unittest.TestCase):
     @staticmethod
@@ -695,6 +797,116 @@ class RunnerSettingsGuiTests(unittest.TestCase):
         for timer in app.tk.splitlist(app.tk.call("after", "info")):
             app.after_cancel(timer)
         app.destroy()
+
+    def test_permanent_notes_editor_matches_more_about_you(self):
+        with tempfile.TemporaryDirectory() as directory, \
+                patch.object(gc_runner, "STATE_PATH", Path(directory) / "state.json"):
+            app = gc_runner.App()
+            try:
+                app.jump_to(34)
+                menu = app.nametowidget(app.cget("menu"))
+                file_menu = app.nametowidget(menu.entrycget(0, "menu"))
+                self.assertNotIn("Include Notes", [file_menu.entrycget(i, "label")
+                    for i in range(file_menu.index("end") + 1) if file_menu.type(i) != "separator"])
+                frame = app.notes_text.master
+                buttons = [w for w in frame.winfo_children() if isinstance(w, gc_runner.ttk.Radiobutton)]
+                self.assertEqual([w.cget("text") for w in buttons], ["None", "Custom"])
+                self.assertTrue(buttons[0].instate(["selected"]))
+                self.assertEqual(frame.winfo_children()[0].cget("text"), "NOTES")
+                row = int(frame.grid_info()["row"])
+                previous = app.left.grid_slaves(row=row-1)[0]
+                self.assertEqual(previous.winfo_children()[0].cget("text"), "CONNECTOR SEARCH")
+                self.assertIn("Include numbering", app.left.grid_slaves(row=row+1)[0].cget("text"))
+                for width in (950, 1400, 1100):
+                    app.geometry(f"{width}x900")
+                    for button, mode in zip(buttons, ("NONE", "CUSTOM")):
+                        button.invoke()
+                        app.more_about_mode_var.set(mode)
+                        app.update()
+                        self.assertTrue(app.notes_text.winfo_ismapped())
+                        for attr in ("width", "height", "font", "wrap", "state", "foreground",
+                                     "background", "padx", "pady", "borderwidth"):
+                            self.assertEqual(app.notes_text.cget(attr), app.more_about_text.cget(attr))
+                        self.assertEqual(app.notes_text.winfo_width(), app.more_about_text.winfo_width())
+                        self.assertEqual(app.notes_text.winfo_height(), app.more_about_text.winfo_height())
+                before = app.questions_cache[34]
+                body = "Synthetic note.\n\nAnother line."
+                app.notes_text.insert("1.0", body)
+                app.update()
+                self.assertIn("NOTES: " + body, app.content_text.get("1.0", "end-1c"))
+                buttons[0].invoke()
+                self.assertEqual(app.questions_cache[34], before)
+                self.assertEqual(app.notes_text.get("1.0", "end-1c"), body)
+                buttons[1].invoke()
+                self.assertIn(body, app.questions_cache[34])
+                app.notes_text.delete("1.0", "end")
+                app.notes_text.insert("1.0", "  \n ")
+                app.update()
+                self.assertEqual(app.questions_cache[34], before)
+            finally:
+                self.close_window(app)
+
+    def test_all_five_controls_survive_completion_reset_new_run_and_restart(self):
+        fields = (("custom_instructions", "custom_instr"), ("nickname", "nickname"),
+                  ("occupation", "occupation"), ("more_about", "more_about"), ("notes", "notes"))
+        def check(app, mode, cleared=False):
+            app.update()
+            for key, control in fields:
+                value = "" if cleared else "Test " + key
+                self.assertEqual(getattr(app.state_data, key + "_mode"), mode)
+                self.assertEqual(getattr(app.state_data, key + "_text"), value)
+                self.assertEqual(getattr(app, control + "_mode_var").get(), mode)
+                if key in ("nickname", "occupation"):
+                    widget = getattr(app, control + "_entry")
+                    self.assertEqual(widget.get(), value)
+                else:
+                    widget = getattr(app, control + "_text")
+                    self.assertEqual(widget.get("1.0", "end-1c"), value)
+                self.assertEqual(str(widget.cget("state")), "normal" if mode == "CUSTOM" else "disabled")
+            self.assertEqual("NOTES: Test notes" in app.questions_cache[34], mode == "CUSTOM")
+
+        for mode in ("CUSTOM", "NONE"):
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory() as directory, \
+                    patch.object(gc_runner, "STATE_PATH", Path(directory) / "state.json"):
+                app = gc_runner.App()
+                try:
+                    app.update()
+                    for key, control in fields:
+                        getattr(app, control + "_mode_var").set("CUSTOM")
+                        if key in ("nickname", "occupation"):
+                            getattr(app, control + "_text_var").set("Test " + key)
+                        else:
+                            getattr(app, control + "_text").insert("1.0", "Test " + key)
+                        app.update()
+                        getattr(app, control + "_mode_var").set(mode)
+                    app.conversation_id_var.set(SYNTHETIC_CONVERSATION_ID)
+                    app.jump_to(34)
+                    check(app, mode)
+                    with patch.object(app, "clipboard_clear"), patch.object(app, "clipboard_append") as copied, \
+                            patch.object(gc_runner.messagebox, "showwarning") as warning:
+                        app.copy_current()
+                        self.assertEqual("NOTES: Test notes" in copied.call_args.args[0], mode == "CUSTOM")
+                        app.mark_asked_next()
+                        warning.assert_not_called()
+                    self.assertTrue(app.state_data.asked[34])
+                    check(app, mode)
+                    self.assertEqual(gc_runner.RunnerState.load(gc_runner.STATE_PATH), app.state_data)
+                    app.reset_progress()
+                    check(app, mode)
+                    app.start_new_run_keep_details()
+                    app.conversation_id_var.set("b" + SYNTHETIC_CONVERSATION_ID[1:])
+                    app.jump_to(1)
+                    check(app, mode)
+                finally:
+                    self.close_window(app)
+                app = gc_runner.App()
+                try:
+                    check(app, mode)
+                    app.hard_reset()
+                    check(app, "NONE", cleared=True)
+                    self.assertEqual(gc_runner.RunnerState.load(gc_runner.STATE_PATH), gc_runner.RunnerState())
+                finally:
+                    self.close_window(app)
 
     def test_completed_button_color_preserves_geometry_and_progress(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -850,6 +1062,7 @@ class RunnerSettingsGuiTests(unittest.TestCase):
             "CHATGPT VOICE",
             "SPACE SEARCH",
             "CONNECTOR SEARCH",
+            "NOTES",
         ]
                     self.assertEqual([label for label in labels if label in expected], expected)
                     radios = [w for w in widgets if isinstance(w, gc_runner.ttk.Radiobutton)]

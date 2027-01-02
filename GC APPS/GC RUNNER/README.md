@@ -1,8 +1,10 @@
-# Grand Chronology Runner (v4.0.0)
+# Grand Chronology Runner (v4.1.0)
 
-**December 19, 2026 · Runner 4.0.0 accepted.** John Blattner approved the interface and confirmed operation after installation and verification in `/Applications` on the project Mac.
+**January 1, 2027 · Runner 4.1.0 accepted.** John Blattner reviewed the source interface, then tested and accepted the installed application at `/Applications/Grand Chronology Runner.app`. Version 4.1.0 supersedes 4.0.0. The disk image passed checksum verification. The packaged and installed applications passed strict signature verification. The application is ad-hoc signed and has no notarization. See the [release record](CHANGELOG.md#410---2027-01-01).
 
-Build and package the Grand Chronology Runner v4.0.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
+**Previous release · December 19, 2026 · Runner 4.0.0.** John Blattner approved the interface and confirmed operation after installation and verification in `/Applications` on the project Mac.
+
+Build and package the Grand Chronology Runner v4.1.0 macOS application from `gc_runner.py` using PyInstaller, with optional DMG creation.
 
 ## Prompt #35 timestamp workflow
 
@@ -63,17 +65,17 @@ Assistant, Model and Developer remain visible in their existing positions as sin
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `PERSONALIZED SUGGESTIONS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
 
-For the Chat–Work merger experiments only, Codex prepares the verified text preceding the final line, including the experiment paragraphs, with one final placeholder. John replaces the entire placeholder with the complete fresh Time Stamper line. Verify all four forms of one instant, the archival marker and the exact closing request. Replace the line again if delayed. Never append it to an existing timestamp. This exception adds no editable notes field and leaves ordinary automatic Copy unchanged.
+The completed Chat–Work merger experiments used an external handoff and a limited manual timestamp exception. That procedure is closed. The optional Notes control uses Runner’s automatic copy-time timestamp.
 
 Beginning December 19, 2026, the source forms and Prompt #35 use `AUTOMATIC HIGHER INTELLIGENCE` in place of `HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. This renames one of the 21 settings. Preserve historical labels. Record Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
 
-Runner 4.0.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Canvas is omitted from the current form. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+Runner 4.1.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Canvas is omitted from the current form. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
 
 Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported and is visible in the October 8 evidence. The approved October 8 presets apply only to fresh state, Hard reset, and missing fields; existing supported selections remain unchanged. Screenshot custom instructions and profile text are not imported as defaults.
 
 The saved `assistant_name`, `assistant_model`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. The revised order and VISUAL ANSWERS field apply prospectively to Runner 3.4.0 and Draft Runner 0.11.0-personal; earlier session records remain unchanged. Draft Runner also adopts the fixed identity controls, inactive dictation preservation, and completed-button color introduced in Runner 3.2.0, while retaining its six-prompt profile and fixed Notes.
 
-Runner 4.0.0 and Draft Runner 0.13.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
+Runner 4.1.0 and Draft Runner 0.14.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
 
 Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Visual answers offers Default and Simple (preset). Web search defaults to On. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. The remaining toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
 
@@ -85,9 +87,21 @@ Saved `English (US)` and `ENGLISH (US)` migrate to `English`, emitted as `ENGLIS
 
 The active Runner provides only the ChatGPT session form. Legacy profile/runtime keys remain inert saved data. Historical Local Ollama metadata rules and preserved transcripts remain unchanged; they do not add a profile selector or local-runtime workflow to the Runner. The dated semantic-contract release remains unchanged. The September 8 semantic contract's General/Advanced ordering is a historical baseline; a separately authorized successor should incorporate this revision.
 
+### Optional Notes in Runner 4.1.0
+
+The following rules apply to official Runner. The separately accepted [Draft Runner 0.14.0-personal](<docs/GC DRAFT RUNNER/README.md#draft-notes>) always includes its draft declaration and separates it from populated Custom text with exactly one blank line.
+
+The permanent **NOTES** row follows **CONNECTOR SEARCH** and precedes the numbering checkbox. It shares the MORE ABOUT YOU editor, styling, word wrapping and None/Custom behavior. The preview and Copy omit the section entirely for None or blank Custom text. Populated Custom text contributes one `NOTES:` block before the automatic timestamp. The four profile fields retain their usual `NONE` output.
+
+The state keys are `notes_mode` and `notes_text`. A missing mode defaults to `NONE`. Existing text remains visible when disabled. Any superseded experimental keys are inert under normal unknown-key preservation. All five controls keep text and mode through completion, both progress restart actions, conversation ID changes and reload. Only Hard reset clears all five. **Review Custom notes for each conversation.**
+
+There is no Notes-specific ID association, confirmation, content filter or final-action restriction. Existing general checks still apply. Role headings or metadata fragments in free text can confuse downstream parsing. The optional Verifier retains the raw block, while its parsed Notes value covers only the first line. See the [operator guide](USER_GUIDE.md#optional-session-notes) and [canonical rule](../../GC_GUIDELINES.md#optional-session-notes-in-prompt-35).
+
+Run `make check` for the ordinary source checks. Run `GC_RUNNER_GUI_TESTS=1 python3 -m unittest test_gc_runner.py` to include the isolated Tk tests. Neither command packages the application.
+
 ### Saved-state compatibility
 
-Runner 4.0.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, legacy Higher Intelligence, Suggested prompts, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets subject to the model and effort rules above.
+Runner 4.1.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, legacy Higher Intelligence, Suggested prompts, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets subject to the model and effort rules above.
 
 Unknown settings and model aliases remain intact. The explicit English migration and recognized enum normalization described above are the only setting-value translations. Malformed JSON, invalid field types or progress, and unrecognized legacy memory values without an explicit current memory setting stop loading before autosave. Reset progress retains settings; Hard reset deliberately clears all state, including retained legacy values. The personal state path remains `~/.grand_chronology_state.json`.
 
@@ -129,8 +143,8 @@ Output:
 - `dist/Grand Chronology Runner.app`
 
 Bundle metadata defaults:
-- Version: `4.0.0`
-- Bundle ID: `com.johnblattner.grandchronology.v4_0`
+- Version: `4.1.0`
+- Bundle ID: `com.johnblattner.grandchronology.v4_1`
 
 ## Recommended: Build Everything
 ```bash
@@ -142,7 +156,7 @@ This workflow:
 1. Verifies synchronized release metadata before any cleanup occurs.
 2. Cleans old build artifacts (with confirmation).
 3. Builds, signs, and verifies the `.app`.
-4. Builds and verifies `release/Grand Chronology Runner v4.0.0.dmg`.
+4. Builds and verifies `release/Grand Chronology Runner v4.1.0.dmg`.
 5. Opens only the completed DMG.
 6. Waits for the user to drag the app into Applications and press Enter before the workflow finishes.
 
@@ -159,7 +173,7 @@ cd "/Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/GC RUNNER 
 ```
 
 Output:
-- `release/Grand Chronology Runner v4.0.0.dmg`
+- `release/Grand Chronology Runner v4.1.0.dmg`
 
 ## Release Metadata and Customization
 
@@ -178,7 +192,7 @@ Non-version build settings such as the entry point and icon remain in `build_mac
   ```
 
 ## Archival Note
-Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v4.0.0 build pipeline.
+Legacy v2 builder assets are retained under Runner documentation/archive locations and are not used by the active v4.1.0 build pipeline.
 
 ## Completed checklist buttons
 

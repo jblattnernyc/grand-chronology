@@ -164,11 +164,17 @@ The active applications are located in `GC APPS/`.
 | GC NLP | `GC APPS/GC NLP/gc_nlp.py` | Performs retrieval and grounded question answering over selected archived transcripts. |
 | GC MCP Server | `GC APPS/GC MCP SERVER/run_gc_mcp_server.py` | Provides read-only MCP tools and resources for archive search, metadata inspection, audits, and optional Verifier summaries. |
 
+John Blattner accepted the installed Grand Chronology Runner 4.1.0 on January 1, 2027. It replaces 4.0.0 in `/Applications`. The official [optional Notes control](<GC APPS/GC RUNNER/USER_GUIDE.md#optional-session-notes>) can omit the entire field. Draft Runner always includes its declaration.
+
 Each application has its own `README.md`, `AGENTS.md`, and `CHANGELOG.md`. Use the application-specific documentation for build steps, app-specific troubleshooting, and release details.
 
 The Runner, Verifier, GC NLP, and GC MCP Server have local `Makefile` interfaces for routine source maintenance. From the repository root, use `make runner-check`, `make verifier-check`, `make nlp-check`, and `make mcp-check` to delegate to those local checks. From inside one of those application folders, use `make help` to view local targets. The local `check` targets are non-destructive and compile the Python entry point without launching the GUI, starting an interactive NLP session, or launching the MCP server.
 
 ### Private Six-Prompt Draft Runner
+
+**January 1, 2027 · Source accepted.** John Blattner tested and accepted Draft Runner 0.14.0-personal after visual and functional review. The private application remains source-only.
+
+Find **NOTES** after **CONNECTOR SEARCH**. Choose **Custom** to add supplementary text. Draft Runner automatically inserts exactly one blank line between the fixed declaration and the text within the same field. Enter only the body, including any paragraph breaks. **None** keeps the text visible in gray. None and blank Custom both leave the original prompt unchanged. Review the preview before copying. Notes survive completion, progress reset, a new run, ID changes and restart. Hard reset clears the five optional controls. See [Draft notes](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md#draft-notes>).
 
 The owner-designated Grand Chronology Draft Runner is an active private, nonofficial tool stored at:
 
@@ -176,7 +182,7 @@ The owner-designated Grand Chronology Draft Runner is an active private, nonoffi
 GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/gc_draft_runner.py
 ```
 
-Draft Runner presents canonical Prompts #1, #2, #14, #30, #31 and #35 without renumbering. Its final prompt includes the fixed draft Notes before the copy-time timestamp. John Blattner accepted Draft Runner 0.11.0-personal alongside official Runner 3.4.0 on November 29, 2026. On December 2, John Blattner accepted both revised source interfaces. Official Runner 3.5.0 was installed and verified. Draft Runner 0.12.0-personal remained source-only.
+Draft Runner presents canonical Prompts #1, #2, #14, #30, #31 and #35 without renumbering. Its final prompt includes the fixed draft declaration before the copy-time timestamp. John Blattner accepted Draft Runner 0.11.0-personal alongside official Runner 3.4.0 on November 29, 2026. On December 2, John Blattner accepted both revised source interfaces. Official Runner 3.5.0 was installed and verified. Draft Runner 0.12.0-personal remained source-only.
 
 On December 19, 2026, John Blattner accepted Runner 4.0.0, Draft Runner 0.13.0-personal and Verifier 3.0.2 after reviewing their appearance and operation. Runner and Verifier were installed and verified in `/Applications` on the project Mac. The private Draft Runner remains an unpackaged, independently maintained, draft-only script with no external-service operation. Its separate personal state file cannot be the official Runner state path. Maintenance requires explicit owner authorization. See the [Draft Runner README](<GC APPS/GC RUNNER/docs/GC DRAFT RUNNER/README.md>) for current controls, metadata, state compatibility and release history.
 
@@ -244,9 +250,13 @@ Prompt #35 must include the required metadata block. At minimum, it must preserv
 - Terminal timestamp line
 - Closing summary request phrase
 
+**Optional session notes · Runner 4.1.0.** The permanent **NOTES** editor follows **CONNECTOR SEARCH**. Select **None** to retain grayed-out text and omit the section. **Custom** includes a nonblank body as `NOTES:` immediately before the automatic timestamp. Empty Custom text adds nothing. Review the preview, then use Copy.
+
+**Check Notes each time you start another inquiry.** All five None/Custom controls retain text and selections across completion, progress resets, new runs, ID changes and restart. Hard reset clears all five and restores None. There is no Notes-specific confirmation. The model receives any included text. Keep later corrections separate. See the [canonical rule](GC_GUIDELINES.md#optional-session-notes-in-prompt-35) and [Runner instructions](<GC APPS/GC RUNNER/USER_GUIDE.md#optional-session-notes>).
+
 For accepted activation and release history, see the [canonical application references](GC_GUIDELINES.md#grand-chronology-runner). The full [Prompt #35 schema](GC_GUIDELINES.md#official-35-prompt-grand-chronology-template) controls field labels and order. Assistant and Developer are fixed to ChatGPT and OpenAI; User remains editable and must record an actual user name. The Assistant model agrees with `MODEL`. Record actual composer Model and Thinking effort, app UI Language, and the specified Personalization settings. Omitted controls are not recorded as OFF. Application presets are owner preferences, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses external services.
 
-Runner 4.0.0 and Draft Runner 0.13.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
+Runner 4.1.0 and Draft Runner 0.14.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
 
 GPT-6.2 Sol is always selected alongside the fixed ChatGPT and OpenAI controls. Both ASSISTANT and MODEL in Prompt #35 always identify GPT-6.2 Sol. A previous `assistant_model` string remains inactive saved data. It cannot change the radio button, display a model warning or block Copy or Mark asked. This does not establish which model an earlier conversation used. Before finalizing an unfinished session, verify that the actual selection matches the fixed identity. Stop if it differs or cannot be confirmed.
 

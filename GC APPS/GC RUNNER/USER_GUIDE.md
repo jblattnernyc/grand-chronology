@@ -1,8 +1,10 @@
-# Grand Chronology Runner v4.0.0 User Guide
+# Grand Chronology Runner v4.1.0 User Guide
 
-**December 19, 2026 · Runner 4.0.0 accepted.** John Blattner approved the interface and confirmed operation after installation and verification in `/Applications` on the project Mac.
+**January 1, 2027 · Runner 4.1.0 accepted.** John Blattner reviewed the source interface, then tested and accepted the installed application at `/Applications/Grand Chronology Runner.app`. Version 4.1.0 supersedes 4.0.0. Review retained [Notes](#optional-session-notes) before copying Prompt #35.
 
-This guide explains how to use Grand Chronology Runner v4.0.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
+**Previous release · December 19, 2026 · Runner 4.0.0.** John Blattner approved the interface and confirmed operation after installation and verification in `/Applications` on the project Mac.
+
+This guide explains how to use Grand Chronology Runner v4.1.0 to run a 35-prompt ChatGPT session and capture the required metadata for the Grand Chronology archive.
 
 ## Overview
 Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, and builds metadata block #35 for ChatGPT sessions. Copy generates the complete Prompt #35 timestamp line at the moment of copying.
@@ -11,7 +13,7 @@ Grand Chronology Runner presents the fixed 35-prompt template, tracks progress, 
 1. Launch **Grand Chronology Runner**.
 2. In **Session Details**, fill in the topic and metadata.
 3. Use **Copy** to paste each prompt into ChatGPT.
-4. Click **Mark asked & Next** after each prompt.
+4. Click **Mark asked & Next** after each prompt. Before #35, review the retained Notes selection and text.
 5. Complete the #35 metadata, then use Copy to generate its timestamp and paste the complete block promptly.
 
 ## Session Details (Left Panel)
@@ -49,17 +51,17 @@ Assistant, Model and Developer remain visible in their existing positions as sin
 4. `CUSTOM INSTRUCTIONS`: `CHATGPT CUSTOM INSTRUCTIONS`, `NICKNAME`, `OCCUPATION`, `MORE ABOUT YOU`.
 5. `ADDITIONAL CHATGPT SETTINGS`: `FAST ANSWERS`, `PERSONALIZED SUGGESTIONS`, `REFERENCE RECORD HISTORY`, `WEB SEARCH`, `CHATGPT VOICE`, `SPACE SEARCH`, `CONNECTOR SEARCH`.
 
-For the Chat–Work merger experiments only, Codex prepares the verified text preceding the final line, including the experiment paragraphs, with one final placeholder. John replaces the entire placeholder with the complete fresh Time Stamper line. Verify all four forms of one instant, the archival marker and the exact closing request. Replace the line again if delayed. Never append it to an existing timestamp. This exception adds no editable notes field and leaves ordinary automatic Copy unchanged.
+The completed Chat–Work merger experiments used an external handoff and a limited manual timestamp exception. That procedure is closed. The optional Notes control uses Runner’s automatic copy-time timestamp.
 
 Beginning December 19, 2026, the source forms and Prompt #35 use `AUTOMATIC HIGHER INTELLIGENCE` in place of `HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. This renames one of the 21 settings. Preserve historical labels. Record Personalized suggestions after Fast answers. Select On or Off from the observed Web setting. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. Fresh state and Hard reset use these presets. When loading a working file, a missing, blank, or previously unavailable value takes the preset for that control. An explicit current On or Off is retained. Reopening the same session or resetting progress retains explicit selections. When starting another conversation, check the retained selections against its settings. The current observations use independent keys, `observed_higher_intelligence` and `personalized_suggestions`. The legacy `higher_intelligence` and `suggested_prompts` values remain preserved.
 
-Runner 4.0.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Canvas is omitted from the current form. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
+Runner 4.1.0 preserves the accepted interface conventions: radio buttons, uppercase setting labels, the original None/Custom text controls, two-column layout, and existing navigation. Prompt #35 uses uppercase labels and recognized setting values; model names and custom text retain their capitalization. Canvas is omitted from the current form. The former INTELLIGENCE, ABOUT YOU, RECORD MODE, and ADVANCED groupings are retired from this standard form. Appearance and Pets remain supported pages but are excluded by scope; Account settings are also excluded. Memory summary / Manage is an action, not a toggle.
 
 Enable Dictation is on the separate Voice settings page in the October 1 evidence. That page is excluded from the standard Runner form and new Prompt #35 output. The existing `CHATGPT VOICE` toggle under Additional ChatGPT Settings remains included. Codex custom instructions and both reference-photo controls are excluded; `MORE ABOUT YOU` remains supported and is visible in the October 8 evidence. The approved October 8 presets apply only to fresh state, Hard reset, and missing fields; existing supported selections remain unchanged. Screenshot custom instructions and profile text are not imported as defaults.
 
 The saved `assistant_name`, `assistant_model`, `developer_name`, and `enable_dictation` values are retained exactly as inactive compatibility data through loading, unrelated edits, ordinary saves, and Reset progress. They do not control the current identities or produce a dictation metadata line. Hard reset deliberately clears retained data and restores defaults. The revised order and VISUAL ANSWERS field apply prospectively to Runner 3.4.0 and Draft Runner 0.11.0-personal; earlier session records remain unchanged. Draft Runner also adopts the fixed identity controls, inactive dictation preservation, and completed-button color introduced in Runner 3.2.0, while retaining its six-prompt profile and fixed Notes.
 
-Runner 4.0.0 and Draft Runner 0.13.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
+Runner 4.1.0 and Draft Runner 0.14.0-personal offer only explicit conversational GPT-6.2 Sol. The first effort row contains Instant and Medium, the second High and Extra High. Fresh state and Hard reset select Extra High with Automatic Higher Intelligence On. Confirm the checked Web model and manual effort independently. Default and Sol Work are outside this selection. Stop on ambiguous or mixed attribution. Neither a picker setting nor an exporter identifier proves which model produced a response.
 
 Language retains the owner-selected subset Auto-detect and English (preset), not the complete ChatGPT language catalog. Base style and tone offers Default, Professional (preset), Friendly, Candid, Quirky, Efficient, and Cynical. Warmth, Enthusiasm, Emoji, and Headers and lists offer More, Default, and Less; their presets are Less, Less, Less, and More, respectively. Visual answers offers Default and Simple (preset). Web search defaults to On. Automatic Higher Intelligence defaults to On and Personalized suggestions defaults to Off. The remaining toggles default to Off. Text inclusion remains None (preset) or Custom with empty initial text. These are the owner's preferred application presets, not universal ChatGPT defaults. Neither application reads or changes ChatGPT settings or accesses an external service.
 
@@ -114,6 +116,34 @@ Before submitting Prompt #35, confirm that the pasted terminal line ends with th
 
 The preview retains an explicit copy-time placeholder. Selecting and copying preview text directly does not generate a timestamp. Generated timestamps are never saved as reusable session state or presented as live previews. Copies within the same second may legitimately agree.
 
+## Optional session notes
+
+The table below applies to official Runner. The separately accepted [Draft Runner 0.14.0-personal](<docs/GC DRAFT RUNNER/README.md#draft-notes>) always includes its draft declaration and separates it from populated Custom text with exactly one blank line.
+
+Runner 4.1.0 displays **NOTES** directly below **CONNECTOR SEARCH** and above the numbering checkbox. It has the same two-line, word-wrapped text box and **None / Custom** radio buttons as **MORE ABOUT YOU**. The File menu has no Notes command.
+
+| Selection | Editor | Prompt #35 |
+|---|---|---|
+| **None** (default) | Disabled, with retained text shown in gray | Omit the entire section |
+| **Custom** with blank or whitespace-only text | Editable | Omit the entire section |
+| **Custom** with text | Editable | Include one `NOTES:` section before the timestamp |
+
+Enter only the body. Check your wording and paragraph breaks in the preview. For an authorized repeat, the end of the preview could read
+
+```text
+CONNECTOR SEARCH: OFF
+
+NOTES: This inquiry intentionally repeats an earlier session to compare reasoning efforts.
+
+(TIMESTAMP GENERATED WHEN PROMPT #35 IS COPIED)
+```
+
+Choose **None** to omit the note without erasing it. The preceding setting and timestamp then have their ordinary spacing. The four profile fields still emit `NONE` when unused.
+
+**Review retained text before every session.** All five controls keep their text and selections after navigation, Copy, Mark asked, Reset progress, Start new run, a different conversation ID and application restart. A populated Custom note will appear again until you edit it or select None. To erase only the note, choose Custom, delete its contents and select None. Hard reset clears all fields and restores the five None selections.
+
+Notes are submitted to the model and may affect the summary. Avoid duplicate labels, role headings and pasted timestamps. Runner displays no Notes-specific warning. Verify the actual conversation ID and settings as usual. Use Copy again after changes and replace the unsent block. Later corrections belong in a separate record. See the [canonical rule](../../GC_GUIDELINES.md#optional-session-notes-in-prompt-35).
+
 ## Keyboard Shortcuts
 - **Enter**: Mark asked & Next (only when focus is not in a text field)
 - **Left / Right arrows**: Prev / Next
@@ -132,7 +162,7 @@ Ordinary field edits are debounced to avoid unnecessary disk activity. Navigatio
 
 Hard reset replaces the saved state with defaults and synchronizes every visible field, option, text box, and progress indicator.
 
-Runner 4.0.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, legacy Higher Intelligence, Suggested prompts, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets subject to the model and effort rules above.
+Runner 4.1.0 reads existing JSON state without changing the file during loading. Existing field keys remain stable: `intelligence_level` now supplies Thinking effort, `warm` supplies Warmth, `enthusiastic` supplies Enthusiasm, and `headers_lists` supplies Headers and Lists. Retired appearance, contrast, accent color, pet, legacy Higher Intelligence, Suggested prompts, and Canvas values remain stored but are not displayed or emitted. Unknown keys, including old memory and icon-color fields, survive subsequent saves. Explicit Enable memory takes precedence; if absent, any ON among the three legacy memory keys yields ON while preserving the original keys. Missing fields use documented Runner presets subject to the model and effort rules above.
 
 Unknown settings and model aliases remain intact. The explicit English migration and recognized enum normalization described above are the only setting-value translations. Malformed JSON, invalid field types or progress, and unrecognized legacy memory values without an explicit current memory setting stop loading before autosave. Reset progress retains settings; Hard reset deliberately clears all state, including retained legacy values. The personal state path remains `~/.grand_chronology_state.json`.
 

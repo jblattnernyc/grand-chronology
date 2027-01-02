@@ -41,6 +41,8 @@ Routine research, exports, placement and Excel indexing resumed December 20, 202
 
 Record `AUTOMATIC HIGHER INTELLIGENCE` after LANGUAGE in GENERAL. Preserve earlier labels in historical records. The manual timestamp exception was confined to the completed merger experiments. Both Runners retain automatic copy-time generation.
 
+On January 1, 2027, John Blattner accepted installed Runner 4.1.0 and private Draft Runner 0.14.0-personal from source. Follow [Optional session notes in Prompt #35](GC_GUIDELINES.md#optional-session-notes-in-prompt-35). Review retained Notes before copying, including after a change of conversation. In official Runner, omit the entire section for None or blank Custom text. In Draft Runner, always retain the fixed declaration. Separate populated Custom text from it with exactly one blank line within the same field. None and blank Custom preserve the original output. Preserve historical transcripts and independent workbook annotations.
+
 The timestamp records one instant using Eastern local human-readable and RFC 2822 forms, UTC ISO 8601 with `Z` at second precision, and Unix seconds. Preserve the archival marker and exact closing summary request. Record actual settings; Runner presets are not product defaults. Preserve unsupported and historical state as specified by the canonical contract. Accepted source behavior does not itself authorize building or installation.
 
 ## Directory and File Policy

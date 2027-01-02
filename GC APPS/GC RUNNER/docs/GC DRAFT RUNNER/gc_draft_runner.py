@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Personal, nonofficial Runner for selected Grand Chronology draft prompts.
 
-Aligned with Grand Chronology Runner v4.0.0 on 2026-12-19.
+Aligned with Grand Chronology Runner v4.1.0 on 2027-01-01.
 Official source:
   /Users/john-blattner/Documents/GRAND CHRONOLOGY/GC APPS/GC RUNNER/gc_runner.py
 Official source SHA-256 at derivation:
-  f1ef0cbd8084d2a1d034e0f20c1774afd7617743123bcc2457e6cdb23195908c
+  89563060b685dd797f07a184998467a6efd47fbfe93d1dc60847a349a751fcd5
 
 This personal tool is stored outside the official application stack. It does
 not import, modify, verify, export, or archive Grand Chronology transcripts.
@@ -29,11 +29,11 @@ from tkinter import messagebox, ttk
 
 
 APP_TITLE = "Grand Chronology Draft Runner — Personal"
-APP_VERSION = "0.13.0-personal"
+APP_VERSION = "0.14.0-personal"
 ASSISTANT_NAME = "ChatGPT"
 DEVELOPER_NAME = "OpenAI"
 APP_WINDOW_TITLE = f"{APP_TITLE} v{APP_VERSION}"
-STATE_SCHEMA_VERSION = 10
+STATE_SCHEMA_VERSION = 11
 PROFILE_ID = "gc-draft-1-2-14-30-31-35"
 STATE_PATH = Path.home() / ".grand_chronology_draft_runner_state.json"
 OFFICIAL_STATE_PATH = Path.home() / ".grand_chronology_state.json"
@@ -201,6 +201,8 @@ STATE_STRING_FIELDS = (
     "occupation_text",
     "more_about_mode",
     "more_about_text",
+    "notes_mode",
+    "notes_text",
     "enable_memory",
     "reference_my_writing_style",
     "record_history",
@@ -214,7 +216,7 @@ STATE_STRING_FIELDS = (
 VAR_FIELDS = tuple(
     name
     for name in STATE_STRING_FIELDS
-    if name not in {"custom_instructions_text", "more_about_text", *RETIRED_STATE_FIELDS}
+    if name not in {"custom_instructions_text", "more_about_text", "notes_text", *RETIRED_STATE_FIELDS}
 )
 
 
@@ -259,6 +261,8 @@ class RunnerState:
     occupation_text: str = ""
     more_about_mode: str = "NONE"
     more_about_text: str = ""
+    notes_mode: str = "NONE"
+    notes_text: str = ""
     enable_memory: str = DEFAULT_TOGGLE
     reference_my_writing_style: str = DEFAULT_TOGGLE
     record_history: str = "OFF"
@@ -293,7 +297,7 @@ class RunnerState:
         for name, value in values.items():
             if type(value) is not type(getattr(defaults, name)):
                 raise ValueError(f"Invalid Draft Runner state field type: {name}; the file was not changed.")
-        for name in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode"):
+        for name in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode", "notes_mode"):
             if values.get(name, "NONE") not in {"NONE", "CUSTOM"}:
                 raise ValueError(f"Unrecognized inclusion mode: {name}; the file was not changed.")
         profile_matches = data.get("profile_id") == PROFILE_ID
@@ -403,7 +407,7 @@ def normalize_state(state: RunnerState) -> RunnerState:
     state.base_style_tone = normalize_known_option(state.base_style_tone, BASE_STYLE_OPTIONS)
     for name in ("warm", "enthusiastic", "headers_lists", "emoji"):
         setattr(state, name, normalize_known_option(getattr(state, name), LEVEL_OPTIONS))
-    for name in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode"):
+    for name in ("custom_instructions_mode", "nickname_mode", "occupation_mode", "more_about_mode", "notes_mode"):
         setattr(state, name, normalize_known_option(getattr(state, name), CUSTOM_OPTIONS))
     for name in (
         "enable_memory",
@@ -524,7 +528,13 @@ def build_q35_block(state: RunnerState, *, timestamp_line: str = TIMESTAMP_PLACE
               *observed_setting_lines("PERSONALIZED SUGGESTIONS", state.personalized_suggestions),
               f"REFERENCE RECORD HISTORY: {format_setting(state.record_history, TOGGLE_OPTIONS)}",
               *[f"{label}: {format_setting(getattr(state, key), TOGGLE_OPTIONS)}" for key, label in SEARCH_VOICE_FIELDS],
-              "", f"NOTES: {DRAFT_NOTES}", "", timestamp_line]
+              "", f"NOTES: {DRAFT_NOTES}"]
+    # The editable body continues the mandatory declaration under one heading.
+    notes = state.notes_text.strip() if state.notes_mode == "CUSTOM" else ""
+    if notes:
+        lines.append("")
+        lines.extend(notes.splitlines())
+    lines.extend(["", timestamp_line])
 
     return "\n".join(lines)
 
@@ -546,8 +556,8 @@ def format_for_copy(prompt: GeneratedPrompt, include_numbering: bool) -> str:
 
 def run_self_tests() -> None:
     synthetic_id = "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee"
-    assert APP_VERSION == "0.13.0-personal"
-    assert STATE_SCHEMA_VERSION == 10
+    assert APP_VERSION == "0.14.0-personal"
+    assert STATE_SCHEMA_VERSION == 11
     assert STATE_PATH != OFFICIAL_STATE_PATH
     assert STATE_PATH.name == ".grand_chronology_draft_runner_state.json"
     assert CANONICAL_PROMPT_IDS == (1, 2, 14, 30, 31, 35)
@@ -972,6 +982,11 @@ class App(tk.Tk):
             self._radio_group(self.left, row, label, self.vars[field_name], TOGGLE_OPTIONS, per_row=2)
             row += 1
 
+        self.notes_text = self._radio_with_text(
+            self.left, row, "NOTES", self.vars["notes_mode"], self.state_data.notes_text,
+        )
+        row += 1
+
         ttk.Checkbutton(
             self.left,
             text="Include numbering when copying",
@@ -1128,10 +1143,16 @@ class App(tk.Tk):
         text.grid(row=1, column=0, columnspan=4, sticky="ew", padx=(14, 0), pady=(3, 5))
         if value:
             text.insert("1.0", value)
-        text.bind("<KeyRelease>", lambda _event: self.on_details_changed())
+        text.edit_modified(False)
+        text.bind("<<Modified>>", self._multiline_changed)
         text.bind("<FocusOut>", lambda _event: self.on_details_changed())
         frame.columnconfigure(3, weight=1)
         return text
+
+    def _multiline_changed(self, event) -> None:
+        if event.widget.edit_modified():
+            event.widget.edit_modified(False)
+            self.on_details_changed()
 
     @staticmethod
     def _set_entry_enabled(widget: ttk.Entry, enabled: bool) -> None:
@@ -1165,6 +1186,7 @@ class App(tk.Tk):
             self.more_about_text,
             self.vars["more_about_mode"].get() == "CUSTOM",
         )
+        self._set_text_enabled(self.notes_text, self.vars["notes_mode"].get() == "CUSTOM")
 
     def _set_text_enabled(self, widget: tk.Text, enabled: bool) -> None:
         widget.configure(
@@ -1389,6 +1411,7 @@ class App(tk.Tk):
             setattr(self.state_data, name, self.vars[name].get())
         self.state_data.custom_instructions_text = self._read_text(self.custom_instructions_text)
         self.state_data.more_about_text = self._read_text(self.more_about_text)
+        self.state_data.notes_text = self._read_text(self.notes_text)
         self.state_data.include_numbering = bool(self.include_numbering_var.get())
         self._sync_enabled_fields()
         self.prompts_cache = build_prompts(self.state_data)
@@ -1488,11 +1511,13 @@ class App(tk.Tk):
             for widget, value in (
                 (self.custom_instructions_text, self.state_data.custom_instructions_text),
                 (self.more_about_text, self.state_data.more_about_text),
+                (self.notes_text, self.state_data.notes_text),
             ):
                 widget.configure(state="normal")
                 widget.delete("1.0", "end")
                 if value:
                     widget.insert("1.0", value)
+                widget.edit_modified(False)
             self._sync_enabled_fields()
             self._update_conversation_id_status()
         finally:
@@ -1624,6 +1649,7 @@ def run_ui_smoke_checks(app: App) -> None:
             "CHATGPT VOICE",
             "SPACE SEARCH",
             "CONNECTOR SEARCH",
+            "NOTES",
         ]
     assert all(label in label_texts for label in expected_order)
     assert [label_order.index(label) for label in expected_order] == sorted(

@@ -6,6 +6,17 @@ Note: During the 0.x period, labels were working iteration tags and do not alway
 
 ## [Unreleased]
 
+## [4.1.0] - 2027-01-01
+
+**Installed and accepted January 1, 2027.** John Blattner approved the source interface and subsequently tested and accepted `/Applications/Grand Chronology Runner.app`. The minor increment from 4.0.0 adds a backward-compatible capability in the existing optional metadata position. Existing sessions require no migration. The bundle identifier is `com.johnblattner.grandchronology.v4_1`.
+
+All 48 Runner tests, including five isolated GUI tests, passed against source and again against the installed embedded code. The embedded code matched the accepted source. All 44 Verifier tests passed. Across 96 comparisons with 4.0.0, the only expected prompt difference was the populated optional section. The 4.1.0 DMG passed checksum verification. Its application and the installed copy passed strict ad-hoc signature checks. A temporary-home launch confirmed 4.1.0. The release is not notarized.
+
+- Replaced the unreleased File menu design with a permanent None/Custom NOTES editor matching MORE ABOUT YOU. Omit unused Notes entirely, including blank Custom text. Preserve the automatic timestamp and ordinary Prompt #35 spacing.
+- Retain all five text values and modes through disabling, completion, progress resets, new runs, ID changes and restart. Hard reset clears the five values and restores None. Existing files without `notes_mode` default to None. The previous experimental association and activation keys have no effect.
+- Removed Notes-specific dialogs, ID binding and content checks. General final-action checks remain. Multiline edits now refresh the preview on text changes including menu paste.
+- Added source, GUI and synthetic Verifier coverage. Updated the application and project guidance. Verifier remained unchanged. John Blattner separately accepted the private Draft Runner 0.14.0-personal [source revision](<docs/GC DRAFT RUNNER/CHANGELOG.md>) on January 1, 2027.
+
 ## [4.0.0] - 2026-12-19
 
 John Blattner confirmed satisfactory operation and formally accepted this release on December 19, 2026, at the close of Phase 3B.1.
