@@ -113,7 +113,9 @@ Run only the focused regression tests:
 make -C "GC TEXT FILES/GC INDEX" test
 ```
 
-These regression tests include recovery safety and validation logic without contacting GitHub. Run the full network recovery test separately from the repository root:
+These regression tests verify recovery safety and database validation without contacting GitHub. They check that the recovery utility closes its SQLite connections on success and on validation errors. A warning about an unclosed connection warrants investigation even when the test summary reports success.
+
+Run the full network recovery test separately from the repository root:
 
 ```bash
 make recovery-test

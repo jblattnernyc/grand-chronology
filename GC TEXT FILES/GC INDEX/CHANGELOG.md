@@ -6,6 +6,11 @@ The changelog covers the generated database, schema, index builder, saved querie
 
 ## [Unreleased]
 
+### SQLite connection cleanup in recovery validation
+
+- January 1, 2027. The recovery validator and its shared test fixture now close SQLite connections explicitly after transaction handling. Schema version 5 and extraction rules `2026-12-20.1` remain unchanged.
+- Added direct closure checks for fixture creation, successful validation, count and checksum mismatches, and invalid database input. These tests run offline.
+
 ### GPT-6.2 exporter timestamp compatibility
 
 - December 20, 2026. Extraction rules `2026-12-20.1` accept the exact additional Mark Zhao message labels `gpt-6-2-thinking-wm` and `gpt-6-2`. Schema version 5 is unchanged.

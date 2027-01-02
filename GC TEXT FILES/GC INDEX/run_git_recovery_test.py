@@ -217,7 +217,7 @@ def validate_database(database: Path, manifest: Mapping[str, str]) -> int:
     if not database.is_file():
         raise RecoveryError("The SQLite index was not generated.")
     try:
-        with sqlite3.connect(database) as connection:
+        with contextlib.closing(sqlite3.connect(database)) as connection, connection:
             integrity = [row[0] for row in connection.execute("PRAGMA integrity_check")]
             if integrity != ["ok"]:
                 raise RecoveryError(f"SQLite integrity check failed: {integrity!r}")

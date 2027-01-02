@@ -205,6 +205,8 @@ Read-only database access prohibits these commands from changing the opened data
 
 The root `make recovery-test` target invokes `run_git_recovery_test.py` as an explicit network operation. It is intentionally excluded from ordinary `make check`: routine checks run the recovery utility's network-independent regression suite, while the full recovery target requires GitHub authentication, network access, temporary disk space, and removal of its program-created clone. The recovery utility compares separate SHA-256 manifests for immutable session transcripts and append-only `GC ARCHIVE` files. The recovery test expects public visibility by default. See the root `GIT_RECOVERY.md` for the complete procedure.
 
+The recovery validator and its test fixture use `contextlib.closing` around the SQLite transaction context. This order preserves commit and rollback handling and closes the connection on both success and failure. The tests retain a reference to the connection and verify that it rejects a new cursor after use. This check detects missing cleanup independently of when Python collects the connection.
+
 ## Active Workspace and Archive-Accession Safeguards
 
 An owner-authorized Active GC Project Workspace is a noncanonical top-level `GC ` directory that remains mutable and untracked at its development path. The scope guard reserves tracked top-level `GC ` trees for `GC APPS`, `GC ARCHIVE`, and `GC TEXT FILES`. If an active workspace is staged or committed at its root path, `scope` fails.

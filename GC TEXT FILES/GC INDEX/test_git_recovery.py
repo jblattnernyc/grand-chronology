@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import contextlib
 import json
 import sqlite3
 import subprocess
@@ -121,46 +122,68 @@ class GitRecoveryTests(unittest.TestCase):
                 find_present_excluded_paths(root), ["GC PUBLIC EDITION"]
             )
 
+    @contextlib.contextmanager
+    def _expect_connection_closed(self, database):
+        # Keep a real connection alive so garbage collection cannot mask a missing close.
+        with contextlib.closing(sqlite3.connect(database)) as connection:
+            with patch.object(sqlite3, "connect", return_value=connection) as connect:
+                yield
+            connect.assert_called_once_with(database)
+            with self.assertRaisesRegex(sqlite3.ProgrammingError, "closed"):
+                connection.cursor()
+
+    @staticmethod
+    def _create_recovery_database(database):
+        with contextlib.closing(sqlite3.connect(database)) as connection, connection:
+            connection.executescript(
+                """
+                CREATE TABLE index_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+                CREATE TABLE sessions (relative_path TEXT NOT NULL, sha256 TEXT NOT NULL);
+                INSERT INTO index_metadata VALUES ('schema_version', '4');
+                INSERT INTO index_metadata VALUES ('extraction_rules_version', 'test');
+                INSERT INTO index_metadata VALUES ('session_file_count', '1');
+                INSERT INTO sessions VALUES ('GC GPT-5.6/example.md', 'abc');
+                """
+            )
+
+    def test_database_fixture_closes_connection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "index.sqlite"
+            with self._expect_connection_closed(database):
+                self._create_recovery_database(database)
+
     def test_database_validation_uses_manifest_count_and_hashes(self):
         with tempfile.TemporaryDirectory() as directory:
             database = Path(directory) / "index.sqlite"
-            with sqlite3.connect(database) as connection:
-                connection.executescript(
-                    """
-                    CREATE TABLE index_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-                    CREATE TABLE sessions (relative_path TEXT NOT NULL, sha256 TEXT NOT NULL);
-                    INSERT INTO index_metadata VALUES ('schema_version', '4');
-                    INSERT INTO index_metadata VALUES ('extraction_rules_version', 'test');
-                    INSERT INTO index_metadata VALUES ('session_file_count', '1');
-                    INSERT INTO sessions VALUES ('GC GPT-5.6/example.md', 'abc');
-                    """
-                )
+            self._create_recovery_database(database)
             manifest = {"GC TEXT FILES/GC GPT-5.6/example.md": "abc"}
-            self.assertEqual(validate_database(database, manifest), 1)
+            with self._expect_connection_closed(database):
+                self.assertEqual(validate_database(database, manifest), 1)
 
     def test_database_validation_rejects_dynamic_count_mismatch(self):
         with tempfile.TemporaryDirectory() as directory:
             database = Path(directory) / "index.sqlite"
-            with sqlite3.connect(database) as connection:
-                connection.executescript(
-                    """
-                    CREATE TABLE index_metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL);
-                    CREATE TABLE sessions (relative_path TEXT NOT NULL, sha256 TEXT NOT NULL);
-                    INSERT INTO index_metadata VALUES ('schema_version', '4');
-                    INSERT INTO index_metadata VALUES ('extraction_rules_version', 'test');
-                    INSERT INTO index_metadata VALUES ('session_file_count', '1');
-                    INSERT INTO sessions VALUES ('GC GPT-5.6/example.md', 'abc');
-                    """
-                )
-            with self.assertRaisesRegex(RecoveryError, "manifest"):
-                validate_database(database, {})
+            self._create_recovery_database(database)
+            with self._expect_connection_closed(database):
+                with self.assertRaisesRegex(RecoveryError, "manifest"):
+                    validate_database(database, {})
+
+    def test_database_validation_rejects_hash_mismatch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            database = Path(directory) / "index.sqlite"
+            self._create_recovery_database(database)
+            manifest = {"GC TEXT FILES/GC GPT-5.6/example.md": "different"}
+            with self._expect_connection_closed(database):
+                with self.assertRaisesRegex(RecoveryError, "altered=1"):
+                    validate_database(database, manifest)
 
     def test_database_validation_rejects_non_database_file(self):
         with tempfile.TemporaryDirectory() as directory:
             database = Path(directory) / "index.sqlite"
             database.write_text("not a SQLite database", encoding="utf-8")
-            with self.assertRaisesRegex(RecoveryError, "SQLite validation failed"):
-                validate_database(database, {})
+            with self._expect_connection_closed(database):
+                with self.assertRaisesRegex(RecoveryError, "SQLite validation failed"):
+                    validate_database(database, {})
 
     def test_transcript_manifest_and_change_detection_exclude_index_docs(self):
         with tempfile.TemporaryDirectory() as directory:
